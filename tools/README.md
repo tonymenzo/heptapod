@@ -334,6 +334,8 @@ PythiaCPPFromRunCardTool(base_directory="./workspace", rivet_path="/opt/rivet").
     rivet_analyses=["MC_TTBAR:TTMODE=ONELEP"])
 ```
 
+---
+
 #### ValidatePythiaRunCardTool
 
 **Purpose**: Check a run card before generating with it. Every line is checked

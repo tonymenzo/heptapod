@@ -147,12 +147,20 @@ def _make_event_gen_tools(base_dir: str) -> list:
     from tools.mg5 import MadGraphFromRunCardTool
     from tools.pythia import PythiaFromRunCardTool, JetClusterSlowJetTool
     from tools.sherpa import SherpaFromRunCardTool
-    return [
+    tools = [
         _named(MadGraphFromRunCardTool(base_directory=base_dir, mg5_path=config.mg5_path), "MadGraphFromRunCard"),
         _named(PythiaFromRunCardTool(base_directory=base_dir),  "PythiaFromRunCard"),
         _named(JetClusterSlowJetTool(base_directory=base_dir),  "JetClusterSlowJet"),
         _named(SherpaFromRunCardTool(base_directory=base_dir),  "SherpaFromRunCard"),
     ]
+    # POWHEG-BOX only when config.py names a POWHEG-BOX-V2 root.
+    powheg_box_path = getattr(config, "powheg_box_path", None)
+    if powheg_box_path:
+        from tools.powheg import PowhegBoxFromInputTool
+        tools.append(_named(PowhegBoxFromInputTool(
+            base_directory=base_dir, powheg_box_path=powheg_box_path),
+            "PowhegBoxFromInput"))
+    return tools
 
 
 def _make_feynrules_tools(base_dir: str) -> list:

@@ -108,7 +108,7 @@ Tools are grouped into bundles so you can install only what a workflow needs.
 | Symbolic amplitudes and UFO models | `eda`\*, `feynrules`\* |
 | Exact algebra with FORM: Dirac traces, colour factors, tree-level rates from any UFO model | `form`\*, `algebra`\*, `ufoform`\* |
 | One-loop amplitudes, counterterms and running | `martin`, `martin_run`\*, `oneloop`\*, `oneloop_martin`\*, `looptools`\*, `packagex`\* |
-| Monte Carlo generation and event analysis | `mg5`\*, `event_gen`, `analysis`, `bsm` |
+| Monte Carlo generation and event analysis | `mg5`\*, `powheg`\*, `event_gen`, `analysis`, `bsm` |
 | Pythia or Sherpa alone, event datasets, detector simulation, comparison with measurements | `pythia`, `sherpa`\*, `events`, `delphes`\*, `rivet`\* |
 | Your own Pythia 8 or Sherpa build, driven from C++ | `pythia_cpp`\*, `sherpa_cpp`\* |
 | Experiment descriptions (ATLAS, CMS, LHCb, Belle II, FASER, NA62) with their background libraries, a crude screen of a signal, published or designed analyses applied to events, and limits from yields | `experiment`, `screen`, `selection` |
@@ -129,7 +129,7 @@ See [toolkit.yaml](toolkit.yaml) for the complete bundle definitions and depende
 
 ## Configuration
 
-Most bundles work after installation. The `mg5`, `eda`, `feynrules`, `delphes`, `rivet`, `sherpa`, `pythia_cpp` and `sherpa_cpp` bundles, the FORM-based bundles (`form`, `algebra`, `ufoform`, `martin_run`) and the one-loop bundles (`looptools`, `packagex`, `oneloop`) require external software; their tools remain inactive until the required paths are configured. Replace the example paths below with your local installations, or hand the [setup guide](skills/setup/SKILL.md) to your coding agent: it asks which software you want, locates or installs it, and registers the paths for you.
+Most bundles work after installation. The `mg5`, `eda`, `feynrules`, `delphes`, `rivet`, `powheg`, `sherpa`, `pythia_cpp` and `sherpa_cpp` bundles, the FORM-based bundles (`form`, `algebra`, `ufoform`, `martin_run`) and the one-loop bundles (`looptools`, `packagex`, `oneloop`) require external software; their tools remain inactive until the required paths are configured. Replace the example paths below with your local installations, or hand the [setup guide](skills/setup/SKILL.md) to your coding agent: it asks which software you want, locates or installs it, and registers the paths for you.
 
 **MadGraph** (`mg5`):
 
@@ -186,6 +186,12 @@ tb config set heptapod delphes_path /path/to/Delphes
 
 ```bash
 tb config set heptapod rivet_path /path/to/rivet
+```
+
+**POWHEG-BOX** (`powheg`), the `POWHEG-BOX-V2` directory, with each process built (`<process>/pwhg_main`):
+
+```bash
+tb config set heptapod powheg_box_path /path/to/POWHEG-BOX-V2
 ```
 
 **Your own Pythia 8 or Sherpa build** (`sherpa`, `pythia_cpp`, `sherpa_cpp`), the install prefixes holding `bin/pythia8-config` and `bin/Sherpa-config`; a C++ compiler must be on `PATH`. Note that Pythia is installed into the toolkit environment by default; Sherpa is not, although PyPI has a wheel for a few platforms (see the [Sherpa tools](tools/README.md#sherpafromruncardtool--sherpacppfromruncardtool)):
