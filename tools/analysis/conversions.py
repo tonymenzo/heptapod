@@ -177,6 +177,33 @@ def _read_lhe_init(path: str) -> Optional[Dict[str, Any]]:
     }
 
 
+def _particle_records(raw_parts, finals_only: bool, full_history: bool):
+    """The JSONL particle list of one pylhe event. With full_history each
+    particle also gets its status, lhe_index (0-based position in the full
+    LHE record) and 0-based mothers (-1 for none): LHE counts mothers from
+    1 with 0 for none, which would not match lhe_index or "i"."""
+    indexed = [(k, p) for k, p in enumerate(raw_parts)
+               if not finals_only or int(p.get("status", 0)) == 1]
+    out = []
+    for i_local, (lhe_index, p) in enumerate(indexed):
+        rec = {
+            "i": i_local,
+            "id": int(p.get("id", 0)),
+            "px": float(p.get("px", 0.0)),
+            "py": float(p.get("py", 0.0)),
+            "pz": float(p.get("pz", 0.0)),
+            "E": float(p.get("e", 0.0)),
+            "m": float(p.get("m", 0.0)),
+        }
+        if full_history:
+            rec["status"] = int(p.get("status", 0))
+            rec["lhe_index"] = lhe_index
+            rec["mother1"] = int(p.get("mother1", 0)) - 1
+            rec["mother2"] = int(p.get("mother2", 0)) - 1
+        out.append(rec)
+    return out
+
+
 class _WeightTally:
     """Per-event weight fields for the JSONL rows, and their totals."""
 
@@ -230,7 +257,8 @@ class LHEToJSONLTool(BaseTool):
                   If absolute, it must still live under base_directory or we refuse.
       - jsonl_path: output path for events.jsonl (relative to base_directory)
       - finals_only: keep only status==1 particles (default True)
-      - full_history: include mother indices and status (default False)
+      - full_history: include status, mother indices and each particle's
+        position in the LHE record (default False)
       - named_weights: also write the event's named weights (<rwgt>/<wgt>,
         e.g. scale and PDF variations) as "weights" (default False)
 
@@ -262,7 +290,7 @@ class LHEToJSONLTool(BaseTool):
           "n_particles": <int>,
           "particles": [
              {
-               "i": <int>,         # index within this filtered final-state list
+               "i": <int>,         # position in this (possibly filtered) list
                "id": <pdgId>,
                "status": <status>, # if full_history True
                "px": <float>,
@@ -270,8 +298,12 @@ class LHEToJSONLTool(BaseTool):
                "pz": <float>,
                "E":  <float>,
                "m":  <float>,
-               "mother1": <int>,   # if full_history True and available
-               "mother2": <int>    # if full_history True and available
+               "lhe_index": <int>, # if full_history: 0-based position in the
+                                   # full LHE record (equals "i" unless
+                                   # finals_only filtered the list)
+               "mother1": <int>,   # if full_history: the mother's lhe_index,
+               "mother2": <int>    # 0-based, -1 for none (LHE itself counts
+                                   # from 1 with 0 for none)
              },
              ...
           ]
@@ -283,7 +315,7 @@ class LHEToJSONLTool(BaseTool):
     lhe_path: str = RuntimeField(description="Path to LHE file (.lhe or .lhe.gz)")
     jsonl_path: str = RuntimeField(description="Relative path to write events.jsonl")
     finals_only: bool = RuntimeField(default=True, description="Keep only status==1 particles")
-    full_history: bool = RuntimeField(default=False, description="Include mothers/status in output records")
+    full_history: bool = RuntimeField(default=False, description="Include status, 0-based mother indices and the LHE record position (lhe_index)")
     named_weights: bool = RuntimeField(default=False, description="Also write each event's named weights (<rwgt> scale/PDF variations) as 'weights'")
 
     # ---------------------------------------------------------------------- #
@@ -393,34 +425,9 @@ class LHEToJSONLTool(BaseTool):
                     # ev["particles"]: dicts with id, status, mother1, mother2,
                     # px, py, pz, e and m (tools.events.lhe.iter_events).
 
-                    raw_parts = ev["particles"]
-
-                    # Filter final-state if requested.
-                    if self.finals_only:
-                        filt_parts = [p for p in raw_parts if int(p.get("status", 0)) == 1]
-                    else:
-                        filt_parts = list(raw_parts)
-
-                    # Build particle list for JSONL row.
-                    particles_out = []
-                    for i_local, p in enumerate(filt_parts):
-                        rec = {
-                            "i": i_local,
-                            "id": int(p.get("id", 0)),
-                            "px": float(p.get("px", 0.0)),
-                            "py": float(p.get("py", 0.0)),
-                            "pz": float(p.get("pz", 0.0)),
-                            "E":  float(p.get("e", 0.0)),
-                            "m":  float(p.get("m", 0.0)),
-                        }
-
-                        if self.full_history:
-                            rec["status"] = int(p.get("status", 0))
-                            # Mother indices come from LHE (1-based indices of parent particles in this event).
-                            rec["mother1"] = int(p.get("mother1", 0))
-                            rec["mother2"] = int(p.get("mother2", 0))
-
-                        particles_out.append(rec)
+                    particles_out = _particle_records(
+                        ev["particles"], self.finals_only, self.full_history
+                    )
 
                     row = {
                         "schema": SCHEMA_VERSION,

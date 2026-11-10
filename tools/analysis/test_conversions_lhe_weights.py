@@ -4,8 +4,9 @@
 # HEPTAPOD is licensed under the GNU GPL v3 or later, see LICENSE for details.
 # Please respect the MCnet Guidelines, see GUIDELINES for details.
 
-LHEToJSONLTool keeps the event weight and scale: signed POWHEG weights and
-SCALUP used to be dropped.
+LHEToJSONLTool keeps the event weight, the scale and a consistent genealogy:
+signed POWHEG weights and SCALUP used to be dropped, and LHE's 1-based mother
+indices sat next to a 0-based particle index.
 """
 
 import json
@@ -73,3 +74,20 @@ def test_named_weights_on_request(tmp_path):
     out, rows = _convert(tmp_path, named_weights=True)
     assert out["weight_names"] == ["muR2", "muR05"]
     assert rows[1]["weights"] == [-720.0, -800.0]
+
+
+def test_mothers_are_zero_based_and_match_lhe_index(tmp_path):
+    _, rows = _convert(tmp_path, finals_only=False, full_history=True)
+    parts = rows[0]["data"]["particles"]
+    assert [p["lhe_index"] for p in parts] == [p["i"] for p in parts]
+    assert parts[0]["mother1"] == -1 and parts[0]["mother2"] == -1
+    top = parts[2]
+    assert (top["mother1"], top["mother2"]) == (0, 1)
+    assert parts[top["mother1"]]["id"] == 21
+
+
+def test_filtered_list_keeps_record_positions(tmp_path):
+    _, rows = _convert(tmp_path, finals_only=True, full_history=True)
+    (gluon,) = rows[0]["data"]["particles"]
+    assert gluon["i"] == 0 and gluon["lhe_index"] == 4
+    assert (gluon["mother1"], gluon["mother2"]) == (0, 1)

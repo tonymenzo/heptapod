@@ -629,7 +629,9 @@ any generator, including POWHEG-BOX's signed weights and `#rwgt` lines.
 - `lhe_path` (str): Path to `.lhe` file
 - `jsonl_path` (str): Output JSONL file
 - `finals_only` (bool): Keep only final-state particles (default: True)
-- `full_history` (bool): Include mother indices (default: False)
+- `full_history` (bool): Include status, 0-based `mother1`/`mother2` (-1 for
+  none) and `lhe_index`, the particle's position in the full record (default:
+  False)
 - `named_weights` (bool): Also store each event's named weights as `weights`,
   in the order of the result's `weight_names` (default: False)
 
