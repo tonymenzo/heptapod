@@ -6,6 +6,7 @@
 """
 """POWHEG-BOX-V2 tools for NLO event generation."""
 from .powheg import (
+    PowhegBoxFromInputTool,
     get_powheg_param,
     resolve_pwhg_main,
     scan_lhe,
