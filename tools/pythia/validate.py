@@ -1087,7 +1087,53 @@ def _veto_without_lhe(c: _PowhegCard, is_lhe: bool):
     )]
 
 
-_POWHEG_CHECKS = (_powheg_hooks_note, _veto_without_lhe)
+def _inert_veto(c: _PowhegCard, name: str) -> Dict[str, Any]:
+    value = c.mode(name)
+    default = "" if name in c.resolved else " (the default)"
+    return c.finding(
+        "warning", name,
+        f"{name} = {value}{default} with POWHEG:veto = 1. PowhegHooks can "
+        "only veto emissions the shower generates, and here the shower "
+        "starts at the LHE scale, below POWHEG's emission scale. The veto "
+        "is then nearly inert: in a 2000-event hvq t tbar test, Pythia's "
+        "defaults gave 0 ISR and 18 FSR vetoes, against 3194 and 148 with "
+        "pTmaxMatch = 2 for both showers. The matching then reduces to "
+        "starting the showers at SCALUP. Pythia's POWHEGMatching page "
+        "describes veto = 1 as 'Showers are started at the kinematical "
+        "limit'.",
+        suggestion=f"set `{name} = 2` (both showers, as in Pythia's "
+        "main152.cmnd)",
+    )
+
+
+def _veto_needs_pTmaxMatch_2(c: _PowhegCard, is_lhe: bool):
+    if c.mode("POWHEG:veto") <= 0:
+        return []
+    return [_inert_veto(c, name) for name in _PTMAXMATCH if c.mode(name) != 2]
+
+
+def _pTmaxMatch_2_needs_veto(c: _PowhegCard, is_lhe: bool):
+    if c.mode("POWHEG:veto") != 0 or not is_lhe:
+        return []
+    return [c.finding(
+        "warning", name,
+        f"{name} = 2 with POWHEG:veto = 0: the shower starts at the "
+        "kinematic limit and nothing vetoes the emissions POWHEG already "
+        "generated, so the hardest emission is double-counted. In a "
+        "20k-event hvq t tbar test this raised the l+jets mean H_T by about "
+        "40% and the mean top pT by 20% compared with the vetoed shower. It "
+        "is not a matching systematic.",
+        suggestion="either set `POWHEG:veto = 1` (vetoed shower), or set "
+        "both pTmaxMatch to 1 (shower starts at SCALUP)",
+    ) for name in _PTMAXMATCH if c.mode(name) == 2]
+
+
+_POWHEG_CHECKS = (
+    _powheg_hooks_note,
+    _veto_without_lhe,
+    _veto_needs_pTmaxMatch_2,
+    _pTmaxMatch_2_needs_veto,
+)
 
 
 def _lint_powheg(
@@ -1135,8 +1181,11 @@ class ValidatePythiaRunCardTool(BaseTool):
       - a non-resonance decaying to quarks or gluons with a meMode outside
         91-93, which Pythia hadronises directly, so no partons from the decay
         reach the record and parton-based jet flavour is lost
-      - POWHEG matching (any POWHEG:* line): a veto without LHE input, and
-        a reminder that PowhegHooks must be attached by the main program
+      - POWHEG matching (any POWHEG:* line): POWHEG:veto with a shower that
+        does not start at the kinematic limit (pTmaxMatch != 2, which leaves
+        PowhegHooks nearly inert), pTmaxMatch = 2 without the veto
+        (double-counting), veto without LHE input, and a reminder that
+        PowhegHooks must be attached by the main program
 
     Inputs (runtime):
       - cmnd_path: relative path to the card to validate

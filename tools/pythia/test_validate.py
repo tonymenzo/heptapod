@@ -875,6 +875,36 @@ def test_validated_powheg_card_has_only_the_hooks_note():
     assert "PythiaCPPFromRunCardTool" in note["message"]
 
 
+def test_veto_with_default_pTmaxMatch_is_flagged_on_both_showers():
+    card = "\n".join(
+        line for line in POWHEG_CARD.splitlines() if "pTmaxMatch" not in line
+    )
+    warnings = _warnings(card)
+    assert len(warnings) == 2
+    messages = " ".join(w["message"] for w in warnings)
+    assert "SpaceShower:pTmaxMatch = 0 (the default)" in messages
+    assert "TimeShower:pTmaxMatch = 1 (the default)" in messages
+    assert all(w["line"] == 0 for w in warnings)
+
+
+def test_veto_with_pTmaxMatch_1_points_at_the_line():
+    (warning,) = _warnings(_set(POWHEG_CARD, "TimeShower:pTmaxMatch", 1))
+    assert warning["line"] == 12 and "nearly inert" in warning["message"]
+
+
+def test_pTmaxMatch_2_without_the_veto_is_double_counting():
+    warnings = _warnings(_set(POWHEG_CARD, "POWHEG:veto", 0))
+    assert len(warnings) == 2
+    assert all("double-counted" in w["message"] for w in warnings)
+
+
+def test_shower_from_scalup_variation_is_clean():
+    card = _set(POWHEG_CARD, "POWHEG:veto", 0)
+    card = _set(card, "SpaceShower:pTmaxMatch", 1)
+    card = _set(card, "TimeShower:pTmaxMatch", 1)
+    assert _powheg(card) == []
+
+
 def test_veto_without_lhe_input_is_flagged():
     card = (
         "Beams:eCM = 13600.\nTop:all = on\nPOWHEG:veto = 1\n"
