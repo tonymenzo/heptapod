@@ -1,0 +1,51 @@
+! POWHEG-BOX-V2 hvq: t tbar at NLO, LHC 13.6 TeV, decays with spin correlations
+! 16 parallel seeds x 62500 events = 1,000,000 LHE events
+
+numevts 62500      ! events per seed ! set by PowhegBoxFromInputTool
+ih1 1
+ih2 1
+ebeam1 6800d0
+ebeam2 6800d0
+lhans1 303600      ! NNPDF31_nnlo_as_0118 (alpha_s from the PDF set)
+lhans2 303600
+
+qmass 172.5
+facscfact 1
+renscfact 1
+hdamp 237.875      ! 1.379 * mt (CMS CP5 choice)
+
+topdecaymode 22222 ! inclusive top decays (e, mu, tau, u, c)
+tdec/wmass 80.36   ! PDG 2026 (heptapod PDGDatabase: 80.3625)
+tdec/wwidth 2.14   ! PDG 2026 (2.137)
+tdec/bmass 4.8     ! same as Pythia 5:m0
+tdec/twidth 1.32   ! NLO SM width for mt=172.5 (PDG measured 1.42 +- 0.19)
+tdec/elbranching 0.108
+tdec/emass 0.00051
+tdec/mumass 0.1057
+tdec/taumass 1.777
+tdec/dmass 0.100
+tdec/umass 0.100
+tdec/smass 0.200
+tdec/cmass 1.5
+tdec/sin2cabibbo 0.051
+
+withnegweights 1   ! keep negative-weight events (signed weights)
+
+! integration / parallel running
+manyseeds 1 ! set by PowhegBoxFromInputTool
+parallelstage 4 ! set by PowhegBoxFromInputTool
+xgriditeration 3 ! set by PowhegBoxFromInputTool
+maxseeds 100
+use-old-grid 1
+use-old-ubound 1
+ncall1 50000
+itmx1 1
+ncall2 100000
+itmx2 1
+foldcsi 1
+foldy 1
+foldphi 1
+nubound 50000
+iymax 1
+ixmax 1
+xupbound 2
