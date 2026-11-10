@@ -222,6 +222,22 @@ def refuse_unvetoed_powheg(pythia: Any) -> None:
         )
 
 
+def _report_powheg_hooks(source, accepted, result, warnings) -> None:
+    """Copy the C++ driver's PowhegHooks veto counts into the result, and
+    warn when an attached hook vetoed nothing (an inert matching setup)."""
+    hooks = (getattr(source, "end", None) or {}).get("powheg_hooks")
+    if not hooks:
+        return
+    result["powheg_hooks"] = hooks
+    if accepted and not hooks.get("events_with_veto"):
+        warnings.append(
+            "PowhegHooks was attached but vetoed no emission in "
+            f"{accepted} events: check that the shower starts at the "
+            "kinematic limit (SpaceShower/TimeShower:pTmaxMatch = 2) and "
+            "that POWHEG:nFinal matches the Born process."
+        )
+
+
 class VertexLayoutError(RuntimeError):
     """nextBatch stored the production vertices against the wrong
     particles."""
@@ -1347,6 +1363,7 @@ class _PythiaRunCardTool(BaseTool):
                 "or raise max_output_gb deliberately."
             )
 
+        _report_powheg_hooks(source, accepted, result, run_warnings)
         if lhe_exhausted:
             result["lhe_exhausted"] = True
             run_warnings.append(

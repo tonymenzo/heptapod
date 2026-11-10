@@ -29,6 +29,7 @@
 // arguments, 3 Pythia init failed, 4 I/O error.
 
 #include "Pythia8/Pythia.h"
+#include "Pythia8Plugins/PowhegHooks.h"
 
 #include <cmath>
 #include <csignal>
@@ -211,6 +212,40 @@ string infoJSON(const Info& info) {
 
 //==========================================================================
 
+// POWHEG-BOX input: a card asking for vetoed showers (POWHEG:veto or
+// POWHEG:MPIveto > 0) gets the PowhegHooks user hook. Without it the
+// pTmaxMatch = 2 such cards set runs an unvetoed power shower.
+
+shared_ptr<PowhegHooks> attachPowhegHooks(Pythia& pythia) {
+  auto modeOn = [&](const string& key) {
+    return pythia.settings.isMode(key) && pythia.settings.mode(key) > 0; };
+  if (!modeOn("POWHEG:veto") && !modeOn("POWHEG:MPIveto")) return nullptr;
+  auto hooks = make_shared<PowhegHooks>();
+  pythia.addUserHooksPtr(hooks);
+  return hooks;
+}
+
+// PowhegHooks resets its veto counters for every event (in doVetoMPIStep),
+// so they are summed here after each event.
+
+struct VetoTally {
+  unsigned long isr = 0, fsr = 0, events = 0;
+  void add(PowhegHooks& hooks) {
+    const unsigned long nIsr = hooks.getNISRveto();
+    const unsigned long nFsr = hooks.getNFSRveto();
+    isr += nIsr;
+    fsr += nFsr;
+    if (nIsr + nFsr > 0) ++events;
+  }
+  void write(ostream& os) const {
+    os << ",\"powheg_hooks\":{\"attached\":true,\"isr_vetoes\":" << isr
+       << ",\"fsr_vetoes\":" << fsr << ",\"events_with_veto\":" << events
+       << "}";
+  }
+};
+
+//==========================================================================
+
 } // end anonymous namespace
 
 //==========================================================================
@@ -275,7 +310,10 @@ int main(int argc, char* argv[]) {
   pythia.readString("Next:numberShowInfo = 0");
   pythia.readString("Next:numberShowProcess = 0");
   pythia.readString("Next:numberShowEvent = 0");
-  const bool initOK = pythia.readFile(card) && pythia.init();
+  const bool readOK = pythia.readFile(card);
+  const shared_ptr<PowhegHooks> powhegHooks
+    = readOK ? attachPowhegHooks(pythia) : nullptr;
+  const bool initOK = readOK && pythia.init();
   if (!initOK) {
     // Print:quiet hides the errors as they happen; stat() lists them.
     pythia.stat();
@@ -297,6 +335,7 @@ int main(int argc, char* argv[]) {
   int nFailed = 0;
   int nConsecutive = 0;
   bool lheExhausted = false;
+  VetoTally vetoes;
   bool namesSent = false;
   string line;
   line.reserve(1 << 16);
@@ -312,6 +351,7 @@ int main(int argc, char* argv[]) {
       continue;
     }
     nConsecutive = 0;
+    if (powhegHooks) vetoes.add(*powhegHooks);
 
     // Weight names exist once an event has been generated.
     if (!namesSent) {
@@ -359,7 +399,9 @@ int main(int argc, char* argv[]) {
        << "{\"end\":{\"init_ok\":true,\"accepted\":" << nAccepted
        << ",\"failed\":" << nFailed
        << ",\"lhe_exhausted\":" << boolStr(lheExhausted)
-       << ",\"stopped\":" << boolStr(stopRequested != 0) << "}}\n"
+       << ",\"stopped\":" << boolStr(stopRequested != 0);
+  if (powhegHooks) vetoes.write(data);
+  data << "}}\n"
        << std::flush;
   return data ? 0 : 4;
 

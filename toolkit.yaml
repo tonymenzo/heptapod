@@ -1196,7 +1196,8 @@ tools:
     description: Generate hadron-level events with Pythia 8 from a .cmnd run
       card, through a C++ driver compiled against the Pythia 8 install named
       by pythia_path; same inputs and dataset as PythiaFromRunCardTool, for
-      any Pythia version and build.
+      any Pythia version and build. Attaches PowhegHooks for POWHEG:veto
+      cards.
     bundle: pythia_cpp
   - module: tools.pythia.search
     name: PythiaSettingsSearchTool

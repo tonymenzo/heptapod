@@ -309,6 +309,13 @@ every histogram must use each event's `weight`. `backend` and the manifest's
 `inputs.generator` record what ran Pythia: `pythia8mc` or `pythia8` for the
 Python interface, `cpp` with the install's prefix and version for the driver.
 
+**POWHEG LHE files.** A card with `POWHEG:veto = 1` needs Pythia's
+`PowhegHooks` attached. The C++ driver attaches it and reports its veto counts
+as `powheg_hooks`. The Python tool cannot attach it, so it refuses the card
+instead of running an unvetoed power shower. Before showering, run
+`InspectLHETool` with `pythia_card` to check that the masses agree, and
+`ValidatePythiaRunCardTool` to check the matching settings.
+
 ---
 
 #### ValidatePythiaRunCardTool

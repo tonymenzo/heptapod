@@ -82,3 +82,35 @@ def test_python_source_runs_a_card_without_the_veto(tmp_path):
         pytest.fail("a card without POWHEG:veto must not be refused")
     except Exception:
         pass  # the fake has no beam info; only the guard is tested
+
+
+class _DriverSource:
+    def __init__(self, end):
+        self.end = end
+
+
+def _hooks(n_vetoed):
+    return {"attached": True, "isr_vetoes": 2 * n_vetoed, "fsr_vetoes": 0,
+            "events_with_veto": n_vetoed}
+
+
+def test_driver_veto_counts_are_reported():
+    result, warnings = {}, []
+    source = _DriverSource({"powheg_hooks": _hooks(7)})
+    generate._report_powheg_hooks(source, 10, result, warnings)
+    assert result["powheg_hooks"]["events_with_veto"] == 7 and warnings == []
+
+
+def test_an_inert_hook_is_warned_about():
+    result, warnings = {}, []
+    source = _DriverSource({"powheg_hooks": _hooks(0)})
+    generate._report_powheg_hooks(source, 10, result, warnings)
+    (warning,) = warnings
+    assert "vetoed no emission in 10 events" in warning
+
+
+def test_no_hook_no_report():
+    result, warnings = {}, []
+    generate._report_powheg_hooks(_DriverSource({}), 10, result, warnings)
+    generate._report_powheg_hooks(object(), 10, result, warnings)
+    assert result == {} and warnings == []
