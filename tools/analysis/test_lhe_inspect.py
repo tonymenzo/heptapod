@@ -278,3 +278,68 @@ def test_paths_must_stay_inside_base_directory(tmp_path):
 def test_schema_requires_only_the_paths():
     schema = lhe_inspect.InspectLHETool.get_input_schema()
     assert schema["required"] == ["lhe_paths"]
+
+
+# ---------------------------------------------------------------------- #
+# Cross-check against the Pythia card
+# ---------------------------------------------------------------------- #
+
+@pytest.fixture
+def no_pythia(monkeypatch):
+    monkeypatch.setattr(lhe_inspect, "pythia_defaults", lambda ids: (None, {}))
+
+
+@pytest.fixture
+def pythia_173(monkeypatch):
+    monkeypatch.setattr(
+        lhe_inspect, "pythia_defaults",
+        lambda ids: ("fake 8.316", {6: {"m0": 173.0, "width": 1.4},
+                                    24: {"m0": 80.385, "width": 2.085}}),
+    )
+
+
+MASSES = "6:m0 = 172.5\n6:mWidth = 1.32\n24:m0 = 80.36\n24:mWidth = 2.14\n"
+
+
+def test_default_top_mass_mismatch_is_a_warning(tmp_path, pythia_173):
+    _write(tmp_path / "a.lhe", n=400)
+    (tmp_path / "shower.cmnd").write_text("POWHEG:veto = 1\n")
+    r = _inspect(tmp_path, lhe_paths=["a.lhe"], pythia_card="shower.cmnd")
+    (warning,) = [f for f in r["findings"] if f["severity"] == "warning"]
+    assert "t (id 6)" in warning["message"] and "173" in warning["message"]
+    assert "6:m0 = 172.5" in warning["suggestion"]  # the generator's value
+    top = next(x for x in r["pythia_card_check"] if x["id"] == 6)
+    assert top["pythia_m0_from"].startswith("default")
+
+
+def test_card_values_and_includes_are_used(tmp_path, pythia_173):
+    _write(tmp_path / "a.lhe", n=400)
+    (tmp_path / "masses.cmnd").write_text(MASSES)
+    (tmp_path / "shower.cmnd").write_text(
+        "POWHEG:veto = 1\ninclude = masses.cmnd\n"
+    )
+    r = _inspect(tmp_path, lhe_paths=["a.lhe"], pythia_card="shower.cmnd")
+    assert [f for f in r["findings"] if f["severity"] == "warning"] == []
+    assert all(row["pythia_m0_from"] == "card" for row in r["pythia_card_check"])
+
+
+def test_width_mismatch_is_a_note(tmp_path, no_pythia):
+    _write(tmp_path / "a.lhe", n=400, gamma_t=4.0)
+    (tmp_path / "c.cmnd").write_text(MASSES)
+    r = _inspect(tmp_path, lhe_paths=["a.lhe"], pythia_card="c.cmnd")
+    notes = [f for f in r["findings"] if "interquartile" in f["message"]]
+    assert len(notes) == 1 and "t (id 6)" in notes[0]["message"]
+
+
+def test_without_pythia_the_default_is_reported_unknown(tmp_path, no_pythia):
+    _write(tmp_path / "a.lhe", n=50)
+    (tmp_path / "c.cmnd").write_text("POWHEG:veto = 1\n")
+    r = _inspect(tmp_path, lhe_paths=["a.lhe"], pythia_card="c.cmnd")
+    top = next(x for x in r["pythia_card_check"] if x["id"] == 6)
+    assert top["pythia_m0"] is None and "unknown" in top["pythia_m0_from"]
+
+
+def test_missing_card_is_refused(tmp_path):
+    _write(tmp_path / "a.lhe", n=5)
+    out = _inspect(tmp_path, lhe_paths=["a.lhe"], pythia_card="nope.cmnd")
+    assert isinstance(out, str) and "File Not Found" in out

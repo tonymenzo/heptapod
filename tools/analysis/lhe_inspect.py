@@ -20,7 +20,7 @@ import os
 import re
 from array import array
 from collections import Counter
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, Iterable, List, Optional, Tuple
 
 from orchestral.tools.base.field_utils import RuntimeField, StateField
 from orchestral.tools.base.tool import BaseTool
@@ -489,6 +489,160 @@ def summarize_final_state(acc: LHEAccumulator) -> Dict[str, Any]:
 
 
 # ====================================================================== #
+# ===================== Pythia card cross-check ======================== #
+# ====================================================================== #
+
+def card_particle_values(text: str, card_dir: Optional[str]) -> Dict[int, Dict[str, float]]:
+    """m0 and mWidth set in a Pythia card (includes followed), by |id|."""
+    from tools.pythia.card import read_statements
+
+    statements, _ = read_statements(text, card_dir=card_dir)
+    out: Dict[int, Dict[str, float]] = {}
+    for s in statements:
+        if s.kind != "particle":
+            continue
+        pid, _, prop = s.key.partition(":")
+        if prop not in ("m0", "mwidth") or not pid.lstrip("-").isdigit():
+            continue
+        try:
+            value = float(s.value)
+        except ValueError:
+            continue
+        out.setdefault(abs(int(pid)), {})["m0" if prop == "m0" else "width"] = value
+    return out
+
+
+def pythia_defaults(ids: Iterable[int]) -> Tuple[Optional[str], Dict[int, Dict[str, float]]]:
+    """Pythia's own m0 and mWidth for ids, from the installed Python
+    interface (pythia8mc, else pythia8). (None, {}) when neither imports."""
+    for module in ("pythia8mc", "pythia8"):
+        try:
+            mod = __import__(module)
+            pythia = mod.Pythia("", False)
+        except Exception:
+            continue
+        pd = pythia.particleData
+        version = None
+        try:
+            version = f"{pythia.settings.parm('Pythia:versionNumber'):.3f}"
+        except Exception:
+            pass
+        return f"{module} {version}" if version else module, {
+            pid: {"m0": pd.m0(pid), "width": pd.mWidth(pid)}
+            for pid in ids if pd.isParticle(pid)
+        }
+    return None, {}
+
+
+def _pythia_value(row, prop, pid, card, defaults, source) -> None:
+    """row's pythia_<prop> and where it comes from: card, default, unknown."""
+    if prop in card.get(pid, {}):
+        value, origin = card[pid][prop], "card"
+    elif prop in defaults.get(pid, {}):
+        value, origin = defaults[pid][prop], f"default ({source})"
+    else:
+        value, origin = None, ("not set in the card; Pythia's default "
+                               "unknown (no Pythia Python interface)")
+    row[f"pythia_{prop}"] = value
+    row[f"pythia_{prop}_from"] = origin
+
+
+def _card_row(res, gen_masses, card, defaults, source) -> Dict[str, Any]:
+    pid = res["id"]
+    row: Dict[str, Any] = {
+        "id": pid, "name": res["name"], "count": res["count"],
+        "lhe_mass_median": res["mass_median"],
+        "lhe_width_from_iqr": res["width_from_iqr"],
+    }
+    if pid in gen_masses:
+        row["generator_input"] = gen_masses[pid]
+    for prop in ("m0", "width"):
+        _pythia_value(row, prop, pid, card, defaults, source)
+    return row
+
+
+def _mass_tolerance(res, m0: float, width: Optional[float]) -> float:
+    if res["fixed_mass"]:
+        return max(1e-4 * abs(m0), 1e-3)
+    gamma = width if width else res["width_from_iqr"]
+    # Standard error of a Breit-Wigner median is pi*Gamma/(4 sqrt(n)).
+    n = res["count"]
+    return max(0.15 * gamma, 3 * math.pi * gamma / (4 * math.sqrt(n)), 0.01)
+
+
+def _mass_finding(row, median: float, m0: float) -> Dict[str, str]:
+    generator_m0 = row.get("generator_input", {}).get("m0", round(median, 3))
+    return _finding(
+        "warning", f"{row['name']} (id {row['id']}): the LHE events were "
+        f"generated around m = {median:.3f} GeV, but Pythia's m0 is "
+        f"{m0:g} GeV ({row['pythia_m0_from']}). Pythia does not complain; "
+        "the two programs then describe different particles, and Pythia "
+        "uses its own m0 and mWidth for any decay it performs itself.",
+        f"set `{row['id']}:m0 = {generator_m0}` (and mWidth) in the Pythia "
+        "card to the generator's values")
+
+
+def _width_finding(row, res, width) -> Optional[Dict[str, str]]:
+    iqr = res["width_from_iqr"]
+    if not (width and iqr) or res["fixed_mass"] or res["count"] < 200:
+        return None
+    row["width_ratio"] = ratio = iqr / width
+    if 0.7 <= ratio <= 1.4:
+        return None
+    return _finding(
+        "note", f"{row['name']} (id {row['id']}): the LHE line shape has an "
+        f"interquartile range of {iqr:.3g} GeV, against Pythia's mWidth = "
+        f"{width:g} GeV ({row['pythia_width_from']}). For a Breit-Wigner the "
+        "two are equal; cuts or phase-space limits can also distort the "
+        "line shape.", f"check `{row['id']}:mWidth` against the "
+        "generator's width")
+
+
+def _compare(row: Dict[str, Any], res: Dict[str, Any]) -> List[Dict[str, str]]:
+    """Findings for one resonance; adds mass_delta/tolerance to row."""
+    m0, width = row.get("pythia_m0"), row.get("pythia_width")
+    if m0 is None or res["count"] < 20:
+        return []
+    out = []
+    row["mass_delta"] = delta = res["mass_median"] - m0
+    row["mass_tolerance"] = tol = _mass_tolerance(res, m0, width)
+    if abs(delta) > tol:
+        out.append(_mass_finding(row, res["mass_median"], m0))
+    note = _width_finding(row, res, width)
+    if note:
+        out.append(note)
+    return out
+
+
+def _card_values(card, findings) -> Optional[Dict[int, Dict[str, float]]]:
+    try:
+        return card_particle_values(*card)
+    except Exception as exc:
+        findings.append(_finding("note", f"could not read pythia_card: {exc}",
+                                 "validate it with ValidatePythiaRunCardTool"))
+        return None
+
+
+def card_check(resonances, generator, card, findings):
+    """Per resonance: the LHE line shape against the m0 and mWidth Pythia
+    will use (card, else Pythia's default). card is (text, directory)."""
+    if card is None or not resonances:
+        return None
+    values = _card_values(card, findings)
+    if values is None:
+        return None
+    unset = [r["id"] for r in resonances
+             if not {"m0", "width"} <= set(values.get(r["id"], {}))]
+    source, defaults = pythia_defaults(unset)
+    rows = []
+    for res in resonances:
+        row = _card_row(res, generator.get("masses", {}), values, defaults, source)
+        findings.extend(_compare(row, res))
+        rows.append(row)
+    return rows
+
+
+# ====================================================================== #
 # ============================== Tool ================================== #
 # ====================================================================== #
 
@@ -521,21 +675,32 @@ class InspectLHETool(BaseTool):
       - final state: particles per event, charged-lepton (e, mu) multiplicity,
         and the most common final-state ids
       - findings: truncated files, events whose particle count does not match
-        NUP, and inconsistent <init> blocks across files
+        NUP, inconsistent <init> blocks across files, and resonance masses or
+        widths that disagree with the Pythia card
 
     Inputs (runtime):
       - lhe_paths: files or glob patterns, relative to base_directory
+      - pythia_card: optional .cmnd card that will shower these events. Each
+        resonance's median mass is compared with the card's `ID:m0`, or with
+        Pythia's default when the card does not set it, since a mismatch
+        (Pythia's default mt = 173.0 against a 172.5 GeV POWHEG run) is
+        silent. Widths are compared with `ID:mWidth`.
       - max_events: stop after this many events in total (0 = all)
 
     Output (JSON): {"status": "ok", "schema": "lhe-inspect-1.0", "files",
     "generator", "init", "weights", "scale", "resonances", "final_state",
-    "findings"}. Each finding has a severity (warning or note), a message
-    and a suggestion.
+    "pythia_card_check", "findings"}. Each finding has a severity (warning or
+    note), a message and a suggestion.
     """
 
     lhe_paths: List[str] = RuntimeField(
         description="LHE files (.lhe or .lhe.gz) or glob patterns, relative "
         "to base_directory, e.g. ['runs/powheg/pwgevents-*.lhe']"
+    )
+    pythia_card: str = RuntimeField(
+        default="",
+        description="Optional Pythia .cmnd card to cross-check the resonance "
+        "masses and widths against",
     )
     max_events: int = RuntimeField(
         default=0, description="Stop after this many events in total (0 = all)"
@@ -600,8 +765,24 @@ class InspectLHETool(BaseTool):
             per_file.append(info)
         return acc, per_file, None
 
+    def _read_card(self):
+        """((text, directory) or None, error text or None)."""
+        if not self.pythia_card:
+            return None, None
+        path = self._safe_path(self.pythia_card)
+        if path is None or not os.path.isfile(path):
+            return None, self.format_error(
+                error="File Not Found",
+                reason="pythia_card does not exist inside base_directory",
+                context=self.pythia_card,
+            )
+        with open(path, encoding="utf-8") as fp:
+            return (fp.read(), os.path.dirname(path)), None
+
     def _inputs(self) -> Dict[str, Any]:
-        return {"lhe_paths": list(self.lhe_paths), "max_events": self.max_events}
+        return {"lhe_paths": list(self.lhe_paths),
+                "pythia_card": self.pythia_card or None,
+                "max_events": self.max_events}
 
     @staticmethod
     def _file_row(f: Dict[str, Any]) -> Dict[str, Any]:
@@ -614,9 +795,12 @@ class InspectLHETool(BaseTool):
             "complete": f["complete"],
         }
 
-    def _report(self, acc, per_file) -> Dict[str, Any]:
+    def _report(self, acc, per_file, card) -> Dict[str, Any]:
         first = per_file[0]
-        init = first["init"]
+        init, generator = first["init"], parse_generator(first["header"])
+        resonances = summarize_resonances(acc)
+        findings = _file_findings(per_file) + _weight_findings(acc, init)
+        check = card_check(resonances, generator, card, findings)
         return {
             "status": "ok",
             "schema": SCHEMA_VERSION,
@@ -624,13 +808,14 @@ class InspectLHETool(BaseTool):
             "created_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
             "inputs": self._inputs(),
             "files": [self._file_row(f) for f in per_file],
-            "generator": parse_generator(first["header"]),
+            "generator": generator,
             "init": init,
             "weights": summarize_weights(acc, per_file, init),
             "scale": _quantiles(acc.scales),
-            "resonances": summarize_resonances(acc),
+            "resonances": resonances,
             "final_state": summarize_final_state(acc),
-            "findings": _file_findings(per_file) + _weight_findings(acc, init),
+            "pythia_card_check": check,
+            "findings": findings,
         }
 
     def _run(self) -> str:
@@ -645,6 +830,9 @@ class InspectLHETool(BaseTool):
                 reason=problem,
                 suggestion="Give LHE paths (or globs) inside base_directory",
             )
+        card, error = self._read_card()
+        if error:
+            return error
         acc, per_file, error = self._scan(files)
         if error:
             return error
@@ -653,5 +841,5 @@ class InspectLHETool(BaseTool):
                 error="No Events", reason="no <event> blocks were found",
                 context=", ".join(f["path"] for f in per_file),
             )
-        report = self._report(acc, per_file)
+        report = self._report(acc, per_file, card)
         return json.dumps(report, separators=(",", ":"), ensure_ascii=False)
