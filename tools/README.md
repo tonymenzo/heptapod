@@ -57,7 +57,7 @@ The choice of JSONL over traditional HEP formats reflects the integration of AI-
 
 While JSONL is the internal working format, HEPTAPOD provides conversion tools for standard HEP formats:
 
-- **LHEToJSONLTool**: Import Les Houches Event files from MadGraph/other generators
+- **LHEToJSONLTool**: Import Les Houches Event files from MadGraph, POWHEG-BOX or any other generator
 - **InspectLHETool**: Summarise LHE files in place (weights, scales, resonance masses, generator card) before showering them
 - **EventJSONLToNumpyTool**: Export to zero-padded NumPy arrays for ML pipelines
 - **JetsJSONLToNumpyTool**: Convert jet collections to vectorized arrays
@@ -622,13 +622,18 @@ RivetMergeTool(base_directory="./workspace").execute(
 
 #### LHEToJSONLTool
 
-**Purpose**: Convert Les Houches Event (LHE) files to JSONL format
+**Purpose**: Convert Les Houches Event (LHE) files to JSONL format. Works for
+any generator, including POWHEG-BOX's signed weights and `#rwgt` lines.
 
 **Input Parameters:**
 - `lhe_path` (str): Path to `.lhe` file
-- `output_dir` (str): Output directory
+- `jsonl_path` (str): Output JSONL file
 - `finals_only` (bool): Keep only final-state particles (default: True)
 - `full_history` (bool): Include mother indices (default: False)
+
+Every row carries the event's `weight` (XWGTUP, signed), `scale` (SCALUP),
+`aqed`, `aqcd` and `process_id`. The result reports the `<init>` cross section
+(`xsec_pb`), `idwtup`, the sum of weights and the number of negative weights.
 
 **Example:**
 ```python
@@ -637,7 +642,7 @@ from utils.data_conversion_tools import LHEToJSONLTool
 tool = LHEToJSONLTool(base_directory="./workspace")
 result = tool.run(
     lhe_path="mg5_output/events.lhe",
-    output_dir="converted",
+    jsonl_path="converted/events.jsonl",
     finals_only=True
 )
 ```

@@ -50,7 +50,8 @@ def read_init(path: str) -> Dict[str, Any]:
 
 
 def iter_events(path: str) -> Iterator[Dict[str, Any]]:
-    """Events as ``{"weight", "proc_id", "particles": [...]}``.
+    """Events as ``{"weight", "proc_id", "scale", "aqed", "aqcd",
+    "particles": [...]}``: XWGTUP, IDPRUP, SCALUP, AQEDUP and AQCDUP.
 
     Particles are dicts with id, status, mother1 and mother2 (1-based, 0 for
     none), px, py, pz, e and m.
@@ -60,6 +61,9 @@ def iter_events(path: str) -> Iterator[Dict[str, Any]]:
         yield {
             "weight": float(info.weight),
             "proc_id": int(info.pid),
+            "scale": float(info.scale),
+            "aqed": float(info.aqed),
+            "aqcd": float(info.aqcd),
             "particles": [
                 {
                     "id": int(p.id),

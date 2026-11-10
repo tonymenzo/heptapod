@@ -5,7 +5,7 @@
 # Please respect the MCnet Guidelines, see GUIDELINES for details.
 """
 import json, os
-from typing import Optional
+from typing import Any, Dict, Optional
 
 from orchestral.tools.base.tool import BaseTool
 from orchestral.tools.base.field_utils import RuntimeField, StateField
@@ -162,14 +162,62 @@ class EventJSONLToNumpyTool(BaseTool):
 # ======================== LHE \to JSONL tool ========================== #
 # ====================================================================== #
 
+def _read_lhe_init(path: str) -> Optional[Dict[str, Any]]:
+    """The <init> cross section (summed over processes) and weighting
+    strategy (IDWTUP) of an LHE file, or None when it cannot be read."""
+    try:
+        from tools.events.lhe import read_init
+
+        init = read_init(path)
+    except Exception:
+        return None
+    return {
+        "xsec_pb": sum(p["xsec_pb"] for p in init["processes"]),
+        "idwtup": init["weighting_strategy"],
+    }
+
+
+class _WeightTally:
+    """Per-event weight fields for the JSONL rows, and their totals."""
+
+    def __init__(self) -> None:
+        self.sum_w = 0.0
+        self.n_neg = 0
+
+    def event_fields(self, ev: Dict[str, Any]) -> Dict[str, Any]:
+        weight = float(ev["weight"])
+        self.sum_w += weight
+        self.n_neg += weight < 0
+        return {
+            "weight": weight,
+            "scale": float(ev["scale"]),
+            "aqed": float(ev["aqed"]),
+            "aqcd": float(ev["aqcd"]),
+            "process_id": int(ev["proc_id"]),
+        }
+
+    def result_fields(self, init: Optional[Dict[str, Any]]) -> Dict[str, Any]:
+        return {
+            "xsec_pb": init["xsec_pb"] if init else None,
+            "idwtup": init["idwtup"] if init else None,
+            "sum_weights": self.sum_w,
+            "n_negative_weights": int(self.n_neg),
+        }
+
+
 class LHEToJSONLTool(BaseTool):
     """
-    Convert a MadGraph LHE file into the JSONL (evtjsonl-1.0) schema.
+    Convert a Les Houches event file (MadGraph, POWHEG-BOX, ...) into the
+    JSONL (evtjsonl-1.0) schema.
 
-    Reads the file with pylhe, through tools.events.lhe.
+    Reads the file with pylhe, through tools.events.lhe. Each row carries the
+    event's own weight (XWGTUP) and scale (SCALUP): POWHEG and NLO MadGraph
+    events have signed weights, and every histogram made from them must use
+    the weight. To summarize files without converting them, use
+    SummarizeLHETool or, for NLO/POWHEG samples, InspectLHETool.
 
     Input (runtime):
-      - lhe_path: relative or absolute path to unweighted_events.lhe (.gz ok)
+      - lhe_path: relative or absolute path to the LHE file (.gz ok)
                   If absolute, it must still live under base_directory or we refuse.
       - jsonl_path: output path for events.jsonl (relative to base_directory)
       - finals_only: keep only status==1 particles (default True)
@@ -180,17 +228,25 @@ class LHEToJSONLTool(BaseTool):
       {
         "status": "ok",
         "events_jsonl": "<relative path>",
-        "n_events": <int>
+        "n_events": <int>,
+        "xsec_pb": <float>,   # the <init> cross section (sum over processes)
+        "idwtup": <int>,
+        "sum_weights": <float>,
+        "n_negative_weights": <int>
       }
 
     Schema per line:
       {
         "schema": "evtjsonl-1.0",
         "event_id": <int>,
+        "weight": <float>,        # XWGTUP
+        "scale": <float>,         # SCALUP (POWHEG: hardness of its emission)
+        "aqed": <float>, "aqcd": <float>,
+        "process_id": <int>,      # IDPRUP
         "finals_only": <bool>,
         "full_history": <bool>,
         "data": {
-          "n": <int>,
+          "n_particles": <int>,
           "particles": [
              {
                "i": <int>,         # index within this filtered final-state list
@@ -291,6 +347,9 @@ class LHEToJSONLTool(BaseTool):
         # Read events through the reader shared with SummarizeLHETool, which uses the
         # interface pylhe 1.x and 2.x have in common.
         from tools.events.lhe import iter_events
+
+        # The <init> block (cross section, weighting strategy).
+        init = _read_lhe_init(src_lhe_abs)
         try:
             events_iter = iter_events(src_lhe_abs)
         except Exception as e:
@@ -313,6 +372,7 @@ class LHEToJSONLTool(BaseTool):
 
         # Stream convert -> JSONL.
         n_written = 0
+        tally = _WeightTally()
         try:
             with open(dst_jsonl_abs, "w", encoding="utf-8") as outfp:
                 for ev_id, ev in enumerate(tqdm(events_iter, desc="Converting LHE to JSONL", unit="evt", **TQDM_CONFIG)):
@@ -351,6 +411,7 @@ class LHEToJSONLTool(BaseTool):
                     row = {
                         "schema": SCHEMA_VERSION,
                         "event_id": ev_id,
+                        **tally.event_fields(ev),
                         "finals_only": bool(self.finals_only),
                         "full_history": bool(self.full_history),
                         "data": {
@@ -375,6 +436,7 @@ class LHEToJSONLTool(BaseTool):
             "status": "ok",
             "events_jsonl": os.path.relpath(dst_jsonl_abs, self.base_directory),
             "n_events": int(n_written),
+            **tally.result_fields(init),
         }
         return json.dumps(result, separators=(",", ":"), ensure_ascii=False)
 

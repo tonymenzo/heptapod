@@ -433,8 +433,9 @@ tools:
     bundle: [analysis, event_gen]
   - module: tools.analysis.conversions
     name: LHEToJSONLTool
-    description: Convert a MadGraph LHE file into the JSONL (evtjsonl-1.0)
-      schema.
+    description: Convert an LHE file (MadGraph, POWHEG-BOX, any generator)
+      into the JSONL (evtjsonl-1.0) schema, keeping each event's signed
+      weight and scale.
     bundle: [analysis, event_gen]
   - module: tools.analysis.kinematics
     name: ApplyCutsTool
