@@ -630,6 +630,8 @@ any generator, including POWHEG-BOX's signed weights and `#rwgt` lines.
 - `jsonl_path` (str): Output JSONL file
 - `finals_only` (bool): Keep only final-state particles (default: True)
 - `full_history` (bool): Include mother indices (default: False)
+- `named_weights` (bool): Also store each event's named weights as `weights`,
+  in the order of the result's `weight_names` (default: False)
 
 Every row carries the event's `weight` (XWGTUP, signed), `scale` (SCALUP),
 `aqed`, `aqcd` and `process_id`. The result reports the `<init>` cross section

@@ -435,7 +435,7 @@ tools:
     name: LHEToJSONLTool
     description: Convert an LHE file (MadGraph, POWHEG-BOX, any generator)
       into the JSONL (evtjsonl-1.0) schema, keeping each event's signed
-      weight and scale.
+      weight, scale and, on request, its named weights.
     bundle: [analysis, event_gen]
   - module: tools.analysis.kinematics
     name: ApplyCutsTool

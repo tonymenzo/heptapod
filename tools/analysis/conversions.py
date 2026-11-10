@@ -183,26 +183,35 @@ class _WeightTally:
     def __init__(self) -> None:
         self.sum_w = 0.0
         self.n_neg = 0
+        self.names = None  # named-weight ids, from the first event with any
 
-    def event_fields(self, ev: Dict[str, Any]) -> Dict[str, Any]:
+    def event_fields(self, ev: Dict[str, Any], named: bool = False) -> Dict[str, Any]:
         weight = float(ev["weight"])
         self.sum_w += weight
         self.n_neg += weight < 0
-        return {
+        out = {
             "weight": weight,
             "scale": float(ev["scale"]),
             "aqed": float(ev["aqed"]),
             "aqcd": float(ev["aqcd"]),
             "process_id": int(ev["proc_id"]),
         }
+        if named and ev["weights"]:
+            if self.names is None:
+                self.names = list(ev["weights"])
+            out["weights"] = list(ev["weights"].values())
+        return out
 
     def result_fields(self, init: Optional[Dict[str, Any]]) -> Dict[str, Any]:
-        return {
+        out = {
             "xsec_pb": init["xsec_pb"] if init else None,
             "idwtup": init["idwtup"] if init else None,
             "sum_weights": self.sum_w,
             "n_negative_weights": int(self.n_neg),
         }
+        if self.names is not None:
+            out["weight_names"] = self.names
+        return out
 
 
 class LHEToJSONLTool(BaseTool):
@@ -222,6 +231,8 @@ class LHEToJSONLTool(BaseTool):
       - jsonl_path: output path for events.jsonl (relative to base_directory)
       - finals_only: keep only status==1 particles (default True)
       - full_history: include mother indices and status (default False)
+      - named_weights: also write the event's named weights (<rwgt>/<wgt>,
+        e.g. scale and PDF variations) as "weights" (default False)
 
     Output:
       JSON string:
@@ -232,7 +243,8 @@ class LHEToJSONLTool(BaseTool):
         "xsec_pb": <float>,   # the <init> cross section (sum over processes)
         "idwtup": <int>,
         "sum_weights": <float>,
-        "n_negative_weights": <int>
+        "n_negative_weights": <int>,
+        "weight_names": [...] # only with named_weights
       }
 
     Schema per line:
@@ -243,6 +255,7 @@ class LHEToJSONLTool(BaseTool):
         "scale": <float>,         # SCALUP (POWHEG: hardness of its emission)
         "aqed": <float>, "aqcd": <float>,
         "process_id": <int>,      # IDPRUP
+        "weights": [<float>],     # only with named_weights
         "finals_only": <bool>,
         "full_history": <bool>,
         "data": {
@@ -271,6 +284,7 @@ class LHEToJSONLTool(BaseTool):
     jsonl_path: str = RuntimeField(description="Relative path to write events.jsonl")
     finals_only: bool = RuntimeField(default=True, description="Keep only status==1 particles")
     full_history: bool = RuntimeField(default=False, description="Include mothers/status in output records")
+    named_weights: bool = RuntimeField(default=False, description="Also write each event's named weights (<rwgt> scale/PDF variations) as 'weights'")
 
     # ---------------------------------------------------------------------- #
 
@@ -411,7 +425,7 @@ class LHEToJSONLTool(BaseTool):
                     row = {
                         "schema": SCHEMA_VERSION,
                         "event_id": ev_id,
-                        **tally.event_fields(ev),
+                        **tally.event_fields(ev, self.named_weights),
                         "finals_only": bool(self.finals_only),
                         "full_history": bool(self.full_history),
                         "data": {

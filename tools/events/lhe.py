@@ -50,8 +50,9 @@ def read_init(path: str) -> Dict[str, Any]:
 
 
 def iter_events(path: str) -> Iterator[Dict[str, Any]]:
-    """Events as ``{"weight", "proc_id", "scale", "aqed", "aqcd",
-    "particles": [...]}``: XWGTUP, IDPRUP, SCALUP, AQEDUP and AQCDUP.
+    """Events as ``{"weight", "proc_id", "scale", "aqed", "aqcd", "weights",
+    "particles": [...]}``: XWGTUP, IDPRUP, SCALUP, AQEDUP, AQCDUP, and the
+    named weights of <rwgt> (id -> value, in file order; empty without).
 
     Particles are dicts with id, status, mother1 and mother2 (1-based, 0 for
     none), px, py, pz, e and m.
@@ -64,6 +65,10 @@ def iter_events(path: str) -> Iterator[Dict[str, Any]]:
             "scale": float(info.scale),
             "aqed": float(info.aqed),
             "aqcd": float(info.aqcd),
+            "weights": {
+                str(k): float(v)
+                for k, v in (getattr(ev, "weights", None) or {}).items()
+            },
             "particles": [
                 {
                     "id": int(p.id),

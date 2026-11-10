@@ -67,3 +67,9 @@ def test_weight_scale_and_init_are_kept(tmp_path):
     assert [r["scale"] for r in rows] == [145.0, 30.0]
     assert rows[0]["aqcd"] == 0.1155 and rows[0]["process_id"] == 322222
     assert "weights" not in rows[0]
+
+
+def test_named_weights_on_request(tmp_path):
+    out, rows = _convert(tmp_path, named_weights=True)
+    assert out["weight_names"] == ["muR2", "muR05"]
+    assert rows[1]["weights"] == [-720.0, -800.0]
