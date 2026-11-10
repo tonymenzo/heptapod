@@ -1206,7 +1206,9 @@ tools:
   - module: tools.pythia.validate
     name: ValidatePythiaRunCardTool
     description: Validate a Pythia8 .cmnd run card before generating events -
-      unknown settings, bad values, and LHE-showering requirements.
+      unknown settings, bad values, LHE-showering requirements, and POWHEG
+      matching settings that run without error but double-count or do not
+      veto.
     bundle: [event_gen, pythia, pythia_cpp]
   - module: tools.sherpa.generate
     name: SherpaFromRunCardTool

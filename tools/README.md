@@ -319,6 +319,15 @@ Pythia accepts silently (a boolean typo read as `off`, `5.5` read as `5`) are
 reported too. With `dry_run_init=True` it also initialises Pythia and reports
 settings a later line (typically a `Tune:`) silently replaced.
 
+When a card sets any `POWHEG:*` key, the matching settings are checked too:
+- `POWHEG:veto = 1` with the default `pTmaxMatch` leaves the hook almost
+  inert, because the shower starts at the hard scale. In a 2000-event hvq
+  test it vetoed 0 ISR and 18 FSR emissions, against 3194 and 148 with
+  `pTmaxMatch = 2`.
+- `pTmaxMatch = 2` without the veto double-counts the hardest emission.
+- `pThard = 1/2` and `QEDveto = 2` need `nFinal > 0`.
+- a veto with no LHE input is flagged.
+
 ```python
 from tools.pythia import ValidatePythiaRunCardTool
 

@@ -1128,11 +1128,67 @@ def _pTmaxMatch_2_needs_veto(c: _PowhegCard, is_lhe: bool):
     ) for name in _PTMAXMATCH if c.mode(name) == 2]
 
 
+def _pThard_needs_nFinal(c: _PowhegCard, is_lhe: bool):
+    pt_hard = c.mode("POWHEG:pThard")
+    if c.mode("POWHEG:veto") <= 0 or pt_hard not in (1, 2):
+        return []
+    if c.mode("POWHEG:nFinal") >= 0:
+        return []
+    return [c.finding(
+        "warning", "POWHEG:pThard",
+        f"POWHEG:pThard = {pt_hard} needs POWHEG:nFinal > 0. With "
+        f"nFinal = -1 PowhegHooks prints 'pThard == {pt_hard} not available "
+        "for nFinal == -1, reset pThard = 0.' and uses SCALUP instead, so "
+        "this variation silently becomes the nominal setting.",
+        suggestion="set POWHEG:nFinal to the Born final-state multiplicity "
+        "(2 for hvq t tbar)",
+    )]
+
+
+def _QEDveto_needs_nFinal(c: _PowhegCard, is_lhe: bool):
+    if c.mode("POWHEG:veto") <= 0 or c.mode("POWHEG:QEDveto") != 2:
+        return []
+    if c.mode("POWHEG:nFinal") >= 0:
+        return []
+    return [c.finding(
+        "warning", "POWHEG:QEDveto",
+        "POWHEG:QEDveto = 2 relies on the hook's 'is there a POWHEG "
+        "emission' flag. With nFinal = -1 the hook guesses that flag: it "
+        "takes the last final-state parton whose mother is a parton. "
+        "Pythia's partons are gluons, quarks lighter than the top and "
+        "diquarks, so the guess is right for t tbar (hvq); when the Born "
+        "final state has light partons (dijets, Z+jet) it fires in events "
+        "without an emission.",
+        suggestion="set POWHEG:nFinal to the Born final-state "
+        "multiplicity, or use QEDveto = 1",
+    )]
+
+
+def _nFinal_note(c: _PowhegCard, is_lhe: bool):
+    n_final = c.mode("POWHEG:nFinal")
+    if c.mode("POWHEG:veto") <= 0 or n_final <= 0:
+        return []
+    return [c.finding(
+        "note", "POWHEG:nFinal",
+        f"POWHEG:nFinal = {n_final}: PowhegHooks counts the trailing "
+        "final-state particles of the hard process when the event is first "
+        "built and calls exit(1) with 'wrong number of final state "
+        "particles in event' unless the count is nFinal or nFinal + 1. The "
+        "LHE resonance decays are not in the record yet at that point, so "
+        "for hvq t tbar the count is 2 even when the LHE lists the decays.",
+        suggestion="for a new process, check the count on a few events "
+        "before a long run",
+    )]
+
+
 _POWHEG_CHECKS = (
     _powheg_hooks_note,
     _veto_without_lhe,
     _veto_needs_pTmaxMatch_2,
     _pTmaxMatch_2_needs_veto,
+    _pThard_needs_nFinal,
+    _QEDveto_needs_nFinal,
+    _nFinal_note,
 )
 
 
@@ -1184,8 +1240,9 @@ class ValidatePythiaRunCardTool(BaseTool):
       - POWHEG matching (any POWHEG:* line): POWHEG:veto with a shower that
         does not start at the kinematic limit (pTmaxMatch != 2, which leaves
         PowhegHooks nearly inert), pTmaxMatch = 2 without the veto
-        (double-counting), veto without LHE input, and a reminder that
-        PowhegHooks must be attached by the main program
+        (double-counting), veto without LHE input, pThard = 1/2 or
+        QEDveto = 2 with nFinal = -1, and a reminder that PowhegHooks must
+        be attached by the main program
 
     Inputs (runtime):
       - cmnd_path: relative path to the card to validate

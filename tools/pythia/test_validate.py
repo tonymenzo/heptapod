@@ -869,10 +869,10 @@ def _set(card, key, value):
     return "\n".join(new) + "\n"
 
 
-def test_validated_powheg_card_has_only_the_hooks_note():
-    (note,) = _powheg(POWHEG_CARD)
-    assert note["severity"] == "note"
-    assert "PythiaCPPFromRunCardTool" in note["message"]
+def test_validated_powheg_card_has_only_notes():
+    found = _powheg(POWHEG_CARD)
+    assert [f["severity"] for f in found] == ["note", "note"]
+    assert any("PythiaCPPFromRunCardTool" in f["message"] for f in found)
 
 
 def test_veto_with_default_pTmaxMatch_is_flagged_on_both_showers():
@@ -903,6 +903,23 @@ def test_shower_from_scalup_variation_is_clean():
     card = _set(card, "SpaceShower:pTmaxMatch", 1)
     card = _set(card, "TimeShower:pTmaxMatch", 1)
     assert _powheg(card) == []
+
+
+def test_pThard_variation_needs_nFinal():
+    card = _set(_set(POWHEG_CARD, "POWHEG:pThard", 2), "POWHEG:nFinal", -1)
+    (warning,) = _warnings(card)
+    assert "reset pThard = 0" in warning["message"]
+    # With nFinal set, pThard = 2 is a legitimate variation.
+    assert _warnings(_set(POWHEG_CARD, "POWHEG:pThard", 2)) == []
+
+
+def test_QEDveto_2_needs_nFinal():
+    card = _set(_set(POWHEG_CARD, "POWHEG:QEDveto", 2), "POWHEG:nFinal", -1)
+    (warning,) = _warnings(card)
+    assert "QEDveto = 2" in warning["message"]
+    # Tops are not partons to Pythia: the guess fails for light partons only.
+    assert "right for t tbar" in warning["message"]
+    assert "dijets" in warning["message"]
 
 
 def test_veto_without_lhe_input_is_flagged():
