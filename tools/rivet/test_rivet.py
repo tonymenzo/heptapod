@@ -1210,6 +1210,35 @@ def test_plot_tool_unit_area(tmp_path, fake_install):
     assert "Invalid Parameter" in tool.execute(normalize="shape", **common)
 
 
+def _ratio_to(tmp_path, output_dir):
+    index = json.loads((tmp_path / output_dir / "index.json").read_text())
+    return {p["analysis"]: p["ratio_to"] for p in index["plots"]}
+
+
+@pytest.mark.skipif(not HAVE_MATPLOTLIB, reason="matplotlib not installed")
+def test_ratio_reference_auto_is_the_first_label(tmp_path, fake_install):
+    common = _two_runs(tmp_path)
+    tool = RivetPlotTool(base_directory=str(tmp_path))
+    out = _json(tool.execute(output_dir="auto", **common))
+    assert out["ratio_reference"] == "NLO"
+    # Data stays the denominator where it exists; otherwise the first label.
+    assert _ratio_to(tmp_path, "auto") == {"FAKE_2012_I1": "data",
+                                           "MC_FAKE": "NLO"}
+
+
+@pytest.mark.skipif(not HAVE_MATPLOTLIB, reason="matplotlib not installed")
+def test_ratio_reference_by_label_or_none(tmp_path, fake_install):
+    common = dict(_two_runs(tmp_path), histograms="MC_FAKE")
+    tool = RivetPlotTool(base_directory=str(tmp_path))
+    chosen = _json(tool.execute(output_dir="lo", ratio_reference="LO", **common))
+    assert chosen["ratio_reference"] == "LO" and chosen["n_plots"] == 2
+    assert _ratio_to(tmp_path, "lo") == {"MC_FAKE": "LO"}
+    off = _json(tool.execute(output_dir="off", ratio_reference="none", **common))
+    assert off["ratio_reference"] is None
+    assert _ratio_to(tmp_path, "off") == {"MC_FAKE": None}
+    assert "Invalid Parameter" in tool.execute(ratio_reference="NNLO", **common)
+
+
 def test_merge_tool_combines_runs(tmp_path, fake_install):
     (tmp_path / "a.yoda").write_text(
         "FAKEYODA events=400 analyses=FAKE_2012_I1 inputs=1\n"

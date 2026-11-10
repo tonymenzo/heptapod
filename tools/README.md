@@ -637,6 +637,23 @@ RivetPlotTool(base_directory="./workspace").execute(
     yoda_paths=["zpt/rivet.yoda"], labels=["Pythia 8.317"], output_dir="zpt/plots")
 ```
 
+Two predictions of an MC_ analysis, which has no data, can be compared too.
+`ratio_reference` picks the denominator of the ratio panel when there is no
+data:
+- `"auto"` (the default) uses the first label when two or more files are
+  given;
+- a label uses that prediction;
+- `"none"` draws no ratio panel.
+
+`normalize="area"` scales every histogram to unit area, which compares shapes
+when the cross sections differ:
+
+```python
+RivetPlotTool(base_directory="./workspace").execute(
+    yoda_paths=["nlo/rivet.yoda", "lo/rivet.yoda"], labels=["POWHEG+Py8", "Py8 LO"],
+    analyses=["MC_TTBAR"], normalize="area", output_dir="ttbar/shape")
+```
+
 #### RivetMergeTool
 
 **Purpose**: Combine the YODA outputs of independent runs (different seeds,

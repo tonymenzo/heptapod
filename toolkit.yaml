@@ -1373,7 +1373,9 @@ tools:
     name: RivetPlotTool
     description: Plot Rivet histograms against the measured data in Rivet's
       layout (data points, stepped predictions, variation bands, ratio
-      panel), with an HTML gallery.
+      panel), with an HTML gallery. Compares generators without data too -
+      unit-area shapes (normalize) and a ratio to one prediction
+      (ratio_reference).
     bundle: rivet
   - module: tools.rivet.merge
     name: RivetMergeTool
