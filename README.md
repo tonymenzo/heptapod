@@ -188,7 +188,7 @@ tb config set heptapod delphes_path /path/to/Delphes
 tb config set heptapod rivet_path /path/to/rivet
 ```
 
-**POWHEG-BOX** (`powheg`), the `POWHEG-BOX-V2` directory, with each process built (`<process>/pwhg_main`):
+**POWHEG-BOX** (`powheg`), the `POWHEG-BOX-V2` directory, with each process built (`<process>/pwhg_main`); see the [POWHEG skill](skills/powheg/SKILL.md) for the build:
 
 ```bash
 tb config set heptapod powheg_box_path /path/to/POWHEG-BOX-V2
@@ -259,7 +259,7 @@ See the [source installation guide](docs/usage.md#installing-from-source) for mo
 - **Examples:** [API setup and demo guide](examples/README.md), [symbolic calculations](examples/eda/), [diagram enumeration and NDA](examples/nda/), [leptoquark simulation](examples/sim/s1_lq_rr/), [Lagrangian extraction from a paper](examples/lagrangian_extraction/).
 - **Tools:** [tool reference](tools/README.md) and [advanced setup](docs/usage.md).
 - **Process catalogues:** [workflow and portable installation guide](docs/PROCESS_CATALOGUE.md) and [validation record](docs/PROCESS_CATALOGUE_TESTING.md).
-- **Skills:** [agent guides](skills/) for setting up external software, FeynRules model building, MadGraph workflows, Pythia run cards and main programs, Sherpa run cards, Rivet comparisons with measurements, and one-loop calculations with MaRTIn and the `oneloop` bundle, including common pitfalls and worked templates. The [skills guide](docs/usage.md#skills) explains how each harness surfaces them.
+- **Skills:** [agent guides](skills/) for setting up external software, FeynRules model building, MadGraph workflows, POWHEG-BOX NLO generation and POWHEG-matched Pythia showers, Pythia run cards and main programs, Sherpa run cards, Rivet comparisons with measurements, and one-loop calculations with MaRTIn and the `oneloop` bundle, including common pitfalls and worked templates. The [skills guide](docs/usage.md#skills) explains how each harness surfaces them.
 
 ## Contributing
 
