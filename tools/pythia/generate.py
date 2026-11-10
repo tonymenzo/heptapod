@@ -677,10 +677,17 @@ _DOC_CPP = (
       pass a smaller chunk_size, e.g. 1600 (100 per worker for 16 files);
       batch size barely changes the speed.
 
+      With rivet_analyses, each job writes job_NNN/rivet.yoda and the jobs
+      are then combined with `rivet-merge -e` (RivetMergeTool,
+      equivalent=True) into rivet_output (default data_dir/rivet.yoda): the
+      files are statistically independent samples of one process. Without
+      -e, rivet-merge treats them as different processes and sums their
+      cross sections, N times too large for N files.
+
       The result lists every job, the summed accepted/failed counts and
       PowhegHooks veto counters, the per-job cross sections, and
       data_dir/jobs.json records the same. Status "partial" means some jobs
-      failed.
+      failed; the merge then holds only the jobs that succeeded.
 """
     + _DOC_RUN
 )
@@ -1559,7 +1566,8 @@ class PythiaCPPFromRunCardTool(_PythiaRunCardTool):
         json_schema_extra={"runtime": True},
         description="Several LHE files to shower in parallel, one worker "
         "process per file (globs allowed, e.g. 'powheg/pwgevents-*.lhe'); "
-        "use instead of lhe_path",
+        "use instead of lhe_path. With rivet_analyses the per-file YODAs "
+        "are merged as equivalent runs (rivet-merge -e)",
     )
     n_jobs: int = RuntimeField(
         default=0,
@@ -1619,15 +1627,29 @@ class PythiaCPPFromRunCardTool(_PythiaRunCardTool):
                 suggestion="Pass store='full' with rivet_analyses")
         return None
 
-    def _fanout_locations(self):
-        """({"outdir", "cmnd", "files"}, None), or (None, error)."""
+    def _fanout_dirs(self):
+        """({"outdir", "cmnd", "merged"}, None), or (None, error). merged
+        is where the jobs' YODAs are combined (rivet_analyses only)."""
         outdir = self._safe_path(self.data_dir)
         cmnd = self._safe_path(self.cmnd_path)
-        if not outdir or not cmnd:
+        merged = (
+            self._safe_path(self.rivet_output) if self.rivet_output
+            else (os.path.join(outdir, "rivet.yoda") if outdir else None)
+        )
+        if not outdir or not cmnd or (self.rivet_analyses and not merged):
             return None, self.format_error(
                 error="Access Denied", reason="Path escapes base_directory",
-                context=f"data_dir={self.data_dir}, cmnd_path={self.cmnd_path}")
-        if not os.path.isfile(cmnd):
+                context=f"data_dir={self.data_dir}, "
+                f"cmnd_path={self.cmnd_path}, "
+                f"rivet_output={self.rivet_output}")
+        return {"outdir": outdir, "cmnd": cmnd, "merged": merged}, None
+
+    def _fanout_locations(self):
+        """_fanout_dirs plus "files", the expanded lhe_paths."""
+        where, problem = self._fanout_dirs()
+        if problem:
+            return None, problem
+        if not os.path.isfile(where["cmnd"]):
             return None, self.format_error(
                 error="File Not Found", reason="Run card does not exist",
                 context=f"path={self.cmnd_path}")
@@ -1640,7 +1662,8 @@ class PythiaCPPFromRunCardTool(_PythiaRunCardTool):
                       else "lhe_paths entry matches no file")
             return None, self.format_error(
                 error=error, reason=reason, context=f"entry={pattern}")
-        return {"outdir": outdir, "cmnd": cmnd, "files": files}, None
+        where["files"] = files
+        return where, None
 
     def _fanout_build(self) -> Optional[str]:
         """Build the driver once here: workers starting together would
@@ -1759,6 +1782,41 @@ class PythiaCPPFromRunCardTool(_PythiaRunCardTool):
         result["jobs_json"] = self._rel(jobs_json)
         return json.dumps(result, separators=(",", ":"), ensure_ascii=False)
 
+    def _copy_yoda(self, yodas, merged) -> Dict[str, Any]:
+        """One job: its YODA is the result; nothing to merge."""
+        import shutil
+
+        os.makedirs(os.path.dirname(merged), exist_ok=True)
+        shutil.copyfile(self._safe_path(yodas[0]), merged)
+        return {"output_yoda": self._rel(merged), "merged_from": yodas}
+
+    def _rivet_merge(self, yodas, merged, result, warnings) -> None:
+        """rivet-merge -e: the files are equivalent runs of one process."""
+        from tools.rivet.merge import RivetMergeTool
+
+        out = RivetMergeTool(
+            base_directory=self.base_directory, rivet_path=self.rivet_path,
+        ).execute(yoda_paths=yodas, output_path=self._rel(merged),
+                  equivalent=True)
+        try:
+            result["rivet"] = {**json.loads(out), "merged_from": yodas}
+        except json.JSONDecodeError:
+            result["status"] = "partial"
+            result["rivet"] = {"error": out, "merged_from": yodas}
+            warnings.append(
+                "rivet-merge failed; the per-job YODA files are intact and "
+                "RivetMergeTool can merge them (equivalent=True)")
+
+    def _merge_yodas(self, where, totals, result) -> None:
+        yodas = [j["yoda"] for j in totals.good if j.get("yoda")]
+        if len(yodas) == 1:
+            result["rivet"] = self._copy_yoda(yodas, where["merged"])
+        elif yodas:
+            self._rivet_merge(yodas, where["merged"], result, totals.warnings)
+        result["next"] = (
+            "RivetPlotTool draws the merged YODA against another sample "
+            "(normalize='area' compares shapes)")
+
     def _fanout_finish(self, where, specs, results, n_jobs) -> str:
         totals = fanout.JobTotals(bool(self.rivet_analyses))
         for spec, res in zip(specs, results):
@@ -1766,6 +1824,8 @@ class PythiaCPPFromRunCardTool(_PythiaRunCardTool):
         if not totals.good:
             return self._all_jobs_failed(totals.jobs)
         result = self._fanout_result(where, totals, n_jobs)
+        if totals.streaming:
+            self._merge_yodas(where, totals, result)
         return self._fanout_write(where, result, totals.warnings)
 
     def _rel(self, path: str) -> str:

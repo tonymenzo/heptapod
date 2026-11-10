@@ -155,7 +155,7 @@ def _go(tool, **kw):
         return out
 
 
-def test_each_file_is_a_job_with_its_own_seed(canned):
+def test_each_file_is_a_job_with_its_own_seed(canned, merges):
     tool, calls = canned
     r = _go(tool, seed=40, n_jobs=2)
     assert r["status"] == "ok" and r["n_files"] == 3 and r["n_jobs"] == 2
@@ -170,7 +170,7 @@ def test_each_file_is_a_job_with_its_own_seed(canned):
     assert specs[0]["runtime"]["rivet_analyses"] == ["MC_TTBAR:TTMODE=ONELEP"]
 
 
-def test_job_results_are_summed(canned, tmp_path):
+def test_job_results_are_summed(canned, tmp_path, merges):
     tool, _ = canned
     r = _go(tool, seed=40)
     assert r["accepted"] == 300 and r["failed"] == 3
@@ -183,7 +183,7 @@ def test_job_results_are_summed(canned, tmp_path):
     assert [j["sigma_pb"] for j in saved["jobs"]] == [760.0, 761.0, 762.0]
 
 
-def test_a_failed_job_makes_the_run_partial(canned):
+def test_a_failed_job_makes_the_run_partial(canned, merges):
     tool, calls = canned
     calls["fail_last"] = True
     r = _go(tool)
@@ -202,7 +202,7 @@ def test_bad_requests_are_refused_before_any_job(canned):
     assert "specs" not in calls
 
 
-def test_chunk_size_is_shared_by_the_workers(canned):
+def test_chunk_size_is_shared_by_the_workers(canned, merges):
     """chunk_size bounds the whole run: 16 workers each holding a full
     batch of showered events exhausted a 52 GB laptop."""
     tool, calls = canned
@@ -213,3 +213,60 @@ def test_chunk_size_is_shared_by_the_workers(canned):
     assert calls["specs"][0]["runtime"]["chunk_size"] == 1000
     _go(tool, n_jobs=3, chunk_size=2)
     assert calls["specs"][0]["runtime"]["chunk_size"] == 1
+
+
+# ---------------------------------------------------------------------- #
+# The equivalent-runs merge
+# ---------------------------------------------------------------------- #
+
+@pytest.fixture
+def merges(tmp_path, monkeypatch):
+    """RivetMergeTool replaced: records each call and writes the output."""
+    calls = []
+
+    class FakeMerge:
+        def __init__(self, **state):
+            calls.append({"state": state})
+
+        def execute(self, **kw):
+            calls[-1].update(kw)
+            out = Path(tmp_path, kw["output_path"])
+            out.parent.mkdir(parents=True, exist_ok=True)
+            out.write_text("merged\n")
+            return json.dumps({"status": "ok",
+                               "output_yoda": kw["output_path"]})
+
+    monkeypatch.setattr("tools.rivet.merge.RivetMergeTool", FakeMerge)
+    return calls
+
+
+def test_jobs_merge_as_equivalent_runs(canned, merges):
+    tool, _ = canned
+    r = _go(tool)
+    (merge,) = merges
+    assert merge["equivalent"] is True
+    assert merge["output_path"] == "fan/rivet.yoda"
+    assert len(merge["yoda_paths"]) == 3
+    assert r["rivet"]["merged_from"] == merge["yoda_paths"]
+    assert "RivetPlotTool" in r["next"]
+
+
+def test_a_partial_run_merges_what_succeeded(canned, merges):
+    tool, calls = canned
+    calls["fail_last"] = True
+    _go(tool, rivet_output="out/ttbar.yoda")
+    assert merges[0]["output_path"] == "out/ttbar.yoda"
+    assert len(merges[0]["yoda_paths"]) == 2
+
+
+def test_one_file_is_copied_not_merged(canned, merges, tmp_path):
+    tool, _ = canned
+    r = _go(tool, lhe_paths=["lhe/pwgevents-0000.lhe"])
+    assert r["status"] == "ok" and merges == []
+    assert (tmp_path / "fan" / "rivet.yoda").read_text() == "yoda 0\n"
+
+
+def test_rivet_output_must_stay_in_the_sandbox(canned, merges):
+    tool, calls = canned
+    assert "Access Denied" in _go(tool, rivet_output="../x.yoda")
+    assert "specs" not in calls

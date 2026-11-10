@@ -269,9 +269,12 @@ version and with whatever plugins the install was built; it is part of the
 - `lhe_paths` (list[str], C++ tool only) / `n_jobs` (int): Shower several LHE
   files (globs allowed, e.g. `powheg/pwgevents-*.lhe`) in parallel, one
   worker process per file into `data_dir/job_NNN/`, each with a distinct
-  seed; `data_dir/jobs.json` lists every job. `chunk_size` is shared by the
-  workers (each batches `chunk_size // n_jobs` events), so it bounds the
-  memory of the whole run: about 2 MB per batched event with `store="full"`
+  seed. `chunk_size` is shared by the workers (each batches
+  `chunk_size // n_jobs` events), so it bounds the memory of the whole
+  run: about 2 MB per batched event with `store="full"`. With
+  `rivet_analyses` the per-file YODAs are merged as equivalent runs
+  (`rivet-merge -e`) into `rivet_output`; `data_dir/jobs.json` lists
+  every job
 - `pythia_path` (state): A Pythia 8 install prefix (holds
   `bin/pythia8-config`); `PYTHIA_PATH` when unset. Required by the C++ tool;
   the Python tool uses it only for the build's own Python extension
@@ -322,7 +325,14 @@ instead of running an unvetoed power shower. Before showering, run
 `InspectLHETool` with `pythia_card` to check that the masses agree, and
 `ValidatePythiaRunCardTool` to check the matching settings.
 
----
+```python
+from tools.pythia import PythiaCPPFromRunCardTool
+
+PythiaCPPFromRunCardTool(base_directory="./workspace", rivet_path="/opt/rivet").execute(
+    cmnd_path="cards/powheg_py8.cmnd", data_dir="ttbar_nlo", n_events=10**7,
+    lhe_paths=["powheg/pwgevents-*.lhe"], store="full",
+    rivet_analyses=["MC_TTBAR:TTMODE=ONELEP"])
+```
 
 #### ValidatePythiaRunCardTool
 
