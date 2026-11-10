@@ -40,7 +40,7 @@ from pathlib import Path
 from typing import Callable
 
 # Repository root for imports
-REPO_ROOT = Path(__file__).resolve().parent.parent.parent
+REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT))
 
 # Default workspace directory for tool output
