@@ -191,6 +191,37 @@ _QUIET_SETTINGS = (
 )
 
 
+class PowhegHooksUnavailable(RuntimeError):
+    """The card asks for POWHEG vetoed showers (POWHEG:veto or
+    POWHEG:MPIveto > 0), which need Pythia8Plugins/PowhegHooks.h attached
+    as a UserHooks. Pythia's Python interface cannot attach it, and without
+    it the card's SpaceShower/TimeShower:pTmaxMatch = 2 runs an unvetoed
+    power shower that double-counts the hardest emission."""
+
+
+def powheg_veto_requested(pythia: Any) -> bool:
+    """True if the settings ask for the PowhegHooks vetoed shower."""
+    try:
+        settings = pythia.settings
+        return any(
+            settings.isMode(key) and settings.mode(key) > 0
+            for key in ("POWHEG:veto", "POWHEG:MPIveto")
+        )
+    except Exception:
+        return False
+
+
+def refuse_unvetoed_powheg(pythia: Any) -> None:
+    """Raise PowhegHooksUnavailable for a card that needs PowhegHooks."""
+    if powheg_veto_requested(pythia):
+        raise PowhegHooksUnavailable(
+            "the card sets POWHEG:veto or POWHEG:MPIveto > 0, which needs "
+            "the PowhegHooks user hook; Pythia's Python interface cannot "
+            "attach it, and running without it would double-count the "
+            "POWHEG emission"
+        )
+
+
 class VertexLayoutError(RuntimeError):
     """nextBatch stored the production vertices against the wrong
     particles."""
@@ -255,6 +286,7 @@ class _PythonSource:
             for setting in _QUIET_SETTINGS:
                 pythia.readString(setting)
             pythia.readFile(str(self.card))
+            refuse_unvetoed_powheg(pythia)
             init_ok = pythia.init()
             if not init_ok:
                 # Print:quiet (which the card may also set) hides Pythia's
@@ -1021,6 +1053,8 @@ class _PythiaRunCardTool(BaseTool):
             init_ok = source.start()
         except DriverInitError:
             init_ok = False
+        except PowhegHooksUnavailable as e:
+            return self._powheg_hooks_error(e)
         except BuildError as e:
             return self.format_error(
                 error="C++ Build Failed",
@@ -1408,6 +1442,17 @@ class _PythiaRunCardTool(BaseTool):
             except Exception:  # pragma: no cover - a hint, never a failure
                 pass
         return out
+
+
+    def _powheg_hooks_error(self, e: Exception) -> str:
+        return self.format_error(
+            error="POWHEG Hooks Unavailable",
+            reason=str(e),
+            suggestion="Run the card with PythiaCPPFromRunCardTool, whose "
+            "driver attaches PowhegHooks; or, only for a matching "
+            "systematic, set POWHEG:veto = 0 with "
+            "SpaceShower:pTmaxMatch = 1 and TimeShower:pTmaxMatch = 1",
+        )
 
 
 class PythiaFromRunCardTool(_PythiaRunCardTool):
