@@ -58,6 +58,7 @@ The choice of JSONL over traditional HEP formats reflects the integration of AI-
 While JSONL is the internal working format, HEPTAPOD provides conversion tools for standard HEP formats:
 
 - **LHEToJSONLTool**: Import Les Houches Event files from MadGraph/other generators
+- **InspectLHETool**: Summarise LHE files in place (weights, scales, resonance masses, generator card) before showering them
 - **EventJSONLToNumpyTool**: Export to zero-padded NumPy arrays for ML pipelines
 - **JetsJSONLToNumpyTool**: Convert jet collections to vectorized arrays
 
@@ -639,6 +640,33 @@ result = tool.run(
     output_dir="converted",
     finals_only=True
 )
+```
+
+---
+
+#### InspectLHETool
+
+**Purpose**: Summarise one or more LHE files without converting them (globs
+and `.lhe.gz` are allowed). It reports:
+- the generator and its card, read from the header: POWHEG's echoed
+  `powheg.input`, or MadGraph's SLHA masses and widths;
+- the `<init>` block;
+- the weight normalisation (IDWTUP, the negative fraction, whether
+  mean weight = σ);
+- scale quantiles and final-state multiplicities;
+- each resonance's mass median and IQR, which estimate m0 and Γ for a
+  Breit-Wigner.
+
+Given `pythia_card`, it compares those masses with the values Pythia will use:
+the card's own, after includes, or else Pythia's defaults. A mismatch is
+flagged before showering. The common case is POWHEG `qmass 172.5` against
+Pythia's default `6:m0 = 173`.
+
+```python
+from tools.analysis.lhe_inspect import InspectLHETool
+
+InspectLHETool(base_directory="./workspace").execute(
+    lhe_paths=["powheg/pwgevents-*.lhe"], pythia_card="cards/powheg_py8.cmnd")
 ```
 
 ---

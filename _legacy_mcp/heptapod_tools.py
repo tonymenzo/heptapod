@@ -124,6 +124,7 @@ def _make_analysis_tools(base_dir: str) -> list:
     from tools.analysis.conversions import (
         LHEToJSONLTool, EventJSONLToNumpyTool,
     )
+    from tools.analysis.lhe_inspect import InspectLHETool
     return [
         _named(CalculateInvariantMassTool(base_directory=base_dir),       "CalculateInvariantMass"),
         _named(CalculateTransverseMomentumTool(base_directory=base_dir),  "CalculateTransverseMomentum"),
@@ -135,6 +136,7 @@ def _make_analysis_tools(base_dir: str) -> list:
         _named(FilterByDeltaRTool(base_directory=base_dir),               "FilterByDeltaR"),
         _named(ResonanceReconstructionTool(base_directory=base_dir),      "ResonanceReconstruction"),
         _named(LHEToJSONLTool(base_directory=base_dir),                   "LHEToJSONL"),
+        _named(InspectLHETool(base_directory=base_dir),                   "InspectLHE"),
         _named(EventJSONLToNumpyTool(base_directory=base_dir),            "EventJSONLToNumpy"),
     ]
 

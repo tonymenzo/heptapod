@@ -424,6 +424,13 @@ tools:
     name: JetsJSONLToNumpyTool
     description: Convert a JSONL jets dataset into a zero-padded NumPy array.
     bundle: analysis
+  - module: tools.analysis.lhe_inspect
+    name: InspectLHETool
+    description: Summarize LHE files without converting them (init cross
+      section, signed weights, scales, resonance line shapes, final state)
+      and check resonance masses against the Pythia card that will shower
+      them. Run it before showering POWHEG or MadGraph events.
+    bundle: [analysis, event_gen]
   - module: tools.analysis.conversions
     name: LHEToJSONLTool
     description: Convert a MadGraph LHE file into the JSONL (evtjsonl-1.0)
