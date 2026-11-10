@@ -119,6 +119,57 @@ def run_jobs(
         return list(pool.map(one, specs))
 
 
+class JobTotals:
+    """The jobs of one fan-out run, as the tool reports them, and their
+    sums: accepted and failed events, PowhegHooks veto counters, files
+    showered to their end, and the jobs' warnings."""
+
+    def __init__(self, streaming: bool) -> None:
+        self.streaming = streaming
+        self.jobs: List[Dict[str, Any]] = []
+        self.hooks: Dict[str, int] = {}
+        self.warnings: List[str] = []
+        self.exhausted = 0
+
+    @property
+    def good(self) -> List[Dict[str, Any]]:
+        return [j for j in self.jobs if j["status"] == "ok"]
+
+    def add(self, spec, res, rel: Callable[[str], str]) -> None:
+        runtime = spec["runtime"]
+        job = {key: runtime[key] for key in ("lhe_path", "data_dir", "seed")}
+        job["status"] = res.get("status")
+        if job["status"] == "ok":
+            job.update(self._ok(res))
+        else:
+            job["error"] = res.get("error")
+            job["reason"] = str(res.get("reason", ""))[-2000:]
+            job["worker_log"] = rel(spec["worker_log"])
+        self.jobs.append(job)
+
+    def _ok(self, res: Dict[str, Any]) -> Dict[str, Any]:
+        job = {"accepted": res.get("accepted", 0), "failed": res.get("failed", 0)}
+        xsec = res.get("xsec") or {}
+        if "sigmaGen_pb" in xsec:
+            job["sigma_pb"] = xsec["sigmaGen_pb"]
+            job["sigma_err_pb"] = xsec.get("sigmaErr_pb")
+        if self.streaming:
+            job["yoda"] = (res.get("rivet") or {}).get("output_yoda")
+        else:
+            job["events"] = res.get("events")
+        self._add_hooks(res.get("powheg_hooks") or {})
+        self.exhausted += bool(res.get("lhe_exhausted"))
+        # Running a file to its end is the point here.
+        self.warnings += [w for w in res.get("warnings", [])
+                          if not w.startswith("The LHE file ran out")]
+        return job
+
+    def _add_hooks(self, hooks: Dict[str, Any]) -> None:
+        for key, value in hooks.items():
+            if isinstance(value, (int, float)) and not isinstance(value, bool):
+                self.hooks[key] = self.hooks.get(key, 0) + value
+
+
 def _worker(spec_path: str) -> int:
     with open(spec_path, encoding="utf-8") as fp:
         spec = json.load(fp)

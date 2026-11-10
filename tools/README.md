@@ -266,6 +266,12 @@ version and with whatever plugins the install was built; it is part of the
   configured `rivet_path`); `rivet_output` names the YODA file
 - `max_output_gb` (float): Stop early before the dataset exceeds this size
   (default 2.0)
+- `lhe_paths` (list[str], C++ tool only) / `n_jobs` (int): Shower several LHE
+  files (globs allowed, e.g. `powheg/pwgevents-*.lhe`) in parallel, one
+  worker process per file into `data_dir/job_NNN/`, each with a distinct
+  seed; `data_dir/jobs.json` lists every job. `chunk_size` is shared by the
+  workers (each batches `chunk_size // n_jobs` events), so it bounds the
+  memory of the whole run: about 2 MB per batched event with `store="full"`
 - `pythia_path` (state): A Pythia 8 install prefix (holds
   `bin/pythia8-config`); `PYTHIA_PATH` when unset. Required by the C++ tool;
   the Python tool uses it only for the build's own Python extension

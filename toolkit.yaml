@@ -1197,7 +1197,7 @@ tools:
       card, through a C++ driver compiled against the Pythia 8 install named
       by pythia_path; same inputs and dataset as PythiaFromRunCardTool, for
       any Pythia version and build. Attaches PowhegHooks for POWHEG:veto
-      cards.
+      cards, and showers many LHE files in parallel (lhe_paths).
     bundle: pythia_cpp
   - module: tools.pythia.search
     name: PythiaSettingsSearchTool
