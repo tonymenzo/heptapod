@@ -135,6 +135,29 @@ def _envelope(
     return lows, highs
 
 
+def normalize_to_area(obj: Dict[str, Any]) -> Tuple[Dict[str, Any], float]:
+    """A copy of a dumped 1D estimate scaled to unit area, sum(value * width)
+    over its bins, with the errors scaled alike. Returned unchanged (with the
+    area) when the area is not positive."""
+    ranges = yoda_io.bin_ranges(obj)
+    area = sum(
+        v * (hi - lo) for v, (lo, hi) in zip(obj["values"], ranges)
+        if v is not None
+    )
+    if not area > 0:
+        return obj, area
+    out = dict(obj)
+    for key in ("values", "err_down", "err_up"):
+        if key in obj and obj[key] is not None:
+            out[key] = [None if v is None else v / area for v in obj[key]]
+    return out, area
+
+
+def _unit_area(obj: Optional[Dict[str, Any]], on: bool):
+    """normalize_to_area(obj) when on, else obj (None stays None)."""
+    return normalize_to_area(obj)[0] if on and obj is not None else obj
+
+
 def draw_histogram(
     path: str,
     style: Dict[str, str],
@@ -147,6 +170,7 @@ def draw_histogram(
     ratio: bool = True,
     dpi: int = 150,
     comparisons: Optional[Sequence[Optional[Dict[str, Any]]]] = None,
+    y_label_override: Optional[str] = None,
 ) -> None:
     """
     Draw one histogram: data points, stepped predictions with optional
@@ -160,6 +184,8 @@ def draw_histogram(
         output: Image file to write; the suffix selects the format
         ratio: Draw the prediction/data panel when there is data
         comparisons: compare_histograms results per prediction, for the legend
+        y_label_override: y-axis label replacing the .plot one (used for
+            unit-area plots, whose .plot label no longer applies)
     """
     import matplotlib
 
@@ -269,7 +295,10 @@ def draw_histogram(
 
     title = style.get("Title", "") or path
     ax.set_title(mathtext(title), fontsize=10)
-    y_label = style.get("YLabel", "")
+    y_label = (
+        y_label_override if y_label_override is not None
+        else style.get("YLabel", "")
+    )
     if y_label:
         ax.set_ylabel(mathtext(y_label), fontsize=10)
     x_label = style.get("XLabel", "")
@@ -476,6 +505,11 @@ class RivetPlotTool(RivetToolBase):
       - variation_band: draw the envelope of the weight variations
         (default True)
       - max_plots: stop after this many (default 200)
+      - normalize: "none" (default) draws cross sections as stored; "area"
+        scales every histogram (data, each prediction and each weight
+        variation) to unit area, for shape comparisons of samples with
+        different cross sections (NLO vs LO, generator A vs B). The chi2 is
+        then a shape chi2.
 
     Output (JSON): the directory, the gallery, the number of plots and a
     per-analysis list of images with each prediction's chi2/ndf and p-value.
@@ -515,6 +549,11 @@ class RivetPlotTool(RivetToolBase):
     )
     max_plots: int = RuntimeField(
         default=200, description="At most this many histograms"
+    )
+    normalize: str = RuntimeField(
+        default="none",
+        description="'none' (cross sections as stored) or 'area' (every "
+        "histogram scaled to unit area, for shape comparisons)",
     )
 
     def _run(self) -> str:
@@ -562,6 +601,12 @@ class RivetPlotTool(RivetToolBase):
                 reason=f"image_format must be one of "
                 f"{', '.join(IMAGE_FORMATS)}",
             )
+        if self.normalize not in ("none", "area"):
+            return self.format_error(
+                error="Invalid Parameter",
+                reason="normalize must be 'none' or 'area'",
+            )
+        unit_area = self.normalize == "area"
         try:
             selector = re.compile(self.histograms) if self.histograms else None
         except re.error as e:
@@ -646,7 +691,9 @@ class RivetPlotTool(RivetToolBase):
             if name not in styles_cache:
                 styles_cache[name] = plot_styles(install.data_dir, name)
             style = plot_style(styles_cache[name], f"/{name}/{histogram}")
-            ref = references.get(yoda_io.reference_path(path))
+            ref = _unit_area(
+                references.get(yoda_io.reference_path(path)), unit_area
+            )
             predictions = []
             comparisons = []
             for label, objects in zip(labels, per_file):
@@ -661,7 +708,9 @@ class RivetPlotTool(RivetToolBase):
                         if yoda_io.nominal_path(p) == path
                         and yoda_io.is_variation(p)
                     ]
+                    variations = [_unit_area(v, unit_area) for v in variations]
                     envelope = _envelope(variations) if variations else None
+                obj = _unit_area(obj, unit_area)
                 predictions.append((label, obj, envelope))
                 comparisons.append(
                     compare_histograms(obj, ref) if ref is not None else None
@@ -684,6 +733,9 @@ class RivetPlotTool(RivetToolBase):
                     ratio=self.ratio,
                     dpi=int(self.dpi),
                     comparisons=comparisons,
+                    y_label_override=(
+                        "unit area: (1/N) dN/dx" if unit_area else None
+                    ),
                 )
             except (
                 Exception
@@ -753,6 +805,7 @@ class RivetPlotTool(RivetToolBase):
             "index_json": self._rel(os.path.join(output_dir, "index.json")),
             "n_plots": len(entries),
             "labels": labels,
+            "normalize": self.normalize,
             "analyses": per_analysis,
         }
         if len(paths) > limit:

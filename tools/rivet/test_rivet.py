@@ -1177,6 +1177,39 @@ def test_plot_tool_draws_every_histogram_with_a_gallery(
     )
 
 
+def test_normalize_to_area_scales_values_and_errors():
+    from tools.rivet.plot import normalize_to_area
+
+    obj = _estimate("/A/h", [2.0, 6.0], [0.2, 0.6], edges=[0.0, 1.0, 1.5])
+    scaled, area = normalize_to_area(obj)
+    assert area == pytest.approx(2.0 * 1.0 + 6.0 * 0.5)
+    assert sum(
+        v * w for v, w in zip(scaled["values"], [1.0, 0.5])
+    ) == pytest.approx(1.0)
+    assert scaled["err_up"][1] == pytest.approx(0.6 / 5.0)
+    assert obj["values"] == [2.0, 6.0]  # the input is left alone
+
+
+def _two_runs(tmp_path):
+    """An NLO and an LO run of a data analysis and an MC_ analysis."""
+    (tmp_path / "a.yoda").write_text(
+        "FAKEYODA events=400 analyses=FAKE_2012_I1,MC_FAKE inputs=1\n"
+    )
+    (tmp_path / "b.yoda").write_text(
+        "FAKEYODA events=1600 analyses=FAKE_2012_I1,MC_FAKE inputs=1\n"
+    )
+    return dict(yoda_paths=["a.yoda", "b.yoda"], labels=["NLO", "LO"])
+
+
+@pytest.mark.skipif(not HAVE_MATPLOTLIB, reason="matplotlib not installed")
+def test_plot_tool_unit_area(tmp_path, fake_install):
+    common = _two_runs(tmp_path)
+    tool = RivetPlotTool(base_directory=str(tmp_path))
+    out = _json(tool.execute(output_dir="area", normalize="area", **common))
+    assert out["status"] == "ok" and out["normalize"] == "area"
+    assert "Invalid Parameter" in tool.execute(normalize="shape", **common)
+
+
 def test_merge_tool_combines_runs(tmp_path, fake_install):
     (tmp_path / "a.yoda").write_text(
         "FAKEYODA events=400 analyses=FAKE_2012_I1 inputs=1\n"
