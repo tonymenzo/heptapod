@@ -11,12 +11,21 @@ content, plus a cross-check of the resonance masses against a Pythia card.
 
 from __future__ import annotations
 
+import datetime
+import glob
 import gzip
+import json
 import math
+import os
 import re
 from array import array
 from collections import Counter
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Tuple
+
+from orchestral.tools.base.field_utils import RuntimeField, StateField
+from orchestral.tools.base.tool import BaseTool
+
+SCHEMA_VERSION = "lhe-inspect-1.0"
 
 # Names for the summary only; anything else is reported by number.
 _NAMES = {
@@ -342,3 +351,307 @@ def _madgraph_generator(header: str) -> Dict[str, Any]:
     if masses:
         out["masses"] = masses
     return out
+
+
+# ====================================================================== #
+# ============================ Summaries =============================== #
+# ====================================================================== #
+
+def _finding(severity: str, message: str, suggestion: str) -> Dict[str, str]:
+    return {"severity": severity, "message": message, "suggestion": suggestion}
+
+
+def _file_findings(per_file: List[Dict[str, Any]]) -> List[Dict[str, str]]:
+    """Truncated files, and files whose beams or IDWTUP differ from the
+    first file's."""
+    out = [
+        _finding("warning", f"{f['path']} has no closing </LesHouchesEvents> "
+                 "tag: the file is truncated (a run still writing, or "
+                 "killed).", "regenerate or exclude the file; Pythia stops "
+                 "at the last complete event")
+        for f in per_file if not f["complete"] and not f["stopped_early"]
+    ]
+    ref = next((f["init"] for f in per_file if f["init"]), None)
+    for f in per_file[1:]:
+        other = f["init"]
+        if ref is None or other is None:
+            continue
+        if other["beams"] != ref["beams"] or other["idwtup"] != ref["idwtup"]:
+            out.append(_finding(
+                "warning", f"{f['path']} has different beams or IDWTUP from "
+                "the first file: these are not runs of the same sample",
+                "inspect and shower them separately"))
+    return out
+
+
+def _weight_stats(acc: LHEAccumulator) -> Dict[str, Any]:
+    n = acc.n_events
+    mean = acc.sum_w / n
+    var = max(acc.sum_w2 / n - mean * mean, 0.0)
+    spread = acc.abs_w_max - acc.abs_w_min
+    denominator = acc.sum_w - 2 * acc.sum_w_neg
+    return {
+        "n_events": n,
+        "sum": acc.sum_w,
+        "mean": mean,
+        "mean_err": math.sqrt(var / n) if n > 1 else 0.0,
+        "n_negative": acc.n_neg,
+        "negative_fraction": acc.n_neg / n,
+        "negative_sum_fraction": (
+            -acc.sum_w_neg / denominator if denominator else 0.0
+        ),
+        "n_zero": acc.n_zero,
+        "abs_min": acc.abs_w_min if n else None,
+        "abs_max": acc.abs_w_max,
+        "unweighted": acc.abs_w_max > 0 and spread <= 1e-6 * acc.abs_w_max,
+        "n_effective": (acc.sum_w ** 2 / acc.sum_w2) if acc.sum_w2 else 0.0,
+    }
+
+
+def _normalization(stats, per_file, init) -> Dict[str, Any]:
+    """How the <init> cross section relates to the weights: the mean weight
+    (POWHEG), the weight sum of each file (MadGraph), or unclear."""
+    mean, xsec = stats["mean"], init["xsec_pb"]
+    tol = max(0.01, 3 * stats["mean_err"] / abs(mean)) if mean else 0.01
+    if xsec and abs(mean / xsec - 1) < tol:
+        return {"normalization": "mean weight = <init> cross section",
+                "xsec_from_weights_pb": mean}
+    sums = [f["sum_w"] for f in per_file if f["n_events"]]
+    xsecs = [f["init"]["xsec_pb"] for f in per_file if f["init"]]
+    if xsecs and len(sums) == len(xsecs) and all(
+        x and abs(s / x - 1) < 0.01 for s, x in zip(sums, xsecs)
+    ):
+        return {"normalization": "weight sum per file = <init> cross section",
+                "xsec_from_weights_pb": sum(sums) / len(sums)}
+    return {"normalization": "unclear"}
+
+
+def _weight_findings(acc, init) -> List[Dict[str, str]]:
+    out = []
+    if acc.n_neg and init is not None:
+        out.append(_finding(
+            "note", f"{acc.n_neg} events "
+            f"({100 * acc.n_neg / acc.n_events:.2f}%) have negative weights "
+            f"(IDWTUP = {init['idwtup']}). Every histogram must use the "
+            "signed event weight.", "Rivet and the generation tools do; a "
+            "hand-written analysis must too"))
+    if acc.n_malformed:
+        out.append(_finding(
+            "warning", f"{acc.n_malformed} events have a particle count "
+            "different from their NUP", "the file is damaged; regenerate it"))
+    return out
+
+
+def summarize_weights(acc, per_file, init) -> Dict[str, Any]:
+    stats = _weight_stats(acc)
+    if init is not None:
+        stats.update(_normalization(stats, per_file, init))
+    return stats
+
+
+def summarize_resonances(acc: LHEAccumulator) -> List[Dict[str, Any]]:
+    """Per status-2 |id|: median, mean, and the IQR as a width estimate."""
+    out = []
+    for pid in sorted(acc.masses, key=lambda p: -len(acc.masses[p])):
+        q = _quantiles(acc.masses[pid], (0.25, 0.5, 0.75))
+        iqr = q["p75"] - q["p25"]
+        out.append({
+            "id": pid,
+            "name": _name(pid),
+            "count": q["n"],
+            "mass_median": q["p50"],
+            "mass_mean": q["mean"],
+            "width_from_iqr": iqr,
+            "fixed_mass": iqr <= 1e-9 * max(abs(q["p50"]), 1.0),
+        })
+    return out
+
+
+def summarize_final_state(acc: LHEAccumulator) -> Dict[str, Any]:
+    n, nup = acc.n_events, acc.nup
+    abs_ids = Counter()
+    for pid, count in acc.final_ids.items():
+        abs_ids[abs(pid)] += count
+    return {
+        "particles_per_event": {
+            "min": min(nup), "max": max(nup),
+            "mean": sum(k * v for k, v in nup.items()) / n,
+        },
+        "charged_lepton_multiplicity": {
+            str(k): v / n for k, v in sorted(acc.n_leptons.items())
+        },
+        "most_common_ids": [
+            {"id": pid, "name": _name(pid), "per_event": c / n}
+            for pid, c in abs_ids.most_common(12)
+        ],
+        "process_ids": {str(k): v for k, v in acc.idprup.most_common(10)},
+    }
+
+
+# ====================================================================== #
+# ============================== Tool ================================== #
+# ====================================================================== #
+
+class InspectLHETool(BaseTool):
+    """
+    Summarize one or more Les Houches event files (.lhe or .lhe.gz) without
+    converting them, and check them before showering. Use it on generator
+    output (POWHEG-BOX pwgevents-*.lhe, MadGraph unweighted_events.lhe.gz)
+    before handing the events to Pythia.
+
+    The files are streamed, so a million events take seconds and no event
+    data is written. Several files (or a glob such as
+    "runs/powheg/pwgevents-*.lhe") are summarized together; a POWHEG manyseeds
+    run is one sample split over seeds.
+
+    Reports:
+      - generator: detected from the header, with the input values the header
+        echoes (POWHEG's powheg.input, MadGraph's SLHA masses and widths)
+      - init: beams, PDF ids, IDWTUP, processes and the <init> cross section
+        of the first file, plus each file's cross section and event count
+      - weights: count and fraction of negative weights, sum and mean, the
+        effective number of events (sum w)^2 / sum w^2, whether the events
+        are unweighted, and whether the <init> cross section equals the mean
+        weight (POWHEG) or the weight sum per file (MadGraph)
+      - scale (SCALUP) quantiles: for POWHEG events this is the hardness of
+        the POWHEG emission that the shower veto compares against
+      - resonances (status 2): per |PDG id| the median mass and the
+        interquartile range. For a Breit-Wigner the quartiles sit at
+        m0 -/+ Gamma/2, so the IQR estimates the width.
+      - final state: particles per event, charged-lepton (e, mu) multiplicity,
+        and the most common final-state ids
+      - findings: truncated files, events whose particle count does not match
+        NUP, and inconsistent <init> blocks across files
+
+    Inputs (runtime):
+      - lhe_paths: files or glob patterns, relative to base_directory
+      - max_events: stop after this many events in total (0 = all)
+
+    Output (JSON): {"status": "ok", "schema": "lhe-inspect-1.0", "files",
+    "generator", "init", "weights", "scale", "resonances", "final_state",
+    "findings"}. Each finding has a severity (warning or note), a message
+    and a suggestion.
+    """
+
+    lhe_paths: List[str] = RuntimeField(
+        description="LHE files (.lhe or .lhe.gz) or glob patterns, relative "
+        "to base_directory, e.g. ['runs/powheg/pwgevents-*.lhe']"
+    )
+    max_events: int = RuntimeField(
+        default=0, description="Stop after this many events in total (0 = all)"
+    )
+
+    base_directory: str = StateField(
+        default=".", description="Base sandbox root"
+    )
+
+    def _setup(self):
+        self.base_directory = os.path.abspath(self.base_directory)
+        if not os.path.isdir(self.base_directory):
+            raise ValueError(
+                f"Base directory does not exist: {self.base_directory}"
+            )
+
+    def _safe_path(self, rel: str) -> Optional[str]:
+        full = os.path.abspath(os.path.join(self.base_directory, rel))
+        if full != self.base_directory and not full.startswith(
+            self.base_directory + os.sep
+        ):
+            return None
+        return full
+
+    def _rel(self, path: str) -> str:
+        return os.path.relpath(path, self.base_directory)
+
+    def _expand(self) -> Tuple[List[str], Optional[str]]:
+        """The files lhe_paths names, or ([], problem)."""
+        files: List[str] = []
+        for entry in self.lhe_paths or []:
+            full = self._safe_path(entry)
+            if full is None:
+                return [], f"path escapes base_directory: {entry}"
+            matches = sorted(glob.glob(full)) if glob.has_magic(full) else [full]
+            if not matches or not all(os.path.isfile(m) for m in matches):
+                return [], f"no such file: {entry}"
+            for m in matches:
+                if self._safe_path(m) is None:
+                    return [], f"path escapes base_directory: {m}"
+                if m not in files:
+                    files.append(m)
+        if not files:
+            return [], "lhe_paths is empty"
+        return files, None
+
+    def _scan(self, files: List[str]):
+        """(accumulator, per-file summaries, error text or None)."""
+        acc, per_file = LHEAccumulator(), []
+        for path in files:
+            if self.max_events and acc.n_events >= self.max_events:
+                break
+            try:
+                info = scan_file(path, acc, self.max_events)
+            except Exception as exc:
+                return acc, per_file, self.format_error(
+                    error="Read Error", reason=str(exc),
+                    context=f"file={self._rel(path)}",
+                    suggestion="Check that the file is a Les Houches event file",
+                )
+            info["path"] = self._rel(path)
+            per_file.append(info)
+        return acc, per_file, None
+
+    def _inputs(self) -> Dict[str, Any]:
+        return {"lhe_paths": list(self.lhe_paths), "max_events": self.max_events}
+
+    @staticmethod
+    def _file_row(f: Dict[str, Any]) -> Dict[str, Any]:
+        init = f["init"]
+        return {
+            "path": f["path"],
+            "n_events": f["n_events"],
+            "xsec_pb": init["xsec_pb"] if init else None,
+            "xerr_pb": init["xerr_pb"] if init else None,
+            "complete": f["complete"],
+        }
+
+    def _report(self, acc, per_file) -> Dict[str, Any]:
+        first = per_file[0]
+        init = first["init"]
+        return {
+            "status": "ok",
+            "schema": SCHEMA_VERSION,
+            "tool": "InspectLHETool",
+            "created_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+            "inputs": self._inputs(),
+            "files": [self._file_row(f) for f in per_file],
+            "generator": parse_generator(first["header"]),
+            "init": init,
+            "weights": summarize_weights(acc, per_file, init),
+            "scale": _quantiles(acc.scales),
+            "resonances": summarize_resonances(acc),
+            "final_state": summarize_final_state(acc),
+            "findings": _file_findings(per_file) + _weight_findings(acc, init),
+        }
+
+    def _run(self) -> str:
+        try:
+            self._setup()
+        except Exception as exc:
+            return self.format_error(error="Path Error", reason=str(exc))
+        files, problem = self._expand()
+        if problem:
+            return self.format_error(
+                error="File Not Found" if "no such" in problem else "Access Denied",
+                reason=problem,
+                suggestion="Give LHE paths (or globs) inside base_directory",
+            )
+        acc, per_file, error = self._scan(files)
+        if error:
+            return error
+        if acc.n_events == 0:
+            return self.format_error(
+                error="No Events", reason="no <event> blocks were found",
+                context=", ".join(f["path"] for f in per_file),
+            )
+        report = self._report(acc, per_file)
+        return json.dumps(report, separators=(",", ":"), ensure_ascii=False)

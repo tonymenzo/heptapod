@@ -10,6 +10,7 @@ the decays).
 """
 
 import gzip
+import json
 import math
 import sys
 from pathlib import Path
@@ -207,3 +208,73 @@ DECAY   6 1.491500e+00 # wt
 
 def test_unknown_generator():
     assert lhe_inspect.parse_generator("<header></header>") == {"name": "unknown"}
+
+
+# ---------------------------------------------------------------------- #
+# InspectLHETool
+# ---------------------------------------------------------------------- #
+
+def _inspect(tmp_path, **kw):
+    out = lhe_inspect.InspectLHETool(base_directory=str(tmp_path)).execute(**kw)
+    try:
+        return json.loads(out)
+    except json.JSONDecodeError:
+        return out
+
+
+def test_summary_of_a_powheg_like_file(tmp_path):
+    _write(tmp_path / "a.lhe", n=400, neg_every=50)
+    r = _inspect(tmp_path, lhe_paths=["a.lhe"])
+    assert r["status"] == "ok" and r["schema"] == "lhe-inspect-1.0"
+    assert r["generator"]["masses"]["6"] == {"m0": 172.5, "width": 1.32}
+    assert r["init"]["idwtup"] == -4 and r["init"]["xsec_pb"] == 760.0
+    w = r["weights"]
+    assert w["n_events"] == 400 and w["n_negative"] == 8
+    assert w["unweighted"] and w["negative_fraction"] == pytest.approx(0.02)
+    assert r["scale"]["p0"] == 10.0 and r["scale"]["p100"] == 409.0
+    top = next(x for x in r["resonances"] if x["id"] == 6)
+    assert top["count"] == 800
+    assert top["mass_median"] == pytest.approx(172.5, abs=1e-6)
+    assert top["width_from_iqr"] == pytest.approx(1.32, rel=0.01)
+    assert r["final_state"]["charged_lepton_multiplicity"] == {"0": 0.5, "1": 0.5}
+    assert any("negative weights" in f["message"] for f in r["findings"])
+
+
+def test_mean_weight_normalization_is_recognized(tmp_path):
+    _write(tmp_path / "a.lhe", n=50)
+    r = _inspect(tmp_path, lhe_paths=["a.lhe"])
+    assert r["weights"]["normalization"] == "mean weight = <init> cross section"
+    assert r["weights"]["xsec_from_weights_pb"] == pytest.approx(760.0)
+
+
+def test_glob_gz_and_max_events(tmp_path):
+    (tmp_path / "run").mkdir()
+    for i in range(3):
+        _write(tmp_path / "run" / f"pwgevents-{i:04d}.lhe.gz", n=30, gz=True)
+    r = _inspect(tmp_path, lhe_paths=["run/pwgevents-*.lhe.gz"])
+    assert len(r["files"]) == 3 and r["weights"]["n_events"] == 90
+    r = _inspect(tmp_path, lhe_paths=["run/pwgevents-*.lhe.gz"], max_events=40)
+    assert r["weights"]["n_events"] == 40 and len(r["files"]) == 2
+    # Stopping early is not reported as a truncated file.
+    assert not any("truncated" in f["message"] for f in r["findings"])
+
+
+def test_truncated_and_malformed_files_are_flagged(tmp_path):
+    _write(tmp_path / "cut.lhe", n=20, complete=False)
+    _write(tmp_path / "bad.lhe", n=20, nup_lie_at=3)
+    r = _inspect(tmp_path, lhe_paths=["cut.lhe"])
+    assert any("truncated" in f["message"] for f in r["findings"])
+    r = _inspect(tmp_path, lhe_paths=["bad.lhe"])
+    assert any("NUP" in f["message"] for f in r["findings"])
+
+
+def test_paths_must_stay_inside_base_directory(tmp_path):
+    out = _inspect(tmp_path, lhe_paths=["../elsewhere.lhe"])
+    assert isinstance(out, str) and "Access Denied" in out
+    out = _inspect(tmp_path, lhe_paths=["missing.lhe"])
+    assert isinstance(out, str) and "File Not Found" in out
+
+
+def test_schema_requires_only_the_paths():
+    schema = lhe_inspect.InspectLHETool.get_input_schema()
+    assert schema["required"] == ["lhe_paths"]
