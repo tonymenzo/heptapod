@@ -168,3 +168,42 @@ def test_scan_reads_init_after_initrwgt(tmp_path):
     assert "<initrwgt>" in info["header"]
     assert lhe_inspect.starts_tag("<init>\n", "<init")
     assert not lhe_inspect.starts_tag("</initrwgt>\n", "</init")
+
+
+# ---------------------------------------------------------------------- #
+# Header parsing
+# ---------------------------------------------------------------------- #
+
+def test_powheg_header_card_and_masses():
+    gen = lhe_inspect.parse_generator(POWHEG_HEADER)
+    assert gen["name"] == "POWHEG-BOX-V2"
+    assert gen["card"]["withnegweights"] == "1"
+    assert gen["card"]["tdec/wmass"] == "80.36"  # trailing comment dropped
+    assert gen["masses"] == {
+        6: {"m0": 172.5, "width": 1.32}, 24: {"m0": 80.36, "width": 2.14}
+    }
+
+
+def test_madgraph_header_masses():
+    header = """<MGVersion>
+3.5.1
+</MGVersion>
+<slha>
+BLOCK MASS #
+      6 1.730000e+02 # mt
+     23 9.118800e+01 # mz
+BLOCK SMINPUTS #
+DECAY   6 1.491500e+00 # wt
+</slha>
+<initrwgt><weightgroup><weight id='1'> mur=1 </weight>
+<weight id='2'> mur=2 </weight></weightgroup></initrwgt>
+"""
+    gen = lhe_inspect.parse_generator(header)
+    assert gen["name"] == "MadGraph5_aMC@NLO" and gen["version"] == "3.5.1"
+    assert gen["masses"][6] == {"m0": 173.0, "width": 1.4915}
+    assert gen["masses"][23] == {"m0": 91.188}
+    assert gen["named_weights"]["count"] == 2
+
+
+def test_unknown_generator():
+    assert lhe_inspect.parse_generator("<header></header>") == {"name": "unknown"}

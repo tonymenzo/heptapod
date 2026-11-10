@@ -13,9 +13,10 @@ from __future__ import annotations
 
 import gzip
 import math
+import re
 from array import array
 from collections import Counter
-from typing import Any, Dict, List
+from typing import Any, Dict, List, Optional
 
 # Names for the summary only; anything else is reported by number.
 _NAMES = {
@@ -24,6 +25,13 @@ _NAMES = {
     23: "Z", 24: "W", 25: "h",
 }
 _CHARGED_LEPTONS = (11, 13)
+
+# POWHEG-BOX input keys that set a resonance mass and width. These are the
+# hvq names (tdec/* are its decay parameters); other processes use their own.
+_POWHEG_MASS_KEYS = {
+    6: ("qmass", "tdec/twidth"),
+    24: ("tdec/wmass", "tdec/wwidth"),
+}
 
 
 def _name(pid: int) -> str:
@@ -248,3 +256,89 @@ def scan_file(
             if not scan.feed(line):
                 break
     return scan.summary()
+
+
+# ====================================================================== #
+# ========================= Header parsing ============================= #
+# ====================================================================== #
+
+def parse_generator(header: str) -> Dict[str, Any]:
+    """Generator name, and its input values where the header echoes them:
+    POWHEG-BOX's powheg.input, MadGraph's SLHA MASS and DECAY blocks."""
+    if "POWHEG-BOX" in header or "powheg.input" in header:
+        out = _powheg_generator(header)
+    elif "<MGVersion>" in header or "MadGraph" in header:
+        out = _madgraph_generator(header)
+    elif "Sherpa" in header or "SHERPA" in header:
+        out = {"name": "Sherpa"}
+    else:
+        out = {"name": "unknown"}
+    named = re.findall(r"<weight\s+id=['\"]([^'\"]+)['\"]", header)
+    if named:
+        out["named_weights"] = {"count": len(named), "first": named[:5]}
+    return out
+
+
+def _powheg_card(header: str) -> Optional[Dict[str, str]]:
+    """The powheg.input POWHEG-BOX echoes into the header, as key: value."""
+    m = re.search(
+        r"powheg\.input contained:\s*\n(.*?)\nEnd of powheg\.input content",
+        header, re.S,
+    )
+    if not m:
+        return None
+    card: Dict[str, str] = {}
+    for raw in m.group(1).splitlines():
+        body = re.split(r"[!#]", raw, maxsplit=1)[0].split()
+        if len(body) >= 2:
+            card[body[0]] = body[1]
+    return card
+
+
+def _powheg_masses(card: Dict[str, str]) -> Dict[int, Dict[str, float]]:
+    masses = {}
+    for pid, (mkey, wkey) in _POWHEG_MASS_KEYS.items():
+        if mkey in card:
+            entry = {"m0": _fortran_float(card[mkey])}
+            if wkey in card:
+                entry["width"] = _fortran_float(card[wkey])
+            masses[pid] = entry
+    return masses
+
+
+def _powheg_generator(header: str) -> Dict[str, Any]:
+    name = "POWHEG-BOX-V2" if "POWHEG-BOX-V2" in header else "POWHEG-BOX"
+    out: Dict[str, Any] = {"name": name}
+    card = _powheg_card(header)
+    if card is not None:
+        out["card"] = card
+        masses = _powheg_masses(card)
+        if masses:
+            out["masses"] = masses
+    return out
+
+
+def _slha_masses(header: str) -> Dict[int, Dict[str, float]]:
+    """m0 from the SLHA MASS block and widths from DECAY lines, by |id|."""
+    masses: Dict[int, Dict[str, float]] = {}
+    block = re.search(r"(?is)^\s*block\s+mass\b(.*?)(?=^\s*(block|decay)\b)",
+                      header, re.M)
+    if block:
+        for raw in block.group(1).splitlines():
+            f = raw.split("#")[0].split()
+            if len(f) >= 2 and f[0].lstrip("-").isdigit():
+                masses.setdefault(abs(int(f[0])), {})["m0"] = float(f[1])
+    for d in re.finditer(r"(?im)^\s*decay\s+(-?\d+)\s+([-+.\deE]+)", header):
+        masses.setdefault(abs(int(d.group(1))), {})["width"] = float(d.group(2))
+    return masses
+
+
+def _madgraph_generator(header: str) -> Dict[str, Any]:
+    out: Dict[str, Any] = {"name": "MadGraph5_aMC@NLO"}
+    v = re.search(r"<MGVersion>\s*#?\s*([\w.]+)", header)
+    if v:
+        out["version"] = v.group(1)
+    masses = _slha_masses(header)
+    if masses:
+        out["masses"] = masses
+    return out
