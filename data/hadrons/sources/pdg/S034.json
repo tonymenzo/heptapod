@@ -1,0 +1,4157 @@
+{
+  "status_code": 200,
+  "status_message": "OK",
+  "request_timestamp": "2026-11-13 10:51:25 PST",
+  "request_url": "https://pdgapi.lbl.gov/summaries/S034",
+  "edition": "2026",
+  "about": "For further information see https://pdg.lbl.gov/api",
+  "pdgid": "S034",
+  "description": "D_s()+-",
+  "summaries": {
+    "properties": [
+      {
+        "pdgid": "S034M",
+        "description": "D_s+- MASS",
+        "pdg_values": [
+          {
+            "value": 1968.3548722252,
+            "error_positive": 0.06786120952959648,
+            "error_negative": 0.06786120952959648,
+            "value_text": "1968.35+-0.07",
+            "unit": "MeV",
+            "scale_factor": 1.022066,
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034DM",
+        "description": "mass(D_s+-)-mass(D+-)",
+        "pdg_values": [
+          {
+            "value": 98.69012865430182,
+            "error_positive": 0.04929721958529236,
+            "error_negative": 0.04929721958529236,
+            "value_text": "98.69+-0.05",
+            "unit": "MeV",
+            "scale_factor": 1.013298,
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034T",
+        "description": "D_s+- MEAN LIFE",
+        "pdg_values": [
+          {
+            "value": 5.012072250100241E-13,
+            "error_positive": 2.151743597193912E-15,
+            "error_negative": 2.151743597193912E-15,
+            "value_text": "(5.012+-0.022)E-13",
+            "unit": "s",
+            "scale_factor": 1.28332,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034PWA",
+        "description": "D_s+ --> K+ K- pi+ partial wave analyses"
+      },
+      {
+        "pdgid": "S034A40",
+        "description": "D_s+ --> K+ K_S pi0 partial wave analyses"
+      },
+      {
+        "pdgid": "S034A37",
+        "description": "D_s+ --> 2pi+ pi- partial wave analyses"
+      },
+      {
+        "pdgid": "S034A49",
+        "description": "D_s+ --> 2pi+ pi- pi0 partial wave analyses"
+      },
+      {
+        "pdgid": "S034PWD",
+        "description": "D_s+ --> 2pi+ pi- eta partial wave analyses"
+      },
+      {
+        "pdgid": "S034A32",
+        "description": "D_s+ --> pi+ pi0 eta' partial wave analyses."
+      },
+      {
+        "pdgid": "S034A36",
+        "description": "D_s+ --> pi+ 2pi0 partial wave analyses."
+      },
+      {
+        "pdgid": "S034A53",
+        "description": "D_s+ --> 2pi+ pi- 2pi0 partial wave analyses"
+      },
+      {
+        "pdgid": "S034A34",
+        "description": "D_s+ --> K+ pi+ pi- partial wave analyses"
+      },
+      {
+        "pdgid": "S034A41",
+        "description": "D_s+ --> K0S pi+ pi0 partial wave analyses"
+      },
+      {
+        "pdgid": "S034A38",
+        "description": "D_s+ --> K+ pi+ pi- pi0 partial wave analyses"
+      },
+      {
+        "pdgid": "S034A35",
+        "description": "D_s+ --> 2KS pi+ partial wave analyses"
+      },
+      {
+        "pdgid": "S034A31",
+        "description": "D_s+ --> KS0 K- 2pi+ partial wave analyses"
+      },
+      {
+        "pdgid": "S034PWB",
+        "description": "D_s+ --> K- K+ pi+ pi0 partial wave analyses"
+      },
+      {
+        "pdgid": "S034A33",
+        "description": "D_s+ --> K- K+ 2pi+ pi- partial wave analyses"
+      },
+      {
+        "pdgid": "S034A52",
+        "description": "D_s+ --> K0S K0L pi+ partial wave analyses"
+      },
+      {
+        "pdgid": "S034A13",
+        "description": "A(CP)(mu+- nu) in D_s+ --> mu+ nu, D_s- --> mu- nubar_mu",
+        "pdg_values": [
+          {
+            "value": -0.002215924426450741,
+            "error_positive": 0.02463281862650476,
+            "error_negative": 0.02463281862650476,
+            "value_text": "-0.002+-0.025",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034A30",
+        "description": "A(CP)(tau+- nu) in D_s+ --> tau+ nu_tau, D_s- --> tau- nubar_tau",
+        "pdg_values": [
+          {
+            "value": 0.029,
+            "error_positive": 0.04903060268852505,
+            "error_negative": 0.04903060268852505,
+            "value_text": "0.03+-0.05",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034A05",
+        "description": "A(CP)(K+- K0S) in D_s+- --> K+- K0S",
+        "pdg_values": [
+          {
+            "value": 6.684363334715884E-4,
+            "error_positive": 0.002352585935398965,
+            "error_negative": 0.002352585935398965,
+            "value_text": "0.0007+-0.0024",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034A00",
+        "description": "A(CP)(K+- K0L) in D_s+- --> K+- K0L",
+        "pdg_values": [
+          {
+            "value": -0.011,
+            "error_positive": 0.02668332812825267,
+            "error_negative": 0.02668332812825267,
+            "value_text": "-0.011+-0.027",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034A06",
+        "description": "A(CP)(K+ K- pi+-) in D_s+- --> K+ K- pi+-",
+        "pdg_values": [
+          {
+            "value": 0.003473843493298746,
+            "error_positive": 0.003352259272022506,
+            "error_negative": 0.003352259272022506,
+            "value_text": "0.0035+-0.0034",
+            "scale_factor": 1.018845,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034A20",
+        "description": "A(CP)(phi pi+-) in D_s+- --> phi pi+-",
+        "pdg_values": [
+          {
+            "value": -0.0038,
+            "error_positive": 0.002720294101747089,
+            "error_negative": 0.002720294101747089,
+            "value_text": "-0.0038+-0.0027",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034A15",
+        "description": "A(CP)(K+- K0S pi0) in D_s+- --> K+- K0S pi0",
+        "pdg_values": [
+          {
+            "value": -0.00924314508806973,
+            "error_positive": 0.01920153769088112,
+            "error_negative": 0.01920153769088112,
+            "value_text": "-0.009+-0.019",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034A16",
+        "description": "A(CP)(2 K0S pi+-) in D_s+- --> 2 K0S pi+-",
+        "pdg_values": [
+          {
+            "value": 0.01315221003655699,
+            "error_positive": 0.01565093643310099,
+            "error_negative": 0.01565093643310099,
+            "value_text": "0.013+-0.016",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034A07",
+        "description": "A(CP)(K+ K- pi+- pi0) in D_s+- --> K+ K- pi+- pi0",
+        "pdg_values": [
+          {
+            "value": -0.005960277231819593,
+            "error_positive": 0.009198797489111345,
+            "error_negative": 0.009198797489111345,
+            "value_text": "-0.006+-0.009",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034A14",
+        "description": "A(CP)(K+- K0S pi+ pi-) in D_s+- --> K+- K0S pi+ pi-",
+        "pdg_values": [
+          {
+            "value": 0.006567468127711963,
+            "error_positive": 0.02922108826323915,
+            "error_negative": 0.02922108826323915,
+            "value_text": "0.007+-0.029",
+            "scale_factor": 1.301409,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034A08",
+        "description": "A(CP)(K0S K-+ 2pi+-) in D_s+ --> K0S K-+ 2pi+-",
+        "pdg_values": [
+          {
+            "value": 0.007026248139629277,
+            "error_positive": 0.01789539088214461,
+            "error_negative": 0.01789539088214461,
+            "value_text": "0.007+-0.018",
+            "scale_factor": 1.349193,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034A09",
+        "description": "A(CP)(pi+ pi- pi+-) in D_s+- --> pi+ pi- pi+-",
+        "pdg_values": [
+          {
+            "value": -0.008549483597435922,
+            "error_positive": 0.01141352396647596,
+            "error_negative": 0.01141352396647596,
+            "value_text": "-0.009+-0.011",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034A10",
+        "description": "A(CP)(pi+- eta) in D_s+- --> pi+- eta",
+        "pdg_values": [
+          {
+            "value": 0.002404181049732689,
+            "error_positive": 0.002916390061460567,
+            "error_negative": 0.002916390061460567,
+            "value_text": "0.0024+-0.0029",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034A48",
+        "description": "A(CP)(pi+- pi+ pi- eta) in D_s+- --> pi+- pi+ pi- eta",
+        "pdg_values": [
+          {
+            "value": 0.0242,
+            "error_positive": 0.02954809638538497,
+            "error_negative": 0.02954809638538497,
+            "value_text": "0.024+-0.030",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034A11",
+        "description": "A(CP)(pi+- eta') in D_s+- --> pi+- eta'",
+        "pdg_values": [
+          {
+            "value": -7.706414985317352E-4,
+            "error_positive": 0.001663297231727734,
+            "error_negative": 0.001663297231727734,
+            "value_text": "-0.0008+-0.0017",
+            "scale_factor": 1.220628,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034A19",
+        "description": "A(CP)(eta pi+- pi0) in D_s+- --> eta pi+- pi0",
+        "pdg_values": [
+          {
+            "value": 0.008723389055579369,
+            "error_positive": 0.01483863663033865,
+            "error_negative": 0.01483863663033865,
+            "value_text": "0.009+-0.015",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034A17",
+        "description": "A(CP)(eta' pi+- pi0) in D_s+- --> eta' pi+- pi0",
+        "pdg_values": [
+          {
+            "value": -0.01471263066934824,
+            "error_positive": 0.02502394650299043,
+            "error_negative": 0.02502394650299043,
+            "value_text": "-0.015+-0.025",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034A01",
+        "description": "A(CP)(K+- pi0) in D_s+- --> K+- pi0",
+        "pdg_values": [
+          {
+            "value": 0.02420849005910801,
+            "error_positive": 0.0357997842708303,
+            "error_negative": 0.0357997842708303,
+            "value_text": "0.02+-0.04",
+            "scale_factor": 1.180169,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034A21",
+        "description": "A(CP)(Kbar0 / K0 pi+-) in D_s+ --> Kbar0 pi+, D_s- --> K0 pi-",
+        "pdg_values": [
+          {
+            "value": 0.003755570950236693,
+            "error_positive": 0.004765957583895453,
+            "error_negative": 0.004765957583895453,
+            "value_text": "0.004+-0.005",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034A02",
+        "description": "A(CP)(K0S pi+-) in D_s+- --> K0S pi+-",
+        "pdg_values": [
+          {
+            "value": 0.001984857808914681,
+            "error_positive": 0.001760420804569227,
+            "error_negative": 0.001760420804569227,
+            "value_text": "0.0020+-0.0018",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034A12",
+        "description": "A(CP)(K+- pi+ pi-) in D_s+- --> K+- pi+ pi-",
+        "pdg_values": [
+          {
+            "value": 0.0222286253825617,
+            "error_positive": 0.01895110456236311,
+            "error_negative": 0.01895110456236311,
+            "value_text": "0.022+-0.019",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034A28",
+        "description": "A(CP)(K0S pi+ pi0) in D_s+- --> K0S pi+- pi0",
+        "pdg_values": [
+          {
+            "value": -0.0217,
+            "error_positive": 0.04778336530634904,
+            "error_negative": 0.04778336530634904,
+            "value_text": "-0.02+-0.05",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034A39",
+        "description": "A(CP)(K+- pi+ pi- pi0) in D_s+- --> K+- pi+ pi- pi0",
+        "pdg_values": [
+          {
+            "value": 0.066,
+            "error_positive": 0.05445181356024793,
+            "error_negative": 0.05445181356024793,
+            "value_text": "0.07+-0.05",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034A03",
+        "description": "A(CP)(K+- eta) in D_s+- --> K+- eta",
+        "pdg_values": [
+          {
+            "value": 0.01818335901386749,
+            "error_positive": 0.01870114762373654,
+            "error_negative": 0.01870114762373654,
+            "value_text": "0.018+-0.019",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034A04",
+        "description": "A(CP)(K+- eta'(958)) in D_s+- --> K+- eta'(958)",
+        "pdg_values": [
+          {
+            "value": 0.06,
+            "error_positive": 0.1892141643746577,
+            "error_negative": 0.1892141643746577,
+            "value_text": "0.06+-0.19",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034L01",
+        "description": "Local CPV in D_s+- --> K+ K- K+-"
+      },
+      {
+        "pdgid": "S034TV0",
+        "description": "A(Tviol)(K0S K+- pi+ pi-) in D_s+- --> K0S K+- pi+ pi-",
+        "pdg_values": [
+          {
+            "value": -0.008497983677388382,
+            "error_positive": 0.005539475943353876,
+            "error_negative": 0.005539475943353876,
+            "value_text": "-0.008+-0.006",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034A51",
+        "description": "A(Tviol)(K0S K-+ pi+- pi+-) in D_s+- --> K0S K-+ pi+- pi+-",
+        "pdg_values": [
+          {
+            "value": 2.0E-4,
+            "error_positive": 0.002529822128134703,
+            "error_negative": 0.002529822128134703,
+            "value_text": "0.0002+-0.0025",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034FR2",
+        "description": "r(2)==A(2)(0)/A(1)(0) in D_s+ --> phi lepton+ nu_lepton",
+        "pdg_values": [
+          {
+            "value": 0.8311994677179493,
+            "error_positive": 0.07750035500529567,
+            "error_negative": 0.0774312109690306,
+            "value_text": "0.83+-0.08",
+            "scale_factor": 1.785417,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034FRV",
+        "description": "r(v)==V(0)/A(1)(0) in D_s+ --> phi lepton+ nu_lepton",
+        "pdg_values": [
+          {
+            "value": 1.76189182975311,
+            "error_positive": 0.07386997907565584,
+            "error_negative": 0.07381800087601134,
+            "value_text": "1.76+-0.07",
+            "scale_factor": 1.079769,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034GLT",
+        "description": "Gamma(L)/Gamma(T) in D_s+ --> phi lepton+ nu_lepton",
+        "pdg_values": [
+          {
+            "value": 0.7167890125503197,
+            "error_positive": 0.1825049994611685,
+            "error_negative": 0.1825049994611685,
+            "value_text": "0.72+-0.18",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034A26",
+        "description": "f_+(0) |V_cs| in D_s+ --> eta e+ nu_e",
+        "pdg_values": [
+          {
+            "value": 0.4493302180685358,
+            "error_positive": 0.009043623365232008,
+            "error_negative": 0.009043623365232008,
+            "value_text": "0.449+-0.009",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034A42",
+        "description": "f_+(0) |V_cs| in D_s+ --> eta mu+ nu_mu",
+        "pdg_values": [
+          {
+            "value": 0.452,
+            "error_positive": 0.0122065556157337,
+            "error_negative": 0.0122065556157337,
+            "value_text": "0.452+-0.012",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034A44",
+        "description": "r_1 == a_1/a_0 in D_s+ --> eta mu+ nu_mu",
+        "pdg_values": [
+          {
+            "value": -2.9,
+            "error_positive": 0.6324555320336759,
+            "error_negative": 0.6324555320336759,
+            "value_text": "-2.9+-0.6",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034A46",
+        "description": "<A(FB)**eta> in D_s+ --> eta mu+ nu_mu",
+        "pdg_values": [
+          {
+            "value": -0.059,
+            "error_positive": 0.03140063693621516,
+            "error_negative": 0.03140063693621516,
+            "value_text": "-0.059+-0.031",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034A27",
+        "description": "f_+(0) |V_cs| in D_s+ --> eta' e+ nu_e",
+        "pdg_values": [
+          {
+            "value": 0.527220477137177,
+            "error_positive": 0.02389947885338132,
+            "error_negative": 0.02389947885338132,
+            "value_text": "0.527+-0.024",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034A45",
+        "description": "r_1 == a_1/a_0 in D_s+ --> eta' mu+ nu_mu",
+        "pdg_values": [
+          {
+            "value": -10.8,
+            "error_positive": 5.481788029466298,
+            "error_negative": 5.481788029466298,
+            "value_text": "-11+-5",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034A47",
+        "description": "<A(FB)**eta'> in D_s+ --> eta' mu+ nu_mu",
+        "pdg_values": [
+          {
+            "value": -0.064,
+            "error_positive": 0.07922752047110902,
+            "error_negative": 0.07922752047110902,
+            "value_text": "-0.06+-0.08",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034A43",
+        "description": "f_+(0) |V_cs| in D_s+ --> eta' mu+ nu_mu",
+        "pdg_values": [
+          {
+            "value": 0.504,
+            "error_positive": 0.03889730067755345,
+            "error_negative": 0.03889730067755345,
+            "value_text": "0.50+-0.04",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034A50",
+        "description": "f_+(0) |V_cs| in D_s+ --> f_0(980) e+ nu_e",
+        "pdg_values": [
+          {
+            "value": 0.504,
+            "error_positive": 0.03891015291668744,
+            "error_negative": 0.03891015291668744,
+            "value_text": "0.50+-0.04",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034A22",
+        "description": "f_+(0)|V_cd| in D_s+ --> K0 e+ nu_e",
+        "pdg_values": [
+          {
+            "value": 0.144830985915493,
+            "error_positive": 0.01017607122936459,
+            "error_negative": 0.01017607122936459,
+            "value_text": "0.145+-0.010",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034A23",
+        "description": "r_v == V(0)/A_1(0) in D_s+ --> K*(892)0 e+ nu_e",
+        "pdg_values": [
+          {
+            "value": 1.67,
+            "error_positive": 0.3757658845611188,
+            "error_negative": 0.3757658845611188,
+            "value_text": "1.7+-0.4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034A24",
+        "description": "r_2 == A_2(0)/A_1(0) in D_s+ --> K*(892)0 e+ nu_e",
+        "pdg_values": [
+          {
+            "value": 0.77,
+            "error_positive": 0.2886173937932363,
+            "error_negative": 0.2886173937932363,
+            "value_text": "0.77+-0.29",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034A25",
+        "description": "f(D_s+) |V(cs)| in D_s+ --> mu+ nu_mu",
+        "pdg_values": [
+          {
+            "value": 242.681796650313,
+            "error_positive": 3.001555453074045,
+            "error_negative": 3.001555453074045,
+            "value_text": "242.7+-3.0",
+            "unit": "MeV",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034A29",
+        "description": "f(D_s+) |V(cs)| in D_s+ --> tau+ nu_tau",
+        "pdg_values": [
+          {
+            "value": 247.5046994638045,
+            "error_positive": 2.270320748145245,
+            "error_negative": 2.270320748145245,
+            "value_text": "247.5+-2.3",
+            "unit": "MeV",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      }
+    ],
+    "branching_fractions": [
+      {
+        "pdgid": "S034.25",
+        "description": "D_s()+ --> e+ semileptonic",
+        "mode_number": 1,
+        "section": "Inclusive modes",
+        "pdg_values": [
+          {
+            "value": 0.06329369727047146,
+            "error_positive": 0.001526724709130295,
+            "error_negative": 0.001526724709130295,
+            "value_text": "(6.33+-0.15)E-2",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.133",
+        "description": "D_s()+ --> pi+ anything",
+        "mode_number": 2,
+        "section": "Inclusive modes",
+        "pdg_values": [
+          {
+            "value": 1.193,
+            "error_positive": 0.0138924439894498,
+            "error_negative": 0.0138924439894498,
+            "value_text": "(119.3+-1.4)E-2",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.134",
+        "description": "D_s()+ --> pi- anything",
+        "mode_number": 3,
+        "section": "Inclusive modes",
+        "pdg_values": [
+          {
+            "value": 0.4320000000000001,
+            "error_positive": 0.00948683298050514,
+            "error_negative": 0.00948683298050514,
+            "value_text": "(43.2+-0.9)E-2",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.135",
+        "description": "D_s()+ --> pi0 anything",
+        "mode_number": 4,
+        "section": "Inclusive modes",
+        "pdg_values": [
+          {
+            "value": 1.234,
+            "error_positive": 0.06521502894272148,
+            "error_negative": 0.06521502894272148,
+            "value_text": "(123+-7)E-2",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.32",
+        "description": "D_s()+ --> K- anything",
+        "mode_number": 5,
+        "section": "Inclusive modes",
+        "pdg_values": [
+          {
+            "value": 0.187,
+            "error_positive": 0.005385164807134504,
+            "error_negative": 0.005385164807134504,
+            "value_text": "(18.7+-0.5)E-2",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.33",
+        "description": "D_s()+ --> K+ anything",
+        "mode_number": 6,
+        "section": "Inclusive modes",
+        "pdg_values": [
+          {
+            "value": 0.289,
+            "error_positive": 0.00670820393249937,
+            "error_negative": 0.00670820393249937,
+            "value_text": "(28.9+-0.7)E-2",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.138",
+        "description": "D_s()+ --> K0S anything",
+        "mode_number": 7,
+        "section": "Inclusive modes",
+        "pdg_values": [
+          {
+            "value": 0.19,
+            "error_positive": 0.01077032961426901,
+            "error_negative": 0.01077032961426901,
+            "value_text": "(19.0+-1.1)E-2",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.2",
+        "description": "D_s()+ --> eta anything",
+        "mode_number": 8,
+        "section": "Inclusive modes",
+        "pdg_values": [
+          {
+            "value": 0.299,
+            "error_positive": 0.02780287754891569,
+            "error_negative": 0.02780287754891569,
+            "value_text": "(29.9+-2.8)E-2",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.136",
+        "description": "D_s()+ --> omega anything",
+        "mode_number": 9,
+        "section": "Inclusive modes",
+        "pdg_values": [
+          {
+            "value": 0.061,
+            "error_positive": 0.01431782106327635,
+            "error_negative": 0.01431782106327635,
+            "value_text": "(6.1+-1.4)E-2",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.117",
+        "description": "D_s()+ --> eta^'() anything",
+        "mode_number": 10,
+        "section": "Inclusive modes",
+        "pdg_values": [
+          {
+            "value": 0.1027321688500728,
+            "error_positive": 0.01449814060640104,
+            "error_negative": 0.01449814060640104,
+            "value_text": "(10.3+-1.4)E-2",
+            "scale_factor": 1.106419,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.137",
+        "description": "D_s()+ --> f_0(980) anything, f_0() --> pi+ pi-",
+        "mode_number": 11,
+        "section": "Inclusive modes",
+        "pdg_values": [
+          {
+            "value": 0.013,
+            "value_text": "<1.3 E-2",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.92",
+        "description": "D_s()+ --> phi anything",
+        "mode_number": 12,
+        "section": "Inclusive modes",
+        "pdg_values": [
+          {
+            "value": 0.157,
+            "error_positive": 0.01,
+            "error_negative": 0.01,
+            "value_text": "(15.7+-1.0)E-2",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.139",
+        "description": "D_s()+ --> K+ K- anything",
+        "mode_number": 13,
+        "section": "Inclusive modes",
+        "pdg_values": [
+          {
+            "value": 0.158,
+            "error_positive": 0.00670820393249937,
+            "error_negative": 0.00670820393249937,
+            "value_text": "(15.8+-0.7)E-2",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.140",
+        "description": "D_s()+ --> K0S K+ anything",
+        "mode_number": 14,
+        "section": "Inclusive modes",
+        "pdg_values": [
+          {
+            "value": 0.058,
+            "error_positive": 0.005099019513592785,
+            "error_negative": 0.005099019513592785,
+            "value_text": "(5.8+-0.5)E-2",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.141",
+        "description": "D_s()+ --> K0S K- anything",
+        "mode_number": 15,
+        "section": "Inclusive modes",
+        "pdg_values": [
+          {
+            "value": 0.019,
+            "error_positive": 0.00412310562561766,
+            "error_negative": 0.00412310562561766,
+            "value_text": "(1.9+-0.4)E-2",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.142",
+        "description": "D_s()+ --> 2K0S anything",
+        "mode_number": 16,
+        "section": "Inclusive modes",
+        "pdg_values": [
+          {
+            "value": 0.017,
+            "error_positive": 0.003162277660168379,
+            "error_negative": 0.003162277660168379,
+            "value_text": "(1.70+-0.32)E-2",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.143",
+        "description": "D_s()+ --> 2K+ anything",
+        "mode_number": 17,
+        "section": "Inclusive modes",
+        "pdg_values": [
+          {
+            "value": 0.0026,
+            "value_text": "<2.6 E-3",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.144",
+        "description": "D_s()+ --> 2K- anything",
+        "mode_number": 18,
+        "section": "Inclusive modes",
+        "pdg_values": [
+          {
+            "value": 6.0E-4,
+            "value_text": "<6 E-4",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.236",
+        "description": "D_s()+ --> 2pi+ pi- + anything",
+        "mode_number": 19,
+        "section": "Inclusive modes",
+        "pdg_values": [
+          {
+            "value": 0.3281,
+            "error_positive": 0.0072069410986909,
+            "error_negative": 0.0072069410986909,
+            "value_text": "(32.8+-0.7)E-2",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.118",
+        "description": "D_s()+ --> e+ nu_e",
+        "mode_number": 20,
+        "section": "Leptonic and semileptonic modes",
+        "pdg_values": [
+          {
+            "value": 8.299999999999998E-5,
+            "value_text": "<8.3 E-5",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.7",
+        "description": "D_s()+ --> mu+ nu_mu",
+        "mode_number": 21,
+        "section": "Leptonic and semileptonic modes",
+        "pdg_values": [
+          {
+            "value": 0.005369060426144293,
+            "error_positive": 1.104769167833508E-4,
+            "error_negative": 1.104769167833508E-4,
+            "value_text": "(5.37+-0.11)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.89",
+        "description": "D_s()+ --> tau+ nu_tau",
+        "mode_number": 22,
+        "section": "Leptonic and semileptonic modes",
+        "pdg_values": [
+          {
+            "value": 0.05392330166109127,
+            "error_positive": 8.953814713756793E-4,
+            "error_negative": 8.942192172162408E-4,
+            "value_text": "(5.39+-0.09)E-2",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.169",
+        "description": "D_s()+ --> gamma e+ nu_e",
+        "mode_number": 23,
+        "section": "Leptonic and semileptonic modes",
+        "pdg_values": [
+          {
+            "value": 1.3E-4,
+            "value_text": "<1.3 E-4",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.125",
+        "description": "D_s()+ --> K+ K- e+ nu_e",
+        "mode_number": 24,
+        "section": "Leptonic and semileptonic modes"
+      },
+      {
+        "pdgid": "S034.206",
+        "description": "D_s()+ --> K0S K0S e+ nu_e",
+        "mode_number": 25,
+        "section": "Leptonic and semileptonic modes",
+        "pdg_values": [
+          {
+            "value": 3.8E-4,
+            "value_text": "<3.8 E-4",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.30",
+        "description": "D_s()+ --> phi e+ nu_e",
+        "mode_number": 26,
+        "section": "Leptonic and semileptonic modes",
+        "pdg_values": [
+          {
+            "value": 0.02335347076587969,
+            "error_positive": 0.001204705575664625,
+            "error_negative": 0.001204705575664625,
+            "value_text": "(2.34+-0.12)E-2",
+            "scale_factor": 1.16277,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.243",
+        "description": "D_s()+ --> K_1(1270)0 e+ nu_e",
+        "mode_number": 27,
+        "section": "Leptonic and semileptonic modes",
+        "pdg_values": [
+          {
+            "value": 4.1E-4,
+            "value_text": "<4.1 E-4",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.244",
+        "description": "D_s()+ --> b_1(1235)0 e+ nu_e , b_1()0 --> omega pi0",
+        "mode_number": 28,
+        "section": "Leptonic and semileptonic modes",
+        "pdg_values": [
+          {
+            "value": 6.4E-4,
+            "value_text": "<6.4 E-4",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.166",
+        "description": "D_s()+ --> phi mu+ nu_mu",
+        "mode_number": 29,
+        "section": "Leptonic and semileptonic modes",
+        "pdg_values": [
+          {
+            "value": 0.02236655629139073,
+            "error_positive": 0.001115365292224632,
+            "error_negative": 0.001115365292224632,
+            "value_text": "(2.24+-0.11)E-2",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.86",
+        "description": "D_s()+ --> eta e+ nu_e",
+        "mode_number": 30,
+        "section": "Leptonic and semileptonic modes",
+        "pdg_values": [
+          {
+            "value": 0.02271435913730597,
+            "error_positive": 5.629369258698935E-4,
+            "error_negative": 5.629369258698935E-4,
+            "value_text": "(2.27+-0.06)E-2",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.87",
+        "description": "D_s()+ --> eta^'(958) e+ nu_e",
+        "mode_number": 31,
+        "section": "Leptonic and semileptonic modes",
+        "pdg_values": [
+          {
+            "value": 0.008059018200365042,
+            "error_positive": 3.930593890085659E-4,
+            "error_negative": 3.930593890085659E-4,
+            "value_text": "(8.1+-0.4)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.167",
+        "description": "D_s()+ --> eta mu+ nu_mu",
+        "mode_number": 32,
+        "section": "Leptonic and semileptonic modes",
+        "pdg_values": [
+          {
+            "value": 0.02239285605117792,
+            "error_positive": 7.19868555888377E-4,
+            "error_negative": 7.19868555888377E-4,
+            "value_text": "(2.24+-0.07)E-2",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.168",
+        "description": "D_s()+ --> eta^'(958) mu+ nu_mu",
+        "mode_number": 33,
+        "section": "Leptonic and semileptonic modes",
+        "pdg_values": [
+          {
+            "value": 0.008042850530620128,
+            "error_positive": 6.132444991896844E-4,
+            "error_negative": 6.132444991896844E-4,
+            "value_text": "(8.0+-0.6)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.153",
+        "description": "D_s()+ --> omega e+ nu_e",
+        "mode_number": 34,
+        "section": "Leptonic and semileptonic modes",
+        "pdg_values": [
+          {
+            "value": 0.002,
+            "value_text": "<2.0 E-3",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.145",
+        "description": "D_s()+ --> K0 e+ nu_e",
+        "mode_number": 35,
+        "section": "Leptonic and semileptonic modes",
+        "pdg_values": [
+          {
+            "value": 0.00288269616071912,
+            "error_positive": 2.573561436134158E-4,
+            "error_negative": 2.573561436134158E-4,
+            "value_text": "(2.88+-0.26)E-3",
+            "scale_factor": 1.21015,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.146",
+        "description": "D_s()+ --> K^*(892)0 e+ nu_e",
+        "mode_number": 36,
+        "section": "Leptonic and semileptonic modes",
+        "pdg_values": [
+          {
+            "value": 0.002050134630417789,
+            "error_positive": 1.992995638839583E-4,
+            "error_negative": 1.992995638839583E-4,
+            "value_text": "(2.05+-0.20)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.205",
+        "description": "D_s()+ --> f_0(500) e+ nu_e , f_0() --> pi0 pi0",
+        "mode_number": 37,
+        "section": "Leptonic and semileptonic modes",
+        "pdg_values": [
+          {
+            "value": 7.3E-4,
+            "value_text": "<7.3 E-4",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.265",
+        "description": "D_s()+ --> f_0(500) e+ nu_e , f_0() --> pi+ pi-",
+        "mode_number": 38,
+        "section": "Leptonic and semileptonic modes",
+        "pdg_values": [
+          {
+            "value": 3.3E-4,
+            "value_text": "<3.3 E-4",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.204",
+        "description": "D_s()+ --> f_0(980) e+ nu_e , f_0() --> pi0 pi0",
+        "mode_number": 39,
+        "section": "Leptonic and semileptonic modes",
+        "pdg_values": [
+          {
+            "value": 7.900000000000001E-4,
+            "error_positive": 1.456021977856104E-4,
+            "error_negative": 1.456021977856104E-4,
+            "value_text": "(7.9+-1.5)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.147",
+        "description": "D_s()+ --> f_0(980) e+ nu_e , f_0() --> pi+ pi-",
+        "mode_number": 40,
+        "section": "Leptonic and semileptonic modes",
+        "pdg_values": [
+          {
+            "value": 0.001643042912873862,
+            "error_positive": 1.322506978209274E-4,
+            "error_negative": 1.322506978209274E-4,
+            "value_text": "(1.64+-0.13)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.246",
+        "description": "D_s()+ --> f_0(980) mu+ nu_mu , f_0() --> K+ K-",
+        "mode_number": 41,
+        "section": "Leptonic and semileptonic modes",
+        "pdg_values": [
+          {
+            "value": 5.45E-4,
+            "value_text": "<5.45 E-4",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.175",
+        "description": "D_s()+ --> a_0(980)0 e+ nu_e , a_0()0 --> pi0 eta",
+        "mode_number": 42,
+        "section": "Leptonic and semileptonic modes",
+        "pdg_values": [
+          {
+            "value": 1.2E-4,
+            "value_text": "<1.2 E-4",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.216",
+        "description": "D_s()+ --> pi0 e+ nu_e",
+        "mode_number": 43,
+        "section": "Leptonic and semileptonic modes",
+        "pdg_values": [
+          {
+            "value": 6.400000000000001E-5,
+            "value_text": "<6.4 E-5",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.22",
+        "description": "D_s()+ --> K+ K0S",
+        "mode_number": 44,
+        "section": "Hadronic modes with a K Kbar pair",
+        "pdg_values": [
+          {
+            "value": 0.01500291908417376,
+            "error_positive": 1.430139525105218E-4,
+            "error_negative": 1.430139525105218E-4,
+            "value_text": "(1.500+-0.014)E-2",
+            "scale_factor": 1.007735,
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.170",
+        "description": "D_s()+ --> K+ K0L",
+        "mode_number": 45,
+        "section": "Hadronic modes with a K Kbar pair",
+        "pdg_values": [
+          {
+            "value": 0.01485,
+            "error_positive": 6.03075451332584E-4,
+            "error_negative": 6.03075451332584E-4,
+            "value_text": "(1.49+-0.06)E-2",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.272",
+        "description": "D_s()+ --> K0S K0L pi+",
+        "mode_number": 46,
+        "section": "Hadronic modes with a K Kbar pair",
+        "pdg_values": [
+          {
+            "value": 0.0186,
+            "error_positive": 6.708203932499369E-4,
+            "error_negative": 6.708203932499369E-4,
+            "value_text": "(1.86+-0.07)E-2",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.273",
+        "description": "D_s()+ --> phi(1020) pi+ , phi --> K0L K0S",
+        "mode_number": 47,
+        "section": "Hadronic modes with a K Kbar pair",
+        "pdg_values": [
+          {
+            "value": 0.0130572,
+            "error_positive": 5.825703391007819E-4,
+            "error_negative": 5.825703391007819E-4,
+            "value_text": "(1.31+-0.06)E-2",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.274",
+        "description": "D_s()+ --> K0L K^*(892)+ , K^*()+ --> K0S pi+",
+        "mode_number": 48,
+        "section": "Hadronic modes with a K Kbar pair",
+        "pdg_values": [
+          {
+            "value": 0.0035898,
+            "error_positive": 3.180822063555269E-4,
+            "error_negative": 3.180822063555269E-4,
+            "value_text": "(3.59+-0.32)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.275",
+        "description": "D_s()+ --> K0S K^*(892)+ , K^*()+ --> K0L pi+",
+        "mode_number": 49,
+        "section": "Hadronic modes with a K Kbar pair",
+        "pdg_values": [
+          {
+            "value": 0.0026784,
+            "error_positive": 3.301025295268123E-4,
+            "error_negative": 3.301025295268123E-4,
+            "value_text": "(2.68+-0.33)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.276",
+        "description": "D_s()+ --> phi(1680) pi+ , phi --> K0L K0S",
+        "mode_number": 50,
+        "section": "Hadronic modes with a K Kbar pair",
+        "pdg_values": [
+          {
+            "value": 6.138E-4,
+            "error_positive": 2.132248812873394E-4,
+            "error_negative": 2.132248812873394E-4,
+            "value_text": "(6.1+-2.1)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.164",
+        "description": "D_s()+ --> K+ Kbar0",
+        "mode_number": 51,
+        "section": "Hadronic modes with a K Kbar pair",
+        "pdg_values": [
+          {
+            "value": 0.0295,
+            "error_positive": 0.00142126704035519,
+            "error_negative": 0.00142126704035519,
+            "value_text": "(2.95+-0.14)E-2",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.40",
+        "description": "D_s()+ --> K+ K- pi+",
+        "mode_number": 52,
+        "section": "Hadronic modes with a K Kbar pair",
+        "pdg_values": [
+          {
+            "value": 0.054527737199799,
+            "error_positive": 8.182539937104417E-4,
+            "error_negative": 8.182539937104417E-4,
+            "value_text": "(5.45+-0.08)E-2",
+            "scale_factor": 1.275321,
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.6",
+        "description": "D_s()+ --> phi pi+",
+        "mode_number": 53,
+        "section": "Hadronic modes with a K Kbar pair",
+        "pdg_values": [
+          {
+            "value": 0.04491919469622299,
+            "error_positive": 0.004018852146507166,
+            "error_negative": 0.004018852146507166,
+            "value_text": "(4.5+-0.4)E-2",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.114",
+        "description": "D_s()+ --> phi pi+ , phi --> K+ K-",
+        "mode_number": 54,
+        "section": "Hadronic modes with a K Kbar pair",
+        "pdg_values": [
+          {
+            "value": 0.0224807077135894,
+            "error_positive": 4.94747976883683E-4,
+            "error_negative": 4.94747976883683E-4,
+            "value_text": "(2.25+-0.05)E-2",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.232",
+        "description": "D_s()+ --> K+ Kbar^*(892)0",
+        "mode_number": 55,
+        "section": "Hadronic modes with a K Kbar pair",
+        "pdg_values": [
+          {
+            "value": 0.1266721290433488,
+            "error_positive": 0.03673896844793597,
+            "error_negative": 0.03147884970552134,
+            "value_text": "(12.7+4.0-3.1)E-2",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.115",
+        "description": "D_s()+ --> K+ Kbar^*(892)0 , Kbar^*()0 --> K- pi+",
+        "mode_number": 56,
+        "section": "Hadronic modes with a K Kbar pair",
+        "pdg_values": [
+          {
+            "value": 0.02614120190758231,
+            "error_positive": 4.947923734451722E-4,
+            "error_negative": 4.947923734451722E-4,
+            "value_text": "(2.61+-0.05)E-2",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.227",
+        "description": "D_s()+ --> K+ Kbar^*(892)0 , Kbar^*()0 --> K0S pi0",
+        "mode_number": 57,
+        "section": "Hadronic modes with a K Kbar pair",
+        "pdg_values": [
+          {
+            "value": 0.004809574846625766,
+            "error_positive": 4.372798798125507E-4,
+            "error_negative": 4.372798798125507E-4,
+            "value_text": "(4.8+-0.4)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.79",
+        "description": "D_s()+ --> f_0(980) pi+ , f_0() --> K+ K-",
+        "mode_number": 58,
+        "section": "Hadronic modes with a K Kbar pair",
+        "pdg_values": [
+          {
+            "value": 0.01121721827317634,
+            "error_positive": 0.001917134578762624,
+            "error_negative": 0.001917134578762624,
+            "value_text": "(1.12+-0.19)E-2",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.148",
+        "description": "D_s()+ --> f_0(1370) pi+ , f_0() --> K+ K-",
+        "mode_number": 59,
+        "section": "Hadronic modes with a K Kbar pair",
+        "pdg_values": [
+          {
+            "value": 7.174172438964326E-4,
+            "error_positive": 2.952280891788261E-4,
+            "error_negative": 2.952280891788261E-4,
+            "value_text": "(7.2+-3.0)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.88",
+        "description": "D_s()+ --> f_0(1710) pi+ , f_0() --> K+ K-",
+        "mode_number": 60,
+        "section": "Hadronic modes with a K Kbar pair",
+        "pdg_values": [
+          {
+            "value": 6.82327499104289E-4,
+            "error_positive": 2.826625990792204E-4,
+            "error_negative": 2.826625990792204E-4,
+            "value_text": "(6.8+-2.8)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.229",
+        "description": "D_s()+ --> a_0(980)+ pi0 , a_0()+ --> K+ K0S",
+        "mode_number": 61,
+        "section": "Hadronic modes with a K Kbar pair",
+        "pdg_values": [
+          {
+            "value": 0.001132529856850715,
+            "error_positive": 3.647974671504531E-4,
+            "error_negative": 3.647974671504531E-4,
+            "value_text": "(1.1+-0.4)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.231",
+        "description": "D_s()+ --> a_0(1710)+ pi0 , a_0()+ --> K+ K0S",
+        "mode_number": 62,
+        "section": "Hadronic modes with a K Kbar pair",
+        "pdg_values": [
+          {
+            "value": 0.003471130470347647,
+            "error_positive": 5.839461732345777E-4,
+            "error_negative": 5.839461732345777E-4,
+            "value_text": "(3.5+-0.6)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.80",
+        "description": "D_s()+ --> K+ Kbar_0^*(1430)0 , Kbar_0^*() --> K- pi+",
+        "mode_number": 63,
+        "section": "Hadronic modes with a K Kbar pair",
+        "pdg_values": [
+          {
+            "value": 0.001785355961199386,
+            "error_positive": 2.568410006343471E-4,
+            "error_negative": 2.568410006343471E-4,
+            "value_text": "(1.79+-0.26)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.230",
+        "description": "D_s()+ --> K+ Kbar^*(1410)0 , Kbar_0^*() --> K0S pi0",
+        "mode_number": 64,
+        "section": "Hadronic modes with a K Kbar pair",
+        "pdg_values": [
+          {
+            "value": 8.82490797546012E-4,
+            "error_positive": 2.815030051481588E-4,
+            "error_negative": 2.815030051481588E-4,
+            "value_text": "(8.8+-2.8)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.162",
+        "description": "D_s()+ --> K+ K0S pi0",
+        "mode_number": 65,
+        "section": "Hadronic modes with a K Kbar pair",
+        "pdg_values": [
+          {
+            "value": 0.0147081799591002,
+            "error_positive": 2.805195297015295E-4,
+            "error_negative": 2.805195297015295E-4,
+            "value_text": "(1.471+-0.028)E-2",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.228",
+        "description": "D_s()+ --> K^*(892)+ K0S , K^*()+ --> K+ pi0",
+        "mode_number": 66,
+        "section": "Hadronic modes with a K Kbar pair",
+        "pdg_values": [
+          {
+            "value": 0.002044437014314928,
+            "error_positive": 3.171746967090609E-4,
+            "error_negative": 3.171746967090609E-4,
+            "value_text": "(2.04+-0.32)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.163",
+        "description": "D_s()+ --> 2 K0S pi+",
+        "mode_number": 67,
+        "section": "Hadronic modes with a K Kbar pair",
+        "pdg_values": [
+          {
+            "value": 0.007322222222222222,
+            "error_positive": 1.374368541872554E-4,
+            "error_negative": 1.374368541872554E-4,
+            "value_text": "(7.32+-0.14)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.212",
+        "description": "D_s()+ --> f_0(980) pi+ , f_0() --> K0S K0S",
+        "mode_number": 68,
+        "section": "Hadronic modes with a K Kbar pair",
+        "pdg_values": [
+          {
+            "value": 1.8E-4,
+            "value_text": "<1.8 E-4",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.210",
+        "description": "D_s()+ --> f_0(1710) pi+ , f_0() --> K0S K0S",
+        "mode_number": 69,
+        "section": "Hadronic modes with a K Kbar pair",
+        "pdg_values": [
+          {
+            "value": 0.003390188888888889,
+            "error_positive": 3.123357881637986E-4,
+            "error_negative": 3.123357881637986E-4,
+            "value_text": "(3.39+-0.31)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.211",
+        "description": "D_s()+ --> K^*(892)+ K0S , K^*()+ --> K0S pi+",
+        "mode_number": 70,
+        "section": "Hadronic modes with a K Kbar pair",
+        "pdg_values": [
+          {
+            "value": 0.003185166666666666,
+            "error_positive": 2.940458205244571E-4,
+            "error_negative": 2.940458205244571E-4,
+            "value_text": "(3.19+-0.29)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.46",
+        "description": "D_s()+ --> K0 Kbar0 pi+",
+        "mode_number": 71,
+        "section": "Hadronic modes with a K Kbar pair"
+      },
+      {
+        "pdgid": "S034.24",
+        "description": "D_s()+ --> K^*(892)+ Kbar0",
+        "mode_number": 72,
+        "section": "Hadronic modes with a K Kbar pair",
+        "pdg_values": [
+          {
+            "value": 0.05390303363546759,
+            "error_positive": 0.0120970850079797,
+            "error_negative": 0.0120970850079797,
+            "value_text": "(5.4+-1.2)E-2",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.5",
+        "description": "D_s()+ --> phi rho+",
+        "mode_number": 73,
+        "section": "Hadronic modes with a K Kbar pair",
+        "pdg_values": [
+          {
+            "value": 0.04942969885917944,
+            "error_positive": 0.007655486282589446,
+            "error_negative": 0.007569011259132308,
+            "value_text": "(4.9+-0.8)E-2",
+            "scale_factor": 2.988441,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.41",
+        "description": "D_s()+ --> K+ K- pi+ pi0",
+        "mode_number": 74,
+        "section": "Hadronic modes with a K Kbar pair",
+        "pdg_values": [
+          {
+            "value": 0.05532617929683855,
+            "error_positive": 0.00154731423977439,
+            "error_negative": 0.00154731423977439,
+            "value_text": "(5.53+-0.15)E-2",
+            "scale_factor": 1.308181,
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.177",
+        "description": "D_s()+ --> Kbar_1(1270)0 K+ , Kbar_1(1270)0 --> K- rho+",
+        "mode_number": 75,
+        "section": "Hadronic modes with a K Kbar pair",
+        "pdg_values": [
+          {
+            "value": 0.005699999999999999,
+            "error_positive": 6.403124237432849E-4,
+            "error_negative": 6.403124237432849E-4,
+            "value_text": "(5.7+-0.6)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.176",
+        "description": "D_s()+ --> Kbar_1(1270)0 K+ , Kbar_1(1270)0 --> K^*(892) pi",
+        "mode_number": 76,
+        "section": "Hadronic modes with a K Kbar pair",
+        "pdg_values": [
+          {
+            "value": 0.0131,
+            "error_positive": 0.002545584412271571,
+            "error_negative": 0.002545584412271571,
+            "value_text": "(1.31+-0.25)E-2",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.178",
+        "description": "D_s()+ --> Kbar_1(1400)0 K+ , Kbar_1(1400)0 --> K^*(892) pi",
+        "mode_number": 77,
+        "section": "Hadronic modes with a K Kbar pair",
+        "pdg_values": [
+          {
+            "value": 0.0198,
+            "error_positive": 0.004186884283091665,
+            "error_negative": 0.004186884283091665,
+            "value_text": "(2.0+-0.4)E-2",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.179",
+        "description": "D_s()+ --> a_0(980)0 rho+ , a_0()0 --> K+ K-",
+        "mode_number": 78,
+        "section": "Hadronic modes with a K Kbar pair",
+        "pdg_values": [
+          {
+            "value": 0.0019,
+            "error_positive": 4.242640687119285E-4,
+            "error_negative": 4.242640687119285E-4,
+            "value_text": "(1.9+-0.4)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.180",
+        "description": "D_s()+ --> f_1(1420)0 pi+ , f_1(1420)0 --> K^*(892)-+ K+-",
+        "mode_number": 79,
+        "section": "Hadronic modes with a K Kbar pair",
+        "pdg_values": [
+          {
+            "value": 0.0039,
+            "error_positive": 6.708203932499369E-4,
+            "error_negative": 6.708203932499369E-4,
+            "value_text": "(3.9+-0.7)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.181",
+        "description": "D_s()+ --> f_1(1420)0 pi+ , f_1()0 --> a_0(980)0 pi0 , a_0()0 --> K+ K-",
+        "mode_number": 80,
+        "section": "Hadronic modes with a K Kbar pair",
+        "pdg_values": [
+          {
+            "value": 4.0E-4,
+            "error_positive": 1.414213562373095E-4,
+            "error_negative": 1.414213562373095E-4,
+            "value_text": "(4.0+-1.4)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.182",
+        "description": "D_s()+ --> eta(1475) pi+ , eta --> a_0(980)0 pi0 , a_0()0 --> K+ K-",
+        "mode_number": 81,
+        "section": "Hadronic modes with a K Kbar pair",
+        "pdg_values": [
+          {
+            "value": 7.000000000000001E-4,
+            "error_positive": 2.82842712474619E-4,
+            "error_negative": 2.82842712474619E-4,
+            "value_text": "(7.0+-2.8)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.26",
+        "description": "D_s()+ --> K0S K- 2pi+",
+        "mode_number": 82,
+        "section": "Hadronic modes with a K Kbar pair",
+        "pdg_values": [
+          {
+            "value": 0.0156870689559691,
+            "error_positive": 2.753851028141927E-4,
+            "error_negative": 2.753851028141927E-4,
+            "value_text": "(1.569+-0.028)E-2",
+            "scale_factor": 1.026422,
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.245",
+        "description": "D_s()+ --> K+ K- K0S pi+",
+        "mode_number": 83,
+        "section": "Hadronic modes with a K Kbar pair",
+        "pdg_values": [
+          {
+            "value": 1.269669977477616E-4,
+            "error_positive": 1.479478531011006E-5,
+            "error_negative": 1.479478531011006E-5,
+            "value_text": "(1.27+-0.15)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.27",
+        "description": "D_s()+ --> K^*(892)+ Kbar^*(892)0",
+        "mode_number": 84,
+        "section": "Hadronic modes with a K Kbar pair",
+        "pdg_values": [
+          {
+            "value": 0.0564,
+            "error_positive": 0.00354682957019364,
+            "error_negative": 0.00354682957019364,
+            "value_text": "(5.64+-0.35)E-2",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.199",
+        "description": "D_s()+ --> eta(1475) K0S , eta --> K^*(892)0 pi+ , K^*()0 --> K- pi+",
+        "mode_number": 85,
+        "section": "Hadronic modes with a K Kbar pair",
+        "pdg_values": [
+          {
+            "value": 3.451155170313202E-4,
+            "error_positive": 9.939854316498578E-5,
+            "error_negative": 9.939854316498578E-5,
+            "value_text": "(3.5+-1.0)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.200",
+        "description": "D_s()+ --> eta(1475) pi+ , eta --> Kbar^*(892)+ K- , Kbar^*()+ --> K0S pi+",
+        "mode_number": 86,
+        "section": "Hadronic modes with a K Kbar pair",
+        "pdg_values": [
+          {
+            "value": 3.451155170313202E-4,
+            "error_positive": 9.939854316498578E-5,
+            "error_negative": 9.939854316498578E-5,
+            "value_text": "(3.5+-1.0)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.196",
+        "description": "D_s()+ --> eta(1475) pi+ , eta --> a_0(980)- pi+ , a_0()- --> K0S K-",
+        "mode_number": 87,
+        "section": "Hadronic modes with a K Kbar pair",
+        "pdg_values": [
+          {
+            "value": 0.001694203447244663,
+            "error_positive": 9.124959889514734E-4,
+            "error_negative": 9.124959889514734E-4,
+            "value_text": "(1.7+-0.9)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.202",
+        "description": "D_s()+ --> f_1(1285) pi+ , f_1 --> a_0(980)- pi+ , a_0()- --> K0S K-",
+        "mode_number": 88,
+        "section": "Hadronic modes with a K Kbar pair",
+        "pdg_values": [
+          {
+            "value": 3.451155170313202E-4,
+            "error_positive": 8.469442087055626E-5,
+            "error_negative": 8.469442087055626E-5,
+            "value_text": "(3.5+-0.8)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.43",
+        "description": "D_s()+ --> K+ K0S pi+ pi-",
+        "mode_number": 89,
+        "section": "Hadronic modes with a K Kbar pair",
+        "pdg_values": [
+          {
+            "value": 0.009335808657923645,
+            "error_positive": 2.185756624321285E-4,
+            "error_negative": 2.185756624321285E-4,
+            "value_text": "(9.34+-0.22)E-3",
+            "scale_factor": 1.0236,
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.42",
+        "description": "D_s()+ --> K+ K- 2pi+ pi-",
+        "mode_number": 90,
+        "section": "Hadronic modes with a K Kbar pair",
+        "pdg_values": [
+          {
+            "value": 0.0066,
+            "error_positive": 6.04400529450463E-4,
+            "error_negative": 6.04400529450463E-4,
+            "value_text": "(6.6+-0.6)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.8",
+        "description": "D_s()+ --> phi 2pi+ pi-",
+        "mode_number": 91,
+        "section": "Hadronic modes with a K Kbar pair",
+        "pdg_values": [
+          {
+            "value": 0.01207948271663208,
+            "error_positive": 0.001641224293856593,
+            "error_negative": 0.001641224293856593,
+            "value_text": "(1.21+-0.16)E-2",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.105",
+        "description": "D_s()+ --> phi rho0 pi+ , phi --> K+ K-",
+        "mode_number": 92,
+        "section": "Hadronic modes with a K Kbar pair",
+        "pdg_values": [
+          {
+            "value": 0.00495,
+            "error_positive": 6.572619340871643E-4,
+            "error_negative": 6.572619340871643E-4,
+            "value_text": "(4.9+-0.7)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.106",
+        "description": "D_s()+ --> phi a_1(1260)+ , phi --> K+ K- , a_1()+ --> rho0 pi+",
+        "mode_number": 93,
+        "section": "Hadronic modes with a K Kbar pair",
+        "pdg_values": [
+          {
+            "value": 0.007470299996372464,
+            "error_positive": 0.001202366298824894,
+            "error_negative": 0.001202366298824894,
+            "value_text": "(7.5+-1.2)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.174",
+        "description": "D_s()+ --> phi 2pi+ pi- non- rho , phi --> K+ K-",
+        "mode_number": 94,
+        "section": "Hadronic modes with a K Kbar pair",
+        "pdg_values": [
+          {
+            "value": 0.001386,
+            "error_positive": 5.308726118382827E-4,
+            "error_negative": 5.308726118382827E-4,
+            "value_text": "(1.4+-0.5)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.104",
+        "description": "D_s()+ --> K+ K- rho0 pi+ non-phi",
+        "mode_number": 95,
+        "section": "Hadronic modes with a K Kbar pair",
+        "pdg_values": [
+          {
+            "value": 2.0E-4,
+            "value_text": "<2.0 E-4",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.107",
+        "description": "D_s()+ --> K+ K- 2pi+ pi- nonresonant",
+        "mode_number": 96,
+        "section": "Hadronic modes with a K Kbar pair",
+        "pdg_values": [
+          {
+            "value": 0.001016096244659321,
+            "error_positive": 3.989755728790785E-4,
+            "error_negative": 3.989755728790785E-4,
+            "value_text": "(1.0+-0.4)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.112",
+        "description": "D_s()+ --> 2K0S 2pi+ pi-",
+        "mode_number": 97,
+        "section": "Hadronic modes with a K Kbar pair",
+        "pdg_values": [
+          {
+            "value": 8.000405167544241E-4,
+            "error_positive": 3.330692293094158E-4,
+            "error_negative": 3.330692293094158E-4,
+            "value_text": "(8.0+-3.3)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.119",
+        "description": "D_s()+ --> pi+ pi0",
+        "mode_number": 98,
+        "section": "Hadronic modes without K's",
+        "pdg_values": [
+          {
+            "value": 1.2E-4,
+            "value_text": "<1.2 E-4",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.15",
+        "description": "D_s()+ --> 2pi+ pi-",
+        "mode_number": 99,
+        "section": "Hadronic modes without K's",
+        "pdg_values": [
+          {
+            "value": 0.01090211480507778,
+            "error_positive": 1.367608135897909E-4,
+            "error_negative": 1.367608135897909E-4,
+            "value_text": "(1.090+-0.014)E-2",
+            "scale_factor": 1.029532,
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.10",
+        "description": "D_s()+ --> rho0 pi+",
+        "mode_number": 100,
+        "section": "Hadronic modes without K's",
+        "pdg_values": [
+          {
+            "value": 1.138376481238104E-4,
+            "error_positive": 1.646396248174934E-5,
+            "error_negative": 1.646396248174934E-5,
+            "value_text": "(1.14+-0.16)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.233",
+        "description": "D_s()+ --> omega pi+ , omega --> pi+ pi-",
+        "mode_number": 101,
+        "section": "Hadronic modes without K's",
+        "pdg_values": [
+          {
+            "value": 3.924761329828001E-5,
+            "error_positive": 4.479687076766157E-6,
+            "error_negative": 4.479687076766157E-6,
+            "value_text": "(3.9+-0.4)E-5",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.113",
+        "description": "D_s()+ --> pi+ ( pi+ pi- )(S-wave)",
+        "mode_number": 102,
+        "section": "Hadronic modes without K's",
+        "pdg_values": [
+          {
+            "value": 0.00923224939383343,
+            "error_positive": 1.334651824489345E-4,
+            "error_negative": 1.334651824489345E-4,
+            "value_text": "(9.23+-0.13)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.14",
+        "description": "D_s()+ --> f_0(980) pi+ , f_0() --> pi+ pi-",
+        "mode_number": 103,
+        "section": "Hadronic modes without K's",
+        "pdg_values": "no summary value"
+      },
+      {
+        "pdgid": "S034.102",
+        "description": "D_s()+ --> f_0(1370) pi+ , f_0() --> pi+ pi-",
+        "mode_number": 104,
+        "section": "Hadronic modes without K's",
+        "pdg_values": "no summary value"
+      },
+      {
+        "pdgid": "S034.91",
+        "description": "D_s()+ --> f_0(1500) pi+ , f_0() --> pi+ pi-",
+        "mode_number": 105,
+        "section": "Hadronic modes without K's",
+        "pdg_values": "no summary value"
+      },
+      {
+        "pdgid": "S034.90",
+        "description": "D_s()+ --> f_2(1270) pi+ , f_2() --> pi+ pi-",
+        "mode_number": 106,
+        "section": "Hadronic modes without K's",
+        "pdg_values": [
+          {
+            "value": 0.001415599837061162,
+            "error_positive": 1.046559674766497E-4,
+            "error_negative": 1.046559674766497E-4,
+            "value_text": "(1.42+-0.10)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.235",
+        "description": "D_s()+ --> f_2^'(1525)0 pi+ , f_2^' --> pi+ pi-",
+        "mode_number": 107,
+        "section": "Hadronic modes without K's",
+        "pdg_values": [
+          {
+            "value": 5.756316617081068E-6,
+            "error_positive": 2.039973886019479E-6,
+            "error_negative": 2.039973886019479E-6,
+            "value_text": "(5.8+-2.0)E-6",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.103",
+        "description": "D_s()+ --> rho(1450)0 pi+ , rho0 --> pi+ pi-",
+        "mode_number": 108,
+        "section": "Hadronic modes without K's",
+        "pdg_values": [
+          {
+            "value": 1.811551023056946E-4,
+            "error_positive": 6.296516660434849E-5,
+            "error_negative": 6.296516660434849E-5,
+            "value_text": "(1.8+-0.6)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.234",
+        "description": "D_s()+ --> rho(1700)0 pi+ , rho0 --> pi+ pi-",
+        "mode_number": 109,
+        "section": "Hadronic modes without K's",
+        "pdg_values": [
+          {
+            "value": 3.97927190385339E-5,
+            "error_positive": 3.778899529842549E-5,
+            "error_negative": 3.778899529842549E-5,
+            "value_text": "(4+-4)E-5",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.149",
+        "description": "D_s()+ --> pi+ 2pi0",
+        "mode_number": 110,
+        "section": "Hadronic modes without K's",
+        "pdg_values": [
+          {
+            "value": 0.005151515151515152,
+            "error_positive": 4.520131393851649E-4,
+            "error_negative": 4.520131393851649E-4,
+            "value_text": "(5.2+-0.5)E-3",
+            "scale_factor": 1.066004,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.213",
+        "description": "D_s()+ --> f_0(980) pi+ , f_0() --> pi0 pi0",
+        "mode_number": 111,
+        "section": "Hadronic modes without K's",
+        "pdg_values": [
+          {
+            "value": 0.002853939393939394,
+            "error_positive": 5.717006249224124E-4,
+            "error_negative": 5.717006249224124E-4,
+            "value_text": "(2.9+-0.6)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.214",
+        "description": "D_s()+ --> f_0(1370) pi+ , f_0() --> pi0 pi0",
+        "mode_number": 112,
+        "section": "Hadronic modes without K's",
+        "pdg_values": [
+          {
+            "value": 0.001313636363636364,
+            "error_positive": 5.58425786462904E-4,
+            "error_negative": 5.58425786462904E-4,
+            "value_text": "(1.3+-0.6)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.215",
+        "description": "D_s()+ --> f_2(1270) pi+ , f_2 --> pi0 pi0",
+        "mode_number": 113,
+        "section": "Hadronic modes without K's",
+        "pdg_values": [
+          {
+            "value": 4.996969696969696E-4,
+            "error_positive": 3.460897965962742E-4,
+            "error_negative": 3.460897965962742E-4,
+            "value_text": "(5.0+-3.5)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.18",
+        "description": "D_s()+ --> 2pi+ pi- pi0",
+        "mode_number": 114,
+        "section": "Hadronic modes without K's"
+      },
+      {
+        "pdgid": "S034.19",
+        "description": "D_s()+ --> omega pi+",
+        "mode_number": 115,
+        "section": "Hadronic modes without K's",
+        "pdg_values": [
+          {
+            "value": 0.001925112286066093,
+            "error_positive": 3.014725888744265E-4,
+            "error_negative": 3.014725888744265E-4,
+            "value_text": "(1.93+-0.30)E-3",
+            "scale_factor": 1.000198,
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.1",
+        "description": "D_s()+ --> eta pi+",
+        "mode_number": 116,
+        "section": "Hadronic modes without K's",
+        "pdg_values": [
+          {
+            "value": 0.01685887616622755,
+            "error_positive": 2.716846279206539E-4,
+            "error_negative": 2.716846279206539E-4,
+            "value_text": "(1.686+-0.027)E-2",
+            "scale_factor": 1.001494,
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.253",
+        "description": "D_s()+ --> (2pi+ pi- pi0)(non-eta)",
+        "mode_number": 117,
+        "section": "Hadronic modes without K's",
+        "pdg_values": [
+          {
+            "value": 0.0204,
+            "error_positive": 9.433981132056605E-4,
+            "error_negative": 9.433981132056605E-4,
+            "value_text": "(2.04+-0.09)E-2",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.254",
+        "description": "D_s()+ --> f_0(1370) rho+ , f_0() rho+ --> 2 pi+ pi- pi0",
+        "mode_number": 118,
+        "section": "Hadronic modes without K's",
+        "pdg_values": [
+          {
+            "value": 0.0050796,
+            "error_positive": 9.163200805395462E-4,
+            "error_negative": 9.163200805395462E-4,
+            "value_text": "(5.1+-0.9)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.255",
+        "description": "D_s()+ --> f_0(980)0 rho+ , f_0()0 rho+ --> 2 pi+ pi- pi0",
+        "mode_number": 119,
+        "section": "Hadronic modes without K's",
+        "pdg_values": [
+          {
+            "value": 0.0025704,
+            "error_positive": 4.891545767955158E-4,
+            "error_negative": 4.891545767955158E-4,
+            "value_text": "(2.6+-0.5)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.256",
+        "description": "D_s()+ --> f_2(1270)0 rho+ , f_2(1270)0 rho+ --> 2 pi+ pi- pi0",
+        "mode_number": 120,
+        "section": "Hadronic modes without K's",
+        "pdg_values": [
+          {
+            "value": 0.001938,
+            "error_positive": 3.785290609715455E-4,
+            "error_negative": 3.785290609715455E-4,
+            "value_text": "(1.9+-0.4)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.257",
+        "description": "D_s()+ --> (rho+ rho0 )(S-wave) --> 2pi+ pi- pi0",
+        "mode_number": 121,
+        "section": "Hadronic modes without K's",
+        "pdg_values": [
+          {
+            "value": 7.140000000000001E-4,
+            "error_positive": 2.756792520303261E-4,
+            "error_negative": 2.756792520303261E-4,
+            "value_text": "(7.1+-2.8)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.258",
+        "description": "D_s()+ --> (rho(1450)+ rho0 )(S-wave) --> 2pi+ pi- pi0",
+        "mode_number": 122,
+        "section": "Hadronic modes without K's",
+        "pdg_values": [
+          {
+            "value": 9.384E-4,
+            "error_positive": 3.144018447783028E-4,
+            "error_negative": 3.144018447783028E-4,
+            "value_text": "(9.4+-3.1)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.259",
+        "description": "D_s()+ --> (rho+ rho(1450)0 )(P-wave) --> 2pi+ pi- pi0",
+        "mode_number": 123,
+        "section": "Hadronic modes without K's",
+        "pdg_values": [
+          {
+            "value": 0.0017544,
+            "error_positive": 2.890882910115871E-4,
+            "error_negative": 2.890882910115871E-4,
+            "value_text": "(1.75+-0.29)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.260",
+        "description": "D_s()+ --> phi pi+ , phi --> rho pi",
+        "mode_number": 124,
+        "section": "Hadronic modes without K's",
+        "pdg_values": [
+          {
+            "value": 0.0050796,
+            "error_positive": 3.489505552366983E-4,
+            "error_negative": 3.489505552366983E-4,
+            "value_text": "(5.08+-0.35)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.261",
+        "description": "D_s()+ --> omega pi+ , omega --> rho pi",
+        "mode_number": 125,
+        "section": "Hadronic modes without K's",
+        "pdg_values": [
+          {
+            "value": 0.0014076,
+            "error_positive": 1.860563624281632E-4,
+            "error_negative": 1.860563624281632E-4,
+            "value_text": "(1.41+-0.19)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.262",
+        "description": "D_s()+ --> a_1(1260)+ pi0 , a_1()+ --> (rho0 pi+ )(S-wave)",
+        "mode_number": 126,
+        "section": "Hadronic modes without K's",
+        "pdg_values": [
+          {
+            "value": 0.00255,
+            "error_positive": 4.025657834441472E-4,
+            "error_negative": 4.025657834441472E-4,
+            "value_text": "(2.6+-0.4)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.263",
+        "description": "D_s()+ --> a_1(1260)0 pi+ , a_1()0 --> (rho pi )(S-wave)",
+        "mode_number": 127,
+        "section": "Hadronic modes without K's",
+        "pdg_values": [
+          {
+            "value": 0.0012852,
+            "error_positive": 4.622696291127073E-4,
+            "error_negative": 4.622696291127073E-4,
+            "value_text": "(1.3+-0.5)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.264",
+        "description": "D_s()+ --> pi(1300)0 pi+ , pi0 --> (rho pi )(P-wave)",
+        "mode_number": 128,
+        "section": "Hadronic modes without K's",
+        "pdg_values": [
+          {
+            "value": 0.0023868,
+            "error_positive": 6.585994913450814E-4,
+            "error_negative": 6.585994913450814E-4,
+            "value_text": "(2.4+-0.7)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.17",
+        "description": "D_s()+ --> 3pi+ 2pi-",
+        "mode_number": 129,
+        "section": "Hadronic modes without K's",
+        "pdg_values": [
+          {
+            "value": 0.007959698468639904,
+            "error_positive": 7.887125411124046E-4,
+            "error_negative": 7.887125411124046E-4,
+            "value_text": "(8.0+-0.8)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.57",
+        "description": "D_s()+ --> 2pi+ pi- 2pi0",
+        "mode_number": 130,
+        "section": "Hadronic modes without K's",
+        "pdg_values": [
+          {
+            "value": 0.0441,
+            "error_positive": 0.001984943324127921,
+            "error_negative": 0.001984943324127921,
+            "value_text": "(4.41+-0.20)E-2",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.277",
+        "description": "D_s()+  --> omega rho+ , omega --> pi+ pi- pi0",
+        "mode_number": 131,
+        "section": "Hadronic modes without K's",
+        "pdg_values": [
+          {
+            "value": 0.00881118,
+            "error_positive": 8.384965330876449E-4,
+            "error_negative": 9.047211490840699E-4,
+            "value_text": "(8.8+-0.9)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.296",
+        "description": "D_s()+ --> phi rho+ , phi --> pi+ pi- pi0",
+        "mode_number": 132,
+        "section": "Hadronic modes without K's",
+        "pdg_values": [
+          {
+            "value": 0.00611226,
+            "error_positive": 5.700640211414854E-4,
+            "error_negative": 5.530244640158335E-4,
+            "value_text": "(6.1+-0.6)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.283",
+        "description": "D_s()+ --> rho(1450)+ pi0 , rho(1450)+ --> omega pi+ , omega --> pi+ pi- pi0",
+        "mode_number": 133,
+        "section": "Hadronic modes without K's",
+        "pdg_values": [
+          {
+            "value": 0.00345744,
+            "error_positive": 4.52648092230598E-4,
+            "error_negative": 4.728835117658469E-4,
+            "value_text": "(3.5+-0.5)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.287",
+        "description": "D_s()+ --> a_1(1260)0 rho+ , a_1(1260)0 --> rho+ pi-",
+        "mode_number": 134,
+        "section": "Hadronic modes without K's",
+        "pdg_values": [
+          {
+            "value": 0.00504063,
+            "error_positive": 4.032375652143535E-4,
+            "error_negative": 4.032375652143535E-4,
+            "value_text": "(5.0+-0.4)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.284",
+        "description": "D_s()+ --> a_1(1260)0 rho+ , a_1(1260)0 --> rho- pi+",
+        "mode_number": 135,
+        "section": "Hadronic modes without K's",
+        "pdg_values": [
+          {
+            "value": 0.00325899,
+            "error_positive": 2.689156086953675E-4,
+            "error_negative": 2.689156086953675E-4,
+            "value_text": "(3.26+-0.27)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.290",
+        "description": "D_s()+ --> a_1(1260)+ rho0 , a_1(1260)+ --> rho+ pi0",
+        "mode_number": 136,
+        "section": "Hadronic modes without K's",
+        "pdg_values": [
+          {
+            "value": 0.00728973,
+            "error_positive": 9.602120629840055E-4,
+            "error_negative": 9.602120629840055E-4,
+            "value_text": "(7.3+-1.0)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.294",
+        "description": "D_s()+ --> b_1(1235)+ pi0 , b_1(1235)+ --> omega pi+ , omega --> pi+ pi- pi0",
+        "mode_number": 137,
+        "section": "Hadronic modes without K's",
+        "pdg_values": [
+          {
+            "value": 0.004758389999999999,
+            "error_positive": 5.67960088562568E-4,
+            "error_negative": 5.67960088562568E-4,
+            "value_text": "(4.8+-0.6)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.295",
+        "description": "D_s()+ --> b_1(1235)0 pi+ , b_1(1235)0 --> omega pi0 , omega --> pi+ pi- pi0",
+        "mode_number": 138,
+        "section": "Hadronic modes without K's",
+        "pdg_values": [
+          {
+            "value": 0.0064386,
+            "error_positive": 6.454652139348796E-4,
+            "error_negative": 6.408842080282519E-4,
+            "value_text": "(6.4+-0.6)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.58",
+        "description": "D_s()+ --> eta rho+",
+        "mode_number": 139,
+        "section": "Hadronic modes without K's",
+        "pdg_values": [
+          {
+            "value": 0.08900000000000001,
+            "error_positive": 0.007810249675906654,
+            "error_negative": 0.007810249675906654,
+            "value_text": "(8.9+-0.8)E-2",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.160",
+        "description": "D_s()+ --> eta pi+ pi0",
+        "mode_number": 140,
+        "section": "Hadronic modes without K's",
+        "pdg_values": [
+          {
+            "value": 0.09102184777952306,
+            "error_positive": 0.001730071037460437,
+            "error_negative": 0.001730071037460437,
+            "value_text": "(9.10+-0.17)E-2",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.172",
+        "description": "D_s()+ --> eta (pi+ pi0 )(P-wave)",
+        "mode_number": 141,
+        "section": "Hadronic modes without K's",
+        "pdg_values": [
+          {
+            "value": 0.004915179780094245,
+            "error_positive": 0.002973300061105002,
+            "error_negative": 0.002973300061105002,
+            "value_text": "(4.9+-3.0)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.173",
+        "description": "D_s()+ --> a_0(980)**+0 pi**0+ , a_0(980)**+0 --> eta pi**+0",
+        "mode_number": 142,
+        "section": "Hadronic modes without K's",
+        "pdg_values": [
+          {
+            "value": 0.02111706868484935,
+            "error_positive": 0.003683231665031023,
+            "error_negative": 0.003683231665031023,
+            "value_text": "(2.1+-0.4)E-2",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.126",
+        "description": "D_s()+ --> omega pi+ pi0",
+        "mode_number": 143,
+        "section": "Hadronic modes without K's",
+        "pdg_values": [
+          {
+            "value": 0.0278,
+            "error_positive": 0.006964194138592061,
+            "error_negative": 0.006964194138592061,
+            "value_text": "(2.8+-0.7)E-2",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.183",
+        "description": "D_s()+ --> 2pi+ pi- eta",
+        "mode_number": 144,
+        "section": "Hadronic modes without K's",
+        "pdg_values": [
+          {
+            "value": 0.0308,
+            "error_positive": 7.810249675906654E-4,
+            "error_negative": 7.810249675906654E-4,
+            "value_text": "(3.08+-0.08)E-2",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.184",
+        "description": "D_s()+ --> a_1(1260)+ eta , a_1()+ --> rho(770)0 pi+ , rho()0 --> pi+ pi-",
+        "mode_number": 145,
+        "section": "Hadronic modes without K's",
+        "pdg_values": [
+          {
+            "value": 0.0170632,
+            "error_positive": 0.001417588163043132,
+            "error_negative": 0.001417588163043132,
+            "value_text": "(1.71+-0.14)E-2",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.185",
+        "description": "D_s()+ --> a_1(1260)+ eta , a_1()+ --> f_0(500) pi+ , f_0() --> pi+ pi-",
+        "mode_number": 146,
+        "section": "Hadronic modes without K's",
+        "pdg_values": [
+          {
+            "value": 0.0024948,
+            "error_positive": 8.745350135929378E-4,
+            "error_negative": 8.745350135929378E-4,
+            "value_text": "(2.5+-0.9)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.186",
+        "description": "D_s()+ --> a_0(980)+ rho(770)0 , a_0()+ --> eta pi+",
+        "mode_number": 147,
+        "section": "Hadronic modes without K's",
+        "pdg_values": [
+          {
+            "value": 0.0020636,
+            "error_positive": 8.994900166205292E-4,
+            "error_negative": 8.994900166205292E-4,
+            "value_text": "(2.1+-0.9)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.187",
+        "description": "D_s()+ --> eta(1405) pi+ , eta --> a_0(980)- pi+ , a_0()- --> eta pi-",
+        "mode_number": 148,
+        "section": "Hadronic modes without K's",
+        "pdg_values": [
+          {
+            "value": 2.156E-4,
+            "error_positive": 6.908755314816122E-5,
+            "error_negative": 6.908755314816122E-5,
+            "value_text": "(2.2+-0.7)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.188",
+        "description": "D_s()+ --> eta(1405) pi+ , eta --> a_0(980)+ pi- , a_0()+ --> eta pi+",
+        "mode_number": 149,
+        "section": "Hadronic modes without K's",
+        "pdg_values": [
+          {
+            "value": 2.156E-4,
+            "error_positive": 6.908755314816122E-5,
+            "error_negative": 6.908755314816122E-5,
+            "value_text": "(2.2+-0.7)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.195",
+        "description": "D_s()+ --> f_1(1420) pi+ , f_1 --> a_0(980)- pi+ , a_0()- --> eta pi-",
+        "mode_number": 150,
+        "section": "Hadronic modes without K's",
+        "pdg_values": [
+          {
+            "value": 5.852E-4,
+            "error_positive": 1.802053550813627E-4,
+            "error_negative": 1.802053550813627E-4,
+            "value_text": "(5.9+-1.8)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.190",
+        "description": "D_s()+ --> f_1(1420) pi+ , f_1 --> a_0(980)+ pi- , a_0()+ --> eta pi+",
+        "mode_number": 151,
+        "section": "Hadronic modes without K's",
+        "pdg_values": [
+          {
+            "value": 5.236E-4,
+            "error_positive": 1.800834528767149E-4,
+            "error_negative": 1.800834528767149E-4,
+            "value_text": "(5.2+-1.8)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.59",
+        "description": "D_s()+ --> 3pi+ 2pi- pi0",
+        "mode_number": 152,
+        "section": "Hadronic modes without K's",
+        "pdg_values": [
+          {
+            "value": 0.049,
+            "error_positive": 0.033,
+            "error_negative": 0.03,
+            "value_text": "(4.9+-3.2)E-2",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.127",
+        "description": "D_s()+ --> omega 2pi+ pi-",
+        "mode_number": 153,
+        "section": "Hadronic modes without K's",
+        "pdg_values": [
+          {
+            "value": 0.0158,
+            "error_positive": 0.004589117562233506,
+            "error_negative": 0.004589117562233506,
+            "value_text": "(1.6+-0.5)E-2",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.13",
+        "description": "D_s()+ --> eta^'(958) pi+",
+        "mode_number": 154,
+        "section": "Hadronic modes without K's",
+        "pdg_values": [
+          {
+            "value": 0.03949057971014493,
+            "error_positive": 7.673122675560642E-4,
+            "error_negative": 7.673122675560642E-4,
+            "value_text": "(3.95+-0.08)E-2",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.61",
+        "description": "D_s()+ --> 3pi+ 2pi- 2pi0",
+        "mode_number": 155,
+        "section": "Hadronic modes without K's"
+      },
+      {
+        "pdgid": "S034.128",
+        "description": "D_s()+ --> omega eta pi+",
+        "mode_number": 156,
+        "section": "Hadronic modes without K's",
+        "pdg_values": [
+          {
+            "value": 0.0054,
+            "error_positive": 0.001264911064067352,
+            "error_negative": 0.001264911064067352,
+            "value_text": "(5.4+-1.3)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.62",
+        "description": "D_s()+ --> eta^'(958) rho+",
+        "mode_number": 157,
+        "section": "Hadronic modes without K's",
+        "pdg_values": [
+          {
+            "value": 0.058,
+            "error_positive": 0.01456021977856103,
+            "error_negative": 0.01456021977856103,
+            "value_text": "(5.8+-1.5)E-2",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.161",
+        "description": "D_s()+ --> eta^'(958) pi+ pi0",
+        "mode_number": 158,
+        "section": "Hadronic modes without K's",
+        "pdg_values": [
+          {
+            "value": 0.06139906832298136,
+            "error_positive": 0.001794574293365961,
+            "error_negative": 0.001794574293365961,
+            "value_text": "(6.14+-0.18)E-2",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.165",
+        "description": "D_s()+ --> eta^'(958) pi+ pi0 nonresonant",
+        "mode_number": 159,
+        "section": "Hadronic modes without K's",
+        "pdg_values": [
+          {
+            "value": 0.051,
+            "value_text": "<5.1 E-2",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.120",
+        "description": "D_s()+ --> K+ pi0",
+        "mode_number": 160,
+        "section": "Modes with one or three K's",
+        "pdg_values": [
+          {
+            "value": 7.486658317532403E-4,
+            "error_positive": 5.346361794706043E-5,
+            "error_negative": 5.346361794706043E-5,
+            "value_text": "(7.5+-0.5)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.23",
+        "description": "D_s()+ --> K0S pi+",
+        "mode_number": 161,
+        "section": "Modes with one or three K's",
+        "pdg_values": [
+          {
+            "value": 0.001218849572178473,
+            "error_positive": 4.369113043760654E-5,
+            "error_negative": 4.369113043760654E-5,
+            "value_text": "(1.22+-0.04)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.121",
+        "description": "D_s()+ --> K+ eta",
+        "mode_number": 162,
+        "section": "Modes with one or three K's",
+        "pdg_values": [
+          {
+            "value": 0.001755743272431332,
+            "error_positive": 8.276525226203367E-5,
+            "error_negative": 8.276525226203367E-5,
+            "value_text": "(1.76+-0.08)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.129",
+        "description": "D_s()+ --> K+ omega",
+        "mode_number": 163,
+        "section": "Modes with one or three K's",
+        "pdg_values": [
+          {
+            "value": 9.934176553905835E-4,
+            "error_positive": 1.492639668549184E-4,
+            "error_negative": 1.492639668549184E-4,
+            "value_text": "(9.9+-1.5)E-4",
+            "scale_factor": 1.000005,
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.122",
+        "description": "D_s()+ --> K+ eta^'(958)",
+        "mode_number": 164,
+        "section": "Modes with one or three K's",
+        "pdg_values": [
+          {
+            "value": 0.002677311896510131,
+            "error_positive": 2.424055721813701E-4,
+            "error_negative": 2.424055721813701E-4,
+            "value_text": "(2.68+-0.24)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.45",
+        "description": "D_s()+ --> K+ pi+ pi-",
+        "mode_number": 165,
+        "section": "Modes with one or three K's",
+        "pdg_values": [
+          {
+            "value": 0.006228653801293902,
+            "error_positive": 1.046670843155735E-4,
+            "error_negative": 1.046670843155735E-4,
+            "value_text": "(6.23+-0.10)E-3",
+            "scale_factor": 1.009615,
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.82",
+        "description": "D_s()+ --> K+ rho0",
+        "mode_number": 166,
+        "section": "Modes with one or three K's",
+        "pdg_values": [
+          {
+            "value": 0.002183010536972881,
+            "error_positive": 2.466435912943699E-4,
+            "error_negative": 2.466435912943699E-4,
+            "value_text": "(2.18+-0.25)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.108",
+        "description": "D_s()+ --> K+ rho(1450)0 , rho0 --> pi+ pi-",
+        "mode_number": 167,
+        "section": "Modes with one or three K's",
+        "pdg_values": [
+          {
+            "value": 7.26218805069504E-4,
+            "error_positive": 1.725458491737518E-4,
+            "error_negative": 1.725458491737518E-4,
+            "value_text": "(7.3+-1.7)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.207",
+        "description": "D_s()+ --> K+ f_0(500) , f_0() --> pi+ pi-",
+        "mode_number": 168,
+        "section": "Modes with one or three K's",
+        "pdg_values": [
+          {
+            "value": 4.48463073693161E-4,
+            "error_positive": 3.037683137268688E-4,
+            "error_negative": 3.037683137268688E-4,
+            "value_text": "(4.5+-3.0)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.209",
+        "description": "D_s()+ --> K+ f_0(980) , f_0() --> pi+ pi-",
+        "mode_number": 169,
+        "section": "Modes with one or three K's",
+        "pdg_values": [
+          {
+            "value": 2.802894210582256E-4,
+            "error_positive": 1.102967469885058E-4,
+            "error_negative": 1.102967469885058E-4,
+            "value_text": "(2.8+-1.1)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.208",
+        "description": "D_s()+ --> K+ f_0(1370) , f_0() --> pi+ pi-",
+        "mode_number": 170,
+        "section": "Modes with one or three K's",
+        "pdg_values": [
+          {
+            "value": 0.001239502106457486,
+            "error_positive": 6.071318581750816E-4,
+            "error_negative": 6.071318581750816E-4,
+            "value_text": "(1.2+-0.6)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.83",
+        "description": "D_s()+ --> K^*(892)0 pi+ , K^*()0 --> K+ pi-",
+        "mode_number": 171,
+        "section": "Modes with one or three K's",
+        "pdg_values": [
+          {
+            "value": 0.001676201384891204,
+            "error_positive": 2.608650274244322E-4,
+            "error_negative": 2.608650274244322E-4,
+            "value_text": "(1.68+-0.26)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.109",
+        "description": "D_s()+ --> K^*(1410)0 pi+ , K^*()0 --> K+ pi-",
+        "mode_number": 172,
+        "section": "Modes with one or three K's",
+        "pdg_values": [
+          {
+            "value": 6.152083789585879E-4,
+            "error_positive": 4.32047309863557E-4,
+            "error_negative": 4.32047309863557E-4,
+            "value_text": "(6+-4)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.110",
+        "description": "D_s()+ --> K^*(1430)0 pi+ , K^*()0 --> K+ pi-",
+        "mode_number": 173,
+        "section": "Modes with one or three K's",
+        "pdg_values": [
+          {
+            "value": 9.373309220388961E-4,
+            "error_positive": 3.151422576226251E-4,
+            "error_negative": 3.151422576226251E-4,
+            "value_text": "(9.4+-3.2)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.111",
+        "description": "D_s()+ --> K+ pi+ pi- nonresonant",
+        "mode_number": 174,
+        "section": "Modes with one or three K's",
+        "pdg_values": [
+          {
+            "value": 9.891102236454716E-4,
+            "error_positive": 3.21355733441168E-4,
+            "error_negative": 3.21355733441168E-4,
+            "value_text": "(9.9+-3.2)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.150",
+        "description": "D_s()+ --> K0 pi+ pi0",
+        "mode_number": 175,
+        "section": "Modes with one or three K's",
+        "pdg_values": "no summary value"
+      },
+      {
+        "pdgid": "S034.242",
+        "description": "D_s()+ --> K0S pi+ pi0",
+        "mode_number": 176,
+        "section": "Modes with one or three K's",
+        "pdg_values": [
+          {
+            "value": 0.005094444444444445,
+            "error_positive": 2.173067468400883E-4,
+            "error_negative": 2.173067468400883E-4,
+            "value_text": "(5.09+-0.22)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.237",
+        "description": "D_s()+ --> K0S rho(770)+ , rho+ --> pi+ pi0",
+        "mode_number": 177,
+        "section": "Modes with one or three K's",
+        "pdg_values": [
+          {
+            "value": 0.002557411111111112,
+            "error_positive": 4.311815114697445E-4,
+            "error_negative": 4.311815114697445E-4,
+            "value_text": "(2.6+-0.4)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.238",
+        "description": "D_s()+ --> K0S rho(1450)+ , rho+ --> pi+ pi0",
+        "mode_number": 178,
+        "section": "Modes with one or three K's",
+        "pdg_values": [
+          {
+            "value": 0.001039266666666667,
+            "error_positive": 3.165417563097393E-4,
+            "error_negative": 3.165417563097393E-4,
+            "value_text": "(1.04+-0.32)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.239",
+        "description": "D_s()+ --> K^*(892)0 pi+ , K^*()0 --> K0S pi0",
+        "mode_number": 179,
+        "section": "Modes with one or three K's",
+        "pdg_values": [
+          {
+            "value": 4.279333333333334E-4,
+            "error_positive": 1.224616297931926E-4,
+            "error_negative": 1.224616297931926E-4,
+            "value_text": "(4.3+-1.2)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.240",
+        "description": "D_s()+ --> K^*(892)+ pi0 , K^*()+ --> K0S pi+",
+        "mode_number": 180,
+        "section": "Modes with one or three K's",
+        "pdg_values": [
+          {
+            "value": 2.343444444444445E-4,
+            "error_positive": 7.484674630268681E-5,
+            "error_negative": 7.484674630268681E-5,
+            "value_text": "(2.3+-0.7)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.241",
+        "description": "D_s()+ --> K^*(1410)0 pi+ , K^*()0 --> K0S pi0",
+        "mode_number": 181,
+        "section": "Modes with one or three K's",
+        "pdg_values": [
+          {
+            "value": 1.681166666666667E-4,
+            "error_positive": 8.569901014309427E-5,
+            "error_negative": 8.569901014309427E-5,
+            "value_text": "(1.7+-0.9)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.123",
+        "description": "D_s()+ --> K0S 2pi+ pi-",
+        "mode_number": 182,
+        "section": "Modes with one or three K's",
+        "pdg_values": [
+          {
+            "value": 0.002823672412074438,
+            "error_positive": 0.00100568487126806,
+            "error_negative": 0.00100568487126806,
+            "value_text": "(2.8+-1.0)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.217",
+        "description": "D_s()+ --> K+ pi+ pi- pi0",
+        "mode_number": 183,
+        "section": "Modes with one or three K's",
+        "pdg_values": [
+          {
+            "value": 0.0096866151921111,
+            "error_positive": 5.563233793014393E-4,
+            "error_negative": 5.563233793014393E-4,
+            "value_text": "(9.7+-0.6)E-3",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.218",
+        "description": "D_s()+ --> K^*(892)0 rho+ , K^*()0 --> K+ pi-",
+        "mode_number": 184,
+        "section": "Modes with one or three K's",
+        "pdg_values": [
+          {
+            "value": 0.003923079152804996,
+            "error_positive": 3.813659936126005E-4,
+            "error_negative": 3.813659936126005E-4,
+            "value_text": "(3.9+-0.4)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.219",
+        "description": "D_s()+ --> K^*(892)+ rho0 , K^*()+ --> K+ pi0",
+        "mode_number": 185,
+        "section": "Modes with one or three K's",
+        "pdg_values": [
+          {
+            "value": 4.165244532607773E-4,
+            "error_positive": 1.237079149966755E-4,
+            "error_negative": 1.237079149966755E-4,
+            "value_text": "(4.2+-1.2)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.220",
+        "description": "D_s()+ --> K_1(1270)0 pi+ , K_1()0 --> K+ rho-",
+        "mode_number": 186,
+        "section": "Modes with one or three K's",
+        "pdg_values": [
+          {
+            "value": 3.87464607684444E-4,
+            "error_positive": 1.318509978050169E-4,
+            "error_negative": 1.318509978050169E-4,
+            "value_text": "(3.9+-1.3)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.221",
+        "description": "D_s()+ --> K_1(1400)0 pi+ , K_1()0 --> K^*(890)+ pi- , K^*()+ --> K+ pi0",
+        "mode_number": 187,
+        "section": "Modes with one or three K's",
+        "pdg_values": [
+          {
+            "value": 5.424504507582215E-4,
+            "error_positive": 9.458420693961502E-5,
+            "error_negative": 9.458420693961502E-5,
+            "value_text": "(5.4+-0.9)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.222",
+        "description": "D_s()+ --> K_1(1400)0 pi+ , K_1()0 --> K^*(890)0 pi0 , K^*()0 --> K+ pi-",
+        "mode_number": 188,
+        "section": "Modes with one or three K's",
+        "pdg_values": [
+          {
+            "value": 5.908835267187772E-4,
+            "error_positive": 9.553652279769754E-5,
+            "error_negative": 9.553652279769754E-5,
+            "value_text": "(5.9+-1.0)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.223",
+        "description": "D_s()+ --> K+ a_1(1260)0 , a_1 --> rho+ pi-",
+        "mode_number": 189,
+        "section": "Modes with one or three K's",
+        "pdg_values": [
+          {
+            "value": 1.840456886501109E-4,
+            "error_positive": 1.109490637768336E-4,
+            "error_negative": 1.109490637768336E-4,
+            "value_text": "(1.8+-1.1)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.224",
+        "description": "D_s()+ --> K+ a_1(1260)0 , a_1 --> rho- pi+",
+        "mode_number": 190,
+        "section": "Modes with one or three K's",
+        "pdg_values": [
+          {
+            "value": 1.840456886501109E-4,
+            "error_positive": 1.109490637768336E-4,
+            "error_negative": 1.109490637768336E-4,
+            "value_text": "(1.8+-1.1)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.225",
+        "description": "D_s()+ --> K+ pi+ pi- pi0 nonresonant",
+        "mode_number": 191,
+        "section": "Modes with one or three K's",
+        "pdg_values": [
+          {
+            "value": 9.202284432505546E-4,
+            "error_positive": 2.36235981713194E-4,
+            "error_negative": 2.36235981713194E-4,
+            "value_text": "(9.2+-2.4)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.226",
+        "description": "D_s()+ --> (K+ pi0 )(P-wave) rho0",
+        "mode_number": 192,
+        "section": "Modes with one or three K's",
+        "pdg_values": [
+          {
+            "value": 0.001007407979979554,
+            "error_positive": 2.103749261874944E-4,
+            "error_negative": 2.103749261874944E-4,
+            "value_text": "(1.01+-0.21)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.130",
+        "description": "D_s()+ --> K+ omega pi0",
+        "mode_number": 193,
+        "section": "Modes with one or three K's",
+        "pdg_values": [
+          {
+            "value": 0.008199999999999999,
+            "value_text": "<8.2 E-3",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.131",
+        "description": "D_s()+ --> K+ omega pi+ pi-",
+        "mode_number": 194,
+        "section": "Modes with one or three K's",
+        "pdg_values": [
+          {
+            "value": 0.0054,
+            "value_text": "<5.4 E-3",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.132",
+        "description": "D_s()+ --> K+ omega eta",
+        "mode_number": 195,
+        "section": "Modes with one or three K's",
+        "pdg_values": [
+          {
+            "value": 0.0079,
+            "value_text": "<7.9 E-3",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.67",
+        "description": "D_s()+ --> 2K+ K-",
+        "mode_number": 196,
+        "section": "Modes with one or three K's",
+        "pdg_values": [
+          {
+            "value": 2.18110948799196E-4,
+            "error_positive": 1.993083715523545E-5,
+            "error_negative": 1.993083715523545E-5,
+            "value_text": "(2.18+-0.20)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.154",
+        "description": "D_s()+ --> phi K+ , phi --> K+ K-",
+        "mode_number": 197,
+        "section": "Modes with one or three K's",
+        "pdg_values": [
+          {
+            "value": 8.942548900767035E-5,
+            "error_positive": 2.034832108151494E-5,
+            "error_negative": 2.034832108151494E-5,
+            "value_text": "(8.9+-2.0)E-5",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.252",
+        "description": "D_s()+ --> rho(770)+ gamma",
+        "mode_number": 198,
+        "section": "Radiative decays",
+        "pdg_values": [
+          {
+            "value": 6.1E-4,
+            "value_text": "<6.1 E-4",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.116",
+        "description": "D_s()+ --> 2K+ pi-",
+        "mode_number": 199,
+        "section": "Doubly Cabibbo-suppressed modes D_s+ --> phi lepton+ nu_lepton form factors",
+        "pdg_values": [
+          {
+            "value": 1.292681153704043E-4,
+            "error_positive": 2.709133817027204E-6,
+            "error_negative": 2.709133817027204E-6,
+            "value_text": "(1.293+-0.027)E-4",
+            "scale_factor": 1.127871,
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.155",
+        "description": "D_s()+ --> K+ K^*(892)0 , K^*()0 --> K+ pi-",
+        "mode_number": 200,
+        "section": "Doubly Cabibbo-suppressed modes D_s+ --> phi lepton+ nu_lepton form factors",
+        "pdg_values": [
+          {
+            "value": 6.075601422409002E-5,
+            "error_positive": 3.444383386731684E-5,
+            "error_negative": 3.444383386731684E-5,
+            "value_text": "(6.1+-3.4)E-5",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.247",
+        "description": "D_s()+ --> 2K+ pi- pi0",
+        "mode_number": 201,
+        "section": "Doubly Cabibbo-suppressed modes D_s+ --> phi lepton+ nu_lepton form factors",
+        "pdg_values": [
+          {
+            "value": 1.7E-4,
+            "value_text": "<1.7 E-4",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.124",
+        "description": "D_s()+ --> p nbar",
+        "mode_number": 202,
+        "section": "Baryon-antibaryon mode",
+        "pdg_values": [
+          {
+            "value": 0.001216895603488333,
+            "error_positive": 1.072455008104744E-4,
+            "error_negative": 1.075559235214675E-4,
+            "value_text": "(1.22+-0.11)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.171",
+        "description": "D_s()+ --> p pbar e+ nu_e",
+        "mode_number": 203,
+        "section": "Baryon-antibaryon mode",
+        "pdg_values": [
+          {
+            "value": 2.0E-4,
+            "value_text": "<2.0 E-4",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.93",
+        "description": "D_s()+ --> pi+ e+ e-",
+        "mode_number": 204,
+        "section": "DeltaC = 1 weak neutral current (C1) modes, Lepton family number (LF), or Lepton number (L) violating modes",
+        "pdg_values": [
+          {
+            "value": 5.5E-6,
+            "value_text": "<5.5 E-6",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.152",
+        "description": "D_s()+ --> pi+ phi , phi --> e+ e-",
+        "mode_number": 205,
+        "section": "DeltaC = 1 weak neutral current (C1) modes, Lepton family number (LF), or Lepton number (L) violating modes",
+        "pdg_values": [
+          {
+            "value": 1.17E-5,
+            "error_positive": 2.319482700948641E-6,
+            "error_negative": 2.121320343559643E-6,
+            "value_text": "(1.17+-0.22)E-5",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.249",
+        "description": "D_s()+ --> pi+ pi0 e+ e-",
+        "mode_number": 206,
+        "section": "DeltaC = 1 weak neutral current (C1) modes, Lepton family number (LF), or Lepton number (L) violating modes",
+        "pdg_values": [
+          {
+            "value": 7.000000000000001E-5,
+            "value_text": "<7.0 E-5",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.248",
+        "description": "D_s()+ --> rho+ phi , phi --> e+ e-",
+        "mode_number": 207,
+        "section": "DeltaC = 1 weak neutral current (C1) modes, Lepton family number (LF), or Lepton number (L) violating modes",
+        "pdg_values": [
+          {
+            "value": 2.44E-5,
+            "error_positive": 6.88839603971781E-6,
+            "error_negative": 6.403124237432849E-6,
+            "value_text": "(2.4+-0.7)E-5",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.73",
+        "description": "D_s()+ --> pi+ mu+ mu-",
+        "mode_number": 208,
+        "section": "DeltaC = 1 weak neutral current (C1) modes, Lepton family number (LF), or Lepton number (L) violating modes",
+        "pdg_values": [
+          {
+            "value": 1.8E-7,
+            "value_text": "<1.8 E-7",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.94",
+        "description": "D_s()+ --> K+ e+ e-",
+        "mode_number": 209,
+        "section": "DeltaC = 1 weak neutral current (C1) modes, Lepton family number (LF), or Lepton number (L) violating modes",
+        "pdg_values": [
+          {
+            "value": 3.7E-6,
+            "value_text": "<3.7 E-6",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.250",
+        "description": "D_s()+ --> K+ pi0 e+ e-",
+        "mode_number": 210,
+        "section": "DeltaC = 1 weak neutral current (C1) modes, Lepton family number (LF), or Lepton number (L) violating modes",
+        "pdg_values": [
+          {
+            "value": 7.1E-5,
+            "value_text": "<7.1 E-5",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.251",
+        "description": "D_s()+ --> K0S pi+ e+ e-",
+        "mode_number": 211,
+        "section": "DeltaC = 1 weak neutral current (C1) modes, Lepton family number (LF), or Lepton number (L) violating modes",
+        "pdg_values": [
+          {
+            "value": 8.099999999999999E-5,
+            "value_text": "<8.1 E-5",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.74",
+        "description": "D_s()+ --> K+ mu+ mu-",
+        "mode_number": 212,
+        "section": "DeltaC = 1 weak neutral current (C1) modes, Lepton family number (LF), or Lepton number (L) violating modes",
+        "pdg_values": [
+          {
+            "value": 1.4E-7,
+            "value_text": "<1.4 E-7",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.75",
+        "description": "D_s()+ --> K^*(892)+ mu+ mu-",
+        "mode_number": 213,
+        "section": "DeltaC = 1 weak neutral current (C1) modes, Lepton family number (LF), or Lepton number (L) violating modes",
+        "pdg_values": [
+          {
+            "value": 0.0014,
+            "value_text": "<1.4 E-3",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.156",
+        "description": "D_s()+ --> pi+ e+ mu-",
+        "mode_number": 214,
+        "section": "DeltaC = 1 weak neutral current (C1) modes, Lepton family number (LF), or Lepton number (L) violating modes",
+        "pdg_values": [
+          {
+            "value": 1.1E-6,
+            "value_text": "<1.1 E-6",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.157",
+        "description": "D_s()+ --> pi+ e- mu+",
+        "mode_number": 215,
+        "section": "DeltaC = 1 weak neutral current (C1) modes, Lepton family number (LF), or Lepton number (L) violating modes",
+        "pdg_values": [
+          {
+            "value": 9.4E-7,
+            "value_text": "<9.4 E-7",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.158",
+        "description": "D_s()+ --> K+ e+ mu-",
+        "mode_number": 216,
+        "section": "DeltaC = 1 weak neutral current (C1) modes, Lepton family number (LF), or Lepton number (L) violating modes",
+        "pdg_values": [
+          {
+            "value": 7.9E-7,
+            "value_text": "<7.9 E-7",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.159",
+        "description": "D_s()+ --> K+ e- mu+",
+        "mode_number": 217,
+        "section": "DeltaC = 1 weak neutral current (C1) modes, Lepton family number (LF), or Lepton number (L) violating modes",
+        "pdg_values": [
+          {
+            "value": 5.599999999999999E-7,
+            "value_text": "<5.6 E-7",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.97",
+        "description": "D_s()+ --> pi- 2e+",
+        "mode_number": 218,
+        "section": "DeltaC = 1 weak neutral current (C1) modes, Lepton family number (LF), or Lepton number (L) violating modes",
+        "pdg_values": [
+          {
+            "value": 1.4E-6,
+            "value_text": "<1.4 E-6",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.76",
+        "description": "D_s()+ --> pi- 2mu+",
+        "mode_number": 219,
+        "section": "DeltaC = 1 weak neutral current (C1) modes, Lepton family number (LF), or Lepton number (L) violating modes",
+        "pdg_values": [
+          {
+            "value": 8.6E-8,
+            "value_text": "<8.6 E-8",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.98",
+        "description": "D_s()+ --> pi- e+ mu+",
+        "mode_number": 220,
+        "section": "DeltaC = 1 weak neutral current (C1) modes, Lepton family number (LF), or Lepton number (L) violating modes",
+        "pdg_values": [
+          {
+            "value": 6.3E-7,
+            "value_text": "<6.3 E-7",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.99",
+        "description": "D_s()+ --> K- 2e+",
+        "mode_number": 221,
+        "section": "DeltaC = 1 weak neutral current (C1) modes, Lepton family number (LF), or Lepton number (L) violating modes",
+        "pdg_values": [
+          {
+            "value": 7.699999999999999E-7,
+            "value_text": "<7.7 E-7",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.266",
+        "description": "D_s()+ --> pi- pi0 e+ e+",
+        "mode_number": 222,
+        "section": "DeltaC = 1 weak neutral current (C1) modes, Lepton family number (LF), or Lepton number (L) violating modes",
+        "pdg_values": [
+          {
+            "value": 2.9E-5,
+            "value_text": "<2.9 E-5",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.267",
+        "description": "D_s()+ --> K- pi0 e+ e+",
+        "mode_number": 223,
+        "section": "DeltaC = 1 weak neutral current (C1) modes, Lepton family number (LF), or Lepton number (L) violating modes",
+        "pdg_values": [
+          {
+            "value": 3.4E-5,
+            "value_text": "<3.4 E-5",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.268",
+        "description": "D_s()+ --> K0S pi- e+ e+",
+        "mode_number": 224,
+        "section": "DeltaC = 1 weak neutral current (C1) modes, Lepton family number (LF), or Lepton number (L) violating modes",
+        "pdg_values": [
+          {
+            "value": 1.3E-5,
+            "value_text": "<1.3 E-5",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.269",
+        "description": "D_s()+ --> K0S K- e+ e+",
+        "mode_number": 225,
+        "section": "DeltaC = 1 weak neutral current (C1) modes, Lepton family number (LF), or Lepton number (L) violating modes",
+        "pdg_values": [
+          {
+            "value": 2.9E-5,
+            "value_text": "<2.9 E-5",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.270",
+        "description": "D_s()+ --> phi pi- e+ e+",
+        "mode_number": 226,
+        "section": "DeltaC = 1 weak neutral current (C1) modes, Lepton family number (LF), or Lepton number (L) violating modes",
+        "pdg_values": [
+          {
+            "value": 6.900000000000001E-5,
+            "value_text": "<6.9 E-5",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.271",
+        "description": "D_s()+ --> phi K- e+ e+",
+        "mode_number": 227,
+        "section": "DeltaC = 1 weak neutral current (C1) modes, Lepton family number (LF), or Lepton number (L) violating modes",
+        "pdg_values": [
+          {
+            "value": 9.900000000000001E-5,
+            "value_text": "<9.9 E-5",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.77",
+        "description": "D_s()+ --> K- 2mu+",
+        "mode_number": 228,
+        "section": "DeltaC = 1 weak neutral current (C1) modes, Lepton family number (LF), or Lepton number (L) violating modes",
+        "pdg_values": [
+          {
+            "value": 2.6E-8,
+            "value_text": "<2.6 E-8",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.100",
+        "description": "D_s()+ --> K- e+ mu+",
+        "mode_number": 229,
+        "section": "DeltaC = 1 weak neutral current (C1) modes, Lepton family number (LF), or Lepton number (L) violating modes",
+        "pdg_values": [
+          {
+            "value": 2.6E-7,
+            "value_text": "<2.6 E-7",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S034.78",
+        "description": "D_s()+ --> K^*(892)- 2mu+",
+        "mode_number": 230,
+        "section": "DeltaC = 1 weak neutral current (C1) modes, Lepton family number (LF), or Lepton number (L) violating modes",
+        "pdg_values": [
+          {
+            "value": 0.0014,
+            "value_text": "<1.4 E-3",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      }
+    ]
+  }
+}

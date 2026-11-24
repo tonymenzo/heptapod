@@ -1,0 +1,20 @@
+{
+  "status_code": 200,
+  "status_message": "OK",
+  "request_timestamp": "2026-11-13 10:56:54 PST",
+  "request_url": "https://pdgapi.lbl.gov/summaries/M001W7",
+  "edition": "2026",
+  "about": "For further information see https://pdg.lbl.gov/api",
+  "pdgid": "M001W7",
+  "description": "G(omega(782) --> e+ e-)",
+  "pdg_values": [
+    {
+      "value": 0.6,
+      "error_positive": 0.02,
+      "error_negative": 0.02,
+      "value_text": "0.60+-0.02",
+      "unit": "keV",
+      "type": "OUR EVALUATION"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+(* Current-current operators for s-bar c u-bar d, on the SM:              *)
+(*   O1 = (sbar_i gamma^mu PL c_j)(ubar_j gamma_mu PL d_i)                *)
+(*   O2 = (sbar_i gamma^mu PL c_i)(ubar_j gamma_mu PL d_j)                *)
+(*   L4F = C1 O1 + C2 O2 + h.c.                                           *)
+
+M$ModelName = "CC4F";
+
+M$InteractionOrderHierarchy = {
+  {NP, 2}
+};
+
+M$Parameters = {
+  C1 == {
+    ParameterType -> External,
+    BlockName -> FOURFERMION,
+    OrderBlock -> 1,
+    ComplexParameter -> False,
+    InteractionOrder -> {NP, 1},
+    Value -> 0.1,
+    Description -> "Coefficient of O1 (colour crossed)"
+  },
+  C2 == {
+    ParameterType -> External,
+    BlockName -> FOURFERMION,
+    OrderBlock -> 2,
+    ComplexParameter -> False,
+    InteractionOrder -> {NP, 1},
+    Value -> 1.0,
+    Description -> "Coefficient of O2 (colour singlet currents)"
+  }
+};
+
+L4FNonHC := Block[{s1,s2,s3,s4,s5,s6,mu,i,j},
+  C2 * anti[dq][s1,2,i] Ga[mu,s1,s2] ProjM[s2,s3] uq[s3,2,i] *
+       anti[uq][s4,1,j] Ga[mu,s4,s5] ProjM[s5,s6] dq[s6,1,j] +
+  C1 * anti[dq][s1,2,i] Ga[mu,s1,s2] ProjM[s2,s3] uq[s3,2,j] *
+       anti[uq][s4,1,j] Ga[mu,s4,s5] ProjM[s5,s6] dq[s6,1,i]
+];
+
+L4F := L4FNonHC + HC[L4FNonHC];

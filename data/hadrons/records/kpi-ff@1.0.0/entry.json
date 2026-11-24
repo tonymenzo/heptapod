@@ -1,0 +1,281 @@
+{
+ "format": "heptapod-hadronic/2",
+ "id": "kpi-ff",
+ "version": "1.0.0",
+ "kind": "meson_meson_ff",
+ "process": "K -> pi (s -> u vector current)",
+ "variable": {
+  "name": "q2",
+  "unit": "GeV^2",
+  "min": 0.0,
+  "max": 0.12866583348004,
+  "outside": "refuse",
+  "domain_rationale": "the physical region of K -> pi with the fit's own masses, 0 <= q^2 <= (m_P - m_P')^2"
+ },
+ "definition": {
+  "tex": "\\langle P'(k)|\\bar q'\\gamma^\\mu q|P(p)\\rangle = f_+(q^2)\\left[(p+k)^\\mu - \\frac{m_P^2-m_{P'}^2}{q^2}q^\\mu\\right] + f_0(q^2)\\frac{m_P^2-m_{P'}^2}{q^2}q^\\mu,\\ q = p-k",
+  "conventions": "FLAG and FlaviaNet normalisation: f_+(0) for K0 -> pi- l+ nu (FLAG Eq. (66)); K+ -> pi0 has the factor 1/sqrt(2) and an isospin-breaking correction, which this record does not include. f_0(0) = f_+(0).",
+  "cite": "definition"
+ },
+ "components": {
+  "f_plus": {
+   "parametrisation": {
+    "form": "kl3_dispersive",
+    "m_K": 0.493677,
+    "m_pi": 0.1349768,
+    "part": "plus"
+   },
+   "parameters": {
+    "norm": {
+     "value": 0.9698,
+     "error": 0.0017,
+     "cite": "fplus0"
+    },
+    "Lambda_plus": {
+     "value": 0.025660000000000002,
+     "error": 0.00050804,
+     "cite": [
+      "lambda",
+      "common"
+     ],
+     "note": "25.66(41) x 1e-3 as quoted, with the common dispersive-representation uncertainty of FlaviaNet 2010 (0.30e-3 on Lambda_+, 0.0040 on ln C) added in quadrature to the average's error"
+    },
+    "H_1": {
+     "value": 0.00192,
+     "error": 0.0,
+     "cite": "h1",
+     "note": "the uncertainty of the polynomial representation is in the common error of Lambda_+"
+    },
+    "H_2": {
+     "value": 0.000263,
+     "error": 0.0,
+     "cite": "h2",
+     "note": "as for H_1"
+    }
+   }
+  },
+  "f_zero": {
+   "parametrisation": {
+    "form": "kl3_dispersive",
+    "m_K": 0.493677,
+    "m_pi": 0.1349768,
+    "part": "zero"
+   },
+   "parameters": {
+    "norm": {
+     "derived": {
+      "equal_at": {
+       "component": "f_plus",
+       "x": 0.0
+      }
+     },
+     "cite": "definition",
+     "note": "f_0(0) = f_+(0)"
+    },
+    "lnC": {
+     "value": 0.2004,
+     "error": 0.00994032,
+     "cite": [
+      "lnc",
+      "common"
+     ],
+     "note": "0.2004(91) as quoted, with the common dispersive-representation uncertainty of FlaviaNet 2010 (0.30e-3 on Lambda_+, 0.0040 on ln C) added in quadrature to the average's error"
+    },
+    "d": {
+     "value": 0.0398,
+     "error": 0.0,
+     "cite": "g-d",
+     "note": "in the common error of ln C"
+    },
+    "D": {
+     "value": 0.0209,
+     "error": 0.0,
+     "cite": "g-D",
+     "note": "in the common error of ln C"
+    },
+    "k": {
+     "value": 0.0045,
+     "error": 0.0,
+     "cite": "g-k",
+     "note": "in the common error of ln C"
+    }
+   }
+  }
+ },
+ "correlations": {
+  "names": [
+   "f_plus.Lambda_plus",
+   "f_zero.lnC"
+  ],
+  "matrix": [
+   [
+    1.0,
+    -0.243806
+   ],
+   [
+    -0.243806,
+    1.0
+   ]
+  ]
+ },
+ "alternatives": [],
+ "validation": [
+  {
+   "quantity": "BR(K0L -> pi+- e-+ nu_e)",
+   "value": 0.4055391660042724,
+   "error": 0.001113260176219781,
+   "tolerance": 0.03,
+   "cite": "check-br-k0l-pi-e-nu-e",
+   "test": "tools/hadrons/tests/test_weak_records.py::test_ff_validation",
+   "kind": "consistency",
+   "inputs": "the record's f_+, |V_us| (the review's average, which uses K_l3), tau_KL, S_EW; tree level times S_EW, without the long-distance correction delta_EM(K0 e3) = 0.495(110)% of FlaviaNet"
+  }
+ ],
+ "citations": [
+  {
+   "id": "fplus0",
+   "source": "FlavourLatticeAveragingGroupFLAG:2024oxs, arXiv:2411.04268v3 (TeX source), Phys.Rev.D 113 (2026) 014508",
+   "locator": "Eq. (72), Sec. 5.3",
+   "quote": "&\\label{eq:fplus_direct_2p1p1}\n\\mbox{direct},\\,\\Nf=2+1+1:&\\FLAGAVBEGIN f_+(0) & = 0.9698(17)\\FLAGAVEND  && \\Refs~\\mbox{\\cite{Carrasco:2016kpy,Bazavov:2018kjg}},\\\\",
+   "file": "../../sources/arxiv/2411.04268/Vudus/VudVus.tex",
+   "sha256": "fa4a0b2214d60518102d94575e98ab8643a7b6c56e9fde6df7125abe4c1b6b08"
+  },
+  {
+   "id": "definition",
+   "source": "FlaviaNetWorkingGrouponKaonDecays:2010lot, arXiv:1005.2323v2 (TeX source), Eur.Phys.J.C 69 (2010) 399",
+   "locator": "Eqs. (eq:element), (eq:f0def)",
+   "quote": "\\langle \\pi(p_\\pi) | \\bar{s}\\gamma_{\\mu}u | K(p_K)\\rangle &=& \\nonumber \\\\\n(p_\\pi+p_K)_\\mu f^{K \\pi}_+(t) &+& (p_K-p_\\pi)_\\mu f_-^{K \\pi }(t),         \n\\label{eq:element}\n\\end{eqnarray}\nwhere $t=(p_K-p_\\pi)^2= (p_\\ell+p_\\nu)^2$. \nThe vector form factor $f_+(t)$ represents the P-wave projection \nof the crossed channel matrix element \n$\\langle 0 |\\bar{s}\\gamma^{\\mu}u| K \\pi \\rangle$.\nThe scalar form factor $f_0(t)$ describes the S-wave projection, \nand in terms of $f_+(t)$ and $f_-(t)$ reads\n\\begin{equation}\nf_0(t)= f_+(t) + \\frac{t}{m_K^2-m_\\pi^2} f_-(t).\n\\label{eq:f0def}\n\\end{equation}\nBy construction, $f_0(0)=\\fp$.",
+   "file": "../../sources/arxiv/1005.2323/flavia_vus.tex",
+   "sha256": "e20fde427834f242208f4d04e7a5b3239e660c4f4d0918cdb860fe57b8b19b55"
+  },
+  {
+   "id": "lambda",
+   "source": "FlaviaNetWorkingGrouponKaonDecays:2010lot, arXiv:1005.2323v2 (TeX source), Eur.Phys.J.C 69 (2010) 399",
+   "locator": "Table (tab:ffdis)",
+   "quote": "Average & $25.66\\pm0.41$ & $0.2004\\pm0.0091$ & $-0.33$ & \\\\",
+   "file": "../../sources/arxiv/1005.2323/flavia_vus.tex",
+   "sha256": "e20fde427834f242208f4d04e7a5b3239e660c4f4d0918cdb860fe57b8b19b55"
+  },
+  {
+   "id": "lnc",
+   "source": "FlaviaNetWorkingGrouponKaonDecays:2010lot, arXiv:1005.2323v2 (TeX source), Eur.Phys.J.C 69 (2010) 399",
+   "locator": "Table (tab:ffdis)",
+   "quote": "Average & $25.66\\pm0.41$ & $0.2004\\pm0.0091$ & $-0.33$ & \\\\",
+   "file": "../../sources/arxiv/1005.2323/flavia_vus.tex",
+   "sha256": "e20fde427834f242208f4d04e7a5b3239e660c4f4d0918cdb860fe57b8b19b55"
+  },
+  {
+   "id": "rho",
+   "source": "FlaviaNetWorkingGrouponKaonDecays:2010lot, arXiv:1005.2323v2 (TeX source), Eur.Phys.J.C 69 (2010) 399",
+   "locator": "Table (tab:ffdis)",
+   "quote": "Average & $25.66\\pm0.41$ & $0.2004\\pm0.0091$ & $-0.33$ & \\\\",
+   "file": "../../sources/arxiv/1005.2323/flavia_vus.tex",
+   "sha256": "e20fde427834f242208f4d04e7a5b3239e660c4f4d0918cdb860fe57b8b19b55"
+  },
+  {
+   "id": "common",
+   "source": "FlaviaNetWorkingGrouponKaonDecays:2010lot, arXiv:1005.2323v2 (TeX source), Eur.Phys.J.C 69 (2010) 399",
+   "locator": "Sec. 4.3 text after Table (tab:ffdis)",
+   "quote": "these contributions are common to all experiments and are included as\nadditional uncertainties of\n\\SN{0.30}{-3} on our average value of $\\Lambda_+$ and\n0.0040 on our average value of \\lnC.",
+   "file": "../../sources/arxiv/1005.2323/flavia_vus.tex",
+   "sha256": "e20fde427834f242208f4d04e7a5b3239e660c4f4d0918cdb860fe57b8b19b55"
+  },
+  {
+   "id": "form-zero",
+   "source": "FlaviaNetWorkingGrouponKaonDecays:2010lot, arXiv:1005.2323v2 (TeX source), Eur.Phys.J.C 69 (2010) 399",
+   "locator": "Eqs. (eq:Dispf), (eq:G)",
+   "quote": "\\bar f_0^{\\rm disp}(t)=\\exp\\left[\\frac{t}{\\Delta_{K\\pi}}(\\lnC- G(t))\\right], \n\\label{eq:Dispf}\n\\end{equation}\nwith\n\\begin{align}\n\\begin{split}\nG(t) = & \\frac{\\Delta_{K\\pi}(\\Delta_{K\\pi}-t)}{\\pi} \\\\ \n& \\times \\int_{t_{\\rm lim}}^{\\infty}\\!\n\\frac{ds}{s} \\frac{\\phi_0(s)}{(s-\\Delta_{K\\pi})(s-t-i\\epsilon)}.\n\\label{eq:G}",
+   "file": "../../sources/arxiv/1005.2323/flavia_vus.tex",
+   "sha256": "e20fde427834f242208f4d04e7a5b3239e660c4f4d0918cdb860fe57b8b19b55"
+  },
+  {
+   "id": "form-plus",
+   "source": "FlaviaNetWorkingGrouponKaonDecays:2010lot, arXiv:1005.2323v2 (TeX source), Eur.Phys.J.C 69 (2010) 399",
+   "locator": "Eqs. (eq:Dispfp), (eq:H)",
+   "quote": "\\bar f_+^{\\rm disp}(t) = \n\\exp\\left[\\frac{t}{m_\\pi^2}\\left(\\Lambda_+ + H(t)\\right)\\right],\n\\label{eq:Dispfp}\n\\end{equation}\nwith\n\\begin{equation}\nH(t)=\\frac{m_\\pi^2 t}{\\pi} \\int_{t_{\\rm lim}}^{\\infty}\n\\frac{ds}{s^2}\n\\frac{\\phi_+ (s)}\n{(s-t-i\\epsilon)}. \n\\label{eq:H}",
+   "file": "../../sources/arxiv/1005.2323/flavia_vus.tex",
+   "sha256": "e20fde427834f242208f4d04e7a5b3239e660c4f4d0918cdb860fe57b8b19b55"
+  },
+  {
+   "id": "g-form",
+   "source": "Bernard:2009zm, arXiv:0903.1654v1 (TeX source), Phys.Rev.D 80 (2009) 034034",
+   "locator": "App. A.1",
+   "quote": "G_P(t) = x D + (1-x) d + x (1-x) k~,\n\\end{equation}\nwhere $x \\equiv t/t_0, d \\equiv G(0), D \\equiv G(t_0) $. The value of\n$k$ can be obtained from the constraint $G(\\Delta_{K\\pi}) =0$.",
+   "file": "../../sources/arxiv/0903.1654/papier3ff31.tex",
+   "sha256": "0598e857b2bf0d9796a8cb8e2e1fc115c7b081f5b82fb5580fcfb638de723519"
+  },
+  {
+   "id": "h-form",
+   "source": "Bernard:2009zm, arXiv:0903.1654v1 (TeX source), Phys.Rev.D 80 (2009) 034034",
+   "locator": "App. A.2",
+   "quote": "H_P(t) = H_1 x + H_2 x^2~.",
+   "file": "../../sources/arxiv/0903.1654/papier3ff31.tex",
+   "sha256": "0598e857b2bf0d9796a8cb8e2e1fc115c7b081f5b82fb5580fcfb638de723519"
+  },
+  {
+   "id": "kinematics",
+   "source": "Bernard:2009zm, arXiv:0903.1654v1 (TeX source), Phys.Rev.D 80 (2009) 034034",
+   "locator": "Fig. 1 caption",
+   "quote": "lepton mass squared $m_\\ell^2$ and $t_0=(m_K-m_\\pi)^2$, $ \\Delta_{K \\pi}=m_K^2-m_\\pi^2$ \ndenotes the CT point and the right-hand cut \nfrom $K \\pi$ scattering starts at $t_{K \\pi} =(m_K+m_\\pi)^2$. For the numerical values, \n$m_{K^+}$ and $m_{\\pi^0}$ have been used.",
+   "file": "../../sources/arxiv/0903.1654/papier3ff31.tex",
+   "sha256": "0598e857b2bf0d9796a8cb8e2e1fc115c7b081f5b82fb5580fcfb638de723519"
+  },
+  {
+   "id": "g-d",
+   "source": "Bernard:2009zm, arXiv:0903.1654v1 (TeX source), Phys.Rev.D 80 (2009) 034034",
+   "locator": "Table (table:ddk)",
+   "quote": "$d$& 0.0398 &0.0005 & 0.0036 & 0.0018 & 0.0017& 0.0044\\\\",
+   "file": "../../sources/arxiv/0903.1654/papier3ff31.tex",
+   "sha256": "0598e857b2bf0d9796a8cb8e2e1fc115c7b081f5b82fb5580fcfb638de723519"
+  },
+  {
+   "id": "g-D",
+   "source": "Bernard:2009zm, arXiv:0903.1654v1 (TeX source), Phys.Rev.D 80 (2009) 034034",
+   "locator": "Table (table:ddk)",
+   "quote": "$D$ &0.0209 &0.0002& 0.0016 & 0.0010&0.0010& 0.0021\\\\",
+   "file": "../../sources/arxiv/0903.1654/papier3ff31.tex",
+   "sha256": "0598e857b2bf0d9796a8cb8e2e1fc115c7b081f5b82fb5580fcfb638de723519"
+  },
+  {
+   "id": "g-k",
+   "source": "Bernard:2009zm, arXiv:0903.1654v1 (TeX source), Phys.Rev.D 80 (2009) 034034",
+   "locator": "Table (table:ddk)",
+   "quote": "$k$ &0.0045 & 0.0000& 0.0001 &0.0002&0.0003&0.0004\\\\",
+   "file": "../../sources/arxiv/0903.1654/papier3ff31.tex",
+   "sha256": "0598e857b2bf0d9796a8cb8e2e1fc115c7b081f5b82fb5580fcfb638de723519"
+  },
+  {
+   "id": "h1",
+   "source": "Bernard:2009zm, arXiv:0903.1654v1 (TeX source), Phys.Rev.D 80 (2009) 034034",
+   "locator": "Table (table:h1h2)",
+   "quote": "$H_1\\times 10^3$& 1.92 & 0.04 & 0.01 & 0.01 & 0.06 & $^{+0.62}_{-0.31}$ & $^{+0.63}_{-0.32}$ \\\\",
+   "file": "../../sources/arxiv/0903.1654/papier3ff31.tex",
+   "sha256": "0598e857b2bf0d9796a8cb8e2e1fc115c7b081f5b82fb5580fcfb638de723519"
+  },
+  {
+   "id": "h2",
+   "source": "Bernard:2009zm, arXiv:0903.1654v1 (TeX source), Phys.Rev.D 80 (2009) 034034",
+   "locator": "Table (table:h1h2)",
+   "quote": "$H_2\\times 10^4$ & 2.63 &0.04 & 0.01 & 0.02 & 0.04 & $^{+0.27}_{-0.13}$ & $^{+0.28}_{-0.15}$ \\\\",
+   "file": "../../sources/arxiv/0903.1654/papier3ff31.tex",
+   "sha256": "0598e857b2bf0d9796a8cb8e2e1fc115c7b081f5b82fb5580fcfb638de723519"
+  },
+  {
+   "id": "flag-k0",
+   "source": "FlavourLatticeAveragingGroupFLAG:2024oxs, arXiv:2411.04268v3 (TeX source), Phys.Rev.D 113 (2026) 014508",
+   "locator": "Eq. (66), Sec. 5.1",
+   "quote": "\\be\n f_+(0) \\equiv f_+^{K^0\\pi^-}(0) = f_0^{K^0\\pi^-}(0) = q^\\mu \\langle \\pi^-(p^\\prime) | \\bar{s} \\gamma_\\mu u | K^0(p) \\rangle / (M_K^2 - M_\\pi^2)\n \\,\\rule[-0.15cm]{0.02cm}{0.5cm}_{\\;q^2\\rightarrow 0}.\n\\ee",
+   "file": "../../sources/arxiv/2411.04268/Vudus/VudVus.tex",
+   "sha256": "fa4a0b2214d60518102d94575e98ab8643a7b6c56e9fde6df7125abe4c1b6b08"
+  },
+  {
+   "id": "check-br-k0l-pi-e-nu-e",
+   "source": "ParticleDataGroup:2026mpi, PDG API edition 2026 (https://pdgapi.lbl.gov/summaries/S013, data release 2026-05-30, CC BY 4.0), Int. J. Mod. Phys. A 41 (2026) 2630011",
+   "locator": "PDG 2026 summary, pdgid S013.4",
+   "quote": "\"pdgid\": \"S013.4\", \"description\": \"K0L --> pi+- e-+ nu_e\", \"mode_number\": 1, \"section\": \"Semileptonic modes\", \"pdg_values\": [ { \"value\": 0.4055391660042724, \"error_positive\": 0.001113260176219781, \"error_negative\": 0.001113260176219781, \"value_text\": \"(40.55+-0.11)E-2\", \"scale_factor\": 1.718021, \"type\": \"OUR FIT\"",
+   "file": "../../sources/pdg/S013.json",
+   "sha256": "e541b9ba685b934df489bdb17db34fca35cea569af0a9572c7c776ed72f31f6e"
+  }
+ ],
+ "notes": "f_+(0) from FLAG 2024 (Nf = 2+1+1); the shape is the dispersive representation of Bernard, Oertel, Passemar and Stern with their polynomial G and H (BOPS Table 1 and Eq. for H_1, H_2) and the FlaviaNet 2010 averages of Lambda_+ and ln C. The correlation -0.33 of the averages becomes -0.2438 once the common representation errors are added. As in BOPS, m_K = m_K+ and m_pi = m_pi0 in the kinematic variables; the Taylor parametrisation in other sources uses m_pi+-, a difference below the errors."
+}

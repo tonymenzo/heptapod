@@ -1,0 +1,36 @@
+{
+ "format": "heptapod-hadronic/2",
+ "id": "ckm-vus-average",
+ "version": "1.0.0",
+ "kind": "sm_input",
+ "process": "|V_us|",
+ "unit": "",
+ "parametrisation": {
+  "form": "constant"
+ },
+ "parameters": {
+  "value": {
+   "value": 0.22431,
+   "error": 0.00085,
+   "cite": "value"
+  }
+ },
+ "alternatives": [
+  {
+   "id": "ckm-vus@1.0.0",
+   "why": "the unitarity fit, the default"
+  }
+ ],
+ "validation": [],
+ "citations": [
+  {
+   "id": "value",
+   "source": "ParticleDataGroup:2026mpi, Review of Particle Physics 2026, Sec. 12, CKM Quark-Mixing Matrix (https://pdg.lbl.gov/2026/reviews/rpp2026-rev-ckm-matrix.pdf, CC BY 4.0), Int. J. Mod. Phys. A 41 (2026) 2630011; quoted from the text extracted by pdftotext 25.12.0 -layout",
+   "locator": "Eq. (12.8)",
+   "quote": "|Vus | = 0.22431 ± 0.00085 .",
+   "file": "../../sources/pdg/rpp2026-rev-ckm-matrix.txt",
+   "sha256": "397ebb54833ac48200b1c75bf0cab744e28fbeafa0ca209c3e6909c9b443efae"
+  }
+ ],
+ "notes": "Average of the K_l3 and K_l2/pi_l2 determinations, Eq. (12.8)."
+}

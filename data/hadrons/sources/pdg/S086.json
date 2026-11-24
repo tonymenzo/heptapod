@@ -1,0 +1,4419 @@
+{
+  "status_code": 200,
+  "status_message": "OK",
+  "request_timestamp": "2026-11-13 10:51:46 PST",
+  "request_url": "https://pdgapi.lbl.gov/summaries/S086",
+  "edition": "2026",
+  "about": "For further information see https://pdg.lbl.gov/api",
+  "pdgid": "S086",
+  "description": "B_s()0",
+  "summaries": {
+    "properties": [
+      {
+        "pdgid": "S086M",
+        "description": "B_s0 MASS",
+        "pdg_values": [
+          {
+            "value": 5366.931931225692,
+            "error_positive": 0.09935167389588262,
+            "error_negative": 0.09935167389588262,
+            "value_text": "5366.93+-0.10",
+            "unit": "MeV",
+            "scale_factor": 1.011402,
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086DM",
+        "description": "mass(B_s0)-mass(B)",
+        "pdg_values": [
+          {
+            "value": 87.37063039113855,
+            "error_positive": 0.1168460044429263,
+            "error_negative": 0.1168460044429263,
+            "value_text": "87.37+-0.12",
+            "unit": "MeV",
+            "scale_factor": 1.02233,
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086214",
+        "description": "mass(B(s H)**0) - mass(B(s L)**0)"
+      },
+      {
+        "pdgid": "S086T",
+        "description": "B_s0 MEAN LIFE",
+        "pdg_values": [
+          {
+            "value": 1.515E-12,
+            "error_positive": 6.0E-15,
+            "error_negative": 6.0E-15,
+            "value_text": "1.515+-0.006E-12",
+            "unit": "s",
+            "comment": "(Produced by HFLAV)",
+            "type": "OUR EVALUATION"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086GS",
+        "description": "Gamma(B_s0)",
+        "pdg_values": [
+          {
+            "value": 6.6E11,
+            "error_positive": 2.4E9,
+            "error_negative": 2.4E9,
+            "value_text": "0.6600+-0.0024E12",
+            "unit": "s**-1",
+            "comment": "(Produced by HFLAV)",
+            "type": "OUR EVALUATION"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086DGS",
+        "description": "DeltaGamma(B_s0)",
+        "pdg_values": [
+          {
+            "value": 7.83E10,
+            "error_positive": 3.5E9,
+            "error_negative": 3.5E9,
+            "value_text": "0.0783+-0.0035E12",
+            "unit": "s**-1",
+            "comment": "(Produced by HFLAV)",
+            "type": "OUR EVALUATION"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086DRA",
+        "description": "DeltaGamma(B_s0)/Gamma(B_s0)",
+        "pdg_values": [
+          {
+            "value": 0.118,
+            "error_positive": 0.006,
+            "error_negative": 0.006,
+            "value_text": "0.118+-0.006",
+            "comment": "(Produced by HFLAV)",
+            "type": "OUR EVALUATION"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086TSH",
+        "description": "B_sH0 MEAN LIFE",
+        "pdg_values": [
+          {
+            "value": 1.611E-12,
+            "error_positive": 8.0E-15,
+            "error_negative": 8.0E-15,
+            "value_text": "1.611+-0.008E-12",
+            "unit": "s",
+            "comment": "(Produced by HFLAV)",
+            "type": "OUR EVALUATION"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086TSL",
+        "description": "B_sL0 MEAN LIFE",
+        "pdg_values": [
+          {
+            "value": 1.43E-12,
+            "error_positive": 6.0E-15,
+            "error_negative": 6.0E-15,
+            "value_text": "1.430+-0.006E-12",
+            "unit": "s",
+            "comment": "(Produced by HFLAV)",
+            "type": "OUR EVALUATION"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086TFS",
+        "description": "B_s0 MEAN LIFE (Flavor specific)",
+        "pdg_values": [
+          {
+            "value": 1.527E-12,
+            "error_positive": 1.1E-14,
+            "error_negative": 1.1E-14,
+            "value_text": "1.527+-0.011E-12",
+            "unit": "s",
+            "type": "OUR EVALUATION"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086TDD",
+        "description": "B_s0 mean life (B_s --> D_s+ D_s-)",
+        "pdg_values": [
+          {
+            "value": 1.379E-12,
+            "error_positive": 3.1E-14,
+            "error_negative": 3.1E-14,
+            "value_text": "1.379+-0.031E-12",
+            "unit": "s",
+            "comment": "(Produced by HFLAV)",
+            "type": "OUR EVALUATION"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086TJP",
+        "description": "B_s0 mean life (B_s --> J/psi phi)",
+        "pdg_values": [
+          {
+            "value": 1.48E-12,
+            "error_positive": 7.0E-15,
+            "error_negative": 7.0E-15,
+            "value_text": "1480+-7E-15",
+            "unit": "s",
+            "type": "OUR EVALUATION"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086TJE",
+        "description": "B_s0 mean life (B_s --> J/psi eta)",
+        "pdg_values": [
+          {
+            "value": 1.452E-12,
+            "error_positive": 1.6E-14,
+            "error_negative": 1.6E-14,
+            "value_text": "1.452+-0.016E-12",
+            "unit": "s",
+            "comment": "(Produced by HFLAV)",
+            "type": "OUR EVALUATION"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086TJK",
+        "description": "B_s0 mean life (B_s --> J/psi K0S)",
+        "pdg_values": [
+          {
+            "value": 1.63E-12,
+            "error_positive": 7.0E-14,
+            "error_negative": 7.0E-14,
+            "value_text": "1.63+-0.07E-12",
+            "unit": "s",
+            "comment": "(Produced by HFLAV)",
+            "type": "OUR EVALUATION"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086TJF",
+        "description": "B_s0 mean life (B_s --> J/psi pi+ pi-)",
+        "pdg_values": [
+          {
+            "value": 1.641E-12,
+            "error_positive": 1.3E-14,
+            "error_negative": 1.3E-14,
+            "value_text": "1.641+-0.013E-12",
+            "unit": "s",
+            "comment": "(Produced by HFLAV)",
+            "type": "OUR EVALUATION"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086TKK",
+        "description": "B_s0 mean life (B_s --> K+ K-)",
+        "pdg_values": [
+          {
+            "value": 1.408E-12,
+            "error_positive": 1.7E-14,
+            "error_negative": 1.7E-14,
+            "value_text": "1.408+-0.017E-12",
+            "unit": "s",
+            "comment": "(Produced by HFLAV)",
+            "type": "OUR EVALUATION"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086TMM",
+        "description": "B_s0 mean life (B_s --> mu mu)",
+        "pdg_values": [
+          {
+            "value": 1.79E-12,
+            "error_positive": 1.7E-13,
+            "error_negative": 1.7E-13,
+            "value_text": "1.79+-0.17E-12",
+            "unit": "s",
+            "comment": "(Produced by HFLAV)",
+            "type": "OUR EVALUATION"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086TLX",
+        "description": "B_sL0 mean life (B_s --> J/psi eta, B_s --> D_s+ D_s-)",
+        "pdg_values": [
+          {
+            "value": 1.437E-12,
+            "error_positive": 1.4E-14,
+            "error_negative": 1.4E-14,
+            "value_text": "1.437+-0.014E-12",
+            "unit": "s",
+            "comment": "(Produced by HFLAV)",
+            "type": "OUR EVALUATION"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086THX",
+        "description": "B_sH0 mean life (B_s --> J/psi f_0, B_s --> J/psi pi pi)",
+        "pdg_values": [
+          {
+            "value": 1.641E-12,
+            "error_positive": 1.3E-14,
+            "error_negative": 1.3E-14,
+            "value_text": "1.641+-0.013E-12",
+            "unit": "s",
+            "comment": "(Produced by HFLAV)",
+            "type": "OUR EVALUATION"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086A21",
+        "description": "meanlife(B_s0)/meanlife(B0) mean life ratio",
+        "pdg_values": [
+          {
+            "value": 0.98,
+            "error_positive": 0.00670820393249937,
+            "error_negative": 0.00670820393249937,
+            "value_text": "0.980+-0.007",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086A26",
+        "description": "Gamma(B_s0) - Gamma(B0)",
+        "pdg_values": [
+          {
+            "value": -4.1E9,
+            "error_positive": 2.830194339616981E9,
+            "error_negative": 2.830194339616981E9,
+            "value_text": "(-4.1+-2.8)E9",
+            "unit": "s**-1",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086A25",
+        "description": "Gamma(B_sH0) - Gamma(B0)",
+        "pdg_values": [
+          {
+            "value": -5.0E10,
+            "error_positive": 5.65685424949238E9,
+            "error_negative": 5.65685424949238E9,
+            "value_text": "(-5.0+-0.6)E10",
+            "unit": "s**-1",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086P01",
+        "description": "Gamma(L)/Gamma in B_s0 --> D_s* rho+",
+        "pdg_values": [
+          {
+            "value": 1.05,
+            "error_positive": 0.08544003745317531,
+            "error_negative": 0.1077032961426901,
+            "value_text": "1.05+0.09-0.11",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086P1",
+        "description": "Gamma(L)/Gamma in B_s0 --> J/psi(1S) phi",
+        "pdg_values": [
+          {
+            "value": 0.5183847600088612,
+            "error_positive": 0.00365799431777912,
+            "error_negative": 0.003665349490329314,
+            "value_text": "0.518+-0.004",
+            "scale_factor": 1.518296,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086P08",
+        "description": "Gamma(L)/Gamma in B_s0 --> D_s*+ D_s*-",
+        "pdg_values": [
+          {
+            "value": 0.06,
+            "error_positive": 0.1824828759089466,
+            "error_negative": 0.1726267650163207,
+            "value_text": "0.06+-0.18",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086P2",
+        "description": "Gamma((parallel))/Gamma in B_s0 --> J/psi(1S) phi",
+        "pdg_values": [
+          {
+            "value": 0.2222357167796447,
+            "error_positive": 0.002662195949358289,
+            "error_negative": 0.002668111781087767,
+            "value_text": "0.2222+-0.0027",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086PP0",
+        "description": "Gamma((perp))/Gamma in B_s0 --> J/psi(1S) phi",
+        "pdg_values": [
+          {
+            "value": 0.2446933764135703,
+            "error_positive": 0.002786103391036768,
+            "error_negative": 0.002786103391036768,
+            "value_text": "0.2447+-0.0028",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086A60",
+        "description": "Gamma(S)/Gamma in B_s0 --> J/psi(1S) phi",
+        "pdg_values": [
+          {
+            "value": 0.0067,
+            "error_positive": 0.003640054944640259,
+            "error_negative": 0.00299666481275434,
+            "value_text": "0.0067+0.0040-0.0030",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086P03",
+        "description": "phi((parallel)) in B_s0 --> J/psi(1S) phi",
+        "pdg_values": [
+          {
+            "value": 3.194722340676995,
+            "error_positive": 0.05191293850124343,
+            "error_negative": 0.05191293850124343,
+            "value_text": "3.19+-0.05",
+            "unit": "rad",
+            "scale_factor": 1.055166,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086P13",
+        "description": "phi((perp)) in B_s0 --> J/psi(1S) phi",
+        "pdg_values": [
+          {
+            "value": 3.000472428789879,
+            "error_positive": 0.09803382107009566,
+            "error_negative": 0.09761660347791229,
+            "value_text": "3.00+-0.10",
+            "unit": "rad",
+            "scale_factor": 1.64616,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086A06",
+        "description": "Gamma((perp))/Gamma in B_s0 --> psi(2S) phi",
+        "pdg_values": [
+          {
+            "value": 0.264,
+            "error_positive": 0.02408318915758459,
+            "error_negative": 0.02308679276123039,
+            "value_text": "0.264+-0.024",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086A02",
+        "description": "phi((parallel)) in B_s0 --> psi(2S) phi",
+        "pdg_values": [
+          {
+            "value": 3.67,
+            "error_positive": 0.1334166406412634,
+            "error_negative": 0.1824828759089466,
+            "value_text": "3.67+0.13-0.18",
+            "unit": "rad",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086A05",
+        "description": "phi((perp)) in B_s0 --> psi(2S) phi",
+        "pdg_values": [
+          {
+            "value": 3.29,
+            "error_positive": 0.4318564576337837,
+            "error_negative": 0.3920459156782532,
+            "value_text": "3.3+-0.4",
+            "unit": "rad",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086PK1",
+        "description": "Gamma(L)/Gamma for B_s0 --> J/psi(1S) Kbar*(892)0",
+        "pdg_values": [
+          {
+            "value": 0.528,
+            "error_positive": 0.0142126704035519,
+            "error_negative": 0.0142126704035519,
+            "value_text": "0.528+-0.014",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086PK2",
+        "description": "Gamma((parallel)) /Gamma for B_s0 --> J/psi(1S) Kbar*(892)0",
+        "pdg_values": [
+          {
+            "value": 0.205,
+            "error_positive": 0.013,
+            "error_negative": 0.013,
+            "value_text": "0.205+-0.013",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086A58",
+        "description": "phi((parallel)) in B_s0 --> J/psi(1S) Kbar*(892)0",
+        "pdg_values": [
+          {
+            "value": 2.879,
+            "error_positive": 0.08688498144098324,
+            "error_negative": 0.08688498144098324,
+            "value_text": "2.88+-0.09",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086A59",
+        "description": "phi((perp)) in B_s0 --> J/psi(1S) Kbar*(892)0",
+        "pdg_values": [
+          {
+            "value": 0.057,
+            "error_positive": 0.06744627491566899,
+            "error_negative": 0.06744627491566899,
+            "value_text": "0.06+-0.07",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086PK3",
+        "description": "Gamma((parallel)) /Gamma of K*(892)0 in B_s0 --> psi(2S) Kbar*(892)0",
+        "pdg_values": [
+          {
+            "value": 0.524,
+            "error_positive": 0.06306346010171025,
+            "error_negative": 0.06306346010171025,
+            "value_text": "0.52+-0.06",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086P05",
+        "description": "Gamma(L)/Gamma in B_s0 --> phi phi",
+        "pdg_values": [
+          {
+            "value": 0.3792225641159367,
+            "error_positive": 0.008015098876403701,
+            "error_negative": 0.008015098876403701,
+            "value_text": "0.379+-0.008",
+            "scale_factor": 1.193068,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086P06",
+        "description": "Gamma((perp))/Gamma in B_s0 --> phi phi",
+        "pdg_values": [
+          {
+            "value": 0.3098149582213687,
+            "error_positive": 0.006002775565495695,
+            "error_negative": 0.006002775565495695,
+            "value_text": "0.310+-0.006",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086P07",
+        "description": "phi((parallel)) in B_s0 --> phi phi",
+        "pdg_values": [
+          {
+            "value": 2.469317412036022,
+            "error_positive": 0.02925474957643227,
+            "error_negative": 0.02927106804413636,
+            "value_text": "2.469+-0.029",
+            "unit": "rad",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086P12",
+        "description": "phi((perp)) in B_s0 --> phi phi",
+        "pdg_values": [
+          {
+            "value": 2.752995387694718,
+            "error_positive": 0.09666492115693254,
+            "error_negative": 0.09666492115693254,
+            "value_text": "2.75+-0.10",
+            "unit": "rad",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086P02",
+        "description": "Gamma(L)/Gamma in B_s0 --> K*0 Kbar*0",
+        "pdg_values": [
+          {
+            "value": 0.24,
+            "error_positive": 0.03982461550347975,
+            "error_negative": 0.03982461550347975,
+            "value_text": "0.24+-0.04",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086P04",
+        "description": "Gamma((perp))/Gamma in B_s0 --> K*0 Kbar*0",
+        "pdg_values": [
+          {
+            "value": 0.38,
+            "error_positive": 0.1170469991071963,
+            "error_negative": 0.1170469991071963,
+            "value_text": "0.38+-0.12",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086P17",
+        "description": "Gamma((parallel))/Gamma in B_s0 --> K*(892)0 Kbar*(892)0",
+        "pdg_values": [
+          {
+            "value": 0.297,
+            "error_positive": 0.05103920062069938,
+            "error_negative": 0.05103920062069938,
+            "value_text": "0.30+-0.05",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086P18",
+        "description": "Phi((parallel)) in B_s0 --> K*(892)0 Kbar*(892)0",
+        "pdg_values": [
+          {
+            "value": 2.4,
+            "error_positive": 0.3478505426185217,
+            "error_negative": 0.3478505426185217,
+            "value_text": "2.40+-0.35",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086A11",
+        "description": "Phi((perp)) in B_s0 --> K*(892)0 Kbar*(892)0",
+        "pdg_values": [
+          {
+            "value": 2.62,
+            "error_positive": 0.6907966415668217,
+            "error_negative": 0.6907966415668217,
+            "value_text": "2.6+-0.7",
+            "unit": "rad",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086P09",
+        "description": "Gamma(L)/Gamma in B_s0 --> phi Kbar*0",
+        "pdg_values": [
+          {
+            "value": 0.51,
+            "error_positive": 0.1655294535724685,
+            "error_negative": 0.1655294535724685,
+            "value_text": "0.51+-0.17",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086P10",
+        "description": "Gamma((parallel)) /Gamma in B_s0 --> phi Kbar*0",
+        "pdg_values": [
+          {
+            "value": 0.21,
+            "error_positive": 0.1118033988749895,
+            "error_negative": 0.1118033988749895,
+            "value_text": "0.21+-0.11",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086P11",
+        "description": "phi((parallel)) in B_s0 --> phi Kbar*0",
+        "pdg_values": [
+          {
+            "value": 1.75,
+            "error_positive": 0.6041522986797286,
+            "error_negative": 0.6041522986797286,
+            "value_text": "1.8+-0.6",
+            "unit": "rad",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086A22",
+        "description": "Gamma(L)/Gamma in B_s0 --> Dbar*0 phi",
+        "pdg_values": [
+          {
+            "value": 0.531,
+            "error_positive": 0.06293647591023825,
+            "error_negative": 0.06293647591023825,
+            "value_text": "0.53+-0.06",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086A08",
+        "description": "Gamma(L)/Gamma in B_s0 --> K*(892)0 Kbar_2*(1430)0",
+        "pdg_values": [
+          {
+            "value": 0.911,
+            "error_positive": 0.1662077013859466,
+            "error_negative": 0.1662077013859466,
+            "value_text": "0.91+-0.17",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086A12",
+        "description": "Gamma((parallel))/Gamma in B_s0 --> K*(892)0 Kbar_2*(1430)0",
+        "pdg_values": [
+          {
+            "value": 0.012,
+            "error_positive": 0.05360037313302959,
+            "error_negative": 0.05360037313302959,
+            "value_text": "0.01+-0.05",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086A09",
+        "description": "Gamma(L)/Gamma in B_s0 --> K_2*(1430)0 Kbar*(892)0",
+        "pdg_values": [
+          {
+            "value": 0.62,
+            "error_positive": 0.2968164415931166,
+            "error_negative": 0.2968164415931166,
+            "value_text": "0.62+-0.30",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086A13",
+        "description": "Gamma((parallel))/Gamma in B_s0 --> K_2*(1430)0 Kbar*(892)0",
+        "pdg_values": [
+          {
+            "value": 0.24,
+            "error_positive": 0.1720465053408526,
+            "error_negative": 0.1720465053408526,
+            "value_text": "0.24+-0.17",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086A10",
+        "description": "Gamma(L)/Gamma in B_s0 --> K_2*(1430)0 Kbar_2*(1430)0",
+        "pdg_values": [
+          {
+            "value": 0.25,
+            "error_positive": 0.2280350850198276,
+            "error_negative": 0.2280350850198276,
+            "value_text": "0.25+-0.23",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086A18",
+        "description": "Gamma((parallel) 1)/Gamma in B_s0 --> K_2*(1430)0 Kbar_2*(1430)0",
+        "pdg_values": [
+          {
+            "value": 0.17,
+            "error_positive": 0.1780449381476486,
+            "error_negative": 0.1780449381476486,
+            "value_text": "0.17+-0.18",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086A19",
+        "description": "Gamma((perp) 1)/Gamma in B_s0 --> K_2*(1430)0 Kbar_2*(1430)0",
+        "pdg_values": [
+          {
+            "value": 0.3,
+            "error_positive": 0.2765863337187866,
+            "error_negative": 0.2765863337187866,
+            "value_text": "0.30+-0.28",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086A20",
+        "description": "Gamma((parallel) 2)/Gamma in B_s0 --> K_2*(1430)0 Kbar_2*(1430)0",
+        "pdg_values": [
+          {
+            "value": 0.015,
+            "error_positive": 0.1119732110819369,
+            "error_negative": 0.1119732110819369,
+            "value_text": "0.01+-0.11",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086A51",
+        "description": "F(L)(B_s0 --> phi e+ e-) (0.0009 < q**2< 0.2615 GeV**2/c**4)",
+        "pdg_values": [
+          {
+            "value": 0.115,
+            "value_text": "<0.115",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "BEST LIMIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086A52",
+        "description": "A(T)**(2)(B_s0 --> phi e+ e-) (0.0009 < q**2< 0.2615 GeV**2/c**4)",
+        "pdg_values": [
+          {
+            "value": -0.045,
+            "error_positive": 0.2354166519174037,
+            "error_negative": 0.2354166519174037,
+            "value_text": "-0.04+-0.24",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086A53",
+        "description": "A(T)**ImCP(B_s0 --> phi e+ e-) (0.0009 < q**2< 0.2615 GeV**2/c**4)",
+        "pdg_values": [
+          {
+            "value": 0.002,
+            "error_positive": 0.2475176761364731,
+            "error_negative": 0.2475176761364731,
+            "value_text": "0.00+-0.25",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086A54",
+        "description": "A(T)**ReCP(B_s0 --> phi e+ e-) (0.0009 < q**2< 0.2615 GeV**2/c**4)",
+        "pdg_values": [
+          {
+            "value": 0.116,
+            "error_positive": 0.1551160855617495,
+            "error_negative": 0.1551160855617495,
+            "value_text": "0.12+-0.16",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086A55",
+        "description": "F(L)(B_s0 --> phi e+ e-) (0.1 < q**2 < 1.1 GeV**2/c**4)",
+        "pdg_values": [
+          {
+            "value": 0.25,
+            "error_positive": 0.1341640786499874,
+            "error_negative": 0.1341640786499874,
+            "value_text": "0.25+-0.13",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086A56",
+        "description": "F(L)(B_s0 --> phi e+ e-) (1.1 < q**2 < 6.0 GeV**2/c**4)",
+        "pdg_values": [
+          {
+            "value": 0.67,
+            "error_positive": 0.1341640786499874,
+            "error_negative": 0.1431782106327635,
+            "value_text": "0.67+-0.14",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086A57",
+        "description": "F(L)(B_s0 --> phi e+ e-) (15.0 < q**2 < 19.0 GeV**2/c**4)",
+        "pdg_values": [
+          {
+            "value": 0.43,
+            "error_positive": 0.1208304597359457,
+            "error_negative": 0.1118033988749895,
+            "value_text": "0.43+-0.12",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086FL1",
+        "description": "F(L)(B_s0 --> phi mu+ mu-) (0.10 < q**2< 2.00 GeV**2/c**4)",
+        "pdg_values": [
+          {
+            "value": 0.2,
+            "error_positive": 0.08246211251235322,
+            "error_negative": 0.09219544457292887,
+            "value_text": "0.20+0.08-0.09",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086FL2",
+        "description": "F(L)(B_s0 --> phi mu+ mu-) (2.00 < q**2< 5.0 GeV**2/c**4)",
+        "pdg_values": [
+          {
+            "value": 0.68,
+            "error_positive": 0.1627882059609971,
+            "error_negative": 0.1334166406412634,
+            "value_text": "0.68+0.16-0.13",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086FL3",
+        "description": "F(L)(B_s0 --> phi mu+ mu-) (5.0 < q**2< 8.0 GeV**2/c**4)",
+        "pdg_values": [
+          {
+            "value": 0.54,
+            "error_positive": 0.1019803902718557,
+            "error_negative": 0.09219544457292887,
+            "value_text": "0.54+0.10-0.09",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086FL4",
+        "description": "F(L)(B_s0 --> phi mu+ mu-) (11.0 < q**2< 12.5 GeV**2/c**4)",
+        "pdg_values": [
+          {
+            "value": 0.29,
+            "error_positive": 0.1170469991071963,
+            "error_negative": 0.1170469991071963,
+            "value_text": "0.29+-0.12",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086FL5",
+        "description": "F(L)(B_s0 --> phi mu+ mu-) (15.0< q**2< 17.0 GeV**2/c**4)",
+        "pdg_values": [
+          {
+            "value": 0.23,
+            "error_positive": 0.09219544457292887,
+            "error_negative": 0.08246211251235322,
+            "value_text": "0.23+0.09-0.08",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086FL6",
+        "description": "F(L)(B_s0 --> phi mu+ mu-) (17.0 < q**2< 19.0 GeV**2/c**4)",
+        "pdg_values": [
+          {
+            "value": 0.4,
+            "error_positive": 0.1315294643796591,
+            "error_negative": 0.1513274595042156,
+            "value_text": "0.40+0.13-0.15",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086A36",
+        "description": "F(L)(B_s0 --> phi mu+ mu-) (15.0 < q**2< 18.9 GeV**2/c**4)",
+        "pdg_values": [
+          {
+            "value": 0.359,
+            "error_positive": 0.03635931792539569,
+            "error_negative": 0.03635931792539569,
+            "value_text": "0.36+-0.04",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086FL7",
+        "description": "F(L)(B_s0 --> phi mu+ mu-) (1.00 < q**2< 6.00 GeV**2/c**4)",
+        "pdg_values": [
+          {
+            "value": 0.715,
+            "error_positive": 0.03827531841800927,
+            "error_negative": 0.03827531841800927,
+            "value_text": "0.71+-0.04",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086D",
+        "description": "Deltamass(B_s0) = mass(B(s H)**0) - mass(B(s L)**0)",
+        "pdg_values": [
+          {
+            "value": 1.7766E13,
+            "error_positive": 6.0E9,
+            "error_negative": 6.0E9,
+            "value_text": "17.766+-0.006E12",
+            "unit": "hbar s**-1",
+            "comment": "(Produced by HFLAV)",
+            "type": "OUR EVALUATION"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086DG",
+        "description": "x(s) = Deltamass(B_s0)/Gamma(B_s0)",
+        "pdg_values": [
+          {
+            "value": 26.91,
+            "error_positive": 0.11,
+            "error_negative": 0.11,
+            "value_text": "26.91+-0.11",
+            "comment": "(Produced by HFLAV)",
+            "type": "OUR EVALUATION"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086CHS",
+        "description": "chi(s)",
+        "pdg_values": [
+          {
+            "value": 0.499313,
+            "error_positive": 6.0E-6,
+            "error_negative": 6.0E-6,
+            "value_text": "0.499313+-0.000006",
+            "comment": "(Produced by HFLAV)",
+            "type": "OUR EVALUATION"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086EPS",
+        "description": "Re(epsilon(B_s0)) / (1 + |epsilon(B_s0) |**2)",
+        "pdg_values": [
+          {
+            "value": -1.5E-4,
+            "error_positive": 7.0E-4,
+            "error_negative": 7.0E-4,
+            "value_text": "-0.15+-0.70E-3",
+            "comment": "(Produced by HFLAV)",
+            "type": "OUR EVALUATION"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086CK1",
+        "description": "C(K K)(B_s0 --> K+ K-)",
+        "pdg_values": [
+          {
+            "value": 0.1617391304347826,
+            "error_positive": 0.03499482363378076,
+            "error_negative": 0.03499482363378076,
+            "value_text": "0.162+-0.035",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086SK1",
+        "description": "S(K K)(B_s0 --> K+ K-)",
+        "pdg_values": [
+          {
+            "value": 0.1370634601001093,
+            "error_positive": 0.04786910759275546,
+            "error_negative": 0.04786910759275546,
+            "value_text": "0.14+-0.05",
+            "scale_factor": 1.342567,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086ARX",
+        "description": "r(B)(B_s0 --> D_s-+ K+-)",
+        "pdg_values": [
+          {
+            "value": 0.318,
+            "error_positive": 0.034,
+            "error_negative": 0.033,
+            "value_text": "0.318+-0.034",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086A28",
+        "description": "r(B)(B_s0 --> D_s-+ K+- pi+- pi-+)",
+        "pdg_values": [
+          {
+            "value": 0.47,
+            "error_positive": 0.08246211251235322,
+            "error_negative": 0.08544003745317531,
+            "value_text": "0.47+-0.08",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086DRX",
+        "description": "delta(B)(B_s0 --> D_s+- K-+)",
+        "pdg_values": [
+          {
+            "value": 347.6,
+            "error_positive": 6.3,
+            "error_negative": 6.3,
+            "value_text": "348+-6",
+            "unit": "degrees",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086A29",
+        "description": "delta(B)(B_s0 --> D_s+- K-+ pi+- pi-+)",
+        "pdg_values": [
+          {
+            "value": -6.0,
+            "error_positive": 10.19803902718557,
+            "error_negative": 12.64911064067352,
+            "value_text": "-6+10-13",
+            "unit": "degrees",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086PHS",
+        "description": "CP Violation phase beta(s) (b --> c cbar s)",
+        "pdg_values": [
+          {
+            "value": 0.027,
+            "error_positive": 0.007,
+            "error_negative": 0.007,
+            "value_text": "2.7+-0.7E-2",
+            "unit": "rad",
+            "comment": "(Produced by HFLAV)",
+            "type": "OUR EVALUATION"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086PBS",
+        "description": "CP Violation phase beta(s) (b --> s sbar s)",
+        "pdg_values": [
+          {
+            "value": 0.037,
+            "error_positive": 0.035,
+            "error_negative": 0.035,
+            "value_text": "0.037+-0.035",
+            "unit": "rad",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086PJS",
+        "description": "CP Violation phase beta(s) (B_s0 --> J/psi(1S) phi)",
+        "pdg_values": [
+          {
+            "value": 0.03,
+            "error_positive": 0.007,
+            "error_negative": 0.007,
+            "value_text": "3.0+-0.7E-2",
+            "unit": "rad",
+            "comment": "(Produced by HFLAV)",
+            "type": "OUR EVALUATION"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086LJP",
+        "description": "|lambda| (B_s0 --> J/psi(1S) phi)",
+        "pdg_values": [
+          {
+            "value": 0.995,
+            "error_positive": 0.009,
+            "error_negative": 0.009,
+            "value_text": "0.995+-0.009",
+            "comment": "(Produced by HFLAV)",
+            "type": "OUR EVALUATION"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086LAM",
+        "description": "|lambda| (b --> c cbar s)",
+        "pdg_values": [
+          {
+            "value": 0.9893508973698165,
+            "error_positive": 0.008156701697545775,
+            "error_negative": 0.008103610301723735,
+            "value_text": "0.989+-0.008",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086JKA",
+        "description": "A, CP violation parameter",
+        "pdg_values": [
+          {
+            "value": -0.7946983668511515,
+            "error_positive": 0.07829479035225974,
+            "error_negative": 0.0781343993138364,
+            "value_text": "-0.79+-0.08",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086JKC",
+        "description": "C, CP violation parameter",
+        "pdg_values": [
+          {
+            "value": 0.1892436974789916,
+            "error_positive": 0.06253290450361523,
+            "error_negative": 0.06253290450361523,
+            "value_text": "0.19+-0.06",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086JKS",
+        "description": "S, CP violation parameter",
+        "pdg_values": [
+          {
+            "value": 0.1738967136150235,
+            "error_positive": 0.06249882628005886,
+            "error_negative": 0.06249882628005886,
+            "value_text": "0.17+-0.06",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086PK4",
+        "description": "A_CP^L(B_s --> J/psi Kbar*(892)0)",
+        "pdg_values": [
+          {
+            "value": 0.021,
+            "error_positive": 0.02692582403567252,
+            "error_negative": 0.02692582403567252,
+            "value_text": "0.021+-0.027",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086PK5",
+        "description": "A( CP)** (parallel)(B_s --> J/psi Kbar*(892)0)",
+        "pdg_values": [
+          {
+            "value": -0.073,
+            "error_positive": 0.06040695324215582,
+            "error_negative": 0.06040695324215582,
+            "value_text": "-0.07+-0.06",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086PK6",
+        "description": "A( CP)** (perp)(B_s --> J/psi Kbar*(892)0)",
+        "pdg_values": [
+          {
+            "value": 0.057,
+            "error_positive": 0.05096076922496363,
+            "error_negative": 0.05096076922496363,
+            "value_text": "0.06+-0.05",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086CP1",
+        "description": "A(CP)(B_s --> pi+ K-)",
+        "pdg_values": [
+          {
+            "value": 0.2240656833927512,
+            "error_positive": 0.0117148795868001,
+            "error_negative": 0.0117148795868001,
+            "value_text": "0.224+-0.012",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086CP2",
+        "description": "A(CP)(B_s0 --> [ K+ K- ]_D Kbar*(892)0)",
+        "pdg_values": [
+          {
+            "value": 0.062,
+            "error_positive": 0.03827531841800928,
+            "error_negative": 0.03827531841800928,
+            "value_text": "0.06+-0.04",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086CP3",
+        "description": "A(CP)(B_s0 --> [ pi+ K- ]_D K*(892)0)",
+        "pdg_values": [
+          {
+            "value": -0.009,
+            "error_positive": 0.02282542442102665,
+            "error_negative": 0.02282542442102665,
+            "value_text": "-0.009+-0.023",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086A38",
+        "description": "A(CP)(B_s0 --> [ K+ pi- ]_D Kbar*(892)0)"
+      },
+      {
+        "pdgid": "S086CP4",
+        "description": "A(CP)(B_s0 --> [ pi+ pi- ]_D K*(892)0)",
+        "pdg_values": [
+          {
+            "value": -0.001,
+            "error_positive": 0.05980802621722272,
+            "error_negative": 0.05980802621722272,
+            "value_text": "0.00+-0.06",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086A37",
+        "description": "A(CP)(B_s0 --> [ K+ pi- pi+ pi- ]_D Kbar*(892)0)",
+        "pdg_values": [
+          {
+            "value": -0.029,
+            "error_positive": 0.02418677324489565,
+            "error_negative": 0.02418677324489565,
+            "value_text": "-0.029+-0.024",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086A39",
+        "description": "A(CP)(B_s0 --> [ K- pi+ pi+ pi- ]_D Kbar*(892)0)"
+      },
+      {
+        "pdgid": "S086A41",
+        "description": "A(CP)(B_s0 --> [ pi+ pi- pi+ pi- ]_D Kbar*(892)0)",
+        "pdg_values": [
+          {
+            "value": 0.017,
+            "error_positive": 0.04919349550499537,
+            "error_negative": 0.04919349550499537,
+            "value_text": "0.02+-0.05",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086A40",
+        "description": "R_s+ = Gamma(B_s0 --> [ pi- K+ ]_D Kbar*0) / Gamma(B_s0 --> [ pi+ K- ]_D Kbar*0)",
+        "pdg_values": [
+          {
+            "value": 0.004,
+            "error_positive": 0.006324555320336759,
+            "error_negative": 0.006324555320336759,
+            "value_text": "0.004+-0.006",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086A42",
+        "description": "R_s- = Gamma(Bbar_s0 --> [ pi+ K- ]_D K*0) / Gamma(Bbar_s0 --> [ pi- K+ ]_D K*0)",
+        "pdg_values": [
+          {
+            "value": 0.004,
+            "error_positive": 0.006324555320336759,
+            "error_negative": 0.006324555320336759,
+            "value_text": "0.004+-0.006",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086A43",
+        "description": "R_s+ = Gamma(B_s0 --> [ pi- K+ pi+ pi- ]_D Kbar*0) / Gamma(B_s0 --> [ pi+ K- pi+ pi- ]_D Kbar*0)",
+        "pdg_values": [
+          {
+            "value": 0.019,
+            "error_positive": 0.00806225774829855,
+            "error_negative": 0.00806225774829855,
+            "value_text": "0.019+-0.008",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086A44",
+        "description": "R_s- = Gamma(Bbar_s0 --> [ pi+ K- pi+ pi- ]_D K*0) / Gamma(Bbar_s0 --> [ pi- K+ pi+ pi- ]_D K*0)",
+        "pdg_values": [
+          {
+            "value": 0.015,
+            "error_positive": 0.00806225774829855,
+            "error_negative": 0.00806225774829855,
+            "value_text": "0.015+-0.008",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086A23",
+        "description": "S(B_s0 --> phi gamma)",
+        "pdg_values": [
+          {
+            "value": 0.43,
+            "error_positive": 0.3195309061734091,
+            "error_negative": 0.3195309061734091,
+            "value_text": "0.43+-0.32",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086A24",
+        "description": "C(B_s0 --> phi gamma)",
+        "pdg_values": [
+          {
+            "value": 0.11,
+            "error_positive": 0.3101612483854164,
+            "error_negative": 0.3101612483854164,
+            "value_text": "0.11+-0.31",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086A07",
+        "description": "A**Delta(B_s0 --> phi gamma)",
+        "pdg_values": [
+          {
+            "value": -0.67,
+            "error_positive": 0.4071854614300466,
+            "error_negative": 0.4438468204234429,
+            "value_text": "-0.7+-0.4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086CT1",
+        "description": "Deltaa((perp))",
+        "pdg_values": [
+          {
+            "value": 1.2E-12,
+            "value_text": "< 1.2 E-12",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "unit": "GeV",
+            "confidence_level": 95.0,
+            "type": "BEST LIMIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086CT0",
+        "description": "Deltaa((parallel))",
+        "pdg_values": [
+          {
+            "value": -8.9E-15,
+            "error_positive": 1.455231940276188E-14,
+            "error_negative": 1.455231940276188E-14,
+            "value_text": "(-0.9+-1.5)E-14",
+            "unit": "GeV",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086A03",
+        "description": "Deltaa_X",
+        "pdg_values": [
+          {
+            "value": 1.01E-14,
+            "error_positive": 2.197839848578599E-14,
+            "error_negative": 2.197839848578599E-14,
+            "value_text": "(1.0+-2.2)E-14",
+            "unit": "GeV",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086A04",
+        "description": "Deltaa_Y",
+        "pdg_values": [
+          {
+            "value": -3.83E-14,
+            "error_positive": 2.207306050369998E-14,
+            "error_negative": 2.207306050369998E-14,
+            "value_text": "(-3.8+-2.2)E-14",
+            "unit": "GeV",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086A00",
+        "description": "Re(xi)",
+        "pdg_values": [
+          {
+            "value": -0.022,
+            "error_positive": 0.03313608305156179,
+            "error_negative": 0.03313608305156179,
+            "value_text": "-0.022+-0.033",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086A01",
+        "description": "Im(xi)",
+        "pdg_values": [
+          {
+            "value": 0.004,
+            "error_positive": 0.01118033988749895,
+            "error_negative": 0.01118033988749895,
+            "value_text": "0.004+-0.011",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086PB1",
+        "description": "B(B_s --> phi lepton+ lepton-) (0.1 < q**2< 2.0 GeV**2/c**4)",
+        "pdg_values": [
+          {
+            "value": 1.135723431536617E-7,
+            "error_positive": 1.650893603285465E-8,
+            "error_negative": 1.569603242293475E-8,
+            "value_text": "(1.14+-0.16)E-7",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086A30",
+        "description": "B(B_s0 --> phi lepton+ lepton-) (0.1 < q**2< 0.98 GeV**2/c**4)",
+        "pdg_values": [
+          {
+            "value": 6.81E-8,
+            "error_positive": 5.800862004909271E-9,
+            "error_negative": 5.800862004909271E-9,
+            "value_text": "(6.8+-0.6)E-8",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086A31",
+        "description": "B(B_s0 --> phi lepton+ lepton-) (1.1 < q**2< 2.5 GeV**2/c**4)",
+        "pdg_values": [
+          {
+            "value": 4.41E-8,
+            "error_positive": 4.750789408087881E-9,
+            "error_negative": 4.750789408087881E-9,
+            "value_text": "(4.4+-0.5)E-8",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086PB2",
+        "description": "B(B_s --> phi lepton+ lepton-) (2.0 < q**2< 5.0 GeV**2/c**4)",
+        "pdg_values": [
+          {
+            "value": 7.7E-8,
+            "error_positive": 1.341640786499874E-8,
+            "error_negative": 1.341640786499874E-8,
+            "value_text": "(7.7+-1.3)E-8",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086A32",
+        "description": "B(B_s0 --> phi lepton+ lepton-) (2.5 < q**2< 4.0 GeV**2/c**4)",
+        "pdg_values": [
+          {
+            "value": 3.51E-8,
+            "error_positive": 4.295346318982906E-9,
+            "error_negative": 4.295346318982906E-9,
+            "value_text": "(3.5+-0.4)E-8",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086A33",
+        "description": "B(B_s0 --> phi lepton+ lepton-) (4.0 < q**2< 6.0 GeV**2/c**4)",
+        "pdg_values": [
+          {
+            "value": 6.22E-8,
+            "error_positive": 5.768882040742383E-9,
+            "error_negative": 5.768882040742383E-9,
+            "value_text": "(6.2+-0.6)E-8",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086PB3",
+        "description": "B(B_s --> phi lepton+ lepton-) (5.0 < q**2< 8.0 GeV**2/c**4)",
+        "pdg_values": [
+          {
+            "value": 9.599999999999999E-8,
+            "error_positive": 1.526433752247375E-8,
+            "error_negative": 1.526433752247375E-8,
+            "value_text": "(9.6+-1.5)E-8",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086A34",
+        "description": "B(B_s0 --> phi lepton+ lepton-) (6.0 < q**2< 8.0 GeV**2/c**4)",
+        "pdg_values": [
+          {
+            "value": 6.3E-8,
+            "error_positive": 5.768882040742383E-9,
+            "error_negative": 5.768882040742383E-9,
+            "value_text": "(6.3+-0.6)E-8",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086PB4",
+        "description": "B(B_s --> phi lepton+ lepton-) (11.0 < q**2< 12.5 GeV**2/c**4)",
+        "pdg_values": [
+          {
+            "value": 7.17E-8,
+            "error_positive": 5.762811813689564E-9,
+            "error_negative": 5.762811813689564E-9,
+            "value_text": "(7.2+-0.6)E-8",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086A35",
+        "description": "B(B_s0 --> phi lepton+ lepton-) (15.0 < q**2< 19.0 GeV**2/c**4)",
+        "pdg_values": [
+          {
+            "value": 1.852E-7,
+            "error_positive": 1.28062484748657E-8,
+            "error_negative": 1.28062484748657E-8,
+            "value_text": "(1.85+-0.13)E-7",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086PB5",
+        "description": "B(B_s --> phi lepton+ lepton-) (15.0 < q**2< 17.0 GeV**2/c**4)",
+        "pdg_values": [
+          {
+            "value": 1.05E-7,
+            "error_positive": 7.92464510246358E-9,
+            "error_negative": 7.92464510246358E-9,
+            "value_text": "(1.05+-0.08)E-7",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086PB6",
+        "description": "B(B_s --> phi lepton+ lepton-) (17.0 < q**2< 19.0 GeV**2/c**4)",
+        "pdg_values": [
+          {
+            "value": 8.380000000000001E-8,
+            "error_positive": 7.402702209328699E-9,
+            "error_negative": 7.402702209328699E-9,
+            "value_text": "(8.4+-0.7)E-8",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086PB7",
+        "description": "B(B_s --> phi lepton+ lepton-) (1.0 < q**2< 6.0 GeV**2/c**4)",
+        "pdg_values": [
+          {
+            "value": 1.435587946924636E-7,
+            "error_positive": 1.052831800890999E-8,
+            "error_negative": 1.052831800890999E-8,
+            "value_text": "(1.44+-0.11)E-7",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086PB8",
+        "description": "B(B_s --> phi lepton+ lepton-) (0.0 < q**2< 4.3 GeV**2/c**4)",
+        "pdg_values": [
+          {
+            "value": 3.3E-7,
+            "error_positive": 1.513472827638475E-7,
+            "error_negative": 1.513472827638475E-7,
+            "value_text": "(3.3+-1.5)E-7",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086A45",
+        "description": "B(B_s --> phi e+ e-) (0.1 < q**2< 1.1 GeV**2/c**4)",
+        "pdg_values": [
+          {
+            "value": 1.38E-7,
+            "error_positive": 3.201562118716424E-8,
+            "error_negative": 2.973213749463701E-8,
+            "value_text": "(1.38+-0.31)E-7",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086A46",
+        "description": "B(B_s --> phi e+ e-) (1.1 < q**2< 6.0 GeV**2/c**4)",
+        "pdg_values": [
+          {
+            "value": 1.27E-7,
+            "error_positive": 3.022002647252315E-8,
+            "error_negative": 3.022002647252315E-8,
+            "value_text": "(1.27+-0.30)E-7",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086A47",
+        "description": "B(B_s --> phi e+ e-) (15.0 < q**2< 19.0 GeV**2/c**4)",
+        "pdg_values": [
+          {
+            "value": 1.56E-7,
+            "error_positive": 4.833218389437829E-8,
+            "error_negative": 4.833218389437829E-8,
+            "value_text": "(1.6+-0.5)E-7",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086A48",
+        "description": "[B(B_s --> phi e+ e-)/B(B_s --> J/psi (J/psi --> e+ e-) phi)]/[B(B_s --> phi mu+ mu-)/B(B_s --> J/psi (J/psi --> mu+ mu-) phi)] (0.1 < q**2< 1.1 GeV**2/c**4)",
+        "pdg_values": [
+          {
+            "value": 1.57,
+            "error_positive": 0.2844292530665579,
+            "error_negative": 0.2549509756796393,
+            "value_text": "1.57+0.28-0.25",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086A49",
+        "description": "[B(B_s --> phi e+ e-)/B(B_s --> J/psi (J/psi --> e+ e-) phi)]/[B(B_s --> phi mu+ mu-)/B(B_s --> J/psi (J/psi --> mu+ mu-) phi)] (1.1 < q**2< 6.0 GeV**2/c**4)",
+        "pdg_values": [
+          {
+            "value": 0.91,
+            "error_positive": 0.206155281280883,
+            "error_negative": 0.196468827043885,
+            "value_text": "0.91+-0.20",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086A50",
+        "description": "[B(B_s --> phi e+ e-)/B(B_s --> J/psi (J/psi --> e+ e-) phi)]/[B(B_s --> phi mu+ mu-)/B(B_s --> J/psi (J/psi --> mu+ mu-) phi)] (15.0 < q**2< 19.0 GeV**2/c**4)",
+        "pdg_values": [
+          {
+            "value": 0.85,
+            "error_positive": 0.26,
+            "error_negative": 0.2507987240796891,
+            "value_text": "0.85+-0.26",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086PAX",
+        "description": "A(P)(B_s0)",
+        "pdg_values": [
+          {
+            "value": 0.01153864498515944,
+            "error_positive": 0.01647659484318475,
+            "error_negative": 0.01647659484318475,
+            "value_text": "0.012+-0.016",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086A27",
+        "description": "rho**2 (form factor slope)",
+        "pdg_values": [
+          {
+            "value": 1.173350515463917,
+            "error_positive": 0.07738643158729076,
+            "error_negative": 0.07738643158729076,
+            "value_text": "1.17+-0.08",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      }
+    ],
+    "branching_fractions": [
+      {
+        "pdgid": "S086.8",
+        "description": "B_s()0 --> D_s()- anything",
+        "mode_number": 1,
+        "pdg_values": "no summary value"
+      },
+      {
+        "pdgid": "S086.175",
+        "description": "B_s()0 --> D_s()+- anything",
+        "mode_number": 2,
+        "pdg_values": [
+          {
+            "value": 0.6455314820902266,
+            "error_positive": 0.04909555545502805,
+            "error_negative": 0.04909555545502805,
+            "value_text": "(65+-5)E-2",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.174",
+        "description": "B_s()0 --> D0 / Dbar0 anything",
+        "mode_number": 3,
+        "pdg_values": [
+          {
+            "value": 0.239,
+            "error_positive": 0.04477722635447622,
+            "error_negative": 0.04477722635447622,
+            "value_text": "(24+-4)E-2",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.198",
+        "description": "B_s()0 --> D()+- anything",
+        "mode_number": 4,
+        "pdg_values": [
+          {
+            "value": 0.126,
+            "error_positive": 0.04780167361086848,
+            "error_negative": 0.04780167361086848,
+            "value_text": "(13+-5)E-2",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.49",
+        "description": "B_s()0 --> lepton nu_lepton X",
+        "mode_number": 5,
+        "pdg_values": [
+          {
+            "value": 0.09592055659362476,
+            "error_positive": 0.0077324240858959,
+            "error_negative": 0.007738539131739431,
+            "value_text": "(9.6+-0.8)E-2",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.98",
+        "description": "B_s()0 --> e+ nu X-",
+        "mode_number": 6,
+        "pdg_values": [
+          {
+            "value": 0.091,
+            "error_positive": 0.007810249675906654,
+            "error_negative": 0.007810249675906654,
+            "value_text": "(9.1+-0.8)E-2",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.99",
+        "description": "B_s()0 --> mu+ nu X-",
+        "mode_number": 7,
+        "pdg_values": [
+          {
+            "value": 0.102,
+            "error_positive": 0.01,
+            "error_negative": 0.01,
+            "value_text": "(10.2+-1.0)E-2",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.4",
+        "description": "B_s()0 --> D_s()- lepton+ nu_lepton anything",
+        "mode_number": 8,
+        "pdg_values": [
+          {
+            "value": 0.08115364770928302,
+            "error_positive": 0.01287312359192612,
+            "error_negative": 0.01287312359192612,
+            "value_text": "(8.1+-1.3)E-2",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.120",
+        "description": "B_s()0 --> D_s^*()- lepton+ nu_lepton anything",
+        "mode_number": 9,
+        "pdg_values": [
+          {
+            "value": 0.05400000000000001,
+            "error_positive": 0.01077032961426901,
+            "error_negative": 0.01077032961426901,
+            "value_text": "(5.4+-1.1)E-2",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.150",
+        "description": "B_s()0 --> D_s()- mu+ nu_mu",
+        "mode_number": 10,
+        "pdg_values": [
+          {
+            "value": 0.023108,
+            "error_positive": 0.002071931466048045,
+            "error_negative": 0.002071931466048045,
+            "value_text": "(2.31+-0.21)E-2",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.151",
+        "description": "B_s()0 --> D_s^*()- mu+ nu_mu",
+        "mode_number": 11,
+        "pdg_values": [
+          {
+            "value": 0.05194000000000001,
+            "error_positive": 0.00503863910197982,
+            "error_negative": 0.00503863910197982,
+            "value_text": "(5.2+-0.5)E-2",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.36",
+        "description": "B_s()0 --> D_s1(2536)- mu+ nu_mu , D_s1()- --> D^*()- K0S",
+        "mode_number": 12,
+        "pdg_values": [
+          {
+            "value": 0.00266,
+            "error_positive": 7.198498732374689E-4,
+            "error_negative": 7.198498732374689E-4,
+            "value_text": "(2.7+-0.7)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.46",
+        "description": "B_s()0 --> D_s1(2536)- X mu+ nu , D_s1()- --> Dbar0 K+",
+        "mode_number": 13,
+        "pdg_values": [
+          {
+            "value": 0.004382296976301284,
+            "error_positive": 0.001263428365830929,
+            "error_negative": 0.001263428365830929,
+            "value_text": "(4.4+-1.3)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.47",
+        "description": "B_s()0 --> D_s2(2573)- X mu+ nu , D_s2()- --> Dbar0 K+",
+        "mode_number": 14,
+        "pdg_values": [
+          {
+            "value": 0.00267807037440634,
+            "error_positive": 9.718190355872655E-4,
+            "error_negative": 9.718190355872655E-4,
+            "value_text": "(2.7+-1.0)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.154",
+        "description": "B_s()0 --> K- mu+ nu_mu",
+        "mode_number": 15,
+        "pdg_values": [
+          {
+            "value": 1.06E-4,
+            "error_positive": 9.433981132056605E-6,
+            "error_negative": 9.433981132056605E-6,
+            "value_text": "(1.06+-0.09)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.5",
+        "description": "B_s()0 --> D_s()- pi+",
+        "mode_number": 16,
+        "pdg_values": [
+          {
+            "value": 0.002978951669719527,
+            "error_positive": 1.314473792680775E-4,
+            "error_negative": 1.314473792680775E-4,
+            "value_text": "(2.98+-0.13)E-3",
+            "scale_factor": 1.01684,
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.39",
+        "description": "B_s()0 --> D_s()- rho+",
+        "mode_number": 17,
+        "pdg_values": [
+          {
+            "value": 0.006851588840354911,
+            "error_positive": 0.001366101540006068,
+            "error_negative": 0.001366101540006068,
+            "value_text": "(6.9+-1.4)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.32",
+        "description": "B_s()0 --> D_s()- pi+ pi+ pi-",
+        "mode_number": 18,
+        "pdg_values": [
+          {
+            "value": 0.006101183318343106,
+            "error_positive": 9.972018165192195E-4,
+            "error_negative": 9.972018165192195E-4,
+            "value_text": "(6.1+-1.0)E-3",
+            "scale_factor": 1.001278,
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.58",
+        "description": "B_s()0 --> D_s1(2536)- pi+ , D_s1()- --> D_s()- pi+ pi-",
+        "mode_number": 19,
+        "pdg_values": [
+          {
+            "value": 2.440473327337242E-5,
+            "error_positive": 7.687062595776128E-6,
+            "error_negative": 7.687062595776128E-6,
+            "value_text": "(2.4+-0.8)E-5",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.37",
+        "description": "B_s()0 --> D_s()-+ K+-",
+        "mode_number": 20,
+        "pdg_values": [
+          {
+            "value": 2.24916638288127E-4,
+            "error_positive": 1.224190570529669E-5,
+            "error_negative": 1.224190570529669E-5,
+            "value_text": "(2.25+-0.12)E-4",
+            "scale_factor": 1.015264,
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.180",
+        "description": "B_s()0 --> D_s1(2536)-+ K+- , D_s1()- --> Dbar^*(2007)0 K-",
+        "mode_number": 21,
+        "pdg_values": [
+          {
+            "value": 2.484181348339281E-5,
+            "error_positive": 2.83994904000067E-6,
+            "error_negative": 2.83994904000067E-6,
+            "value_text": "(2.48+-0.28)E-5",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.57",
+        "description": "B_s()0 --> D_s()- K+ pi+ pi-",
+        "mode_number": 22,
+        "pdg_values": [
+          {
+            "value": 3.172615325538415E-4,
+            "error_positive": 6.288497025248051E-5,
+            "error_negative": 6.288497025248051E-5,
+            "value_text": "(3.2+-0.6)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.33",
+        "description": "B_s()0 --> D_s()+ D_s()-",
+        "mode_number": 23,
+        "pdg_values": [
+          {
+            "value": 0.004496413824289116,
+            "error_positive": 6.089779719499593E-4,
+            "error_negative": 6.053287527084416E-4,
+            "value_text": "(4.5+-0.6)E-3",
+            "scale_factor": 1.300738,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.72",
+        "description": "B_s()0 --> D_s()- D+",
+        "mode_number": 24,
+        "pdg_values": [
+          {
+            "value": 3.091902187807775E-4,
+            "error_positive": 4.613273840218228E-5,
+            "error_negative": 4.613273840218228E-5,
+            "value_text": "(3.1+-0.5)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.73",
+        "description": "B_s()0 --> D+ D-",
+        "mode_number": 25,
+        "pdg_values": [
+          {
+            "value": 2.2E-4,
+            "error_positive": 5.65685424949238E-5,
+            "error_negative": 5.65685424949238E-5,
+            "value_text": "(2.2+-0.6)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.156",
+        "description": "B_s()0 --> D^*()+ D-",
+        "mode_number": 26,
+        "pdg_values": "no summary value"
+      },
+      {
+        "pdgid": "S086.157",
+        "description": "B_s()0 --> D^*()- D+",
+        "mode_number": 27,
+        "pdg_values": "no summary value"
+      },
+      {
+        "pdgid": "S086.177",
+        "description": "B_s()0 --> D^*()+ D^*()-",
+        "mode_number": 28,
+        "pdg_values": [
+          {
+            "value": 2.139966416389786E-4,
+            "error_positive": 3.224490887589204E-5,
+            "error_negative": 3.219901186350506E-5,
+            "value_text": "(2.14+-0.32)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.74",
+        "description": "B_s()0 --> D0 Dbar0",
+        "mode_number": 29,
+        "pdg_values": [
+          {
+            "value": 1.9E-4,
+            "error_positive": 5.0E-5,
+            "error_negative": 5.0E-5,
+            "value_text": "(1.9+-0.5)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.40",
+        "description": "B_s()0 --> D_s^*()- pi+",
+        "mode_number": 30,
+        "pdg_values": [
+          {
+            "value": 0.001936318585317693,
+            "error_positive": 5.004517192448006E-4,
+            "error_negative": 4.480587753990966E-4,
+            "value_text": "(1.9+0.5-0.4)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.113",
+        "description": "B_s()0 --> D_s^*()-+ K+-",
+        "mode_number": 31,
+        "pdg_values": [
+          {
+            "value": 1.316696638016031E-4,
+            "error_positive": 3.585480305185378E-5,
+            "error_negative": 3.220294062374555E-5,
+            "value_text": "(1.32+0.40-0.32)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.41",
+        "description": "B_s()0 --> D_s^*()- rho+",
+        "mode_number": 32,
+        "pdg_values": [
+          {
+            "value": 0.009532645343102487,
+            "error_positive": 0.002042131197338835,
+            "error_negative": 0.002042131197338835,
+            "value_text": "(9.5+-2.0)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.34",
+        "description": "B_s()0 --> D_s^*()+ D_s()- + D_s^*()- D_s()+",
+        "mode_number": 33,
+        "pdg_values": [
+          {
+            "value": 0.01514582901578582,
+            "error_positive": 0.001292101352307054,
+            "error_negative": 0.001291008786080199,
+            "value_text": "(1.51+-0.13)E-2",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.35",
+        "description": "B_s()0 --> D_s^*()+ D_s^*()-",
+        "mode_number": 34,
+        "pdg_values": [
+          {
+            "value": 0.01577048539384995,
+            "error_positive": 0.001980090986913182,
+            "error_negative": 0.00197397379122099,
+            "value_text": "(1.58+-0.20)E-2",
+            "scale_factor": 1.263878,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.24",
+        "description": "B_s()0 --> D_s^(*)()+ D_s^(*)()-",
+        "mode_number": 35,
+        "pdg_values": [
+          {
+            "value": 0.045,
+            "error_positive": 0.014,
+            "error_negative": 0.014,
+            "value_text": "(4.5+-1.4)E-2",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.163",
+        "description": "B_s()0 --> D^*()- D_s()+",
+        "mode_number": 36,
+        "pdg_values": [
+          {
+            "value": 4.001047742697539E-4,
+            "error_positive": 6.934726736558478E-5,
+            "error_negative": 6.934726736558478E-5,
+            "value_text": "(4.0+-0.7)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.123",
+        "description": "B_s()0 --> Dbar^*()0 Kbar0",
+        "mode_number": 37,
+        "pdg_values": [
+          {
+            "value": 2.8E-4,
+            "error_positive": 1.118033988749895E-4,
+            "error_negative": 1.118033988749895E-4,
+            "value_text": "(2.8+-1.1)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.122",
+        "description": "B_s()0 --> Dbar0 Kbar0",
+        "mode_number": 38,
+        "pdg_values": [
+          {
+            "value": 4.3E-4,
+            "error_positive": 8.602325267042626E-5,
+            "error_negative": 8.602325267042626E-5,
+            "value_text": "(4.3+-0.9)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.65",
+        "description": "B_s()0 --> Dbar0 K- pi+",
+        "mode_number": 39,
+        "pdg_values": [
+          {
+            "value": 0.001038706633726782,
+            "error_positive": 1.268086137788761E-4,
+            "error_negative": 1.268086137788761E-4,
+            "value_text": "(1.04+-0.13)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.165",
+        "description": "B_s()0 --> Dbar^*(2007)0 K- pi+",
+        "mode_number": 40,
+        "pdg_values": [
+          {
+            "value": 7.3036E-4,
+            "error_positive": 2.626334929136039E-4,
+            "error_negative": 2.626334929136039E-4,
+            "value_text": "(7.3+-2.6)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.48",
+        "description": "B_s()0 --> Dbar0 Kbar^*(892)0",
+        "mode_number": 41,
+        "pdg_values": [
+          {
+            "value": 4.383957514429114E-4,
+            "error_positive": 5.846018921638805E-5,
+            "error_negative": 5.846018921638805E-5,
+            "value_text": "(4.4+-0.6)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.84",
+        "description": "B_s()0 --> Dbar0 Kbar^*(1410)",
+        "mode_number": 42,
+        "pdg_values": [
+          {
+            "value": 3.86E-4,
+            "error_positive": 3.519730103289171E-4,
+            "error_negative": 3.519730103289171E-4,
+            "value_text": "(3.9+-3.5)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.85",
+        "description": "B_s()0 --> Dbar0 Kbar_0^*(1430)",
+        "mode_number": 43,
+        "pdg_values": [
+          {
+            "value": 3.0E-4,
+            "error_positive": 7.21110255092798E-5,
+            "error_negative": 7.21110255092798E-5,
+            "value_text": "(3.0+-0.7)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.86",
+        "description": "B_s()0 --> Dbar0 Kbar_2^*(1430)",
+        "mode_number": 44,
+        "pdg_values": [
+          {
+            "value": 1.11E-4,
+            "error_positive": 4.204759208325728E-5,
+            "error_negative": 4.204759208325728E-5,
+            "value_text": "(1.1+-0.4)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.87",
+        "description": "B_s()0 --> Dbar0 Kbar^*(1680)",
+        "mode_number": 45,
+        "pdg_values": [
+          {
+            "value": 7.8E-5,
+            "value_text": "<7.8 E-5",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.88",
+        "description": "B_s()0 --> Dbar0 Kbar_0^*(1950)",
+        "mode_number": 46,
+        "pdg_values": [
+          {
+            "value": 1.1E-4,
+            "value_text": "<1.1 E-4",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.89",
+        "description": "B_s()0 --> Dbar0 Kbar_3^*(1780)",
+        "mode_number": 47,
+        "pdg_values": [
+          {
+            "value": 2.6E-5,
+            "value_text": "<2.6 E-5",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.90",
+        "description": "B_s()0 --> Dbar0 Kbar_4^*(2045)",
+        "mode_number": 48,
+        "pdg_values": [
+          {
+            "value": 3.1E-5,
+            "value_text": "<3.1 E-5",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.91",
+        "description": "B_s()0 --> Dbar0 K- pi+ (non-resonant)",
+        "mode_number": 49,
+        "pdg_values": [
+          {
+            "value": 2.06E-4,
+            "error_positive": 8.229823813423954E-5,
+            "error_negative": 8.229823813423954E-5,
+            "value_text": "(2.1+-0.8)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.184",
+        "description": "B_s()0 --> [ K+ K- ](D) Kbar^*(892)0",
+        "mode_number": 50,
+        "pdg_values": [
+          {
+            "value": 4.383957514429114E-4,
+            "error_positive": 6.073686839203158E-5,
+            "error_negative": 6.073686839203158E-5,
+            "value_text": "(4.4+-0.6)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.185",
+        "description": "B_s()0 --> [ pi+ pi- ](D) Kbar^*(892)0",
+        "mode_number": 51,
+        "pdg_values": [
+          {
+            "value": 4.366421684371397E-4,
+            "error_positive": 6.415921312733229E-5,
+            "error_negative": 6.415921312733229E-5,
+            "value_text": "(4.4+-0.6)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.186",
+        "description": "B_s()0 --> [ pi+ K- ](D) Kbar^*(892)0",
+        "mode_number": 52,
+        "pdg_values": "no summary value"
+      },
+      {
+        "pdgid": "S086.187",
+        "description": "B_s()0 --> [ K+ pi- ](D) Kbar^*(892)0",
+        "mode_number": 53,
+        "pdg_values": "no summary value"
+      },
+      {
+        "pdgid": "S086.188",
+        "description": "B_s()0 --> [ pi+ pi- pi+ pi- ](D) Kbar^*(892)0",
+        "mode_number": 54,
+        "pdg_values": [
+          {
+            "value": 4.427797089573405E-4,
+            "error_positive": 6.43303261285936E-5,
+            "error_negative": 6.43303261285936E-5,
+            "value_text": "(4.4+-0.6)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.189",
+        "description": "B_s()0 --> [ pi+ K- pi+ pi- ](D) Kbar^*(892)0",
+        "mode_number": 55,
+        "pdg_values": "no summary value"
+      },
+      {
+        "pdgid": "S086.190",
+        "description": "B_s()0 --> [ K+ pi- pi+ pi- ](D) Kbar^*(892)0",
+        "mode_number": 56,
+        "pdg_values": "no summary value"
+      },
+      {
+        "pdgid": "S086.92",
+        "description": "B_s()0 --> D_s2^*(2573)- pi+ , D_s2^*() --> Dbar0 K-",
+        "mode_number": 57,
+        "pdg_values": [
+          {
+            "value": 2.57E-4,
+            "error_positive": 4.060788100849391E-5,
+            "error_negative": 4.060788100849391E-5,
+            "value_text": "(2.6+-0.4)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.93",
+        "description": "B_s()0 --> D_s1^*(2700)- pi+ , D_s1^*() --> Dbar0 K-",
+        "mode_number": 58,
+        "pdg_values": [
+          {
+            "value": 1.6E-5,
+            "error_positive": 8.06225774829855E-6,
+            "error_negative": 8.06225774829855E-6,
+            "value_text": "(1.6+-0.8)E-5",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.94",
+        "description": "B_s()0 --> D_s1^*(2860)- pi+ , D_s1^*() --> Dbar0 K-",
+        "mode_number": 59,
+        "pdg_values": [
+          {
+            "value": 5.0E-5,
+            "error_positive": 3.605551275463989E-5,
+            "error_negative": 3.605551275463989E-5,
+            "value_text": "(5+-4)E-5",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.95",
+        "description": "B_s()0 --> D_s3^*(2860)- pi+ , D_s3^*() --> Dbar0 K-",
+        "mode_number": 60,
+        "pdg_values": [
+          {
+            "value": 2.2E-5,
+            "error_positive": 6.08276253029822E-6,
+            "error_negative": 6.08276253029822E-6,
+            "value_text": "(2.2+-0.6)E-5",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.51",
+        "description": "B_s()0 --> Dbar0 K+ K-",
+        "mode_number": 61,
+        "pdg_values": [
+          {
+            "value": 5.648627515783697E-5,
+            "error_positive": 8.506943989264493E-6,
+            "error_negative": 8.506943989264493E-6,
+            "value_text": "(5.6+-0.9)E-5",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.114",
+        "description": "B_s()0 --> Dbar0 f_0(980)",
+        "mode_number": 62,
+        "pdg_values": [
+          {
+            "value": 3.1E-6,
+            "value_text": "<3.1 E-6",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.75",
+        "description": "B_s()0 --> Dbar0 phi",
+        "mode_number": 63,
+        "pdg_values": [
+          {
+            "value": 2.3E-5,
+            "error_positive": 2.507987240796891E-6,
+            "error_negative": 2.507987240796891E-6,
+            "value_text": "(2.30+-0.25)E-5",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.143",
+        "description": "B_s()0 --> Dbar^*()0 phi",
+        "mode_number": 64,
+        "pdg_values": [
+          {
+            "value": 3.17E-5,
+            "error_positive": 3.577708763999664E-6,
+            "error_negative": 3.577708763999664E-6,
+            "value_text": "(3.2+-0.4)E-5",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.70",
+        "description": "B_s()0 --> D^*()-+ pi+-",
+        "mode_number": 65,
+        "pdg_values": [
+          {
+            "value": 6.099999999999998E-6,
+            "value_text": "<6.1 E-6",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.131",
+        "description": "B_s()0 --> eta_c phi",
+        "mode_number": 66,
+        "pdg_values": [
+          {
+            "value": 5.01E-4,
+            "error_positive": 8.62148479091624E-5,
+            "error_negative": 8.62148479091624E-5,
+            "value_text": "(5.0+-0.9)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.155",
+        "description": "B_s()0 --> eta^' X(s sbar)",
+        "mode_number": 67,
+        "pdg_values": "no summary value"
+      },
+      {
+        "pdgid": "S086.132",
+        "description": "B_s()0 --> eta_c pi+ pi-",
+        "mode_number": 68,
+        "pdg_values": [
+          {
+            "value": 1.76E-4,
+            "error_positive": 6.664833081180653E-5,
+            "error_negative": 6.664833081180653E-5,
+            "value_text": "(1.8+-0.7)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.7",
+        "description": "B_s()0 --> J/psi(1S) phi",
+        "mode_number": 69,
+        "pdg_values": [
+          {
+            "value": 0.00101377368058009,
+            "error_positive": 3.5503374793193E-5,
+            "error_negative": 3.5503374793193E-5,
+            "value_text": "(1.01+-0.04)E-3",
+            "scale_factor": 1.034186,
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.124",
+        "description": "B_s()0 --> J/psi(1S) phi phi",
+        "mode_number": 70,
+        "pdg_values": [
+          {
+            "value": 1.165839732667103E-5,
+            "error_positive": 1.379701203144715E-6,
+            "error_negative": 1.57451839373303E-6,
+            "value_text": "(1.17+0.14-0.16)E-5",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.21",
+        "description": "B_s()0 --> J/psi(1S) pi0",
+        "mode_number": 71,
+        "pdg_values": [
+          {
+            "value": 1.21E-5,
+            "value_text": "<1.21 E-5",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.22",
+        "description": "B_s()0 --> J/psi(1S) eta",
+        "mode_number": 72,
+        "pdg_values": [
+          {
+            "value": 4.446821314262387E-4,
+            "error_positive": 2.46857960334066E-5,
+            "error_negative": 2.49724158034408E-5,
+            "value_text": "(4.45+-0.25)E-4",
+            "scale_factor": 1.08303,
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.44",
+        "description": "B_s()0 --> J/psi(1S) K0S",
+        "mode_number": 73,
+        "pdg_values": [
+          {
+            "value": 1.924827009169242E-5,
+            "error_positive": 1.436845764005297E-6,
+            "error_negative": 1.436845764005297E-6,
+            "value_text": "(1.92+-0.14)E-5",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.45",
+        "description": "B_s()0 --> J/psi(1S) Kbar^*(892)0",
+        "mode_number": 74,
+        "pdg_values": [
+          {
+            "value": 3.947421101853247E-5,
+            "error_positive": 2.354105247795274E-6,
+            "error_negative": 2.354105247795274E-6,
+            "value_text": "(3.95+-0.24)E-5",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.50",
+        "description": "B_s()0 --> J/psi(1S) eta^'",
+        "mode_number": 75,
+        "pdg_values": [
+          {
+            "value": 3.528451914188782E-4,
+            "error_positive": 2.193730318638802E-5,
+            "error_negative": 2.233091223359472E-5,
+            "value_text": "(3.53+-0.22)E-4",
+            "scale_factor": 1.075843,
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.52",
+        "description": "B_s()0 --> J/psi(1S) pi+ pi-",
+        "mode_number": 76,
+        "pdg_values": [
+          {
+            "value": 2.003105091333999E-4,
+            "error_positive": 1.681476802230538E-5,
+            "error_negative": 1.651202908411397E-5,
+            "value_text": "(2.00+-0.17)E-4",
+            "scale_factor": 1.738414,
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.101",
+        "description": "B_s()0 --> J/psi(1S) f_0(500) , f_0() --> pi+ pi-",
+        "mode_number": 77,
+        "pdg_values": [
+          {
+            "value": 4.0E-6,
+            "value_text": "<4 E-6",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.108",
+        "description": "B_s()0 --> J/psi(1S) rho , rho --> pi+ pi-",
+        "mode_number": 78,
+        "pdg_values": [
+          {
+            "value": 3.4E-6,
+            "value_text": "<3.4 E-6",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.42",
+        "description": "B_s()0 --> J/psi(1S) f_0(980) , f_0() --> pi+ pi-",
+        "mode_number": 79,
+        "pdg_values": [
+          {
+            "value": 1.225669482090602E-4,
+            "error_positive": 1.438733018639151E-5,
+            "error_negative": 1.54694106753107E-5,
+            "value_text": "(1.23+-0.15)E-4",
+            "scale_factor": 2.106341,
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.53",
+        "description": "B_s()0 --> J/psi(1S) f_2(1270) , f_2() --> pi+ pi-",
+        "mode_number": 80,
+        "pdg_values": [
+          {
+            "value": 1.018159801200626E-6,
+            "error_positive": 3.503159065190316E-7,
+            "error_negative": 3.783143782909692E-7,
+            "value_text": "(1.0+-0.4)E-6",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.103",
+        "description": "B_s()0 --> J/psi(1S) f_2(1270)(0) , f_2() --> pi+ pi-",
+        "mode_number": 81,
+        "pdg_values": [
+          {
+            "value": 7.211178328802396E-7,
+            "error_positive": 1.641229968365464E-7,
+            "error_negative": 1.637241598365209E-7,
+            "value_text": "(7.2+-1.6)E-7",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.104",
+        "description": "B_s()0 --> J/psi(1S) f_2(1270)((parallel)) , f_2() --> pi+ pi-",
+        "mode_number": 82,
+        "pdg_values": [
+          {
+            "value": 1.04161464749368E-6,
+            "error_positive": 3.2856649717909E-7,
+            "error_negative": 3.150508290159692E-7,
+            "value_text": "(1.04+-0.32)E-6",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.105",
+        "description": "B_s()0 --> J/psi(1S) f_2(1270)((perp)) , f_2() --> pi+ pi-",
+        "mode_number": 83,
+        "pdg_values": [
+          {
+            "value": 1.261956207540419E-6,
+            "error_positive": 7.601163895303722E-7,
+            "error_negative": 7.073456187903031E-7,
+            "value_text": "(1.3+-0.7)E-6",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.43",
+        "description": "B_s()0 --> J/psi(1S) f_0(1370) , f_0() --> pi+ pi-",
+        "mode_number": 84,
+        "pdg_values": [
+          {
+            "value": 4.353152619419005E-5,
+            "error_positive": 5.85078256584805E-6,
+            "error_negative": 3.88634383058716E-5,
+            "value_text": "(4.4+0.6-4.0)E-5",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.106",
+        "description": "B_s()0 --> J/psi(1S) f_0(1500) , f_0() --> pi+ pi-",
+        "mode_number": 85,
+        "pdg_values": [
+          {
+            "value": 2.023136142247339E-5,
+            "error_positive": 3.210481236576382E-6,
+            "error_negative": 2.389633239181953E-6,
+            "value_text": "(2.02+0.32-0.24)E-5",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.107",
+        "description": "B_s()0 --> J/psi(1S) f_2^'(1525)(0) , f_2^'() --> pi+ pi-",
+        "mode_number": 86,
+        "pdg_values": [
+          {
+            "value": 1.02158359658034E-6,
+            "error_positive": 2.233511415964059E-7,
+            "error_negative": 2.145043641854133E-7,
+            "value_text": "(1.02+-0.22)E-6",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.109",
+        "description": "B_s()0 --> J/psi(1S) f_2^'(1525)((parallel)) , f_2^'() --> pi+ pi-",
+        "mode_number": 87,
+        "pdg_values": [
+          {
+            "value": 1.201863054800399E-7,
+            "error_positive": 2.613677394597333E-7,
+            "error_negative": 8.31822334960344E-8,
+            "value_text": "(1.2+2.6-0.8)E-7",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.110",
+        "description": "B_s()0 --> J/psi(1S) f_2^'(1525)((perp)) , f_2^'() --> pi+ pi-",
+        "mode_number": 88,
+        "pdg_values": [
+          {
+            "value": 5.208073237468397E-7,
+            "error_positive": 3.825686585088328E-7,
+            "error_negative": 3.718409803421441E-7,
+            "value_text": "(5+-4)E-7",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.111",
+        "description": "B_s()0 --> J/psi(1S) f_0(1790) , f_0() --> pi+ pi-",
+        "mode_number": 89,
+        "pdg_values": [
+          {
+            "value": 4.807452219201598E-6,
+            "error_positive": 1.005562505040498E-5,
+            "error_negative": 9.79556396315711E-7,
+            "value_text": "(4.8+10.0-1.0)E-6",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.54",
+        "description": "B_s()0 --> J/psi(1S) pi+ pi- (nonresonant)",
+        "mode_number": 90,
+        "pdg_values": [
+          {
+            "value": 1.724638030605143E-5,
+            "error_positive": 1.049856384515682E-5,
+            "error_negative": 3.381384732585713E-6,
+            "value_text": "(1.72+1.00-0.34)E-5",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.81",
+        "description": "B_s()0 --> J/psi(1S) Kbar0 pi+ pi-",
+        "mode_number": 91,
+        "pdg_values": [
+          {
+            "value": 4.400000000000001E-5,
+            "value_text": "<4.4 E-5",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.71",
+        "description": "B_s()0 --> J/psi(1S) K+ K-",
+        "mode_number": 92,
+        "pdg_values": [
+          {
+            "value": 7.919245230469295E-4,
+            "error_positive": 6.914622569886233E-5,
+            "error_negative": 6.914622569886233E-5,
+            "value_text": "(7.9+-0.7)E-4",
+            "scale_factor": 1.001322,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.79",
+        "description": "B_s()0 --> J/psi(1S) K0 K- pi+ + c.c.",
+        "mode_number": 93,
+        "pdg_values": [
+          {
+            "value": 9.452811765202325E-4,
+            "error_positive": 1.344103363634648E-4,
+            "error_negative": 1.344103363634648E-4,
+            "value_text": "(9.5+-1.3)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.80",
+        "description": "B_s()0 --> J/psi(1S) Kbar0 K+ K-",
+        "mode_number": 94,
+        "pdg_values": [
+          {
+            "value": 1.2E-5,
+            "value_text": "<1.2 E-5",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.159",
+        "description": "B_s()0 --> J/psi K^*(892)0 Kbar^*(892)0",
+        "mode_number": 95,
+        "pdg_values": [
+          {
+            "value": 1.067920546706925E-4,
+            "error_positive": 8.949576857202373E-6,
+            "error_negative": 8.949576857202373E-6,
+            "value_text": "(1.07+-0.09)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.56",
+        "description": "B_s()0 --> J/psi(1S) f_2^'(1525)",
+        "mode_number": 96,
+        "pdg_values": [
+          {
+            "value": 2.61E-4,
+            "error_positive": 5.946427498927403E-5,
+            "error_negative": 5.385164807134505E-5,
+            "value_text": "(2.6+-0.6)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.60",
+        "description": "B_s()0 --> J/psi(1S) p pbar",
+        "mode_number": 97,
+        "pdg_values": [
+          {
+            "value": 3.58E-6,
+            "error_positive": 4.338202392696772E-7,
+            "error_negative": 4.338202392696772E-7,
+            "value_text": "(3.6+-0.4)E-6",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.112",
+        "description": "B_s()0 --> J/psi(1S) gamma",
+        "mode_number": 98,
+        "pdg_values": [
+          {
+            "value": 7.3E-6,
+            "value_text": "<7.3 E-6",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.168",
+        "description": "B_s()0 --> J/psi mu+ mu- , J/psi --> mu+ mu-",
+        "mode_number": 99,
+        "pdg_values": [
+          {
+            "value": 2.6E-9,
+            "value_text": "<2.6 E-9",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 95.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.77",
+        "description": "B_s()0 --> J/psi(1S) pi+ pi- pi+ pi-",
+        "mode_number": 100,
+        "pdg_values": [
+          {
+            "value": 7.431519888849137E-5,
+            "error_positive": 8.207572895557912E-6,
+            "error_negative": 8.122533401354086E-6,
+            "value_text": "(7.4+-0.8)E-5",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.78",
+        "description": "B_s()0 --> J/psi(1S) f_1(1285)",
+        "mode_number": 101,
+        "pdg_values": [
+          {
+            "value": 7.20067751405955E-5,
+            "error_positive": 1.369618041413555E-5,
+            "error_negative": 1.400615291737458E-5,
+            "value_text": "(7.2+-1.4)E-5",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.183",
+        "description": "B_s()0 --> J/psi(1S) Dbar0",
+        "mode_number": 102,
+        "pdg_values": [
+          {
+            "value": 1.0E-6,
+            "value_text": "<1.0 E-6",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.66",
+        "description": "B_s()0 --> psi(2S) eta",
+        "mode_number": 103,
+        "pdg_values": [
+          {
+            "value": 3.690861690837781E-4,
+            "error_positive": 8.451652198096098E-5,
+            "error_negative": 8.457450927352637E-5,
+            "value_text": "(3.7+-0.8)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.100",
+        "description": "B_s()0 --> psi(2S) eta^'",
+        "mode_number": 104,
+        "pdg_values": [
+          {
+            "value": 1.365510890791059E-4,
+            "error_positive": 3.335259149493103E-5,
+            "error_negative": 3.339169043208511E-5,
+            "value_text": "(1.37+-0.33)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.67",
+        "description": "B_s()0 --> psi(2S) pi+ pi-",
+        "mode_number": 105,
+        "pdg_values": [
+          {
+            "value": 6.810557310535596E-5,
+            "error_positive": 1.153234931600862E-5,
+            "error_negative": 1.14816704120294E-5,
+            "value_text": "(6.8+-1.2)E-5",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.6",
+        "description": "B_s()0 --> psi(2S) phi",
+        "mode_number": 106,
+        "pdg_values": [
+          {
+            "value": 5.109667687592942E-4,
+            "error_positive": 3.955581109390706E-5,
+            "error_negative": 3.955581109390706E-5,
+            "value_text": "(5.1+-0.4)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.166",
+        "description": "B_s()0 --> psi(2S) K0",
+        "mode_number": 107,
+        "pdg_values": [
+          {
+            "value": 1.946493384097852E-5,
+            "error_positive": 4.788547368122629E-6,
+            "error_negative": 4.788547368122629E-6,
+            "value_text": "(1.9+-0.5)E-5",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.118",
+        "description": "B_s()0 --> psi(2S) K- pi+",
+        "mode_number": 108,
+        "pdg_values": [
+          {
+            "value": 3.1204E-5,
+            "error_positive": 3.69095749636866E-6,
+            "error_negative": 3.69095749636866E-6,
+            "value_text": "(3.1+-0.4)E-5",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.119",
+        "description": "B_s()0 --> psi(2S) Kbar^*(892)0",
+        "mode_number": 109,
+        "pdg_values": [
+          {
+            "value": 3.313823746623084E-5,
+            "error_positive": 5.092969034186846E-6,
+            "error_negative": 5.197008246212864E-6,
+            "value_text": "(3.3+-0.5)E-5",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.68",
+        "description": "B_s()0 --> chi_c1() phi",
+        "mode_number": 110,
+        "pdg_values": [
+          {
+            "value": 1.91603225629637E-4,
+            "error_positive": 2.468306310391434E-5,
+            "error_negative": 2.468306310391434E-5,
+            "value_text": "(1.92+-0.25)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.138",
+        "description": "B_s()0 --> chi_c1 K+ K-",
+        "mode_number": 111,
+        "pdg_values": "no summary value"
+      },
+      {
+        "pdgid": "S086.139",
+        "description": "B_s()0 --> chi_c2 K+ K-",
+        "mode_number": 112,
+        "pdg_values": "no summary value"
+      },
+      {
+        "pdgid": "S086.152",
+        "description": "B_s()0 --> chi_c1(3872) phi",
+        "mode_number": 113,
+        "pdg_values": [
+          {
+            "value": 9.613608812444408E-5,
+            "error_positive": 3.216624100956836E-5,
+            "error_negative": 3.216624100956836E-5,
+            "value_text": "(9.6+-3.2)E-5",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.160",
+        "description": "B_s()0 --> chi_c1(3872) ( K+ K- )(non-phi)",
+        "mode_number": 114,
+        "pdg_values": [
+          {
+            "value": 7.563865827463846E-5,
+            "error_positive": 3.020419342453816E-5,
+            "error_negative": 3.020419342453816E-5,
+            "value_text": "(7.6+-3.0)E-5",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.173",
+        "description": "B_s()0 --> chi_c1(3872) pi+ pi-",
+        "mode_number": 115,
+        "pdg_values": [
+          {
+            "value": 3.709492194184103E-5,
+            "error_positive": 1.459170383913558E-5,
+            "error_negative": 1.457984276939928E-5,
+            "value_text": "(3.7+-1.5)E-5",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.16",
+        "description": "B_s()0 --> pi+ pi-",
+        "mode_number": 116,
+        "pdg_values": [
+          {
+            "value": 7.12027447316135E-7,
+            "error_positive": 8.090013701663547E-8,
+            "error_negative": 8.090013701663547E-8,
+            "value_text": "(7.1+-0.8)E-7",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.14",
+        "description": "B_s()0 --> pi0 pi0",
+        "mode_number": 117,
+        "pdg_values": [
+          {
+            "value": 7.699999999999999E-6,
+            "value_text": "<7.7 E-6",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.13",
+        "description": "B_s()0 --> eta pi0",
+        "mode_number": 118,
+        "pdg_values": [
+          {
+            "value": 0.001,
+            "value_text": "<1.0 E-3",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.12",
+        "description": "B_s()0 --> eta eta",
+        "mode_number": 119,
+        "pdg_values": [
+          {
+            "value": 1.43E-4,
+            "value_text": "<1.43 E-4",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.25",
+        "description": "B_s()0 --> rho0 rho0",
+        "mode_number": 120,
+        "pdg_values": [
+          {
+            "value": 3.2E-4,
+            "value_text": "<3.20 E-4",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.169",
+        "description": "B_s()0 --> eta^' K0S",
+        "mode_number": 121,
+        "pdg_values": [
+          {
+            "value": 8.16E-6,
+            "value_text": "<8.16 E-6",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.153",
+        "description": "B_s()0 --> eta^' eta",
+        "mode_number": 122,
+        "pdg_values": [
+          {
+            "value": 6.500000000000001E-5,
+            "value_text": "<6.5 E-5",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.121",
+        "description": "B_s()0 --> eta^' eta^'",
+        "mode_number": 123,
+        "pdg_values": [
+          {
+            "value": 3.3069957810753E-5,
+            "error_positive": 7.031584824078183E-6,
+            "error_negative": 7.028880894071816E-6,
+            "value_text": "(3.3+-0.7)E-5",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.129",
+        "description": "B_s()0 --> eta^' phi",
+        "mode_number": 124,
+        "pdg_values": [
+          {
+            "value": 8.199999999999999E-7,
+            "value_text": "<8.2 E-7",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.126",
+        "description": "B_s()0 --> phi f_0(980) , f_0(980) --> pi+ pi-",
+        "mode_number": 125,
+        "pdg_values": [
+          {
+            "value": 1.12E-6,
+            "error_positive": 2.12602916254693E-7,
+            "error_negative": 2.12602916254693E-7,
+            "value_text": "(1.12+-0.21)E-6",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.127",
+        "description": "B_s()0 --> phi f_2(1270) , f_2(1270) --> pi+ pi-",
+        "mode_number": 126,
+        "pdg_values": [
+          {
+            "value": 6.1E-7,
+            "error_positive": 1.838477631085024E-7,
+            "error_negative": 1.526433752247375E-7,
+            "value_text": "(6.1+1.8-1.5)E-7",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.28",
+        "description": "B_s()0 --> phi rho0",
+        "mode_number": 127,
+        "pdg_values": [
+          {
+            "value": 2.7E-7,
+            "error_positive": 7.615773105863907E-8,
+            "error_negative": 7.615773105863907E-8,
+            "value_text": "(2.7+-0.8)E-7",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.125",
+        "description": "B_s()0 --> phi pi+ pi-",
+        "mode_number": 128,
+        "pdg_values": [
+          {
+            "value": 3.48E-6,
+            "error_positive": 4.527692569068708E-7,
+            "error_negative": 4.527692569068708E-7,
+            "value_text": "(3.5+-0.5)E-6",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.30",
+        "description": "B_s()0 --> phi phi",
+        "mode_number": 129,
+        "pdg_values": [
+          {
+            "value": 1.834279397263573E-5,
+            "error_positive": 1.409495232168862E-6,
+            "error_negative": 1.409495232168862E-6,
+            "value_text": "(1.83+-0.14)E-5",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.136",
+        "description": "B_s()0 --> phi phi phi",
+        "mode_number": 130,
+        "pdg_values": [
+          {
+            "value": 2.146106894798381E-6,
+            "error_positive": 6.369544496337394E-7,
+            "error_negative": 6.369544496337394E-7,
+            "value_text": "(2.1+-0.6)E-6",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.9",
+        "description": "B_s()0 --> pi+ K-",
+        "mode_number": 131,
+        "pdg_values": [
+          {
+            "value": 5.878339992737015E-6,
+            "error_positive": 5.95840901983917E-7,
+            "error_negative": 5.95840901983917E-7,
+            "value_text": "(5.9+-0.6)E-6",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.10",
+        "description": "B_s()0 --> K+ K-",
+        "mode_number": 132,
+        "pdg_values": [
+          {
+            "value": 2.613558887845443E-5,
+            "error_positive": 1.649997678257702E-6,
+            "error_negative": 1.647798931494858E-6,
+            "value_text": "(2.61+-0.16)E-5",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.38",
+        "description": "B_s()0 --> K0 Kbar0",
+        "mode_number": 133,
+        "pdg_values": [
+          {
+            "value": 1.763492680596404E-5,
+            "error_positive": 3.184690348606843E-6,
+            "error_negative": 3.056472768430882E-6,
+            "value_text": "(1.76+-0.31)E-5",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.61",
+        "description": "B_s()0 --> K0 pi+ pi-",
+        "mode_number": 134,
+        "pdg_values": [
+          {
+            "value": 9.493381960437392E-6,
+            "error_positive": 2.147049874613918E-6,
+            "error_negative": 2.147049874613918E-6,
+            "value_text": "(9.5+-2.1)E-6",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.62",
+        "description": "B_s()0 --> K0 K+- pi-+",
+        "mode_number": 135,
+        "pdg_values": [
+          {
+            "value": 8.449606980494013E-5,
+            "error_positive": 8.77963450332726E-6,
+            "error_negative": 8.77963450332726E-6,
+            "value_text": "(8.4+-0.9)E-5",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.96",
+        "description": "B_s()0 --> K^*(892)- pi+",
+        "mode_number": 136,
+        "pdg_values": [
+          {
+            "value": 2.923112881797143E-6,
+            "error_positive": 1.058069850849803E-6,
+            "error_negative": 1.057687648856856E-6,
+            "value_text": "(2.9+-1.1)E-6",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.97",
+        "description": "B_s()0 --> K^*(892)+- K-+",
+        "mode_number": 137,
+        "pdg_values": [
+          {
+            "value": 1.86E-5,
+            "error_positive": 4.657252408878007E-6,
+            "error_negative": 4.657252408878007E-6,
+            "value_text": "(1.9+-0.5)E-5",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.144",
+        "description": "B_s()0 --> K_0^*(1430)+- K-+",
+        "mode_number": 138,
+        "pdg_values": [
+          {
+            "value": 3.13E-5,
+            "error_positive": 2.54043303395307E-5,
+            "error_negative": 2.54043303395307E-5,
+            "value_text": "(3.1+-2.5)E-5",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.145",
+        "description": "B_s()0 --> K_2^*(1430)+- K-+",
+        "mode_number": 139,
+        "pdg_values": [
+          {
+            "value": 1.03E-5,
+            "error_positive": 1.658945448168806E-5,
+            "error_negative": 1.658945448168806E-5,
+            "value_text": "(1.0+-1.7)E-5",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.146",
+        "description": "B_s()0 --> K^*(892)0 Kbar0 + c.c.",
+        "mode_number": 140,
+        "pdg_values": [
+          {
+            "value": 1.98E-5,
+            "error_positive": 5.730619512757761E-6,
+            "error_negative": 5.730619512757761E-6,
+            "value_text": "(2.0+-0.6)E-5",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.147",
+        "description": "B_s()0 --> K_0^*(1430) Kbar0 + c.c.",
+        "mode_number": 141,
+        "pdg_values": [
+          {
+            "value": 3.3E-5,
+            "error_positive": 1.011385188738692E-5,
+            "error_negative": 1.011385188738692E-5,
+            "value_text": "(3.3+-1.0)E-5",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.148",
+        "description": "B_s()0 --> K_2^*(1430)0 Kbar0 + c.c.",
+        "mode_number": 142,
+        "pdg_values": [
+          {
+            "value": 1.68E-5,
+            "error_positive": 2.177016306783208E-5,
+            "error_negative": 2.177016306783208E-5,
+            "value_text": "(1.7+-2.2)E-5",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.115",
+        "description": "B_s()0 --> K0S Kbar^*(892)0 + c.c.",
+        "mode_number": 143,
+        "pdg_values": [
+          {
+            "value": 1.64E-5,
+            "error_positive": 4.104875150354758E-6,
+            "error_negative": 4.104875150354758E-6,
+            "value_text": "(1.6+-0.4)E-5",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.63",
+        "description": "B_s()0 --> K0 K+ K-",
+        "mode_number": 144,
+        "pdg_values": [
+          {
+            "value": 1.292292832310849E-6,
+            "error_positive": 6.49748005189575E-7,
+            "error_negative": 6.49748005189575E-7,
+            "value_text": "(1.3+-0.6)E-6",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.26",
+        "description": "B_s()0 --> Kbar^*(892)0 rho0",
+        "mode_number": 145,
+        "pdg_values": [
+          {
+            "value": 7.67E-4,
+            "value_text": "<7.67 E-4",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.27",
+        "description": "B_s()0 --> Kbar^*(892)0 K^*(892)0",
+        "mode_number": 146,
+        "pdg_values": [
+          {
+            "value": 1.11494396155714E-5,
+            "error_positive": 2.651273818030139E-6,
+            "error_negative": 2.651273818030139E-6,
+            "value_text": "(1.11+-0.27)E-5",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.140",
+        "description": "B_s()0 --> K^*(892)0 Kbar_2^*(1430)0",
+        "mode_number": 147,
+        "pdg_values": "no summary value"
+      },
+      {
+        "pdgid": "S086.141",
+        "description": "B_s()0 --> K_2^*(1430)0 Kbar^*(892)0",
+        "mode_number": 148,
+        "pdg_values": "no summary value"
+      },
+      {
+        "pdgid": "S086.142",
+        "description": "B_s()0 --> K_2^*(1430)0 Kbar_2^*(1430)0",
+        "mode_number": 149,
+        "pdg_values": "no summary value"
+      },
+      {
+        "pdgid": "S086.29",
+        "description": "B_s()0 --> phi K^*(892)0",
+        "mode_number": 150,
+        "pdg_values": [
+          {
+            "value": 1.135033041945557E-6,
+            "error_positive": 2.955714751250826E-7,
+            "error_negative": 2.955714751250826E-7,
+            "value_text": "(1.14+-0.30)E-6",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.17",
+        "description": "B_s()0 --> p pbar",
+        "mode_number": 151,
+        "pdg_values": [
+          {
+            "value": 4.400000000000001E-9,
+            "value_text": "<4.4 E-9",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.197",
+        "description": "B_s()0 --> p pbar K0",
+        "mode_number": 152,
+        "pdg_values": [
+          {
+            "value": 9.140000000000001E-7,
+            "error_positive": 1.953586445489423E-7,
+            "error_negative": 1.953586445489423E-7,
+            "value_text": "(9.1+-2.0)E-7",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.133",
+        "description": "B_s()0 --> p pbar K+ K-",
+        "mode_number": 153,
+        "pdg_values": [
+          {
+            "value": 4.475770668850928E-6,
+            "error_positive": 4.696888016239893E-7,
+            "error_negative": 4.696888016239893E-7,
+            "value_text": "(4.5+-0.5)E-6",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.134",
+        "description": "B_s()0 --> p pbar K+ pi-",
+        "mode_number": 154,
+        "pdg_values": [
+          {
+            "value": 1.393653142396696E-6,
+            "error_positive": 2.585769992417297E-7,
+            "error_negative": 2.585769992417297E-7,
+            "value_text": "(1.39+-0.26)E-6",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.135",
+        "description": "B_s()0 --> p pbar pi+ pi-",
+        "mode_number": 155,
+        "pdg_values": [
+          {
+            "value": 4.288163515066757E-7,
+            "error_positive": 1.95824876476084E-7,
+            "error_negative": 1.95824876476084E-7,
+            "value_text": "(4.3+-2.0)E-7",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.178",
+        "description": "B_s()0 --> p pbar p pbar",
+        "mode_number": 156,
+        "pdg_values": [
+          {
+            "value": 2.288869505194869E-8,
+            "error_positive": 1.019123465920002E-8,
+            "error_negative": 1.019123465920002E-8,
+            "value_text": "(2.3+-1.0)E-8",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.128",
+        "description": "B_s()0 --> p Lambdabar K- + c.c.",
+        "mode_number": 157,
+        "pdg_values": [
+          {
+            "value": 5.487452097697165E-6,
+            "error_positive": 9.91651972074315E-7,
+            "error_negative": 9.826397423736585E-7,
+            "value_text": "(5.5+-1.0)E-6",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.69",
+        "description": "B_s()0 --> Lambda_c()- Lambda pi+",
+        "mode_number": 158,
+        "pdg_values": [
+          {
+            "value": 3.6E-4,
+            "error_positive": 1.627882059609971E-4,
+            "error_negative": 1.627882059609971E-4,
+            "value_text": "(3.6+-1.6)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.76",
+        "description": "B_s()0 --> Lambda_c()- Lambda_c()+",
+        "mode_number": 159,
+        "pdg_values": [
+          {
+            "value": 8.0E-5,
+            "value_text": "<8.0 E-5",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 95.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.11",
+        "description": "B_s()0 --> gamma gamma",
+        "mode_number": 160,
+        "section": "Lepton family  (LF), lepton (L), baryon (B) number violating modes or DeltaB = 1 weak neutral current (B1) modes",
+        "pdg_values": [
+          {
+            "value": 3.1E-6,
+            "value_text": "<3.1 E-6",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.18",
+        "description": "B_s()0 --> phi gamma",
+        "mode_number": 161,
+        "section": "Lepton family  (LF), lepton (L), baryon (B) number violating modes or DeltaB = 1 weak neutral current (B1) modes",
+        "pdg_values": [
+          {
+            "value": 3.44046925589982E-5,
+            "error_positive": 3.553018061477093E-6,
+            "error_negative": 3.553018061477093E-6,
+            "value_text": "(3.4+-0.4)E-5",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.191",
+        "description": "B_s()0 --> f_2(1270) gamma",
+        "mode_number": 162,
+        "section": "Lepton family  (LF), lepton (L), baryon (B) number violating modes or DeltaB = 1 weak neutral current (B1) modes",
+        "pdg_values": [
+          {
+            "value": 9.048305923749512E-6,
+            "error_positive": 3.980344755467114E-6,
+            "error_negative": 4.569288164369509E-6,
+            "value_text": "(9+4-5)E-6",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.192",
+        "description": "B_s()0 --> f_2^'(1525) gamma",
+        "mode_number": 163,
+        "section": "Lepton family  (LF), lepton (L), baryon (B) number violating modes or DeltaB = 1 weak neutral current (B1) modes",
+        "pdg_values": [
+          {
+            "value": 6.71431674363286E-6,
+            "error_positive": 9.303399893546213E-7,
+            "error_negative": 7.912210902620003E-7,
+            "value_text": "(6.7+0.9-0.8)E-6",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.193",
+        "description": "B_s()0 --> phi(1680) gamma , phi --> K+ K-",
+        "mode_number": 164,
+        "section": "Lepton family  (LF), lepton (L), baryon (B) number violating modes or DeltaB = 1 weak neutral current (B1) modes",
+        "pdg_values": [
+          {
+            "value": 9.310417559673029E-7,
+            "error_positive": 2.513093128338998E-7,
+            "error_negative": 2.366894492732098E-7,
+            "value_text": "(9.3+-2.4)E-7",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.194",
+        "description": "B_s()0 --> phi_3(1850) gamma , phi_3 --> K+ K-",
+        "mode_number": 165,
+        "section": "Lepton family  (LF), lepton (L), baryon (B) number violating modes or DeltaB = 1 weak neutral current (B1) modes",
+        "pdg_values": [
+          {
+            "value": 6.896605599757795E-8,
+            "error_positive": 6.257646171671728E-8,
+            "error_negative": 4.928959865962799E-8,
+            "value_text": "(7+6-5)E-8",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.195",
+        "description": "B_s()0 --> f_2(2010) gamma , f_2 --> K+ K-",
+        "mode_number": 166,
+        "section": "Lepton family  (LF), lepton (L), baryon (B) number violating modes or DeltaB = 1 weak neutral current (B1) modes",
+        "pdg_values": [
+          {
+            "value": 1.03449083996367E-7,
+            "error_positive": 7.393439798944199E-8,
+            "error_negative": 4.993593051248813E-8,
+            "value_text": "(1.0+0.7-0.5)E-7",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.15",
+        "description": "B_s()0 --> mu+ mu-",
+        "mode_number": 167,
+        "section": "Lepton family  (LF), lepton (L), baryon (B) number violating modes or DeltaB = 1 weak neutral current (B1) modes",
+        "pdg_values": [
+          {
+            "value": 3.338449631510597E-9,
+            "error_positive": 2.805211793988942E-10,
+            "error_negative": 2.599632004847181E-10,
+            "value_text": "(3.34+-0.27)E-9",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.20",
+        "description": "B_s()0 --> e+ e-",
+        "mode_number": 168,
+        "section": "Lepton family  (LF), lepton (L), baryon (B) number violating modes or DeltaB = 1 weak neutral current (B1) modes",
+        "pdg_values": [
+          {
+            "value": 9.400000000000001E-9,
+            "value_text": "<9.4 E-9",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.130",
+        "description": "B_s()0 --> tau+ tau-",
+        "mode_number": 169,
+        "section": "Lepton family  (LF), lepton (L), baryon (B) number violating modes or DeltaB = 1 weak neutral current (B1) modes",
+        "pdg_values": [
+          {
+            "value": 0.0068,
+            "value_text": "<6.8 E-3",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 95.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.170",
+        "description": "B_s()0 --> mu+ mu- gamma",
+        "mode_number": 170,
+        "section": "Lepton family  (LF), lepton (L), baryon (B) number violating modes or DeltaB = 1 weak neutral current (B1) modes",
+        "pdg_values": [
+          {
+            "value": 4.200000000000001E-8,
+            "value_text": "<4.2 E-8",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 95.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.59",
+        "description": "B_s()0 --> mu+ mu- mu+ mu-",
+        "mode_number": 171,
+        "section": "Lepton family  (LF), lepton (L), baryon (B) number violating modes or DeltaB = 1 weak neutral current (B1) modes",
+        "pdg_values": [
+          {
+            "value": 8.599999999999999E-10,
+            "value_text": "<8.6 E-10",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 95.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.64",
+        "description": "B_s()0 --> S P , S --> mu+ mu- , P --> mu+ mu-",
+        "mode_number": 172,
+        "section": "Lepton family  (LF), lepton (L), baryon (B) number violating modes or DeltaB = 1 weak neutral current (B1) modes",
+        "pdg_values": [
+          {
+            "value": 2.2E-9,
+            "value_text": "<2.2 E-9",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 95.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.167",
+        "description": "B_s()0 --> a a , a --> mu+ mu-",
+        "mode_number": 173,
+        "section": "Lepton family  (LF), lepton (L), baryon (B) number violating modes or DeltaB = 1 weak neutral current (B1) modes",
+        "pdg_values": [
+          {
+            "value": 5.8E-10,
+            "value_text": "<5.8 E-10",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 95.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.31",
+        "description": "B_s()0 --> phi(1020) mu+ mu-",
+        "mode_number": 174,
+        "section": "Lepton family  (LF), lepton (L), baryon (B) number violating modes or DeltaB = 1 weak neutral current (B1) modes",
+        "pdg_values": [
+          {
+            "value": 8.166111473628472E-7,
+            "error_positive": 3.901583507956487E-8,
+            "error_negative": 3.901583507956487E-8,
+            "value_text": "(8.2+-0.4)E-7",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.164",
+        "description": "B_s()0 --> f_2^'(1525) mu+ mu-",
+        "mode_number": 175,
+        "section": "Lepton family  (LF), lepton (L), baryon (B) number violating modes or DeltaB = 1 weak neutral current (B1) modes",
+        "pdg_values": [
+          {
+            "value": 1.57134920489914E-7,
+            "error_positive": 2.161183750221551E-8,
+            "error_negative": 2.161183750221551E-8,
+            "value_text": "(1.57+-0.22)E-7",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.137",
+        "description": "B_s()0 --> Kbar^*(892)0 mu+ mu-",
+        "mode_number": 176,
+        "section": "Lepton family  (LF), lepton (L), baryon (B) number violating modes or DeltaB = 1 weak neutral current (B1) modes",
+        "pdg_values": [
+          {
+            "value": 2.9E-8,
+            "error_positive": 1.077032961426901E-8,
+            "error_negative": 1.077032961426901E-8,
+            "value_text": "(2.9+-1.1)E-8",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.117",
+        "description": "B_s()0 --> pi+ pi- mu+ mu-",
+        "mode_number": 177,
+        "section": "Lepton family  (LF), lepton (L), baryon (B) number violating modes or DeltaB = 1 weak neutral current (B1) modes",
+        "pdg_values": [
+          {
+            "value": 8.369778470398896E-8,
+            "error_positive": 1.654644118384976E-8,
+            "error_negative": 1.654644118384976E-8,
+            "value_text": "(8.4+-1.7)E-8",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.182",
+        "description": "B_s()0 --> Dbar0 mu+ mu-",
+        "mode_number": 178,
+        "section": "Lepton family  (LF), lepton (L), baryon (B) number violating modes or DeltaB = 1 weak neutral current (B1) modes",
+        "pdg_values": [
+          {
+            "value": 1.2E-7,
+            "value_text": "<1.2 E-7",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.19",
+        "description": "B_s()0 --> phi nu nubar",
+        "mode_number": 179,
+        "section": "Lepton family  (LF), lepton (L), baryon (B) number violating modes or DeltaB = 1 weak neutral current (B1) modes",
+        "pdg_values": [
+          {
+            "value": 0.0054,
+            "value_text": "<5.4 E-3",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.181",
+        "description": "B_s()0 --> invisible",
+        "mode_number": 180,
+        "section": "Lepton family  (LF), lepton (L), baryon (B) number violating modes or DeltaB = 1 weak neutral current (B1) modes",
+        "pdg_values": "no summary value"
+      },
+      {
+        "pdgid": "S086.23",
+        "description": "B_s()0 --> e+- mu-+",
+        "mode_number": 181,
+        "section": "Lepton family  (LF), lepton (L), baryon (B) number violating modes or DeltaB = 1 weak neutral current (B1) modes",
+        "pdg_values": [
+          {
+            "value": 5.4E-9,
+            "value_text": "<5.4 E-9",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.171",
+        "description": "B_s()0 --> e+- tau-+",
+        "mode_number": 182,
+        "section": "Lepton family  (LF), lepton (L), baryon (B) number violating modes or DeltaB = 1 weak neutral current (B1) modes",
+        "pdg_values": [
+          {
+            "value": 0.0014,
+            "value_text": "<1.4 E-3",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.149",
+        "description": "B_s()0 --> mu+- tau-+",
+        "mode_number": 183,
+        "section": "Lepton family  (LF), lepton (L), baryon (B) number violating modes or DeltaB = 1 weak neutral current (B1) modes",
+        "pdg_values": [
+          {
+            "value": 4.2E-5,
+            "value_text": "<4.2 E-5",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 95.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.176",
+        "description": "B_s()0 --> phi mu+- e-+",
+        "mode_number": 184,
+        "section": "Lepton family  (LF), lepton (L), baryon (B) number violating modes or DeltaB = 1 weak neutral current (B1) modes",
+        "pdg_values": [
+          {
+            "value": 1.6E-8,
+            "value_text": "<1.6 E-8",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.196",
+        "description": "B_s()0 --> phi mu+- tau-+",
+        "mode_number": 185,
+        "section": "Lepton family  (LF), lepton (L), baryon (B) number violating modes or DeltaB = 1 weak neutral current (B1) modes",
+        "pdg_values": [
+          {
+            "value": 1.0E-5,
+            "value_text": "<1.0 E-5",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S086.179",
+        "description": "B_s()0 --> p mu-",
+        "mode_number": 186,
+        "section": "Lepton family  (LF), lepton (L), baryon (B) number violating modes or DeltaB = 1 weak neutral current (B1) modes",
+        "pdg_values": [
+          {
+            "value": 1.21E-8,
+            "value_text": "<1.21 E-8",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      }
+    ]
+  }
+}

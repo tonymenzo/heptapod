@@ -1,0 +1,260 @@
+{
+ "area": "pdgrev",
+ "collected": "2026-11-13",
+ "references": [
+  {
+   "key": "PDG2026CKM",
+   "texkey": "ParticleDataGroup:2026mpi",
+   "title": "Review of Particle Physics, Sec. 12, CKM Quark-Mixing Matrix (2026)",
+   "url": "https://pdg.lbl.gov/2026/reviews/rpp2026-rev-ckm-matrix.pdf",
+   "quantity": "CKM magnitudes: individual determinations, averages, and the unitarity fit",
+   "use": "default for CKM inputs; text extracted with pdftotext 25.12.0 -layout",
+   "values": [
+    {
+     "quantity": "|V_ud| (superallowed nuclear beta decays, PDG CKM review)",
+     "value": 0.97367,
+     "error": 0.00032,
+     "unit": "",
+     "locator": {
+      "kind": "equation",
+      "value": "Eq. (12.7)"
+     },
+     "quote": "|Vud | = 0.97367 ± 0.00032 .",
+     "file": "sources/pdg/rpp2026-rev-ckm-matrix.txt",
+     "sha256": "397ebb54833ac48200b1c75bf0cab744e28fbeafa0ca209c3e6909c9b443efae",
+     "label": "V"
+    },
+    {
+     "quantity": "|V_us| (PDG CKM review average of K_l3 and K_l2/pi_l2)",
+     "value": 0.22431,
+     "error": 0.00085,
+     "unit": "",
+     "locator": {
+      "kind": "equation",
+      "value": "Eq. (12.8)"
+     },
+     "quote": "|Vus | = 0.22431 ± 0.00085 .",
+     "file": "sources/pdg/rpp2026-rev-ckm-matrix.txt",
+     "sha256": "397ebb54833ac48200b1c75bf0cab744e28fbeafa0ca209c3e6909c9b443efae",
+     "label": "V"
+    },
+    {
+     "quantity": "|V_cd| (PDG CKM review average)",
+     "value": 0.2247,
+     "error": 0.0022,
+     "unit": "",
+     "locator": {
+      "kind": "equation",
+      "value": "Eq. (12.9)"
+     },
+     "quote": "|Vcd | = 0.2247 ± 0.0022 .",
+     "file": "sources/pdg/rpp2026-rev-ckm-matrix.txt",
+     "sha256": "397ebb54833ac48200b1c75bf0cab744e28fbeafa0ca209c3e6909c9b443efae",
+     "label": "V"
+    },
+    {
+     "quantity": "|V_cs| (PDG CKM review average)",
+     "value": 0.969,
+     "error": 0.005,
+     "unit": "",
+     "locator": {
+      "kind": "equation",
+      "value": "Eq. (12.10)"
+     },
+     "quote": "|Vcs | = 0.969 ± 0.005 .",
+     "file": "sources/pdg/rpp2026-rev-ckm-matrix.txt",
+     "sha256": "397ebb54833ac48200b1c75bf0cab744e28fbeafa0ca209c3e6909c9b443efae",
+     "label": "V"
+    },
+    {
+     "quantity": "|V_cb| inclusive (PDG CKM review)",
+     "value": 0.042,
+     "error": 0.0005,
+     "unit": "",
+     "locator": {
+      "kind": "equation",
+      "value": "Sec. 12.2.5, text before Eq. (12.11)"
+     },
+     "quote": "|Vcb | = (42.0 ± 0.5) × 10−3 .",
+     "file": "sources/pdg/rpp2026-rev-ckm-matrix.txt",
+     "sha256": "397ebb54833ac48200b1c75bf0cab744e28fbeafa0ca209c3e6909c9b443efae",
+     "label": "V"
+    },
+    {
+     "quantity": "|V_cb| exclusive B -> D* l nu (PDG CKM review)",
+     "value": 0.0395,
+     "error": 0.0005,
+     "unit": "",
+     "locator": {
+      "kind": "equation",
+      "value": "Sec. 12.2.5, text before Eq. (12.11)"
+     },
+     "quote": "|Vcb | = (39.5 ± 0.5) × 10−3 [15]",
+     "file": "sources/pdg/rpp2026-rev-ckm-matrix.txt",
+     "sha256": "397ebb54833ac48200b1c75bf0cab744e28fbeafa0ca209c3e6909c9b443efae",
+     "label": "V"
+    },
+    {
+     "quantity": "|V_cb| (PDG CKM review average of inclusive and exclusive, error scaled)",
+     "value": 0.0407,
+     "error": 0.0013,
+     "unit": "",
+     "locator": {
+      "kind": "equation",
+      "value": "Eq. (12.11)"
+     },
+     "quote": "|Vcb | = (40.7 ± 1.3) × 10−3 .",
+     "file": "sources/pdg/rpp2026-rev-ckm-matrix.txt",
+     "sha256": "397ebb54833ac48200b1c75bf0cab744e28fbeafa0ca209c3e6909c9b443efae",
+     "label": "V"
+    },
+    {
+     "quantity": "|V_ub| (PDG CKM review average of inclusive and exclusive)",
+     "value": 0.00389,
+     "error": 0.00016,
+     "unit": "",
+     "locator": {
+      "kind": "equation",
+      "value": "Eq. (12.12)"
+     },
+     "quote": "|Vub | = (3.89 ± 0.16) × 10−3 .",
+     "file": "sources/pdg/rpp2026-rev-ckm-matrix.txt",
+     "sha256": "397ebb54833ac48200b1c75bf0cab744e28fbeafa0ca209c3e6909c9b443efae",
+     "label": "V"
+    },
+    {
+     "quantity": "CKM global fit (Eq. 12.27), |V_ud|",
+     "value": 0.97431,
+     "error": 0.00016,
+     "unit": "",
+     "locator": {
+      "kind": "equation",
+      "value": "Eq. (12.27)"
+     },
+     "quote": "0.97431 ± 0.00016 0.22517 ± 0.00068 0.003763+0.000088   −0.000083",
+     "file": "sources/pdg/rpp2026-rev-ckm-matrix.txt",
+     "sha256": "397ebb54833ac48200b1c75bf0cab744e28fbeafa0ca209c3e6909c9b443efae",
+     "label": "V"
+    },
+    {
+     "quantity": "CKM global fit (Eq. 12.27), |V_us|",
+     "value": 0.22517,
+     "error": 0.00068,
+     "unit": "",
+     "locator": {
+      "kind": "equation",
+      "value": "Eq. (12.27)"
+     },
+     "quote": "0.97431 ± 0.00016 0.22517 ± 0.00068 0.003763+0.000088   −0.000083",
+     "file": "sources/pdg/rpp2026-rev-ckm-matrix.txt",
+     "sha256": "397ebb54833ac48200b1c75bf0cab744e28fbeafa0ca209c3e6909c9b443efae",
+     "label": "V"
+    },
+    {
+     "quantity": "CKM global fit (Eq. 12.27), |V_ub|",
+     "value": 0.003763,
+     "error": null,
+     "unit": "",
+     "locator": {
+      "kind": "equation",
+      "value": "Eq. (12.27)"
+     },
+     "quote": "0.97431 ± 0.00016 0.22517 ± 0.00068 0.003763+0.000088   −0.000083",
+     "file": "sources/pdg/rpp2026-rev-ckm-matrix.txt",
+     "sha256": "397ebb54833ac48200b1c75bf0cab744e28fbeafa0ca209c3e6909c9b443efae",
+     "label": "V",
+     "error_plus": 8.8e-05,
+     "error_minus": 8.3e-05,
+     "error_note": "asymmetric, +0.000088 -0.000083"
+    },
+    {
+     "quantity": "CKM global fit (Eq. 12.27), |V_cd|",
+     "value": 0.22503,
+     "error": 0.00068,
+     "unit": "",
+     "locator": {
+      "kind": "equation",
+      "value": "Eq. (12.27)"
+     },
+     "quote": "0.22503 ± 0.00068 0.97345 ± 0.00016 0.04189+0.00081 −0.00069  , (12.27)",
+     "file": "sources/pdg/rpp2026-rev-ckm-matrix.txt",
+     "sha256": "397ebb54833ac48200b1c75bf0cab744e28fbeafa0ca209c3e6909c9b443efae",
+     "label": "V"
+    },
+    {
+     "quantity": "CKM global fit (Eq. 12.27), |V_cs|",
+     "value": 0.97345,
+     "error": 0.00016,
+     "unit": "",
+     "locator": {
+      "kind": "equation",
+      "value": "Eq. (12.27)"
+     },
+     "quote": "0.22503 ± 0.00068 0.97345 ± 0.00016 0.04189+0.00081 −0.00069  , (12.27)",
+     "file": "sources/pdg/rpp2026-rev-ckm-matrix.txt",
+     "sha256": "397ebb54833ac48200b1c75bf0cab744e28fbeafa0ca209c3e6909c9b443efae",
+     "label": "V"
+    },
+    {
+     "quantity": "CKM global fit (Eq. 12.27), |V_cb|",
+     "value": 0.04189,
+     "error": null,
+     "unit": "",
+     "locator": {
+      "kind": "equation",
+      "value": "Eq. (12.27)"
+     },
+     "quote": "0.22503 ± 0.00068 0.97345 ± 0.00016 0.04189+0.00081 −0.00069  , (12.27)",
+     "file": "sources/pdg/rpp2026-rev-ckm-matrix.txt",
+     "sha256": "397ebb54833ac48200b1c75bf0cab744e28fbeafa0ca209c3e6909c9b443efae",
+     "label": "V",
+     "error_plus": 0.00081,
+     "error_minus": 0.00069,
+     "error_note": "asymmetric, +0.00081 -0.00069"
+    }
+   ]
+  },
+  {
+   "key": "PDG2026Constants",
+   "texkey": "ParticleDataGroup:2026mpi",
+   "title": "Review of Particle Physics, Sec. 1, Physical Constants (2026)",
+   "url": "https://pdg.lbl.gov/2026/reviews/rpp2026-rev-phys-constants.pdf",
+   "quantity": "G_F and alpha",
+   "use": "default; text extracted with pdftotext 25.12.0 -layout",
+   "values": [
+    {
+     "quantity": "Fermi coupling constant G_F/(hbar c)^3",
+     "value": 1.1663785e-05,
+     "error": 6e-12,
+     "unit": "GeV^-2",
+     "locator": {
+      "kind": "equation",
+      "value": "Table 1.1 (Physical constants)"
+     },
+     "quote": "Fermi coupling constant‡‡ GF /(~c)3 1.166 378 5(6) ×10−5 GeV−2",
+     "file": "sources/pdg/rpp2026-rev-phys-constants.txt",
+     "sha256": "bda65112bd324dda90427d2b4f6bcaf9d6e21761e3dca2cc40ecb009ec69320a",
+     "label": "V",
+     "error_note": "the (6) applies to the last digit"
+    },
+    {
+     "quantity": "fine-structure constant alpha (Thomson limit)",
+     "value": 0.0072973525643,
+     "error": 1.1e-12,
+     "unit": "",
+     "locator": {
+      "kind": "equation",
+      "value": "Table 1.1 (Physical constants)"
+     },
+     "quote": "7.297 352 5643(11)×10−3 =1/137.035 999 177(21)",
+     "file": "sources/pdg/rpp2026-rev-phys-constants.txt",
+     "sha256": "bda65112bd324dda90427d2b4f6bcaf9d6e21761e3dca2cc40ecb009ec69320a",
+     "label": "V"
+    }
+   ]
+  }
+ ],
+ "open_items": [
+  "The unitarity fit (Eq. 12.27) uses the measured |V_ub| and |V_cb|; for validating exclusive B decays it is not independent of them. The coordinator chooses which to use per check."
+ ]
+}

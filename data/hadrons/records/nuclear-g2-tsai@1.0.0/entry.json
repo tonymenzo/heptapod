@@ -1,0 +1,445 @@
+{
+ "format": "heptapod-hadronic/1",
+ "id": "nuclear-g2-tsai",
+ "version": "1.0.0",
+ "kind": "nuclear_ff",
+ "process": "atom (Z, A) -> atom* + gamma*: the electric form factor G2(t) = G2_el(t) + G2_in(t) of an atom for coherent (elastic) and incoherent (inelastic, quasi-elastic on protons) photon exchange, Tsai / Kim-Tsai as written in Bjorken, Essig, Schuster, Toro 2009 Appendix A",
+ "variable": {
+  "name": "y",
+  "unit": "dimensionless: y = a^2 t (elastic) or a'^2 t (inelastic), t = -q^2 in GeV^2",
+  "min": 0.0,
+  "max": 1000000000000.0,
+  "outside": "refuse"
+ },
+ "parametrisation": {
+  "form": "rational",
+  "scale": 1.0,
+  "sign": 1,
+  "evaluates": "the atomic screening factor (y/(1+y))^2 common to G2_el and G2_in, in y = a^2 t or a'^2 t. The full G2_el and G2_in, and chi, are evaluated by tools/hadrons/nuclear.py (functions g2_elastic, g2_inelastic, chi), since their product form is not in records.FORMS.",
+  "formula": "G2_el(t) = (a^2 t/(1 + a^2 t))^2 (1/(1 + t/d))^2 Z^2, a = a_el_coeff Z^(-1/3)/m_e, d = d_coeff A^(-2/3); G2_in(t) = (a'^2 t/(1 + a'^2 t))^2 [(1 + t (mu_p^2 - 1)/(4 m_p^2)) / (1 + t/lambda2_in)^4]^n Z, a' = a_in_coeff Z^(-2/3)/m_e, n = inelastic_nuclear_power; chi = int_{t_min}^{t_max} dt (t - t_min)/t^2 G2(t)",
+  "units": "t, d, lambda2_in in GeV^2; m_e, m_p in GeV; a, a' in GeV^-1"
+ },
+ "parameters": {
+  "a_0": {
+   "value": 0.0,
+   "cite": "best-g2el",
+   "rationale": "Numerator of (y/(1+y))^2 = y^2/(1 + 2y + y^2)."
+  },
+  "a_1": {
+   "value": 0.0,
+   "cite": "best-g2el",
+   "rationale": "As a_0."
+  },
+  "a_2": {
+   "value": 1.0,
+   "cite": "best-g2el",
+   "rationale": "As a_0."
+  },
+  "b_1": {
+   "value": 2.0,
+   "cite": "best-g2el",
+   "rationale": "Denominator of (y/(1+y))^2."
+  },
+  "b_2": {
+   "value": 1.0,
+   "cite": "best-g2el",
+   "rationale": "As b_1."
+  },
+  "a_el_coeff": {
+   "value": 111.0,
+   "error": 0.0,
+   "cite": [
+    "best-g2el-params",
+    "best-g2el-screening",
+    "best-kimtsai"
+   ],
+   "rationale": "Elastic screening: a = 111 Z^(-1/3)/m_e."
+  },
+  "d_coeff": {
+   "value": 0.164,
+   "error": 0.0,
+   "unit": "GeV^2",
+   "cite": [
+    "best-g2el-params",
+    "best-kimtsai"
+   ],
+   "rationale": "Elastic nuclear size: d = 0.164 GeV^2 A^(-2/3)."
+  },
+  "a_in_coeff": {
+   "value": 773.0,
+   "error": 0.0,
+   "cite": "best-g2in-params",
+   "rationale": "Inelastic screening: a' = 773 Z^(-2/3)/m_e."
+  },
+  "lambda2_in": {
+   "value": 0.71,
+   "error": 0.0,
+   "unit": "GeV^2",
+   "cite": "best-g2in",
+   "rationale": "Dipole scale of the proton form factor in the inelastic nuclear factor."
+  },
+  "mu_p": {
+   "value": 2.79,
+   "error": 0.0,
+   "cite": "best-g2in-params"
+  },
+  "m_e": {
+   "value": 0.00051099895069,
+   "error": 1.6e-13,
+   "unit": "GeV",
+   "cite": "pdg-me",
+   "rationale": "BEST write m_e without a value; PDG 2026, converted from MeV."
+  },
+  "m_p": {
+   "value": 0.93827208943,
+   "error": 2.9e-10,
+   "unit": "GeV",
+   "cite": "pdg-mp",
+   "rationale": "BEST write m_p without a value; PDG 2026 (938.27208943 MeV), converted from MeV."
+  },
+  "inelastic_nuclear_power": {
+   "value": 1.0,
+   "error": 0.0,
+   "cite": [
+    "best-g2in",
+    "best-fig10"
+   ],
+   "rationale": "Physical reason: the bracket [(1 + tau (mu_p^2 - 1))/(1 + t/0.71 GeV^2)^4], tau = t/4m_p^2, is already a squared form factor: (1 + t/0.71 GeV^2)^-4 is the square of the dipole G_E = (1 + t/0.71 GeV^2)^-2, and with G_M = mu_p G_E, (G_E^2 + tau G_M^2)/(1 + tau) = G_E^2 (1 + tau mu_p^2)/(1 + tau) ~ G_E^2 (1 + tau (mu_p^2 - 1)) at small tau, so the bracket is the proton's (G_E^2 + tau G_M^2)/(1 + tau) and enters G2 linearly; squaring it again (n = 2, as the G_{2,in} equation is printed) would raise the form factor to the fourth power, which is not physical. Figure match: BEST's own Fig. 10 is reproduced to 0.5% over its whole range (all four curves) only with n = 1; with n = 2 the 6 GeV Al curve falls below the figure by 7% at 0.85 GeV and 27-36% at 1.4-1.5 GeV. n = 1 is therefore the default, taken as what BEST computed; the printed n = 2 stays available as an option (inelastic_nuclear_power=2 in tools/hadrons/nuclear.py and NuclearCoherentFactorTool). Tsai 1974 and Kim-Tsai 1973, the primary sources, were not read here (not available) and would settle the printed form."
+  }
+ },
+ "normalisation": {
+  "value": 1.0,
+  "cite": "best-g2el",
+  "rationale": "The screening factor tends to 1 for y >> 1, where G2_el -> Z^2/(1 + t/d)^2 and G2_in -> Z x the nuclear factor."
+ },
+ "alternatives": [],
+ "validation": [
+  {
+   "quantity": "chi/Z^2 for W (Z = 74, A = 184), E0 = 0.2 GeV, m_A' = 0.01 GeV, t_min = (m^2/2E0)^2, t_max = m^2, G2 = G2_el + G2_in",
+   "value": 6.4229,
+   "error": 0.0,
+   "tolerance": 0.02,
+   "cite": "best-fig10",
+   "rationale": "Read from the digitised curve (log-log interpolation between path vertices); relative tolerance 2% chosen here (digitisation is good to 0.1%).",
+   "test": "tools/hadrons/tests/test_nuclear.py::test_chi_reproduces_best_fig10"
+  },
+  {
+   "quantity": "chi/Z^2 for W (Z = 74, A = 184), E0 = 0.2 GeV, m_A' = 0.03 GeV, t_min = (m^2/2E0)^2, t_max = m^2, G2 = G2_el + G2_in",
+   "value": 3.9374,
+   "error": 0.0,
+   "tolerance": 0.02,
+   "cite": "best-fig10",
+   "rationale": "Read from the digitised curve (log-log interpolation between path vertices); relative tolerance 2% chosen here (digitisation is good to 0.1%).",
+   "test": "tools/hadrons/tests/test_nuclear.py::test_chi_reproduces_best_fig10"
+  },
+  {
+   "quantity": "chi/Z^2 for W (Z = 74, A = 184), E0 = 0.2 GeV, m_A' = 0.06 GeV, t_min = (m^2/2E0)^2, t_max = m^2, G2 = G2_el + G2_in",
+   "value": 2.0268,
+   "error": 0.0,
+   "tolerance": 0.02,
+   "cite": "best-fig10",
+   "rationale": "Read from the digitised curve (log-log interpolation between path vertices); relative tolerance 2% chosen here (digitisation is good to 0.1%).",
+   "test": "tools/hadrons/tests/test_nuclear.py::test_chi_reproduces_best_fig10"
+  },
+  {
+   "quantity": "chi/Z^2 for W (Z = 74, A = 184), E0 = 0.2 GeV, m_A' = 0.1 GeV, t_min = (m^2/2E0)^2, t_max = m^2, G2 = G2_el + G2_in",
+   "value": 0.7049,
+   "error": 0.0,
+   "tolerance": 0.02,
+   "cite": "best-fig10",
+   "rationale": "Read from the digitised curve (log-log interpolation between path vertices); relative tolerance 2% chosen here (digitisation is good to 0.1%).",
+   "test": "tools/hadrons/tests/test_nuclear.py::test_chi_reproduces_best_fig10"
+  },
+  {
+   "quantity": "chi/Z^2 for W (Z = 74, A = 184), E0 = 0.2 GeV, m_A' = 0.14 GeV, t_min = (m^2/2E0)^2, t_max = m^2, G2 = G2_el + G2_in",
+   "value": 0.2018,
+   "error": 0.0,
+   "tolerance": 0.02,
+   "cite": "best-fig10",
+   "rationale": "Read from the digitised curve (log-log interpolation between path vertices); relative tolerance 2% chosen here (digitisation is good to 0.1%).",
+   "test": "tools/hadrons/tests/test_nuclear.py::test_chi_reproduces_best_fig10"
+  },
+  {
+   "quantity": "chi/Z^2 for W (Z = 74, A = 184), E0 = 1.0 GeV, m_A' = 0.01 GeV, t_min = (m^2/2E0)^2, t_max = m^2, G2 = G2_el + G2_in",
+   "value": 9.5499,
+   "error": 0.0,
+   "tolerance": 0.02,
+   "cite": "best-fig10",
+   "rationale": "Read from the digitised curve (log-log interpolation between path vertices); relative tolerance 2% chosen here (digitisation is good to 0.1%).",
+   "test": "tools/hadrons/tests/test_nuclear.py::test_chi_reproduces_best_fig10"
+  },
+  {
+   "quantity": "chi/Z^2 for W (Z = 74, A = 184), E0 = 1.0 GeV, m_A' = 0.05 GeV, t_min = (m^2/2E0)^2, t_max = m^2, G2 = G2_el + G2_in",
+   "value": 5.7398,
+   "error": 0.0,
+   "tolerance": 0.02,
+   "cite": "best-fig10",
+   "rationale": "Read from the digitised curve (log-log interpolation between path vertices); relative tolerance 2% chosen here (digitisation is good to 0.1%).",
+   "test": "tools/hadrons/tests/test_nuclear.py::test_chi_reproduces_best_fig10"
+  },
+  {
+   "quantity": "chi/Z^2 for W (Z = 74, A = 184), E0 = 1.0 GeV, m_A' = 0.1 GeV, t_min = (m^2/2E0)^2, t_max = m^2, G2 = G2_el + G2_in",
+   "value": 3.3635,
+   "error": 0.0,
+   "tolerance": 0.02,
+   "cite": "best-fig10",
+   "rationale": "Read from the digitised curve (log-log interpolation between path vertices); relative tolerance 2% chosen here (digitisation is good to 0.1%).",
+   "test": "tools/hadrons/tests/test_nuclear.py::test_chi_reproduces_best_fig10"
+  },
+  {
+   "quantity": "chi/Z^2 for W (Z = 74, A = 184), E0 = 1.0 GeV, m_A' = 0.2 GeV, t_min = (m^2/2E0)^2, t_max = m^2, G2 = G2_el + G2_in",
+   "value": 1.0656,
+   "error": 0.0,
+   "tolerance": 0.02,
+   "cite": "best-fig10",
+   "rationale": "Read from the digitised curve (log-log interpolation between path vertices); relative tolerance 2% chosen here (digitisation is good to 0.1%).",
+   "test": "tools/hadrons/tests/test_nuclear.py::test_chi_reproduces_best_fig10"
+  },
+  {
+   "quantity": "chi/Z^2 for W (Z = 74, A = 184), E0 = 1.0 GeV, m_A' = 0.3 GeV, t_min = (m^2/2E0)^2, t_max = m^2, G2 = G2_el + G2_in",
+   "value": 0.287,
+   "error": 0.0,
+   "tolerance": 0.02,
+   "cite": "best-fig10",
+   "rationale": "Read from the digitised curve (log-log interpolation between path vertices); relative tolerance 2% chosen here (digitisation is good to 0.1%).",
+   "test": "tools/hadrons/tests/test_nuclear.py::test_chi_reproduces_best_fig10"
+  },
+  {
+   "quantity": "chi/Z^2 for W (Z = 74, A = 184), E0 = 6.0 GeV, m_A' = 0.01 GeV, t_min = (m^2/2E0)^2, t_max = m^2, G2 = G2_el + G2_in",
+   "value": 11.4583,
+   "error": 0.0,
+   "tolerance": 0.02,
+   "cite": "best-fig10",
+   "rationale": "Read from the digitised curve (log-log interpolation between path vertices); relative tolerance 2% chosen here (digitisation is good to 0.1%).",
+   "test": "tools/hadrons/tests/test_nuclear.py::test_chi_reproduces_best_fig10"
+  },
+  {
+   "quantity": "chi/Z^2 for W (Z = 74, A = 184), E0 = 6.0 GeV, m_A' = 0.05 GeV, t_min = (m^2/2E0)^2, t_max = m^2, G2 = G2_el + G2_in",
+   "value": 9.3544,
+   "error": 0.0,
+   "tolerance": 0.02,
+   "cite": "best-fig10",
+   "rationale": "Read from the digitised curve (log-log interpolation between path vertices); relative tolerance 2% chosen here (digitisation is good to 0.1%).",
+   "test": "tools/hadrons/tests/test_nuclear.py::test_chi_reproduces_best_fig10"
+  },
+  {
+   "quantity": "chi/Z^2 for W (Z = 74, A = 184), E0 = 6.0 GeV, m_A' = 0.2 GeV, t_min = (m^2/2E0)^2, t_max = m^2, G2 = G2_el + G2_in",
+   "value": 4.2357,
+   "error": 0.0,
+   "tolerance": 0.02,
+   "cite": "best-fig10",
+   "rationale": "Read from the digitised curve (log-log interpolation between path vertices); relative tolerance 2% chosen here (digitisation is good to 0.1%).",
+   "test": "tools/hadrons/tests/test_nuclear.py::test_chi_reproduces_best_fig10"
+  },
+  {
+   "quantity": "chi/Z^2 for W (Z = 74, A = 184), E0 = 6.0 GeV, m_A' = 0.5 GeV, t_min = (m^2/2E0)^2, t_max = m^2, G2 = G2_el + G2_in",
+   "value": 1.0336,
+   "error": 0.0,
+   "tolerance": 0.02,
+   "cite": "best-fig10",
+   "rationale": "Read from the digitised curve (log-log interpolation between path vertices); relative tolerance 2% chosen here (digitisation is good to 0.1%).",
+   "test": "tools/hadrons/tests/test_nuclear.py::test_chi_reproduces_best_fig10"
+  },
+  {
+   "quantity": "chi/Z^2 for W (Z = 74, A = 184), E0 = 6.0 GeV, m_A' = 0.8 GeV, t_min = (m^2/2E0)^2, t_max = m^2, G2 = G2_el + G2_in",
+   "value": 0.2124,
+   "error": 0.0,
+   "tolerance": 0.02,
+   "cite": "best-fig10",
+   "rationale": "Read from the digitised curve (log-log interpolation between path vertices); relative tolerance 2% chosen here (digitisation is good to 0.1%).",
+   "test": "tools/hadrons/tests/test_nuclear.py::test_chi_reproduces_best_fig10"
+  },
+  {
+   "quantity": "chi/Z^2 for Al (Z = 13, A = 27), E0 = 6.0 GeV, m_A' = 0.01 GeV, t_min = (m^2/2E0)^2, t_max = m^2, G2 = G2_el + G2_in",
+   "value": 13.1762,
+   "error": 0.0,
+   "tolerance": 0.02,
+   "cite": "best-fig10",
+   "rationale": "Read from the digitised curve (log-log interpolation between path vertices); relative tolerance 2% chosen here (digitisation is good to 0.1%).",
+   "test": "tools/hadrons/tests/test_nuclear.py::test_chi_reproduces_best_fig10"
+  },
+  {
+   "quantity": "chi/Z^2 for Al (Z = 13, A = 27), E0 = 6.0 GeV, m_A' = 0.1 GeV, t_min = (m^2/2E0)^2, t_max = m^2, G2 = G2_el + G2_in",
+   "value": 8.4422,
+   "error": 0.0,
+   "tolerance": 0.02,
+   "cite": "best-fig10",
+   "rationale": "Read from the digitised curve (log-log interpolation between path vertices); relative tolerance 2% chosen here (digitisation is good to 0.1%).",
+   "test": "tools/hadrons/tests/test_nuclear.py::test_chi_reproduces_best_fig10"
+  },
+  {
+   "quantity": "chi/Z^2 for Al (Z = 13, A = 27), E0 = 6.0 GeV, m_A' = 0.5 GeV, t_min = (m^2/2E0)^2, t_max = m^2, G2 = G2_el + G2_in",
+   "value": 2.2886,
+   "error": 0.0,
+   "tolerance": 0.02,
+   "cite": "best-fig10",
+   "rationale": "Read from the digitised curve (log-log interpolation between path vertices); relative tolerance 2% chosen here (digitisation is good to 0.1%).",
+   "test": "tools/hadrons/tests/test_nuclear.py::test_chi_reproduces_best_fig10"
+  },
+  {
+   "quantity": "chi/Z^2 for Al (Z = 13, A = 27), E0 = 6.0 GeV, m_A' = 1.0 GeV, t_min = (m^2/2E0)^2, t_max = m^2, G2 = G2_el + G2_in",
+   "value": 0.446,
+   "error": 0.0,
+   "tolerance": 0.02,
+   "cite": "best-fig10",
+   "rationale": "Read from the digitised curve (log-log interpolation between path vertices); relative tolerance 2% chosen here (digitisation is good to 0.1%).",
+   "test": "tools/hadrons/tests/test_nuclear.py::test_chi_reproduces_best_fig10"
+  },
+  {
+   "quantity": "chi/Z^2 for Al (Z = 13, A = 27), E0 = 6.0 GeV, m_A' = 1.4 GeV, t_min = (m^2/2E0)^2, t_max = m^2, G2 = G2_el + G2_in",
+   "value": 0.1409,
+   "error": 0.0,
+   "tolerance": 0.02,
+   "cite": "best-fig10",
+   "rationale": "Read from the digitised curve (log-log interpolation between path vertices); relative tolerance 2% chosen here (digitisation is good to 0.1%).",
+   "test": "tools/hadrons/tests/test_nuclear.py::test_chi_reproduces_best_fig10"
+  },
+  {
+   "quantity": "Z G2_in/G2_el at 1/a'^2 << t << d (screening and nuclear size negligible)",
+   "value": 1.0,
+   "error": 0.0,
+   "tolerance": 0.05,
+   "cite": [
+    "best-g2el",
+    "best-g2in"
+   ],
+   "rationale": "Ratio of the Z and Z^2 normalisations of the G_{2,in} and G_{2,el} equations.",
+   "test": "tools/hadrons/tests/test_nuclear.py::test_inelastic_suppressed_by_one_over_z"
+  },
+  {
+   "quantity": "chi_el/chi > 0.9 for m_A' well below the nuclear scale (t_max = m^2 < d)",
+   "value": 0.9,
+   "error": 0.0,
+   "tolerance": 0.0,
+   "cite": [
+    "best-elastic-dominates",
+    "best-heavy"
+   ],
+   "rationale": "Elastic dominance stated by BEST; the 0.9 threshold is chosen here.",
+   "test": "tools/hadrons/tests/test_nuclear.py::test_elastic_dominates_below_nuclear_scale"
+  }
+ ],
+ "citations": [
+  {
+   "id": "best-chi",
+   "source": "Bjorken:2009mm, J. D. Bjorken, R. Essig, P. Schuster, N. Toro, Phys. Rev. D 80 (2009) 075018, arXiv:0906.0580v1 (TeX source, the only version, fetched 2026-11-11)",
+   "locator": "Appendix A, the equation labelled ChiExp in the source: definition of chi",
+   "quote": "\\chi \\equiv \\int_{t_{min}}^{t_{max}} dt \\f{t-t_{min}}{t^2} G_2(t).\\label{ChiExp}",
+   "file": "../../sources/arxiv/0906.0580/NewFixedTargetExp.tex",
+   "sha256": "46439b620b1bcaf915b25bdebffcdcb29b7c786e554adfda71059172a2fa4075"
+  },
+  {
+   "id": "best-g2el",
+   "source": "Bjorken:2009mm, J. D. Bjorken, R. Essig, P. Schuster, N. Toro, Phys. Rev. D 80 (2009) 075018, arXiv:0906.0580v1 (TeX source, the only version, fetched 2026-11-11)",
+   "locator": "Appendix A, displayed equation for G_{2,el}: atomic screening x nuclear size x Z^2",
+   "quote": "G_{2,el}(t)= \\left(\\f{a^2 t}{1+a^2 t} \\right)^2 \\left(\\f{1}{1+t/d} \\right)^2 Z^2,",
+   "file": "../../sources/arxiv/0906.0580/NewFixedTargetExp.tex",
+   "sha256": "46439b620b1bcaf915b25bdebffcdcb29b7c786e554adfda71059172a2fa4075"
+  },
+  {
+   "id": "best-g2el-params",
+   "source": "Bjorken:2009mm, J. D. Bjorken, R. Essig, P. Schuster, N. Toro, Phys. Rev. D 80 (2009) 075018, arXiv:0906.0580v1 (TeX source, the only version, fetched 2026-11-11)",
+   "locator": "Appendix A, text after the G_{2,el} equation: a = 111 Z^(-1/3)/m_e, d = 0.164 GeV^2 A^(-2/3)",
+   "quote": "with $a=111\\,Z^{-1/3}/m_e$, and the second finite nuclear size (the elastic nuclear form factor) with $d=0.164 \\mbox{ GeV}^2 A^{-2/3}$.",
+   "file": "../../sources/arxiv/0906.0580/NewFixedTargetExp.tex",
+   "sha256": "46439b620b1bcaf915b25bdebffcdcb29b7c786e554adfda71059172a2fa4075"
+  },
+  {
+   "id": "best-g2el-screening",
+   "source": "Bjorken:2009mm, J. D. Bjorken, R. Essig, P. Schuster, N. Toro, Phys. Rev. D 80 (2009) 075018, arXiv:0906.0580v1 (TeX source, the only version, fetched 2026-11-11)",
+   "locator": "Appendix A, text after the G_{2,el} equation",
+   "quote": "where the first term parametrizes electron screening (the elastic atomic form factor)",
+   "file": "../../sources/arxiv/0906.0580/NewFixedTargetExp.tex",
+   "sha256": "46439b620b1bcaf915b25bdebffcdcb29b7c786e554adfda71059172a2fa4075"
+  },
+  {
+   "id": "best-g2in",
+   "source": "Bjorken:2009mm, J. D. Bjorken, R. Essig, P. Schuster, N. Toro, Phys. Rev. D 80 (2009) 075018, arXiv:0906.0580v1 (TeX source, the only version, fetched 2026-11-11)",
+   "locator": "Appendix A, displayed equation for G_{2,in}: atomic x nuclear x Z, as printed",
+   "quote": "G_{2, in}(t)= \\left(\\f{a'^2 t}{1+a'^2 t} \\right)^2 \\left(\\f{1+\\f{t}{4 m_p^2} (\\mu_p^2-1)}{(1+\\f{t}{0.71\\,{\\rm GeV}^2})^4} \\right)^2 Z,",
+   "file": "../../sources/arxiv/0906.0580/NewFixedTargetExp.tex",
+   "sha256": "46439b620b1bcaf915b25bdebffcdcb29b7c786e554adfda71059172a2fa4075"
+  },
+  {
+   "id": "best-g2in-params",
+   "source": "Bjorken:2009mm, J. D. Bjorken, R. Essig, P. Schuster, N. Toro, Phys. Rev. D 80 (2009) 075018, arXiv:0906.0580v1 (TeX source, the only version, fetched 2026-11-11)",
+   "locator": "Appendix A, text after the G_{2,in} equation: a' = 773 Z^(-2/3)/m_e, mu_p = 2.79",
+   "quote": "where the first term parametrizes the inelastic atomic form factor and the second the inelastic nuclear form factor, and where $a'=773 \\,Z^{-2/3}/m_e$, $m_p$ is the proton mass, and $\\mu_p=2.79$ \\cite{Kim:1973he}.",
+   "file": "../../sources/arxiv/0906.0580/NewFixedTargetExp.tex",
+   "sha256": "46439b620b1bcaf915b25bdebffcdcb29b7c786e554adfda71059172a2fa4075"
+  },
+  {
+   "id": "best-kimtsai",
+   "source": "Bjorken:2009mm, J. D. Bjorken, R. Essig, P. Schuster, N. Toro, Phys. Rev. D 80 (2009) 075018, arXiv:0906.0580v1 (TeX source, the only version, fetched 2026-11-11)",
+   "locator": "Appendix A, text after the G_{2,el} equation: origin of the parametrisations",
+   "quote": "We have multiplied together the simple parametrizations used for each in \\cite{Kim:1973he}.",
+   "file": "../../sources/arxiv/0906.0580/NewFixedTargetExp.tex",
+   "sha256": "46439b620b1bcaf915b25bdebffcdcb29b7c786e554adfda71059172a2fa4075"
+  },
+  {
+   "id": "best-tlimits",
+   "source": "Bjorken:2009mm, J. D. Bjorken, R. Essig, P. Schuster, N. Toro, Phys. Rev. D 80 (2009) 075018, arXiv:0906.0580v1 (TeX source, the only version, fetched 2026-11-11)",
+   "locator": "Appendix A, text before Fig. 10: t_min and t_max used for Fig. 10",
+   "quote": "and setting $t_{min}=(m_{A'}^2/2E_0)^2$, $t_{max}=m_{A'}^2$, we obtain $\\chi/Z^2$ shown in Figure \\ref{fig:chiLOG}.",
+   "file": "../../sources/arxiv/0906.0580/NewFixedTargetExp.tex",
+   "sha256": "46439b620b1bcaf915b25bdebffcdcb29b7c786e554adfda71059172a2fa4075"
+  },
+  {
+   "id": "best-elastic-dominates",
+   "source": "Bjorken:2009mm, J. D. Bjorken, R. Essig, P. Schuster, N. Toro, Phys. Rev. D 80 (2009) 075018, arXiv:0906.0580v1 (TeX source, the only version, fetched 2026-11-11)",
+   "locator": "Appendix A, text before the G_{2,el} equation",
+   "quote": "For most energies in question, $G_2(t)$ is dominated by an elastic component",
+   "file": "../../sources/arxiv/0906.0580/NewFixedTargetExp.tex",
+   "sha256": "46439b620b1bcaf915b25bdebffcdcb29b7c786e554adfda71059172a2fa4075"
+  },
+  {
+   "id": "best-heavy",
+   "source": "Bjorken:2009mm, J. D. Bjorken, R. Essig, P. Schuster, N. Toro, Phys. Rev. D 80 (2009) 075018, arXiv:0906.0580v1 (TeX source, the only version, fetched 2026-11-11)",
+   "locator": "Appendix A, text before the G_{2,in} equation",
+   "quote": "However, for heavy $A'$, the elastic contribution is suppressed and is comparable to an inelastic term,",
+   "file": "../../sources/arxiv/0906.0580/NewFixedTargetExp.tex",
+   "sha256": "46439b620b1bcaf915b25bdebffcdcb29b7c786e554adfda71059172a2fa4075"
+  },
+  {
+   "id": "best-validity",
+   "source": "Bjorken:2009mm, J. D. Bjorken, R. Essig, P. Schuster, N. Toro, Phys. Rev. D 80 (2009) 075018, arXiv:0906.0580v1 (TeX source, the only version, fetched 2026-11-11)",
+   "locator": "Appendix A, text after the G_{2,in} equation",
+   "quote": "This expression is valid when $t/4m_p^2$ is small, which is the case for $m_{A'}$ in the range of interest in this paper.",
+   "file": "../../sources/arxiv/0906.0580/NewFixedTargetExp.tex",
+   "sha256": "46439b620b1bcaf915b25bdebffcdcb29b7c786e554adfda71059172a2fa4075"
+  },
+  {
+   "id": "best-uncertain",
+   "source": "Bjorken:2009mm, J. D. Bjorken, R. Essig, P. Schuster, N. Toro, Phys. Rev. D 80 (2009) 075018, arXiv:0906.0580v1 (TeX source, the only version, fetched 2026-11-11)",
+   "locator": "Appendix A, text before Fig. 10",
+   "quote": "At high masses, these simple parameterizations of the form factors are uncertain at the order-of-magnitude level.",
+   "file": "../../sources/arxiv/0906.0580/NewFixedTargetExp.tex",
+   "sha256": "46439b620b1bcaf915b25bdebffcdcb29b7c786e554adfda71059172a2fa4075"
+  },
+  {
+   "id": "best-fig10",
+   "source": "Bjorken:2009mm, J. D. Bjorken, R. Essig, P. Schuster, N. Toro, Phys. Rev. D 80 (2009) 075018, arXiv:0906.0580v1 (TeX source, the only version, fetched 2026-11-11)",
+   "locator": "Fig. 10 (label fig:chiLOG, file figures/FFPlot.pdf) and its caption. Read by digitising the vector paths of FFPlot.pdf (../../sources/arxiv/0906.0580/figures/FFPlot.pdf, read with ../../sources/derived/nuclear-g2-tsai/digitise_ffplot.py into ../../sources/derived/nuclear-g2-tsai/ffplot_digitised.json): log-log axis calibration from the 15 labelled ticks, largest calibration residual 2.7e-4 in log10 (0.06%). W is taken as Z = 74, A = 184 and Al as Z = 13, A = 27 (the caption gives the element only).",
+   "quote": "The factor ${\\cal L} og = \\chi/Z^2$ appearing in equations \\eqref{eq:dSigmadxdcos} and \\eqref{dSigmadX} in Section \\ref{sec:production}. Solid lines from left to right correspond to beams of energy 200 MeV, 1 GeV, and 6 GeV, respectively, incident on a Tungsten target. The dashed line corresponds to a 6 GeV beam incident on an Aluminum target.",
+   "file": "../../sources/arxiv/0906.0580/NewFixedTargetExp.tex",
+   "sha256": "46439b620b1bcaf915b25bdebffcdcb29b7c786e554adfda71059172a2fa4075"
+  },
+  {
+   "id": "pdg-me",
+   "source": "ParticleDataGroup:2026mpi, PDG API https://pdgapi.lbl.gov/summaries/S003M (edition 2026, fetched 2026-11-11), CC BY 4.0",
+   "locator": "PDG API summary S003M (e MASS), edition 2026, value in MeV",
+   "quote": "\"value\": 0.51099895069,",
+   "file": "../../sources/pdg/S003M.json",
+   "sha256": "e67bea867436d20800a070256f474bd8eca03bba0b18135e11cc6cb0ead79e44"
+  },
+  {
+   "id": "pdg-mp",
+   "source": "ParticleDataGroup:2026mpi, PDG API https://pdgapi.lbl.gov/summaries/S016M (edition 2026, fetched 2026-11-11), CC BY 4.0",
+   "locator": "PDG API summary S016M (p MASS), edition 2026, value in MeV",
+   "quote": "\"value\": 938.27208943,",
+   "file": "../../sources/pdg/S016M.json",
+   "sha256": "c398634b8ab9dd09a77f953b5523d6c80b4daee145aa8944a63da00bada47844"
+  }
+ ],
+ "notes": "BEST: these simple parametrisations are uncertain at the order-of-magnitude level at high mass, and G2_in is valid only for t/4m_p^2 small. G1 is neglected (BEST: negligible). The Z and A dependence enters only through a = 111 Z^(-1/3)/m_e, a' = 773 Z^(-2/3)/m_e, d = 0.164 GeV^2 A^(-2/3) and the overall Z^2 (elastic) and Z (inelastic). The rational form of this record evaluates only the common screening factor; G2 and chi are in tools/hadrons/nuclear.py. The printed G_{2,in} equation and BEST's Fig. 10 disagree on the power of the inelastic nuclear factor (see inelastic_nuclear_power). Fig. 10 is the tenth figure environment of the arXiv source (label fig:chiLOG); the numbering was not checked against the journal. The exact treatment of Liu-Miller 2017 (Liu:2017htz) is the recommended cross-check and is not implemented."
+}

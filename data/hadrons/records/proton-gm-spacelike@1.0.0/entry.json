@@ -1,0 +1,242 @@
+{
+ "format": "heptapod-hadronic/1",
+ "id": "proton-gm-spacelike",
+ "version": "1.0.0",
+ "kind": "elastic_ff",
+ "process": "p -> p gamma* (spacelike), Sachs magnetic form factor G_M^p(q2) (G_M^p(0) = mu_p), q2 = -Q2 <= 0",
+ "variable": {
+  "name": "q2",
+  "unit": "GeV^2",
+  "min": -30.0,
+  "max": 0.0,
+  "outside": "refuse"
+ },
+ "parametrisation": {
+  "form": "z_expansion",
+  "t_cut": 0.0779191396,
+  "t0": -0.7
+ },
+ "parameters": {
+  "a_0": {
+   "value": 0.7377100600918454,
+   "cite": [
+    "ye-coefs-gmp",
+    "ye-normalisation",
+    "ye-gm-divided"
+   ],
+   "rationale": "mu_p x a_0 with mu_p = 2.79284356 and a_0 = 0.264142994136 (G_M^p/mu_p coefficient in GetFF.py)"
+  },
+  "a_1": {
+   "value": -3.0590186493914158,
+   "cite": [
+    "ye-coefs-gmp",
+    "ye-normalisation",
+    "ye-gm-divided"
+   ],
+   "rationale": "mu_p x a_1 with mu_p = 2.79284356 and a_1 = -1.09530612212 (G_M^p/mu_p coefficient in GetFF.py)"
+  },
+  "a_2": {
+   "value": 3.403230081957919,
+   "cite": [
+    "ye-coefs-gmp",
+    "ye-normalisation",
+    "ye-gm-divided"
+   ],
+   "rationale": "mu_p x a_2 with mu_p = 2.79284356 and a_2 = 1.21855378178 (G_M^p/mu_p coefficient in GetFF.py)"
+  },
+  "a_3": {
+   "value": 1.846450798255792,
+   "cite": [
+    "ye-coefs-gmp",
+    "ye-normalisation",
+    "ye-gm-divided"
+   ],
+   "rationale": "mu_p x a_3 with mu_p = 2.79284356 and a_3 = 0.661136493537 (G_M^p/mu_p coefficient in GetFF.py)"
+  },
+  "a_4": {
+   "value": -3.9258413331977584,
+   "cite": [
+    "ye-coefs-gmp",
+    "ye-normalisation",
+    "ye-gm-divided"
+   ],
+   "rationale": "mu_p x a_4 with mu_p = 2.79284356 and a_4 = -1.40567892503 (G_M^p/mu_p coefficient in GetFF.py)"
+  },
+  "a_5": {
+   "value": -3.7882645016912617,
+   "cite": [
+    "ye-coefs-gmp",
+    "ye-normalisation",
+    "ye-gm-divided"
+   ],
+   "rationale": "mu_p x a_5 with mu_p = 2.79284356 and a_5 = -1.35641843888 (G_M^p/mu_p coefficient in GetFF.py)"
+  },
+  "a_6": {
+   "value": 4.041326057623559,
+   "cite": [
+    "ye-coefs-gmp",
+    "ye-normalisation",
+    "ye-gm-divided"
+   ],
+   "rationale": "mu_p x a_6 with mu_p = 2.79284356 and a_6 = 1.44702915534 (G_M^p/mu_p coefficient in GetFF.py)"
+  },
+  "a_7": {
+   "value": 11.829562944195217,
+   "cite": [
+    "ye-coefs-gmp",
+    "ye-normalisation",
+    "ye-gm-divided"
+   ],
+   "rationale": "mu_p x a_7 with mu_p = 2.79284356 and a_7 = 4.2356697359 (G_M^p/mu_p coefficient in GetFF.py)"
+  },
+  "a_8": {
+   "value": -14.89715505187211,
+   "cite": [
+    "ye-coefs-gmp",
+    "ye-normalisation",
+    "ye-gm-divided"
+   ],
+   "rationale": "mu_p x a_8 with mu_p = 2.79284356 and a_8 = -5.33404565341 (G_M^p/mu_p coefficient in GetFF.py)"
+  },
+  "a_9": {
+   "value": -8.14477112898778,
+   "cite": [
+    "ye-coefs-gmp",
+    "ye-normalisation",
+    "ye-gm-divided"
+   ],
+   "rationale": "mu_p x a_9 with mu_p = 2.79284356 and a_9 = -2.91630052096 (G_M^p/mu_p coefficient in GetFF.py)"
+  },
+  "a_10": {
+   "value": 24.31841458158712,
+   "cite": [
+    "ye-coefs-gmp",
+    "ye-normalisation",
+    "ye-gm-divided"
+   ],
+   "rationale": "mu_p x a_10 with mu_p = 2.79284356 and a_10 = 8.70740306757 (G_M^p/mu_p coefficient in GetFF.py)"
+  },
+  "a_11": {
+   "value": -15.938758039822549,
+   "cite": [
+    "ye-coefs-gmp",
+    "ye-normalisation",
+    "ye-gm-divided"
+   ],
+   "rationale": "mu_p x a_11 with mu_p = 2.79284356 and a_11 = -5.70699994375 (G_M^p/mu_p coefficient in GetFF.py)"
+  },
+  "a_12": {
+   "value": 3.5771141812598057,
+   "cite": [
+    "ye-coefs-gmp",
+    "ye-normalisation",
+    "ye-gm-divided"
+   ],
+   "rationale": "mu_p x a_12 with mu_p = 2.79284356 and a_12 = 1.28081437589 (G_M^p/mu_p coefficient in GetFF.py)"
+  }
+ },
+ "normalisation": {
+  "value": 2.79284356,
+  "cite": "ye-normalisation"
+ },
+ "alternatives": [
+  {
+   "id": "proton-gm-spacelike-borah2020@1.0.0",
+   "why": "low-Q2 fit (Q2 <= 1 GeV^2) with a free magnetic radius (r_M = 0.739(41) fm); Ye 2018 forces r_M = 0.851 fm"
+  }
+ ],
+ "validation": [
+  {
+   "quantity": "G_M^p(0) = mu_p (nuclear magnetons)",
+   "value": 2.79284356,
+   "error": 0.0,
+   "tolerance": 1e-08,
+   "tolerance_rationale": "normalisation enforced in the fit; the coefficients are given to 12 digits",
+   "cite": "ye-normalisation",
+   "test": "tools/hadrons/tests/test_bremsstrahlung.py::test_spacelike_records_reproduce_validation",
+   "kind": "consistency",
+   "note": "Forced in the fit (normalisation, or the radius the fit was constrained to), so this checks the transcription; a comparison with data the fit did not force is pending."
+  },
+  {
+   "quantity": "r_M^p = sqrt(-6 dG_M/dQ2 / G_M at 0) in fm",
+   "value": 0.851,
+   "error": 0.0,
+   "tolerance": 0.001,
+   "tolerance_rationale": "the fit is forced to the 0.851 fm central value; 0.001 fm allows for rounding",
+   "cite": [
+    "ye-radius-m",
+    "ye-radius-forced"
+   ],
+   "test": "tools/hadrons/tests/test_bremsstrahlung.py::test_spacelike_records_reproduce_validation",
+   "kind": "consistency",
+   "note": "Forced in the fit (normalisation, or the radius the fit was constrained to), so this checks the transcription; a comparison with data the fit did not force is pending."
+  }
+ ],
+ "notes": "As proton-ge-spacelike@1.0.0, for G_M^p. The source lists the coefficients of G_M^p/mu_p [ye-gm-divided]; the record's coefficients are those times mu_p = 2.79284356 [ye-normalisation], so the record evaluates to G_M^p itself. No coefficient covariance in the source (see the G_E record).",
+ "citations": [
+  {
+   "id": "ye-zexp",
+   "source": "Ye:2017gyb, arXiv:1707.09063, DOI 10.1016/j.physletb.2017.11.023",
+   "locator": "arXiv:1707.09063v2 source, Sec. 'Global fit procedure', Eq. (zexp) and text below it",
+   "quote": "where $G$ stands for $G_E^p$, $G_E^n$, $G_M^p/\\mu_p$ or $G_M^n/\\mu_n$, and $t_{\\rm cut}=4 m_\\pi^2$.",
+   "file": "../../sources/arxiv/1707.09063/paper_v2.tex",
+   "sha256": "dedea0e4ca3fc43d381ccf2cb2fd9f97a8670df050310218f2d220c342d33f09"
+  },
+  {
+   "id": "ye-t0",
+   "source": "Ye:2017gyb, arXiv:1707.09063, DOI 10.1016/j.physletb.2017.11.023",
+   "locator": "arXiv:1707.09063v2 source, Sec. 'Global fit procedure'",
+   "quote": "We choose a fixed value of $t_0=-0.7$~GeV$^2$ for all four",
+   "file": "../../sources/arxiv/1707.09063/paper_v2.tex",
+   "sha256": "dedea0e4ca3fc43d381ccf2cb2fd9f97a8670df050310218f2d220c342d33f09"
+  },
+  {
+   "id": "ye-tcut-value",
+   "source": "Ye:2017gyb, arXiv:1707.09063, DOI 10.1016/j.physletb.2017.11.023",
+   "locator": "PLB 777 (2018) 8, Supplemental Material, GetFF.py (z-expansion evaluation)",
+   "quote": "tcut = 0.0779191396",
+   "file": "../../sources/journal/PLB777-8-supplement/GetFF.py",
+   "sha256": "84819f6971ea1a0369473110499000bdb2d9c4265075730ee927b402f42e5bce"
+  },
+  {
+   "id": "ye-normalisation",
+   "source": "Ye:2017gyb, arXiv:1707.09063, DOI 10.1016/j.physletb.2017.11.023",
+   "locator": "PLB 777 (2018) 8, Supplemental Material, GetFF.py header comment",
+   "quote": "GEp(0) = 1, GMp(0) = 2.79284356",
+   "file": "../../sources/journal/PLB777-8-supplement/GetFF.py",
+   "sha256": "84819f6971ea1a0369473110499000bdb2d9c4265075730ee927b402f42e5bce"
+  },
+  {
+   "id": "ye-coefs-gmp",
+   "source": "Ye:2017gyb, arXiv:1707.09063, DOI 10.1016/j.physletb.2017.11.023",
+   "locator": "PLB 777 (2018) 8, Supplemental Material, GetFF.py, array GN_Coef_Fit[1] (GMp), a_0..a_12 of G_M^p/mu_p",
+   "quote": "GN_Coef_Fit[1] = np.array([0.264142994136, -1.09530612212, 1.21855378178, 0.661136493537, -1.40567892503, -1.35641843888, 1.44702915534, 4.2356697359, -5.33404565341, -2.91630052096, 8.70740306757, -5.70699994375, 1.28081437589]) #GMp",
+   "file": "../../sources/journal/PLB777-8-supplement/GetFF.py",
+   "sha256": "84819f6971ea1a0369473110499000bdb2d9c4265075730ee927b402f42e5bce"
+  },
+  {
+   "id": "ye-gm-divided",
+   "source": "Ye:2017gyb, arXiv:1707.09063, DOI 10.1016/j.physletb.2017.11.023",
+   "locator": "PLB 777 (2018) 8, Supplemental Material, GetFF.py",
+   "quote": "#Note that the GN_Coef_Fit has been divided by mu_p or mu_n for GMp and GMn",
+   "file": "../../sources/journal/PLB777-8-supplement/GetFF.py",
+   "sha256": "84819f6971ea1a0369473110499000bdb2d9c4265075730ee927b402f42e5bce"
+  },
+  {
+   "id": "ye-radius-m",
+   "source": "Ye:2017gyb, arXiv:1707.09063, DOI 10.1016/j.physletb.2017.11.023",
+   "locator": "arXiv:1707.09063v2 source, Sec. 'Global fit procedure' (radius constraint)",
+   "quote": "For the magnetic radii we take PDG consensus central values~\\cite{pdg16}, $r_M^n = 0.864$~fm and $r_M^p = 0.851$~fm.",
+   "file": "../../sources/arxiv/1707.09063/paper_v2.tex",
+   "sha256": "dedea0e4ca3fc43d381ccf2cb2fd9f97a8670df050310218f2d220c342d33f09"
+  },
+  {
+   "id": "ye-radius-forced",
+   "source": "Ye:2017gyb, arXiv:1707.09063, DOI 10.1016/j.physletb.2017.11.023",
+   "locator": "arXiv:1707.09063v2 source, Sec. 'Global fit procedure'",
+   "quote": "For $r_E^p$, $r_M^p$ and $r_M^n$, we force the fit to reproduce the consensus central value",
+   "file": "../../sources/arxiv/1707.09063/paper_v2.tex",
+   "sha256": "dedea0e4ca3fc43d381ccf2cb2fd9f97a8670df050310218f2d220c342d33f09"
+  }
+ ]
+}

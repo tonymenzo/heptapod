@@ -1,0 +1,30 @@
+{
+ "format": "heptapod-hadronic/1",
+ "id": "pdg-rho-ee",
+ "version": "1.0.0",
+ "kind": "branching_fraction",
+ "process": "rho(770)0 -> e+ e-",
+ "parametrisation": {
+  "form": "constant"
+ },
+ "parameters": {
+  "value": {
+   "value": 4.72e-05,
+   "error": 5e-07,
+   "cite": "pdg-M009.4"
+  }
+ },
+ "alternatives": [],
+ "validation": [],
+ "notes": "PDG 2026 value as quoted (value_text, rounded as the PDG quotes it); the unrounded fit value in the saved summary is 4.722912744133587e-05. The total width that converts it to a partial width is in data/hadrons/pdg_masses.json.",
+ "citations": [
+  {
+   "id": "pdg-M009.4",
+   "source": "ParticleDataGroup:2026mpi, PDG API edition 2026 (https://pdgapi.lbl.gov/summaries/M009, data release 2026-05-30, CC BY 4.0), Int. J. Mod. Phys. A 41 (2026) 2630011",
+   "locator": "pdgid M009.4, 'rho(770) --> e+ e-', OUR FIT (value_text read from the summary JSON)",
+   "quote": "\"pdgid\": \"M009.4\", \"description\": \"rho(770) --> e+ e-\", \"mode_number\": 12, \"section\": \"rho(770)0 decays\", \"pdg_values\": [ { \"value\": 4.722912744133587E-5, \"error_positive\": 4.993822627027352E-7, \"error_negative\": 4.993822627027352E-7, \"value_text\": \"(4.72+-0.05)E-5\"",
+   "file": "../../sources/pdg/M009.json",
+   "sha256": "272bdee139478ed8d01e8dc607ada414c6a2893ddb33473291ac926b7b32bec7"
+  }
+ ]
+}

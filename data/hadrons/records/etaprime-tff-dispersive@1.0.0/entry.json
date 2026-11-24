@@ -1,0 +1,63 @@
+{
+ "format": "heptapod-hadronic/1",
+ "id": "etaprime-tff-dispersive",
+ "version": "1.0.0",
+ "kind": "transition_ff",
+ "process": "eta'(958) -> gamma* gamma (singly virtual, timelike)",
+ "variable": {
+  "name": "q2",
+  "unit": "GeV^2",
+  "min": 0.0,
+  "max": 0.36,
+  "outside": "refuse",
+  "domain_rationale": "a single pole with b near 1.4-1.5 GeV^-2 diverges at q2 = 1/b (0.65-0.70 GeV^2), inside the eta' Dalitz region (m_eta'^2 = 0.917 GeV^2), so the pole is used only up to 0.36 GeV^2 (sqrt(q2) = 0.6 GeV); there this pole with the dispersive slope (b = 1.431) differs from the BESIII 2024 multipole fit by up to 11% in |F|^2 (second-reader audit)"
+ },
+ "parametrisation": {
+  "form": "slope"
+ },
+ "parameters": {
+  "b": {
+   "value": 1.431,
+   "error": 0.023,
+   "cite": [
+    "holz2022-slope",
+    "holz2022-def"
+   ]
+  }
+ },
+ "normalisation": {
+  "value": 1.0,
+  "rationale": "F(s,0)/F(0,0); rates normalised to pdg-etaprime-gammagamma@1.0.0",
+  "cite": "holz2022-def"
+ },
+ "alternatives": [
+  {
+   "id": "etaprime-tff@1.0.0",
+   "why": "BESIII 2024 multipole (Breit-Wigner) fit, whose slope 1/(Lambda^2+gamma^2) = 1.524 GeV^-2 is the measurement that dominates the PDG average; the default"
+  },
+  {
+   "id": "etaprime-tff-pdg-slope@1.0.0",
+   "why": "PDG 2026 slope as a single pole, valid only below 0.36 GeV^2"
+  }
+ ],
+ "validation": [],
+ "notes": "A single pole carrying the dispersive slope of Holz et al. 2022, not the dispersive form factor itself. Only the dispersive slope is used, as a single pole; the full dispersive TFF (with the omega and rho line shapes) is not machine-readable. arXiv v3 (comment: 'tension in epsilon_rho-omega resolved by including higher orders in e^2') gives 1.431(23) GeV^-2; the 1.455(24) in LITERATURE.md is the earlier abstract. No validation entry, for the domain reason given in etaprime-tff-pdg-slope.",
+ "citations": [
+  {
+   "id": "holz2022-slope",
+   "source": "Holz:2022hwz, arXiv:2202.05846v3 (TeX source), Eur. Phys. J. C 82 (2022) 434",
+   "locator": "Abstract (arXiv v3, which supersedes the 1.455(24) of v1/v2 quoted in LITERATURE.md)",
+   "quote": "in particular we find the slope parameter $b_{\\eta'}=1.431(23)\\GeV^{-2}$.",
+   "file": "../../sources/arxiv/2202.05846/etapipigamma_v3.tex",
+   "sha256": "8237df33d0299f19ebcfb7bad31d51f3ddd470ec167db67748e31c904e249f6c"
+  },
+  {
+   "id": "holz2022-def",
+   "source": "Holz:2022hwz, arXiv:2202.05846v3 (TeX source), Eur. Phys. J. C 82 (2022) 434",
+   "locator": "Sec. 4, Predicting eta' -> l+ l- gamma, definition of the slope",
+   "quote": "F_{\\eta' \\gamma^* \\gamma^*}(s,0) = F_{\\eta' \\gamma \\gamma} \\big(1 + b_{\\eta'} s + \\Order\\big(s^2\\big)\\big).",
+   "file": "../../sources/arxiv/2202.05846/etapipigamma_v3.tex",
+   "sha256": "8237df33d0299f19ebcfb7bad31d51f3ddd470ec167db67748e31c904e249f6c"
+  }
+ ]
+}

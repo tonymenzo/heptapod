@@ -1,0 +1,8 @@
+[
+  {"label": "phi W+ W- : i g mW sth",  "particles": ["W__minus__", "W__plus__", "phl"], "expected": "2j*MW**2/vev*sth"},
+  {"label": "h W+ W- : i g mW cth",    "particles": ["W__minus__", "W__plus__", "H"],   "expected": "2j*MW**2/vev*cth"},
+  {"label": "phi Z Z : 2i mZ^2/v sth", "particles": ["Z", "Z", "phl"],                  "expected": "2j*MZ**2/vev*sth"},
+  {"label": "phi b b : -i mb/v sth",   "particles": ["b__tilde__", "b", "phl"],          "expected": "-1j*ymb/vev*sth"},
+  {"label": "phi a a : -i mu_phiaa",   "particles": ["axl", "axl", "phl"],               "expected": "-1j*(muSa*cth + lamHa*vev*sth)"},
+  {"label": "h a a : -i mu_haa",       "particles": ["axl", "axl", "H"],                 "expected": "-1j*(-muSa*sth + lamHa*vev*cth)"}
+]

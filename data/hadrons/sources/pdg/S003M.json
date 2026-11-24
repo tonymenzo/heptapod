@@ -1,0 +1,20 @@
+{
+  "status_code": 200,
+  "status_message": "OK",
+  "request_timestamp": "2026-11-11 11:38:43 PST",
+  "request_url": "https://pdgapi.lbl.gov/summaries/S003M",
+  "edition": "2026",
+  "about": "For further information see https://pdg.lbl.gov/api",
+  "pdgid": "S003M",
+  "description": "e MASS",
+  "pdg_values": [
+    {
+      "value": 0.51099895069,
+      "error_positive": 1.6E-10,
+      "error_negative": 1.6E-10,
+      "value_text": "0.51099895069+-0.00000000016",
+      "unit": "MeV",
+      "type": "OUR AVERAGE"
+    }
+  ]
+}

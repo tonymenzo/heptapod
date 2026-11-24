@@ -1,0 +1,1138 @@
+{
+ "experiment": "belle2-run1@0.1.3",
+ "description": "Standard Model backgrounds for the low-multiplicity final states at this experiment, generated once as full events with Pythia 8 at its beams (initial-state radiation, showers, hadronization, decays), normalised to the Belle II cross sections, and reused by every theory screened against it. The electrons, muons and photons from hadron decays are kept, as the experiment records them. Each final state lists the processes that make it and the events expected after the description's thresholds, efficiencies and triggers.",
+ "generation": {
+  "generate.py": {
+   "uri": "generation/generate.py",
+   "sha256": "a95653bb3a7189dedb454941ff9929b21e1a18381a4f125a2a949b83149db540"
+  },
+  "histograms.py": {
+   "uri": "generation/histograms.py",
+   "sha256": "c92771c479e56f70ce200b14aaab6be7b64a9c84bd0ebf64195f92178edfd1dc"
+  },
+  "validate.py": {
+   "uri": "generation/validate.py",
+   "sha256": "9d568ef9d292ef7a57759974918b85947a69087c173294ec6603b6631013defb"
+  },
+  "build_library.py": {
+   "uri": "generation/build_library.py",
+   "sha256": "4710a7e680d0610d7936262a39a46157c6e9c5a32d6755decb30bb769c1c35bc"
+  }
+ },
+ "final_states": {
+  "2mu": {
+   "label": "two muons and no other track",
+   "requires": {
+    "mu": 2
+   },
+   "cuts": {
+    "at_most": {
+     "track": 2
+    }
+   },
+   "selection": "at least the final state's objects and at most its bounded counts, at the description's thresholds after its prompt response, and a prompt-region trigger",
+   "samples": [
+    {
+     "id": "ee-mumu",
+     "events": 192110169.36043438,
+     "selected_mc": 506970
+    },
+    {
+     "id": "ee-tautau",
+     "events": 3723224.515149169,
+     "selected_mc": 12311
+    },
+    {
+     "id": "ee-gg",
+     "events": 363762.8805226123,
+     "selected_mc": 202
+    },
+    {
+     "id": "ups4s-bb",
+     "events": 115492.05900000014,
+     "selected_mc": 156
+    },
+    {
+     "id": "ee-cc",
+     "events": 34505.64,
+     "selected_mc": 39
+    },
+    {
+     "id": "ee-uds",
+     "events": 3349.824,
+     "selected_mc": 2
+    },
+    {
+     "id": "ee-bhabha",
+     "events": 0.0,
+     "selected_mc": 0
+    }
+   ],
+   "events": 196350504.27910617,
+   "quoted": [
+    "two-photon"
+   ],
+   "histograms": {
+    "data": {
+     "uri": "histograms/2mu.json",
+     "sha256": "d6bbb2649a06c2d7a33c3d89e1713e91e9d6aee389f7a258c70a9e053eadf924"
+    },
+    "figure": {
+     "uri": "histograms/2mu.png",
+     "sha256": "8ec6047024b91df32b29f2ba69125dd236d050474b91a25f31f0768b5ef8ab31"
+    }
+   },
+   "observables": {
+    "m_mumu": "$m_{\\mu\\mu}$ [GeV]",
+    "p_mu1": "leading muon momentum [GeV]",
+    "m_miss": "recoil mass $M_{\\mathrm{miss}}$ [GeV] (signed $\\sqrt{|M^2|}$)",
+    "n_gamma": "photon multiplicity"
+   },
+   "validated": true
+  },
+  "4mu": {
+   "label": "four muons and no other track",
+   "requires": {
+    "mu": 4
+   },
+   "cuts": {
+    "at_most": {
+     "track": 4
+    }
+   },
+   "selection": "at least the final state's objects and at most its bounded counts, at the description's thresholds after its prompt response, and a prompt-region trigger",
+   "samples": [
+    {
+     "id": "ee-mumu",
+     "events": 6934.781,
+     "selected_mc": 17
+    },
+    {
+     "id": "ups4s-bb",
+     "events": 3135.8609999999994,
+     "selected_mc": 4
+    },
+    {
+     "id": "ee-tautau",
+     "events": 0.0,
+     "selected_mc": 0
+    },
+    {
+     "id": "ee-uds",
+     "events": 0.0,
+     "selected_mc": 0
+    },
+    {
+     "id": "ee-cc",
+     "events": 0.0,
+     "selected_mc": 0
+    },
+    {
+     "id": "ee-gg",
+     "events": 0.0,
+     "selected_mc": 0
+    },
+    {
+     "id": "ee-bhabha",
+     "events": 0.0,
+     "selected_mc": 0
+    }
+   ],
+   "events": 10070.642,
+   "quoted": [
+    "two-photon"
+   ],
+   "histograms": {
+    "data": {
+     "uri": "histograms/4mu.json",
+     "sha256": "dae3e7f63280274e31270cf0f053866d0fc3bcaad3da09f7726171ab7384922d"
+    },
+    "figure": {
+     "uri": "histograms/4mu.png",
+     "sha256": "4ba291a575542faf684f3a9b2482bf28351ee2aaa130d1b3680f52b6f5c48d14"
+    }
+   },
+   "observables": {
+    "m_4mu": "$m_{4\\mu}$ [GeV]",
+    "m_mumu_min": "smallest opposite-charge $m_{\\mu\\mu}$ [GeV]",
+    "m_miss": "recoil mass $M_{\\mathrm{miss}}$ [GeV] (signed $\\sqrt{|M^2|}$)",
+    "n_track": "track multiplicity"
+   }
+  },
+  "2mu-miss": {
+   "label": "two muons, missing momentum and no other track",
+   "requires": {
+    "mu": 2,
+    "miss": 1
+   },
+   "cuts": {
+    "at_most": {
+     "track": 2
+    }
+   },
+   "selection": "at least the final state's objects and at most its bounded counts, at the description's thresholds after its prompt response, and a prompt-region trigger",
+   "samples": [
+    {
+     "id": "ee-mumu",
+     "events": 192110169.36043438,
+     "selected_mc": 506970
+    },
+    {
+     "id": "ee-tautau",
+     "events": 3723224.515149169,
+     "selected_mc": 12311
+    },
+    {
+     "id": "ee-gg",
+     "events": 363762.8805226123,
+     "selected_mc": 202
+    },
+    {
+     "id": "ups4s-bb",
+     "events": 115492.05900000014,
+     "selected_mc": 156
+    },
+    {
+     "id": "ee-cc",
+     "events": 34505.64,
+     "selected_mc": 39
+    },
+    {
+     "id": "ee-uds",
+     "events": 3349.824,
+     "selected_mc": 2
+    },
+    {
+     "id": "ee-bhabha",
+     "events": 0.0,
+     "selected_mc": 0
+    }
+   ],
+   "events": 196350504.27910617,
+   "quoted": [
+    "two-photon"
+   ],
+   "histograms": {
+    "data": {
+     "uri": "histograms/2mu-miss.json",
+     "sha256": "ac7c02f8dde7e159511e62d15b68e2ba4505842e131c9f57dcd85753d61e3046"
+    },
+    "figure": {
+     "uri": "histograms/2mu-miss.png",
+     "sha256": "6b988433704d8d7c3a4c99e60128abdd9fe552c80e4494a0c2dabf4ebf790e5a"
+    }
+   },
+   "observables": {
+    "m_miss": "recoil mass $M_{\\mathrm{miss}}$ [GeV] (signed $\\sqrt{|M^2|}$)",
+    "m_mumu": "$m_{\\mu\\mu}$ [GeV]",
+    "p_mu1": "leading muon momentum [GeV]",
+    "n_gamma": "photon multiplicity"
+   }
+  },
+  "2e": {
+   "label": "two electrons and no other track",
+   "requires": {
+    "e": 2
+   },
+   "cuts": {
+    "at_most": {
+     "track": 2
+    }
+   },
+   "selection": "at least the final state's objects and at most its bounded counts, at the description's thresholds after its prompt response, and a prompt-region trigger",
+   "samples": [
+    {
+     "id": "ee-bhabha",
+     "events": 10706812303.36112,
+     "selected_mc": 102637
+    },
+    {
+     "id": "ee-tautau",
+     "events": 4625460.806400854,
+     "selected_mc": 14577
+    },
+    {
+     "id": "ee-gg",
+     "events": 2368602.9052766473,
+     "selected_mc": 1310
+    },
+    {
+     "id": "ups4s-bb",
+     "events": 125320.99799999992,
+     "selected_mc": 164
+    },
+    {
+     "id": "ee-cc",
+     "events": 46396.61000000002,
+     "selected_mc": 52
+    },
+    {
+     "id": "ee-uds",
+     "events": 6699.648,
+     "selected_mc": 4
+    },
+    {
+     "id": "ee-mumu",
+     "events": 398.06899999999996,
+     "selected_mc": 1
+    }
+   ],
+   "events": 10713985182.397799,
+   "quoted": [
+    "two-photon"
+   ],
+   "histograms": {
+    "data": {
+     "uri": "histograms/2e.json",
+     "sha256": "89e3781516f4a44481ed94a8b5fe8451291411d628917e434c91e63c5136c78f"
+    },
+    "figure": {
+     "uri": "histograms/2e.png",
+     "sha256": "4f150812c2b8a69e318d07c4db639e0d73bfacb7ef3d54992ef315330385e1b8"
+    }
+   },
+   "observables": {
+    "m_ee": "$m_{ee}$ [GeV]",
+    "p_e1": "leading electron momentum [GeV]",
+    "m_miss": "recoil mass $M_{\\mathrm{miss}}$ [GeV] (signed $\\sqrt{|M^2|}$)",
+    "n_gamma": "photon multiplicity"
+   }
+  },
+  "3gamma": {
+   "label": "three photons and no track",
+   "requires": {
+    "gamma": 3
+   },
+   "cuts": {
+    "at_most": {
+     "track": 0
+    }
+   },
+   "selection": "at least the final state's objects and at most its bounded counts, at the description's thresholds after its prompt response, and a prompt-region trigger",
+   "samples": [
+    {
+     "id": "ee-gg",
+     "events": 36014167.740392536,
+     "selected_mc": 19870
+    },
+    {
+     "id": "ee-uds",
+     "events": 3745103.232000099,
+     "selected_mc": 2236
+    },
+    {
+     "id": "ee-tautau",
+     "events": 2844381.460800008,
+     "selected_mc": 8833
+    },
+    {
+     "id": "ee-cc",
+     "events": 750696.9600000054,
+     "selected_mc": 824
+    },
+    {
+     "id": "ee-bhabha",
+     "events": 105385.36033732939,
+     "selected_mc": 1
+    },
+    {
+     "id": "ups4s-bb",
+     "events": 58341.6,
+     "selected_mc": 75
+    },
+    {
+     "id": "ee-mumu",
+     "events": 1609.0367999999999,
+     "selected_mc": 4
+    }
+   ],
+   "events": 43519685.39032998,
+   "quoted": [],
+   "histograms": {
+    "data": {
+     "uri": "histograms/3gamma.json",
+     "sha256": "25ee66bde0b6833fbc318e23e42e702050a4e278acac7aadbcc08ec8b345b718"
+    },
+    "figure": {
+     "uri": "histograms/3gamma.png",
+     "sha256": "f40d2c9c9ac8a9c3cb5b9d705f591afa86731620c70f5581e1f527235b1e673a"
+    }
+   },
+   "observables": {
+    "m_gg_max": "largest $m_{\\gamma\\gamma}$ [GeV]",
+    "m_3g": "$m_{3\\gamma}$ [GeV]",
+    "e_g1": "leading photon energy [GeV]",
+    "n_gamma": "photon multiplicity"
+   }
+  },
+  "gamma-miss": {
+   "label": "one photon, missing momentum and nothing else",
+   "requires": {
+    "gamma": 1,
+    "miss": 1
+   },
+   "cuts": {
+    "at_most": {
+     "gamma": 1,
+     "track": 0
+    }
+   },
+   "selection": "at least the final state's objects and at most its bounded counts, at the description's thresholds after its prompt response, and a prompt-region trigger",
+   "samples": [
+    {
+     "id": "ee-bhabha",
+     "events": 262198776.51928276,
+     "selected_mc": 2488
+    },
+    {
+     "id": "ee-gg",
+     "events": 102266098.96404803,
+     "selected_mc": 56423
+    },
+    {
+     "id": "ee-tautau",
+     "events": 628256.3376000157,
+     "selected_mc": 1951
+    },
+    {
+     "id": "ee-mumu",
+     "events": 486733.63200000825,
+     "selected_mc": 1210
+    },
+    {
+     "id": "ee-uds",
+     "events": 380205.0240000007,
+     "selected_mc": 227
+    },
+    {
+     "id": "ee-cc",
+     "events": 17309.76000000001,
+     "selected_mc": 19
+    },
+    {
+     "id": "ups4s-bb",
+     "events": 0.0,
+     "selected_mc": 0
+    }
+   ],
+   "events": 365977380.2369308,
+   "quoted": [
+    "single-photon"
+   ],
+   "background": "quoted",
+   "histograms": {
+    "data": {
+     "uri": "histograms/gamma-miss.json",
+     "sha256": "e1ba727b1855b407f3553d09825299c7864cecf854f98f25ee4c876d9fd271da"
+    },
+    "figure": {
+     "uri": "histograms/gamma-miss.png",
+     "sha256": "c4f4fc485647ec6fba598dd29a4ac4b5c12e89b5f0afa2ce5850e0d4eb8bbe05"
+    }
+   },
+   "observables": {
+    "m_miss": "recoil mass $M_{\\mathrm{miss}}$ [GeV] (signed $\\sqrt{|M^2|}$)",
+    "e_g1": "photon energy [GeV]",
+    "eta_g1": "photon $\\eta$ (lab)",
+    "n_track": "track multiplicity"
+   }
+  },
+  "2track-miss": {
+   "label": "two tracks, missing momentum and no other track",
+   "requires": {
+    "track": 2,
+    "miss": 1
+   },
+   "cuts": {
+    "at_most": {
+     "track": 2
+    }
+   },
+   "selection": "at least the final state's objects and at most its bounded counts, at the description's thresholds after its prompt response, and a prompt-region trigger",
+   "samples": [
+    {
+     "id": "ee-bhabha",
+     "events": 12861376475.941753,
+     "selected_mc": 123290
+    },
+    {
+     "id": "ee-mumu",
+     "events": 196618887.41354823,
+     "selected_mc": 518777
+    },
+    {
+     "id": "ee-tautau",
+     "events": 103412658.26864411,
+     "selected_mc": 329801
+    },
+    {
+     "id": "ee-uds",
+     "events": 54112306.67496635,
+     "selected_mc": 32745
+    },
+    {
+     "id": "ee-cc",
+     "events": 17663746.489992566,
+     "selected_mc": 19720
+    },
+    {
+     "id": "ups4s-bb",
+     "events": 5896285.701000052,
+     "selected_mc": 7797
+    },
+    {
+     "id": "ee-gg",
+     "events": 3620598.9553154153,
+     "selected_mc": 2004
+    }
+   ],
+   "events": 13242700959.44522,
+   "quoted": [
+    "two-photon"
+   ],
+   "histograms": {
+    "data": {
+     "uri": "histograms/2track-miss.json",
+     "sha256": "432a960710944d0c94e8e6b54e5f198e653d623258eea701a2eb9744e44e2631"
+    },
+    "figure": {
+     "uri": "histograms/2track-miss.png",
+     "sha256": "ad8f2ac1b6d7159191456f7a612b199c7f3b9d1ed749a2270f7ab382735d9560"
+    }
+   },
+   "observables": {
+    "m_miss": "recoil mass $M_{\\mathrm{miss}}$ [GeV] (signed $\\sqrt{|M^2|}$)",
+    "m_trk": "two-track mass [GeV] (pion masses)",
+    "p_trk1": "leading track momentum [GeV]",
+    "n_gamma": "photon multiplicity"
+   }
+  }
+ },
+ "stated": [
+  {
+   "region": "displaced-vertex",
+   "regime": "displaced",
+   "events": 0,
+   "rel_unc": 1.0,
+   "luminosity_fb": 365,
+   "cite": "idm-bkg",
+   "rationale": "No $\\mu^+\\mu^-$ events were observed in 365 fb$^{-1}$ for two displaced vertices with missing energy; the $\\pi^+\\pi^-$ (8 events) and $K^+K^-$ (1 event) channels saw a few, so the stated zero applies to lepton pairs and is optimistic for a displaced pair of charged hadrons. The selection required four tracks, electrons from one vertex and missing energy, so the count is optimistic for a single displaced pair; photon conversions would dominate a displaced $e^+e^-$ pair without that selection."
+  }
+ ],
+ "quoted": [
+  {
+   "id": "single-photon",
+   "label": "one photon and missing energy, with lost particles",
+   "final_states": [
+    "gamma-miss"
+   ],
+   "treatment": "A single photon with nothing else comes from e+e- -> gamma gamma (gamma) and radiative Bhabha events whose other particles are lost in gaps and outside the acceptance, which truth objects cannot model. It is quoted from the Belle II single-photon study: the expected background after its selection per dark-photon mass, in its signal window (the photon energy within -3 and +1.5 resolutions of the peak), scaled linearly from 20 fb-1 to this exposure. It is a simulation of the early detector, without two-photon backgrounds, so it is optimistic below about 2 GeV; its selection is tighter than the description's photon, so pair it with the study's efficiency, not the screen's, when a theory needs a limit.",
+   "observable": "dark photon mass (recoil mass) [GeV]",
+   "luminosity_fb": 365,
+   "table": {
+    "columns": [
+     "mass_gev",
+     "low_mass_selection",
+     "high_mass_selection"
+    ],
+    "rows": [
+     [
+      0.5,
+      78.475,
+      279863.75
+     ],
+     [
+      1,
+      78.475,
+      292219.0
+     ],
+     [
+      2,
+      78.475,
+      262781.75
+     ],
+     [
+      3,
+      698.975,
+      144740.75
+     ],
+     [
+      4,
+      777.45,
+      103897.25
+     ],
+     [
+      5,
+      854.1,
+      85026.75
+     ],
+     [
+      6,
+      932.575,
+      65462.75
+     ],
+     [
+      7,
+      null,
+      77580.75
+     ],
+     [
+      8,
+      null,
+      34109.25
+     ]
+    ],
+    "comment": "the low-mass selection for masses up to 6 GeV, the high-mass one above"
+   },
+   "cite": [
+    "physics-book-monophoton",
+    "physics-book-monophoton-bkg",
+    "physics-book-monophoton-2gamma",
+    "physics-book-monophoton-window"
+   ]
+  },
+  {
+   "id": "two-photon",
+   "label": "two-photon processes, e+e- -> e+e- l+l-",
+   "final_states": [
+    "2mu",
+    "2e",
+    "2mu-miss",
+    "2track-miss",
+    "4mu"
+   ],
+   "treatment": "e+e- -> e+e- e+e- (39.7 nb) and e+e- -> e+e- mu+mu- (18.9 nb) with the pair mass above 0.5 GeV are not simulated: Pythia's photon-photon collisions start at a pair mass of 5 GeV. With the beam electrons lost down the beam pipe they give two soft tracks and missing energy; they are quoted from the published search whose final state matches the theory's, when a theory needs it.",
+   "cite": [
+    "physics-book-xs"
+   ]
+  }
+ ],
+ "samples": [
+  {
+   "id": "ee-bhabha",
+   "process": "e+ e- > e+ e- (t-channel gamma*/Z), pT > 0.5 GeV",
+   "generator": "Pythia 8.317",
+   "level": "full events (initial-state radiation, showers, hadronization, decays), stored as truth objects with the non-prompt electrons, muons and photons and the charged hadrons",
+   "objects": {
+    "R": 0.4,
+    "jet_ptmin": 1000.0,
+    "jet_eta_max": 4.9,
+    "nonprompt": true,
+    "isolation_cone": 0.3,
+    "hadrons": true
+   },
+   "settings": [
+    "Next:numberCount = 0",
+    "Init:showChangedSettings = off",
+    "Init:showProcesses = off",
+    "Init:showChangedParticleData = off",
+    "Next:numberShowEvent = 0",
+    "Next:numberShowProcess = 0",
+    "Next:numberShowInfo = 0",
+    "Random:setSeed = on",
+    "Beams:idA = 11",
+    "Beams:idB = -11",
+    "Beams:frameType = 2",
+    "Beams:eA = 7.0",
+    "Beams:eB = 4.0",
+    "WeakBosonExchange:ff2ff(t:gmZ) = on",
+    "PhaseSpace:pTHatMin = 0.5",
+    "Random:seed = 17"
+   ],
+   "cross_section_pb": 256713.33634693653,
+   "cross_section_error_pb": 166.8394580582356,
+   "pythia_cross_section_pb": 256713.33634693653,
+   "reference": {
+    "nb": 300.0,
+    "cite": "physics-book-xs",
+    "window": {
+     "kind": 11,
+     "cut": "cm_10_170"
+    },
+    "comment": "BABAYAGA.NLO, e+ e- (gamma), 10-170 degrees (c.m.), E > 0.15 GeV",
+    "pythia_in_window_pb": 256066.93216601494
+   },
+   "k_factor": 1.1715686889453656,
+   "source": "300.0 nb (BABAYAGA.NLO, e+ e- (gamma), 10-170 degrees (c.m.), E > 0.15 GeV; Belle II Physics Book, Table 18) / 256.1 nb (Pythia, same window)",
+   "events": 1000000,
+   "file": {
+    "uri": "samples/ee-bhabha.objects.jsonl.gz",
+    "sha256": "c1ab1ba4d3c3a34a19f5e4ababd7f28a5aec788599762b1fc950b7bf60e942e6"
+   },
+   "reach": null,
+   "seconds": 218.1,
+   "final_states": [
+    "2mu",
+    "4mu",
+    "2mu-miss",
+    "2e",
+    "3gamma",
+    "gamma-miss",
+    "2track-miss"
+   ]
+  },
+  {
+   "id": "ee-cc",
+   "process": "e+ e- > c cbar (gamma)",
+   "generator": "Pythia 8.317",
+   "level": "full events (initial-state radiation, showers, hadronization, decays), stored as truth objects with the non-prompt electrons, muons and photons and the charged hadrons",
+   "objects": {
+    "R": 0.4,
+    "jet_ptmin": 1000.0,
+    "jet_eta_max": 4.9,
+    "nonprompt": true,
+    "isolation_cone": 0.3,
+    "hadrons": true
+   },
+   "settings": [
+    "Next:numberCount = 0",
+    "Init:showChangedSettings = off",
+    "Init:showProcesses = off",
+    "Init:showChangedParticleData = off",
+    "Next:numberShowEvent = 0",
+    "Next:numberShowProcess = 0",
+    "Next:numberShowInfo = 0",
+    "Random:setSeed = on",
+    "Beams:idA = 11",
+    "Beams:idB = -11",
+    "Beams:frameType = 2",
+    "Beams:eA = 7.0",
+    "Beams:eB = 4.0",
+    "WeakSingleBoson:ffbar2gmZ = on",
+    "23:onMode = off",
+    "23:onIfAny = 4",
+    "23:mMin = 3.8",
+    "PhaseSpace:mHatMin = 3.8",
+    "Random:seed = 14"
+   ],
+   "cross_section_pb": 1312.1730450799512,
+   "cross_section_error_pb": 1.0555752928450408,
+   "pythia_cross_section_pb": 1312.1730450799512,
+   "reference": {
+    "nb": 1.3,
+    "cite": "physics-book-xs",
+    "comment": "KKMC, c cbar (gamma)",
+    "pythia_in_window_pb": null
+   },
+   "k_factor": 0.9907229880040636,
+   "source": "1.3 nb (KKMC, c cbar (gamma); Belle II Physics Book, Table 18) / 1.312 nb (Pythia)",
+   "events": 500000,
+   "file": {
+    "uri": "samples/ee-cc.objects.jsonl.gz",
+    "sha256": "cb55d5ff90f84b664203bb884beb7d0086da1be7e4b619df77e5205865989359"
+   },
+   "reach": null,
+   "seconds": 562.0,
+   "final_states": [
+    "2mu",
+    "4mu",
+    "2mu-miss",
+    "2e",
+    "3gamma",
+    "gamma-miss",
+    "2track-miss"
+   ]
+  },
+  {
+   "id": "ee-gg",
+   "process": "e+ e- > gamma gamma, pT > 0.5 GeV",
+   "generator": "Pythia 8.317",
+   "level": "full events (initial-state radiation, showers, hadronization, decays), stored as truth objects with the non-prompt electrons, muons and photons and the charged hadrons",
+   "objects": {
+    "R": 0.4,
+    "jet_ptmin": 1000.0,
+    "jet_eta_max": 4.9,
+    "nonprompt": true,
+    "isolation_cone": 0.3,
+    "hadrons": true
+   },
+   "settings": [
+    "Next:numberCount = 0",
+    "Init:showChangedSettings = off",
+    "Init:showProcesses = off",
+    "Init:showChangedParticleData = off",
+    "Next:numberShowEvent = 0",
+    "Next:numberShowProcess = 0",
+    "Next:numberShowInfo = 0",
+    "Random:setSeed = on",
+    "Beams:idA = 11",
+    "Beams:idB = -11",
+    "Beams:frameType = 2",
+    "Beams:eA = 7.0",
+    "Beams:eB = 4.0",
+    "PromptPhoton:ffbar2gammagamma = on",
+    "PhaseSpace:pTHatMin = 0.5",
+    "Random:seed = 16"
+   ],
+   "cross_section_pb": 4804.948557838876,
+   "cross_section_error_pb": 2.5052347254190974,
+   "pythia_cross_section_pb": 4804.948557838876,
+   "reference": {
+    "nb": 4.99,
+    "cite": "physics-book-xs",
+    "window": {
+     "kind": 22,
+     "cut": "cm_10_170"
+    },
+    "comment": "BABAYAGA.NLO, gamma gamma (gamma), 10-170 degrees (c.m.), E > 0.15 GeV",
+    "pythia_in_window_pb": 4635.300239107259
+   },
+   "k_factor": 1.0765214209643204,
+   "source": "4.99 nb (BABAYAGA.NLO, gamma gamma (gamma), 10-170 degrees (c.m.), E > 0.15 GeV; Belle II Physics Book, Table 18) / 4.635 nb (Pythia, same window)",
+   "events": 1000000,
+   "file": {
+    "uri": "samples/ee-gg.objects.jsonl.gz",
+    "sha256": "8c7823eb7bb4bef5b7daf6fcc9d47c77254c7acf7d70249f42d0b4870a95067b"
+   },
+   "reach": null,
+   "seconds": 200.2,
+   "final_states": [
+    "2mu",
+    "4mu",
+    "2mu-miss",
+    "2e",
+    "3gamma",
+    "gamma-miss",
+    "2track-miss"
+   ]
+  },
+  {
+   "id": "ee-mumu",
+   "process": "e+ e- > mu+ mu- (gamma), m_mumu > 0.25 GeV",
+   "generator": "Pythia 8.317",
+   "level": "full events (initial-state radiation, showers, hadronization, decays), stored as truth objects with the non-prompt electrons, muons and photons and the charged hadrons",
+   "objects": {
+    "R": 0.4,
+    "jet_ptmin": 1000.0,
+    "jet_eta_max": 4.9,
+    "nonprompt": true,
+    "isolation_cone": 0.3,
+    "hadrons": true
+   },
+   "settings": [
+    "Next:numberCount = 0",
+    "Init:showChangedSettings = off",
+    "Init:showProcesses = off",
+    "Init:showChangedParticleData = off",
+    "Next:numberShowEvent = 0",
+    "Next:numberShowProcess = 0",
+    "Next:numberShowInfo = 0",
+    "Random:setSeed = on",
+    "Beams:idA = 11",
+    "Beams:idB = -11",
+    "Beams:frameType = 2",
+    "Beams:eA = 7.0",
+    "Beams:eB = 4.0",
+    "WeakSingleBoson:ffbar2gmZ = on",
+    "23:onMode = off",
+    "23:onIfAny = 13",
+    "23:mMin = 0.25",
+    "PhaseSpace:mHatMin = 0.25",
+    "Random:seed = 11"
+   ],
+   "cross_section_pb": 1081.9605562496342,
+   "cross_section_error_pb": 0.6206651907912423,
+   "pythia_cross_section_pb": 1081.9605562496342,
+   "reference": {
+    "nb": 1.148,
+    "cite": "physics-book-xs",
+    "comment": "KKMC, mu+ mu- (gamma)",
+    "pythia_in_window_pb": null
+   },
+   "k_factor": 1.0610368311200513,
+   "source": "1.148 nb (KKMC, mu+ mu- (gamma); Belle II Physics Book, Table 18) / 1.082 nb (Pythia)",
+   "events": 1000000,
+   "file": {
+    "uri": "samples/ee-mumu.objects.jsonl.gz",
+    "sha256": "d5268298697291107e85c9d32a52010c22114db6a7f1fe43356604b510d035f2"
+   },
+   "reach": null,
+   "seconds": 231.8,
+   "final_states": [
+    "2mu",
+    "4mu",
+    "2mu-miss",
+    "2e",
+    "3gamma",
+    "gamma-miss",
+    "2track-miss"
+   ]
+  },
+  {
+   "id": "ee-tautau",
+   "process": "e+ e- > tau+ tau- (gamma)",
+   "generator": "Pythia 8.317",
+   "level": "full events (initial-state radiation, showers, hadronization, decays), stored as truth objects with the non-prompt electrons, muons and photons and the charged hadrons",
+   "objects": {
+    "R": 0.4,
+    "jet_ptmin": 1000.0,
+    "jet_eta_max": 4.9,
+    "nonprompt": true,
+    "isolation_cone": 0.3,
+    "hadrons": true
+   },
+   "settings": [
+    "Next:numberCount = 0",
+    "Init:showChangedSettings = off",
+    "Init:showProcesses = off",
+    "Init:showChangedParticleData = off",
+    "Next:numberShowEvent = 0",
+    "Next:numberShowProcess = 0",
+    "Next:numberShowInfo = 0",
+    "Random:setSeed = on",
+    "Beams:idA = 11",
+    "Beams:idB = -11",
+    "Beams:frameType = 2",
+    "Beams:eA = 7.0",
+    "Beams:eB = 4.0",
+    "WeakSingleBoson:ffbar2gmZ = on",
+    "23:onMode = off",
+    "23:onIfAny = 15",
+    "23:mMin = 3.6",
+    "PhaseSpace:mHatMin = 3.6",
+    "Random:seed = 12"
+   ],
+   "cross_section_pb": 918.7574052000601,
+   "cross_section_error_pb": 0.4602127584008762,
+   "pythia_cross_section_pb": 918.7574052000601,
+   "reference": {
+    "nb": 0.919,
+    "cite": "physics-book-xs",
+    "comment": "KKMC, tau+ tau- (gamma)",
+    "pythia_in_window_pb": null
+   },
+   "k_factor": 1.000264046633602,
+   "source": "0.919 nb (KKMC, tau+ tau- (gamma); Belle II Physics Book, Table 18) / 0.9188 nb (Pythia)",
+   "events": 1000000,
+   "file": {
+    "uri": "samples/ee-tautau.objects.jsonl.gz",
+    "sha256": "b5acf3fd8862c1d0c282c49d2a9c1e5fd44996b7fc81fa73bb6030b5577ac782"
+   },
+   "reach": null,
+   "seconds": 5255.7,
+   "final_states": [
+    "2mu",
+    "4mu",
+    "2mu-miss",
+    "2e",
+    "3gamma",
+    "gamma-miss",
+    "2track-miss"
+   ]
+  },
+  {
+   "id": "ee-uds",
+   "process": "e+ e- > q qbar (gamma), q = u, d, s, m_qq > 2 GeV",
+   "generator": "Pythia 8.317",
+   "level": "full events (initial-state radiation, showers, hadronization, decays), stored as truth objects with the non-prompt electrons, muons and photons and the charged hadrons",
+   "objects": {
+    "R": 0.4,
+    "jet_ptmin": 1000.0,
+    "jet_eta_max": 4.9,
+    "nonprompt": true,
+    "isolation_cone": 0.3,
+    "hadrons": true
+   },
+   "settings": [
+    "Next:numberCount = 0",
+    "Init:showChangedSettings = off",
+    "Init:showProcesses = off",
+    "Init:showChangedParticleData = off",
+    "Next:numberShowEvent = 0",
+    "Next:numberShowProcess = 0",
+    "Next:numberShowInfo = 0",
+    "Random:setSeed = on",
+    "Beams:idA = 11",
+    "Beams:idB = -11",
+    "Beams:frameType = 2",
+    "Beams:eA = 7.0",
+    "Beams:eB = 4.0",
+    "WeakSingleBoson:ffbar2gmZ = on",
+    "23:onMode = off",
+    "23:onIfAny = 1 2 3",
+    "23:mMin = 2.0",
+    "PhaseSpace:mHatMin = 2.0",
+    "Random:seed = 13"
+   ],
+   "cross_section_pb": 2081.5048700250695,
+   "cross_section_error_pb": 1.616384240126644,
+   "pythia_cross_section_pb": 2081.5048700250695,
+   "reference": {
+    "nb": 2.39,
+    "cite": "physics-book-xs",
+    "comment": "KKMC, u ubar + d dbar + s sbar (gamma): 1.61 + 0.40 + 0.38 nb",
+    "pythia_in_window_pb": null
+   },
+   "k_factor": 1.1482077387458696,
+   "source": "2.39 nb (KKMC, u ubar + d dbar + s sbar (gamma): 1.61 + 0.40 + 0.38 nb; Belle II Physics Book, Table 18) / 2.082 nb (Pythia)",
+   "events": 500000,
+   "file": {
+    "uri": "samples/ee-uds.objects.jsonl.gz",
+    "sha256": "ac6a1fb3d5acc3eb9ffb6dc43ae901f1ae77298975d55846bcda6aaae3f0fcb8"
+   },
+   "reach": null,
+   "seconds": 492.4,
+   "final_states": [
+    "2mu",
+    "4mu",
+    "2mu-miss",
+    "2e",
+    "3gamma",
+    "gamma-miss",
+    "2track-miss"
+   ]
+  },
+  {
+   "id": "ups4s-bb",
+   "process": "e+ e- > Upsilon(4S) > B Bbar",
+   "generator": "Pythia 8.317",
+   "level": "full events (initial-state radiation, showers, hadronization, decays), stored as truth objects with the non-prompt electrons, muons and photons and the charged hadrons",
+   "objects": {
+    "R": 0.4,
+    "jet_ptmin": 1000.0,
+    "jet_eta_max": 4.9,
+    "nonprompt": true,
+    "isolation_cone": 0.3,
+    "hadrons": true
+   },
+   "settings": [
+    "Next:numberCount = 0",
+    "Init:showChangedSettings = off",
+    "Init:showProcesses = off",
+    "Init:showChangedParticleData = off",
+    "Next:numberShowEvent = 0",
+    "Next:numberShowProcess = 0",
+    "Next:numberShowInfo = 0",
+    "Random:setSeed = on",
+    "ProcessLevel:all = off",
+    "300553:new = Upsilon(4S) void 3 0 0 10.5794 0.0205 10.52 10.64 0.",
+    "300553:addChannel = 1 0.513 0 521 -521",
+    "300553:addChannel = 1 0.487 0 511 -511",
+    "Random:seed = 15"
+   ],
+   "cross_section_pb": 1110.0,
+   "cross_section_error_pb": null,
+   "pythia_cross_section_pb": null,
+   "reference": {
+    "nb": 1.11,
+    "cite": "physics-book-xs",
+    "comment": "Upsilon(4S)",
+    "pythia_in_window_pb": null
+   },
+   "k_factor": 1.0,
+   "source": "1.11 nb (Upsilon(4S); Belle II Physics Book, Table 18) / the reference itself",
+   "events": 500000,
+   "file": {
+    "uri": "samples/ups4s-bb.objects.jsonl.gz",
+    "sha256": "f8b677da7a3b8a21c3275180205d364354eccaac21ad638aa8c923ba78ddc6cb"
+   },
+   "reach": null,
+   "seconds": 631.3,
+   "final_states": [
+    "2mu",
+    "4mu",
+    "2mu-miss",
+    "2e",
+    "3gamma",
+    "gamma-miss",
+    "2track-miss"
+   ]
+  }
+ ],
+ "validation": {
+  "final_state": "2mu",
+  "target": "Belle II luminosity measurement, arXiv:2407.00965, Table 3: N_obs / (f_L1 f_HLT) per channel",
+  "selection": "The measurement's selection is applied to the samples' truth objects, with the description's acceptance and no other response: the two highest-momentum oppositely charged tracks, both muons (dimuon: the measurement's limit of 0.5 GeV on a muon track's calorimeter energy, which rejects electrons) or the two highest-energy photons (digamma), each with c.m. energy between 2.50 and 5.82 GeV, the higher above 3 GeV (dimuon) or 4 GeV (digamma), back to back within 5 degrees in polar and azimuthal angle (2.5 degrees in azimuth for digamma) in the c.m. frame, lab polar angles between 37.8 and 120.5 degrees, and for dimuon a pair mass above 9 GeV. The library's yield in the measured luminosity is compared with the yield the measurement's simulation predicts, N_obs / (f_L1 f_HLT) = sigma epsilon L: the trigger corrections are those of simulated to recorded events, which truth objects do not need.",
+  "rows": [
+   {
+    "channel": "dimuon",
+    "luminosity_fb": 361.97,
+    "library": 154622434.23808998,
+    "published": 105470330.98826751,
+    "ratio": 1.466027770931051,
+    "by_sample": {
+     "ee-mumu": 154620105.68508,
+     "ee-tautau": 2328.55301,
+     "ee-uds": 0.0,
+     "ee-cc": 0.0,
+     "ups4s-bb": 0.0,
+     "ee-gg": 0.0,
+     "ee-bhabha": 0.0
+    },
+    "selected_mc": {
+     "ee-mumu": 372093,
+     "ee-tautau": 7,
+     "ee-uds": 0,
+     "ee-cc": 0,
+     "ups4s-bb": 0,
+     "ee-gg": 0,
+     "ee-bhabha": 0
+    },
+    "measurement": {
+     "n_obs": 123440000.0,
+     "f_l1": 1.1719,
+     "f_hlt": 0.9987,
+     "luminosity_fb": 361.97,
+     "sigma_nb": 1.1472,
+     "epsilon": 0.254
+    }
+   },
+   {
+    "channel": "digamma",
+    "luminosity_fb": 366.57,
+    "library": 398681082.1022335,
+    "published": 308864147.84334135,
+    "ratio": 1.2907975395851,
+    "by_sample": {
+     "ee-mumu": 841.64472,
+     "ee-tautau": 2695.02264,
+     "ee-uds": 24530.8644,
+     "ee-cc": 953.082,
+     "ups4s-bb": 0.0,
+     "ee-gg": 398652061.48847353,
+     "ee-bhabha": 0.0
+    },
+    "selected_mc": {
+     "ee-mumu": 2,
+     "ee-tautau": 8,
+     "ee-uds": 14,
+     "ee-cc": 1,
+     "ups4s-bb": 0,
+     "ee-gg": 210245,
+     "ee-bhabha": 0
+    },
+    "measurement": {
+     "n_obs": 312280000.0,
+     "f_l1": 1.014,
+     "f_hlt": 0.9971,
+     "luminosity_fb": 366.57,
+     "sigma_nb": 5.0686,
+     "epsilon": 0.1653
+    }
+   }
+  ],
+  "tolerance": 1.5,
+  "passed": true,
+  "cite": [
+   "lumi-yields",
+   "lumi-selection"
+  ],
+  "result": {
+   "uri": "validation.json",
+   "sha256": "76e304a4103e54418bab660869f1eadb2ce9d21cfc70d7b3be0df970440b4714"
+  },
+  "figure": {
+   "uri": "validation.png",
+   "sha256": "ce5846a4172fdcc94df61025cfcb68da404404738ef096cdb84556ef9d6c88ae"
+  }
+ },
+ "limitations": [
+  "Events are stored as truth objects with every electron, muon, photon and charged hadron; there are no jets. Missing momentum counts neutrinos, $K_L$ and neutrons as missing; detector gaps, beam backgrounds, fake photons and particle misidentification are not modelled.",
+  "Each sample is normalised to the Belle II reference cross section (KKMC, BABAYAGA.NLO); the Pythia cross sections it replaces are recorded with each sample.",
+  "Bhabha scattering is the $t$-channel only, and $\\Upsilon(4S) \\to B\\bar{B}$ is decayed by Pythia, not EvtGen, without the coherent $B^0\\bar{B}^0$ state.",
+  "Light-quark pairs below a mass of 2 GeV, and the two-photon processes, are not generated.",
+  "One photon and nothing else is served by the quoted background, not the samples: truth objects have no detector gaps and no veto wider than the photon acceptance, so the samples count every gamma gamma and Bhabha event with a particle outside 17-150 degrees, about a hundred times the background a hermetic veto leaves. Their events are shown for reference.",
+  "Two tracks with missing energy at low mass have the same lost-particle backgrounds and the two-photon processes, which are not simulated; the expected events there are not a reliable background."
+ ],
+ "luminosity_fb": 365.0
+}

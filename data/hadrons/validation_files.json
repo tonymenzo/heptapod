@@ -1,0 +1,29 @@
+{
+ "description": "Figures from cited papers that the hadron tests digitise or compare against. They are not in the repository; scripts/citations.py fetch downloads them.",
+ "files": [
+  {
+   "file": "data/hadrons/sources/arxiv/0906.0580/figures/FFPlot.pdf",
+   "arxiv": "0906.0580",
+   "sha256": "5b82ce8b63b3b04a9db6bd4e7b61dbb7786943eabd178a75926abb5502f9faa7",
+   "used_by": "tools/hadrons/tests"
+  },
+  {
+   "file": "data/hadrons/sources/arxiv/1609.01770/brem_form.pdf",
+   "arxiv": "1609.01770",
+   "sha256": "001e1b907637617b61680ce7ed2016ae5411c0141cedd84117197f3799318f45",
+   "used_by": "tools/hadrons/tests"
+  },
+  {
+   "file": "data/hadrons/sources/arxiv/2108.05900/Brem_Prob_Vector_Elastic_120GeV_0.5GeV_5mrad.pdf",
+   "arxiv": "2108.05900",
+   "sha256": "4cbf509fd15111d3ae55c2338570af60c5981f9b9c18a19b6251990c80123045",
+   "used_by": "tools/hadrons/tests"
+  },
+  {
+   "file": "data/hadrons/sources/arxiv/2108.05900/DarkVector_CrossSection_Comparison_120GeV_50mrad.pdf",
+   "arxiv": "2108.05900",
+   "sha256": "490b8c49ddad5b383bc20b6daa94c8f753a297b54e0f3dff33b62600ba18e668",
+   "used_by": "tools/hadrons/tests"
+  }
+ ]
+}

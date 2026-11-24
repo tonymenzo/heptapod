@@ -1,0 +1,31 @@
+{
+ "format": "heptapod-hadronic/2",
+ "id": "g-fermi",
+ "version": "1.0.0",
+ "kind": "sm_input",
+ "process": "G_F/(hbar c)^3",
+ "unit": "GeV^-2",
+ "parametrisation": {
+  "form": "constant"
+ },
+ "parameters": {
+  "value": {
+   "value": 1.1663785e-05,
+   "error": 6e-12,
+   "cite": "value"
+  }
+ },
+ "alternatives": [],
+ "validation": [],
+ "citations": [
+  {
+   "id": "value",
+   "source": "ParticleDataGroup:2026mpi, Review of Particle Physics 2026, Sec. 1, Physical Constants (https://pdg.lbl.gov/2026/reviews/rpp2026-rev-phys-constants.pdf, CC BY 4.0), Int. J. Mod. Phys. A 41 (2026) 2630011; quoted from the text extracted by pdftotext 25.12.0 -layout",
+   "locator": "Table 1.1 (Physical constants)",
+   "quote": "Fermi coupling constant‡‡ GF /(~c)3 1.166 378 5(6) ×10−5 GeV−2",
+   "file": "../../sources/pdg/rpp2026-rev-phys-constants.txt",
+   "sha256": "bda65112bd324dda90427d2b4f6bcaf9d6e21761e3dca2cc40ecb009ec69320a"
+  }
+ ],
+ "notes": "PDG 2026 Physical Constants. Unit GeV^-2."
+}

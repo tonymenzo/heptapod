@@ -1,0 +1,109 @@
+{
+ "target": "CMS-EXO-19-019, HEPData ins1849964 v2, dimuon background estimates by mass range",
+ "selection": "two opposite-sign muons, pT > 53 GeV, |eta| < 2.4, single-muon-50 trigger, entry prompt response",
+ "luminosity_fb": 140.0,
+ "rows": [
+  {
+   "mass_gev": [
+    120.0,
+    400.0
+   ],
+   "observed": 977714.0,
+   "DY": {
+    "library": 808444.6812023328,
+    "published": 836000.0,
+    "ratio": 0.9670390923472881
+   },
+   "ttbar + other": {
+    "library": 171684.4776900526,
+    "published": 210000.0,
+    "ratio": 0.8175451318573933
+   }
+  },
+  {
+   "mass_gev": [
+    400.0,
+    600.0
+   ],
+   "observed": 24041.0,
+   "DY": {
+    "library": 17140.940645447175,
+    "published": 16700.0,
+    "ratio": 1.0264036314639027
+   },
+   "ttbar + other": {
+    "library": 6489.871343800782,
+    "published": 9120.0,
+    "ratio": 0.7116086999781559
+   }
+  },
+  {
+   "mass_gev": [
+    600.0,
+    900.0
+   ],
+   "observed": 5501.0,
+   "DY": {
+    "library": 4309.016804512976,
+    "published": 4170.0,
+    "ratio": 1.0333373631925602
+   },
+   "ttbar + other": {
+    "library": 1290.489545329847,
+    "published": 1370.0,
+    "ratio": 0.941963171773611
+   }
+  },
+  {
+   "mass_gev": [
+    900.0,
+    1300.0
+   ],
+   "observed": 996.0,
+   "DY": {
+    "library": 940.4332480575121,
+    "published": 863.0,
+    "ratio": 1.089725664029562
+   },
+   "ttbar + other": {
+    "library": 120.90816134382726,
+    "published": 169.0,
+    "ratio": 0.7154329073599246
+   }
+  },
+  {
+   "mass_gev": [
+    1300.0,
+    1800.0
+   ],
+   "observed": 183.0,
+   "DY": {
+    "library": 166.74181370626832,
+    "published": 169.0,
+    "ratio": 0.9866379509246646
+   },
+   "ttbar + other": {
+    "library": 12.112735062957189,
+    "published": 19.9,
+    "ratio": 0.6086801539174467
+   }
+  },
+  {
+   "mass_gev": [
+    1800.0,
+    13000.0
+   ],
+   "observed": 42.0,
+   "DY": {
+    "library": 43.21370252540869,
+    "published": 38.7,
+    "ratio": 1.1166331401914389
+   },
+   "ttbar + other": {
+    "library": 2.150946525730962,
+    "published": 3.3,
+    "ratio": 0.651801977494231
+   }
+  }
+ ]
+}

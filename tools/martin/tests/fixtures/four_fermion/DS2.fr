@@ -1,0 +1,15 @@
+(* Delta S = 2 operator on the SM:  Q = (sbar_i gamma^mu PL d_i)(sbar_j gamma_mu PL d_j)  *)
+M$ModelName = "DS2";
+M$InteractionOrderHierarchy = { {NP, 2} };
+M$Parameters = {
+  C3 == {
+    ParameterType -> External, BlockName -> FOURFERMION, OrderBlock -> 3,
+    ComplexParameter -> False, InteractionOrder -> {NP, 1}, Value -> 1.0,
+    Description -> "Coefficient of the Delta S = 2 operator"
+  }
+};
+LDS2NonHC := Block[{s1,s2,s3,s4,s5,s6,mu,i,j},
+  C3 * anti[dq][s1,2,i] Ga[mu,s1,s2] ProjM[s2,s3] dq[s3,1,i] *
+       anti[dq][s4,2,j] Ga[mu,s4,s5] ProjM[s5,s6] dq[s6,1,j]
+];
+LDS2 := LDS2NonHC + HC[LDS2NonHC];

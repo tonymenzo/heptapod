@@ -1,0 +1,21 @@
+{
+  "status_code": 200,
+  "status_message": "OK",
+  "request_timestamp": "2026-11-11 11:41:43 PST",
+  "request_url": "https://pdgapi.lbl.gov/summaries/S016M",
+  "edition": "2026",
+  "about": "For further information see https://pdg.lbl.gov/api",
+  "pdgid": "S016M",
+  "description": "p MASS (MeV)",
+  "pdg_values": [
+    {
+      "value": 938.27208943,
+      "error_positive": 2.9E-7,
+      "error_negative": 2.9E-7,
+      "value_text": "938.27208943+-0.00000029",
+      "unit": "MeV",
+      "comment": "2022 CODATA",
+      "type": "OUR EVALUATION"
+    }
+  ]
+}

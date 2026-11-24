@@ -1,0 +1,67 @@
+(* toy_model.fr -- a standalone FeynRules model for the oneloop pipeline:
+   QED only, with its own photon, so WriteFeynArtsModel takes load_sm=false.
+   Copy it, rename the fields and parameters, and keep the structure.
+   Pinned by tools/oneloop/tests/test_oneloop.py::test_toy_model_template;
+   skills/martin/references/toy_model.fr is the same file (a test checks).
+
+   Fields: a neutral real scalar X; a Dirac fermion Lv, charge -1, uncoloured;
+   a light Dirac fermion lf, charge -1; a complex scalar Sq, charge 2/3, a
+   colour triplet with no gluon (the colour index only counts N_c).
+     L = -yE X Lvbar Lv - I yP X Lvbar g5 Lv - kap X Sq^dag Sq
+         + X Lvbar (cL P_L + cR P_R) lf + h.c.     (an off-diagonal chiral Yukawa) *)
+
+M$ModelName = "ToyModel";
+
+M$Information = { Authors -> {"HEPTAPOD authors"}, Version -> "1.0", Date -> "2026-10-09" };
+
+(* The U(1): its coupling ee and its gauge boson A, declared below. *)
+M$GaugeGroups = {
+  U1QED == { Abelian -> True, CouplingConstant -> ee, GaugeBoson -> A, Charge -> Q }
+};
+
+(* An index that only counts colours. *)
+IndexRange[Index[Colour]] = NoUnfold[Range[3]];
+IndexStyle[Colour, c];
+
+(* Couplings. Masses are declared with their particles, Mass -> {name, value}. *)
+M$Parameters = {
+  ee  == { ParameterType -> External, Value -> 0.30282212, InteractionOrder -> {QED, 1}, TeX -> e },
+  yE  == { ParameterType -> External, Value -> 0.5, InteractionOrder -> {NP, 1} },
+  yP  == { ParameterType -> External, Value -> 0.2, InteractionOrder -> {NP, 1} },
+  kap == { ParameterType -> External, Value -> 100., InteractionOrder -> {NP, 1} },
+  cL  == { ParameterType -> External, Value -> 0.3, InteractionOrder -> {NP, 1} },
+  cR  == { ParameterType -> External, Value -> 0.2, InteractionOrder -> {NP, 1} }
+};
+
+(* Keys are the field type and a number: V[n] vectors, S[n] scalars, F[n]
+   fermions. Never `X == {...}`; never a class named S, F, V, U or T. *)
+M$ClassesDescription = {
+  V[1] == { ClassName -> A, SelfConjugate -> True, Mass -> 0, Width -> 0,
+            ParticleName -> "a", PDG -> 22, FullName -> "Photon" },
+  S[1] == { ClassName -> X, SelfConjugate -> True, Mass -> {MX, 300.}, Width -> 0,
+            ParticleName -> "X0", PDG -> 9000011, FullName -> "X" },
+  S[2] == { ClassName -> Sq, SelfConjugate -> False, Indices -> {Index[Colour]},
+            Mass -> {MSq, 400.}, Width -> 0, QuantumNumbers -> {Q -> 2/3},
+            ParticleName -> "sq", AntiParticleName -> "sq~", PDG -> 9000012, FullName -> "Sq" },
+  F[1] == { ClassName -> Lv, SelfConjugate -> False, Mass -> {MLv, 200.}, Width -> 0,
+            QuantumNumbers -> {Q -> -1}, ParticleName -> "Lv-", AntiParticleName -> "Lv+",
+            PDG -> 9000013, FullName -> "Lv" },
+  F[2] == { ClassName -> lf, SelfConjugate -> False, Mass -> {Mlf, 0.25}, Width -> 0,
+            QuantumNumbers -> {Q -> -1}, ParticleName -> "lf-", AntiParticleName -> "lf+",
+            PDG -> 9000014, FullName -> "lf" }
+};
+
+(* Kinetic terms with covariant derivatives DC give the photon vertices;
+   Lvbar, Sqbar are FeynRules' automatic conjugates; Ga[mu], Ga[5] Dirac
+   matrices; ProjP, ProjM chiral projectors. := delays evaluation.
+   A scalar's own indices are written out and summed, Sqbar[cc] Sq[cc]:
+   FeynRules contracts a fermion's indices inside Lvbar.Lv itself, but
+   Sqbar Sq without them leaves the colour untied (N_c^vertices). *)
+LGauge   := -1/4 FS[A, mu, nu] FS[A, mu, nu];
+LFermion := I Lvbar.Ga[mu].DC[Lv, mu] - MLv Lvbar.Lv + I lfbar.Ga[mu].DC[lf, mu] - Mlf lfbar.lf;
+LScalar  := DC[Sqbar[cc], mu] DC[Sq[cc], mu] - MSq^2 Sqbar[cc] Sq[cc];
+LX       := 1/2 del[X, mu] del[X, mu] - 1/2 MX^2 X^2;
+LInt     := - yE X Lvbar.Lv - I yP X Lvbar.Ga[5].Lv - kap X Sqbar[cc] Sq[cc];
+(* an off-diagonal coupling and its hermitian conjugate, HC[...] *)
+LMix     := X Lvbar.(cL ProjM + cR ProjP).lf + HC[X Lvbar.(cL ProjM + cR ProjP).lf];
+LToy     := LGauge + LFermion + LScalar + LX + LInt + LMix;

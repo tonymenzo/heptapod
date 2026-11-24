@@ -1,0 +1,30 @@
+{
+ "format": "heptapod-hadronic/1",
+ "id": "pdg-eta-gammaee",
+ "version": "1.0.0",
+ "kind": "branching_fraction",
+ "process": "eta -> gamma e+ e-",
+ "parametrisation": {
+  "form": "constant"
+ },
+ "parameters": {
+  "value": {
+   "value": 0.00696,
+   "error": 0.00018,
+   "cite": "pdg-S014.8"
+  }
+ },
+ "alternatives": [],
+ "validation": [],
+ "notes": "PDG 2026 value as quoted (value_text, rounded as the PDG quotes it); the unrounded fit value in the saved summary is 0.006956910286367119. The total width that converts it to a partial width is in data/hadrons/pdg_masses.json.",
+ "citations": [
+  {
+   "id": "pdg-S014.8",
+   "source": "ParticleDataGroup:2026mpi, PDG API edition 2026 (https://pdgapi.lbl.gov/summaries/S014, data release 2026-05-30, CC BY 4.0), Int. J. Mod. Phys. A 41 (2026) 2630011",
+   "locator": "pdgid S014.8, 'eta --> e+ e- gamma', OUR FIT (value_text read from the summary JSON)",
+   "quote": "\"pdgid\": \"S014.8\", \"description\": \"eta --> e+ e- gamma\", \"mode_number\": 11, \"section\": \"Charged modes\", \"pdg_values\": [ { \"value\": 0.006956910286367119, \"error_positive\": 1.752334474686874E-4, \"error_negative\": 1.752334474686874E-4, \"value_text\": \"(6.96+-0.18)E-3\"",
+   "file": "../../sources/pdg/S014.json",
+   "sha256": "1698263775f447a233bc2fae7498866809cb6b0bf1aeb14e9c20ab15dbe2f7fc"
+  }
+ ]
+}

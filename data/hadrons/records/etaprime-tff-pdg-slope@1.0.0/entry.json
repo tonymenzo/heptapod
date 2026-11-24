@@ -1,0 +1,52 @@
+{
+ "format": "heptapod-hadronic/1",
+ "id": "etaprime-tff-pdg-slope",
+ "version": "1.0.0",
+ "kind": "transition_ff",
+ "process": "eta'(958) -> gamma* gamma (singly virtual, timelike)",
+ "variable": {
+  "name": "q2",
+  "unit": "GeV^2",
+  "min": 0.0,
+  "max": 0.36,
+  "outside": "refuse",
+  "domain_rationale": "a single pole with b near 1.5 GeV^-2 diverges at q2 = 1/b (0.65-0.70 GeV^2), inside the eta' Dalitz region (m_eta'^2 = 0.917 GeV^2), and BESIII 2024 reports that the single-pole model does not describe the eta' data; up to 0.36 GeV^2 (sqrt(q2) = 0.6 GeV) the PDG-slope pole agrees with the BESIII multipole fit to 4% in |F|^2 (computed here)"
+ },
+ "parametrisation": {
+  "form": "slope"
+ },
+ "parameters": {
+  "b": {
+   "value": 1.53,
+   "error": 0.04,
+   "cite": "pdg-M002FFL"
+  }
+ },
+ "normalisation": {
+  "value": 1.0,
+  "rationale": "single pole with the PDG slope, F(0) = 1; rates normalised to pdg-etaprime-gammagamma@1.0.0",
+  "cite": "pdg-M002FFL"
+ },
+ "alternatives": [
+  {
+   "id": "etaprime-tff@1.0.0",
+   "why": "BESIII 2024 multipole (Breit-Wigner) fit, whose slope 1/(Lambda^2+gamma^2) = 1.524 GeV^-2 is the measurement that dominates the PDG average; the default"
+  },
+  {
+   "id": "etaprime-tff-dispersive@1.0.0",
+   "why": "dispersive slope (Holz et al. 2022, arXiv v3), 1.431(23) GeV^-2, about 2 sigma below the PDG slope; single pole, valid only below 0.36 GeV^2"
+  }
+ ],
+ "validation": [],
+ "notes": "No validation entry: the measured eta' Dalitz rates integrate to m_eta'^2, beyond this record's domain. Use it for P -> gamma X with m_X below 0.6 GeV, where it differs from the default by under 4% in |F|^2.",
+ "citations": [
+  {
+   "id": "pdg-M002FFL",
+   "source": "ParticleDataGroup:2026mpi, PDG API edition 2026 (https://pdgapi.lbl.gov/summaries/M002, data release 2026-05-30, CC BY 4.0), Int. J. Mod. Phys. A 41 (2026) 2630011",
+   "locator": "pdgid M002FFL, 'eta'(958) --> gamma lepton+ lepton- TRANSITION FORM FACTOR SLOPE', OUR AVERAGE (value_text read from the summary JSON)",
+   "quote": "\"pdgid\": \"M002FFL\", \"description\": \"eta'(958) --> gamma lepton+ lepton- TRANSITION FORM FACTOR SLOPE\", \"pdg_values\": [ { \"value\": 1.525829874877073, \"error_positive\": 0.04078630426406254, \"error_negative\": 0.04078630426406254, \"value_text\": \"1.53+-0.04\"",
+   "file": "../../sources/pdg/M002.json",
+   "sha256": "3b543e6d896c9b99c29a966a48df8e152ee55f9cf7d57a5ce225326c69f929e2"
+  }
+ ]
+}

@@ -1,0 +1,1273 @@
+name: heptapod
+version: 3.14.23
+description: An open-source agentic toolkit for high-energy physics.
+author: Tony Menzo
+license: GPL-3.0
+category: hep
+python_version: '>=3.12,<3.14'
+keywords: []
+config:
+  - name: base_directory
+    description: Working directory used by tools for output, sandboxing,
+      and findings. Most heptapod tools resolve relative paths against this
+      root. Defaults to the directory the harness (Claude Code, Codex,
+      Orchestral, ...) launched `tb serve` from; pin per-project with
+      `tb config set heptapod base_directory <path> --project`.
+    type: path
+    required: true
+    default: ${CWD}
+  - name: mg5_path
+    description: Absolute path to the MG5_aMC install dir containing bin/mg5_aMC.
+      Required for the mg5 bundle.
+    type: path
+    required: false
+  - name: feynrules_path
+    description: Path to the FeynRules installation root. Required for the
+      feynrules bundle.
+    type: path
+    required: false
+  - name: wolframscript_path
+    description: Command or absolute path to wolframscript. Required for
+      the wolfram bundle, and for the eda and feynrules bundles, which drive
+      Mathematica through it.
+    type: path
+    required: false
+  - name: form_path
+    description: Path to the FORM executable (form), or the directory that
+      holds form and tform. Required for the form bundle. Homebrew installs
+      it at /opt/homebrew/bin/form; release binaries for Linux are at
+      https://github.com/form-dev/form/releases.
+    type: path
+    required: false
+  - name: martin_path
+    description: MaRTIn checkout, the directory holding martin.py
+      (https://gitlab.com/manstam/martin). Used to run MaRTIn on a model the
+      martin bundle writes; its Makefile needs GNU awk (gawk) on PATH.
+    type: path
+    required: false
+  - name: qgraf_path
+    description: The QGRAF executable MaRTIn drives
+      (http://cefema-gt.tecnico.ulisboa.pt/~paulo/qgraf.html).
+    type: path
+    required: false
+  - name: looptools_path
+    description: LoopTools install prefix (https://www.feynarts.de/looptools),
+      the directory `make install` filled, with include/clooptools.h and
+      lib/libooptools.a. Build LoopTools with FFLAGS=-fPIC. The looptools
+      bundle builds its driver (tools/oneloop/looptools_driver.c) into
+      bin/ on first use; that needs a C compiler and gfortran.
+    type: path
+    required: false
+  - name: packagex_path
+    description: The directory holding Package-X's OneLoop.m, its library of
+      analytic one-loop results. Package-X is no longer distributed;
+      FeynHelpers (https://github.com/FeynCalc/feynhelpers) ships OneLoop.m
+      in ExternalTools/OneLoopFromPackageX by the author's permission. The
+      packagex bundle also needs FeynCalc installed in Mathematica.
+    type: path
+    required: false
+  - name: delphes_path
+    description: Built Delphes install dir containing the DelphesHepMC3
+      executable and cards/. The delphes bundle is gated on this config
+      key — when serving via toolbase, set it with `tb config set
+      heptapod delphes_path <dir>` or the bundle's tools are hidden.
+      (The DELPHES_DIR env-var fallback inside the tools applies only
+      to direct in-process use; the serve-time bundle gate reads
+      resolved config, not the environment.)
+    type: path
+    required: false
+  - name: pythia_path
+    description: A Pythia 8 install prefix, the directory holding
+      bin/pythia8-config (an in-source build after `make` works too). It
+      enables the pythia_cpp bundle, whose tools compile C++ against this
+      install (PythiaCPPFromRunCardTool through heptapod's driver,
+      PythiaCPPFromProgramTool for an agent's own main program); a C++
+      compiler must be on PATH (CXX overrides). PythiaFromRunCardTool, the
+      Python-interface tool, uses the install's pythia8 extension when the
+      build was configured --with-python for the serving Python.
+    type: path
+    required: false
+  - name: sherpa_path
+    description: A Sherpa install prefix, the directory holding bin/Sherpa
+      and bin/Sherpa-config. It enables the sherpa_cpp bundle, whose tools
+      compile C++ against this install (SherpaCPPFromRunCardTool through
+      heptapod's driver, SherpaCPPFromProgramTool for an agent's own main
+      program); a C++ compiler must be on PATH (CXX overrides).
+      SherpaFromRunCardTool, the Python-interface tool, uses the install's
+      Python module when the build has one for the serving Python.
+    type: path
+    required: false
+  - name: rivet_path
+    description: Rivet installation prefix, the directory holding
+      bin/rivet-config (a conda-forge environment created with
+      `conda create -n rivet -c conda-forge rivet` works). The rivet bundle
+      is gated on this key; set it with `tb config set heptapod rivet_path
+      <prefix>`. The RIVET_PATH env-var fallback inside the tools applies
+      only to direct in-process use.
+    type: path
+    required: false
+  - name: cache_enabled
+    description: Enable INSPIRE query caching.
+    type: boolean
+    default: false
+  - name: blank_agent_cmd
+    description: Command template for the blank-slate agent the reverse bundle
+      spawns. The agent runs in an empty directory with no MCP tools and no
+      history, so it can only see the sanitized model file. Token {output} is
+      the path the CLI writes its final message to; token {prompt} is the
+      prompt text, and if absent the prompt is appended as the last argument.
+      Any CLI agent works, for example `codex exec --sandbox read-only
+      --output-last-message {output}` or `claude -p --output-format text`.
+      Used by the reverse bundle; when unset the tool falls back to a
+      built-in `codex exec` template.
+    type: string
+    required: false
+  - name: background_store
+    description: Directory holding the background libraries' event files, as <experiment
+      id>/samples/... Read by ScreenExperiment for a shipped description; the libraries name each file and its SHA-256.
+    type: path
+    required: false
+  - name: experiments_path
+    description: A data directory with experiments/<id>@<version>/ and backgrounds/<id>/ to use
+      instead of the descriptions HEPTAPOD ships.
+    type: path
+    required: false
+bundles:
+  # ── lightweight / always-available ───────────────────────────────
+  units: {}
+  inspire: {}
+  hepdata:
+    deps: [pyyaml>=6.0]
+  pdg:
+    deps: [pdg>=0.2.0]
+
+  # ── pipeline plumbing ────────────────────────────────────────────
+  # Provenance ledgers (audit.json).
+  logging: {}
+  # Slow tools as detached processes: submit, poll, collect.
+  jobs: {}
+  # Blank-slate reverse check of a .fr by the CLI agent blank_agent_cmd names.
+  reverse: {}
+
+  # ── literature ───────────────────────────────────────────────────
+  # arXiv search, PDF download and e-print source; needs only the base install.
+  arxiv: {}
+  # The arXiv tools plus TeX-faithful text extraction from PDFs, and
+  # DigitizeFigure for the curves in a paper's vector figures.
+  literature:
+    deps: [pypdfium2>=4.30.0, numpy>=2.3.5]
+  # DigitizeFigure alone: curves out of a vector figure (PDF, EPS/PS, SVG).
+  # Needs poppler (pdftocairo, pdftotext) on PATH, and ghostscript (gs) for
+  # EPS/PS; the tool says which is missing. matplotlib, when installed, adds
+  # an overlay PNG.
+  figures:
+    deps: [numpy>=2.3.5]
+
+  # ── analysis stack ───────────────────────────────────────────────
+  analysis:
+    deps: [numpy>=2.3.5, tqdm>=4.67.0, pylhe>=1.0.2]
+
+  # ── BSM / SUSY spectrum setup ────────────────────────────────────
+  # Benchmark-point spectra and Pythia decay tables for stable BSM states.
+  bsm: {}
+
+  # ── event generation ─────────────────────────────────────────────
+  # pythia8mc is installed only where PyPI has a wheel (Linux x86_64, macOS
+  # 15+ arm64; Python 3.10-3.14); elsewhere the tools ask for pythia_path.
+  # Keep the marker string identical across bundles: toolbase deduplicates
+  # deps by exact string.
+  # sherpa-mc is commented out under the sherpa bundle: its wheels cover
+  # fewer platforms and no marker can test glibc. Uncomment it and reinstall
+  # on a platform that has one; otherwise set sherpa_path.
+  event_gen:
+    deps:
+      - 'pythia8mc>=8.316.0; python_version < "3.15" and ((sys_platform == "linux" and platform_machine == "x86_64") or (sys_platform == "darwin" and platform_machine == "arm64" and platform_release >= "24"))'
+      - pylhe>=1.0.2
+      - pyyaml>=6.0
+      - numpy>=2.3.5
+      - tqdm>=4.67.0
+      - awkward>=2.8.0
+      - uproot>=5.7.0
+      - pyhepmc>=2.13
+  # Pythia through its Python interface, with the card validator, settings
+  # search, jets and the dataset writers.
+  pythia:
+    deps:
+      - 'pythia8mc>=8.316.0; python_version < "3.15" and ((sys_platform == "linux" and platform_machine == "x86_64") or (sys_platform == "darwin" and platform_machine == "arm64" and platform_release >= "24"))'
+      - numpy>=2.3.5
+      - tqdm>=4.67.0
+      - awkward>=2.8.0
+      - uproot>=5.7.0
+      - pyhepmc>=2.13
+  # Sherpa through its Python interface (the wheel or a local build's module)
+  # and the C++ run-card tool, with the card validator and dataset writers.
+  sherpa:
+    deps:
+      # - sherpa-mc>=3.0.3b2
+      - pyyaml>=6.0
+      - numpy>=2.3.5
+      - tqdm>=4.67.0
+      - awkward>=2.8.0
+      - uproot>=5.7.0
+      - pyhepmc>=2.13
+  # C++ against a Pythia 8 or Sherpa install of your own: run-card drivers
+  # and agent-written main programs. No generator packages.
+  pythia_cpp:
+    requires: [pythia_path]
+    deps: [numpy>=2.3.5, tqdm>=4.67.0, awkward>=2.8.0, uproot>=5.7.0, pyhepmc>=2.13]
+  sherpa_cpp:
+    requires: [sherpa_path]
+    deps: [pyyaml>=6.0, numpy>=2.3.5, tqdm>=4.67.0, awkward>=2.8.0, uproot>=5.7.0, pyhepmc>=2.13]
+  # MadGraph through a local install; six is imported by mg5_aMC's own helpers.
+  mg5:
+    requires: [mg5_path]
+    deps: [six, pylhe>=1.0.2]
+
+  # ── long-lived-particle reach studies ────────────────────────────
+  llp:
+    deps: [numpy>=2.3.5, pyyaml>=6.0, awkward>=2.8.0, uproot>=5.7.0]
+
+  # ── light vector bosons: widths with hadrons from data ───────────
+  hadrons: {}
+
+  # ── EFT Wilson coefficients: WCxf, running, matching, SMEFTsim cards ──
+  # wilson ships the WCxf definitions (wilson.wcxf); 2.5 is the first
+  # release with the SMEFTsim_U35 basis.
+  eft:
+    deps: [wilson>=2.5]
+
+  # ── diagram analysis (NDA) ───────────────────────────────────────
+  processes:
+    deps: [feyngraph==0.1.0b4]
+  process_validation:
+    requires: [mg5_path]
+    deps: [feyngraph==0.1.0b4, six]
+  nda:
+    deps: [feyngraph, numpy>=2.3.5]
+
+  # ── generic Wolfram Language execution ───────────────────────────
+  wolfram:
+    requires: [wolframscript_path]
+
+  # ── FORM: generic execution, exact algebra, tree-level rates from UFO ──
+  form:
+    requires: [form_path]
+  algebra:
+    requires: [form_path]
+  ufoform:
+    requires: [form_path]
+
+  # ── MaRTIn (QGRAF + FORM, amplitudes to two loops) ───────────────
+  # Writing and linting models.
+  martin: {}
+  # Running MaRTIn and reading its results; its Makefile also needs gawk.
+  martin_run:
+    requires: [martin_path, qgraf_path, form_path]
+    deps: [sympy>=1.14.0]
+
+  # ── one-loop integrals and amplitudes ────────────────────────────
+  # Numbers via LoopTools.
+  looptools:
+    requires: [looptools_path]
+    deps: [sympy>=1.14.0]
+  # Closed forms via FeynCalc + Package-X.
+  packagex:
+    requires: [wolframscript_path, packagex_path]
+    deps: [sympy>=1.14.0]
+  # FeynArts -> FeynCalc -> PV functions, from a FeynArts model
+  # (WriteFeynArtsModel, or FeynArts' SM); packagex_path and looptools_path
+  # are checked when used. ExportExpression's LaTeX read-back
+  # (named_functions) uses sympy's parse_latex, which needs the ANTLR 4.11
+  # runtime.
+  oneloop:
+    requires: [wolframscript_path]
+    deps: [sympy>=1.14.0, antlr4-python3-runtime==4.11.1]
+  # The oneloop result against MaRTIn's for the same model: UV poles, and
+  # heavy-mass expansions (packagex_path, checked when used).
+  oneloop_martin:
+    requires: [wolframscript_path, martin_path, qgraf_path, form_path]
+    deps: [sympy>=1.14.0]
+
+  # ── exact symbolic amplitudes via Mathematica/FeynCalc ───────────
+  eda:
+    requires: [wolframscript_path]
+    deps: [sympy>=1.14.0]
+
+  # ── BSM model building ───────────────────────────────────────────
+  # Structured spec -> FeynRules source.
+  frgen:
+    deps: [jinja2>=3.1.0]
+  # Static inspection of a UFO directory; needs no Mathematica or FeynRules.
+  ufo: {}
+  # .fr -> UFO through FeynRules.
+  feynrules:
+    requires: [feynrules_path, wolframscript_path]
+
+  # ── event datasets: conversion between ROOT, HepMC3 and JSONL ────
+  events:
+    deps: [awkward>=2.8.0, uproot>=5.7.0, pyhepmc>=2.13]
+
+  # ── Delphes fast detector simulation (a local build with ROOT) ──
+  delphes:
+    requires: [delphes_path]
+    deps: [uproot>=5.0]
+
+  # ── Rivet: generator predictions against published measurements ──
+  rivet:
+    requires: [rivet_path]
+    deps: [pyyaml>=6.0, pyhepmc>=2.13, matplotlib>=3.8, numpy>=2.3.5]
+
+  # ── Truth-level analysis objects ─────────────────────────────────
+  # Prompt dressed leptons, taus, photons, missing momentum and anti-kt jets
+  # from a generator's complete record, with Rivet's definitions. fastjet,
+  # when installed, replaces the built-in anti-kt (the two agree).
+  truth:
+    deps: [numpy>=2.3.5, awkward>=2.8.0, uproot>=5.7.0, pyhepmc>=2.13]
+
+  # ── Declared selections ──────────────────────────────────────────
+  # A selection file (heptapod-selection/1) applied to truth-level objects:
+  # the cut flow with each cut's justification, efficiencies and yields.
+  selection:
+    deps: [numpy>=2.3.5, awkward>=2.8.0, uproot>=5.7.0, pyhepmc>=2.13]
+
+  # ── Experiment descriptions and the crude screen ─────────────────
+  # An experiment (heptapod-experiment/1: exposure, objects, triggers,
+  # regions with decay volumes) and what it would record of a signal and
+  # the SM background in a final state. LimitFromYields' asymptotic limits
+  # and discovery are pyhf models fitted with iminuit. pyhf is pinned to
+  # 0.7.6, the version spey-pyhf 0.2.2 requires; checked with numpy 2.5.5,
+  # scipy 1.18.1 and iminuit 2.33.0.
+  experiment:
+    deps: [numpy>=2.3.5, awkward>=2.8.0, uproot>=5.7.0, pyhepmc>=2.13, pyhf==0.7.6, iminuit>=2.33.0, scipy>=1.16.3]
+# cite_args (per tool, optional): the arguments a citation of one of the
+# tool's calls shows (phenomaton's tool-call boxes, from toolbase's trace);
+# dotted names reach into nested arguments. toolbase ignores the key.
+tools:
+  - module: tools.analysis.conversions
+    name: EventJSONLToNumpyTool
+    description: Convert a JSONL event dataset into a zero-padded NumPy array.
+    bundle: analysis
+  - module: tools.analysis.conversions
+    name: JetsJSONLToNumpyTool
+    description: Convert a JSONL jets dataset into a zero-padded NumPy array.
+    bundle: analysis
+  - module: tools.analysis.conversions
+    name: LHEToJSONLTool
+    description: Convert a MadGraph LHE file into the JSONL (evtjsonl-1.0)
+      schema.
+    bundle: [analysis, event_gen]
+  - module: tools.analysis.kinematics
+    name: ApplyCutsTool
+    description: Apply kinematic cuts to particles from numpy array or JSONL.
+    bundle: analysis
+  - module: tools.analysis.kinematics
+    name: CalculateDeltaRTool
+    description: Calculate Delta R between particles.
+    bundle: analysis
+  - module: tools.analysis.kinematics
+    name: CalculateInvariantMassTool
+    description: Calculate the invariant mass of a system of particles.
+    bundle: analysis
+  - module: tools.analysis.kinematics
+    name: CalculateTransverseMomentumTool
+    description: Calculate transverse momentum (pT) for particles.
+    bundle: analysis
+  - module: tools.analysis.kinematics
+    name: FilterByDeltaRTool
+    description: Remove objects from event arrays based on Delta R proximity to
+      other objects.
+    bundle: analysis
+  - module: tools.analysis.kinematics
+    name: FilterByPDGIDTool
+    description: Filter particles by PDG ID from JSONL files.
+    bundle: analysis
+  - module: tools.analysis.kinematics
+    name: GetHardestNJetsTool
+    description: Extract the N hardest (highest pT) jets from jet clustering
+      output.
+    bundle: analysis
+  - module: tools.analysis.kinematics
+    name: GetHardestNTool
+    description: Extract the N hardest (highest pT) particles from events.
+    bundle: analysis
+  - module: tools.analysis.kinematics
+    name: MergeObjectCollectionsTool
+    description: Merge multiple object collections (particles, jets) into a
+      single unified JSONL file.
+    bundle: analysis
+  - module: tools.analysis.kinematics
+    name: SortByPtTool
+    description: Sort particles by transverse momentum (pT) in descending order.
+    bundle: analysis
+  - module: tools.analysis.reconstruction
+    name: ResonanceReconstructionTool
+    description: Template-based resonance reconstruction tool for combining
+      pre-selected particle arrays.
+    bundle: analysis
+  - module: tools.analysis.cutflow
+    name: CutflowTool
+    description: Read-only cutflow / selection-sanity diagnostic over a JSONL event
+      dataset (per-object multiplicity, per-cut survival, first cut that zeros the sample).
+    bundle: analysis
+  - module: tools.analysis.normalization
+    name: NormalizeYieldTool
+    description: Normalize raw MC counts to an expected yield via sigma x lumi / n_generated
+      (scalar or per-bin).
+    bundle: analysis
+  - module: tools.analysis.recast_linter
+    name: RecastLinterTool
+    description: Presence-only, answer-free self-check for a recast (observable provenance,
+      normalization self-consistency, cross-section magnitude, plausible yield, non-empty
+      signal region, generation warnings, decay completeness); never consults the reference.
+    bundle: analysis
+  - module: tools.analysis.benchmark_spectrum
+    name: ResolveBenchmarkSpectrumTool
+    description: Parse the GeV mass values a SUSY simplified-model benchmark point name
+      encodes (e.g. T5Wg_1600_100) so the spectrum is set deliberately, not defaulted;
+      echoes only the masses in the task's own point name (no reference/answer leak).
+    bundle: bsm
+  - module: tools.analysis.slha_decay
+    name: BuildDecayTableTool
+    description: Build a Pythia-readable decay-table fragment to decay a BSM state the
+      LHE left stable (e.g. GMSB neutralino -> photon + gravitino).
+    bundle: bsm
+  - module: tools.eda.compute_rate_tools
+    name: ComputeDecayRate
+    description: Compute a tree-level partial decay width from a diagram — generates
+      the FeynCalc, runs it, and returns the closed-form width plus its numeric
+      value in one call.
+    bundle: eda
+  - module: tools.eda.compute_rate_tools
+    name: ComputeCrossSection
+    description: Compute a tree-level 2->2 cross section from a diagram — generates
+      the FeynCalc, runs it, and returns sigma(s) in closed form plus its numeric
+      value at a chosen sqrt(s) in one call.
+    bundle: eda
+  - module: tools.eda.compute_symbolic_amplitude_tool
+    name: ComputeSymbolicAmplitude
+    description: Generate FeynCalc code with symbolic masses and couplings.
+    bundle: eda
+  - module: tools.eda.convert_to_python_tool
+    name: ConvertToPython
+    description: Convert a Mathematica symbolic expression to a Python function.
+    bundle: eda
+  - module: tools.form.run_form_tool
+    name: RunFormScript
+    description: Execute a FORM program, or an existing .frm file, via form or
+      tform. Returns parsed structured results and FORM's errors with line numbers.
+    bundle: form
+  - module: tools.form.run_form_tool
+    name: RunFormScriptBatch
+    description: Execute several .frm programs concurrently via form.
+    bundle: form
+  - module: tools.algebra.color_factor_tool
+    name: ComputeColorFactor
+    description: Exact SU(N) color factor of a color structure written in T, f, d
+      and deltas -- a color-summed |C|^2, an interference term, or an open-index
+      reduction -- computed with FORM, symbolic in NC and numeric at NC=3.
+    bundle: algebra
+  - module: tools.algebra.dirac_trace_tool
+    name: ComputeDiracTrace
+    description: Exact product of Dirac traces with Lorentz contraction, in 4 or D
+      dimensions, computed with FORM -- the spin-summed |M|^2 of a fermion process
+      from its spin lines, with optional polarisation sums and kinematics.
+    bundle: algebra
+  - module: tools.ufoform.amplitude_tools
+    name: ComputeUFOSquaredAmplitude
+    description: Tree-level |M|^2 of a process from any UFO model (MadGraph's sm,
+      FeynRules output), summed over spins and colors, exact and symbolic in the
+      model's parameters, computed with FORM; optional numeric value at a point.
+    bundle: ufoform
+  - module: tools.ufoform.amplitude_tools
+    name: ComputeUFORate
+    cite_args: [model, process, sqrt_s, param_card, orders]
+    description: Tree-level 1 -> 2 decay width or 2 -> 2 cross section from any UFO
+      model, from the exact |M|^2 computed with FORM.
+    bundle: ufoform
+  - module: tools.ufoform.amplitude_tools
+    name: ComputeUFODecayTable
+    cite_args: [model, particle, param_card, orders]
+    description: Tree-level two-body decay table of a particle in any UFO model --
+      partial widths (number and closed form), branching ratios, total width and the
+      SLHA DECAY block -- computed with FORM and checked against FeynRules' decays.py.
+      A vector boson below 2 GeV gets measured hadronic channels instead of quarks.
+      Writes the table to result_file, which DecayTableToLaTeX reads widths from.
+    bundle: ufoform
+  - module: tools.ufoform.amplitude_tools
+    name: CheckUFOGaugeInvariance
+    description: Test a UFO model's Feynman rules through one process -- Ward
+      identities for external photons and gluons, and unitary vs Feynman gauge --
+      computed with FORM. Catches wrong signs and normalisations in gauge couplings.
+    bundle: ufoform
+  - module: tools.martin.lint_tool
+    name: LintMartinModel
+    description: Check a MaRTIn model's QGRAF and FORM files for the mistakes MaRTIn
+      does not report -- misaligned FF/VERTICES and coupling lists, wrong leg order
+      in generic vertex classes, undeclared or unsubstituted fields and vertices.
+    bundle: martin
+  - module: tools.martin.write_tool
+    name: WriteMartinModel
+    description: Write a MaRTIn model (QGRAF propagator/vertex files and FORM model
+      file) from a UFO model, in Feynman gauge with ghosts, every vertex an explicit
+      rule from the UFO; the result is linted.
+    bundle: martin
+  - module: tools.martin.run_tool
+    name: RunMartin
+    description: Compute a one- or two-loop amplitude with MaRTIn -- UV poles by
+      infrared rearrangement, or a small-momentum expansion with finite parts --
+      and return the summed result; a failing diagram fails the run, with
+      MaRTIn's reason.
+    bundle: martin_run
+  - module: tools.martin.run_tool
+    name: CompareMartinResults
+    description: Compare two MaRTIn results exactly in FORM, after mapping each
+      model's names and parameters onto common ones -- e.g. a generated model
+      against a hand-written one.
+    bundle: martin_run
+  - module: tools.martin.renormalise_tool
+    name: DecomposeMartinResult
+    description: Write a MaRTIn result in a basis of tree-level structures, in four
+      dimensions (Fierz-aware, evanescent structures dropped), and report anything
+      outside the basis -- matching coefficients, one-loop results in operator bases.
+    bundle: martin_run
+  - module: tools.martin.renormalise_tool
+    name: RenormaliseMartin
+    description: MS-bar counterterms (field, mass, vertex), one-loop beta functions and
+      operator anomalous dimensions read off MaRTIn's UV poles.
+    bundle: martin_run
+  - module: tools.oneloop.looptools_tools
+    name: EvaluateLoopIntegrals
+    description: Numerical one-loop Passarino-Veltman integrals (A0, B0, B1, ..., C0,
+      Cij, D0, Dij, derivatives) from LoopTools, with their finite (MS-bar), 1/eps
+      and 1/eps^2 parts; IR divergences in dimensional or photon-mass regularisation.
+    bundle: looptools
+  - module: tools.oneloop.looptools_tools
+    name: EvaluateOneLoopNumeric
+    description: Evaluate a one-loop result written in PV functions (a pvexpr file)
+      at parameter points with LoopTools, and check it -- mu dependence equal to the
+      poles, photon-mass (IR) dependence, UV pole against its exact value.
+    bundle: looptools
+  - module: tools.oneloop.packagex_tools
+    name: ComputeLoopIntegral
+    description: One one-loop integral (numerator and up to four propagators) in
+      closed form -- FeynCalc's tensor reduction, then Package-X's LoopRefine or
+      LoopRefineSeries -- with its UV and IR poles, MS-bar finite part, LaTeX, and
+      its PV decomposition as a pvexpr file.
+    bundle: packagex
+  - module: tools.oneloop.oneloop_tools
+    name: OneLoopAmplitude
+    description: One-loop amplitude of a process from a FeynArts model (WriteFeynArtsModel
+      output or FeynArts' SM) reduced to Passarino-Veltman functions with FeynCalc --
+      diagram classes, PV functions, the exact UV pole, and a pvexpr file.
+    bundle: oneloop
+  - module: tools.oneloop.generic_couplings
+    name: GeneraliseCouplings
+    description: A FeynArts model (FeynArts' SM, or a WriteFeynArtsModel output) whose
+      vertices among scalars, vectors and ghosts keep their fields and Lorentz structure
+      but have free couplings, one symbol per component (vertex = i g x structure), for
+      OneLoopAmplitude -- with the dictionary of the original model's values, which
+      substituted in an amplitude gives back the original model's.
+    bundle: oneloop
+  - module: tools.oneloop.oneloop_tools
+    name: ProjectFormFactors
+    description: Project a one-loop amplitude onto form factors -- scalar to two photons,
+      dipoles (sigma_L, sigma_R of f_in -> f_out photon/gluon at any masses; F2(0) and
+      the EDM for f -> f), the whole on-shell fermion-vector vertex at any q^2 (charge,
+      dipole and q^mu form factors), the on-shell fermion-scalar vertex at any q^2
+      (GL, GR), the scalar-scalar-vector vertex at any virtualities, the three-vector
+      vertex with two vectors on shell (Delta kappa, Delta Q),
+      vector self-energies Pi_T, Pi_L and Pi'(0), fermion
+      self-energies Sigma_L, Sigma_R, Sigma^S_L, Sigma^S_R, scalar self-energies,
+      four-fermion amplitude coefficients in P_L/P_R notation, or the Wilson coefficients
+      of a chiral or Delta F = 2 operator basis by four-dimensional Fierz identities (with
+      a Fierz-consistency check) -- each as a pvexpr file, and per diagram on request.
+    bundle: oneloop
+  - module: tools.oneloop.oneloop_tools
+    name: EvaluateOneLoop
+    description: Evaluate a one-loop result (pvexpr) in closed form with Package-X, or a
+      series in a parameter, or as numbers with LoopTools at parameter points, with
+      the digits the PV terms cancel and a value that cannot be trusted marked
+      unreliable.
+    bundle: oneloop
+  - module: tools.oneloop.oneloop_tools
+    name: CheckOneLoop
+    description: Consistency checks of a one-loop result -- UV finiteness, a Ward identity,
+      analytic against numeric, mu independence -- each ok, failed with its residual, or
+      not applicable.
+    bundle: oneloop
+  - module: tools.oneloop.oneloop_tools
+    name: ExportExpression
+    description: Export a one-loop result or closed form as LaTeX, Python, Fortran (LoopTools
+      calls) or Mathematica (FeynCalc PaVe); with named_functions, written in named loop
+      functions (B0, B1, Lavoura's f/g, Djouadi's A_1/2, f, g, I_1, I_2, ...), each rewrite checked
+      numerically, with macros, definitions and the LaTeX read back.
+    bundle: oneloop
+  - module: tools.oneloop.verify
+    name: VerifyResult
+    description: Check a result you derived by hand (a number or a closed-form
+      expression) against the toolkit's own one-loop calculation in one call --
+      dipoles (a, d, sigma_L/R, C7, C8), S -> gamma gamma / Z gamma, four-fermion
+      Wilson coefficients -- with a verdict (agree, disagree, cannot_verify) and a
+      diagnosis of a disagreement (sign, factor 2, colour factor, conjugation,
+      L/R swapped, a missing diagram).
+    bundle: oneloop
+  - module: tools.oneloop.oblique
+    name: ObliqueParameters
+    description: Peskin-Takeuchi S, T, U of new fields added to the SM, in closed form -- the
+      W, Z, photon and Z-photon self-energies with only the new fields in the loop, expanded
+      about p^2 = 0 (Package-X).
+    bundle: oneloop
+  - module: tools.oneloop.compare_martin
+    name: CompareWithMartin
+    description: Compare a oneloop result with MaRTIn's for the same model (its UV pole,
+      or a heavy-mass expansion against Package-X's series), running MaRTIn on the
+      WriteFeynArtsModel UFO when asked; equal, or different with the residual and ratio.
+    bundle: oneloop_martin
+  - module: tools.wolfram.run_wolfram_tool
+    name: RunWolframScript
+    description: Execute Wolfram Language code, or an existing .wl script, via
+      wolframscript. Package-agnostic; a script loads whatever it needs.
+    bundle: [wolfram, eda]
+  - module: tools.wolfram.run_wolfram_tool
+    name: RunWolframScriptBatch
+    description: Execute multiple .wl scripts concurrently via wolframscript.
+    bundle: [wolfram, eda]
+  - module: tools.eda.simplify_result_tool
+    name: SimplifyResult
+    description: Simplify, substitute, or take limits of a Mathematica symbolic
+      expression.
+    bundle: eda
+  - module: tools.eda.simplify_result_tool
+    name: SimplifyResultBatch
+    description: Simplify multiple expressions concurrently.
+    bundle: eda
+  - module: tools.eda.theory.skills_graph_tool
+    name: LookupTheory
+    description: Navigate the QFT theory knowledge base (Skills Graph).
+    bundle: eda
+  - module: tools.feyngraph.catalogue_tools
+    name: InspectProcessModelTool
+    description: Inspect built-in FeynGraph SM or explicit UFO provenance and particles.
+    bundle: processes
+  - module: tools.feyngraph.catalogue_tools
+    name: EnumerateProcessesTool
+    description: Catalogue tree-level 1->N decays (any N >= 2) with stable IDs, FeynTable graphs and coupling classes.
+    bundle: processes
+  - module: tools.feyngraph.catalogue_tools
+    name: ValidateProcessCatalogueTool
+    description: Independently check a 1->N catalogue with MG5 diagram generation; no rate integration.
+    bundle: process_validation
+  - module: tools.feyngraph.enumerate_tool
+    name: EnumerateDiagramsTool
+    description: Enumerate all Feynman diagrams for a process using FeynGraph.
+    bundle: nda
+  - module: tools.feyngraph.visualize_tool
+    name: VisualizeDiagramsTool
+    description: Generate Feynman diagram visualizations using FeynGraph's
+      native SVG drawing.
+    bundle: nda
+  - module: tools.frgen.frgen_tool
+    name: GenerateFeynRulesModelTool
+    description: Generate a FeynRules .fr model file from a structured JSON
+      spec, keeping the error-prone Mathematica blocks out of hand-written
+      text. Reports the Lagrangian symbols it wrote.
+    bundle: frgen
+  - module: tools.feynrules.feynrules
+    name: FeynRulesToUFOTool
+    cite_args: [model_path, lagrangian, lagrangian_spec.name, feynman_gauge]
+    description: Compile a FeynRules .fr model to a UFO directory via
+      Mathematica's `wolframscript`, running FeynRules' consistency checks
+      first and verifying the UFO is complete before reporting success.
+    bundle: feynrules
+  - module: tools.feynrules.feynrules
+    name: ValidateLagrangianTool
+    description: Run FeynRules' consistency checks on a .fr model's Lagrangian
+      (hermiticity, diagonal kinetic and mass terms, mass spectrum) without
+      writing a UFO.
+    bundle: feynrules
+  - module: tools.feynrules.validate_tool
+    name: ValidateUFOModelTool
+    description: Compile a .fr model to a UFO and check what was produced --
+      the expected files exist, every declared particle reached the UFO with
+      the right quantum numbers, and optionally that a partial width matches a
+      closed-form expectation.
+    bundle: feynrules
+  - module: tools.feynrules.feynarts_model
+    name: WriteFeynArtsModel
+    description: Write a FeynArts model from a FeynRules .fr model (Feynman or unitary
+      gauge) with a manifest of fields and couplings, and lint it -- it loads in
+      FeynCalc's FeynArts, every vertex of the same model's UFO has a FeynArts
+      coupling, and the ghosts and Goldstones match the gauge.
+    bundle: feynrules
+  - module: tools.feynrules.lagrangian_to_feynrules
+    name: LagrangianToFeynRules
+    description: Write a FeynRules .fr from a stated Lagrangian -- the new fields (spin
+      0, 1/2, or a massive vector, real or charged with its would-be Goldstone; charge, numeric or symbolic; colour; mass,
+      or 0 for a massless fermion or scalar),
+      couplings and interaction terms -- with the gauge group, kinetic and mass terms, indices and hermitian conjugates
+      generated.
+    bundle: [feynrules, frgen]
+  - module: tools.ufo.inspect_tool
+    name: InspectUFOTool
+    description: Read a compiled UFO -- particles, parameters, couplings,
+      vertices and gauge -- with numbers evaluated on request, including
+      internal parameters resolved in dependency order and couplings evaluated
+      away from the card defaults. Parsed with `ast`, never imported.
+    bundle: ufo
+  - module: tools.ufo.check_tool
+    name: CheckUFOCouplingsTool
+    cite_args: [ufo_dir, checks, overrides]
+    description: Compare a compiled UFO's couplings with the Feynman rules they
+      should implement -- each vertex, named by its particles, against an
+      expected expression in the UFO's parameter names, summed over the
+      vertices FeynRules split it into, at any parameter point.
+    bundle: ufo
+  - module: tools.eft.eft_tools
+    name: InspectWCxfTool
+    description: Read and validate a WCxf Wilson-coefficient file (EFT, basis,
+      scale, non-zero coefficients, bases it translates to), or list every
+      EFT, basis and translator wcxf/wilson know.
+    bundle: eft
+  - module: tools.eft.eft_tools
+    name: WriteWCxfTool
+    description: Write a WCxf file from coefficient values in any EFT and
+      basis wcxf knows (SMEFT Warsaw, Warsaw up, SMEFTsim_U35; WET JMS,
+      flavio, ...), validated against the basis first.
+    bundle: eft
+  - module: tools.eft.eft_tools
+    name: TranslateWCxfTool
+    description: Translate a WCxf file to another basis of the same EFT
+      through wilson's translators, chained when needed; to SMEFTsim_U35 it
+      projects onto the U(3)^5-symmetric part and reports what it drops.
+    bundle: eft
+  - module: tools.eft.eft_tools
+    name: RunWCxfTool
+    description: RG-run WCxf coefficients with wilson -- SMEFT between scales
+      (e.g. Lambda to m_Z), SMEFT -> WET tree-level matching at the EW scale,
+      WET QCD+QED running -- and write the result as WCxf.
+    bundle: eft
+  - module: tools.eft.eft_tools
+    name: WCxfToSMEFTsimCardTool
+    description: Write a MadGraph param_card for SMEFTsim_U35_MwScheme_UFO
+      ({m_W, m_Z, G_F}) from a SMEFT WCxf set, with LambdaSMEFT explicit and
+      the normalisation of SMEFTsim 3.0 (arXiv:2012.11343); reports the
+      non-U(3)^5 residual and coefficients the SM inputs cannot fix.
+    bundle: eft
+  - module: tools.eft.eft_tools
+    name: SMEFTsimCardToWCxfTool
+    description: Read a SMEFTsim_U35_MwScheme_UFO param_card back into a WCxf
+      set (Warsaw up by default, or Warsaw, SMEFTsim_U35, ...) at a stated
+      scale, using the card's own LambdaSMEFT, Yukawas and CKM.
+    bundle: eft
+  - module: tools.eft.eft_tools
+    name: CompareSMEFTsimCardWCxfTool
+    description: Check that a SMEFTsim U35 param_card and a SMEFT WCxf set
+      agree, entry by entry in Warsaw up and parameter by parameter, and
+      name every mismatch.
+    bundle: eft
+  - module: tools.logging.audit_tool
+    name: AuditTrailTool
+    description: Record, render or read a structured provenance ledger
+      (audit.json) of pipeline stages for an end-to-end run.
+    bundle: logging
+  - module: tools.jobs.jobs_tool
+    name: SubmitJobTool
+    description: Submit a slow heptapod tool (Lagrangian checks, UFO compile or
+      validation, MadGraph run, squared amplitudes, rates, census) as a detached
+      background job and get a job_id back immediately; also runs many calls of
+      a tool in parallel without an agent per call.
+    bundle: jobs
+  - module: tools.jobs.jobs_tool
+    name: JobStatusTool
+    description: Poll a background job's state (queued, running, done, failed)
+      with a log tail and, for MadGraph and Pythia, a progress bar; or list
+      all jobs.
+    bundle: jobs
+  - module: tools.jobs.jobs_tool
+    name: JobResultTool
+    description: Fetch a finished background job's verbatim tool output.
+    bundle: jobs
+  - module: tools.jobs.jobs_tool
+    name: CancelJobTool
+    description: Stop a queued or running background job and every process it
+      started (MadGraph workers, Wolfram kernel, Delphes).
+    bundle: jobs
+  - module: tools.reverse.reverse_tool
+    name: ReverseLagrangianTool
+    description: Blank-slate reverse check of a .fr model. An independent
+      agent reconstructs the LaTeX Lagrangian from the sanitized file alone,
+      optionally cross-checked against the source paper, packaged for
+      physicist sign-off.
+    bundle: reverse
+  - module: tools.literature.literature_tools
+    name: ArxivSearchTool
+    description: Search arXiv for papers. Returns a compact list (versioned
+      id, title, authors, date, category) with every field, abstracts
+      included, in a results file. Complements the INSPIRE tools, which cover
+      HEP metadata and citations but have no arXiv access.
+    bundle: [arxiv, literature]
+  - module: tools.literature.literature_tools
+    name: ArxivSourceTool
+    description: Fetch a paper's LaTeX e-print source from arXiv. Preferred
+      over the PDF path for reading equations, which survive intact in the
+      source and are flattened by PDF text extraction.
+    bundle: [arxiv, literature]
+  - module: tools.literature.literature_tools
+    name: ArxivPDFTool
+    description: Download an arXiv paper's PDF into the sandbox, for papers
+      arXiv has no e-print source for. Lands in <output_dir>/<arxiv_id>v<N>/
+      alongside anything ArxivSourceTool fetched for the same version.
+    bundle: [arxiv, literature]
+  - module: tools.literature.pdf_to_tex_tool
+    name: PDFToTeXTool
+    description: Extract TeX-flavoured text from a LaTeX-produced PDF,
+      recovering symbols, sub/superscripts, fractions and radicals as TeX
+      macros. Writes to a file with a '%% page N' line before each page and
+      returns a JSON summary with the PDF's sha256.
+    bundle: literature
+  - module: tools.literature.quote_tool
+    name: QuoteSourceTool
+    description: Find a statement in a fetched paper (versioned arXiv id or a
+      path to its source or PDFToTeX output) and return it verbatim with a
+      locator -- file, sha256, lines, characters, section, equation/table
+      label, page -- for citing evidence.
+    bundle: [arxiv, literature]
+  - module: tools.figures.digitize_tool
+    name: DigitizeFigureTool
+    description: Read limit curves out of a vector figure (PDF or EPS/PS from
+      an arXiv source, or SVG). Calibrates the axes from tick marks and labels
+      (linear or log, with the fit residual; x_ticks/y_ticks override it),
+      lists candidate curves and filled regions by colour, width and dash, and
+      extracts the chosen ones as data points with a reading uncertainty per
+      axis, in a JSON file with the figure's sha256. Refuses raster figures.
+    bundle: [literature, figures]
+    cite_args: [figure_path, page, region, curves, color, dash, x_ticks, y_ticks]
+  - module: tools.inspire.inspire_tools
+    name: InspireAuthorTool
+    description: Get information about a physicist and their publication
+      history.
+    bundle: inspire
+  - module: tools.inspire.inspire_tools
+    name: InspireBibTeXTool
+    description: Get BibTeX entry for a paper.
+    bundle: inspire
+  - module: tools.inspire.inspire_tools
+    name: InspireCitationTool
+    description: Analyze citations for a paper.
+    bundle: inspire
+  - module: tools.inspire.inspire_tools
+    name: InspireConferenceTool
+    description: Search for physics conferences and seminars.
+    bundle: inspire
+  - module: tools.inspire.inspire_tools
+    name: InspireExperimentTool
+    description: Search for physics experiments.
+    bundle: inspire
+  - module: tools.inspire.inspire_tools
+    name: InspireInstitutionTool
+    description: Search for physics institutions.
+    bundle: inspire
+  - module: tools.inspire.inspire_tools
+    name: InspireJournalTool
+    description: Search for physics journals.
+    bundle: inspire
+  - module: tools.inspire.inspire_tools
+    name: InspireNotesTool
+    description: Manage notes on INSPIRE papers.
+    bundle: inspire
+  - module: tools.inspire.inspire_tools
+    name: InspirePaperTool
+    description: Get detailed information about a specific INSPIRE paper.
+    bundle: inspire
+  - module: tools.inspire.inspire_tools
+    name: InspireReadingListTool
+    description: Manage your personal reading list of INSPIRE papers.
+    bundle: inspire
+  - module: tools.inspire.inspire_tools
+    name: InspireSearchTool
+    description: Search INSPIRE HEP for physics papers.
+    bundle: inspire
+  - module: tools.hepdata.hepdata_tools
+    name: HEPDataSearchTool
+    description: Search HEPData for the data records of publications (limits,
+      yields, efficiencies, likelihood inputs); each hit gives its INSPIRE id,
+      record version and table count, with the table titles in a results file.
+    bundle: hepdata
+  - module: tools.hepdata.hepdata_tools
+    name: HEPDataRecordTool
+    description: Fetch one HEPData record by INSPIRE id at a version -- its
+      metadata, resources and every table's name, DOI and description.
+    bundle: hepdata
+  - module: tools.hepdata.hepdata_tools
+    name: HEPDataTableTool
+    description: Fetch one HEPData table at a pinned record version, save it as
+      YAML in the sandbox and return its headers and first rows, with every
+      column and its uncertainties in a results file, cited as
+      HEPData:ins<id>/v<N>/<table> with the YAML's sha256.
+    bundle: hepdata
+  - module: tools.llp.production_spectrum
+    name: ProductionSpectrumTool
+    description: Compute the parent-rest-frame LLP energy spectrum f_h(x) AND
+      the reduced branching fraction B_hat for a hosted Standard-Model parent
+      (pi, K, D, Ds) decaying to a light scalar. Name a parent and a mass -
+      no matrix element, decay constant, CKM element, mass or lifetime is
+      asked of the caller. Pass `masses` + `output_dir` to sweep a whole mass
+      grid in one call; closed channels are reported, not errors. The emitted
+      CSV feeds MesonDecayToLLP directly and carries B_hat in its header, so
+      the spectrum and its normalisation cannot be mispaired.
+    bundle: llp
+  - module: tools.llp.harvest_forward_flux
+    name: HarvestForwardFluxTool
+    description: Harvest a forward parent-hadron flux from a Pythia event
+      sample, with a per-inelastic-collision weight, ready to feed
+      MesonDecayToLLP. Abundant species are capped (subsampled with a
+      compensating weight) so the record count stays bounded at realistic
+      statistics.
+    bundle: llp
+  - module: tools.llp.meson_decay_to_llp
+    name: MesonDecayToLLPTool
+    description: Decay a harvested forward parent flux to a weighted LLP
+      flux, carrying decay-in-flight production vertices, from a declared
+      parent-rest-frame energy spectrum. Pass a `grid` of
+      {m_phi_gev, spectrum_spec} to sweep the whole declared mass grid in ONE
+      call (reusing the loaded flux and the shared vertices) rather than
+      calling once per mass. B_hat is read from a ProductionSpectrum spectrum
+      header when not supplied, and a spectrum built for a different mass, or
+      a B_hat disagreeing with the spectrum, is refused.
+    bundle: llp
+  - module: tools.hadrons.vector_widths_tool
+    name: VectorBosonDecaysFromHadronDataTool
+    description: Partial widths, branching fractions and lifetime of a light
+      vector boson (dark photon, B-L, baryon number, L_mu - L_tau, or your own
+      vector couplings) over a mass grid. Below 2 GeV its hadronic decays come
+      from e+e- -> hadrons data (arXiv:1801.04847, the DarkCast curves),
+      split into exclusive final states and their rho, omega and phi parts;
+      above 2 GeV the light quarks are perturbative. For a dark photon each
+      row also gives R = sigma(ee -> hadrons)/sigma(ee -> mumu), and slha_path
+      writes the DECAY blocks for MadGraph or Pythia. For a boson in a UFO,
+      ComputeUFODecayTable does the same from the model's couplings.
+    bundle: hadrons
+  - module: tools.hadrons.records_tool
+    name: EvaluateHadronicRecordTool
+    description: Evaluate a hadronic matrix element (form factor, decay constant,
+      nucleon coupling, branching fraction) from HEPTAPOD's cited, versioned records
+      (heptapod-hadronic/1), with its uncertainty, citations and alternatives; with no
+      record, list the records.
+    bundle: hadrons
+  - module: tools.hadrons.records_tool
+    name: CheckHadronicRecordTool
+    description: Check a hadronic record before use or release - schema, a citation or
+      rationale on every value, each quote present in its saved source, each SHA-256.
+    bundle: hadrons
+  - module: tools.hadrons.meson_decays_tool
+    name: MesonDecaysToLightStatesTool
+    description: Branching fractions and spectra for light new states from meson decays -
+      P -> gamma X for a light vector (dark photon, B-L, custom couplings), and for a
+      millicharged pair P -> gamma chi chibar (Kroll-Wada with the mass kept), V -> chi
+      chibar and omega/phi -> pi0 chi chibar - from cited transition form factors and PDG
+      records; writes MesonDecayToLLP spectra.
+    bundle: hadrons
+  - module: tools.hadrons.weak_tool
+    name: WeakMesonDecaysTool
+    description: Weak decays with a neutral lepton in the final state, from cited decay-constant,
+      form-factor and CKM records (heptapod-hadronic/2) - P -> l N for pi, K, D, D_s, B, B_c, and
+      tau -> P N, for a neutrino or a heavy neutral lepton of any mass and mixing; and P -> P' l nu
+      (K -> pi, D -> K, B -> pi, B -> D, B_s -> K, B_s -> D_s) with the lepton mass kept and the
+      form-factor covariance propagated. Rows give widths, uncertainties, branching fractions and
+      the records used.
+    bundle: hadrons
+  - module: tools.hadrons.bremsstrahlung_tool
+    name: ProtonBremsstrahlungFluxTool
+    description: Flux of light vectors radiated off a proton beam (fixed target or
+      collider), in the quasi-real approximation with the cited timelike proton form
+      factor and the proton coupling computed from the quark couplings (dark photon, B-L,
+      baryon number); writes llpflux records for the decay-in-volume tools.
+    bundle: hadrons
+  - module: tools.hadrons.nuclear_tool
+    name: NuclearCoherentFactorTool
+    description: Nuclear and atomic form factors (Helm; Tsai elastic and inelastic) for a
+      target, and the effective photon flux chi for coherent production of a light vector
+      by an electron or photon beam, from cited records.
+    bundle: hadrons
+  - module: tools.llp.decay_in_volume
+    name: DecayInVolumeVsCouplingTool
+    description: Compute decay-in-volume LLP yields N_sig(g) over a COUPLING
+      grid from LLP records with production vertices (the usual reach scan) -
+      exact g^2 reweighting, ctau(g) done internally, z_shield absorber, off-axis
+      geometry, and two_track / photon acceptance.
+    bundle: llp
+  - module: tools.llp.decay_in_volume
+    name: DecayInVolumeVsLifetimeTool
+    description: Compute decay-in-volume LLP yields N_sig(ctau) at explicit
+      lab-frame lifetimes from LLP records with production vertices
+      (model-agnostic; no coupling or g^2) - z_shield absorber, off-axis
+      geometry, and two_track / photon acceptance.
+    bundle: llp
+  - module: tools.mg5.mg5
+    name: MadGraphFromRunCardTool
+    cite_args: [command_card, ufo_path, nevents, seed]
+    description: Run MadGraph5_aMC@NLO to generate parton-level events given a
+      .mg5 run card template.
+    bundle: mg5
+  - module: tools.mg5.validate_process
+    name: ValidateProcessTool
+    description: "FAST (seconds) symbolic check of a MadGraph process + spectrum without\
+      \ running event generation — reports whether the process compiles, per-subprocess\
+      \ diagram counts (0 = empty decay), and the realized BSM spectrum. Use before\
+      \ the multi-minute MadGraphFromRunCard run to converge on the right process/decay/masses."
+    bundle: mg5
+  - module: tools.nda.branching_ratio_tool
+    name: EstimateBranchingRatioNDATool
+    description: Estimates branching ratios using NDA for multiple diagram
+      classes.
+    bundle: nda
+  - module: tools.nda.decay_table_tool
+    name: DecayTableToLaTeXTool
+    description: Typeset a decay table in LaTeX from a census, its NDA estimates and optional exact
+      widths - each leading channel of the new particles with its diagram (TikZ-Feynman, pdfLaTeX),
+      the process, the NDA formula, the widths and branching fraction; every channel, Standard Model
+      parents too, in an appendix table. Exact widths are read from the tools' results
+      (width_results - ComputeUFODecayTable result files, MadGraph decay runs), each row naming
+      its file; unmatched, conflicting and refused widths are reported.
+    bundle: nda
+  - module: tools.nda.census_tool
+    name: EstimateCatalogueNDATool
+    cite_args: [catalogue, model, param_card, processes]
+    description: NDA width estimates for every process of a decay census
+      (EnumerateProcesses output), one rerunnable EstimateDecayWidthNDA request
+      per diagram, combined per channel and coupling class, each with its
+      evaluated expression; with lower-multiplicity outputs, soft-collinear
+      estimates for external photons and gluons (pair-mass regulator),
+      collinear-splitting estimates for a photon or gluon into a massive pair,
+      and sequential narrow-width estimates for zero-width on-shell lines.
+    bundle: nda
+  - module: tools.nda.compare_phase_space
+    name: ComparePhaseSpaceTool
+    description: Compares n-body phase space volumes across different final
+      state multiplicities.
+    bundle: nda
+  - module: tools.nda.matrix_element
+    name: EstimateMatrixElementTool
+    description: Estimates matrix element squared using dimensional analysis and
+      spin counting.
+    bundle: nda
+  - module: tools.nda.nda_formula_tool
+    name: EstimateDecayWidthFormulaNDATool
+    description: Returns the NDA scaling formula for a decay process without
+      computing
+    bundle: nda
+  - module: tools.nda.nda_tool
+    name: EstimateDecayWidthNDATool
+    description: Estimates decay width using Naive Dimensional Analysis -
+      Diagram-First Interface.
+    bundle: nda
+  - module: tools.nda.phase_space
+    name: EstimatePhaseSpaceTool
+    description: Estimates n-body phase space volume (massive when final-state
+      masses are given).
+    bundle: nda
+  - module: tools.pdg.pdg_tool
+    name: PDGDatabaseTool
+    description: Query the Particle Data Group database for particle properties.
+    bundle: pdg
+  - module: tools.pdg.pdg_tool
+    name: PDGPropertyTool
+    description: Query a specific PDG property by its PDGID.
+    bundle: pdg
+  - module: tools.pdg.pdg_tool
+    name: PDGSearchTool
+    description: Search the PDG database for particles matching a query.
+    bundle: pdg
+  - module: tools.pythia.jets
+    name: JetClusterSlowJetTool
+    description: Cluster jets with Pythia8.SlowJet for a single event.
+    bundle: [event_gen, pythia]
+  - module: tools.pythia.generate
+    name: PythiaFromRunCardTool
+    cite_args: [cmnd_path, n_events, seed, lhe_path, rivet_analyses]
+    description: Generate hadron-level events with Pythia 8 from a .cmnd run
+      card, through Pythia's Python interface (the pythia8mc wheel, or a
+      local build's pythia8 extension).
+    bundle: [event_gen, pythia]
+  - module: tools.pythia.generate
+    name: PythiaCPPFromRunCardTool
+    description: Generate hadron-level events with Pythia 8 from a .cmnd run
+      card, through a C++ driver compiled against the Pythia 8 install named
+      by pythia_path; same inputs and dataset as PythiaFromRunCardTool, for
+      any Pythia version and build.
+    bundle: pythia_cpp
+  - module: tools.pythia.search
+    name: PythiaSettingsSearchTool
+    description: Search Pythia8's ~2000 run-card settings by name, physics term,
+      or topic, with type, default, and allowed range.
+    bundle: [event_gen, pythia, pythia_cpp]
+  - module: tools.pythia.validate
+    name: ValidatePythiaRunCardTool
+    description: Validate a Pythia8 .cmnd run card before generating events -
+      unknown settings, bad values, and LHE-showering requirements.
+    bundle: [event_gen, pythia, pythia_cpp]
+  - module: tools.sherpa.generate
+    name: SherpaFromRunCardTool
+    description: Generate hadron-level events with Sherpa 3 from a .yaml run
+      card into a ROOT, HepMC3 or JSONL dataset, or straight into Rivet,
+      through Sherpa's Python interface (the sherpa-mc wheel, or a local
+      build's module); nominal weight only.
+    bundle: [event_gen, sherpa]
+  - module: tools.sherpa.generate
+    name: SherpaCPPFromRunCardTool
+    description: Generate hadron-level events with Sherpa 3 from a .yaml run
+      card through a C++ driver compiled against a Sherpa install
+      (sherpa_path, or the sherpa-mc wheel's own libraries); same inputs
+      and dataset as SherpaFromRunCardTool, plus the card's weight
+      variations as named weights.
+    bundle: [event_gen, sherpa, sherpa_cpp]
+  - module: tools.sherpa.validate
+    name: ValidateSherpaRunCardTool
+    description: Validate a Sherpa 3 .yaml run card before generating -
+      unknown or misspelt settings, the shape of beams and processes, and a
+      dry initialisation that reports Sherpa's own errors.
+    bundle: [event_gen, sherpa, sherpa_cpp]
+  - module: tools.cpp.program
+    name: PythiaCPPFromProgramTool
+    description: Compile an agent-written C++ main program against the Pythia
+      8 install named by pythia_path and run it in the sandbox, for what a
+      run card cannot express (UserHooks, custom vetoes, plugins).
+    bundle: pythia_cpp
+  - module: tools.cpp.program
+    name: SherpaCPPFromProgramTool
+    description: Compile an agent-written C++ main program against a Sherpa
+      install (sherpa_path, or the sherpa-mc wheel's own libraries) and run
+      it in the sandbox, for direct use of the Sherpa API.
+    bundle: [sherpa, sherpa_cpp]
+  - module: tools.units.metric_prefix_converter
+    name: MetricPrefixConverter
+    description: Convert between SI metric prefixes for the same base unit.
+    bundle: units
+  - module: tools.units.natural_units_converter
+    name: NaturalUnitsConverter
+    description: Convert between natural units (ℏ=c=1) and SI units.
+    bundle: units
+  - module: tools.events.convert
+    name: ConvertEventsTool
+    description: Convert an event dataset between ROOT, HepMC3 and JSONL,
+      e.g. to HepMC3 for Delphes or Rivet, with the run's beams, weights and
+      cross section.
+    bundle: [events, event_gen, pythia]
+  - module: tools.events.lhe_tool
+    name: SummarizeLHETool
+    description: Summarise an LHE file -- events and weights, the cross section
+      per subprocess (the partial width for a decay sample), the final-state compositions, the decayed intermediates
+      and median pT by species -- to confirm a generated sample is what the
+      process asked for before showering or analysing it.
+    bundle: [mg5, event_gen, analysis]
+  - module: tools.delphes.delphes
+    name: DelphesFromHepMCTool
+    cite_args: [hepmc_path, card]
+    description: Run Delphes fast detector simulation on a HepMC3 event
+      file with a stock or custom detector card.
+    bundle: delphes
+  - module: tools.delphes.delphes
+    name: DelphesROOTToJSONLTool
+    description: Flatten Delphes ROOT output (jets, electrons, muons,
+      photons, MET) into reco-level JSONL via uproot.
+    bundle: delphes
+  - module: tools.rivet.analyses
+    name: RivetFindAnalysesTool
+    description: Search Rivet's ~2000 analyses by measurement, experiment,
+      beams and energy, or describe one (what to generate, its options,
+      histograms and references).
+    bundle: rivet
+  - module: tools.truth.tool
+    name: TruthObjectsTool
+    description: Summarise a generated sample's truth-level objects (prompt
+      dressed leptons, taus and their decay modes, photons, jets, b-jets,
+      missing pT) with Rivet's definitions, before writing a selection on
+      them with tools.truth.objects.
+    bundle: truth
+  - module: tools.selection.tool
+    name: ApplySelectionTool
+    cite_args: [events_path, selection_path, cross_section_pb, luminosity_fb]
+    description: Apply a declared selection file (heptapod-selection/1) to
+      generated events, through truth-level objects or the reconstructed
+      objects of a Delphes ROOT file, and return the cut flow
+      with each cut's source or rationale, the categories' efficiencies and
+      binned observables, and expected events; can refuse unjustified cuts.
+    bundle: selection
+  - module: tools.experiment.tool
+    name: CheckExperimentTool
+    description: Check an experiment description (heptapod-experiment/1), its signatures and the files it names -
+      its objects, efficiency tables, triggers and regions with their decay
+      volumes - and that every value cites a source or gives a rationale.
+    bundle: experiment
+  - module: tools.experiment.tool
+    name: LimitFromYieldsTool
+    cite_args: [yields_path, bins, discovery]
+    description: Upper limit on a signal strength from binned signal and background yields (CLs,
+      asymptotic or exact counting, with log-normal uncertainties), expected with its bands and
+      observed when counts are given, and optionally the discovery significance.
+    bundle: experiment
+  - module: tools.experiment.sensitivity_tool
+    name: YieldsFromSignatureTool
+    cite_args: [experiment, signature, events_path, signal_pb, role]
+    description: Apply a published or designed analysis (a signature of an experiment description,
+      implemented in Python, as a declared selection, or as a Rivet analysis) to events, and write the
+      yield per bin beside its published background, the input of LimitFromYields.
+    bundle: experiment
+  - module: tools.experiment.sensitivity_tool
+    name: BuildEfficiencyMapTool
+    description: The efficiency per category and bin of a signal topology through a signature, on a grid
+      of kinematic parameters, from YieldsFromSignature files; independent of any theory.
+    bundle: experiment
+  - module: tools.experiment.sensitivity_tool
+    name: BuildBackgroundModelTool
+    description: A signature's background at an exposure, from a census of every process that can mimic
+      it, each simulated, quoted or dismissed with its reason.
+    bundle: experiment
+  - module: tools.experiment.sensitivity_tool
+    name: BuildRateLimitTableTool
+    description: The expected and observed limit on a topology's rate, and the 3 and 5 sigma rates, at
+      every point of an efficiency map, at the published exposure or a projection.
+    bundle: experiment
+  - module: tools.experiment.sensitivity_tool
+    name: ExpectedEventsTool
+    description: A theory's produced and selected events over its scan from an efficiency map, with S/B
+      and the discovery significance given a background model.
+    bundle: experiment
+  - module: tools.experiment.tool
+    name: ScreenExperimentTool
+    cite_args: [experiment, signal_path, final_state, signal_rate, resonance.mass_gev]
+    description: Screen a signal against an experiment description - per
+      region (prompt, displaced, far) and per lifetime, the signal
+      efficiency, the SM background in the same final state, the threshold
+      events and the rate limit, and with a signal rate whether it is
+      visible, invisible or marginal. A crude estimate with a stated factor.
+      Takes a description HEPTAPOD ships (ATLAS, CMS, LHCb, Belle II, FASER,
+      NA62) by id, with its background library, or your own; with neither,
+      lists the shipped ones. A selection of mass windows and bounds (a
+      window per resonance of a cascade, with pairing of like objects, and
+      the parent), MET and HT bounds, your own background samples, object
+      threshold overrides; the limit with and without the background
+      uncertainty and the statistics-limited background, reported apart.
+    bundle: experiment
+  - module: tools.rivet.run
+    name: RunRivetTool
+    description: Run Rivet analyses on a HepMC3 event file, after checking
+      the analyses exist and match the events' beams and energy; writes
+      YODA histograms and reports what was filled.
+    bundle: rivet
+  - module: tools.rivet.compare
+    name: RivetCompareTool
+    description: Compare a Rivet run's histograms with the published data
+      bin by bin -- chi2, p-values, pulls and prediction/data ratios.
+    bundle: rivet
+  - module: tools.rivet.plot
+    name: RivetPlotTool
+    description: Plot Rivet histograms against the measured data in Rivet's
+      layout (data points, stepped predictions, variation bands, ratio
+      panel), with an HTML gallery.
+    bundle: rivet
+  - module: tools.rivet.merge
+    name: RivetMergeTool
+    description: Merge the YODA outputs of independent Rivet runs (different
+      seeds or processes) with rivet-merge.
+    bundle: rivet

@@ -1,0 +1,1326 @@
+{
+ "format": "heptapod-experiment/1",
+ "id": "belle2-run1",
+ "version": "0.1.3",
+ "class": "collider_ee",
+ "description": "Belle II at SuperKEKB, $e^+e^-$ collisions at the $\\Upsilon(4S)$ (10.58 GeV, 7 GeV $e^-$ on 4 GeV $e^+$), Run 1 (2019-2022). A crude description for final states with electrons, muons, charged hadrons, photons, missing momentum and recoil mass (prompt), and a displaced-vertex region inside the tracker.",
+ "overview": {
+  "name": "Belle II",
+  "facility": "SuperKEKB asymmetric-energy $e^+e^-$ collider, KEK",
+  "collaboration": "Belle II",
+  "summary": "A hermetic detector at an $e^+e^-$ B factory: silicon pixel and strip vertex detectors and a drift chamber in a 1.5 T solenoid, Cherenkov particle identification, a CsI(Tl) calorimeter, and a $K_L$ and muon detector in the flux return. The 7 GeV electron and 4 GeV positron beams give the centre-of-mass frame a boost of $\\beta\\gamma = 0.28$ along the electron direction.",
+  "setup": [
+   {
+    "component": "Magnet",
+    "description": "superconducting solenoid, 1.5 T, outside the calorimeter",
+    "cite": "solenoid"
+   },
+   {
+    "component": "Tracker",
+    "description": "two-layer silicon pixel detector, four-layer silicon strip detector and central drift chamber",
+    "coverage": {
+     "theta_min_deg": 17,
+     "theta_max_deg": 150
+    },
+    "cite": [
+     "tracker",
+     "trk-cov"
+    ]
+   },
+   {
+    "component": "Particle identification",
+    "description": "time-of-propagation (barrel) and aerogel ring-imaging Cherenkov (forward) detectors",
+    "coverage": {
+     "theta_min_deg": 14,
+     "theta_max_deg": 124
+    },
+    "cite": "pid-cov"
+   },
+   {
+    "component": "Electromagnetic calorimeter",
+    "description": "CsI(Tl) crystals, barrel and two endcaps; reconstructs photons and identifies electrons",
+    "coverage": {
+     "theta_min_deg": 12,
+     "theta_max_deg": 155
+    },
+    "cite": "ecl-cov"
+   },
+   {
+    "component": "K_L and muon detector",
+    "description": "in the iron flux return; identifies muons above about 0.7 GeV",
+    "cite": [
+     "klm",
+     "mu-klm"
+    ]
+   }
+  ],
+  "runs": [
+   {
+    "period": "Run 1",
+    "years": "2019-2022",
+    "beam": "$e^+e^-$, 7 GeV $e^-$ on 4 GeV $e^+$",
+    "sqrt_s_gev": 10.58,
+    "luminosity_fb": 365,
+    "cite": [
+     "run1-dates",
+     "lumi-4s",
+     "beams",
+     "lumi-total",
+     "lid-run1"
+    ],
+    "comment": "At the $\\Upsilon(4S)$; 42.7 fb$^{-1}$ 60 MeV below it and 19.8 fb$^{-1}$ near 10.75 GeV bring the total to 428 fb$^{-1}$."
+   }
+  ],
+  "links": [
+   {
+    "label": "Luminosity paper (arXiv:2407.00965)",
+    "url": "https://arxiv.org/abs/2407.00965"
+   }
+  ]
+ },
+ "exposure": {
+  "sqrt_s_gev": 10.58,
+  "luminosity_fb": 365,
+  "beam1_gev": 7,
+  "beam2_gev": 4,
+  "beam1_pid": 11,
+  "beam2_pid": -11,
+  "cite": [
+   "lumi-4s",
+   "run1-energies",
+   "beams",
+   "axis",
+   "lid-z"
+  ],
+  "comment": "The $\\Upsilon(4S)$ sample of Run 1 ($365.37 \\pm 1.70$ fb$^{-1}$). The off-resonance and scan samples (62 fb$^{-1}$) are not included. Beam 1 is the 7 GeV electron beam (beam1_pid 11), along $+z$; beam 2 the 4 GeV positron beam (beam2_pid -11)."
+ },
+ "objects": {
+  "e": {
+   "p_min": 0.5,
+   "eta_min": -1.317,
+   "eta_max": 1.901,
+   "efficiency": {
+    "axes": [
+     "p",
+     "eta"
+    ],
+    "edges": [
+     [
+      0.5,
+      1.0,
+      1000000000.0
+     ],
+     [
+      -1.317,
+      -0.764,
+      0.489,
+      1.138,
+      1.901
+     ]
+    ],
+    "values": [
+     [
+      0.67,
+      0.9,
+      0.85,
+      0.79
+     ],
+     [
+      0.74,
+      0.99,
+      0.93,
+      0.87
+     ]
+    ]
+   },
+   "resolution": {
+    "axes": [
+     "pt"
+    ],
+    "edges": [
+     [
+      0,
+      1,
+      2,
+      4,
+      6,
+      1000000000.0
+     ]
+    ],
+    "values": [
+     0.0032,
+     0.0036,
+     0.005,
+     0.0067,
+     0.0076
+    ]
+   },
+   "mass_resolution": {
+    "axes": [
+     "mass"
+    ],
+    "edges": [
+     [
+      0,
+      0.5,
+      1,
+      2,
+      4,
+      7,
+      11
+     ]
+    ],
+    "values": [
+     0.0143,
+     0.0087,
+     0.0066,
+     0.0056,
+     0.0051,
+     0.0049
+    ]
+   },
+   "cite": [
+    "trk-cov",
+    "lid-e",
+    "lid-e-back",
+    "lid-e-fig",
+    "pt-res",
+    "mumu-mres",
+    "lid-jpsi"
+   ],
+   "rationale": "Acceptance: the tracker, 17-150 degrees. Lab-frame polar angle, with $+z$ along the 7 GeV electron beam, as a window in signed $\\eta$. Efficiency: the BDT-based identification of the $e^+e^-(\\gamma)$ sample read off its polar-angle panel (0.87 forward, 0.93, 0.99 in the barrel, 0.74 backward of 2.27 rad); below 1 GeV it is scaled by 0.91, the momentum panel's ratio, an assumption. Momenta below 0.5 GeV, where the identification is not shown, are not used. An electron that is not identified remains a track (track_efficiency 1, since the track-finding efficiency is not quoted and is taken as 1, as for h). Resolution: the quoted track $p_T$ resolution $0.1\\%\\,p_T + 0.3\\%$ in quadrature at each bin's upper edge; bremsstrahlung tails are not modelled. Mass resolution: no dielectron resonance search is used, so the dimuon values are taken, which is optimistic. Electrons and muons from hadron decays count (prompt_only false): Belle II identifies leptons track by track from the subdetector likelihoods, with no isolation requirement, and measures the identification in J/psi decays in hadronic events (lid-jpsi).",
+   "prompt_only": false,
+   "track_efficiency": 1.0
+  },
+  "mu": {
+   "p_min": 0.6,
+   "eta_min": -1.317,
+   "eta_max": 1.901,
+   "efficiency": {
+    "axes": [
+     "p"
+    ],
+    "edges": [
+     [
+      0.6,
+      1.0,
+      1000000000.0
+     ]
+    ],
+    "values": [
+     0.93,
+     0.99
+    ]
+   },
+   "resolution": {
+    "axes": [
+     "pt"
+    ],
+    "edges": [
+     [
+      0,
+      1,
+      2,
+      4,
+      6,
+      1000000000.0
+     ]
+    ],
+    "values": [
+     0.0032,
+     0.0036,
+     0.005,
+     0.0067,
+     0.0076
+    ]
+   },
+   "mass_resolution": {
+    "axes": [
+     "mass"
+    ],
+    "edges": [
+     [
+      0,
+      0.5,
+      1,
+      2,
+      4,
+      7,
+      11
+     ]
+    ],
+    "values": [
+     0.0143,
+     0.0087,
+     0.0066,
+     0.0056,
+     0.0051,
+     0.0049
+    ]
+   },
+   "cite": [
+    "trk-cov",
+    "mu-klm",
+    "mu4-id",
+    "mu4-tracks",
+    "mu4-tracks-why",
+    "lid-mu",
+    "lid-mu-low",
+    "lid-klm-reach",
+    "lid-mu-fig",
+    "lid-mu-fig-low",
+    "pt-res",
+    "mumu-mres",
+    "mumu-mrange",
+    "lid-jpsi"
+   ],
+   "rationale": "Acceptance: the tracker. Lab-frame polar angle, with $+z$ along the 7 GeV electron beam, as a window in signed $\\eta$. Efficiency: the muon identification of the four-muon search, which retains 93-99% of muons depending on their momentum. The search does not give the momentum dependence, so 0.93 below 1 GeV and 0.99 above are assumed. This working point is looser than the lepton-identification paper's simple probability above 0.9, which keeps 0.62 at 0.6-1 GeV, 0.83 at 1-1.5 GeV and 0.93 above, and less in the backward region. The looser selection accepts more pions: the search rejects 80-97% of them, and below 1 GeV an efficiency above 80% comes with a pion-as-muon rate above 18%. Pions identified as muons are not modelled, so a background with charged pions is optimistic where a selection relies on muon identification. Below 0.5 GeV no muon reaches the KLM and the identification is poor, so an identified muon needs 0.6 GeV. A muon that is not identified remains a track (track_efficiency 1, since the track-finding efficiency is not quoted and is taken as 1, as for h). A selection can then require tracks of which only some are identified muons, as the four-muon search requires at least three identified muons among four tracks. Resolution: the quoted track $p_T$ resolution. Mass resolution: the quoted 3-50 MeV dimuon resolution between 0.21 and 10.45 GeV, taken as linear in mass (an assumption) and given relative to the mass at each bin's lower edge. Electrons and muons from hadron decays count (prompt_only false): Belle II identifies leptons track by track from the subdetector likelihoods, with no isolation requirement, and measures the identification in J/psi decays in hadronic events (lid-jpsi).",
+   "prompt_only": false,
+   "track_efficiency": 1.0
+  },
+  "h": {
+   "pt_min": 0.25,
+   "eta_min": -1.317,
+   "eta_max": 1.901,
+   "efficiency": 0.84,
+   "resolution": {
+    "axes": [
+     "pt"
+    ],
+    "edges": [
+     [
+      0,
+      1,
+      2,
+      4,
+      6,
+      1000000000.0
+     ]
+    ],
+    "values": [
+     0.0032,
+     0.0036,
+     0.005,
+     0.0067,
+     0.0076
+    ]
+   },
+   "mass_resolution": {
+    "axes": [
+     "mass"
+    ],
+    "edges": [
+     [
+      0,
+      0.5,
+      1,
+      2,
+      4,
+      7,
+      11
+     ]
+    ],
+    "values": [
+     0.0143,
+     0.0087,
+     0.0066,
+     0.0056,
+     0.0051,
+     0.0049
+    ]
+   },
+   "cite": [
+    "trk-cov",
+    "bs-prompt-pid",
+    "bs-disp-pt",
+    "pt-res",
+    "mumu-mres",
+    "mumu-mrange"
+   ],
+   "rationale": "Charged pions, kaons and protons. Acceptance: the tracker. Lab-frame polar angle, with $+z$ along the 7 GeV electron beam, as a window in signed $\\eta$. Threshold: the 0.25 GeV $p_T$ required of displaced tracks in the same search, assumed for prompt hadrons. Efficiency: the prompt pion identification efficiency of about 84%; the kaon efficiency is about 80%, falling to 40% at the highest masses of that search, so 0.84 is optimistic for kaons. The track-finding efficiency is not quoted and is taken as 1. Resolution: the quoted track $p_T$ resolution. Mass resolution: the dimuon values, as for electrons; a charged hadron is a track in the same tracker, and no resonance search in charged hadrons quotes its own, so this is an assumption, optimistic for pions and kaons, which scatter more than muons."
+  },
+  "gamma": {
+   "e_min": 0.2,
+   "eta_min": -1.317,
+   "eta_max": 1.901,
+   "efficiency": 0.95,
+   "resolution": {
+    "axes": [
+     "e"
+    ],
+    "edges": [
+     [
+      0,
+      1,
+      1000000000.0
+     ]
+    ],
+    "values": [
+     0.03,
+     0.02
+    ]
+   },
+   "mass_resolution": {
+    "axes": [
+     "mass"
+    ],
+    "edges": [
+     [
+      0,
+      0.5,
+      1,
+      2,
+      4,
+      7,
+      11
+     ]
+    ],
+    "values": [
+     0.0588,
+     0.0204,
+     0.0105,
+     0.0056,
+     0.0031,
+     0.002
+    ]
+   },
+   "cite": [
+    "ecl-cov",
+    "gamma-cluster",
+    "tmg-gamma",
+    "alp-gamma",
+    "alp20-eres",
+    "alp20-eres-data",
+    "alp-eres",
+    "alp-mres",
+    "alp-mrange"
+   ],
+   "rationale": "Acceptance: 17-150 degrees, the polar range the photon analyses use inside the 12-155 degree calorimeter. Lab-frame polar angle, with $+z$ along the 7 GeV electron beam, as a window in signed $\\eta$. Threshold: the 200 MeV energy of the $\\tau \\to \\mu\\gamma$ photons. Efficiency: 0.95 is assumed; no reconstruction efficiency is quoted. Resolution: about 3% below 1 GeV and 2% above, the simulated energy resolution, in agreement with the 1.4% integrated in data. Mass resolution: the diphoton resolution of the ALP search, 10 to 16 MeV between 0.17 and 9.8 GeV after a kinematic fit to the beam energy, linear in mass (an assumption); it holds for fully reconstructed $e^+e^- \\to$ 3 photons and is optimistic otherwise. Photons from hadron decays count (prompt_only false): a photon is any calorimeter cluster above threshold not associated with a track (gamma-cluster), so pi0 photons are photons.",
+   "prompt_only": false
+  },
+  "met": {
+   "pt_min": 0,
+   "rationale": "Missing $p_T$ is the vector sum of the invisible particles' $p_T$; its resolution is not modelled. Missing energy, missing mass and recoil mass against the beams are the object miss."
+  },
+  "miss": {
+   "mass_resolution": {
+    "axes": [
+     "mass"
+    ],
+    "edges": [
+     [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10.58
+     ]
+    ],
+    "values": [
+     0.55,
+     0.55,
+     0.14,
+     0.0611,
+     0.0338,
+     0.021,
+     0.0139,
+     0.0097,
+     0.0066,
+     0.0043
+    ]
+   },
+   "cite": [
+    "beams",
+    "alp20-recoil-def",
+    "alp20-recoil-res",
+    "alp20-eres"
+   ],
+   "rationale": "The missing four-momentum is the beams (7 GeV $e^-$ along $+z$, 4 GeV $e^+$) minus the reconstructed electrons, muons, photons and charged hadrons; its mass is the recoil mass. Mass resolution: the width of the squared recoil mass against one photon in $e^+e^- \\to \\gamma a$, $\\sigma(M^2_{\\rm recoil})$, read off the 2020 ALP search's figure (about 1.1 GeV$^2$ at 3 GeV falling to 0.5 GeV$^2$ at 9.9 GeV), converted with $\\sigma_M/M = \\sigma(M^2)/2M^2$ at each bin's lower edge. Below 3 GeV, where the figure has no recoil curve, $\\sigma(M^2)$ is held at 1.1 GeV$^2$ (an assumption), and the first bin takes the value at 1 GeV; the recoil mass is poorly measured there (55% at 1 GeV). The figure comes from early data with a 2-3% photon energy resolution; it applies to a recoil against a single photon and is optimistic for recoils against several particles."
+  }
+ },
+ "triggers": [
+  {
+   "id": "ecl-energy-gamma",
+   "objects": [
+    {
+     "type": "gamma",
+     "e_min": 1.0,
+     "eta_min": -0.718,
+     "eta_max": 1.638
+    }
+   ],
+   "efficiency": 0.96,
+   "cite": [
+    "idm-trig",
+    "alp-trig",
+    "alp-trig-eff",
+    "tmg-trig",
+    "tmg-trig-main"
+   ],
+   "rationale": "The calorimeter trigger requires a total energy above 1 GeV within 22-128 degrees and vetoes Bhabha-like topologies. It is approximated by one photon above 1 GeV in that polar range (energy shared among several clusters is ignored, so this is conservative). The 96% is the $\\tau \\to \\mu\\gamma$ retention; the ALP search finds close to 100%. A single-photon final state (dark photon to invisible) is recorded through it."
+  },
+  {
+   "id": "ecl-energy-e",
+   "objects": [
+    {
+     "type": "e",
+     "e_min": 1.5,
+     "eta_min": -0.718,
+     "eta_max": 1.638
+    }
+   ],
+   "efficiency": 0.95,
+   "cite": [
+    "idm-trig",
+    "idm-trig-eff",
+    "trig-ecl-ref",
+    "trig-ecl-e",
+    "tell-trig"
+   ],
+   "rationale": "The same calorimeter trigger, fired by an electron within 22-128 degrees; 1.5 GeV is the offline energy at which the dark Higgs search finds it nearly fully efficient. The 95% is the quoted efficiency for $\\tau \\to e\\ell\\ell$ signal. The Bhabha veto is not modelled, so $e^+e^-$ final states back to back in the c.m. frame are over-accepted."
+  },
+  {
+   "id": "two-track",
+   "objects": [
+    {
+     "type": "track",
+     "pt_min": 0.5,
+     "n_min": 2,
+     "eta_min": -0.549,
+     "eta_max": 1.095
+    }
+   ],
+   "efficiency": 0.89,
+   "cite": [
+    "trig-2trk",
+    "trig-2trk-eff",
+    "trig-3trk-eff"
+   ],
+   "rationale": "A pair of tracks (any charged particles: electrons, muons or charged hadrons) within 37-120 degrees. The required azimuthal opening angle above 90 degrees is not modelled, which overestimates the efficiency for light, boosted pairs. The $p_T$ threshold is the three-track trigger's plateau, assumed to apply."
+  },
+  {
+   "id": "three-track",
+   "objects": [
+    {
+     "type": "track",
+     "pt_min": 0.5,
+     "n_min": 3,
+     "eta_min": -0.549,
+     "eta_max": 1.095
+    }
+   ],
+   "efficiency": 0.99,
+   "cite": [
+    "trig-3trk",
+    "trig-3trk-eff"
+   ],
+   "comment": "At least three tracks (any charged particles) within 37-120 degrees; plateau close to 100% above 0.5 GeV in $p_T$."
+  },
+  {
+   "id": "klm-muon",
+   "objects": [
+    {
+     "type": "mu",
+     "p_min": 0.7,
+     "eta_min": -0.49,
+     "eta_max": 0.74
+    }
+   ],
+   "efficiency": 0.9,
+   "cite": [
+    "trig-klm",
+    "trig-klm-eff",
+    "mu-klm"
+   ],
+   "rationale": "Barrel KLM hits matched to a track, about 90% within 51-117 degrees. A muon must reach the KLM, so the 0.7 GeV momentum above which muon identification relies on it is taken as the threshold."
+  }
+ ],
+ "regions": [
+  {
+   "id": "prompt",
+   "regime": "prompt",
+   "volume": {
+    "r_max_mm": 5,
+    "abs_z_max_mm": 20,
+    "cite": "prompt-dca",
+    "rationale": "Prompt tracks must pass within 0.5 cm of the interaction point transversely and 2 cm longitudinally; a decay inside that is taken as prompt."
+   },
+   "triggers": [
+    "ecl-energy-gamma",
+    "ecl-energy-e",
+    "two-track",
+    "three-track",
+    "klm-muon"
+   ]
+  },
+  {
+   "id": "displaced-vertex",
+   "regime": "displaced",
+   "volume": {
+    "r_min_mm": 2,
+    "r_max_mm": 1100,
+    "z_min_mm": -800,
+    "z_max_mm": 1600,
+    "cite": [
+     "idm-dv-min",
+     "idm-dv-max",
+     "idm-hits"
+    ],
+    "rationale": "A two-track vertex displaced at least 0.2 cm and less than 110 cm transversely, as in the dark Higgs and inelastic dark matter search; tracks need at least 20 tracker hits. The longitudinal extent, -0.8 to 1.6 m (longer forward), is assumed to be roughly the drift chamber's; no source quotes it."
+   },
+   "exposure": {
+    "luminosity_fb": 365,
+    "cite": [
+     "idm-lumi",
+     "idm-lumi-def"
+    ]
+   },
+   "objects": {
+    "e": {
+     "pt_min": 0.25,
+     "p_min": 0.25,
+     "efficiency": 0.67,
+     "mass_resolution": {
+      "axes": [
+       "mass"
+      ],
+      "edges": [
+       [
+        0,
+        0.5,
+        1,
+        2,
+        3
+       ]
+      ],
+      "values": [
+       0.005,
+       0.0033,
+       0.0027,
+       0.0024
+      ]
+     },
+     "cite": [
+      "bs-disp-pt",
+      "bs-disp-pid",
+      "idm-eff",
+      "idm-mres",
+      "idm-mrange"
+     ],
+     "rationale": "Displaced tracks need $p_T$ above 0.25 GeV (the prompt momentum threshold is lowered to match). The best quoted efficiency of the four-track search, 20%, is taken as four tracks at 0.67 each; it falls to a few percent at large displacement, so this is optimistic. The displaced pair identification alone is 96-99% ($ee$) and 89-96% ($\\mu\\mu$). Mass resolution: 1 to 7 MeV between 0.2 and 3 GeV, linear in mass (an assumption)."
+    },
+    "mu": {
+     "pt_min": 0.25,
+     "p_min": 0.25,
+     "efficiency": 0.67,
+     "mass_resolution": {
+      "axes": [
+       "mass"
+      ],
+      "edges": [
+       [
+        0,
+        0.5,
+        1,
+        2,
+        3
+       ]
+      ],
+      "values": [
+       0.005,
+       0.0033,
+       0.0027,
+       0.0024
+      ]
+     },
+     "cite": [
+      "bs-disp-pt",
+      "bs-disp-pid",
+      "bs-disp-trk",
+      "idm-eff",
+      "idm-mres",
+      "idm-mrange"
+     ],
+     "rationale": "As for electrons; the displaced-track finding efficiency differs from simulation by up to 45% per event at large displacement."
+    },
+    "h": {
+     "efficiency": 0.6,
+     "mass_resolution": {
+      "axes": [
+       "mass"
+      ],
+      "edges": [
+       [
+        0,
+        0.5,
+        1,
+        2,
+        3
+       ]
+      ],
+      "values": [
+       0.005,
+       0.0033,
+       0.0027,
+       0.0024
+      ]
+     },
+     "cite": [
+      "bs-disp-pt",
+      "bs-disp-pid",
+      "idm-eff",
+      "idm-mres"
+     ],
+     "rationale": "As for electrons (0.67 per track), times about 0.9 per track for the 75-90% displaced $\\pi^+\\pi^-$ pair identification. The dark Higgs mass resolution is taken for hadron pairs as well."
+    }
+   },
+   "triggers": [
+    "ecl-energy-gamma",
+    "ecl-energy-e"
+   ],
+   "background": {
+    "events": 0,
+    "rel_unc": 1.0,
+    "cite": "idm-bkg",
+    "rationale": "No $\\mu^+\\mu^-$ events were observed in 365 fb$^{-1}$ for two displaced vertices with missing energy; the $\\pi^+\\pi^-$ (8 events) and $K^+K^-$ (1 event) channels saw a few, so the stated zero applies to lepton pairs and is optimistic for a displaced pair of charged hadrons. The selection required four tracks, electrons from one vertex and missing energy, so the count is optimistic for a single displaced pair; photon conversions would dominate a displaced $e^+e^-$ pair without that selection."
+   }
+  }
+ ],
+ "citations": [
+  {
+   "id": "lumi-4s",
+   "source": "Belle-II:2024vuc, arXiv:2407.00965 (TeX source), Measurement of the integrated luminosity of data samples collected during 2019-2022 by the Belle II experiment, Chin. Phys. C 49 (2025) 013001",
+   "locator": "Table 3, Sec. 7, Systematic uncertainties",
+   "quote": "$\\Upsilon(4S)$ & 10.580 & {364.48} $\\pm$ 0.03 $\\pm$ {2.23} & {366.57} $\\pm$ 0.03 $\\pm$ {2.20} & {361.97} $\\pm$ 0.04 $\\pm$ {3.26} & {365.37 $\\pm$ {1.70}}",
+   "file": "sources/arxiv/2407.00965/main.tex",
+   "sha256": "251b5f93b73e894e1ae8db53b26ebb25780718b47883d5a4a557dfce74478efe"
+  },
+  {
+   "id": "lumi-total",
+   "source": "Belle-II:2024vuc, arXiv:2407.00965 (TeX source), Measurement of the integrated luminosity of data samples collected during 2019-2022 by the Belle II experiment, Chin. Phys. C 49 (2025) 013001",
+   "locator": "Abstract",
+   "quote": "The resulting total integrated luminosity obtained from the combination of the three methods is ({427.87 $\\pm$ 2.01})~fb$^{-1}$.",
+   "file": "sources/arxiv/2407.00965/main.tex",
+   "sha256": "251b5f93b73e894e1ae8db53b26ebb25780718b47883d5a4a557dfce74478efe"
+  },
+  {
+   "id": "run1-dates",
+   "source": "Belle-II:2024vuc, arXiv:2407.00965 (TeX source), Measurement of the integrated luminosity of data samples collected during 2019-2022 by the Belle II experiment, Chin. Phys. C 49 (2025) 013001",
+   "locator": "Sec. 3, data sample and Monte Carlo simulation",
+   "quote": "The Run~1 data sample used in this paper was collected from March 2019 to June 2022",
+   "file": "sources/arxiv/2407.00965/main.tex",
+   "sha256": "251b5f93b73e894e1ae8db53b26ebb25780718b47883d5a4a557dfce74478efe"
+  },
+  {
+   "id": "run1-energies",
+   "source": "Belle-II:2024vuc, arXiv:2407.00965 (TeX source), Measurement of the integrated luminosity of data samples collected during 2019-2022 by the Belle II experiment, Chin. Phys. C 49 (2025) 013001",
+   "locator": "Sec. 3, data sample and Monte Carlo simulation",
+   "quote": "``$\\Upsilon(4S)$'' (10.580~GeV), ``off-$\\Upsilon(4S)$'' ({10.517}~GeV)",
+   "file": "sources/arxiv/2407.00965/main.tex",
+   "sha256": "251b5f93b73e894e1ae8db53b26ebb25780718b47883d5a4a557dfce74478efe"
+  },
+  {
+   "id": "beams",
+   "source": "arXiv:2505.09705 (TeX source), Search for a Dark Higgs Boson Produced in Association with Inelastic Dark Matter at the Belle II Experiment",
+   "locator": "Main text (a letter without sections), paragraph 3",
+   "quote": "The beam energies are $7\\gev$ for $e^-$ and $4\\gev$ for $e^+$, resulting in a boost $\\beta\\gamma=0.28$ of the c.m.~frame relative to the laboratory frame.",
+   "file": "sources/arxiv/2505.09705/main.tex",
+   "sha256": "b4e9d49842c8723a57d2fc57ddbf2842334be28b785e01efd7fd2fb2dbe9862f"
+  },
+  {
+   "id": "axis",
+   "source": "arXiv:2505.09705 (TeX source), Search for a Dark Higgs Boson Produced in Association with Inelastic Dark Matter at the Belle II Experiment",
+   "locator": "Main text (a letter without sections), paragraph 4",
+   "quote": "are defined with respect to the detector’s solenoidal axis in the direction of the electron beam.",
+   "file": "sources/arxiv/2505.09705/main.tex",
+   "sha256": "b4e9d49842c8723a57d2fc57ddbf2842334be28b785e01efd7fd2fb2dbe9862f"
+  },
+  {
+   "id": "tracker",
+   "source": "arXiv:2505.09705 (TeX source), Search for a Dark Higgs Boson Produced in Association with Inelastic Dark Matter at the Belle II Experiment",
+   "locator": "Main text (a letter without sections), paragraph 4",
+   "quote": "The trajectories of charged particles~(tracks) are reconstructed by a combination of a two-layer silicon-pixel detector, a four-layer silicon-strip detector, and a central drift chamber~(CDC).",
+   "file": "sources/arxiv/2505.09705/main.tex",
+   "sha256": "b4e9d49842c8723a57d2fc57ddbf2842334be28b785e01efd7fd2fb2dbe9862f"
+  },
+  {
+   "id": "pid-cov",
+   "source": "arXiv:2505.09705 (TeX source), Search for a Dark Higgs Boson Produced in Association with Inelastic Dark Matter at the Belle II Experiment",
+   "locator": "Main text (a letter without sections), paragraph 4",
+   "quote": "The PID detectors cover an angular region of $14^\\circ < \\theta_{\\rm{polar}} < 124^\\circ$.",
+   "file": "sources/arxiv/2505.09705/main.tex",
+   "sha256": "b4e9d49842c8723a57d2fc57ddbf2842334be28b785e01efd7fd2fb2dbe9862f"
+  },
+  {
+   "id": "klm",
+   "source": "arXiv:2505.09705 (TeX source), Search for a Dark Higgs Boson Produced in Association with Inelastic Dark Matter at the Belle II Experiment",
+   "locator": "Main text (a letter without sections), paragraph 4",
+   "quote": "The outermost subdetector is a $K^0_L$ and muon detector~(KLM) which is installed in the iron flux return of the solenoid.",
+   "file": "sources/arxiv/2505.09705/main.tex",
+   "sha256": "b4e9d49842c8723a57d2fc57ddbf2842334be28b785e01efd7fd2fb2dbe9862f"
+  },
+  {
+   "id": "trk-cov",
+   "source": "arXiv:2607.07800 (TeX source), Search for axion-like particles decaying to two photons at Belle II",
+   "locator": "Main text (a letter without sections), paragraph 4",
+   "quote": "The tracking detectors cover an angular region of $17^{\\circ} < \\theta_{\\mathrm{polar}} < 150^{\\circ}$",
+   "file": "sources/arxiv/2607.07800/paper.tex",
+   "sha256": "c680206db82477e61628dd1fe1224dbdc6d0ebc053566938f76849e1ae794102"
+  },
+  {
+   "id": "ecl-cov",
+   "source": "arXiv:2607.07800 (TeX source), Search for axion-like particles decaying to two photons at Belle II",
+   "locator": "Main text (a letter without sections), paragraph 4",
+   "quote": "Photons are reconstructed by an electromagnetic calorimeter~(ECL) that also serves in the identification of electrons, covering $12^{\\circ} < \\theta_{\\mathrm{polar}} < 155^{\\circ}$.",
+   "file": "sources/arxiv/2607.07800/paper.tex",
+   "sha256": "c680206db82477e61628dd1fe1224dbdc6d0ebc053566938f76849e1ae794102"
+  },
+  {
+   "id": "solenoid",
+   "source": "arXiv:2607.07800 (TeX source), Search for axion-like particles decaying to two photons at Belle II",
+   "locator": "Main text (a letter without sections), paragraph 4",
+   "quote": "The ECL is surrounded by a $1.5\\,\\mathrm{T}$ superconducting solenoid.",
+   "file": "sources/arxiv/2607.07800/paper.tex",
+   "sha256": "c680206db82477e61628dd1fe1224dbdc6d0ebc053566938f76849e1ae794102"
+  },
+  {
+   "id": "pt-res",
+   "source": "Belle-II:2022jyy, arXiv:2207.00509 (TeX source), Phys. Rev. Lett. 130 (2023) 071804",
+   "locator": "Main text (a letter without sections), paragraph 4",
+   "quote": "The relative charged-particle transverse momentum resolution is typically 0.1\\% $p_T$ $\\oplus$ 0.3\\%, with $p_T$ expressed in GeV/$c$.",
+   "file": "sources/arxiv/2207.00509/paper_arxiv.tex",
+   "sha256": "5eef80519e60e93bf50c49f79603cec3bd560764461201127ab7842be850df50"
+  },
+  {
+   "id": "mu-klm",
+   "source": "Belle-II:2022jyy, arXiv:2207.00509 (TeX source), Phys. Rev. Lett. 130 (2023) 071804",
+   "locator": "Main text (a letter without sections), paragraph 4",
+   "quote": "The identification of muons uses criteria that rely mostly on  track penetration in the KLM for momenta larger than 0.7~GeV/$c$ and on information from the CDC and ECL otherwise.",
+   "file": "sources/arxiv/2207.00509/paper_arxiv.tex",
+   "sha256": "5eef80519e60e93bf50c49f79603cec3bd560764461201127ab7842be850df50"
+  },
+  {
+   "id": "gamma-cluster",
+   "source": "Belle-II:2022jyy, arXiv:2207.00509 (TeX source), Phys. Rev. Lett. 130 (2023) 071804",
+   "locator": "Main text (a letter without sections), paragraph 5",
+   "quote": "Photons are identified as ECL clusters with energies greater than 100~MeV that are not associated with tracks.",
+   "file": "sources/arxiv/2207.00509/paper_arxiv.tex",
+   "sha256": "5eef80519e60e93bf50c49f79603cec3bd560764461201127ab7842be850df50"
+  },
+  {
+   "id": "trig-2trk",
+   "source": "Belle-II:2022jyy, arXiv:2207.00509 (TeX source), Phys. Rev. Lett. 130 (2023) 071804",
+   "locator": "Main text (a letter without sections), paragraph 8",
+   "quote": "The search uses an online event selection (trigger) that requires at least one pair of tracks in a restricted polar angle acceptance,   $\\theta\\in[37,120]^\\circ$, with an azimuthal opening angle $\\Delta \\phi$ larger than $90^\\circ$",
+   "file": "sources/arxiv/2207.00509/paper_arxiv.tex",
+   "sha256": "5eef80519e60e93bf50c49f79603cec3bd560764461201127ab7842be850df50"
+  },
+  {
+   "id": "trig-2trk-eff",
+   "source": "Belle-II:2022jyy, arXiv:2207.00509 (TeX source), Phys. Rev. Lett. 130 (2023) 071804",
+   "locator": "Main text (a letter without sections), paragraph 9",
+   "quote": "The efficiency of this trigger for $\\Delta \\phi > 90^\\circ$ is 89\\%, measured in $\\mu^+\\mu^-(\\gamma)$  events.",
+   "file": "sources/arxiv/2207.00509/paper_arxiv.tex",
+   "sha256": "5eef80519e60e93bf50c49f79603cec3bd560764461201127ab7842be850df50"
+  },
+  {
+   "id": "prompt-dca",
+   "source": "Belle-II:2022jyy, arXiv:2207.00509 (TeX source), Phys. Rev. Lett. 130 (2023) 071804",
+   "locator": "Main text (a letter without sections), paragraph 10",
+   "quote": "we require that the transverse and longitudinal projections of their distances of closest approach to the  interaction point be smaller than 0.5 and 2.0~cm, respectively.",
+   "file": "sources/arxiv/2207.00509/paper_arxiv.tex",
+   "sha256": "5eef80519e60e93bf50c49f79603cec3bd560764461201127ab7842be850df50"
+  },
+  {
+   "id": "mumu-mres",
+   "source": "Belle-II:2022jyy, arXiv:2207.00509 (TeX source), Phys. Rev. Lett. 130 (2023) 071804",
+   "locator": "Main text (a letter without sections), paragraph 6",
+   "quote": "The resolution on \\aprimemass\\  ranges between 3 and 50~MeV/$c^2$, with an average value of 25~MeV/$c^2$.",
+   "file": "sources/arxiv/2207.00509/paper_arxiv.tex",
+   "sha256": "5eef80519e60e93bf50c49f79603cec3bd560764461201127ab7842be850df50"
+  },
+  {
+   "id": "mumu-mrange",
+   "source": "Belle-II:2022jyy, arXiv:2207.00509 (TeX source), Phys. Rev. Lett. 130 (2023) 071804",
+   "locator": "Main text (a letter without sections), paragraph 6",
+   "quote": "for $A^{\\prime}$ masses ranging from 0.21 to 10.45~\\gevcc",
+   "file": "sources/arxiv/2207.00509/paper_arxiv.tex",
+   "sha256": "5eef80519e60e93bf50c49f79603cec3bd560764461201127ab7842be850df50"
+  },
+  {
+   "id": "trig-3trk",
+   "source": "Belle-II:2024wtd, arXiv:2403.02841 (TeX source), Phys. Rev. D 109 (2024) 112015",
+   "locator": "Sec. 4, Selections, subsection Trigger selections",
+   "quote": "The three-track trigger requires the presence of at least three tracks with $37^\\circ < \\theta < 120^\\circ$.",
+   "file": "sources/arxiv/2403.02841/main.tex",
+   "sha256": "d83f55140c539333e679be7b1c8e5fc32130bf358e2d9deb804af6f003506128"
+  },
+  {
+   "id": "trig-3trk-eff",
+   "source": "Belle-II:2024wtd, arXiv:2403.02841 (TeX source), Phys. Rev. D 109 (2024) 112015",
+   "locator": "Sec. 4, Selections, subsection Trigger selections",
+   "quote": "reaching a plateau close to 100\\% for $p_T$ above 0.5\\gevc.",
+   "file": "sources/arxiv/2403.02841/main.tex",
+   "sha256": "d83f55140c539333e679be7b1c8e5fc32130bf358e2d9deb804af6f003506128"
+  },
+  {
+   "id": "trig-klm",
+   "source": "Belle-II:2024wtd, arXiv:2403.02841 (TeX source), Phys. Rev. D 109 (2024) 112015",
+   "locator": "Sec. 4, Selections, subsection Trigger selections",
+   "quote": "The single-muon trigger is based on the association of hits in the barrel KLM with geometrically matched tracks extrapolated from the inner tracker.",
+   "file": "sources/arxiv/2403.02841/main.tex",
+   "sha256": "d83f55140c539333e679be7b1c8e5fc32130bf358e2d9deb804af6f003506128"
+  },
+  {
+   "id": "trig-klm-eff",
+   "source": "Belle-II:2024wtd, arXiv:2403.02841 (TeX source), Phys. Rev. D 109 (2024) 112015",
+   "locator": "Sec. 4, Selections, subsection Trigger selections",
+   "quote": "reaching a plateau of about 90\\% in the polar angle range $51^\\circ < \\theta < 117^\\circ$.",
+   "file": "sources/arxiv/2403.02841/main.tex",
+   "sha256": "d83f55140c539333e679be7b1c8e5fc32130bf358e2d9deb804af6f003506128"
+  },
+  {
+   "id": "trig-ecl-ref",
+   "source": "Belle-II:2024wtd, arXiv:2403.02841 (TeX source), Phys. Rev. D 109 (2024) 112015",
+   "locator": "Sec. 4, Selections, subsection Trigger selections",
+   "quote": "a reference calorimeter-only trigger, which requires a total energy deposit above 1\\gev in the polar angle region $22^\\circ < \\theta < 128^\\circ$.",
+   "file": "sources/arxiv/2403.02841/main.tex",
+   "sha256": "d83f55140c539333e679be7b1c8e5fc32130bf358e2d9deb804af6f003506128"
+  },
+  {
+   "id": "trig-ecl-e",
+   "source": "Belle-II:2024wtd, arXiv:2403.02841 (TeX source), Phys. Rev. D 109 (2024) 112015",
+   "locator": "Sec. 4, Selections, subsection Trigger selections",
+   "quote": "We require a single electron of sufficient energy to activate the calorimeter trigger.",
+   "file": "sources/arxiv/2403.02841/main.tex",
+   "sha256": "d83f55140c539333e679be7b1c8e5fc32130bf358e2d9deb804af6f003506128"
+  },
+  {
+   "id": "mu4-id",
+   "source": "Belle-II:2024wtd, arXiv:2403.02841 (TeX source), Phys. Rev. D 109 (2024) 112015",
+   "locator": "Sec. 4, Selections, subsection Particle identification",
+   "quote": "The selection retains 93\\%--99\\% of the muons, and rejects 80\\%--97\\% of the pions, depending on their momenta.",
+   "file": "sources/arxiv/2403.02841/main.tex",
+   "sha256": "d83f55140c539333e679be7b1c8e5fc32130bf358e2d9deb804af6f003506128"
+  },
+  {
+   "id": "mu4-tracks",
+   "source": "Belle-II:2024wtd, arXiv:2403.02841 (TeX source), Phys. Rev. D 109 (2024) 112015",
+   "locator": "Sec. 4, Selections, subsection Candidate selections",
+   "quote": "At least three of the tracks must be identified as muons.",
+   "file": "sources/arxiv/2403.02841/main.tex",
+   "sha256": "d83f55140c539333e679be7b1c8e5fc32130bf358e2d9deb804af6f003506128"
+  },
+  {
+   "id": "mu4-tracks-why",
+   "source": "Belle-II:2024wtd, arXiv:2403.02841 (TeX source), Phys. Rev. D 109 (2024) 112015",
+   "locator": "Sec. 4, Selections, subsection Candidate selections",
+   "quote": "This requirement provides better performance than requiring four identified muons or a pair of same-sign muons.",
+   "file": "sources/arxiv/2403.02841/main.tex",
+   "sha256": "d83f55140c539333e679be7b1c8e5fc32130bf358e2d9deb804af6f003506128"
+  },
+  {
+   "id": "alp-gamma",
+   "source": "arXiv:2607.07800 (TeX source), Search for axion-like particles decaying to two photons at Belle II",
+   "locator": "Main text (a letter without sections), paragraph 9",
+   "quote": "They are required to have an energy above $0.5~\\mathrm{GeV}$, a polar angle $17^{\\circ} < \\theta_{\\mathrm{polar}} < 150^{\\circ}$",
+   "file": "sources/arxiv/2607.07800/paper.tex",
+   "sha256": "c680206db82477e61628dd1fe1224dbdc6d0ebc053566938f76849e1ae794102"
+  },
+  {
+   "id": "alp-trig",
+   "source": "arXiv:2607.07800 (TeX source), Search for axion-like particles decaying to two photons at Belle II",
+   "locator": "Main text (a letter without sections), paragraph 16",
+   "quote": "Either the total energy deposition in the ECL in the polar-angle region $22^{\\circ} < \\theta_{\\text{polar}} < 128^{\\circ}$ exceeds $1~\\mathrm{GeV}$ and the event passes a veto of two back-to-back high energy clusters",
+   "file": "sources/arxiv/2607.07800/paper.tex",
+   "sha256": "c680206db82477e61628dd1fe1224dbdc6d0ebc053566938f76849e1ae794102"
+  },
+  {
+   "id": "alp-trig-eff",
+   "source": "arXiv:2607.07800 (TeX source), Search for axion-like particles decaying to two photons at Belle II",
+   "locator": "Main text (a letter without sections), paragraph 16",
+   "quote": "The trigger efficiency is close to 100\\% for all ALP masses passing the previously described selection",
+   "file": "sources/arxiv/2607.07800/paper.tex",
+   "sha256": "c680206db82477e61628dd1fe1224dbdc6d0ebc053566938f76849e1ae794102"
+  },
+  {
+   "id": "alp-eres",
+   "source": "arXiv:2607.07800 (TeX source), Search for axion-like particles decaying to two photons at Belle II",
+   "locator": "Main text (a letter without sections), paragraph 21",
+   "quote": "Integrated over the entire photon energy spectrum, the relative energy resolution is estimated to be approximately $1.4\\%$ in data, while in simulation we find $1.2\\%$.",
+   "file": "sources/arxiv/2607.07800/paper.tex",
+   "sha256": "c680206db82477e61628dd1fe1224dbdc6d0ebc053566938f76849e1ae794102"
+  },
+  {
+   "id": "alp-mres",
+   "source": "arXiv:2607.07800 (TeX source), Search for axion-like particles decaying to two photons at Belle II",
+   "locator": "Main text (a letter without sections), paragraph 18",
+   "quote": "The resolution $\\sigma^{\\text{sig}}_{\\text{DSCB}}$ after kinematic fit increases smoothly from about $10~\\mathrm{MeV}/c^{2}$ for the smallest to about $16~\\mathrm{MeV}/c^{2}$ for the largest ALP masses.",
+   "file": "sources/arxiv/2607.07800/paper.tex",
+   "sha256": "c680206db82477e61628dd1fe1224dbdc6d0ebc053566938f76849e1ae794102"
+  },
+  {
+   "id": "alp-mrange",
+   "source": "arXiv:2607.07800 (TeX source), Search for axion-like particles decaying to two photons at Belle II",
+   "locator": "Main text (a letter without sections), paragraph 2",
+   "quote": "The probed ALP masses span the range $0.17 < m_a < 9.80$\\,$\\mathrm{GeV}/c^{2}$.",
+   "file": "sources/arxiv/2607.07800/paper.tex",
+   "sha256": "c680206db82477e61628dd1fe1224dbdc6d0ebc053566938f76849e1ae794102"
+  },
+  {
+   "id": "alp20-eres",
+   "source": "Belle-II:2020jti, arXiv:2007.13071 (TeX source), Phys. Rev. Lett. 125 (2020) 161806",
+   "locator": "Main text (a letter without sections), paragraph 12",
+   "quote": "The photon-energy resolution $\\sigma(E_{\\gamma})/E_{\\gamma}$ in simulation is about 3\\% for $E_{\\gamma}=0.65$\\,\\energy and improves to about 2\\% for $E_{\\gamma}>1$\\,\\energy.",
+   "file": "sources/arxiv/2007.13071/belle2_alp.tex",
+   "sha256": "b67d60fa362b91df571dc729deb35195e17bf2977da0e359f2325a3905ea3188"
+  },
+  {
+   "id": "alp20-eres-data",
+   "source": "Belle-II:2020jti, arXiv:2007.13071 (TeX source), Phys. Rev. Lett. 125 (2020) 161806",
+   "locator": "Main text (a letter without sections), paragraph 13",
+   "quote": "we find that the photon energy resolution in simulation is better than that in data by at most 30\\% at low energies.",
+   "file": "sources/arxiv/2007.13071/belle2_alp.tex",
+   "sha256": "b67d60fa362b91df571dc729deb35195e17bf2977da0e359f2325a3905ea3188"
+  },
+  {
+   "id": "idm-lumi-def",
+   "source": "arXiv:2505.09705 (TeX source), Search for a Dark Higgs Boson Produced in Association with Inelastic Dark Matter at the Belle II Experiment",
+   "locator": "Preamble, macro definitions",
+   "quote": "\\def\\lumi{\\mbox{365}\\xspace}",
+   "file": "sources/arxiv/2505.09705/main.tex",
+   "sha256": "b4e9d49842c8723a57d2fc57ddbf2842334be28b785e01efd7fd2fb2dbe9862f"
+  },
+  {
+   "id": "idm-lumi",
+   "source": "arXiv:2505.09705 (TeX source), Search for a Dark Higgs Boson Produced in Association with Inelastic Dark Matter at the Belle II Experiment",
+   "locator": "Main text (a letter without sections), paragraph 2",
+   "quote": "We use a $\\lumi~\\invfb$ data sample\\,\\cite{ref:lumi_paper} collected at a center-of-mass~(c.m.) energy of $\\sqrt{s}=10.58\\gev$",
+   "file": "sources/arxiv/2505.09705/main.tex",
+   "sha256": "b4e9d49842c8723a57d2fc57ddbf2842334be28b785e01efd7fd2fb2dbe9862f"
+  },
+  {
+   "id": "idm-trig",
+   "source": "arXiv:2505.09705 (TeX source), Search for a Dark Higgs Boson Produced in Association with Inelastic Dark Matter at the Belle II Experiment",
+   "locator": "Main text (a letter without sections), paragraph 6",
+   "quote": "We use events selected by a calorimeter-only trigger, which requires the sum of energy depositions in the polar angle region $22^{\\circ} < \\theta_{\\rm{polar}} < 128^{\\circ}$ of the ECL to be above 1\\,\\gev.",
+   "file": "sources/arxiv/2505.09705/main.tex",
+   "sha256": "b4e9d49842c8723a57d2fc57ddbf2842334be28b785e01efd7fd2fb2dbe9862f"
+  },
+  {
+   "id": "idm-trig-eff",
+   "source": "arXiv:2505.09705 (TeX source), Search for a Dark Higgs Boson Produced in Association with Inelastic Dark Matter at the Belle II Experiment",
+   "locator": "Main text (a letter without sections), paragraph 7",
+   "quote": "We require that the total deposited energy in this angular region exceeds 1.5\\,\\gev which ensures nearly 100\\% trigger efficiency",
+   "file": "sources/arxiv/2505.09705/main.tex",
+   "sha256": "b4e9d49842c8723a57d2fc57ddbf2842334be28b785e01efd7fd2fb2dbe9862f"
+  },
+  {
+   "id": "idm-dv-min",
+   "source": "arXiv:2505.09705 (TeX source), Search for a Dark Higgs Boson Produced in Association with Inelastic Dark Matter at the Belle II Experiment",
+   "locator": "Main text (a letter without sections), paragraph 8",
+   "quote": "at least one of the two vertices must have a transverse displacement with respect to the IP $d_{\\text{v}}$ of at least $0.2$\\,\\cm.",
+   "file": "sources/arxiv/2505.09705/main.tex",
+   "sha256": "b4e9d49842c8723a57d2fc57ddbf2842334be28b785e01efd7fd2fb2dbe9862f"
+  },
+  {
+   "id": "idm-dv-max",
+   "source": "arXiv:2505.09705 (TeX source), Search for a Dark Higgs Boson Produced in Association with Inelastic Dark Matter at the Belle II Experiment",
+   "locator": "Main text (a letter without sections), paragraph 8",
+   "quote": "To reject contributions from track-pairs produced in hadronic interactions in the ECL, both vertices must have $d_{\\text{v}} < 110$\\,\\cm.",
+   "file": "sources/arxiv/2505.09705/main.tex",
+   "sha256": "b4e9d49842c8723a57d2fc57ddbf2842334be28b785e01efd7fd2fb2dbe9862f"
+  },
+  {
+   "id": "idm-hits",
+   "source": "arXiv:2505.09705 (TeX source), Search for a Dark Higgs Boson Produced in Association with Inelastic Dark Matter at the Belle II Experiment",
+   "locator": "Main text (a letter without sections), paragraph 8",
+   "quote": "We require each track to have at least 20 tracking detector hits.",
+   "file": "sources/arxiv/2505.09705/main.tex",
+   "sha256": "b4e9d49842c8723a57d2fc57ddbf2842334be28b785e01efd7fd2fb2dbe9862f"
+  },
+  {
+   "id": "idm-eff",
+   "source": "arXiv:2505.09705 (TeX source), Search for a Dark Higgs Boson Produced in Association with Inelastic Dark Matter at the Belle II Experiment",
+   "locator": "Main text (a letter without sections), paragraph 11",
+   "quote": "The overall signal selection efficiency is typically a few percent up to 20\\%.",
+   "file": "sources/arxiv/2505.09705/main.tex",
+   "sha256": "b4e9d49842c8723a57d2fc57ddbf2842334be28b785e01efd7fd2fb2dbe9862f"
+  },
+  {
+   "id": "idm-mres",
+   "source": "arXiv:2505.09705 (TeX source), Search for a Dark Higgs Boson Produced in Association with Inelastic Dark Matter at the Belle II Experiment",
+   "locator": "Main text (a letter without sections), paragraph 13",
+   "quote": "The resolution $\\sigma_{\\mathrm{sig}}^{\\mathrm{DSCB}}$ increases smoothly from about 1\\,\\mevcc for a light \\dh\\, to about 7\\,\\mevcc for a heavy \\dh\\, and depends only slightly on the \\dh{} lifetime or final state.",
+   "file": "sources/arxiv/2505.09705/main.tex",
+   "sha256": "b4e9d49842c8723a57d2fc57ddbf2842334be28b785e01efd7fd2fb2dbe9862f"
+  },
+  {
+   "id": "idm-mrange",
+   "source": "arXiv:2505.09705 (TeX source), Search for a Dark Higgs Boson Produced in Association with Inelastic Dark Matter at the Belle II Experiment",
+   "locator": "Main text (a letter without sections), paragraph 5",
+   "quote": "we generate events for \\dh\\, masses between 0.2\\,\\gevcc and 3.0\\,\\gevcc",
+   "file": "sources/arxiv/2505.09705/main.tex",
+   "sha256": "b4e9d49842c8723a57d2fc57ddbf2842334be28b785e01efd7fd2fb2dbe9862f"
+  },
+  {
+   "id": "idm-bkg",
+   "source": "arXiv:2505.09705 (TeX source), Search for a Dark Higgs Boson Produced in Association with Inelastic Dark Matter at the Belle II Experiment",
+   "locator": "Main text (a letter without sections), paragraph 15",
+   "quote": "We find no events in the $\\mu^+\\mu^-$ final state, 8 events in the $\\pi^+\\pi^-$ final state, and one event in the $K^+K^-$ final state.",
+   "file": "sources/arxiv/2505.09705/main.tex",
+   "sha256": "b4e9d49842c8723a57d2fc57ddbf2842334be28b785e01efd7fd2fb2dbe9862f"
+  },
+  {
+   "id": "bs-disp-pt",
+   "source": "Belle-II:2023ueh, arXiv:2306.02830 (TeX source), Phys. Rev. D 108 (2023) L111104",
+   "locator": "Main text (a letter without sections), paragraph 5",
+   "quote": "Displaced tracks are required to correspond to a transverse momentum of greater than 0.25\\,\\gevc, but have no restrictions on their distance of closest approach to the IP.",
+   "file": "sources/arxiv/2306.02830/prl.tex",
+   "sha256": "e79c2d18fd9b6fae67adc0ba3792f9299e2d4f752ebe82a3c0f3cb8270e4a46e"
+  },
+  {
+   "id": "bs-disp-pid",
+   "source": "Belle-II:2023ueh, arXiv:2306.02830 (TeX source), Phys. Rev. D 108 (2023) L111104",
+   "locator": "Main text (a letter without sections), paragraph 6",
+   "quote": "It ranges in 96\\%--99\\% for $e^+e^-$, 89\\%--96\\% for $\\mu^+\\mu^-$, 75\\%--90\\% for $\\pi^+\\pi^-$, and 50\\%--80\\% for $K^+K^-$.",
+   "file": "sources/arxiv/2306.02830/prl.tex",
+   "sha256": "e79c2d18fd9b6fae67adc0ba3792f9299e2d4f752ebe82a3c0f3cb8270e4a46e"
+  },
+  {
+   "id": "bs-disp-trk",
+   "source": "Belle-II:2023ueh, arXiv:2306.02830 (TeX source), Phys. Rev. D 108 (2023) L111104",
+   "locator": "Main text (a letter without sections), paragraph 13",
+   "quote": "This uncertainty varies between zero (prompt) and 45\\% per event depending linearly on the vertex position.",
+   "file": "sources/arxiv/2306.02830/prl.tex",
+   "sha256": "e79c2d18fd9b6fae67adc0ba3792f9299e2d4f752ebe82a3c0f3cb8270e4a46e"
+  },
+  {
+   "id": "lid-run1",
+   "source": "arXiv:2606.26274 (TeX source), Charged-lepton identification at Belle II",
+   "locator": "Abstract",
+   "quote": "which consists of \\SI{428}{fb^{-1}} of data collected at the energy-asymmetric $\\APelectron\\Pelectron$ collider SuperKEKB between 2019 and 2022",
+   "file": "sources/arxiv/2606.26274/main-arXiv.tex",
+   "sha256": "0868ce4563b5a64f38c5eb8b485b21cc6754ec9e2fc7bb94256b794013c500e6"
+  },
+  {
+   "id": "lid-z",
+   "source": "arXiv:2606.26274 (TeX source), Charged-lepton identification at Belle II",
+   "locator": "Sec. 1, Detector",
+   "quote": "with its positive direction nearly coincident with electron-beam direction (the beams collide with a crossing angle of \\SI{83}{mrad})",
+   "file": "sources/arxiv/2606.26274/main-arXiv.tex",
+   "sha256": "0868ce4563b5a64f38c5eb8b485b21cc6754ec9e2fc7bb94256b794013c500e6"
+  },
+  {
+   "id": "lid-e",
+   "source": "arXiv:2606.26274 (TeX source), Charged-lepton identification at Belle II",
+   "locator": "Sec. 7, Conclusions and future prospects",
+   "quote": "with efficiencies exceeding 95\\% in most of the momentum range of interest",
+   "file": "sources/arxiv/2606.26274/main-arXiv.tex",
+   "sha256": "0868ce4563b5a64f38c5eb8b485b21cc6754ec9e2fc7bb94256b794013c500e6"
+  },
+  {
+   "id": "lid-mu",
+   "source": "arXiv:2606.26274 (TeX source), Charged-lepton identification at Belle II",
+   "locator": "Sec. 7, Conclusions and future prospects",
+   "quote": "all three experiments achieved a muon-ID efficiency above 90\\%, with a $\\pi$-as-$\\mu$ mis-ID rate of about 5\\% for momenta greater than $1\\,\\gevc$.",
+   "file": "sources/arxiv/2606.26274/main-arXiv.tex",
+   "sha256": "0868ce4563b5a64f38c5eb8b485b21cc6754ec9e2fc7bb94256b794013c500e6"
+  },
+  {
+   "id": "lid-mu-low",
+   "source": "arXiv:2606.26274 (TeX source), Charged-lepton identification at Belle II",
+   "locator": "Sec. 6, Lepton-identification performance",
+   "quote": "for momenta below $1\\,\\gevc$, we can obtain efficiencies above 80\\% only by accepting $\\pi$-as-$\\mu$ mis-ID rates above the 18 percent level.",
+   "file": "sources/arxiv/2606.26274/main-arXiv.tex",
+   "sha256": "0868ce4563b5a64f38c5eb8b485b21cc6754ec9e2fc7bb94256b794013c500e6"
+  },
+  {
+   "id": "lid-klm-reach",
+   "source": "arXiv:2606.26274 (TeX source), Charged-lepton identification at Belle II",
+   "locator": "Sec. 4, PID probabilities",
+   "quote": "no particles with momenta below \\SI{500}{MeV/c} reach the KLM.",
+   "file": "sources/arxiv/2606.26274/main-arXiv.tex",
+   "sha256": "0868ce4563b5a64f38c5eb8b485b21cc6754ec9e2fc7bb94256b794013c500e6"
+  },
+  {
+   "id": "lid-e-back",
+   "source": "arXiv:2606.26274 (TeX source), Charged-lepton identification at Belle II",
+   "locator": "Sec. 6, Lepton-identification performance, subsection Lepton-ID efficiencies",
+   "quote": "We also see a large drop of performance at $\\theta \\gtrsim 2$ (backward region)",
+   "file": "sources/arxiv/2606.26274/main-arXiv.tex",
+   "sha256": "0868ce4563b5a64f38c5eb8b485b21cc6754ec9e2fc7bb94256b794013c500e6"
+  },
+  {
+   "id": "lid-e-fig",
+   "source": "arXiv:2606.26274 (TeX source), Charged-lepton identification at Belle II",
+   "locator": "Fig. 13 caption, Sec. 6, Lepton-identification performance, subsection Lepton-ID efficiencies, bottom panels (BDT-based), data points (red, data) read off by eye to about 0.02",
+   "quote": "Electron ID efficiency as a function of the momentum (left) and polar angle (right) as measured in the $\\epem \\to \\epem \\, (\\gamma)$ sample using a simple probability $P_e > 0.9$ selection (top) and a BDT-based probability $P_e > 0.9$ selection (bottom).",
+   "file": "sources/arxiv/2606.26274/main-arXiv.tex",
+   "sha256": "0868ce4563b5a64f38c5eb8b485b21cc6754ec9e2fc7bb94256b794013c500e6"
+  },
+  {
+   "id": "lid-mu-fig",
+   "source": "arXiv:2606.26274 (TeX source), Charged-lepton identification at Belle II",
+   "locator": "Fig. 14 caption, Sec. 6, Lepton-identification performance, subsection Lepton-ID efficiencies, top panels (simple probability), data points (red, data) read off by eye to about 0.02",
+   "quote": "Muon ID efficiency as a function of the momentum (left) and polar angle (right) as measured in the $\\epem \\to \\mu^+\\mu^- \\, \\gamma$ sample using a simple probability $P_{\\mu} > 0.9$ selection (top)",
+   "file": "sources/arxiv/2606.26274/main-arXiv.tex",
+   "sha256": "0868ce4563b5a64f38c5eb8b485b21cc6754ec9e2fc7bb94256b794013c500e6"
+  },
+  {
+   "id": "lid-mu-fig-low",
+   "source": "arXiv:2606.26274 (TeX source), Charged-lepton identification at Belle II",
+   "locator": "Fig. 10 caption, Sec. 6, Lepton-identification performance, subsection Lepton-ID efficiencies, top panels (simple probability), data points (red, data) read off by eye to about 0.02",
+   "quote": "Muon ID efficiency as a function of the momentum (left) and polar angle (right) as measured in the $\\epem \\, \\mu^+\\mu^-$ sample using a simple probability $P_{\\mu} > 0.9$ selection (top)",
+   "file": "sources/arxiv/2606.26274/main-arXiv.tex",
+   "sha256": "0868ce4563b5a64f38c5eb8b485b21cc6754ec9e2fc7bb94256b794013c500e6"
+  },
+  {
+   "id": "tmg-trig",
+   "source": "arXiv:2608.23009 (TeX source), Search for the lepton-flavor-violating decay tau -> mu gamma at Belle II",
+   "locator": "Sec. 2, Belle II detector and Datasets",
+   "quote": "The data are selected by a hardware trigger based on energy deposits (clusters) and their topologies in the ECL, with a retention rate of about 96\\%, measured with simulated signal samples.",
+   "file": "sources/arxiv/2608.23009/main.tex",
+   "sha256": "77ba78962f17229bc8907c3695fa681939a8b223c4065b3fd4ffea3f57a3a9af"
+  },
+  {
+   "id": "tmg-trig-main",
+   "source": "arXiv:2608.23009 (TeX source), Search for the lepton-flavor-violating decay tau -> mu gamma at Belle II",
+   "locator": "Sec. 2, Belle II detector and Datasets",
+   "quote": "The main selection requirement is a total ECL energy greater than 1 GeV and a topology incompatible with Bhabha events.",
+   "file": "sources/arxiv/2608.23009/main.tex",
+   "sha256": "77ba78962f17229bc8907c3695fa681939a8b223c4065b3fd4ffea3f57a3a9af"
+  },
+  {
+   "id": "tmg-gamma",
+   "source": "arXiv:2608.23009 (TeX source), Search for the lepton-flavor-violating decay tau -> mu gamma at Belle II",
+   "locator": "Sec. 3, Event Selection",
+   "quote": "They are required to have an energy greater than 200 MeV, a polar angle in the laboratory frame satisfying $-0.866<\\cos\\theta_{\\gamma}<0.957$",
+   "file": "sources/arxiv/2608.23009/main.tex",
+   "sha256": "77ba78962f17229bc8907c3695fa681939a8b223c4065b3fd4ffea3f57a3a9af"
+  },
+  {
+   "id": "tell-trig",
+   "source": "arXiv:2507.18236 (TeX source), Search for the lepton-flavor-violating tau -> e l l decays at Belle II",
+   "locator": "Sec. 2, The Belle II detector, simulation and data samples",
+   "quote": "The trigger efficiency on reconstructed signal candidates, as defined in the following Section,  is about 95\\%.",
+   "file": "sources/arxiv/2507.18236/jhep.tex",
+   "sha256": "157cab4092ca3e5fc29c2a7a9b3bdcda822d461668370590b2208effcf571ce0"
+  },
+  {
+   "id": "alp20-recoil-res",
+   "source": "Belle-II:2020jti, arXiv:2007.13071 (TeX source), Phys. Rev. Lett. 125 (2020) 161806",
+   "locator": "Fig. 2 caption, Main text (a letter without sections), paragraph 11, the recoil curve read off by eye to about 0.05 GeV^2/c^4: sigma(M_recoil^2) about 1.1 GeV^2/c^4 at m_a = 3 GeV/c^2, 1.05 at 5, 1.0 at 6, 0.95 at 7, 0.85 at 8, 0.7 at 9 and 0.5 at 9.9",
+   "quote": "\\minvsq and \\mrecoilsq resolutions with uncertainty as a function of ALP mass $m_a$.",
+   "file": "sources/arxiv/2007.13071/belle2_alp.tex",
+   "sha256": "b67d60fa362b91df571dc729deb35195e17bf2977da0e359f2325a3905ea3188"
+  },
+  {
+   "id": "alp20-recoil-def",
+   "source": "Belle-II:2020jti, arXiv:2007.13071 (TeX source), Phys. Rev. Lett. 125 (2020) 161806",
+   "locator": "Main text (a letter without sections), paragraph 1",
+   "quote": "We search for an ALP signal as a narrow peak in the squared recoil-mass distribution $\\mrecoilsq = s - 2 \\sqrt{s} E_{\\rm{recoil }\\gamma}^{\\rm{c.m.}}$",
+   "file": "sources/arxiv/2007.13071/belle2_alp.tex",
+   "sha256": "b67d60fa362b91df571dc729deb35195e17bf2977da0e359f2325a3905ea3188"
+  },
+  {
+   "id": "bs-prompt-pid",
+   "source": "Belle-II:2023ueh, arXiv:2306.02830 (TeX source), Phys. Rev. D 108 (2023) L111104",
+   "locator": "Main text (a letter without sections), paragraph 6",
+   "quote": "The prompt pion PID efficiency is about 84\\% for all $S$ masses; the prompt kaon PID efficiency is about 80\\% and decreases to 40\\% for the highest $S$ masses.",
+   "file": "sources/arxiv/2306.02830/prl.tex",
+   "sha256": "e79c2d18fd9b6fae67adc0ba3792f9299e2d4f752ebe82a3c0f3cb8270e4a46e"
+  },
+  {
+   "id": "lid-jpsi",
+   "source": "arXiv:2606.26274 (TeX source), Charged-lepton identification at Belle II",
+   "locator": "Sec. 4, Data samples, subsection J/psi -> l+ l-",
+   "quote": "This requirement allows for a measurement of the efficiency in a hadron-enriched environment.",
+   "file": "sources/arxiv/2606.26274/main-arXiv.tex",
+   "sha256": "0868ce4563b5a64f38c5eb8b485b21cc6754ec9e2fc7bb94256b794013c500e6"
+  },
+  {
+   "id": "physics-book-xs",
+   "source": "Belle-II:2018jsg, arXiv:1808.10567 (PDF only; the page text extracted with pdftotext -layout from the arXiv PDF, sha256 87f490d2814f0caa3bbd1408e209661031fe0dd55497787da39725074895e9bd), The Belle II Physics Book, PTEP 2019 (2019) 123C01",
+   "locator": "Sec. 4, Belle II Simulation, Table 18 (p. 47 of 688, PDF page 48)",
+   "quote": "Table 18: Total production cross section from various physics processes from collisions at",
+   "file": "sources/arxiv/1808.10567/page-48.txt",
+   "sha256": "4b1b6f01f6c57b38362bd9e5cedc1da411f5ccf0ed95950662fca7a02376239c"
+  },
+  {
+   "id": "physics-book-monophoton",
+   "source": "Belle-II:2018jsg, arXiv:1808.10567 (PDF only; the page text extracted with pdftotext -layout from the arXiv PDF, sha256 87f490d2814f0caa3bbd1408e209661031fe0dd55497787da39725074895e9bd), The Belle II Physics Book, PTEP 2019 (2019) 123C01",
+   "locator": "Sec. 16.2.1, Search for Dark Photons decaying into Light Dark Matter, Table 143 (p. 562 of 688)",
+   "quote": "Table 143: Expected number of background events after final selection, scaled to an",
+   "file": "sources/arxiv/1808.10567/pages-559-565.txt",
+   "sha256": "127554217efc3beb0461ec9892618bb2b2a5025b80951b53cabb9400be3395b7"
+  },
+  {
+   "id": "physics-book-monophoton-bkg",
+   "source": "Belle-II:2018jsg, arXiv:1808.10567 (PDF only; the page text extracted with pdftotext -layout from the arXiv PDF, sha256 87f490d2814f0caa3bbd1408e209661031fe0dd55497787da39725074895e9bd), The Belle II Physics Book, PTEP 2019 (2019) 123C01",
+   "locator": "Sec. 16.2.1, Search for Dark Photons decaying into Light Dark Matter (p. 559 of 688)",
+   "quote": "The background in this analysis is dominated by high cross section QED processes e+ e− →",
+   "file": "sources/arxiv/1808.10567/pages-559-565.txt",
+   "sha256": "127554217efc3beb0461ec9892618bb2b2a5025b80951b53cabb9400be3395b7"
+  },
+  {
+   "id": "physics-book-monophoton-2gamma",
+   "source": "Belle-II:2018jsg, arXiv:1808.10567 (PDF only; the page text extracted with pdftotext -layout from the arXiv PDF, sha256 87f490d2814f0caa3bbd1408e209661031fe0dd55497787da39725074895e9bd), The Belle II Physics Book, PTEP 2019 (2019) 123C01",
+   "locator": "Sec. 16.2.1, Search for Dark Photons decaying into Light Dark Matter (p. 559 of 688)",
+   "quote": "Two–photon background is not included.",
+   "file": "sources/arxiv/1808.10567/pages-559-565.txt",
+   "sha256": "127554217efc3beb0461ec9892618bb2b2a5025b80951b53cabb9400be3395b7"
+  },
+  {
+   "id": "physics-book-monophoton-window",
+   "source": "Belle-II:2018jsg, arXiv:1808.10567 (PDF only; the page text extracted with pdftotext -layout from the arXiv PDF, sha256 87f490d2814f0caa3bbd1408e209661031fe0dd55497787da39725074895e9bd), The Belle II Physics Book, PTEP 2019 (2019) 123C01",
+   "locator": "Sec. 16.2.1, Search for Dark Photons decaying into Light Dark Matter (p. 563 of 688)",
+   "quote": "The signal region is taken to be the photon energy range [µE − 3σE , µE + 1.5σE ],",
+   "file": "sources/arxiv/1808.10567/pages-559-565.txt",
+   "sha256": "127554217efc3beb0461ec9892618bb2b2a5025b80951b53cabb9400be3395b7"
+  },
+  {
+   "id": "babar-f00",
+   "source": "BaBar:2005uwr, hep-ex/0504001 (TeX source), Measurement of the Branching Fraction of Upsilon(4S) -> B0 B0bar, Phys. Rev. Lett. 95 (2005) 042001",
+   "locator": "Abstract",
+   "quote": "we obtain \n$\\fzz = 0.487 \\pm 0.010(stat) \\pm 0.008(sys)$.",
+   "file": "sources/arxiv/hep-ex-0504001/f00_prl.tex",
+   "sha256": "43f32bdfe2cd49c9fae9ebe8ca104cd70d2b98a4c6e128a1fdf0c812778f2072"
+  },
+  {
+   "id": "lumi-yields",
+   "source": "Belle-II:2024vuc, arXiv:2407.00965 (TeX source), Measurement of the integrated luminosity of data samples collected during 2019-2022 by the Belle II experiment",
+   "locator": "Sec. 5, Table 3 (tab:mc_eff)",
+   "quote": "Dimuon & 1.2344 (1) & {1.1472 (1)} & 25.40 (1) & 1.1719 (1) & 0.9987 (1) & {361.97} (4)\\\\",
+   "file": "sources/arxiv/2407.00965/main.tex",
+   "sha256": "251b5f93b73e894e1ae8db53b26ebb25780718b47883d5a4a557dfce74478efe"
+  },
+  {
+   "id": "lumi-selection",
+   "source": "Belle-II:2024vuc, arXiv:2407.00965 (TeX source), Measurement of the integrated luminosity of data samples collected during 2019-2022 by the Belle II experiment",
+   "locator": "Sec. 4, Event selection",
+   "quote": "We then require that the energies of the selected tracks or clusters fall within the range of 2.50 to 5.82~GeV.",
+   "file": "sources/arxiv/2407.00965/main.tex",
+   "sha256": "251b5f93b73e894e1ae8db53b26ebb25780718b47883d5a4a557dfce74478efe"
+  }
+ ],
+ "notes": [
+  "BaBar and Belle recorded large $e^+e^-$ samples at and near the $\\Upsilon$ resonances; they are not described here.",
+  "Events are screened in the laboratory frame: 7 GeV electrons along $+z$ and 4 GeV positrons along $-z$ ($\\beta\\gamma = 0.28$). A sample generated in the c.m. frame (equal beam energies) is boosted to it by the screen, with the electron beam turned to $+z$ (beam1_pid), and the result says so; every $\\eta$ in this entry is a lab-frame $\\eta$ (cite beams).",
+  "Thresholds are in momentum or energy and acceptances in lab-frame polar angle, as the sources give them; a polar-angle range is a window in signed $\\eta = -\\ln\\tan(\\theta/2)$.",
+  "Jets, b-jets and hadronic taus are not described: at 10.58 GeV hadronic final states are tracks and clusters, and taus enter through their leptons, charged hadrons and photons. Charged pions, kaons and protons are one object, h, with the pion identification efficiency.",
+  "Recoil-mass searches (a single photon plus missing energy, $\\mu^+\\mu^-$ plus missing energy) use miss, the missing four-momentum against the beams, with its mass as the resonance. Missing-energy requirements and the direction of the missing momentum are not expressed.",
+  "The SM backgrounds of the prompt region come from the background library (Pythia 8 at the description's beams, normalised to the Belle II cross sections, with leptons and photons from hadron decays); two-photon processes and the single-photon background with lost particles are quoted, not simulated.",
+  "Low-multiplicity selections bound the counts from above with the screen's at_most, for example one photon and no track.",
+  "Particle misidentification is not modelled: a pion is never taken for a muon or an electron. An electron or muon that fails identification remains an unidentified track, which counts as a track but not as a lepton."
+ ],
+ "backgrounds": {
+  "library": "data/backgrounds/belle2-run1/library.json"
+ }
+}

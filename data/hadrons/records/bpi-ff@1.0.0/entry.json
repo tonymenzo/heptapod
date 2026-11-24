@@ -1,0 +1,229 @@
+{
+ "format": "heptapod-hadronic/2",
+ "id": "bpi-ff",
+ "version": "1.0.0",
+ "kind": "meson_meson_ff",
+ "process": "B -> pi (b -> u vector current)",
+ "variable": {
+  "name": "q2",
+  "unit": "GeV^2",
+  "min": 0.0,
+  "max": 26.46447273351425,
+  "outside": "refuse",
+  "domain_rationale": "the physical region of B -> pi with the fit's own masses, 0 <= q^2 <= (m_P - m_P')^2"
+ },
+ "definition": {
+  "tex": "\\langle P'(k)|\\bar q'\\gamma^\\mu q|P(p)\\rangle = f_+(q^2)\\left[(p+k)^\\mu - \\frac{m_P^2-m_{P'}^2}{q^2}q^\\mu\\right] + f_0(q^2)\\frac{m_P^2-m_{P'}^2}{q^2}q^\\mu,\\ q = p-k",
+  "conventions": "FLAG normalisation; for a neutral B to a charged pion (the isospin factor of B+ -> pi0 is 1/sqrt(2)). f_+(0) = f_0(0).",
+  "cite": "definition"
+ },
+ "components": {
+  "f_plus": {
+   "parametrisation": {
+    "form": "bcl",
+    "t_cut": 29.31482641076224,
+    "t0": 20.1738405089132,
+    "pole_mass": 5.32471
+   },
+   "parameters": {
+    "a_0": {
+     "value": 0.423,
+     "error": 0.021,
+     "cite": "coeff-plus-0"
+    },
+    "a_1": {
+     "value": -0.507,
+     "error": 0.093,
+     "cite": "coeff-plus-1"
+    },
+    "a_2": {
+     "value": -0.75,
+     "error": 0.34,
+     "cite": "coeff-plus-2"
+    }
+   }
+  },
+  "f_zero": {
+   "parametrisation": {
+    "form": "z_expansion",
+    "t_cut": 29.31482641076224,
+    "t0": 20.1738405089132
+   },
+   "parameters": {
+    "a_0": {
+     "value": 0.561,
+     "error": 0.024,
+     "cite": "coeff-zero-0"
+    },
+    "a_1": {
+     "value": -1.42,
+     "error": 0.11,
+     "cite": "coeff-zero-1"
+    },
+    "a_2": {
+     "derived": {
+      "equal_at": {
+       "component": "f_plus",
+       "x": 0.0
+      }
+     },
+     "cite": [
+      "setup-0",
+      "setup-1",
+      "setup-2"
+     ]
+    }
+   }
+  }
+ },
+ "correlations": {
+  "names": [
+   "f_plus.a_0",
+   "f_plus.a_1",
+   "f_plus.a_2",
+   "f_zero.a_0",
+   "f_zero.a_1"
+  ],
+  "matrix": [
+   [
+    1.0,
+    -0.00466,
+    -0.0749,
+    0.402,
+    0.092
+   ],
+   [
+    -0.00466,
+    1.0,
+    0.498,
+    -0.0556,
+    0.659
+   ],
+   [
+    -0.0749,
+    0.498,
+    1.0,
+    -0.152,
+    0.677
+   ],
+   [
+    0.402,
+    -0.0556,
+    -0.152,
+    1.0,
+    -0.548
+   ],
+   [
+    0.092,
+    0.659,
+    0.677,
+    -0.548,
+    1.0
+   ]
+  ]
+ },
+ "alternatives": [],
+ "validation": [
+  {
+   "quantity": "BR(B0 -> pi- l+ nu_l)",
+   "value": 0.00015,
+   "error": 5e-06,
+   "tolerance": 0.2,
+   "cite": "check-br-b0-pi-l-nu-l",
+   "test": "tools/hadrons/tests/test_weak_records.py::test_ff_validation",
+   "kind": "consistency",
+   "inputs": "the record's f_+, |V_ub| (CKM unitarity fit, whose |V_ub| input uses this decay), tau_B0, S_EW; tree level times S_EW"
+  }
+ ],
+ "citations": [
+  {
+   "id": "coeff-plus-0",
+   "source": "FlavourLatticeAveragingGroupFLAG:2024oxs, arXiv:2411.04268v3 (TeX source), Phys.Rev.D 113 (2026) 014508",
+   "locator": "Tab. 38, Sec. 8.3.1",
+   "quote": "\\begin{table}[t]\n\\begin{center}\n\\begin{tabular}{|c|c|ccccc|}\n\\multicolumn{7}{l}{$B\\to \\pi \\; (\\Nf=2+1)$} \\\\[0.2em]\\hline\n        & Central Values & \\multicolumn{5}{|c|}{Correlation Matrix} \\\\[0.2em]\\hline\n$a_0^+$ & 0.423 (21)  &   1 & $-$0.00466 & $-$0.0749 & 0.402 & 0.0920 \\\\[0.2em]\n$a_1^+$ & $-$0.507 (93)  &   $-$0.00466 & 1 & 0.498 & $-$0.0556 & 0.659 \\\\[0.2em]\n$a_2^+$ & $-$0.75 (34)  &  $-$0.0749 & 0.498 & 1 & $-$0.152 & 0.677 \\\\[0.2em]\n$a_0^0$ & 0.561 (24)  &    0.402 & $-$0.0556 & $-$0.152 & 1 & $-$0.548  \\\\[0.2em]\n$a_1^0$ & $-$1.42 (11)  &    0.0920 & 0.659 & 0.677 & $-$0.548 & 1 \\\\[0.2em]\n\\hline\n\\end{tabular}\n\\end{center}\n\\caption{Coefficients and correlation matrix for the $N^+ =N^0=3$ $z$-expansion fit of the $B\\to \\pi$ form factors $f_+$ and $f_0$. The coefficient $a_2^0$ is fixed by the $f_+(q^2=0) = f_0(q^2=0)$ constraint. The chi-square per degree of freedom is $\\chi^2/{\\rm dof} = 43.6/12$ and the errors on the $z$-parameters have been rescaled by  $\\sqrt{\\chi^2/{\\rm dof}} = 1.9$. The lattice calculations that enter this fit are taken from \\SLfnalmilcBpi~\\cite{Lattice:2015tia}, \\SLrbcukqcdBpi~\\cite{Flynn:2015mha} and \\SLjlqcdBpi~\\cite{Colquhoun:2022atw}. The parameterizations are defined in Eqs.~(\\ref{eq:bcl_c}) and (\\ref{eq:bcl_f0}). The form factors can be reconstructed using parameterization and inputs given in Appendix~\\ref{sec:app_B2pi}.\n\\label{tab:FFPI} }",
+   "file": "../../sources/arxiv/2411.04268/HQ/HQSubsections/BSL_B_to_light.tex",
+   "sha256": "749c7c724c4e7f2ca431b869879ab30cad29247a931c7497f54b7366307411d8"
+  },
+  {
+   "id": "coeff-plus-1",
+   "source": "FlavourLatticeAveragingGroupFLAG:2024oxs, arXiv:2411.04268v3 (TeX source), Phys.Rev.D 113 (2026) 014508",
+   "locator": "Tab. 38, Sec. 8.3.1",
+   "quote": "\\begin{table}[t]\n\\begin{center}\n\\begin{tabular}{|c|c|ccccc|}\n\\multicolumn{7}{l}{$B\\to \\pi \\; (\\Nf=2+1)$} \\\\[0.2em]\\hline\n        & Central Values & \\multicolumn{5}{|c|}{Correlation Matrix} \\\\[0.2em]\\hline\n$a_0^+$ & 0.423 (21)  &   1 & $-$0.00466 & $-$0.0749 & 0.402 & 0.0920 \\\\[0.2em]\n$a_1^+$ & $-$0.507 (93)  &   $-$0.00466 & 1 & 0.498 & $-$0.0556 & 0.659 \\\\[0.2em]\n$a_2^+$ & $-$0.75 (34)  &  $-$0.0749 & 0.498 & 1 & $-$0.152 & 0.677 \\\\[0.2em]\n$a_0^0$ & 0.561 (24)  &    0.402 & $-$0.0556 & $-$0.152 & 1 & $-$0.548  \\\\[0.2em]\n$a_1^0$ & $-$1.42 (11)  &    0.0920 & 0.659 & 0.677 & $-$0.548 & 1 \\\\[0.2em]\n\\hline\n\\end{tabular}\n\\end{center}\n\\caption{Coefficients and correlation matrix for the $N^+ =N^0=3$ $z$-expansion fit of the $B\\to \\pi$ form factors $f_+$ and $f_0$. The coefficient $a_2^0$ is fixed by the $f_+(q^2=0) = f_0(q^2=0)$ constraint. The chi-square per degree of freedom is $\\chi^2/{\\rm dof} = 43.6/12$ and the errors on the $z$-parameters have been rescaled by  $\\sqrt{\\chi^2/{\\rm dof}} = 1.9$. The lattice calculations that enter this fit are taken from \\SLfnalmilcBpi~\\cite{Lattice:2015tia}, \\SLrbcukqcdBpi~\\cite{Flynn:2015mha} and \\SLjlqcdBpi~\\cite{Colquhoun:2022atw}. The parameterizations are defined in Eqs.~(\\ref{eq:bcl_c}) and (\\ref{eq:bcl_f0}). The form factors can be reconstructed using parameterization and inputs given in Appendix~\\ref{sec:app_B2pi}.\n\\label{tab:FFPI} }",
+   "file": "../../sources/arxiv/2411.04268/HQ/HQSubsections/BSL_B_to_light.tex",
+   "sha256": "749c7c724c4e7f2ca431b869879ab30cad29247a931c7497f54b7366307411d8"
+  },
+  {
+   "id": "coeff-plus-2",
+   "source": "FlavourLatticeAveragingGroupFLAG:2024oxs, arXiv:2411.04268v3 (TeX source), Phys.Rev.D 113 (2026) 014508",
+   "locator": "Tab. 38, Sec. 8.3.1",
+   "quote": "\\begin{table}[t]\n\\begin{center}\n\\begin{tabular}{|c|c|ccccc|}\n\\multicolumn{7}{l}{$B\\to \\pi \\; (\\Nf=2+1)$} \\\\[0.2em]\\hline\n        & Central Values & \\multicolumn{5}{|c|}{Correlation Matrix} \\\\[0.2em]\\hline\n$a_0^+$ & 0.423 (21)  &   1 & $-$0.00466 & $-$0.0749 & 0.402 & 0.0920 \\\\[0.2em]\n$a_1^+$ & $-$0.507 (93)  &   $-$0.00466 & 1 & 0.498 & $-$0.0556 & 0.659 \\\\[0.2em]\n$a_2^+$ & $-$0.75 (34)  &  $-$0.0749 & 0.498 & 1 & $-$0.152 & 0.677 \\\\[0.2em]\n$a_0^0$ & 0.561 (24)  &    0.402 & $-$0.0556 & $-$0.152 & 1 & $-$0.548  \\\\[0.2em]\n$a_1^0$ & $-$1.42 (11)  &    0.0920 & 0.659 & 0.677 & $-$0.548 & 1 \\\\[0.2em]\n\\hline\n\\end{tabular}\n\\end{center}\n\\caption{Coefficients and correlation matrix for the $N^+ =N^0=3$ $z$-expansion fit of the $B\\to \\pi$ form factors $f_+$ and $f_0$. The coefficient $a_2^0$ is fixed by the $f_+(q^2=0) = f_0(q^2=0)$ constraint. The chi-square per degree of freedom is $\\chi^2/{\\rm dof} = 43.6/12$ and the errors on the $z$-parameters have been rescaled by  $\\sqrt{\\chi^2/{\\rm dof}} = 1.9$. The lattice calculations that enter this fit are taken from \\SLfnalmilcBpi~\\cite{Lattice:2015tia}, \\SLrbcukqcdBpi~\\cite{Flynn:2015mha} and \\SLjlqcdBpi~\\cite{Colquhoun:2022atw}. The parameterizations are defined in Eqs.~(\\ref{eq:bcl_c}) and (\\ref{eq:bcl_f0}). The form factors can be reconstructed using parameterization and inputs given in Appendix~\\ref{sec:app_B2pi}.\n\\label{tab:FFPI} }",
+   "file": "../../sources/arxiv/2411.04268/HQ/HQSubsections/BSL_B_to_light.tex",
+   "sha256": "749c7c724c4e7f2ca431b869879ab30cad29247a931c7497f54b7366307411d8"
+  },
+  {
+   "id": "coeff-zero-0",
+   "source": "FlavourLatticeAveragingGroupFLAG:2024oxs, arXiv:2411.04268v3 (TeX source), Phys.Rev.D 113 (2026) 014508",
+   "locator": "Tab. 38, Sec. 8.3.1",
+   "quote": "\\begin{table}[t]\n\\begin{center}\n\\begin{tabular}{|c|c|ccccc|}\n\\multicolumn{7}{l}{$B\\to \\pi \\; (\\Nf=2+1)$} \\\\[0.2em]\\hline\n        & Central Values & \\multicolumn{5}{|c|}{Correlation Matrix} \\\\[0.2em]\\hline\n$a_0^+$ & 0.423 (21)  &   1 & $-$0.00466 & $-$0.0749 & 0.402 & 0.0920 \\\\[0.2em]\n$a_1^+$ & $-$0.507 (93)  &   $-$0.00466 & 1 & 0.498 & $-$0.0556 & 0.659 \\\\[0.2em]\n$a_2^+$ & $-$0.75 (34)  &  $-$0.0749 & 0.498 & 1 & $-$0.152 & 0.677 \\\\[0.2em]\n$a_0^0$ & 0.561 (24)  &    0.402 & $-$0.0556 & $-$0.152 & 1 & $-$0.548  \\\\[0.2em]\n$a_1^0$ & $-$1.42 (11)  &    0.0920 & 0.659 & 0.677 & $-$0.548 & 1 \\\\[0.2em]\n\\hline\n\\end{tabular}\n\\end{center}\n\\caption{Coefficients and correlation matrix for the $N^+ =N^0=3$ $z$-expansion fit of the $B\\to \\pi$ form factors $f_+$ and $f_0$. The coefficient $a_2^0$ is fixed by the $f_+(q^2=0) = f_0(q^2=0)$ constraint. The chi-square per degree of freedom is $\\chi^2/{\\rm dof} = 43.6/12$ and the errors on the $z$-parameters have been rescaled by  $\\sqrt{\\chi^2/{\\rm dof}} = 1.9$. The lattice calculations that enter this fit are taken from \\SLfnalmilcBpi~\\cite{Lattice:2015tia}, \\SLrbcukqcdBpi~\\cite{Flynn:2015mha} and \\SLjlqcdBpi~\\cite{Colquhoun:2022atw}. The parameterizations are defined in Eqs.~(\\ref{eq:bcl_c}) and (\\ref{eq:bcl_f0}). The form factors can be reconstructed using parameterization and inputs given in Appendix~\\ref{sec:app_B2pi}.\n\\label{tab:FFPI} }",
+   "file": "../../sources/arxiv/2411.04268/HQ/HQSubsections/BSL_B_to_light.tex",
+   "sha256": "749c7c724c4e7f2ca431b869879ab30cad29247a931c7497f54b7366307411d8"
+  },
+  {
+   "id": "coeff-zero-1",
+   "source": "FlavourLatticeAveragingGroupFLAG:2024oxs, arXiv:2411.04268v3 (TeX source), Phys.Rev.D 113 (2026) 014508",
+   "locator": "Tab. 38, Sec. 8.3.1",
+   "quote": "\\begin{table}[t]\n\\begin{center}\n\\begin{tabular}{|c|c|ccccc|}\n\\multicolumn{7}{l}{$B\\to \\pi \\; (\\Nf=2+1)$} \\\\[0.2em]\\hline\n        & Central Values & \\multicolumn{5}{|c|}{Correlation Matrix} \\\\[0.2em]\\hline\n$a_0^+$ & 0.423 (21)  &   1 & $-$0.00466 & $-$0.0749 & 0.402 & 0.0920 \\\\[0.2em]\n$a_1^+$ & $-$0.507 (93)  &   $-$0.00466 & 1 & 0.498 & $-$0.0556 & 0.659 \\\\[0.2em]\n$a_2^+$ & $-$0.75 (34)  &  $-$0.0749 & 0.498 & 1 & $-$0.152 & 0.677 \\\\[0.2em]\n$a_0^0$ & 0.561 (24)  &    0.402 & $-$0.0556 & $-$0.152 & 1 & $-$0.548  \\\\[0.2em]\n$a_1^0$ & $-$1.42 (11)  &    0.0920 & 0.659 & 0.677 & $-$0.548 & 1 \\\\[0.2em]\n\\hline\n\\end{tabular}\n\\end{center}\n\\caption{Coefficients and correlation matrix for the $N^+ =N^0=3$ $z$-expansion fit of the $B\\to \\pi$ form factors $f_+$ and $f_0$. The coefficient $a_2^0$ is fixed by the $f_+(q^2=0) = f_0(q^2=0)$ constraint. The chi-square per degree of freedom is $\\chi^2/{\\rm dof} = 43.6/12$ and the errors on the $z$-parameters have been rescaled by  $\\sqrt{\\chi^2/{\\rm dof}} = 1.9$. The lattice calculations that enter this fit are taken from \\SLfnalmilcBpi~\\cite{Lattice:2015tia}, \\SLrbcukqcdBpi~\\cite{Flynn:2015mha} and \\SLjlqcdBpi~\\cite{Colquhoun:2022atw}. The parameterizations are defined in Eqs.~(\\ref{eq:bcl_c}) and (\\ref{eq:bcl_f0}). The form factors can be reconstructed using parameterization and inputs given in Appendix~\\ref{sec:app_B2pi}.\n\\label{tab:FFPI} }",
+   "file": "../../sources/arxiv/2411.04268/HQ/HQSubsections/BSL_B_to_light.tex",
+   "sha256": "749c7c724c4e7f2ca431b869879ab30cad29247a931c7497f54b7366307411d8"
+  },
+  {
+   "id": "correlations",
+   "source": "FlavourLatticeAveragingGroupFLAG:2024oxs, arXiv:2411.04268v3 (TeX source), Phys.Rev.D 113 (2026) 014508",
+   "locator": "Tab. 38, Sec. 8.3.1",
+   "quote": "\\begin{table}[t]\n\\begin{center}\n\\begin{tabular}{|c|c|ccccc|}\n\\multicolumn{7}{l}{$B\\to \\pi \\; (\\Nf=2+1)$} \\\\[0.2em]\\hline\n        & Central Values & \\multicolumn{5}{|c|}{Correlation Matrix} \\\\[0.2em]\\hline\n$a_0^+$ & 0.423 (21)  &   1 & $-$0.00466 & $-$0.0749 & 0.402 & 0.0920 \\\\[0.2em]\n$a_1^+$ & $-$0.507 (93)  &   $-$0.00466 & 1 & 0.498 & $-$0.0556 & 0.659 \\\\[0.2em]\n$a_2^+$ & $-$0.75 (34)  &  $-$0.0749 & 0.498 & 1 & $-$0.152 & 0.677 \\\\[0.2em]\n$a_0^0$ & 0.561 (24)  &    0.402 & $-$0.0556 & $-$0.152 & 1 & $-$0.548  \\\\[0.2em]\n$a_1^0$ & $-$1.42 (11)  &    0.0920 & 0.659 & 0.677 & $-$0.548 & 1 \\\\[0.2em]\n\\hline\n\\end{tabular}\n\\end{center}\n\\caption{Coefficients and correlation matrix for the $N^+ =N^0=3$ $z$-expansion fit of the $B\\to \\pi$ form factors $f_+$ and $f_0$. The coefficient $a_2^0$ is fixed by the $f_+(q^2=0) = f_0(q^2=0)$ constraint. The chi-square per degree of freedom is $\\chi^2/{\\rm dof} = 43.6/12$ and the errors on the $z$-parameters have been rescaled by  $\\sqrt{\\chi^2/{\\rm dof}} = 1.9$. The lattice calculations that enter this fit are taken from \\SLfnalmilcBpi~\\cite{Lattice:2015tia}, \\SLrbcukqcdBpi~\\cite{Flynn:2015mha} and \\SLjlqcdBpi~\\cite{Colquhoun:2022atw}. The parameterizations are defined in Eqs.~(\\ref{eq:bcl_c}) and (\\ref{eq:bcl_f0}). The form factors can be reconstructed using parameterization and inputs given in Appendix~\\ref{sec:app_B2pi}.\n\\label{tab:FFPI} }",
+   "file": "../../sources/arxiv/2411.04268/HQ/HQSubsections/BSL_B_to_light.tex",
+   "sha256": "749c7c724c4e7f2ca431b869879ab30cad29247a931c7497f54b7366307411d8"
+  },
+  {
+   "id": "definition",
+   "source": "FlavourLatticeAveragingGroupFLAG:2024oxs, arXiv:2411.04268v3 (TeX source), Phys.Rev.D 113 (2026) 014508",
+   "locator": "Eq. (134), Sec. 7.2",
+   "quote": "The vector and scalar form\nfactors $f_+(q^2)$ and $f_0(q^2)$ parameterize the hadronic matrix\nelement of the heavy-to-light quark flavour-changing vector current\n$V_\\mu = \\overline{x} \\gamma_\\mu c$,\n%\n\\begin{equation}\n\\langle P| V_\\mu | D \\rangle  = f_+(q^2) \\left( {p_D}_\\mu+ {p_P}_\\mu - \\frac{m_D^2 - m_P^2}{q^2}\\,q_\\mu \\right) + f_0(q^2) \\frac{m_D^2 - m_P^2}{q^2}\\,q_\\mu \\,,\n\\end{equation}\n%\nand satisfy the kinematic constraint $f_+(0) = f_0(0)$.  Because the contribution to the decay width from",
+   "file": "../../sources/arxiv/2411.04268/HQ/HQSubsections/DSL.tex",
+   "sha256": "7d6f325000f07bbac023c3377a4b5bb3559fb1311f17c97c9208f3d8cb77671d"
+  },
+  {
+   "id": "setup-0",
+   "source": "FlavourLatticeAveragingGroupFLAG:2024oxs, arXiv:2411.04268v3 (TeX source), Phys.Rev.D 113 (2026) 014508",
+   "locator": "App. B.3.2, Eqs. (537)-(538)",
+   "quote": "\\subsubsection{$B\\to \\pi$ form factors}\n\\label{sec:app_B2pi}\n%\nBCL parameterization:\n%\n\\begin{align}\nf_+(q^2) &= \\frac{1}{1-q^2/m_{B^*}^2}\\,\\sum_{n=0}^{N^+-1} a_n^{+}\\left[z^n-(-1)^{n-N^+}\\,\\frac{n}{N^+}\\,z^N\\right] \\; , \\\\\nf_0(q^2) &= \\sum_{n=0}^{N^0-1} a_n^{0} z^n \\; .\n\\end{align}\n%\nThe kinematical constraint $f_+(0)=f_0(0)$ is implemented expressing $a^0_{N^0-1}$ in terms of the other coefficients. We use $t_+=(m_B+m_\\pi)^2$ and $t_0 = (m_B+m_\\pi)(\\sqrt{m_B}-\\sqrt{m_\\pi})$. The numerical inputs are: $m_{B^*} = 5.32471$ GeV, $m_B = 5.27934$ GeV and $m_\\pi = 0.1349768$ GeV.",
+   "file": "../../sources/arxiv/2411.04268/Glossary/app_zParameterization.tex",
+   "sha256": "1308c274a55b52ad881c90849b61d1e6e7e7709b3522a9cbde19f4614c3fc155"
+  },
+  {
+   "id": "setup-1",
+   "source": "FlavourLatticeAveragingGroupFLAG:2024oxs, arXiv:2411.04268v3 (TeX source), Phys.Rev.D 113 (2026) 014508",
+   "locator": "Sec. 8.3.1",
+   "quote": "uncertainty due to truncating the series expansion by considering fits\nto different orders in $z$.  In Fig.~\\ref{fig:LQCDzfit} (left), we show\n$(1-q^2/m_{B^*}^2)\nf_+(q^2)$ and $f_0 (q^2)$ versus $z$; Fig.~\\ref{fig:LQCDzfit} (right) shows the full form factors versus $q^2$.\nThe fit has $\\chi^2/{\\rm dof} = 43.6/12$ with\n$N^+ = N^0 = 3$. \nThe poor quality of the fit is caused by tensions between the results from the different\ncollaborations; in particular in the slopes of $f_0$, which are very constrained due to strong correlations between data points. We have therefore\nrescaled the uncertainties of the $z$ parameters by $\\sqrt{\\chi^2/{\\rm dof}} = 1.9$.\nWe point out that tensions in the form factors, especially in $f_0$, might be an artifact associated with the basis of form factors employed to take the continuum limit, as explained in Appendix~\\ref{sec:zparam}.\nThe outcome of the five-parameter $N^+ =N^0=3$ BCL fit to the FNAL/MILC~15, RBC/UKQCD~15, and \\SLjlqcdBpi~calculations is shown in Tab.~\\ref{tab:FFPI}. \n\nThe fit shown in Tab.~\\ref{tab:FFPI}\ncan therefore be used as the averaged FLAG result for the lattice-computed form\nfactor $f_+(q^2)$. The coefficient $a_3^+$ can be obtained from the\nvalues for $a_0^+$--$a_2^+$ using Eq.~(\\ref{eq:red_coeff}). The\ncoefficient $a_2^0$ can be obtained from all other coefficients",
+   "file": "../../sources/arxiv/2411.04268/HQ/HQSubsections/BSL_B_to_light.tex",
+   "sha256": "749c7c724c4e7f2ca431b869879ab30cad29247a931c7497f54b7366307411d8"
+  },
+  {
+   "id": "setup-2",
+   "source": "FlavourLatticeAveragingGroupFLAG:2024oxs, arXiv:2411.04268v3 (TeX source), Phys.Rev.D 113 (2026) 014508",
+   "locator": "Eq. (522), App. B.2",
+   "quote": "provides sufficiently stringent bounds for the current level of\nexperimental and theoretical precision.  It is actually possible to\noptimize the properties of the expansion by taking\n\\begin{gather}\nt_0 = t_{\\rm opt} = (m_B+m_\\pi)(\\sqrt{m_B}-\\sqrt{m_\\pi})^2\\,,\n\\end{gather}",
+   "file": "../../sources/arxiv/2411.04268/Glossary/app_zParameterization.tex",
+   "sha256": "1308c274a55b52ad881c90849b61d1e6e7e7709b3522a9cbde19f4614c3fc155"
+  },
+  {
+   "id": "check-br-b0-pi-l-nu-l",
+   "source": "ParticleDataGroup:2026mpi, PDG API edition 2026 (https://pdgapi.lbl.gov/summaries/S042, data release 2026-05-30, CC BY 4.0), Int. J. Mod. Phys. A 41 (2026) 2630011",
+   "locator": "PDG 2026 summary, pdgid S042.150",
+   "quote": "\"pdgid\": \"S042.150\", \"description\": \"B0 --> pi- lepton+ nu_lepton\", \"mode_number\": 23, \"section\": \"Semileptonic and leptonic modes\", \"pdg_values\": [ { \"value\": 1.5E-4, \"error_positive\": 5.0E-6, \"error_negative\": 5.0E-6, \"value_text\": \"(1.50+-0.05)E-4\", \"type\": \"OUR AVERAGE\"",
+   "file": "../../sources/pdg/S042.json",
+   "sha256": "00d4f57237a16ca1d66a063c285556b383cc734dd72b6d580ef9839304e912b0"
+  }
+ ],
+ "notes": "FLAG 2024 fit (Nf = 2+1) to FNAL/MILC 15, RBC/UKQCD 15 and JLQCD 22, N+ = N0 = 3; errors rescaled by 1.9. App. B.3.2 prints t_0 = (m_B + m_pi)(sqrt(m_B) - sqrt(m_pi)) without the square of Eq. (522); that expression is not a squared mass, so the record uses Eq. (522). Kinematic inputs (FLAG App. B.3): m = 5.27934 and 0.1349768 GeV, t_+ = 29.3148 GeV^2, t_- = 26.4645 GeV^2, t_0 = 20.1738 GeV^2, f_+ pole 5.32471 GeV, no f_0 pole."
+}

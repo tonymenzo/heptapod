@@ -1,0 +1,230 @@
+{
+  "status_code": 200,
+  "status_message": "OK",
+  "request_timestamp": "2026-11-13 10:56:38 PST",
+  "request_url": "https://pdgapi.lbl.gov/summaries/M018",
+  "edition": "2026",
+  "about": "For further information see https://pdg.lbl.gov/api",
+  "pdgid": "M018",
+  "description": "K^*(892)",
+  "summaries": {
+    "properties": [
+      {
+        "pdgid": "M018TMP",
+        "description": "K*(892) T-Matrix Pole sqrt(s)",
+        "pdg_values": [
+          {
+            "value_text": "(890+-14) - i (26+-6)",
+            "unit": "MeV",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M018M1",
+        "description": "CHARGED ONLY, HADROPRODUCED",
+        "pdg_values": [
+          {
+            "value": 891.882454260085,
+            "error_positive": 0.2311072255904166,
+            "error_negative": 0.2311072255904166,
+            "value_text": "891.88+-0.23",
+            "unit": "MeV",
+            "scale_factor": 1.005251,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M018MCT",
+        "description": "CHARGED ONLY, PRODUCED IN tau LEPTON DECAYS",
+        "pdg_values": [
+          {
+            "value": 895.47,
+            "error_positive": 0.766550715869472,
+            "error_negative": 0.766550715869472,
+            "value_text": "895.5+-0.8",
+            "unit": "MeV",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M018M2",
+        "description": "NEUTRAL ONLY",
+        "pdg_values": [
+          {
+            "value": 895.5564491633554,
+            "error_positive": 0.2035793881115591,
+            "error_negative": 0.2050633570239769,
+            "value_text": "895.56+-0.20",
+            "unit": "MeV",
+            "scale_factor": 1.665971,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M018D",
+        "description": "mass(K*(892)0)-mass(K*(892)+-)",
+        "pdg_values": [
+          {
+            "value": 6.668337441796768,
+            "error_positive": 1.153524602464475,
+            "error_negative": 1.153524602464475,
+            "value_text": "6.7+-1.2",
+            "unit": "MeV",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M018R",
+        "description": "K*(892) RANGE PARAMETER",
+        "pdg_values": [
+          {
+            "value": 2.974105095665411,
+            "error_positive": 0.5518894871585169,
+            "error_negative": 0.5285508418225892,
+            "value_text": "3.0+-0.5",
+            "unit": "GeV**-1",
+            "scale_factor": 1.175784,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M018W1",
+        "description": "CHARGED ONLY, HADROPRODUCED",
+        "pdg_values": [
+          {
+            "value": 48.46220245736426,
+            "error_positive": 1.189202181804293,
+            "error_negative": 1.189202181804293,
+            "value_text": "48.5+-1.2",
+            "unit": "MeV",
+            "scale_factor": 2.070638,
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "M018W5",
+        "description": "CHARGED ONLY, PRODUCED IN tau LEPTON DECAYS",
+        "pdg_values": [
+          {
+            "value": 46.2,
+            "error_positive": 1.341640786499874,
+            "error_negative": 1.341640786499874,
+            "value_text": "46.2+-1.3",
+            "unit": "MeV",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M018W2",
+        "description": "NEUTRAL ONLY",
+        "pdg_values": [
+          {
+            "value": 47.07456128077299,
+            "error_positive": 0.493474968508372,
+            "error_negative": 0.493474968508372,
+            "value_text": "47.1+-0.5",
+            "unit": "MeV",
+            "scale_factor": 2.039284,
+            "type": "OUR FIT"
+          }
+        ]
+      }
+    ],
+    "branching_fractions": [
+      {
+        "pdgid": "M018.1",
+        "description": "K^*(892) --> K pi",
+        "mode_number": 1,
+        "pdg_values": [
+          {
+            "value_text": "(~100)E-2",
+            "type": "OUR EVALUATION"
+          }
+        ]
+      },
+      {
+        "pdgid": "M018.11",
+        "description": "K^*(892) --> (K pi)+-",
+        "mode_number": 2,
+        "pdg_values": [
+          {
+            "value": 0.9989582334518478,
+            "error_positive": 9.730774387768862E-5,
+            "error_negative": 9.730774387768862E-5,
+            "value_text": "(99.896+-0.010)E-2",
+            "scale_factor": 1.027176,
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "M018.12",
+        "description": "K^*(892) --> (K pi)0",
+        "mode_number": 3,
+        "pdg_values": [
+          {
+            "value": 0.9975252026395924,
+            "error_positive": 2.118992428512805E-4,
+            "error_negative": 2.118992428512805E-4,
+            "value_text": "(99.753+-0.021)E-2",
+            "scale_factor": 1.005744,
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "M018.4",
+        "description": "K^*(892) --> K0 gamma",
+        "mode_number": 4,
+        "pdg_values": [
+          {
+            "value": 0.002474797360407541,
+            "error_positive": 2.118992428512805E-4,
+            "error_negative": 2.118992428512805E-4,
+            "value_text": "(2.47+-0.21)E-3",
+            "scale_factor": 1.005744,
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "M018.3",
+        "description": "K^*(892) --> K+- gamma",
+        "mode_number": 5,
+        "pdg_values": [
+          {
+            "value": 0.001041766548152233,
+            "error_positive": 9.730774387768862E-5,
+            "error_negative": 9.730774387768862E-5,
+            "value_text": "(1.04+-0.10)E-3",
+            "scale_factor": 1.027176,
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "M018.2",
+        "description": "K^*(892) --> K pi pi",
+        "mode_number": 6,
+        "pdg_values": [
+          {
+            "value": 7.0E-4,
+            "value_text": "<7 E-4",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 95.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      }
+    ]
+  }
+}

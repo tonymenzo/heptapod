@@ -1,0 +1,41 @@
+{
+ "format": "heptapod-hadronic/2",
+ "id": "fbc",
+ "version": "1.0.0",
+ "kind": "decay_constant",
+ "process": "B_c+ -> vacuum (axial current)",
+ "unit": "GeV",
+ "definition": {
+  "tex": "\\langle 0|\\bar b\\gamma^\\mu\\gamma_5 c|B_c^-(p)\\rangle = i p^\\mu f_{B_c}",
+  "conventions": "The normalisation in which f_pi+ is about 130 MeV (Gamma(P -> l nu) is proportional to f_P^2/(8 pi)); a source in the f_pi ~ 92 MeV normalisation must be multiplied by sqrt(2). The value is for the isospin-symmetric or charged meson as stated in the notes, in GeV. HPQCD 2012 uses the same normalisation as FLAG (f_pi ~ 130 MeV); the matrix element is written here in the FLAG form."
+ },
+ "parametrisation": {
+  "form": "constant"
+ },
+ "parameters": {
+  "value": {
+   "value": 0.427,
+   "error": 0.006,
+   "cite": "value",
+   "note": "427(6) MeV as quoted; HPQCD 2012, Nf = 2+1, HISQ b quarks"
+  }
+ },
+ "alternatives": [
+  {
+   "id": "fbc-hpqcd15@1.0.0",
+   "why": "HPQCD 2015, Nf = 2+1+1 with NRQCD b quarks, 434(15) MeV"
+  }
+ ],
+ "validation": [],
+ "citations": [
+  {
+   "id": "value",
+   "source": "McNeile:2012qf, arXiv:1207.0994v1 (TeX source), Phys.Rev.D 86 (2012) 074503",
+   "locator": "Conclusions",
+   "quote": "We determine the $B_c$ decay constant as 427(6) MeV",
+   "file": "../../sources/arxiv/1207.0994/hisqpaper.tex",
+   "sha256": "36414c38847a4079b9ed573a368a8a2f3e53d2b5a333589773861dfaf7995c56"
+  }
+ ],
+ "notes": "No FLAG average exists for f_Bc. The paper quotes 0.427(6)(2) GeV in the text and 427(6) MeV in the conclusions; the record takes the latter."
+}

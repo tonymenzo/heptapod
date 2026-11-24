@@ -1,0 +1,4305 @@
+{
+  "status_code": 200,
+  "status_message": "OK",
+  "request_timestamp": "2026-11-13 10:51:29 PST",
+  "request_url": "https://pdgapi.lbl.gov/summaries/S035",
+  "edition": "2026",
+  "about": "For further information see https://pdg.lbl.gov/api",
+  "pdgid": "S035",
+  "description": "tau",
+  "summaries": {
+    "properties": [
+      {
+        "pdgid": "S035M",
+        "description": "tau MASS",
+        "pdg_values": [
+          {
+            "value": 1776.93246513409,
+            "error_positive": 0.08491495391323055,
+            "error_negative": 0.08758019173411406,
+            "value_text": "1776.93+-0.09",
+            "unit": "MeV",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035MDF",
+        "description": "(mass(tau+)-mass(tau-))/m(average)",
+        "pdg_values": [
+          {
+            "value": 2.8E-4,
+            "value_text": "<2.8 E-4",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "BEST LIMIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035T",
+        "description": "tau MEAN LIFE",
+        "pdg_values": [
+          {
+            "value": 2.902908481725749E-13,
+            "error_positive": 5.252136673846729E-16,
+            "error_negative": 5.252136673846729E-16,
+            "value_text": "(2.903+-0.005)E-13",
+            "unit": "s",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035TDF",
+        "description": "(meanlife(tau+)-meanlife(tau-))/meanlife(average)",
+        "pdg_values": [
+          {
+            "value": 0.007,
+            "value_text": "< 7.0 E-3",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "BEST LIMIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035MM",
+        "description": "mu_tau/(ehbar/2m_tau)-1 = (g_tau-2)/2",
+        "pdg_values": [
+          {
+            "value": 0.00115,
+            "error_positive": 0.00355,
+            "error_negative": 0.00355,
+            "value_text": "-0.0024 to 0.0047",
+            "is_limit": true,
+            "confidence_level": 95.0,
+            "type": "BEST LIMIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035EDM",
+        "description": "Re(d(tau))",
+        "pdg_values": [
+          {
+            "value": -6.500000000000001E-18,
+            "error_positive": 1.25E-17,
+            "error_negative": 1.25E-17,
+            "value_text": "-1.85E-17 to 6.1E-18",
+            "is_limit": true,
+            "unit": "e cm",
+            "confidence_level": 95.0,
+            "type": "BEST LIMIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035EDI",
+        "description": "Im(d(tau))",
+        "pdg_values": [
+          {
+            "value": -3.85E-18,
+            "error_positive": 6.15E-18,
+            "error_negative": 6.15E-18,
+            "value_text": "-1.03E-17 to 2.3E-18",
+            "is_limit": true,
+            "unit": "e cm",
+            "confidence_level": 95.0,
+            "type": "BEST LIMIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035WDM",
+        "description": "Re(d(tau)**w)",
+        "pdg_values": [
+          {
+            "value": 5.0E-18,
+            "value_text": "<0.50 E-17",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "unit": "e cm",
+            "confidence_level": 95.0,
+            "type": "BEST LIMIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035WDI",
+        "description": "Im(d(tau)**w)",
+        "pdg_values": [
+          {
+            "value": 1.1E-17,
+            "value_text": "<1.1 E-17",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "unit": "e cm",
+            "confidence_level": 95.0,
+            "type": "BEST LIMIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035WMM",
+        "description": "Re(alpha(tau)**w)",
+        "pdg_values": [
+          {
+            "value": 0.0011,
+            "value_text": "<1.1 E-3",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 95.0,
+            "type": "BEST LIMIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035WMI",
+        "description": "Im(alpha(tau)**w)",
+        "pdg_values": [
+          {
+            "value": 0.0027,
+            "value_text": "<2.7 E-3",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 95.0,
+            "type": "BEST LIMIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035DR1",
+        "description": "tau+- --> pi+- K0S nu_tau (RATE DIFFERENCE) / (RATE SUM)",
+        "pdg_values": [
+          {
+            "value": -0.0036,
+            "error_positive": 0.002549509756796392,
+            "error_negative": 0.002549509756796392,
+            "value_text": "-0.0036+-0.0025",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035RHO",
+        "description": "rho(e or mu) PARAMETER",
+        "pdg_values": [
+          {
+            "value": 0.745,
+            "error_positive": 0.008,
+            "error_negative": 0.008,
+            "value_text": "0.745+-0.008",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035RHE",
+        "description": "rho(e) PARAMETER",
+        "pdg_values": [
+          {
+            "value": 0.747,
+            "error_positive": 0.01,
+            "error_negative": 0.01,
+            "value_text": "0.747+-0.010",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035RHM",
+        "description": "rho(mu) PARAMETER",
+        "pdg_values": [
+          {
+            "value": 0.763,
+            "error_positive": 0.02,
+            "error_negative": 0.02,
+            "value_text": "0.763+-0.020",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035XI",
+        "description": "xi(e or mu) PARAMETER",
+        "pdg_values": [
+          {
+            "value": 0.985,
+            "error_positive": 0.03,
+            "error_negative": 0.03,
+            "value_text": "0.985+-0.030",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035XE",
+        "description": "xi(e) PARAMETER",
+        "pdg_values": [
+          {
+            "value": 0.994,
+            "error_positive": 0.04,
+            "error_negative": 0.04,
+            "value_text": "0.994+-0.040",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035XM",
+        "description": "xi(mu) PARAMETER",
+        "pdg_values": [
+          {
+            "value": 1.03,
+            "error_positive": 0.059,
+            "error_negative": 0.059,
+            "value_text": "1.030+-0.059",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035ETA",
+        "description": "eta(e or mu) PARAMETER",
+        "pdg_values": [
+          {
+            "value": 0.013,
+            "error_positive": 0.02,
+            "error_negative": 0.02,
+            "value_text": "0.013+-0.020",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035ETM",
+        "description": "eta(mu) PARAMETER",
+        "pdg_values": [
+          {
+            "value": 0.094,
+            "error_positive": 0.073,
+            "error_negative": 0.073,
+            "value_text": "0.094+-0.073",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035DXI",
+        "description": "(deltaxi)(e or mu) PARAMETER",
+        "pdg_values": [
+          {
+            "value": 0.746,
+            "error_positive": 0.021,
+            "error_negative": 0.021,
+            "value_text": "0.746+-0.021",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035DXE",
+        "description": "(deltaxi)(e) PARAMETER",
+        "pdg_values": [
+          {
+            "value": 0.734,
+            "error_positive": 0.028,
+            "error_negative": 0.028,
+            "value_text": "0.734+-0.028",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035DXM",
+        "description": "(deltaxi)(mu) PARAMETER",
+        "pdg_values": [
+          {
+            "value": 0.778,
+            "error_positive": 0.037,
+            "error_negative": 0.037,
+            "value_text": "0.778+-0.037",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035XPI",
+        "description": "xi(pi) PARAMETER",
+        "pdg_values": [
+          {
+            "value": 0.993,
+            "error_positive": 0.022,
+            "error_negative": 0.022,
+            "value_text": "0.993+-0.022",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035XRH",
+        "description": "xi(rho) PARAMETER",
+        "pdg_values": [
+          {
+            "value": 0.994,
+            "error_positive": 0.008,
+            "error_negative": 0.008,
+            "value_text": "0.994+-0.008",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035XA1",
+        "description": "xi(a_1) PARAMETER",
+        "pdg_values": [
+          {
+            "value": 1.001,
+            "error_positive": 0.027,
+            "error_negative": 0.027,
+            "value_text": "1.001+-0.027",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035XAL",
+        "description": "xi(all hadronic modes) PARAMETER",
+        "pdg_values": [
+          {
+            "value": 0.995,
+            "error_positive": 0.007,
+            "error_negative": 0.007,
+            "value_text": "0.995+-0.007",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035A00",
+        "description": "xi'(mu) PARAMETER",
+        "pdg_values": [
+          {
+            "value": 0.22,
+            "error_positive": 1.0295630140987,
+            "error_negative": 1.0295630140987,
+            "value_text": "0.2+-1.0",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035BEM",
+        "description": "etabar(mu) PARAMETER",
+        "pdg_values": [
+          {
+            "value": -1.3,
+            "error_positive": 1.7,
+            "error_negative": 1.7,
+            "value_text": "-1.3+-1.7",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035XIK",
+        "description": "(xikappa)(e or mu) PARAMETER",
+        "pdg_values": [
+          {
+            "value": 0.5,
+            "error_positive": 0.447213595499958,
+            "error_negative": 0.447213595499958,
+            "value_text": "0.5+-0.4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035XKE",
+        "description": "(xikappa)(e) PARAMETER",
+        "pdg_values": [
+          {
+            "value": -0.4,
+            "error_positive": 1.20415945787923,
+            "error_negative": 1.20415945787923,
+            "value_text": "-0.4+-1.2",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035XKM",
+        "description": "(xikappa)(mu) PARAMETER",
+        "pdg_values": [
+          {
+            "value": 0.8,
+            "error_positive": 0.5830951894845301,
+            "error_negative": 0.5830951894845301,
+            "value_text": "0.8+-0.6",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      }
+    ],
+    "branching_fractions": [
+      {
+        "pdgid": "S035.219",
+        "description": "tau- --> particle->=0 neutrals >=0K0 nu_tau (``1-prong'')",
+        "mode_number": 1,
+        "section": "Modes with one charged particle",
+        "pdg_values": [
+          {
+            "value": 0.8523630666,
+            "error_positive": 6.170926312E-4,
+            "error_negative": 6.170926312E-4,
+            "value_text": "(85.24+-0.06)E-2",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.191",
+        "description": "tau- --> particle->=0 neutrals >=0K(L)0 nu_tau",
+        "mode_number": 2,
+        "section": "Modes with one charged particle",
+        "pdg_values": [
+          {
+            "value": 0.8457722292,
+            "error_positive": 6.284623668E-4,
+            "error_negative": 6.284623668E-4,
+            "value_text": "(84.58+-0.06)E-2",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.1",
+        "description": "tau- --> mu- nubar_mu nu_tau",
+        "mode_number": 3,
+        "section": "Modes with one charged particle",
+        "pdg_values": [
+          {
+            "value": 0.1736568957,
+            "error_positive": 3.552621718E-4,
+            "error_negative": 3.552621718E-4,
+            "value_text": "(17.37+-0.04)E-2",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.76",
+        "description": "tau- --> mu- nubar_mu nu_tau gamma",
+        "mode_number": 4,
+        "section": "Modes with one charged particle",
+        "pdg_values": [
+          {
+            "value": 0.003667770213057452,
+            "error_positive": 8.38698843629748E-5,
+            "error_negative": 8.38698843629748E-5,
+            "value_text": "(3.67+-0.08)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.2",
+        "description": "tau- --> e- nubar_e nu_tau",
+        "mode_number": 5,
+        "section": "Modes with one charged particle",
+        "pdg_values": [
+          {
+            "value": 0.1784677289,
+            "error_positive": 3.680678929E-4,
+            "error_negative": 3.680678929E-4,
+            "value_text": "(17.85+-0.04)E-2",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.274",
+        "description": "tau- --> e- nubar_e nu_tau gamma",
+        "mode_number": 6,
+        "section": "Modes with one charged particle",
+        "pdg_values": [
+          {
+            "value": 0.01828924568983645,
+            "error_positive": 4.620840560834312E-4,
+            "error_negative": 4.620840560834312E-4,
+            "value_text": "(1.83+-0.05)E-2",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.181",
+        "description": "tau- --> h- >=0K(L)0 nu_tau",
+        "mode_number": 7,
+        "section": "Modes with one charged particle",
+        "pdg_values": [
+          {
+            "value": 0.1202864118,
+            "error_positive": 5.281244634E-4,
+            "error_negative": 5.281244634E-4,
+            "value_text": "(12.03+-0.05)E-2",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.217",
+        "description": "tau- --> h- nu_tau",
+        "mode_number": 8,
+        "section": "Modes with one charged particle",
+        "pdg_values": [
+          {
+            "value": 0.1151166459,
+            "error_positive": 5.253695441E-4,
+            "error_negative": 5.253695441E-4,
+            "value_text": "(11.51+-0.05)E-2",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.12",
+        "description": "tau- --> pi- nu_tau",
+        "mode_number": 9,
+        "section": "Modes with one charged particle",
+        "pdg_values": [
+          {
+            "value": 0.1081512536,
+            "error_positive": 5.120351249E-4,
+            "error_negative": 5.120351249E-4,
+            "value_text": "(10.82+-0.05)E-2",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.7",
+        "description": "tau- --> K- nu_tau",
+        "mode_number": 10,
+        "section": "Modes with one charged particle",
+        "pdg_values": [
+          {
+            "value": 0.00696539233,
+            "error_positive": 9.598156738E-5,
+            "error_negative": 9.598156738E-5,
+            "value_text": "(6.97+-0.10)E-3",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.192",
+        "description": "tau- --> h- >=1 neutrals nu_tau",
+        "mode_number": 11,
+        "section": "Modes with one charged particle",
+        "pdg_values": [
+          {
+            "value": 0.3700431167,
+            "error_positive": 8.760599622E-4,
+            "error_negative": 8.760599622E-4,
+            "value_text": "(37.00+-0.09)E-2",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.299",
+        "description": "tau- --> h- >= 1pi0 nu_tau (ex.K0)",
+        "mode_number": 12,
+        "section": "Modes with one charged particle",
+        "pdg_values": [
+          {
+            "value": 0.3650484251,
+            "error_positive": 8.794064436E-4,
+            "error_negative": 8.794064436E-4,
+            "value_text": "(36.50+-0.09)E-2",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.171",
+        "description": "tau- --> h- pi0 nu_tau",
+        "mode_number": 13,
+        "section": "Modes with one charged particle",
+        "pdg_values": [
+          {
+            "value": 0.2592590019,
+            "error_positive": 8.927641342E-4,
+            "error_negative": 8.927641342E-4,
+            "value_text": "(25.93+-0.09)E-2",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.16",
+        "description": "tau- --> pi- pi0 nu_tau",
+        "mode_number": 14,
+        "section": "Modes with one charged particle",
+        "pdg_values": [
+          {
+            "value": 0.2549309362,
+            "error_positive": 8.932430891E-4,
+            "error_negative": 8.932430891E-4,
+            "value_text": "(25.49+-0.09)E-2",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.24",
+        "description": "tau- --> pi- pi0 non-rho(770) nu_tau",
+        "mode_number": 15,
+        "section": "Modes with one charged particle",
+        "pdg_values": [
+          {
+            "value": 0.003,
+            "error_positive": 0.003162277660168379,
+            "error_negative": 0.003162277660168379,
+            "value_text": "(3.0+-3.2)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.182",
+        "description": "tau- --> K- pi0 nu_tau",
+        "mode_number": 16,
+        "section": "Modes with one charged particle",
+        "pdg_values": [
+          {
+            "value": 0.004328065711,
+            "error_positive": 1.478948428E-4,
+            "error_negative": 1.478948428E-4,
+            "value_text": "(4.33+-0.15)E-3",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.19",
+        "description": "tau- --> h- >= 2pi0 nu_tau",
+        "mode_number": 17,
+        "section": "Modes with one charged particle",
+        "pdg_values": [
+          {
+            "value": 0.1081436654,
+            "error_positive": 9.217010435E-4,
+            "error_negative": 9.217010435E-4,
+            "value_text": "(10.81+-0.09)E-2",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.218",
+        "description": "tau- --> h- 2pi0 nu_tau",
+        "mode_number": 18,
+        "section": "Modes with one charged particle",
+        "pdg_values": [
+          {
+            "value": 0.09475179214,
+            "error_positive": 9.677968273E-4,
+            "error_negative": 9.677968273E-4,
+            "value_text": "(9.48+-0.10)E-2",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.27",
+        "description": "tau- --> h- 2pi0 nu_tau (ex.K0)",
+        "mode_number": 19,
+        "section": "Modes with one charged particle",
+        "pdg_values": [
+          {
+            "value": 0.0932372839,
+            "error_positive": 9.681235009E-4,
+            "error_negative": 9.681235009E-4,
+            "value_text": "(9.32+-0.10)E-2",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.201",
+        "description": "tau- --> pi- 2pi0 nu_tau (ex.K0)",
+        "mode_number": 20,
+        "section": "Modes with one charged particle",
+        "pdg_values": [
+          {
+            "value": 0.09258992944,
+            "error_positive": 9.642303596E-4,
+            "error_negative": 9.642303596E-4,
+            "value_text": "(9.26+-0.10)E-2",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.282",
+        "description": "tau- --> pi- 2pi0 nu_tau (ex.K0), scalar",
+        "mode_number": 21,
+        "section": "Modes with one charged particle",
+        "pdg_values": [
+          {
+            "value": 0.009,
+            "value_text": "<9 E-3",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 95.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.283",
+        "description": "tau- --> pi- 2pi0 nu_tau (ex.K0), vector",
+        "mode_number": 22,
+        "section": "Modes with one charged particle",
+        "pdg_values": [
+          {
+            "value": 0.007,
+            "value_text": "<7 E-3",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 95.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.115",
+        "description": "tau- --> K- 2pi0 nu_tau (ex.K0)",
+        "mode_number": 23,
+        "section": "Modes with one charged particle",
+        "pdg_values": [
+          {
+            "value": 6.47354459E-4,
+            "error_positive": 2.179559037E-4,
+            "error_negative": 2.179559037E-4,
+            "value_text": "(6.5+-2.2)E-4",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.79",
+        "description": "tau- --> h- >= 3pi0 nu_tau",
+        "mode_number": 24,
+        "section": "Modes with one charged particle",
+        "pdg_values": [
+          {
+            "value": 0.01339656323,
+            "error_positive": 6.54381133E-4,
+            "error_negative": 6.54381133E-4,
+            "value_text": "(1.34+-0.07)E-2",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.300",
+        "description": "tau- --> h- >= 3pi0 nu_tau (ex. K0)",
+        "mode_number": 25,
+        "section": "Modes with one charged particle",
+        "pdg_values": [
+          {
+            "value": 0.01255213933,
+            "error_positive": 6.544238783E-4,
+            "error_negative": 6.544238783E-4,
+            "value_text": "(1.26+-0.07)E-2",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.26",
+        "description": "tau- --> h- 3pi0 nu_tau",
+        "mode_number": 26,
+        "section": "Modes with one charged particle",
+        "pdg_values": [
+          {
+            "value": 0.01177893105,
+            "error_positive": 7.1632201E-4,
+            "error_negative": 7.1632201E-4,
+            "value_text": "(1.18+-0.07)E-2",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.203",
+        "description": "tau- --> pi- 3pi0 nu_tau (ex.K0)",
+        "mode_number": 27,
+        "section": "Modes with one charged particle",
+        "pdg_values": [
+          {
+            "value": 0.01043515512,
+            "error_positive": 7.070269583E-4,
+            "error_negative": 7.070269583E-4,
+            "value_text": "(1.04+-0.07)E-2",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.116",
+        "description": "tau- --> K- 3pi0 nu_tau (ex.K0, eta)",
+        "mode_number": 28,
+        "section": "Modes with one charged particle",
+        "pdg_values": [
+          {
+            "value": 4.774839071E-4,
+            "error_positive": 2.122212392E-4,
+            "error_negative": 2.122212392E-4,
+            "value_text": "(4.8+-2.1)E-4",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.220",
+        "description": "tau- --> h- 4pi0 nu_tau (ex.K0)",
+        "mode_number": 29,
+        "section": "Modes with one charged particle",
+        "pdg_values": [
+          {
+            "value": 0.00158910165,
+            "error_positive": 3.909631055E-4,
+            "error_negative": 3.909631055E-4,
+            "value_text": "(1.6+-0.4)E-3",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.110",
+        "description": "tau- --> h- 4pi0 nu_tau (ex.K0,eta)",
+        "mode_number": 30,
+        "section": "Modes with one charged particle",
+        "pdg_values": [
+          {
+            "value": 0.0011210976,
+            "error_positive": 3.90718379E-4,
+            "error_negative": 3.90718379E-4,
+            "value_text": "(1.1+-0.4)E-3",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.344",
+        "description": "tau- --> a_1(1260) nu_tau --> pi- gamma nu_tau",
+        "mode_number": 31,
+        "section": "Modes with one charged particle",
+        "pdg_values": [
+          {
+            "value": 3.969711524E-4,
+            "error_positive": 1.451099647E-4,
+            "error_negative": 1.451099647E-4,
+            "value_text": "(4.0+-1.5)E-4",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.198",
+        "description": "tau- --> K- >=0pi0 >=0K0 >=0gamma nu_tau",
+        "mode_number": 32,
+        "section": "Modes with one charged particle",
+        "pdg_values": [
+          {
+            "value": 0.01551995042,
+            "error_positive": 2.883274353E-4,
+            "error_negative": 2.883274353E-4,
+            "value_text": "(1.552+-0.029)E-2",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.11",
+        "description": "tau- --> K- >=1 (pi0 or K0 or gamma) nu_tau",
+        "mode_number": 33,
+        "section": "Modes with one charged particle",
+        "pdg_values": [
+          {
+            "value": 0.008589337343,
+            "error_positive": 2.768995646E-4,
+            "error_negative": 2.768995646E-4,
+            "value_text": "(8.59+-0.28)E-3",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.127",
+        "description": "tau- --> K0S (particles)- nu_tau",
+        "mode_number": 34,
+        "section": "Modes with K0's",
+        "pdg_values": [
+          {
+            "value": 0.009431534116,
+            "error_positive": 2.759149693E-4,
+            "error_negative": 2.759149693E-4,
+            "value_text": "(9.43+-0.28)E-3",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.212",
+        "description": "tau- --> h- Kbar0 nu_tau",
+        "mode_number": 35,
+        "section": "Modes with K0's",
+        "pdg_values": [
+          {
+            "value": 0.009869718071,
+            "error_positive": 1.376491585E-4,
+            "error_negative": 1.376491585E-4,
+            "value_text": "(9.87+-0.14)E-3",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.117",
+        "description": "tau- --> pi- Kbar0 nu_tau",
+        "mode_number": 36,
+        "section": "Modes with K0's",
+        "pdg_values": [
+          {
+            "value": 0.008383987377,
+            "error_positive": 1.384422666E-4,
+            "error_negative": 1.384422666E-4,
+            "value_text": "(8.38+-0.14)E-3",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.142",
+        "description": "tau- --> pi- Kbar0 (non-K^*(892)-) nu_tau",
+        "mode_number": 37,
+        "section": "Modes with K0's",
+        "pdg_values": [
+          {
+            "value": 5.400000000000001E-4,
+            "error_positive": 2.1E-4,
+            "error_negative": 2.1E-4,
+            "value_text": "(5.4+-2.1)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.62",
+        "description": "tau- --> K- K0 nu_tau",
+        "mode_number": 38,
+        "section": "Modes with K0's",
+        "pdg_values": [
+          {
+            "value": 0.001485730695,
+            "error_positive": 3.442337568E-5,
+            "error_negative": 3.442337568E-5,
+            "value_text": "(1.486+-0.034)E-3",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.273",
+        "description": "tau- --> K- K0 >=0pi0 nu_tau",
+        "mode_number": 39,
+        "section": "Modes with K0's",
+        "pdg_values": [
+          {
+            "value": 0.002985698169,
+            "error_positive": 7.329990345E-5,
+            "error_negative": 7.329990345E-5,
+            "value_text": "(2.99+-0.07)E-3",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.213",
+        "description": "tau- --> h- Kbar0 pi0 nu_tau",
+        "mode_number": 40,
+        "section": "Modes with K0's",
+        "pdg_values": [
+          {
+            "value": 0.005316998155,
+            "error_positive": 1.335705084E-4,
+            "error_negative": 1.335705084E-4,
+            "value_text": "(5.32+-0.13)E-3",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.118",
+        "description": "tau- --> pi- Kbar0 pi0 nu_tau",
+        "mode_number": 41,
+        "section": "Modes with K0's",
+        "pdg_values": [
+          {
+            "value": 0.003817030681,
+            "error_positive": 1.286370016E-4,
+            "error_negative": 1.286370016E-4,
+            "value_text": "(3.82+-0.13)E-3",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.249",
+        "description": "tau- --> Kbar0 rho- nu_tau",
+        "mode_number": 42,
+        "section": "Modes with K0's",
+        "pdg_values": [
+          {
+            "value": 0.002163205866946045,
+            "error_positive": 4.866644899980266E-4,
+            "error_negative": 4.866644899980266E-4,
+            "value_text": "(2.2+-0.5)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.119",
+        "description": "tau- --> K- K0 pi0 nu_tau",
+        "mode_number": 43,
+        "section": "Modes with K0's",
+        "pdg_values": [
+          {
+            "value": 0.001499967475,
+            "error_positive": 6.979474841E-5,
+            "error_negative": 6.979474841E-5,
+            "value_text": "(1.50+-0.07)E-3",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.272",
+        "description": "tau- --> pi- Kbar0 >=1pi0 nu_tau",
+        "mode_number": 44,
+        "section": "Modes with K0's",
+        "pdg_values": [
+          {
+            "value": 0.004080051304,
+            "error_positive": 2.536173608E-4,
+            "error_negative": 2.536173608E-4,
+            "value_text": "(4.08+-0.25)E-3",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.238",
+        "description": "tau- --> pi- Kbar0 pi0 pi0 nu_tau (ex.K0)",
+        "mode_number": 45,
+        "section": "Modes with K0's",
+        "pdg_values": [
+          {
+            "value": 2.630206236E-4,
+            "error_positive": 2.261379891E-4,
+            "error_negative": 2.261379891E-4,
+            "value_text": "(2.6+-2.3)E-4",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.239",
+        "description": "tau- --> K- K0 pi0 pi0 nu_tau",
+        "mode_number": 46,
+        "section": "Modes with K0's",
+        "pdg_values": [
+          {
+            "value": 1.6E-4,
+            "value_text": "<1.6 E-4",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 95.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.141",
+        "description": "tau- --> pi- K0 Kbar0 nu_tau",
+        "mode_number": 47,
+        "section": "Modes with K0's",
+        "pdg_values": [
+          {
+            "value": 0.001549926907,
+            "error_positive": 2.417803287E-4,
+            "error_negative": 2.417803287E-4,
+            "value_text": "(1.55+-0.24)E-3",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.214",
+        "description": "tau- --> pi- K0S K0S nu_tau",
+        "mode_number": 48,
+        "section": "Modes with K0's",
+        "pdg_values": [
+          {
+            "value": 2.349068391E-4,
+            "error_positive": 6.469102927E-6,
+            "error_negative": 6.469102927E-6,
+            "value_text": "(2.35+-0.06)E-4",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.240",
+        "description": "tau- --> pi- K0S K0L nu_tau",
+        "mode_number": 49,
+        "section": "Modes with K0's",
+        "pdg_values": [
+          {
+            "value": 0.001080113229,
+            "error_positive": 2.415109755E-4,
+            "error_negative": 2.415109755E-4,
+            "value_text": "(1.08+-0.24)E-3",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.342",
+        "description": "tau- --> pi- K0L K0L nu_tau",
+        "mode_number": 50,
+        "section": "Modes with K0's",
+        "pdg_values": [
+          {
+            "value": 2.349068391E-4,
+            "error_positive": 6.469102927E-6,
+            "error_negative": 6.469102927E-6,
+            "value_text": "(2.35+-0.06)E-4",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.278",
+        "description": "tau- --> pi- K0 Kbar0 pi0 nu_tau",
+        "mode_number": 51,
+        "section": "Modes with K0's",
+        "pdg_values": [
+          {
+            "value": 3.610864558E-4,
+            "error_positive": 1.187999531E-4,
+            "error_negative": 1.187999531E-4,
+            "value_text": "(3.6+-1.2)E-4",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.241",
+        "description": "tau- --> pi- K0S K0S pi0 nu_tau",
+        "mode_number": 52,
+        "section": "Modes with K0's",
+        "pdg_values": [
+          {
+            "value": 1.821046898E-5,
+            "error_positive": 2.066119631E-6,
+            "error_negative": 2.066119631E-6,
+            "value_text": "(1.82+-0.21)E-5",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.336",
+        "description": "tau- --> K^*()- K0 pi0 nu_tau --> pi- K0S K0S pi0 nu_tau",
+        "mode_number": 53,
+        "section": "Modes with K0's",
+        "pdg_values": [
+          {
+            "value": 1.08E-5,
+            "error_positive": 2.051828452868319E-6,
+            "error_negative": 2.051828452868319E-6,
+            "value_text": "(1.08+-0.21)E-5",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.337",
+        "description": "tau- --> f_1(1285) pi- nu_tau --> pi- K0S K0S pi0 nu_tau",
+        "mode_number": 54,
+        "section": "Modes with K0's",
+        "pdg_values": [
+          {
+            "value": 6.800000000000001E-6,
+            "error_positive": 1.47648230602334E-6,
+            "error_negative": 1.47648230602334E-6,
+            "value_text": "(6.8+-1.5)E-6",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.338",
+        "description": "tau- --> f_1(1420) pi- nu_tau --> pi- K0S K0S pi0 nu_tau",
+        "mode_number": 55,
+        "section": "Modes with K0's",
+        "pdg_values": [
+          {
+            "value": 2.4E-6,
+            "error_positive": 7.810249675906656E-7,
+            "error_negative": 7.810249675906656E-7,
+            "value_text": "(2.4+-0.8)E-6",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.242",
+        "description": "tau- --> pi- K0S K0L pi0 nu_tau",
+        "mode_number": 56,
+        "section": "Modes with K0's",
+        "pdg_values": [
+          {
+            "value": 3.246655178E-4,
+            "error_positive": 1.187352557E-4,
+            "error_negative": 1.187352557E-4,
+            "value_text": "(3.2+-1.2)E-4",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.343",
+        "description": "tau- --> pi- K0L K0L pi0 nu_tau",
+        "mode_number": 57,
+        "section": "Modes with K0's",
+        "pdg_values": [
+          {
+            "value": 1.821046898E-5,
+            "error_positive": 2.066119631E-6,
+            "error_negative": 2.066119631E-6,
+            "value_text": "(1.82+-0.21)E-5",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.332",
+        "description": "tau- --> K- K0S K0S nu_tau",
+        "mode_number": 58,
+        "section": "Modes with K0's",
+        "pdg_values": [
+          {
+            "value": 6.3E-7,
+            "value_text": "<6.3 E-7",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.333",
+        "description": "tau- --> K- K0S K0S pi0 nu_tau",
+        "mode_number": 59,
+        "section": "Modes with K0's",
+        "pdg_values": [
+          {
+            "value": 4.0E-7,
+            "value_text": "<4.0 E-7",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.29",
+        "description": "tau- --> K0 h+ h- h- >=0 neutrals nu_tau",
+        "mode_number": 60,
+        "section": "Modes with K0's",
+        "pdg_values": [
+          {
+            "value": 0.0017,
+            "value_text": "<1.7 E-3",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 95.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.244",
+        "description": "tau- --> K0 h+ h- h- nu_tau",
+        "mode_number": 61,
+        "section": "Modes with K0's",
+        "pdg_values": [
+          {
+            "value": 2.469699163E-4,
+            "error_positive": 1.986797342E-4,
+            "error_negative": 1.986797342E-4,
+            "value_text": "(2.5+-2.0)E-4",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.194",
+        "description": "tau- --> h- h- h+ >=0 neutrals >=0K(L)0 nu_tau",
+        "mode_number": 62,
+        "section": "Modes with three charged particles",
+        "pdg_values": [
+          {
+            "value": 0.1520380571,
+            "error_positive": 6.014184091E-4,
+            "error_negative": 6.014184091E-4,
+            "value_text": "(15.20+-0.06)E-2",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.209",
+        "description": "tau- --> h- h- h+ >=0 neutrals nu_tau (ex. K0S --> pi+ pi-)(``3-prong'')",
+        "mode_number": 63,
+        "section": "Modes with three charged particles",
+        "pdg_values": [
+          {
+            "value": 0.1455073774,
+            "error_positive": 5.743451232E-4,
+            "error_negative": 5.743451232E-4,
+            "value_text": "(14.55+-0.06)E-2",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.17",
+        "description": "tau- --> h- h- h+ nu_tau",
+        "mode_number": 64,
+        "section": "Modes with three charged particles",
+        "pdg_values": [
+          {
+            "value": 0.0979633507,
+            "error_positive": 5.349275028E-4,
+            "error_negative": 5.349275028E-4,
+            "value_text": "(9.80+-0.05)E-2",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.208",
+        "description": "tau- --> h- h- h+ nu_tau (ex.K0)",
+        "mode_number": 65,
+        "section": "Modes with three charged particles",
+        "pdg_values": [
+          {
+            "value": 0.09454842824,
+            "error_positive": 5.336312613E-4,
+            "error_negative": 5.336312613E-4,
+            "value_text": "(9.45+-0.05)E-2",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.215",
+        "description": "tau- --> h- h- h+ nu_tau (ex.K0,omega)",
+        "mode_number": 66,
+        "section": "Modes with three charged particles",
+        "pdg_values": [
+          {
+            "value": 0.09424389278,
+            "error_positive": 5.344498197E-4,
+            "error_negative": 5.344498197E-4,
+            "value_text": "(9.42+-0.05)E-2",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.257",
+        "description": "tau- --> pi- pi+ pi- nu_tau",
+        "mode_number": 67,
+        "section": "Modes with three charged particles",
+        "pdg_values": [
+          {
+            "value": 0.09305919166,
+            "error_positive": 5.129994559E-4,
+            "error_negative": 5.129994559E-4,
+            "value_text": "(9.31+-0.05)E-2",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.258",
+        "description": "tau- --> pi- pi+ pi- nu_tau (ex.K0)",
+        "mode_number": 68,
+        "section": "Modes with three charged particles",
+        "pdg_values": [
+          {
+            "value": 0.09015833202,
+            "error_positive": 5.119491116E-4,
+            "error_negative": 5.119491116E-4,
+            "value_text": "(9.02+-0.05)E-2",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.284",
+        "description": "tau- --> pi- pi+ pi- nu_tau (ex.K0), non-axial vector",
+        "mode_number": 69,
+        "section": "Modes with three charged particles",
+        "pdg_values": [
+          {
+            "value": 0.024,
+            "value_text": "<2.4 E-2",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 95.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.259",
+        "description": "tau- --> pi- pi+ pi- nu_tau (ex.K0,omega)",
+        "mode_number": 70,
+        "section": "Modes with three charged particles",
+        "pdg_values": [
+          {
+            "value": 0.08986007031,
+            "error_positive": 5.127640166E-4,
+            "error_negative": 5.127640166E-4,
+            "value_text": "(8.99+-0.05)E-2",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.18",
+        "description": "tau- --> h- h- h+ >=1 neutrals nu_tau",
+        "mode_number": 71,
+        "section": "Modes with three charged particles",
+        "pdg_values": [
+          {
+            "value": 0.05293354423,
+            "error_positive": 5.174975618E-4,
+            "error_negative": 5.174975618E-4,
+            "value_text": "(5.29+-0.05)E-2",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.222",
+        "description": "tau- --> h- h- h+ >=1 pi0 nu_tau (ex. K0)",
+        "mode_number": 72,
+        "section": "Modes with three charged particles",
+        "pdg_values": [
+          {
+            "value": 0.05087904797,
+            "error_positive": 5.153726942E-4,
+            "error_negative": 5.153726942E-4,
+            "value_text": "(5.09+-0.05)E-2",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.25",
+        "description": "tau- --> h- h- h+ pi0 nu_tau",
+        "mode_number": 73,
+        "section": "Modes with three charged particles",
+        "pdg_values": [
+          {
+            "value": 0.04755141444,
+            "error_positive": 5.40132015E-4,
+            "error_negative": 5.40132015E-4,
+            "value_text": "(4.76+-0.05)E-2",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.143",
+        "description": "tau- --> h- h- h+ pi0 nu_tau (ex.K0)",
+        "mode_number": 74,
+        "section": "Modes with three charged particles",
+        "pdg_values": [
+          {
+            "value": 0.04571173308,
+            "error_positive": 5.379389858E-4,
+            "error_negative": 5.379389858E-4,
+            "value_text": "(4.57+-0.05)E-2",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.202",
+        "description": "tau- --> h- h- h+ pi0 nu_tau (ex. K0, omega)",
+        "mode_number": 75,
+        "section": "Modes with three charged particles",
+        "pdg_values": [
+          {
+            "value": 0.02789461066,
+            "error_positive": 7.049694351E-4,
+            "error_negative": 7.049694351E-4,
+            "value_text": "(2.79+-0.07)E-2",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.261",
+        "description": "tau- --> pi- pi+ pi- pi0 nu_tau",
+        "mode_number": 76,
+        "section": "Modes with three charged particles",
+        "pdg_values": [
+          {
+            "value": 0.04617657957,
+            "error_positive": 5.385249747E-4,
+            "error_negative": 5.385249747E-4,
+            "value_text": "(4.62+-0.05)E-2",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.262",
+        "description": "tau- --> pi- pi+ pi- pi0 nu_tau (ex.K0)",
+        "mode_number": 77,
+        "section": "Modes with three charged particles",
+        "pdg_values": [
+          {
+            "value": 0.04485588695,
+            "error_positive": 5.36463604E-4,
+            "error_negative": 5.36463604E-4,
+            "value_text": "(4.49+-0.05)E-2",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.263",
+        "description": "tau- --> pi- pi+ pi- pi0 nu_tau (ex.K0,omega)",
+        "mode_number": 78,
+        "section": "Modes with three charged particles",
+        "pdg_values": [
+          {
+            "value": 0.027404528,
+            "error_positive": 7.103007625E-4,
+            "error_negative": 7.103007625E-4,
+            "value_text": "(2.74+-0.07)E-2",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.91",
+        "description": "tau- --> h- rho pi0 nu_tau",
+        "mode_number": 79,
+        "section": "Modes with three charged particles",
+        "pdg_values": "no summary value"
+      },
+      {
+        "pdgid": "S035.92",
+        "description": "tau- --> h- rho+ h- nu_tau",
+        "mode_number": 80,
+        "section": "Modes with three charged particles",
+        "pdg_values": "no summary value"
+      },
+      {
+        "pdgid": "S035.93",
+        "description": "tau- --> h- rho- h+ nu_tau",
+        "mode_number": 81,
+        "section": "Modes with three charged particles",
+        "pdg_values": "no summary value"
+      },
+      {
+        "pdgid": "S035.301",
+        "description": "tau- --> h- h- h+ >= 2pi0 nu_tau (ex. K0)",
+        "mode_number": 82,
+        "section": "Modes with three charged particles",
+        "pdg_values": [
+          {
+            "value": 0.00516731489,
+            "error_positive": 3.111287642E-4,
+            "error_negative": 3.111287642E-4,
+            "value_text": "(5.17+-0.31)E-3",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.221",
+        "description": "tau- --> h- h- h+ 2pi0 nu_tau",
+        "mode_number": 83,
+        "section": "Modes with three charged particles",
+        "pdg_values": [
+          {
+            "value": 0.005054373195,
+            "error_positive": 3.101114389E-4,
+            "error_negative": 3.101114389E-4,
+            "value_text": "(5.05+-0.31)E-3",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.112",
+        "description": "tau- --> h- h- h+ 2pi0 nu_tau (ex.K0)",
+        "mode_number": 84,
+        "section": "Modes with three charged particles",
+        "pdg_values": [
+          {
+            "value": 0.004954596609,
+            "error_positive": 3.101086926E-4,
+            "error_negative": 3.101086926E-4,
+            "value_text": "(4.95+-0.31)E-3",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.216",
+        "description": "tau- --> h- h- h+ 2pi0 nu_tau (ex.K0,omega,eta)",
+        "mode_number": 85,
+        "section": "Modes with three charged particles",
+        "pdg_values": [
+          {
+            "value": 9.796897228E-4,
+            "error_positive": 3.5656608E-4,
+            "error_negative": 3.5656608E-4,
+            "value_text": "(10+-4)E-4",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.204",
+        "description": "tau- --> h- h- h+ 3pi0 nu_tau",
+        "mode_number": 86,
+        "section": "Modes with three charged particles",
+        "pdg_values": [
+          {
+            "value": 2.127182812E-4,
+            "error_positive": 2.983901612E-5,
+            "error_negative": 2.983901612E-5,
+            "value_text": "(2.13+-0.30)E-4",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.318",
+        "description": "tau- --> 2pi- pi+ 3pi0 nu_tau (ex.K0)",
+        "mode_number": 87,
+        "section": "Modes with three charged particles",
+        "pdg_values": [
+          {
+            "value": 1.944083109E-4,
+            "error_positive": 2.982236643E-5,
+            "error_negative": 2.982236643E-5,
+            "value_text": "(1.94+-0.30)E-4",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.319",
+        "description": "tau- --> 2pi- pi+ 3pi0 nu_tau (ex.K0, eta, f_1(1285))",
+        "mode_number": 88,
+        "section": "Modes with three charged particles",
+        "pdg_values": [
+          {
+            "value": 1.69E-4,
+            "error_positive": 4.373785545725808E-5,
+            "error_negative": 4.373785545725808E-5,
+            "value_text": "(1.7+-0.4)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.320",
+        "description": "tau- --> 2pi- pi+ 3pi0 nu_tau (ex.K0, eta, omega, f_1(1285))",
+        "mode_number": 89,
+        "section": "Modes with three charged particles",
+        "pdg_values": [
+          {
+            "value": 1.381755057E-5,
+            "error_positive": 2.682400521E-5,
+            "error_negative": 2.682400521E-5,
+            "value_text": "(1.4+-2.7)E-5",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.28",
+        "description": "tau- --> K- h+ h- >=0 neutrals nu_tau",
+        "mode_number": 90,
+        "section": "Modes with three charged particles",
+        "pdg_values": [
+          {
+            "value": 0.006286761833,
+            "error_positive": 1.386025805E-4,
+            "error_negative": 1.386025805E-4,
+            "value_text": "(6.29+-0.14)E-3",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.270",
+        "description": "tau- --> K- h+ pi- nu_tau (ex.K0)",
+        "mode_number": 91,
+        "section": "Modes with three charged particles",
+        "pdg_values": [
+          {
+            "value": 0.004368362065,
+            "error_positive": 7.306663229E-5,
+            "error_negative": 7.306663229E-5,
+            "value_text": "(4.37+-0.07)E-3",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.271",
+        "description": "tau- --> K- h+ pi- pi0 nu_tau (ex.K0)",
+        "mode_number": 92,
+        "section": "Modes with three charged particles",
+        "pdg_values": [
+          {
+            "value": 8.558461251E-4,
+            "error_positive": 1.165695374E-4,
+            "error_negative": 1.165695374E-4,
+            "value_text": "(8.6+-1.2)E-4",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.6",
+        "description": "tau- --> K- pi+ pi- >=0 neutrals nu_tau",
+        "mode_number": 93,
+        "section": "Modes with three charged particles",
+        "pdg_values": [
+          {
+            "value": 0.004769285938,
+            "error_positive": 1.35110131E-4,
+            "error_negative": 1.35110131E-4,
+            "value_text": "(4.77+-0.14)E-3",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.275",
+        "description": "tau- --> K- pi+ pi- >=0pi0 nu_tau (ex.K0)",
+        "mode_number": 94,
+        "section": "Modes with three charged particles",
+        "pdg_values": [
+          {
+            "value": 0.003728466448,
+            "error_positive": 1.327831888E-4,
+            "error_negative": 1.327831888E-4,
+            "value_text": "(3.73+-0.13)E-3",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.245",
+        "description": "tau- --> K- pi+ pi- nu_tau",
+        "mode_number": 95,
+        "section": "Modes with three charged particles",
+        "pdg_values": [
+          {
+            "value": 0.003447495744,
+            "error_positive": 6.869402671E-5,
+            "error_negative": 6.869402671E-5,
+            "value_text": "(3.45+-0.07)E-3",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.260",
+        "description": "tau- --> K- pi+ pi- nu_tau (ex.K0)",
+        "mode_number": 96,
+        "section": "Modes with three charged particles",
+        "pdg_values": [
+          {
+            "value": 0.002933432924,
+            "error_positive": 6.768655839E-5,
+            "error_negative": 6.768655839E-5,
+            "value_text": "(2.93+-0.07)E-3",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.340",
+        "description": "tau- --> K- pi+ pi- nu_tau (ex.K0,omega)",
+        "mode_number": 97,
+        "section": "Modes with three charged particles",
+        "pdg_values": [
+          {
+            "value": 0.002927159178,
+            "error_positive": 6.770136964E-5,
+            "error_negative": 6.770136964E-5,
+            "value_text": "(2.93+-0.07)E-3",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.286",
+        "description": "tau- --> K- rho0 nu_tau --> K- pi+ pi- nu_tau",
+        "mode_number": 98,
+        "section": "Modes with three charged particles",
+        "pdg_values": [
+          {
+            "value": 0.00140804780352,
+            "error_positive": 5.05731569937437E-4,
+            "error_negative": 5.05731569937437E-4,
+            "value_text": "(1.4+-0.5)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.246",
+        "description": "tau- --> K- pi+ pi- pi0 nu_tau",
+        "mode_number": 99,
+        "section": "Modes with three charged particles",
+        "pdg_values": [
+          {
+            "value": 0.001314022271,
+            "error_positive": 1.181741237E-4,
+            "error_negative": 1.181741237E-4,
+            "value_text": "(1.31+-0.12)E-3",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.264",
+        "description": "tau- --> K- pi+ pi- pi0 nu_tau (ex.K0)",
+        "mode_number": 100,
+        "section": "Modes with three charged particles",
+        "pdg_values": [
+          {
+            "value": 7.950335245E-4,
+            "error_positive": 1.157075231E-4,
+            "error_negative": 1.157075231E-4,
+            "value_text": "(8.0+-1.2)E-4",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.285",
+        "description": "tau- --> K- pi+ pi- pi0 nu_tau (ex.K0,eta)",
+        "mode_number": 101,
+        "section": "Modes with three charged particles",
+        "pdg_values": [
+          {
+            "value": 7.594124922E-4,
+            "error_positive": 1.157247645E-4,
+            "error_negative": 1.157247645E-4,
+            "value_text": "(7.6+-1.2)E-4",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.294",
+        "description": "tau- --> K- pi+ pi- pi0 nu_tau (ex.K0,omega)",
+        "mode_number": 102,
+        "section": "Modes with three charged particles",
+        "pdg_values": [
+          {
+            "value": 3.7E-4,
+            "error_positive": 9.433981132056605E-5,
+            "error_negative": 9.433981132056605E-5,
+            "value_text": "(3.7+-0.9)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.341",
+        "description": "tau- --> K- pi+ pi- pi0 nu_tau (ex.K0,omega,eta)",
+        "mode_number": 103,
+        "section": "Modes with three charged particles",
+        "pdg_values": [
+          {
+            "value": 3.936490323E-4,
+            "error_positive": 1.419611856E-4,
+            "error_negative": 1.419611856E-4,
+            "value_text": "(3.9+-1.4)E-4",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.123",
+        "description": "tau- --> K- pi+ K- >=0 neut. nu_tau",
+        "mode_number": 104,
+        "section": "Modes with three charged particles",
+        "pdg_values": [
+          {
+            "value": 9.0E-4,
+            "value_text": "<9 E-4",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 95.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.122",
+        "description": "tau- --> K- K+ pi- >=0 neut. nu_tau",
+        "mode_number": 105,
+        "section": "Modes with three charged particles",
+        "pdg_values": [
+          {
+            "value": 0.001495741742,
+            "error_positive": 3.279159789E-5,
+            "error_negative": 3.279159789E-5,
+            "value_text": "(1.496+-0.033)E-3",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.5",
+        "description": "tau- --> K- K+ pi- nu_tau",
+        "mode_number": 106,
+        "section": "Modes with three charged particles",
+        "pdg_values": [
+          {
+            "value": 0.001434929141,
+            "error_positive": 2.728604659E-5,
+            "error_negative": 2.728604659E-5,
+            "value_text": "(1.435+-0.027)E-3",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.247",
+        "description": "tau- --> K- K+ pi- pi0 nu_tau",
+        "mode_number": 107,
+        "section": "Modes with three charged particles",
+        "pdg_values": [
+          {
+            "value": 6.081260063E-5,
+            "error_positive": 1.828889722E-5,
+            "error_negative": 1.828889722E-5,
+            "value_text": "(6.1+-1.8)E-5",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.248",
+        "description": "tau- --> K- K+ K- nu_tau",
+        "mode_number": 108,
+        "section": "Modes with three charged particles",
+        "pdg_values": [
+          {
+            "value": 2.173415341E-5,
+            "error_positive": 8.000247061E-6,
+            "error_negative": 8.000247061E-6,
+            "value_text": "(2.2+-0.8)E-5",
+            "scale_factor": 5.4353,
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.303",
+        "description": "tau- --> K- K+ K- nu_tau (ex. phi)",
+        "mode_number": 109,
+        "section": "Modes with three charged particles",
+        "pdg_values": [
+          {
+            "value": 2.5E-6,
+            "value_text": "<2.5 E-6",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.296",
+        "description": "tau- --> K- K+ K- pi0 nu_tau",
+        "mode_number": 110,
+        "section": "Modes with three charged particles",
+        "pdg_values": [
+          {
+            "value": 4.8E-6,
+            "value_text": "<4.8 E-6",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.121",
+        "description": "tau- --> pi- K+ pi- >=0 neut. nu_tau",
+        "mode_number": 111,
+        "section": "Modes with three charged particles",
+        "pdg_values": [
+          {
+            "value": 0.0025,
+            "value_text": "<2.5 E-3",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 95.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.210",
+        "description": "tau- --> e- e- e+ nubar_e nu_tau",
+        "mode_number": 112,
+        "section": "Modes with three charged particles",
+        "pdg_values": [
+          {
+            "value": 2.8E-5,
+            "error_positive": 1.456021977856104E-5,
+            "error_negative": 1.456021977856104E-5,
+            "value_text": "(2.8+-1.5)E-5",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.211",
+        "description": "tau- --> mu- e- e+ nubar_mu nu_tau",
+        "mode_number": 113,
+        "section": "Modes with three charged particles",
+        "pdg_values": [
+          {
+            "value": 3.200000000000001E-5,
+            "value_text": "<3.2 E-5",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.350",
+        "description": "tau- --> pi- e- e+ nu_tau",
+        "mode_number": 114,
+        "section": "Modes with three charged particles",
+        "pdg_values": [
+          {
+            "value_text": "seen",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.349",
+        "description": "tau- --> pi- mu- mu+ nu_tau",
+        "mode_number": 115,
+        "section": "Modes with three charged particles",
+        "pdg_values": [
+          {
+            "value": 1.14E-5,
+            "value_text": "<1.14 E-5",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.20",
+        "description": "tau- --> 3h- 2h+ >=0 neutrals nu_tau (ex. K0S --> pi- pi+)(``5-prong'')",
+        "mode_number": 116,
+        "section": "Modes with five charged particles Decay parameters See these Particle Listings   for a note concerning tau-decay parameters.",
+        "pdg_values": [
+          {
+            "value": 9.937537471E-4,
+            "error_positive": 3.677265454E-5,
+            "error_negative": 3.677265454E-5,
+            "value_text": "(9.9+-0.4)E-4",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.3",
+        "description": "tau- --> 3h- 2h+ nu_tau (ex.K0)",
+        "mode_number": 117,
+        "section": "Modes with five charged particles Decay parameters See these Particle Listings   for a note concerning tau-decay parameters.",
+        "pdg_values": [
+          {
+            "value": 8.290039447E-4,
+            "error_positive": 3.137439486E-5,
+            "error_negative": 3.137439486E-5,
+            "value_text": "(8.29+-0.31)E-4",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.321",
+        "description": "tau- --> 3pi- 2pi+ nu_tau (ex.K0, omega)",
+        "mode_number": 118,
+        "section": "Modes with five charged particles Decay parameters See these Particle Listings   for a note concerning tau-decay parameters.",
+        "pdg_values": [
+          {
+            "value": 8.27121883E-4,
+            "error_positive": 3.133207461E-5,
+            "error_negative": 3.133207461E-5,
+            "value_text": "(8.27+-0.31)E-4",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.322",
+        "description": "tau- --> 3pi- 2pi+ nu_tau (ex.K0, omega, f_1(1285))",
+        "mode_number": 119,
+        "section": "Modes with five charged particles Decay parameters See these Particle Listings   for a note concerning tau-decay parameters.",
+        "pdg_values": [
+          {
+            "value": 7.746893626E-4,
+            "error_positive": 2.953097873E-5,
+            "error_negative": 2.953097873E-5,
+            "value_text": "(7.75+-0.30)E-4",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.327",
+        "description": "tau- --> K- 2pi- 2pi+ nu_tau (ex.K0)",
+        "mode_number": 120,
+        "section": "Modes with five charged particles Decay parameters See these Particle Listings   for a note concerning tau-decay parameters.",
+        "pdg_values": [
+          {
+            "value": 5.928573285E-7,
+            "error_positive": 1.20810977E-6,
+            "error_negative": 1.20810977E-6,
+            "value_text": "(6+-12)E-7",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.328",
+        "description": "tau- --> K+ 3pi- pi+ nu_tau",
+        "mode_number": 121,
+        "section": "Modes with five charged particles Decay parameters See these Particle Listings   for a note concerning tau-decay parameters.",
+        "pdg_values": [
+          {
+            "value": 5.0E-6,
+            "value_text": "<5.0 E-6",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.329",
+        "description": "tau- --> K+ K- 2pi- pi+ nu_tau",
+        "mode_number": 122,
+        "section": "Modes with five charged particles Decay parameters See these Particle Listings   for a note concerning tau-decay parameters.",
+        "pdg_values": [
+          {
+            "value": 4.5E-7,
+            "value_text": "<4.5 E-7",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.4",
+        "description": "tau- --> 3h- 2h+ pi0 nu_tau (ex.K0)",
+        "mode_number": 123,
+        "section": "Modes with five charged particles Decay parameters See these Particle Listings   for a note concerning tau-decay parameters.",
+        "pdg_values": [
+          {
+            "value": 1.647498025E-4,
+            "error_positive": 1.13547142E-5,
+            "error_negative": 1.13547142E-5,
+            "value_text": "(1.65+-0.11)E-4",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.323",
+        "description": "tau- --> 3pi- 2pi+ pi0 nu_tau (ex.K0)",
+        "mode_number": 124,
+        "section": "Modes with five charged particles Decay parameters See these Particle Listings   for a note concerning tau-decay parameters.",
+        "pdg_values": [
+          {
+            "value": 1.636428213E-4,
+            "error_positive": 1.13466606E-5,
+            "error_negative": 1.13466606E-5,
+            "value_text": "(1.64+-0.11)E-4",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.324",
+        "description": "tau- --> 3pi- 2pi+ pi0 nu_tau (ex.K0, eta, f_1(1285))",
+        "mode_number": 125,
+        "section": "Modes with five charged particles Decay parameters See these Particle Listings   for a note concerning tau-decay parameters.",
+        "pdg_values": [
+          {
+            "value": 1.11E-4,
+            "error_positive": 9.848857801796105E-6,
+            "error_negative": 9.848857801796105E-6,
+            "value_text": "(1.11+-0.10)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.325",
+        "description": "tau- --> 3pi- 2pi+ pi0 nu_tau (ex.K0, eta, omega, f_1(1285))",
+        "mode_number": 126,
+        "section": "Modes with five charged particles Decay parameters See these Particle Listings   for a note concerning tau-decay parameters.",
+        "pdg_values": [
+          {
+            "value": 3.774317758E-5,
+            "error_positive": 8.743342932E-6,
+            "error_negative": 8.743342932E-6,
+            "value_text": "(3.8+-0.9)E-5",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.330",
+        "description": "tau- --> K- 2pi- 2pi+ pi0 nu_tau (ex.K0)",
+        "mode_number": 127,
+        "section": "Modes with five charged particles Decay parameters See these Particle Listings   for a note concerning tau-decay parameters.",
+        "pdg_values": [
+          {
+            "value": 1.106981183E-6,
+            "error_positive": 5.655809682E-7,
+            "error_negative": 5.655809682E-7,
+            "value_text": "(1.1+-0.6)E-6",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.331",
+        "description": "tau- --> K+ 3pi- pi+ pi0 nu_tau",
+        "mode_number": 128,
+        "section": "Modes with five charged particles Decay parameters See these Particle Listings   for a note concerning tau-decay parameters.",
+        "pdg_values": [
+          {
+            "value": 8.0E-7,
+            "value_text": "<8 E-7",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.128",
+        "description": "tau- --> 3h- 2h+ 2pi0 nu_tau",
+        "mode_number": 129,
+        "section": "Modes with five charged particles Decay parameters See these Particle Listings   for a note concerning tau-decay parameters.",
+        "pdg_values": [
+          {
+            "value": 3.4E-6,
+            "value_text": "<3.4 E-6",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.129",
+        "description": "tau- --> (5pi)- nu_tau",
+        "mode_number": 130,
+        "section": "Miscellaneous other allowed modes",
+        "pdg_values": [
+          {
+            "value": 0.007835736902,
+            "error_positive": 5.306922036E-4,
+            "error_negative": 5.306922036E-4,
+            "value_text": "(7.8+-0.5)E-3",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.61",
+        "description": "tau- --> 4h- 3h+ >=0 neutrals nu_tau (``7-prong'')",
+        "mode_number": 131,
+        "section": "Miscellaneous other allowed modes",
+        "pdg_values": [
+          {
+            "value": 3.0E-7,
+            "value_text": "<3.0 E-7",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.290",
+        "description": "tau- --> 4h- 3h+ nu_tau",
+        "mode_number": 132,
+        "section": "Miscellaneous other allowed modes",
+        "pdg_values": [
+          {
+            "value": 4.3E-7,
+            "value_text": "<4.3 E-7",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.291",
+        "description": "tau- --> 4h- 3h+ pi0 nu_tau",
+        "mode_number": 133,
+        "section": "Miscellaneous other allowed modes",
+        "pdg_values": [
+          {
+            "value": 2.5E-7,
+            "value_text": "<2.5 E-7",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.281",
+        "description": "tau- --> X- (S=-1) nu_tau",
+        "mode_number": 134,
+        "section": "Miscellaneous other allowed modes",
+        "pdg_values": [
+          {
+            "value": 0.02919551306,
+            "error_positive": 4.416856442E-4,
+            "error_negative": 4.416856442E-4,
+            "value_text": "(2.92+-0.04)E-2",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.23",
+        "description": "tau- --> K^*(892)- >=0 neutrals >=0K(L)0 nu_tau",
+        "mode_number": 135,
+        "section": "Miscellaneous other allowed modes",
+        "pdg_values": [
+          {
+            "value": 0.01419402918116422,
+            "error_positive": 0.001723763126143126,
+            "error_negative": 0.001818891639320785,
+            "value_text": "(1.42+-0.18)E-2",
+            "scale_factor": 1.44576,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.21",
+        "description": "tau- --> K^*(892)- nu_tau",
+        "mode_number": 136,
+        "section": "Miscellaneous other allowed modes",
+        "pdg_values": [
+          {
+            "value": 0.01204487918545378,
+            "error_positive": 6.668266207466592E-4,
+            "error_negative": 6.668266207466592E-4,
+            "value_text": "(1.20+-0.07)E-2",
+            "scale_factor": 1.787189,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.304",
+        "description": "tau- --> K^*(892)- nu_tau --> pi- Kbar0 nu_tau",
+        "mode_number": 137,
+        "section": "Miscellaneous other allowed modes",
+        "pdg_values": [
+          {
+            "value": 0.007822260222741,
+            "error_positive": 2.606268149129482E-4,
+            "error_negative": 2.606268149129482E-4,
+            "value_text": "(7.82+-0.26)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.97",
+        "description": "tau- --> K^*(892)0 K- >=0 neutrals nu_tau",
+        "mode_number": 138,
+        "section": "Miscellaneous other allowed modes",
+        "pdg_values": [
+          {
+            "value": 0.0032,
+            "error_positive": 0.001442220510185596,
+            "error_negative": 0.001442220510185596,
+            "value_text": "(3.2+-1.4)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.206",
+        "description": "tau- --> K^*(892)0 K- nu_tau",
+        "mode_number": 139,
+        "section": "Miscellaneous other allowed modes",
+        "pdg_values": [
+          {
+            "value": 0.002083229231730169,
+            "error_positive": 3.84067451914683E-4,
+            "error_negative": 3.84067451914683E-4,
+            "value_text": "(2.1+-0.4)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.98",
+        "description": "tau- --> Kbar^*(892)0 pi- >=0 neutrals nu_tau",
+        "mode_number": 140,
+        "section": "Miscellaneous other allowed modes",
+        "pdg_values": [
+          {
+            "value": 0.0038,
+            "error_positive": 0.00170293863659264,
+            "error_negative": 0.00170293863659264,
+            "value_text": "(3.8+-1.7)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.205",
+        "description": "tau- --> Kbar^*(892)0 pi- nu_tau",
+        "mode_number": 141,
+        "section": "Miscellaneous other allowed modes",
+        "pdg_values": [
+          {
+            "value": 0.002176941502773575,
+            "error_positive": 5.148451779287734E-4,
+            "error_negative": 5.148451779287734E-4,
+            "value_text": "(2.2+-0.5)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.250",
+        "description": "tau- --> (Kbar^*(892) pi)- nu_tau --> pi- Kbar0 pi0 nu_tau",
+        "mode_number": 142,
+        "section": "Miscellaneous other allowed modes",
+        "pdg_values": [
+          {
+            "value": 0.001021712,
+            "error_positive": 3.708051539855159E-4,
+            "error_negative": 3.708051539855159E-4,
+            "value_text": "(1.0+-0.4)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.125",
+        "description": "tau- --> K_1(1270)- nu_tau",
+        "mode_number": 143,
+        "section": "Miscellaneous other allowed modes",
+        "pdg_values": [
+          {
+            "value": 0.004749776382173415,
+            "error_positive": 0.001064435593891729,
+            "error_negative": 0.00105297116346682,
+            "value_text": "(4.7+-1.1)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.126",
+        "description": "tau- --> K_1(1400)- nu_tau",
+        "mode_number": 144,
+        "section": "Miscellaneous other allowed modes",
+        "pdg_values": [
+          {
+            "value": 0.001654049493813273,
+            "error_positive": 0.002675675803271255,
+            "error_negative": 0.002619526886219145,
+            "value_text": "(1.7+-2.6)E-3",
+            "scale_factor": 1.683808,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.279",
+        "description": "tau- --> K^*(1410)- nu_tau",
+        "mode_number": 145,
+        "section": "Miscellaneous other allowed modes",
+        "pdg_values": [
+          {
+            "value": 0.0015,
+            "error_positive": 0.0014,
+            "error_negative": 0.001,
+            "value_text": "(1.5+1.4-1.0)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.280",
+        "description": "tau- --> K_0^*(1430)- nu_tau",
+        "mode_number": 146,
+        "section": "Miscellaneous other allowed modes",
+        "pdg_values": [
+          {
+            "value": 5.0E-4,
+            "value_text": "<5 E-4",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 95.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.22",
+        "description": "tau- --> K_2^*(1430)- nu_tau",
+        "mode_number": 147,
+        "section": "Miscellaneous other allowed modes",
+        "pdg_values": [
+          {
+            "value": 0.003,
+            "value_text": "<3 E-3",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 95.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.99",
+        "description": "tau- --> a_0(980)- >=0 neutrals nu_tau",
+        "mode_number": 148,
+        "section": "Miscellaneous other allowed modes",
+        "pdg_values": "no summary value"
+      },
+      {
+        "pdgid": "S035.14",
+        "description": "tau- --> eta pi- nu_tau",
+        "mode_number": 149,
+        "section": "Miscellaneous other allowed modes",
+        "pdg_values": [
+          {
+            "value": 9.900000000000001E-5,
+            "value_text": "<9.9 E-5",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 95.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.58",
+        "description": "tau- --> eta pi- pi0 nu_tau",
+        "mode_number": 150,
+        "section": "Miscellaneous other allowed modes",
+        "pdg_values": [
+          {
+            "value": 0.001388586189,
+            "error_positive": 7.2404564E-5,
+            "error_negative": 7.2404564E-5,
+            "value_text": "(1.39+-0.07)E-3",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.68",
+        "description": "tau- --> eta pi- pi0 pi0 nu_tau",
+        "mode_number": 151,
+        "section": "Miscellaneous other allowed modes",
+        "pdg_values": [
+          {
+            "value": 1.944735796E-4,
+            "error_positive": 3.761652279E-5,
+            "error_negative": 3.761652279E-5,
+            "value_text": "(1.9+-0.4)E-4",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.109",
+        "description": "tau- --> eta K- nu_tau",
+        "mode_number": 152,
+        "section": "Miscellaneous other allowed modes",
+        "pdg_values": [
+          {
+            "value": 1.547394974E-4,
+            "error_positive": 8.011215112E-6,
+            "error_negative": 8.011215112E-6,
+            "value_text": "(1.55+-0.08)E-4",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.265",
+        "description": "tau- --> eta K^*(892)- nu_tau",
+        "mode_number": 153,
+        "section": "Miscellaneous other allowed modes",
+        "pdg_values": [
+          {
+            "value": 1.381840505423769E-4,
+            "error_positive": 1.479747653208903E-5,
+            "error_negative": 1.479747653208903E-5,
+            "value_text": "(1.38+-0.15)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.266",
+        "description": "tau- --> eta K- pi0 nu_tau",
+        "mode_number": 154,
+        "section": "Miscellaneous other allowed modes",
+        "pdg_values": [
+          {
+            "value": 4.833137228E-5,
+            "error_positive": 1.160683071E-5,
+            "error_negative": 1.160683071E-5,
+            "value_text": "(4.8+-1.2)E-5",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.309",
+        "description": "tau- --> eta K- pi0 (non-K^*(892)) nu_tau",
+        "mode_number": 155,
+        "section": "Miscellaneous other allowed modes",
+        "pdg_values": [
+          {
+            "value": 3.5E-5,
+            "value_text": "<3.5 E-5",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.267",
+        "description": "tau- --> eta Kbar0 pi- nu_tau",
+        "mode_number": 156,
+        "section": "Miscellaneous other allowed modes",
+        "pdg_values": [
+          {
+            "value": 9.384039737E-5,
+            "error_positive": 1.490522785E-5,
+            "error_negative": 1.490522785E-5,
+            "value_text": "(9.4+-1.5)E-5",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.310",
+        "description": "tau- --> eta Kbar0 pi- pi0 nu_tau",
+        "mode_number": 157,
+        "section": "Miscellaneous other allowed modes",
+        "pdg_values": [
+          {
+            "value": 5.0E-5,
+            "value_text": "<5.0 E-5",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.311",
+        "description": "tau- --> eta K- K0 nu_tau",
+        "mode_number": 158,
+        "section": "Miscellaneous other allowed modes",
+        "pdg_values": [
+          {
+            "value": 9.0E-6,
+            "value_text": "<9.0 E-6",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.66",
+        "description": "tau- --> eta pi+ pi- pi- >=0 neutrals nu_tau",
+        "mode_number": 159,
+        "section": "Miscellaneous other allowed modes",
+        "pdg_values": [
+          {
+            "value": 0.003,
+            "value_text": "<3 E-3",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.230",
+        "description": "tau- --> eta pi- pi+ pi- nu_tau (ex.K0)",
+        "mode_number": 160,
+        "section": "Miscellaneous other allowed modes",
+        "pdg_values": [
+          {
+            "value": 2.20409163E-4,
+            "error_positive": 1.291477403E-5,
+            "error_negative": 1.291477403E-5,
+            "value_text": "(2.20+-0.13)E-4",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.314",
+        "description": "tau- --> eta pi- pi+ pi- nu_tau (ex.K0,f_1(1285))",
+        "mode_number": 161,
+        "section": "Miscellaneous other allowed modes",
+        "pdg_values": [
+          {
+            "value": 9.900000000000001E-5,
+            "error_positive": 1.58113883008419E-5,
+            "error_negative": 1.58113883008419E-5,
+            "value_text": "(9.9+-1.6)E-5",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.231",
+        "description": "tau- --> eta a_1(1260)- nu_tau --> eta pi- rho0 nu_tau",
+        "mode_number": 162,
+        "section": "Miscellaneous other allowed modes",
+        "pdg_values": [
+          {
+            "value": 3.9E-4,
+            "value_text": "<3.9 E-4",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.69",
+        "description": "tau- --> eta eta pi- nu_tau",
+        "mode_number": 163,
+        "section": "Miscellaneous other allowed modes",
+        "pdg_values": [
+          {
+            "value": 7.4E-6,
+            "value_text": "<7.4 E-6",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.70",
+        "description": "tau- --> eta eta pi- pi0 nu_tau",
+        "mode_number": 164,
+        "section": "Miscellaneous other allowed modes",
+        "pdg_values": [
+          {
+            "value": 2.0E-4,
+            "value_text": "<2.0 E-4",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 95.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.312",
+        "description": "tau- --> eta eta K- nu_tau",
+        "mode_number": 165,
+        "section": "Miscellaneous other allowed modes",
+        "pdg_values": [
+          {
+            "value": 3.0E-6,
+            "value_text": "<3.0 E-6",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.232",
+        "description": "tau- --> eta^'(958) pi- nu_tau",
+        "mode_number": 166,
+        "section": "Miscellaneous other allowed modes",
+        "pdg_values": [
+          {
+            "value": 4.0E-6,
+            "value_text": "<4.0 E-6",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.233",
+        "description": "tau- --> eta^'(958) pi- pi0 nu_tau",
+        "mode_number": 167,
+        "section": "Miscellaneous other allowed modes",
+        "pdg_values": [
+          {
+            "value": 1.2E-5,
+            "value_text": "<1.2 E-5",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.326",
+        "description": "tau- --> eta^'(958) K- nu_tau",
+        "mode_number": 168,
+        "section": "Miscellaneous other allowed modes",
+        "pdg_values": [
+          {
+            "value": 2.4E-6,
+            "value_text": "<2.4 E-6",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.207",
+        "description": "tau- --> phi pi- nu_tau",
+        "mode_number": 169,
+        "section": "Miscellaneous other allowed modes",
+        "pdg_values": [
+          {
+            "value": 3.42E-5,
+            "error_positive": 6.041522986797287E-6,
+            "error_negative": 6.041522986797287E-6,
+            "value_text": "(3.4+-0.6)E-5",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.223",
+        "description": "tau- --> phi K- nu_tau",
+        "mode_number": 170,
+        "section": "Miscellaneous other allowed modes",
+        "pdg_values": [
+          {
+            "value": 4.426507823E-5,
+            "error_positive": 1.62937822E-5,
+            "error_negative": 1.62937822E-5,
+            "value_text": "(4.4+-1.6)E-5",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.234",
+        "description": "tau- --> f_1(1285) pi- nu_tau",
+        "mode_number": 171,
+        "section": "Miscellaneous other allowed modes",
+        "pdg_values": [
+          {
+            "value": 3.863214090660841E-4,
+            "error_positive": 4.776507644478351E-5,
+            "error_negative": 4.776507644478351E-5,
+            "value_text": "(3.9+-0.5)E-4",
+            "scale_factor": 1.867322,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.235",
+        "description": "tau- --> f_1(1285) pi- nu_tau --> eta pi- pi+ pi- nu_tau",
+        "mode_number": 172,
+        "section": "Miscellaneous other allowed modes",
+        "pdg_values": [
+          {
+            "value": 1.178796992481203E-4,
+            "error_positive": 7.474304145724798E-6,
+            "error_negative": 7.474304145724798E-6,
+            "value_text": "(1.18+-0.07)E-4",
+            "scale_factor": 1.300665,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.315",
+        "description": "tau- --> f_1(1285) pi- nu_tau --> 3pi- 2pi+ nu_tau",
+        "mode_number": 173,
+        "section": "Miscellaneous other allowed modes",
+        "pdg_values": [
+          {
+            "value": 5.243252038E-5,
+            "error_positive": 4.436415689E-6,
+            "error_negative": 4.436415689E-6,
+            "value_text": "(5.2+-0.4)E-5",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.276",
+        "description": "tau- --> pi(1300)- nu_tau --> (rho pi)- nu_tau --> (3pi)- nu_tau",
+        "mode_number": 174,
+        "section": "Miscellaneous other allowed modes",
+        "pdg_values": [
+          {
+            "value": 1.0E-4,
+            "value_text": "<1.0 E-4",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.277",
+        "description": "tau- --> pi(1300)- nu_tau --> ((pi pi)(S-wave) pi)- nu_tau --> (3pi)- nu_tau",
+        "mode_number": 175,
+        "section": "Miscellaneous other allowed modes",
+        "pdg_values": [
+          {
+            "value": 1.9E-4,
+            "value_text": "<1.9 E-4",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.71",
+        "description": "tau- --> h- omega >=0 neutrals nu_tau",
+        "mode_number": 176,
+        "section": "Miscellaneous other allowed modes",
+        "pdg_values": [
+          {
+            "value": 0.02398962453,
+            "error_positive": 7.516499729E-4,
+            "error_negative": 7.516499729E-4,
+            "value_text": "(2.40+-0.08)E-2",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.8",
+        "description": "tau- --> h- omega nu_tau",
+        "mode_number": 177,
+        "section": "Miscellaneous other allowed modes",
+        "pdg_values": [
+          {
+            "value": 0.01990427872,
+            "error_positive": 6.387893983E-4,
+            "error_negative": 6.387893983E-4,
+            "value_text": "(1.99+-0.06)E-2",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.339",
+        "description": "tau- --> pi- omega nu_tau",
+        "mode_number": 178,
+        "section": "Miscellaneous other allowed modes",
+        "pdg_values": [
+          {
+            "value": 0.01949423,
+            "error_positive": 6.454009311E-4,
+            "error_negative": 6.454009311E-4,
+            "value_text": "(1.95+-0.06)E-2",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.295",
+        "description": "tau- --> K- omega nu_tau",
+        "mode_number": 179,
+        "section": "Miscellaneous other allowed modes",
+        "pdg_values": [
+          {
+            "value": 4.100487218E-4,
+            "error_positive": 9.219533253E-5,
+            "error_negative": 9.219533253E-5,
+            "value_text": "(4.1+-0.9)E-4",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.113",
+        "description": "tau- --> h- omega pi0 nu_tau",
+        "mode_number": 180,
+        "section": "Miscellaneous other allowed modes",
+        "pdg_values": [
+          {
+            "value": 0.004085345811,
+            "error_positive": 4.194306914E-4,
+            "error_negative": 4.194306914E-4,
+            "value_text": "(4.1+-0.4)E-3",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.237",
+        "description": "tau- --> h- omega 2pi0 nu_tau",
+        "mode_number": 181,
+        "section": "Miscellaneous other allowed modes",
+        "pdg_values": [
+          {
+            "value": 1.4E-4,
+            "error_positive": 5.0E-5,
+            "error_negative": 5.0E-5,
+            "value_text": "(1.4+-0.5)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.317",
+        "description": "tau- --> pi- omega 2pi0 nu_tau",
+        "mode_number": 182,
+        "section": "Miscellaneous other allowed modes",
+        "pdg_values": [
+          {
+            "value": 7.178887661E-5,
+            "error_positive": 1.585645848E-5,
+            "error_negative": 1.585645848E-5,
+            "value_text": "(7.2+-1.6)E-5",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.302",
+        "description": "tau- --> h- 2omega nu_tau",
+        "mode_number": 183,
+        "section": "Miscellaneous other allowed modes",
+        "pdg_values": [
+          {
+            "value": 5.4E-7,
+            "value_text": "<5.4 E-7",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.287",
+        "description": "tau- --> 2h- h+ omega nu_tau",
+        "mode_number": 184,
+        "section": "Miscellaneous other allowed modes",
+        "pdg_values": [
+          {
+            "value": 1.2E-4,
+            "error_positive": 2.23606797749979E-5,
+            "error_negative": 2.23606797749979E-5,
+            "value_text": "(1.20+-0.22)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.316",
+        "description": "tau- --> 2pi- pi+ omega nu_tau (ex.K0)",
+        "mode_number": 185,
+        "section": "Miscellaneous other allowed modes",
+        "pdg_values": [
+          {
+            "value": 8.426172016E-5,
+            "error_positive": 6.243134188E-6,
+            "error_negative": 6.243134188E-6,
+            "value_text": "(8.4+-0.6)E-5",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.32",
+        "description": "tau- --> e- gamma",
+        "mode_number": 186,
+        "section": "Lepton Family number (LF), Lepton number (L), L means lepton number violation (e.g. tau- --> e+ pi- pi-). or Baryon number (B) violating modes (In the modes below, lepton means a sum over e and mu modes) Following common usage, LF means lepton family violation and not lepton number violation (e.g. tau- --> e- pi+ pi-). B means baryon number violation.",
+        "pdg_values": [
+          {
+            "value": 3.3E-8,
+            "value_text": "<3.3 E-8",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.355",
+        "description": "tau- --> e- gamma gamma",
+        "mode_number": 187,
+        "section": "Lepton Family number (LF), Lepton number (L), L means lepton number violation (e.g. tau- --> e+ pi- pi-). or Baryon number (B) violating modes (In the modes below, lepton means a sum over e and mu modes) Following common usage, LF means lepton family violation and not lepton number violation (e.g. tau- --> e- pi+ pi-). B means baryon number violation.",
+        "pdg_values": [
+          {
+            "value": 2.5E-4,
+            "value_text": "<2.5 E-4",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.31",
+        "description": "tau- --> mu- gamma",
+        "mode_number": 188,
+        "section": "Lepton Family number (LF), Lepton number (L), L means lepton number violation (e.g. tau- --> e+ pi- pi-). or Baryon number (B) violating modes (In the modes below, lepton means a sum over e and mu modes) Following common usage, LF means lepton family violation and not lepton number violation (e.g. tau- --> e- pi+ pi-). B means baryon number violation.",
+        "pdg_values": [
+          {
+            "value": 4.200000000000001E-8,
+            "value_text": "<4.2 E-8",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.356",
+        "description": "tau- --> mu- gamma gamma",
+        "mode_number": 189,
+        "section": "Lepton Family number (LF), Lepton number (L), L means lepton number violation (e.g. tau- --> e+ pi- pi-). or Baryon number (B) violating modes (In the modes below, lepton means a sum over e and mu modes) Following common usage, LF means lepton family violation and not lepton number violation (e.g. tau- --> e- pi+ pi-). B means baryon number violation.",
+        "pdg_values": [
+          {
+            "value": 5.8E-4,
+            "value_text": "<5.8 E-4",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.40",
+        "description": "tau- --> e- pi0",
+        "mode_number": 190,
+        "section": "Lepton Family number (LF), Lepton number (L), L means lepton number violation (e.g. tau- --> e+ pi- pi-). or Baryon number (B) violating modes (In the modes below, lepton means a sum over e and mu modes) Following common usage, LF means lepton family violation and not lepton number violation (e.g. tau- --> e- pi+ pi-). B means baryon number violation.",
+        "pdg_values": [
+          {
+            "value": 8.0E-8,
+            "value_text": "<8.0 E-8",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.39",
+        "description": "tau- --> mu- pi0",
+        "mode_number": 191,
+        "section": "Lepton Family number (LF), Lepton number (L), L means lepton number violation (e.g. tau- --> e+ pi- pi-). or Baryon number (B) violating modes (In the modes below, lepton means a sum over e and mu modes) Following common usage, LF means lepton family violation and not lepton number violation (e.g. tau- --> e- pi+ pi-). B means baryon number violation.",
+        "pdg_values": [
+          {
+            "value": 1.1E-7,
+            "value_text": "<1.1 E-7",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.42",
+        "description": "tau- --> e- K0S",
+        "mode_number": 192,
+        "section": "Lepton Family number (LF), Lepton number (L), L means lepton number violation (e.g. tau- --> e+ pi- pi-). or Baryon number (B) violating modes (In the modes below, lepton means a sum over e and mu modes) Following common usage, LF means lepton family violation and not lepton number violation (e.g. tau- --> e- pi+ pi-). B means baryon number violation.",
+        "pdg_values": [
+          {
+            "value": 8.0E-9,
+            "value_text": "<8 E-9",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.41",
+        "description": "tau- --> mu- K0S",
+        "mode_number": 193,
+        "section": "Lepton Family number (LF), Lepton number (L), L means lepton number violation (e.g. tau- --> e+ pi- pi-). or Baryon number (B) violating modes (In the modes below, lepton means a sum over e and mu modes) Following common usage, LF means lepton family violation and not lepton number violation (e.g. tau- --> e- pi+ pi-). B means baryon number violation.",
+        "pdg_values": [
+          {
+            "value": 1.2E-8,
+            "value_text": "<1.2 E-8",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.67",
+        "description": "tau- --> e- eta",
+        "mode_number": 194,
+        "section": "Lepton Family number (LF), Lepton number (L), L means lepton number violation (e.g. tau- --> e+ pi- pi-). or Baryon number (B) violating modes (In the modes below, lepton means a sum over e and mu modes) Following common usage, LF means lepton family violation and not lepton number violation (e.g. tau- --> e- pi+ pi-). B means baryon number violation.",
+        "pdg_values": [
+          {
+            "value": 9.199999999999999E-8,
+            "value_text": "<9.2 E-8",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.114",
+        "description": "tau- --> mu- eta",
+        "mode_number": 195,
+        "section": "Lepton Family number (LF), Lepton number (L), L means lepton number violation (e.g. tau- --> e+ pi- pi-). or Baryon number (B) violating modes (In the modes below, lepton means a sum over e and mu modes) Following common usage, LF means lepton family violation and not lepton number violation (e.g. tau- --> e- pi+ pi-). B means baryon number violation.",
+        "pdg_values": [
+          {
+            "value": 6.5E-8,
+            "value_text": "<6.5 E-8",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.44",
+        "description": "tau- --> e- rho0",
+        "mode_number": 196,
+        "section": "Lepton Family number (LF), Lepton number (L), L means lepton number violation (e.g. tau- --> e+ pi- pi-). or Baryon number (B) violating modes (In the modes below, lepton means a sum over e and mu modes) Following common usage, LF means lepton family violation and not lepton number violation (e.g. tau- --> e- pi+ pi-). B means baryon number violation.",
+        "pdg_values": [
+          {
+            "value": 2.2E-8,
+            "value_text": "<2.2 E-8",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.43",
+        "description": "tau- --> mu- rho0",
+        "mode_number": 197,
+        "section": "Lepton Family number (LF), Lepton number (L), L means lepton number violation (e.g. tau- --> e+ pi- pi-). or Baryon number (B) violating modes (In the modes below, lepton means a sum over e and mu modes) Following common usage, LF means lepton family violation and not lepton number violation (e.g. tau- --> e- pi+ pi-). B means baryon number violation.",
+        "pdg_values": [
+          {
+            "value": 1.7E-8,
+            "value_text": "<1.7 E-8",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.305",
+        "description": "tau- --> e- omega",
+        "mode_number": 198,
+        "section": "Lepton Family number (LF), Lepton number (L), L means lepton number violation (e.g. tau- --> e+ pi- pi-). or Baryon number (B) violating modes (In the modes below, lepton means a sum over e and mu modes) Following common usage, LF means lepton family violation and not lepton number violation (e.g. tau- --> e- pi+ pi-). B means baryon number violation.",
+        "pdg_values": [
+          {
+            "value": 2.4E-8,
+            "value_text": "<2.4 E-8",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.306",
+        "description": "tau- --> mu- omega",
+        "mode_number": 199,
+        "section": "Lepton Family number (LF), Lepton number (L), L means lepton number violation (e.g. tau- --> e+ pi- pi-). or Baryon number (B) violating modes (In the modes below, lepton means a sum over e and mu modes) Following common usage, LF means lepton family violation and not lepton number violation (e.g. tau- --> e- pi+ pi-). B means baryon number violation.",
+        "pdg_values": [
+          {
+            "value": 3.9E-8,
+            "value_text": "<3.9 E-8",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.53",
+        "description": "tau- --> e- K^*(892)0",
+        "mode_number": 200,
+        "section": "Lepton Family number (LF), Lepton number (L), L means lepton number violation (e.g. tau- --> e+ pi- pi-). or Baryon number (B) violating modes (In the modes below, lepton means a sum over e and mu modes) Following common usage, LF means lepton family violation and not lepton number violation (e.g. tau- --> e- pi+ pi-). B means baryon number violation.",
+        "pdg_values": [
+          {
+            "value": 1.9E-8,
+            "value_text": "<1.9 E-8",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.54",
+        "description": "tau- --> mu- K^*(892)0",
+        "mode_number": 201,
+        "section": "Lepton Family number (LF), Lepton number (L), L means lepton number violation (e.g. tau- --> e+ pi- pi-). or Baryon number (B) violating modes (In the modes below, lepton means a sum over e and mu modes) Following common usage, LF means lepton family violation and not lepton number violation (e.g. tau- --> e- pi+ pi-). B means baryon number violation.",
+        "pdg_values": [
+          {
+            "value": 2.9E-8,
+            "value_text": "<2.9 E-8",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.131",
+        "description": "tau- --> e- Kbar^*(892)0",
+        "mode_number": 202,
+        "section": "Lepton Family number (LF), Lepton number (L), L means lepton number violation (e.g. tau- --> e+ pi- pi-). or Baryon number (B) violating modes (In the modes below, lepton means a sum over e and mu modes) Following common usage, LF means lepton family violation and not lepton number violation (e.g. tau- --> e- pi+ pi-). B means baryon number violation.",
+        "pdg_values": [
+          {
+            "value": 1.7E-8,
+            "value_text": "<1.7 E-8",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.132",
+        "description": "tau- --> mu- Kbar^*(892)0",
+        "mode_number": 203,
+        "section": "Lepton Family number (LF), Lepton number (L), L means lepton number violation (e.g. tau- --> e+ pi- pi-). or Baryon number (B) violating modes (In the modes below, lepton means a sum over e and mu modes) Following common usage, LF means lepton family violation and not lepton number violation (e.g. tau- --> e- pi+ pi-). B means baryon number violation.",
+        "pdg_values": [
+          {
+            "value": 4.3E-8,
+            "value_text": "<4.3 E-8",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.292",
+        "description": "tau- --> e- eta^'(958)",
+        "mode_number": 204,
+        "section": "Lepton Family number (LF), Lepton number (L), L means lepton number violation (e.g. tau- --> e+ pi- pi-). or Baryon number (B) violating modes (In the modes below, lepton means a sum over e and mu modes) Following common usage, LF means lepton family violation and not lepton number violation (e.g. tau- --> e- pi+ pi-). B means baryon number violation.",
+        "pdg_values": [
+          {
+            "value": 1.6E-7,
+            "value_text": "<1.6 E-7",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.293",
+        "description": "tau- --> mu- eta^'(958)",
+        "mode_number": 205,
+        "section": "Lepton Family number (LF), Lepton number (L), L means lepton number violation (e.g. tau- --> e+ pi- pi-). or Baryon number (B) violating modes (In the modes below, lepton means a sum over e and mu modes) Following common usage, LF means lepton family violation and not lepton number violation (e.g. tau- --> e- pi+ pi-). B means baryon number violation.",
+        "pdg_values": [
+          {
+            "value": 1.3E-7,
+            "value_text": "<1.3 E-7",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.307",
+        "description": "tau- --> e- f_0(980) --> e- pi+ pi-",
+        "mode_number": 206,
+        "section": "Lepton Family number (LF), Lepton number (L), L means lepton number violation (e.g. tau- --> e+ pi- pi-). or Baryon number (B) violating modes (In the modes below, lepton means a sum over e and mu modes) Following common usage, LF means lepton family violation and not lepton number violation (e.g. tau- --> e- pi+ pi-). B means baryon number violation.",
+        "pdg_values": [
+          {
+            "value": 3.2E-8,
+            "value_text": "<3.2 E-8",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.308",
+        "description": "tau- --> mu- f_0(980) --> mu- pi+ pi-",
+        "mode_number": 207,
+        "section": "Lepton Family number (LF), Lepton number (L), L means lepton number violation (e.g. tau- --> e+ pi- pi-). or Baryon number (B) violating modes (In the modes below, lepton means a sum over e and mu modes) Following common usage, LF means lepton family violation and not lepton number violation (e.g. tau- --> e- pi+ pi-). B means baryon number violation.",
+        "pdg_values": [
+          {
+            "value": 3.4E-8,
+            "value_text": "<3.4 E-8",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.255",
+        "description": "tau- --> e- phi",
+        "mode_number": 208,
+        "section": "Lepton Family number (LF), Lepton number (L), L means lepton number violation (e.g. tau- --> e+ pi- pi-). or Baryon number (B) violating modes (In the modes below, lepton means a sum over e and mu modes) Following common usage, LF means lepton family violation and not lepton number violation (e.g. tau- --> e- pi+ pi-). B means baryon number violation.",
+        "pdg_values": [
+          {
+            "value": 2.0E-8,
+            "value_text": "<2.0 E-8",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.256",
+        "description": "tau- --> mu- phi",
+        "mode_number": 209,
+        "section": "Lepton Family number (LF), Lepton number (L), L means lepton number violation (e.g. tau- --> e+ pi- pi-). or Baryon number (B) violating modes (In the modes below, lepton means a sum over e and mu modes) Following common usage, LF means lepton family violation and not lepton number violation (e.g. tau- --> e- pi+ pi-). B means baryon number violation.",
+        "pdg_values": [
+          {
+            "value": 2.3E-8,
+            "value_text": "<2.3 E-8",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.38",
+        "description": "tau- --> e- e+ e-",
+        "mode_number": 210,
+        "section": "Lepton Family number (LF), Lepton number (L), L means lepton number violation (e.g. tau- --> e+ pi- pi-). or Baryon number (B) violating modes (In the modes below, lepton means a sum over e and mu modes) Following common usage, LF means lepton family violation and not lepton number violation (e.g. tau- --> e- pi+ pi-). B means baryon number violation.",
+        "pdg_values": [
+          {
+            "value": 2.5E-8,
+            "value_text": "<2.5 E-8",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.36",
+        "description": "tau- --> e- mu+ mu-",
+        "mode_number": 211,
+        "section": "Lepton Family number (LF), Lepton number (L), L means lepton number violation (e.g. tau- --> e+ pi- pi-). or Baryon number (B) violating modes (In the modes below, lepton means a sum over e and mu modes) Following common usage, LF means lepton family violation and not lepton number violation (e.g. tau- --> e- pi+ pi-). B means baryon number violation.",
+        "pdg_values": [
+          {
+            "value": 2.4E-8,
+            "value_text": "<2.4 E-8",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.55",
+        "description": "tau- --> e+ mu- mu-",
+        "mode_number": 212,
+        "section": "Lepton Family number (LF), Lepton number (L), L means lepton number violation (e.g. tau- --> e+ pi- pi-). or Baryon number (B) violating modes (In the modes below, lepton means a sum over e and mu modes) Following common usage, LF means lepton family violation and not lepton number violation (e.g. tau- --> e- pi+ pi-). B means baryon number violation.",
+        "pdg_values": [
+          {
+            "value": 1.3E-8,
+            "value_text": "<1.3 E-8",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.37",
+        "description": "tau- --> mu- e+ e-",
+        "mode_number": 213,
+        "section": "Lepton Family number (LF), Lepton number (L), L means lepton number violation (e.g. tau- --> e+ pi- pi-). or Baryon number (B) violating modes (In the modes below, lepton means a sum over e and mu modes) Following common usage, LF means lepton family violation and not lepton number violation (e.g. tau- --> e- pi+ pi-). B means baryon number violation.",
+        "pdg_values": [
+          {
+            "value": 1.6E-8,
+            "value_text": "<1.6 E-8",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.56",
+        "description": "tau- --> mu+ e- e-",
+        "mode_number": 214,
+        "section": "Lepton Family number (LF), Lepton number (L), L means lepton number violation (e.g. tau- --> e+ pi- pi-). or Baryon number (B) violating modes (In the modes below, lepton means a sum over e and mu modes) Following common usage, LF means lepton family violation and not lepton number violation (e.g. tau- --> e- pi+ pi-). B means baryon number violation.",
+        "pdg_values": [
+          {
+            "value": 1.5E-8,
+            "value_text": "<1.5 E-8",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.35",
+        "description": "tau- --> mu- mu+ mu-",
+        "mode_number": 215,
+        "section": "Lepton Family number (LF), Lepton number (L), L means lepton number violation (e.g. tau- --> e+ pi- pi-). or Baryon number (B) violating modes (In the modes below, lepton means a sum over e and mu modes) Following common usage, LF means lepton family violation and not lepton number violation (e.g. tau- --> e- pi+ pi-). B means baryon number violation.",
+        "pdg_values": [
+          {
+            "value": 1.9E-8,
+            "value_text": "<1.9 E-8",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.45",
+        "description": "tau- --> e- pi+ pi-",
+        "mode_number": 216,
+        "section": "Lepton Family number (LF), Lepton number (L), L means lepton number violation (e.g. tau- --> e+ pi- pi-). or Baryon number (B) violating modes (In the modes below, lepton means a sum over e and mu modes) Following common usage, LF means lepton family violation and not lepton number violation (e.g. tau- --> e- pi+ pi-). B means baryon number violation.",
+        "pdg_values": [
+          {
+            "value": 2.3E-8,
+            "value_text": "<2.3 E-8",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.46",
+        "description": "tau- --> e+ pi- pi-",
+        "mode_number": 217,
+        "section": "Lepton Family number (LF), Lepton number (L), L means lepton number violation (e.g. tau- --> e+ pi- pi-). or Baryon number (B) violating modes (In the modes below, lepton means a sum over e and mu modes) Following common usage, LF means lepton family violation and not lepton number violation (e.g. tau- --> e- pi+ pi-). B means baryon number violation.",
+        "pdg_values": [
+          {
+            "value": 2.0E-8,
+            "value_text": "<2.0 E-8",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.47",
+        "description": "tau- --> mu- pi+ pi-",
+        "mode_number": 218,
+        "section": "Lepton Family number (LF), Lepton number (L), L means lepton number violation (e.g. tau- --> e+ pi- pi-). or Baryon number (B) violating modes (In the modes below, lepton means a sum over e and mu modes) Following common usage, LF means lepton family violation and not lepton number violation (e.g. tau- --> e- pi+ pi-). B means baryon number violation.",
+        "pdg_values": [
+          {
+            "value": 2.1E-8,
+            "value_text": "<2.1 E-8",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.48",
+        "description": "tau- --> mu+ pi- pi-",
+        "mode_number": 219,
+        "section": "Lepton Family number (LF), Lepton number (L), L means lepton number violation (e.g. tau- --> e+ pi- pi-). or Baryon number (B) violating modes (In the modes below, lepton means a sum over e and mu modes) Following common usage, LF means lepton family violation and not lepton number violation (e.g. tau- --> e- pi+ pi-). B means baryon number violation.",
+        "pdg_values": [
+          {
+            "value": 3.9E-8,
+            "value_text": "<3.9 E-8",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.49",
+        "description": "tau- --> e- pi+ K-",
+        "mode_number": 220,
+        "section": "Lepton Family number (LF), Lepton number (L), L means lepton number violation (e.g. tau- --> e+ pi- pi-). or Baryon number (B) violating modes (In the modes below, lepton means a sum over e and mu modes) Following common usage, LF means lepton family violation and not lepton number violation (e.g. tau- --> e- pi+ pi-). B means baryon number violation.",
+        "pdg_values": [
+          {
+            "value": 3.7E-8,
+            "value_text": "<3.7 E-8",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.77",
+        "description": "tau- --> e- pi- K+",
+        "mode_number": 221,
+        "section": "Lepton Family number (LF), Lepton number (L), L means lepton number violation (e.g. tau- --> e+ pi- pi-). or Baryon number (B) violating modes (In the modes below, lepton means a sum over e and mu modes) Following common usage, LF means lepton family violation and not lepton number violation (e.g. tau- --> e- pi+ pi-). B means baryon number violation.",
+        "pdg_values": [
+          {
+            "value": 3.1E-8,
+            "value_text": "<3.1 E-8",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.50",
+        "description": "tau- --> e+ pi- K-",
+        "mode_number": 222,
+        "section": "Lepton Family number (LF), Lepton number (L), L means lepton number violation (e.g. tau- --> e+ pi- pi-). or Baryon number (B) violating modes (In the modes below, lepton means a sum over e and mu modes) Following common usage, LF means lepton family violation and not lepton number violation (e.g. tau- --> e- pi+ pi-). B means baryon number violation.",
+        "pdg_values": [
+          {
+            "value": 3.2E-8,
+            "value_text": "<3.2 E-8",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.288",
+        "description": "tau- --> e- K0S K0S",
+        "mode_number": 223,
+        "section": "Lepton Family number (LF), Lepton number (L), L means lepton number violation (e.g. tau- --> e+ pi- pi-). or Baryon number (B) violating modes (In the modes below, lepton means a sum over e and mu modes) Following common usage, LF means lepton family violation and not lepton number violation (e.g. tau- --> e- pi+ pi-). B means baryon number violation.",
+        "pdg_values": [
+          {
+            "value": 7.1E-8,
+            "value_text": "<7.1 E-8",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.251",
+        "description": "tau- --> e- K+ K-",
+        "mode_number": 224,
+        "section": "Lepton Family number (LF), Lepton number (L), L means lepton number violation (e.g. tau- --> e+ pi- pi-). or Baryon number (B) violating modes (In the modes below, lepton means a sum over e and mu modes) Following common usage, LF means lepton family violation and not lepton number violation (e.g. tau- --> e- pi+ pi-). B means baryon number violation.",
+        "pdg_values": [
+          {
+            "value": 3.4E-8,
+            "value_text": "<3.4 E-8",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.252",
+        "description": "tau- --> e+ K- K-",
+        "mode_number": 225,
+        "section": "Lepton Family number (LF), Lepton number (L), L means lepton number violation (e.g. tau- --> e+ pi- pi-). or Baryon number (B) violating modes (In the modes below, lepton means a sum over e and mu modes) Following common usage, LF means lepton family violation and not lepton number violation (e.g. tau- --> e- pi+ pi-). B means baryon number violation.",
+        "pdg_values": [
+          {
+            "value": 3.3E-8,
+            "value_text": "<3.3 E-8",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.51",
+        "description": "tau- --> mu- pi+ K-",
+        "mode_number": 226,
+        "section": "Lepton Family number (LF), Lepton number (L), L means lepton number violation (e.g. tau- --> e+ pi- pi-). or Baryon number (B) violating modes (In the modes below, lepton means a sum over e and mu modes) Following common usage, LF means lepton family violation and not lepton number violation (e.g. tau- --> e- pi+ pi-). B means baryon number violation.",
+        "pdg_values": [
+          {
+            "value": 8.6E-8,
+            "value_text": "<8.6 E-8",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.78",
+        "description": "tau- --> mu- pi- K+",
+        "mode_number": 227,
+        "section": "Lepton Family number (LF), Lepton number (L), L means lepton number violation (e.g. tau- --> e+ pi- pi-). or Baryon number (B) violating modes (In the modes below, lepton means a sum over e and mu modes) Following common usage, LF means lepton family violation and not lepton number violation (e.g. tau- --> e- pi+ pi-). B means baryon number violation.",
+        "pdg_values": [
+          {
+            "value": 4.5E-8,
+            "value_text": "<4.5 E-8",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.52",
+        "description": "tau- --> mu+ pi- K-",
+        "mode_number": 228,
+        "section": "Lepton Family number (LF), Lepton number (L), L means lepton number violation (e.g. tau- --> e+ pi- pi-). or Baryon number (B) violating modes (In the modes below, lepton means a sum over e and mu modes) Following common usage, LF means lepton family violation and not lepton number violation (e.g. tau- --> e- pi+ pi-). B means baryon number violation.",
+        "pdg_values": [
+          {
+            "value": 4.8E-8,
+            "value_text": "<4.8 E-8",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.289",
+        "description": "tau- --> mu- K0S K0S",
+        "mode_number": 229,
+        "section": "Lepton Family number (LF), Lepton number (L), L means lepton number violation (e.g. tau- --> e+ pi- pi-). or Baryon number (B) violating modes (In the modes below, lepton means a sum over e and mu modes) Following common usage, LF means lepton family violation and not lepton number violation (e.g. tau- --> e- pi+ pi-). B means baryon number violation.",
+        "pdg_values": [
+          {
+            "value": 8.0E-8,
+            "value_text": "<8.0 E-8",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.253",
+        "description": "tau- --> mu- K+ K-",
+        "mode_number": 230,
+        "section": "Lepton Family number (LF), Lepton number (L), L means lepton number violation (e.g. tau- --> e+ pi- pi-). or Baryon number (B) violating modes (In the modes below, lepton means a sum over e and mu modes) Following common usage, LF means lepton family violation and not lepton number violation (e.g. tau- --> e- pi+ pi-). B means baryon number violation.",
+        "pdg_values": [
+          {
+            "value": 4.4E-8,
+            "value_text": "<4.4 E-8",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.254",
+        "description": "tau- --> mu+ K- K-",
+        "mode_number": 231,
+        "section": "Lepton Family number (LF), Lepton number (L), L means lepton number violation (e.g. tau- --> e+ pi- pi-). or Baryon number (B) violating modes (In the modes below, lepton means a sum over e and mu modes) Following common usage, LF means lepton family violation and not lepton number violation (e.g. tau- --> e- pi+ pi-). B means baryon number violation.",
+        "pdg_values": [
+          {
+            "value": 4.7E-8,
+            "value_text": "<4.7 E-8",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.224",
+        "description": "tau- --> e- pi0 pi0",
+        "mode_number": 232,
+        "section": "Lepton Family number (LF), Lepton number (L), L means lepton number violation (e.g. tau- --> e+ pi- pi-). or Baryon number (B) violating modes (In the modes below, lepton means a sum over e and mu modes) Following common usage, LF means lepton family violation and not lepton number violation (e.g. tau- --> e- pi+ pi-). B means baryon number violation.",
+        "pdg_values": [
+          {
+            "value": 6.5E-6,
+            "value_text": "<6.5 E-6",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.225",
+        "description": "tau- --> mu- pi0 pi0",
+        "mode_number": 233,
+        "section": "Lepton Family number (LF), Lepton number (L), L means lepton number violation (e.g. tau- --> e+ pi- pi-). or Baryon number (B) violating modes (In the modes below, lepton means a sum over e and mu modes) Following common usage, LF means lepton family violation and not lepton number violation (e.g. tau- --> e- pi+ pi-). B means baryon number violation.",
+        "pdg_values": [
+          {
+            "value": 1.4E-5,
+            "value_text": "<1.4 E-5",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.226",
+        "description": "tau- --> e- eta eta",
+        "mode_number": 234,
+        "section": "Lepton Family number (LF), Lepton number (L), L means lepton number violation (e.g. tau- --> e+ pi- pi-). or Baryon number (B) violating modes (In the modes below, lepton means a sum over e and mu modes) Following common usage, LF means lepton family violation and not lepton number violation (e.g. tau- --> e- pi+ pi-). B means baryon number violation.",
+        "pdg_values": [
+          {
+            "value": 3.5E-5,
+            "value_text": "<3.5 E-5",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.227",
+        "description": "tau- --> mu- eta eta",
+        "mode_number": 235,
+        "section": "Lepton Family number (LF), Lepton number (L), L means lepton number violation (e.g. tau- --> e+ pi- pi-). or Baryon number (B) violating modes (In the modes below, lepton means a sum over e and mu modes) Following common usage, LF means lepton family violation and not lepton number violation (e.g. tau- --> e- pi+ pi-). B means baryon number violation.",
+        "pdg_values": [
+          {
+            "value": 5.999999999999999E-5,
+            "value_text": "<6.0 E-5",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.228",
+        "description": "tau- --> e- pi0 eta",
+        "mode_number": 236,
+        "section": "Lepton Family number (LF), Lepton number (L), L means lepton number violation (e.g. tau- --> e+ pi- pi-). or Baryon number (B) violating modes (In the modes below, lepton means a sum over e and mu modes) Following common usage, LF means lepton family violation and not lepton number violation (e.g. tau- --> e- pi+ pi-). B means baryon number violation.",
+        "pdg_values": [
+          {
+            "value": 2.4E-5,
+            "value_text": "<2.4 E-5",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.229",
+        "description": "tau- --> mu- pi0 eta",
+        "mode_number": 237,
+        "section": "Lepton Family number (LF), Lepton number (L), L means lepton number violation (e.g. tau- --> e+ pi- pi-). or Baryon number (B) violating modes (In the modes below, lepton means a sum over e and mu modes) Following common usage, LF means lepton family violation and not lepton number violation (e.g. tau- --> e- pi+ pi-). B means baryon number violation.",
+        "pdg_values": [
+          {
+            "value": 2.2E-5,
+            "value_text": "<2.2 E-5",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.351",
+        "description": "tau- --> p e- e-",
+        "mode_number": 238,
+        "section": "Lepton Family number (LF), Lepton number (L), L means lepton number violation (e.g. tau- --> e+ pi- pi-). or Baryon number (B) violating modes (In the modes below, lepton means a sum over e and mu modes) Following common usage, LF means lepton family violation and not lepton number violation (e.g. tau- --> e- pi+ pi-). B means baryon number violation.",
+        "pdg_values": [
+          {
+            "value": 3.0E-8,
+            "value_text": "<3.0 E-8",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.352",
+        "description": "tau- --> pbar e+ e-",
+        "mode_number": 239,
+        "section": "Lepton Family number (LF), Lepton number (L), L means lepton number violation (e.g. tau- --> e+ pi- pi-). or Baryon number (B) violating modes (In the modes below, lepton means a sum over e and mu modes) Following common usage, LF means lepton family violation and not lepton number violation (e.g. tau- --> e- pi+ pi-). B means baryon number violation.",
+        "pdg_values": [
+          {
+            "value": 3.0E-8,
+            "value_text": "<3.0 E-8",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.353",
+        "description": "tau- --> pbar e+ mu-",
+        "mode_number": 240,
+        "section": "Lepton Family number (LF), Lepton number (L), L means lepton number violation (e.g. tau- --> e+ pi- pi-). or Baryon number (B) violating modes (In the modes below, lepton means a sum over e and mu modes) Following common usage, LF means lepton family violation and not lepton number violation (e.g. tau- --> e- pi+ pi-). B means baryon number violation.",
+        "pdg_values": [
+          {
+            "value": 2.0E-8,
+            "value_text": "<2.0 E-8",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.354",
+        "description": "tau- --> pbar e- mu+",
+        "mode_number": 241,
+        "section": "Lepton Family number (LF), Lepton number (L), L means lepton number violation (e.g. tau- --> e+ pi- pi-). or Baryon number (B) violating modes (In the modes below, lepton means a sum over e and mu modes) Following common usage, LF means lepton family violation and not lepton number violation (e.g. tau- --> e- pi+ pi-). B means baryon number violation.",
+        "pdg_values": [
+          {
+            "value": 1.8E-8,
+            "value_text": "<1.8 E-8",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.334",
+        "description": "tau- --> p mu- mu-",
+        "mode_number": 242,
+        "section": "Lepton Family number (LF), Lepton number (L), L means lepton number violation (e.g. tau- --> e+ pi- pi-). or Baryon number (B) violating modes (In the modes below, lepton means a sum over e and mu modes) Following common usage, LF means lepton family violation and not lepton number violation (e.g. tau- --> e- pi+ pi-). B means baryon number violation.",
+        "pdg_values": [
+          {
+            "value": 4.0E-8,
+            "value_text": "<4.0 E-8",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.335",
+        "description": "tau- --> pbar mu+ mu-",
+        "mode_number": 243,
+        "section": "Lepton Family number (LF), Lepton number (L), L means lepton number violation (e.g. tau- --> e+ pi- pi-). or Baryon number (B) violating modes (In the modes below, lepton means a sum over e and mu modes) Following common usage, LF means lepton family violation and not lepton number violation (e.g. tau- --> e- pi+ pi-). B means baryon number violation.",
+        "pdg_values": [
+          {
+            "value": 1.8E-8,
+            "value_text": "<1.8 E-8",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.104",
+        "description": "tau- --> pbar gamma",
+        "mode_number": 244,
+        "section": "Lepton Family number (LF), Lepton number (L), L means lepton number violation (e.g. tau- --> e+ pi- pi-). or Baryon number (B) violating modes (In the modes below, lepton means a sum over e and mu modes) Following common usage, LF means lepton family violation and not lepton number violation (e.g. tau- --> e- pi+ pi-). B means baryon number violation.",
+        "pdg_values": [
+          {
+            "value": 3.5E-6,
+            "value_text": "<3.5 E-6",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.105",
+        "description": "tau- --> pbar pi0",
+        "mode_number": 245,
+        "section": "Lepton Family number (LF), Lepton number (L), L means lepton number violation (e.g. tau- --> e+ pi- pi-). or Baryon number (B) violating modes (In the modes below, lepton means a sum over e and mu modes) Following common usage, LF means lepton family violation and not lepton number violation (e.g. tau- --> e- pi+ pi-). B means baryon number violation.",
+        "pdg_values": [
+          {
+            "value": 1.5E-5,
+            "value_text": "<1.5 E-5",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.268",
+        "description": "tau- --> pbar 2pi0",
+        "mode_number": 246,
+        "section": "Lepton Family number (LF), Lepton number (L), L means lepton number violation (e.g. tau- --> e+ pi- pi-). or Baryon number (B) violating modes (In the modes below, lepton means a sum over e and mu modes) Following common usage, LF means lepton family violation and not lepton number violation (e.g. tau- --> e- pi+ pi-). B means baryon number violation.",
+        "pdg_values": [
+          {
+            "value": 3.3E-5,
+            "value_text": "<3.3 E-5",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.106",
+        "description": "tau- --> pbar eta",
+        "mode_number": 247,
+        "section": "Lepton Family number (LF), Lepton number (L), L means lepton number violation (e.g. tau- --> e+ pi- pi-). or Baryon number (B) violating modes (In the modes below, lepton means a sum over e and mu modes) Following common usage, LF means lepton family violation and not lepton number violation (e.g. tau- --> e- pi+ pi-). B means baryon number violation.",
+        "pdg_values": [
+          {
+            "value": 8.900000000000001E-6,
+            "value_text": "<8.9 E-6",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.269",
+        "description": "tau- --> pbar pi0 eta",
+        "mode_number": 248,
+        "section": "Lepton Family number (LF), Lepton number (L), L means lepton number violation (e.g. tau- --> e+ pi- pi-). or Baryon number (B) violating modes (In the modes below, lepton means a sum over e and mu modes) Following common usage, LF means lepton family violation and not lepton number violation (e.g. tau- --> e- pi+ pi-). B means baryon number violation.",
+        "pdg_values": [
+          {
+            "value": 2.7E-5,
+            "value_text": "<2.7 E-5",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.297",
+        "description": "tau- --> Lambda pi-",
+        "mode_number": 249,
+        "section": "Lepton Family number (LF), Lepton number (L), L means lepton number violation (e.g. tau- --> e+ pi- pi-). or Baryon number (B) violating modes (In the modes below, lepton means a sum over e and mu modes) Following common usage, LF means lepton family violation and not lepton number violation (e.g. tau- --> e- pi+ pi-). B means baryon number violation.",
+        "pdg_values": [
+          {
+            "value": 4.7E-8,
+            "value_text": "<4.7 E-8",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.298",
+        "description": "tau- --> Lambdabar pi-",
+        "mode_number": 250,
+        "section": "Lepton Family number (LF), Lepton number (L), L means lepton number violation (e.g. tau- --> e+ pi- pi-). or Baryon number (B) violating modes (In the modes below, lepton means a sum over e and mu modes) Following common usage, LF means lepton family violation and not lepton number violation (e.g. tau- --> e- pi+ pi-). B means baryon number violation.",
+        "pdg_values": [
+          {
+            "value": 4.3E-8,
+            "value_text": "<4.3 E-8",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.102",
+        "description": "tau- --> e- light boson",
+        "mode_number": 251,
+        "section": "Lepton Family number (LF), Lepton number (L), L means lepton number violation (e.g. tau- --> e+ pi- pi-). or Baryon number (B) violating modes (In the modes below, lepton means a sum over e and mu modes) Following common usage, LF means lepton family violation and not lepton number violation (e.g. tau- --> e- pi+ pi-). B means baryon number violation.",
+        "pdg_values": [
+          {
+            "value": 4.5E-4,
+            "value_text": "<4.5 E-4",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S035.103",
+        "description": "tau- --> mu- light boson",
+        "mode_number": 252,
+        "section": "Lepton Family number (LF), Lepton number (L), L means lepton number violation (e.g. tau- --> e+ pi- pi-). or Baryon number (B) violating modes (In the modes below, lepton means a sum over e and mu modes) Following common usage, LF means lepton family violation and not lepton number violation (e.g. tau- --> e- pi+ pi-). B means baryon number violation.",
+        "pdg_values": [
+          {
+            "value": 2.8E-4,
+            "value_text": "<2.8 E-4",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      }
+    ]
+  }
+}

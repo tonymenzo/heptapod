@@ -1,0 +1,258 @@
+{
+ "format": "heptapod-hadronic/2",
+ "id": "bsk-ff",
+ "version": "1.0.0",
+ "kind": "meson_meson_ff",
+ "process": "B_s -> K (b -> u vector current)",
+ "variable": {
+  "name": "q2",
+  "unit": "GeV^2",
+  "min": 0.0,
+  "max": 23.748107479209,
+  "outside": "refuse",
+  "domain_rationale": "the physical region of B_s -> K with the fit's own masses, 0 <= q^2 <= (m_P - m_P')^2"
+ },
+ "definition": {
+  "tex": "\\langle P'(k)|\\bar q'\\gamma^\\mu q|P(p)\\rangle = f_+(q^2)\\left[(p+k)^\\mu - \\frac{m_P^2-m_{P'}^2}{q^2}q^\\mu\\right] + f_0(q^2)\\frac{m_P^2-m_{P'}^2}{q^2}q^\\mu,\\ q = p-k",
+  "conventions": "FLAG normalisation; for B_s -> K- l+ nu. f_+(0) = f_0(0).",
+  "cite": "definition"
+ },
+ "components": {
+  "f_plus": {
+   "parametrisation": {
+    "form": "bcl",
+    "t_cut": 29.314499386939556,
+    "t0": 16.540463526388958,
+    "pole_mass": 5.3251
+   },
+   "parameters": {
+    "a_0": {
+     "value": 0.37,
+     "error": 0.021,
+     "cite": "coeff-plus-0"
+    },
+    "a_1": {
+     "value": -0.68,
+     "error": 0.1,
+     "cite": "coeff-plus-1"
+    },
+    "a_2": {
+     "value": 0.55,
+     "error": 0.48,
+     "cite": "coeff-plus-2"
+    },
+    "a_3": {
+     "value": 2.11,
+     "error": 0.83,
+     "cite": "coeff-plus-3"
+    }
+   }
+  },
+  "f_zero": {
+   "parametrisation": {
+    "form": "z_expansion",
+    "t_cut": 29.314499386939556,
+    "t0": 16.540463526388958,
+    "pole_mass": 5.68
+   },
+   "parameters": {
+    "a_0": {
+     "value": 0.234,
+     "error": 0.01,
+     "cite": "coeff-zero-0"
+    },
+    "a_1": {
+     "value": 0.135,
+     "error": 0.086,
+     "cite": "coeff-zero-1"
+    },
+    "a_2": {
+     "value": 0.2,
+     "error": 0.35,
+     "cite": "coeff-zero-2"
+    },
+    "a_3": {
+     "derived": {
+      "equal_at": {
+       "component": "f_plus",
+       "x": 0.0
+      }
+     },
+     "cite": [
+      "setup-0",
+      "setup-1"
+     ]
+    }
+   }
+  }
+ },
+ "correlations": {
+  "names": [
+   "f_plus.a_0",
+   "f_plus.a_1",
+   "f_plus.a_2",
+   "f_plus.a_3",
+   "f_zero.a_0",
+   "f_zero.a_1",
+   "f_zero.a_2"
+  ],
+  "matrix": [
+   [
+    1.0,
+    0.2781,
+    -0.3169,
+    -0.3576,
+    0.613,
+    0.3421,
+    0.2826
+   ],
+   [
+    0.2781,
+    1.0,
+    0.3672,
+    0.1117,
+    0.4733,
+    0.8487,
+    0.8141
+   ],
+   [
+    -0.3169,
+    0.3672,
+    1.0,
+    0.8195,
+    0.3323,
+    0.6614,
+    0.6838
+   ],
+   [
+    -0.3576,
+    0.1117,
+    0.8195,
+    1.0,
+    0.235,
+    0.4482,
+    0.4877
+   ],
+   [
+    0.613,
+    0.4733,
+    0.3323,
+    0.235,
+    1.0,
+    0.6544,
+    0.5189
+   ],
+   [
+    0.3421,
+    0.8487,
+    0.6614,
+    0.4482,
+    0.6544,
+    1.0,
+    0.944
+   ],
+   [
+    0.2826,
+    0.8141,
+    0.6838,
+    0.4877,
+    0.5189,
+    0.944,
+    1.0
+   ]
+  ]
+ },
+ "alternatives": [],
+ "validation": [],
+ "citations": [
+  {
+   "id": "coeff-plus-0",
+   "source": "FlavourLatticeAveragingGroupFLAG:2024oxs, arXiv:2411.04268v3 (TeX source), Phys.Rev.D 113 (2026) 014508",
+   "locator": "Tab. 40, Sec. 8.3.3",
+   "quote": "\\begin{table}[t]\n\\begin{center}\n\\begin{tabular}{|c|c|ccccccc|}\n\\multicolumn{9}{l}{$B_s\\to K \\; (\\Nf=2+1)$} \\\\[0.2em]\\hline\n        & Central Values & \\multicolumn{7}{|c|}{Correlation Matrix} \\\\[0.2em]\\hline\n$a_0^+$ & 0.370(21)   & 1. & 0.2781 & $-0.3169$ & $-0.3576$ & 0.6130 & 0.3421 & 0.2826 \\\\[0.2em]\n$a_1^+$ & $-0.68(10)$ & 0.2781 & 1. & 0.3672 & 0.1117 & 0.4733 & 0.8487 & 0.8141 \\\\[0.2em]\n$a_2^+$ & 0.55(48)    &  $-0.3169$ & 0.3672 & 1. & 0.8195 & 0.3323 & 0.6614 & 0.6838 \\\\[0.2em]\n$a_3^+$ & 2.11(83)    &  $-0.3576$ & 0.1117 & 0.8195 & 1. & 0.2350 & 0.4482 & 0.4877 \\\\[0.2em]\n$a_0^0$ & 0.234(10)   & 0.6130 & 0.4733 & 0.3323 & 0.2350 & 1. & 0.6544 & 0.5189 \\\\[0.2em]\n$a_1^0$ & 0.135(86)   & 0.3421 & 0.8487 & 0.6614 & 0.4482 & 0.6544 & 1. & 0.9440 \\\\ [0.2em]\n$a_2^0$ & 0.20(35)    &  0.2826 & 0.8141 & 0.6838 & 0.4877 & 0.5189 & 0.9440 & 1. \\\\[0.2em]\n\\hline\n\\end{tabular}\n\\end{center}\n\\caption{Coefficients and correlation matrix for the $N^+ =N^0=4$ $z$-expansion of the $B_s\\to K$ form factors $f_+$ and $f_0$. The coefficient $a_3^0$ is fixed by the $f_+(q^2=0) = f_0(q^2=0)$ constraint. The chi-square per degree of freedom is $\\chi^2/{\\rm dof} = 3.82$ and the errors on the $z$-parameters have been rescaled by  $\\sqrt{\\chi^2/{\\rm dof}} = 1.95$. The form factors can be reconstructed using parameterization and inputs given in Appendix~\\ref{sec:app_Bs2K}.\n\\label{tab:FFBSK}}",
+   "file": "../../sources/arxiv/2411.04268/HQ/HQSubsections/BSL_B_to_light.tex",
+   "sha256": "749c7c724c4e7f2ca431b869879ab30cad29247a931c7497f54b7366307411d8"
+  },
+  {
+   "id": "coeff-plus-1",
+   "source": "FlavourLatticeAveragingGroupFLAG:2024oxs, arXiv:2411.04268v3 (TeX source), Phys.Rev.D 113 (2026) 014508",
+   "locator": "Tab. 40, Sec. 8.3.3",
+   "quote": "\\begin{table}[t]\n\\begin{center}\n\\begin{tabular}{|c|c|ccccccc|}\n\\multicolumn{9}{l}{$B_s\\to K \\; (\\Nf=2+1)$} \\\\[0.2em]\\hline\n        & Central Values & \\multicolumn{7}{|c|}{Correlation Matrix} \\\\[0.2em]\\hline\n$a_0^+$ & 0.370(21)   & 1. & 0.2781 & $-0.3169$ & $-0.3576$ & 0.6130 & 0.3421 & 0.2826 \\\\[0.2em]\n$a_1^+$ & $-0.68(10)$ & 0.2781 & 1. & 0.3672 & 0.1117 & 0.4733 & 0.8487 & 0.8141 \\\\[0.2em]\n$a_2^+$ & 0.55(48)    &  $-0.3169$ & 0.3672 & 1. & 0.8195 & 0.3323 & 0.6614 & 0.6838 \\\\[0.2em]\n$a_3^+$ & 2.11(83)    &  $-0.3576$ & 0.1117 & 0.8195 & 1. & 0.2350 & 0.4482 & 0.4877 \\\\[0.2em]\n$a_0^0$ & 0.234(10)   & 0.6130 & 0.4733 & 0.3323 & 0.2350 & 1. & 0.6544 & 0.5189 \\\\[0.2em]\n$a_1^0$ & 0.135(86)   & 0.3421 & 0.8487 & 0.6614 & 0.4482 & 0.6544 & 1. & 0.9440 \\\\ [0.2em]\n$a_2^0$ & 0.20(35)    &  0.2826 & 0.8141 & 0.6838 & 0.4877 & 0.5189 & 0.9440 & 1. \\\\[0.2em]\n\\hline\n\\end{tabular}\n\\end{center}\n\\caption{Coefficients and correlation matrix for the $N^+ =N^0=4$ $z$-expansion of the $B_s\\to K$ form factors $f_+$ and $f_0$. The coefficient $a_3^0$ is fixed by the $f_+(q^2=0) = f_0(q^2=0)$ constraint. The chi-square per degree of freedom is $\\chi^2/{\\rm dof} = 3.82$ and the errors on the $z$-parameters have been rescaled by  $\\sqrt{\\chi^2/{\\rm dof}} = 1.95$. The form factors can be reconstructed using parameterization and inputs given in Appendix~\\ref{sec:app_Bs2K}.\n\\label{tab:FFBSK}}",
+   "file": "../../sources/arxiv/2411.04268/HQ/HQSubsections/BSL_B_to_light.tex",
+   "sha256": "749c7c724c4e7f2ca431b869879ab30cad29247a931c7497f54b7366307411d8"
+  },
+  {
+   "id": "coeff-plus-2",
+   "source": "FlavourLatticeAveragingGroupFLAG:2024oxs, arXiv:2411.04268v3 (TeX source), Phys.Rev.D 113 (2026) 014508",
+   "locator": "Tab. 40, Sec. 8.3.3",
+   "quote": "\\begin{table}[t]\n\\begin{center}\n\\begin{tabular}{|c|c|ccccccc|}\n\\multicolumn{9}{l}{$B_s\\to K \\; (\\Nf=2+1)$} \\\\[0.2em]\\hline\n        & Central Values & \\multicolumn{7}{|c|}{Correlation Matrix} \\\\[0.2em]\\hline\n$a_0^+$ & 0.370(21)   & 1. & 0.2781 & $-0.3169$ & $-0.3576$ & 0.6130 & 0.3421 & 0.2826 \\\\[0.2em]\n$a_1^+$ & $-0.68(10)$ & 0.2781 & 1. & 0.3672 & 0.1117 & 0.4733 & 0.8487 & 0.8141 \\\\[0.2em]\n$a_2^+$ & 0.55(48)    &  $-0.3169$ & 0.3672 & 1. & 0.8195 & 0.3323 & 0.6614 & 0.6838 \\\\[0.2em]\n$a_3^+$ & 2.11(83)    &  $-0.3576$ & 0.1117 & 0.8195 & 1. & 0.2350 & 0.4482 & 0.4877 \\\\[0.2em]\n$a_0^0$ & 0.234(10)   & 0.6130 & 0.4733 & 0.3323 & 0.2350 & 1. & 0.6544 & 0.5189 \\\\[0.2em]\n$a_1^0$ & 0.135(86)   & 0.3421 & 0.8487 & 0.6614 & 0.4482 & 0.6544 & 1. & 0.9440 \\\\ [0.2em]\n$a_2^0$ & 0.20(35)    &  0.2826 & 0.8141 & 0.6838 & 0.4877 & 0.5189 & 0.9440 & 1. \\\\[0.2em]\n\\hline\n\\end{tabular}\n\\end{center}\n\\caption{Coefficients and correlation matrix for the $N^+ =N^0=4$ $z$-expansion of the $B_s\\to K$ form factors $f_+$ and $f_0$. The coefficient $a_3^0$ is fixed by the $f_+(q^2=0) = f_0(q^2=0)$ constraint. The chi-square per degree of freedom is $\\chi^2/{\\rm dof} = 3.82$ and the errors on the $z$-parameters have been rescaled by  $\\sqrt{\\chi^2/{\\rm dof}} = 1.95$. The form factors can be reconstructed using parameterization and inputs given in Appendix~\\ref{sec:app_Bs2K}.\n\\label{tab:FFBSK}}",
+   "file": "../../sources/arxiv/2411.04268/HQ/HQSubsections/BSL_B_to_light.tex",
+   "sha256": "749c7c724c4e7f2ca431b869879ab30cad29247a931c7497f54b7366307411d8"
+  },
+  {
+   "id": "coeff-plus-3",
+   "source": "FlavourLatticeAveragingGroupFLAG:2024oxs, arXiv:2411.04268v3 (TeX source), Phys.Rev.D 113 (2026) 014508",
+   "locator": "Tab. 40, Sec. 8.3.3",
+   "quote": "\\begin{table}[t]\n\\begin{center}\n\\begin{tabular}{|c|c|ccccccc|}\n\\multicolumn{9}{l}{$B_s\\to K \\; (\\Nf=2+1)$} \\\\[0.2em]\\hline\n        & Central Values & \\multicolumn{7}{|c|}{Correlation Matrix} \\\\[0.2em]\\hline\n$a_0^+$ & 0.370(21)   & 1. & 0.2781 & $-0.3169$ & $-0.3576$ & 0.6130 & 0.3421 & 0.2826 \\\\[0.2em]\n$a_1^+$ & $-0.68(10)$ & 0.2781 & 1. & 0.3672 & 0.1117 & 0.4733 & 0.8487 & 0.8141 \\\\[0.2em]\n$a_2^+$ & 0.55(48)    &  $-0.3169$ & 0.3672 & 1. & 0.8195 & 0.3323 & 0.6614 & 0.6838 \\\\[0.2em]\n$a_3^+$ & 2.11(83)    &  $-0.3576$ & 0.1117 & 0.8195 & 1. & 0.2350 & 0.4482 & 0.4877 \\\\[0.2em]\n$a_0^0$ & 0.234(10)   & 0.6130 & 0.4733 & 0.3323 & 0.2350 & 1. & 0.6544 & 0.5189 \\\\[0.2em]\n$a_1^0$ & 0.135(86)   & 0.3421 & 0.8487 & 0.6614 & 0.4482 & 0.6544 & 1. & 0.9440 \\\\ [0.2em]\n$a_2^0$ & 0.20(35)    &  0.2826 & 0.8141 & 0.6838 & 0.4877 & 0.5189 & 0.9440 & 1. \\\\[0.2em]\n\\hline\n\\end{tabular}\n\\end{center}\n\\caption{Coefficients and correlation matrix for the $N^+ =N^0=4$ $z$-expansion of the $B_s\\to K$ form factors $f_+$ and $f_0$. The coefficient $a_3^0$ is fixed by the $f_+(q^2=0) = f_0(q^2=0)$ constraint. The chi-square per degree of freedom is $\\chi^2/{\\rm dof} = 3.82$ and the errors on the $z$-parameters have been rescaled by  $\\sqrt{\\chi^2/{\\rm dof}} = 1.95$. The form factors can be reconstructed using parameterization and inputs given in Appendix~\\ref{sec:app_Bs2K}.\n\\label{tab:FFBSK}}",
+   "file": "../../sources/arxiv/2411.04268/HQ/HQSubsections/BSL_B_to_light.tex",
+   "sha256": "749c7c724c4e7f2ca431b869879ab30cad29247a931c7497f54b7366307411d8"
+  },
+  {
+   "id": "coeff-zero-0",
+   "source": "FlavourLatticeAveragingGroupFLAG:2024oxs, arXiv:2411.04268v3 (TeX source), Phys.Rev.D 113 (2026) 014508",
+   "locator": "Tab. 40, Sec. 8.3.3",
+   "quote": "\\begin{table}[t]\n\\begin{center}\n\\begin{tabular}{|c|c|ccccccc|}\n\\multicolumn{9}{l}{$B_s\\to K \\; (\\Nf=2+1)$} \\\\[0.2em]\\hline\n        & Central Values & \\multicolumn{7}{|c|}{Correlation Matrix} \\\\[0.2em]\\hline\n$a_0^+$ & 0.370(21)   & 1. & 0.2781 & $-0.3169$ & $-0.3576$ & 0.6130 & 0.3421 & 0.2826 \\\\[0.2em]\n$a_1^+$ & $-0.68(10)$ & 0.2781 & 1. & 0.3672 & 0.1117 & 0.4733 & 0.8487 & 0.8141 \\\\[0.2em]\n$a_2^+$ & 0.55(48)    &  $-0.3169$ & 0.3672 & 1. & 0.8195 & 0.3323 & 0.6614 & 0.6838 \\\\[0.2em]\n$a_3^+$ & 2.11(83)    &  $-0.3576$ & 0.1117 & 0.8195 & 1. & 0.2350 & 0.4482 & 0.4877 \\\\[0.2em]\n$a_0^0$ & 0.234(10)   & 0.6130 & 0.4733 & 0.3323 & 0.2350 & 1. & 0.6544 & 0.5189 \\\\[0.2em]\n$a_1^0$ & 0.135(86)   & 0.3421 & 0.8487 & 0.6614 & 0.4482 & 0.6544 & 1. & 0.9440 \\\\ [0.2em]\n$a_2^0$ & 0.20(35)    &  0.2826 & 0.8141 & 0.6838 & 0.4877 & 0.5189 & 0.9440 & 1. \\\\[0.2em]\n\\hline\n\\end{tabular}\n\\end{center}\n\\caption{Coefficients and correlation matrix for the $N^+ =N^0=4$ $z$-expansion of the $B_s\\to K$ form factors $f_+$ and $f_0$. The coefficient $a_3^0$ is fixed by the $f_+(q^2=0) = f_0(q^2=0)$ constraint. The chi-square per degree of freedom is $\\chi^2/{\\rm dof} = 3.82$ and the errors on the $z$-parameters have been rescaled by  $\\sqrt{\\chi^2/{\\rm dof}} = 1.95$. The form factors can be reconstructed using parameterization and inputs given in Appendix~\\ref{sec:app_Bs2K}.\n\\label{tab:FFBSK}}",
+   "file": "../../sources/arxiv/2411.04268/HQ/HQSubsections/BSL_B_to_light.tex",
+   "sha256": "749c7c724c4e7f2ca431b869879ab30cad29247a931c7497f54b7366307411d8"
+  },
+  {
+   "id": "coeff-zero-1",
+   "source": "FlavourLatticeAveragingGroupFLAG:2024oxs, arXiv:2411.04268v3 (TeX source), Phys.Rev.D 113 (2026) 014508",
+   "locator": "Tab. 40, Sec. 8.3.3",
+   "quote": "\\begin{table}[t]\n\\begin{center}\n\\begin{tabular}{|c|c|ccccccc|}\n\\multicolumn{9}{l}{$B_s\\to K \\; (\\Nf=2+1)$} \\\\[0.2em]\\hline\n        & Central Values & \\multicolumn{7}{|c|}{Correlation Matrix} \\\\[0.2em]\\hline\n$a_0^+$ & 0.370(21)   & 1. & 0.2781 & $-0.3169$ & $-0.3576$ & 0.6130 & 0.3421 & 0.2826 \\\\[0.2em]\n$a_1^+$ & $-0.68(10)$ & 0.2781 & 1. & 0.3672 & 0.1117 & 0.4733 & 0.8487 & 0.8141 \\\\[0.2em]\n$a_2^+$ & 0.55(48)    &  $-0.3169$ & 0.3672 & 1. & 0.8195 & 0.3323 & 0.6614 & 0.6838 \\\\[0.2em]\n$a_3^+$ & 2.11(83)    &  $-0.3576$ & 0.1117 & 0.8195 & 1. & 0.2350 & 0.4482 & 0.4877 \\\\[0.2em]\n$a_0^0$ & 0.234(10)   & 0.6130 & 0.4733 & 0.3323 & 0.2350 & 1. & 0.6544 & 0.5189 \\\\[0.2em]\n$a_1^0$ & 0.135(86)   & 0.3421 & 0.8487 & 0.6614 & 0.4482 & 0.6544 & 1. & 0.9440 \\\\ [0.2em]\n$a_2^0$ & 0.20(35)    &  0.2826 & 0.8141 & 0.6838 & 0.4877 & 0.5189 & 0.9440 & 1. \\\\[0.2em]\n\\hline\n\\end{tabular}\n\\end{center}\n\\caption{Coefficients and correlation matrix for the $N^+ =N^0=4$ $z$-expansion of the $B_s\\to K$ form factors $f_+$ and $f_0$. The coefficient $a_3^0$ is fixed by the $f_+(q^2=0) = f_0(q^2=0)$ constraint. The chi-square per degree of freedom is $\\chi^2/{\\rm dof} = 3.82$ and the errors on the $z$-parameters have been rescaled by  $\\sqrt{\\chi^2/{\\rm dof}} = 1.95$. The form factors can be reconstructed using parameterization and inputs given in Appendix~\\ref{sec:app_Bs2K}.\n\\label{tab:FFBSK}}",
+   "file": "../../sources/arxiv/2411.04268/HQ/HQSubsections/BSL_B_to_light.tex",
+   "sha256": "749c7c724c4e7f2ca431b869879ab30cad29247a931c7497f54b7366307411d8"
+  },
+  {
+   "id": "coeff-zero-2",
+   "source": "FlavourLatticeAveragingGroupFLAG:2024oxs, arXiv:2411.04268v3 (TeX source), Phys.Rev.D 113 (2026) 014508",
+   "locator": "Tab. 40, Sec. 8.3.3",
+   "quote": "\\begin{table}[t]\n\\begin{center}\n\\begin{tabular}{|c|c|ccccccc|}\n\\multicolumn{9}{l}{$B_s\\to K \\; (\\Nf=2+1)$} \\\\[0.2em]\\hline\n        & Central Values & \\multicolumn{7}{|c|}{Correlation Matrix} \\\\[0.2em]\\hline\n$a_0^+$ & 0.370(21)   & 1. & 0.2781 & $-0.3169$ & $-0.3576$ & 0.6130 & 0.3421 & 0.2826 \\\\[0.2em]\n$a_1^+$ & $-0.68(10)$ & 0.2781 & 1. & 0.3672 & 0.1117 & 0.4733 & 0.8487 & 0.8141 \\\\[0.2em]\n$a_2^+$ & 0.55(48)    &  $-0.3169$ & 0.3672 & 1. & 0.8195 & 0.3323 & 0.6614 & 0.6838 \\\\[0.2em]\n$a_3^+$ & 2.11(83)    &  $-0.3576$ & 0.1117 & 0.8195 & 1. & 0.2350 & 0.4482 & 0.4877 \\\\[0.2em]\n$a_0^0$ & 0.234(10)   & 0.6130 & 0.4733 & 0.3323 & 0.2350 & 1. & 0.6544 & 0.5189 \\\\[0.2em]\n$a_1^0$ & 0.135(86)   & 0.3421 & 0.8487 & 0.6614 & 0.4482 & 0.6544 & 1. & 0.9440 \\\\ [0.2em]\n$a_2^0$ & 0.20(35)    &  0.2826 & 0.8141 & 0.6838 & 0.4877 & 0.5189 & 0.9440 & 1. \\\\[0.2em]\n\\hline\n\\end{tabular}\n\\end{center}\n\\caption{Coefficients and correlation matrix for the $N^+ =N^0=4$ $z$-expansion of the $B_s\\to K$ form factors $f_+$ and $f_0$. The coefficient $a_3^0$ is fixed by the $f_+(q^2=0) = f_0(q^2=0)$ constraint. The chi-square per degree of freedom is $\\chi^2/{\\rm dof} = 3.82$ and the errors on the $z$-parameters have been rescaled by  $\\sqrt{\\chi^2/{\\rm dof}} = 1.95$. The form factors can be reconstructed using parameterization and inputs given in Appendix~\\ref{sec:app_Bs2K}.\n\\label{tab:FFBSK}}",
+   "file": "../../sources/arxiv/2411.04268/HQ/HQSubsections/BSL_B_to_light.tex",
+   "sha256": "749c7c724c4e7f2ca431b869879ab30cad29247a931c7497f54b7366307411d8"
+  },
+  {
+   "id": "correlations",
+   "source": "FlavourLatticeAveragingGroupFLAG:2024oxs, arXiv:2411.04268v3 (TeX source), Phys.Rev.D 113 (2026) 014508",
+   "locator": "Tab. 40, Sec. 8.3.3",
+   "quote": "\\begin{table}[t]\n\\begin{center}\n\\begin{tabular}{|c|c|ccccccc|}\n\\multicolumn{9}{l}{$B_s\\to K \\; (\\Nf=2+1)$} \\\\[0.2em]\\hline\n        & Central Values & \\multicolumn{7}{|c|}{Correlation Matrix} \\\\[0.2em]\\hline\n$a_0^+$ & 0.370(21)   & 1. & 0.2781 & $-0.3169$ & $-0.3576$ & 0.6130 & 0.3421 & 0.2826 \\\\[0.2em]\n$a_1^+$ & $-0.68(10)$ & 0.2781 & 1. & 0.3672 & 0.1117 & 0.4733 & 0.8487 & 0.8141 \\\\[0.2em]\n$a_2^+$ & 0.55(48)    &  $-0.3169$ & 0.3672 & 1. & 0.8195 & 0.3323 & 0.6614 & 0.6838 \\\\[0.2em]\n$a_3^+$ & 2.11(83)    &  $-0.3576$ & 0.1117 & 0.8195 & 1. & 0.2350 & 0.4482 & 0.4877 \\\\[0.2em]\n$a_0^0$ & 0.234(10)   & 0.6130 & 0.4733 & 0.3323 & 0.2350 & 1. & 0.6544 & 0.5189 \\\\[0.2em]\n$a_1^0$ & 0.135(86)   & 0.3421 & 0.8487 & 0.6614 & 0.4482 & 0.6544 & 1. & 0.9440 \\\\ [0.2em]\n$a_2^0$ & 0.20(35)    &  0.2826 & 0.8141 & 0.6838 & 0.4877 & 0.5189 & 0.9440 & 1. \\\\[0.2em]\n\\hline\n\\end{tabular}\n\\end{center}\n\\caption{Coefficients and correlation matrix for the $N^+ =N^0=4$ $z$-expansion of the $B_s\\to K$ form factors $f_+$ and $f_0$. The coefficient $a_3^0$ is fixed by the $f_+(q^2=0) = f_0(q^2=0)$ constraint. The chi-square per degree of freedom is $\\chi^2/{\\rm dof} = 3.82$ and the errors on the $z$-parameters have been rescaled by  $\\sqrt{\\chi^2/{\\rm dof}} = 1.95$. The form factors can be reconstructed using parameterization and inputs given in Appendix~\\ref{sec:app_Bs2K}.\n\\label{tab:FFBSK}}",
+   "file": "../../sources/arxiv/2411.04268/HQ/HQSubsections/BSL_B_to_light.tex",
+   "sha256": "749c7c724c4e7f2ca431b869879ab30cad29247a931c7497f54b7366307411d8"
+  },
+  {
+   "id": "definition",
+   "source": "FlavourLatticeAveragingGroupFLAG:2024oxs, arXiv:2411.04268v3 (TeX source), Phys.Rev.D 113 (2026) 014508",
+   "locator": "Eq. (134), Sec. 7.2",
+   "quote": "The vector and scalar form\nfactors $f_+(q^2)$ and $f_0(q^2)$ parameterize the hadronic matrix\nelement of the heavy-to-light quark flavour-changing vector current\n$V_\\mu = \\overline{x} \\gamma_\\mu c$,\n%\n\\begin{equation}\n\\langle P| V_\\mu | D \\rangle  = f_+(q^2) \\left( {p_D}_\\mu+ {p_P}_\\mu - \\frac{m_D^2 - m_P^2}{q^2}\\,q_\\mu \\right) + f_0(q^2) \\frac{m_D^2 - m_P^2}{q^2}\\,q_\\mu \\,,\n\\end{equation}\n%\nand satisfy the kinematic constraint $f_+(0) = f_0(0)$.  Because the contribution to the decay width from",
+   "file": "../../sources/arxiv/2411.04268/HQ/HQSubsections/DSL.tex",
+   "sha256": "7d6f325000f07bbac023c3377a4b5bb3559fb1311f17c97c9208f3d8cb77671d"
+  },
+  {
+   "id": "setup-0",
+   "source": "FlavourLatticeAveragingGroupFLAG:2024oxs, arXiv:2411.04268v3 (TeX source), Phys.Rev.D 113 (2026) 014508",
+   "locator": "Sec. 8.3.3",
+   "quote": "Our fits employ a BCL ansatz with $t_+=(M_{B}+M_{\\pi})^2$ and\n$t_0=t_+-\\sqrt{t_+(t_+ - t_-)}$, with $t_-=(M_{B_s}-M_K)^2$.\nOur pole factors will contain a single pole in both the vector and scalar\nchannels, for which we take the mass values $M_{B^*}=5.32465~\\GeV$\nand $M_{B^*(0^+)}=5.68~\\GeV$.\\footnote{These are the values used in the\n\\SLfnalmilcBsK~determination, while \\SLhpqcdBsK~and \\SLrbcukqcdBpi~use $M_{B^*(0+)}=5.6794(10)~\\GeV$\nand $M_{B^*(0+)}=5.63~\\GeV$, respectively. They also employ different values of $t_+$\nand $t_0$ than employed here, which again coincide with \\SLfnalmilcBsK's choice.}\nThe constraint $f_+(0)=f_0(0)$ is imposed by expressing the coefficient $b^0_{N^0-1}$ in\nterms of all others.\nThe outcome of the seven-parameter $N^+ = N^0 = 4$ BCL fit, which we\nquote as our preferred result, is shown in Tab.~\\ref{tab:FFBSK}. The fit has a chi-square per degree of freedom $\\chi^2/{\\rm dof} = 3.82$. Following the PDG recommendation, we rescale the whole covariance matrix by $\\chi^2/{\\rm dof}$: the errors on the $z$-parameters are increased by $\\sqrt{\\chi^2/{\\rm dof}} = 1.95$ and the correlation matrix is unaffected. The parameters shown in Tab.~\\ref{tab:FFBSK} provide the averaged FLAG results\nfor the lattice-computed form factors $f_+(q^2)$ and $f_0(q^2)$. The\ncoefficient $a_4^+$ can be obtained from the values for\n$a_0^+$--$a_3^+$ using Eq.~(\\ref{eq:red_coeff}). The fit is",
+   "file": "../../sources/arxiv/2411.04268/HQ/HQSubsections/BSL_B_to_light.tex",
+   "sha256": "749c7c724c4e7f2ca431b869879ab30cad29247a931c7497f54b7366307411d8"
+  },
+  {
+   "id": "setup-1",
+   "source": "FlavourLatticeAveragingGroupFLAG:2024oxs, arXiv:2411.04268v3 (TeX source), Phys.Rev.D 113 (2026) 014508",
+   "locator": "App. B.3.3, Eqs. (539)-(540)",
+   "quote": "\\subsubsection{$B_s\\to K$ form factors}\n\\label{sec:app_Bs2K}\n%\nBCL parameterization:\n%\n\\begin{align}\nf_+(q^2) &= \\frac{1}{1-q^2/m_{B^*}^2}\\,\\sum_{n=0}^{N^+-1} a_n^{+}\\left[z^n-(-1)^{n-N^+}\\,\\frac{n}{N^+}\\,z^N\\right] \\; , \\\\\nf_0(q^2) &= \\frac{1}{1-q^2/m_{B^*(0^+)}^2}\\,\\sum_{n=0}^{N^0-1} a_n^{0} z^n \\; .  \n\\end{align}\n%\nThe kinematical constraint $f_+(0)=f_0(0)$ is implemented expressing $a^0_{N^0-1}$ in terms of the other coefficients. We use $t_+=(m_B+m_\\pi)^2$, $t_- = (m_{B_s}-m_K)^2$ and  $t_0 = t_+ - \\sqrt{t_+ (t_+ - t_-)}$. The numerical inputs are: $m_B = 5.27931$ GeV, $m_{B^*} = 5.3251$ GeV, $m_{B_s} = 5.36688$ GeV, $m_{B^*(0^+)} = 5.68$ GeV, $m_K = 0.493677$ GeV and $m_\\pi = 0.1349766$ GeV.",
+   "file": "../../sources/arxiv/2411.04268/Glossary/app_zParameterization.tex",
+   "sha256": "1308c274a55b52ad881c90849b61d1e6e7e7709b3522a9cbde19f4614c3fc155"
+  }
+ ],
+ "notes": "FLAG 2024 fit (Nf = 2+1) to HPQCD 14, RBC/UKQCD 15 and FNAL/MILC 19, N+ = N0 = 4; errors rescaled by 1.95; FLAG notes a significant tension in f_0 between collaborations. t_+ is (m_B + m_pi)^2, the B pi threshold, as FLAG defines it. The B* pole is 5.3251 GeV in App. B.3.3 and 5.32465 GeV in Sec. 8.3.3; the record uses the appendix, as FLAG asks. Kinematic inputs (FLAG App. B.3): m = 5.36688 and 0.493677 GeV, t_+ = 29.3145 GeV^2, t_- = 23.7481 GeV^2, t_0 = 16.5405 GeV^2, f_+ pole 5.3251 GeV, f_0 pole 5.68 GeV."
+}

@@ -1,0 +1,38 @@
+(* sm_addon_doublet.fr -- an add-on to FeynRules' SM.fr: a second scalar
+   doublet with hypercharge 1/2 and no vev (an inert doublet),
+   Phi2 = (Hc, (H0 + I A0)/Sqrt[2]). WriteFeynArtsModel with load_sm=true and
+   lagrangian="LSM + LPhi2". SM.fr's names stay: W+, Z, a, H, ... ; its
+   couplings appear as e (EL), sw, cw.
+   Pinned by tools/oneloop/tests/test_oneloop.py::test_sm_addon_template:
+   T from Pi_WW(0), Pi_ZZ(0) equals Barbieri-Hall-Rychkov's closed form.
+
+   New class numbers must not clash with SM.fr's: it uses S[1]-S[3] and
+   S[11] (Phi), V[1]-V[4], V[11], V[12], F[1]-F[4], F[11]-F[15], U[1], U[2],
+   U[31], U[32], U[4], U[11], U[12]. *)
+
+M$ModelName = "InertDoublet";
+
+M$Parameters = {
+  lam2 == { ParameterType -> External, Value -> 0.1, InteractionOrder -> {NP, 1} }
+};
+
+M$ClassesDescription = {
+  S[4]  == { ClassName -> H0, SelfConjugate -> True, Mass -> {MH0, 200.}, Width -> 0,
+             ParticleName -> "H0", PDG -> 9000031 },
+  S[5]  == { ClassName -> A0, SelfConjugate -> True, Mass -> {MA0, 250.}, Width -> 0,
+             ParticleName -> "A0", PDG -> 9000032 },
+  S[6]  == { ClassName -> Hc, SelfConjugate -> False, Mass -> {MHc, 300.}, Width -> 0,
+             QuantumNumbers -> {Q -> 1}, ParticleName -> "Hc+", AntiParticleName -> "Hc-",
+             PDG -> 9000033 },
+  (* the doublet itself: unphysical, defined through the physical fields *)
+  S[12] == { ClassName -> Phi2, Unphysical -> True, Indices -> {Index[SU2D]},
+             FlavorIndex -> SU2D, SelfConjugate -> False, QuantumNumbers -> {Y -> 1/2},
+             Definitions -> { Phi2[1] -> Hc, Phi2[2] -> (H0 + I A0)/Sqrt[2] } }
+};
+
+(* DC is SM.fr's covariant derivative (SU(2) x U(1)); masses are put in
+   directly for the physical fields. A continued line ends with its
+   operator: a line starting with "-" would begin a new statement. *)
+LPhi2 := DC[Phi2bar[ii], mu] DC[Phi2[ii], mu] -
+         MHc^2 Hcbar Hc - 1/2 MH0^2 H0^2 - 1/2 MA0^2 A0^2 -
+         lam2 (Phi2bar[ii] Phi2[ii])^2;

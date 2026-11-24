@@ -1,0 +1,113 @@
+{
+ "format": "heptapod-hadronic/1",
+ "id": "pi0-tff-na62",
+ "version": "1.0.0",
+ "kind": "transition_ff",
+ "process": "pi0 -> gamma* gamma (singly virtual, timelike)",
+ "variable": {
+  "name": "q2",
+  "unit": "GeV^2",
+  "min": 0.0,
+  "max": 0.0182187366,
+  "outside": "refuse",
+  "domain_rationale": "the pi0 Dalitz region 0 <= q2 <= m_pi0^2 (PDG 2026 S009M); the low-energy expansion is not used outside it"
+ },
+ "parametrisation": {
+  "form": "linear",
+  "mass": 0.1349768
+ },
+ "parameters": {
+  "a": {
+   "value": 0.0368,
+   "error": 0.0057,
+   "cite": [
+    "na62-slope",
+    "na62-form",
+    "na62-x"
+   ]
+  }
+ },
+ "normalisation": {
+  "value": 1.0,
+  "rationale": "F(x) = 1 + a x, normalised to F(0) = 1; rates normalised to pdg-pi0-gammagamma@1.0.0",
+  "cite": "na62-form"
+ },
+ "alternatives": [
+  {
+   "id": "pi0-tff@1.0.0",
+   "why": "dispersive slope and curvature (Hoferichter et al. 2014), the default"
+  },
+  {
+   "id": "pi0-tff-pdg@1.0.0",
+   "why": "PDG 2026 average of the measured slope"
+  }
+ ],
+ "validation": [
+  {
+   "quantity": "BR(pi0 -> gamma e+ e-)",
+   "value": 0.01174,
+   "error": 0.00035,
+   "tolerance": 0.06,
+   "tolerance_rationale": "two standard deviations of the PDG 2026 value (3.0%); LO Kroll-Wada without radiative corrections (the form-factor effect on the rate is 0.2%)",
+   "cite": "pdg-S009.2",
+   "test": "tools/hadrons/tests/test_meson_records.py::test_validation",
+   "computation": {
+    "kind": "pseudoscalar_dalitz",
+    "parent": "pi0",
+    "lepton": "e",
+    "normalised_to": "pdg-pi0-gammagamma@1.0.0"
+   }
+  }
+ ],
+ "notes": "Linear form F = 1 + a q2/m_pi0^2 with m_pi0 = PDG 2026 S009M, as NA62 defines x. Total error is the source's stat and syst in quadrature. tolerance is relative: |prediction - value| <= tolerance * value.",
+ "citations": [
+  {
+   "id": "na62-slope",
+   "source": "NA62:2016zfg, arXiv:1612.08162 (TeX source), Phys. Lett. B 768 (2017) 38",
+   "locator": "Sec. 5, Result",
+   "quote": "a = \\left(3.68 \\pm 0.51_{\\text{stat}} \\pm 0.25_{\\text{syst}} \\right)\n    \\times 10^{-2} = \\left( 3.68 \\pm 0.57 \\right) \\times 10^{-2},",
+   "file": "../../sources/arxiv/1612.08162/Pi0DalitzPaper.tex",
+   "sha256": "89deae7dfd80df398ee276a6ad5d73b563c021279cf3681330937284a8853610"
+  },
+  {
+   "id": "na62-form",
+   "source": "NA62:2016zfg, arXiv:1612.08162 (TeX source), Phys. Lett. B 768 (2017) 38",
+   "locator": "Introduction, definition of the slope",
+   "quote": "is usually approximated by a linear expansion \\(\\mathcal{F}(x) = 1 + a x\\), where \\(a\\) is the \\emph{slope} parameter.",
+   "file": "../../sources/arxiv/1612.08162/Pi0DalitzPaper.tex",
+   "sha256": "89deae7dfd80df398ee276a6ad5d73b563c021279cf3681330937284a8853610"
+  },
+  {
+   "id": "na62-x",
+   "source": "NA62:2016zfg, arXiv:1612.08162 (TeX source), Phys. Lett. B 768 (2017) 38",
+   "locator": "Introduction, definition of the Dalitz variable x",
+   "quote": "x = \\left( \\frac{M_{e e}}{m_{\\pi^0}} \\right)^2",
+   "file": "../../sources/arxiv/1612.08162/Pi0DalitzPaper.tex",
+   "sha256": "89deae7dfd80df398ee276a6ad5d73b563c021279cf3681330937284a8853610"
+  },
+  {
+   "id": "pdg-S009M",
+   "source": "ParticleDataGroup:2026mpi, PDG API edition 2026 (https://pdgapi.lbl.gov/summaries/S009, data release 2026-05-30, CC BY 4.0), Int. J. Mod. Phys. A 41 (2026) 2630011",
+   "locator": "pdgid S009M, 'pi0 MASS', OUR FIT (value_text read from the summary JSON)",
+   "quote": "\"pdgid\": \"S009M\", \"description\": \"pi0 MASS\", \"pdg_values\": [ { \"value\": 134.9768277676847, \"error_positive\": 4.856792822842335E-4, \"error_negative\": 4.856792822842335E-4, \"value_text\": \"134.9768+-0.0005\"",
+   "file": "../../sources/pdg/S009.json",
+   "sha256": "0b7b367cbd54185fa2745bb4f1184bcde2e1985a201cea74f597b33da70d0694"
+  },
+  {
+   "id": "pdg-S009.1",
+   "source": "ParticleDataGroup:2026mpi, PDG API edition 2026 (https://pdgapi.lbl.gov/summaries/S009, data release 2026-05-30, CC BY 4.0), Int. J. Mod. Phys. A 41 (2026) 2630011",
+   "locator": "pdgid S009.1, 'pi0 --> 2gamma', OUR FIT (value_text read from the summary JSON)",
+   "quote": "\"pdgid\": \"S009.1\", \"description\": \"pi0 --> 2gamma\", \"mode_number\": 1, \"pdg_values\": [ { \"value\": 0.9882312200541876, \"error_positive\": 3.44994511056095E-4, \"error_negative\": 3.44994511056095E-4, \"value_text\": \"(98.823+-0.034)E-2\"",
+   "file": "../../sources/pdg/S009.json",
+   "sha256": "0b7b367cbd54185fa2745bb4f1184bcde2e1985a201cea74f597b33da70d0694"
+  },
+  {
+   "id": "pdg-S009.2",
+   "source": "ParticleDataGroup:2026mpi, PDG API edition 2026 (https://pdgapi.lbl.gov/summaries/S009, data release 2026-05-30, CC BY 4.0), Int. J. Mod. Phys. A 41 (2026) 2630011",
+   "locator": "pdgid S009.2, 'pi0 --> e+ e- gamma', OUR FIT (value_text read from the summary JSON)",
+   "quote": "\"pdgid\": \"S009.2\", \"description\": \"pi0 --> e+ e- gamma\", \"mode_number\": 2, \"pdg_values\": [ { \"value\": 0.01173537929795153, \"error_positive\": 3.450026103035864E-4, \"error_negative\": 3.450026103035864E-4, \"value_text\": \"(1.174+-0.035)E-2\"",
+   "file": "../../sources/pdg/S009.json",
+   "sha256": "0b7b367cbd54185fa2745bb4f1184bcde2e1985a201cea74f597b33da70d0694"
+  }
+ ]
+}

@@ -1,0 +1,78 @@
+{
+ "format": "heptapod-hadronic/1",
+ "id": "phi-pi0-tff",
+ "version": "1.0.0",
+ "kind": "transition_ff",
+ "process": "phi(1020) -> pi0 gamma* (timelike)",
+ "variable": {
+  "name": "q2",
+  "unit": "GeV^2",
+  "min": 0.0,
+  "max": 0.3025,
+  "outside": "refuse",
+  "domain_rationale": "the pole at 1/b = 0.495 GeV^2 (sqrt(q2) = 0.70 GeV) lies inside the phi -> pi0 l+ l- region (q2_max = 0.783 GeV^2), so the one-pole form is used only up to sqrt(q2) = 0.55 GeV, the lower edge of KLOE-2's last (550-700 MeV) bin"
+ },
+ "parametrisation": {
+  "form": "slope"
+ },
+ "parameters": {
+  "b": {
+   "value": 2.02,
+   "error": 0.11,
+   "cite": [
+    "kloe2-slope",
+    "kloe2-pole"
+   ]
+  }
+ },
+ "normalisation": {
+  "value": 1.0,
+  "rationale": "one pole, F(0) = 1; rates normalised to pdg-phi-pi0gamma@1.0.0",
+  "cite": "kloe2-pole"
+ },
+ "alternatives": [],
+ "validation": [],
+ "notes": "KLOE-2 2016 one-pole slope. No validation entry: the measured BR(phi -> pi0 e+ e-) needs the full q2 range, beyond the domain. Computed here (LO Landsberg, PDG 2026 BR(phi -> pi0 gamma)): with F = 1 the rate up to sqrt(q2) = 700 MeV is 1.20e-5, equal to KLOE-2's measured 1.19(5)(+5-10)e-5, while integrating KLOE-2's tabulated |F|^2 gives 1.63e-5; the published shape and partial BR are not consistent at LO. The dispersive prediction (Schneider et al. 2012, b = 2.52-2.68 GeV^-2) is not carried. The table is normalised to |F|^2 = 1 in the first bin.",
+ "citations": [
+  {
+   "id": "kloe2-slope",
+   "source": "KLOE-2:2016pnx, arXiv:1601.06565 (TeX source), Phys. Lett. B 757 (2016) 362",
+   "locator": "Sec. 3.1, Measurement of |F|^2: one-pole fit",
+   "quote": "By fitting our data according to \\eqref{eq:1pole}, we get $b_{\\phi \\pi^0} = (2.02 \\pm 0.11)$ GeV$^{-2}$,",
+   "file": "../../sources/arxiv/1601.06565/phip0ee_v2.tex",
+   "sha256": "c6eb41b91d2468d13cf2b86e313bde96cfd2dc6eb2b87e1f3467a175cd021e04"
+  },
+  {
+   "id": "kloe2-pole",
+   "source": "KLOE-2:2016pnx, arXiv:1601.06565 (TeX source), Phys. Lett. B 757 (2016) 362",
+   "locator": "Sec. 3.1, Measurement of |F|^2, Eq. (1pole)",
+   "quote": "F (q^2) = \\frac1{1 - q^2/\\Lambda^2},",
+   "file": "../../sources/arxiv/1601.06565/phip0ee_v2.tex",
+   "sha256": "c6eb41b91d2468d13cf2b86e313bde96cfd2dc6eb2b87e1f3467a175cd021e04"
+  },
+  {
+   "id": "kloe2-table-last",
+   "source": "KLOE-2:2016pnx, arXiv:1601.06565 (TeX source), Phys. Lett. B 757 (2016) 362",
+   "locator": "Sec. 3.1, Table of |F|^2 (tab:TFF), bin 15",
+   "quote": "14  &  $500 \\div 550$    & 525  & 526.0 &\\, 8.49 $\\pm$ 4.27 \\, \\\\",
+   "file": "../../sources/arxiv/1601.06565/phip0ee_v2.tex",
+   "sha256": "c6eb41b91d2468d13cf2b86e313bde96cfd2dc6eb2b87e1f3467a175cd021e04"
+  },
+  {
+   "id": "pdg-M004.7",
+   "source": "ParticleDataGroup:2026mpi, PDG API edition 2026 (https://pdgapi.lbl.gov/summaries/M004, data release 2026-05-30, CC BY 4.0), Int. J. Mod. Phys. A 41 (2026) 2630011",
+   "locator": "pdgid M004.7, 'phi(1020) --> pi0 gamma', OUR FIT (value_text read from the summary JSON)",
+   "quote": "\"pdgid\": \"M004.7\", \"description\": \"phi(1020) --> pi0 gamma\", \"mode_number\": 6, \"pdg_values\": [ { \"value\": 0.001328216171418615, \"error_positive\": 5.497927521034964E-5, \"error_negative\": 5.497927521034964E-5, \"value_text\": \"(1.33+-0.05)E-3\"",
+   "file": "../../sources/pdg/M004.json",
+   "sha256": "2d22a3be139f41f9817a67ae613b3da7f4aee3463ae064fe20d3888f0621df47"
+  },
+  {
+   "id": "pdg-M004.21",
+   "source": "ParticleDataGroup:2026mpi, PDG API edition 2026 (https://pdgapi.lbl.gov/summaries/M004, data release 2026-05-30, CC BY 4.0), Int. J. Mod. Phys. A 41 (2026) 2630011",
+   "locator": "pdgid M004.21, 'phi(1020) --> pi0 e+ e-', OUR AVERAGE (value_text read from the summary JSON)",
+   "quote": "\"pdgid\": \"M004.21\", \"description\": \"phi(1020) --> pi0 e+ e-\", \"mode_number\": 20, \"pdg_values\": [ { \"value\": 1.328122724642802E-5, \"error_positive\": 6.861306326982786E-7, \"error_negative\": 1.040225239337725E-6, \"value_text\": \"(1.33+0.07-0.10)E-5\"",
+   "file": "../../sources/pdg/M004.json",
+   "sha256": "2d22a3be139f41f9817a67ae613b3da7f4aee3463ae064fe20d3888f0621df47"
+  }
+ ]
+}

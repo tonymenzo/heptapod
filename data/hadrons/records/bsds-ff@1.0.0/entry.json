@@ -1,0 +1,209 @@
+{
+ "format": "heptapod-hadronic/2",
+ "id": "bsds-ff",
+ "version": "1.0.0",
+ "kind": "meson_meson_ff",
+ "process": "B_s -> D_s (b -> c vector current)",
+ "variable": {
+  "name": "q2",
+  "unit": "GeV^2",
+  "min": 0.0,
+  "max": 11.55048196,
+  "outside": "refuse",
+  "domain_rationale": "the physical region of B_s -> D_s with the fit's own masses, 0 <= q^2 <= (m_P - m_P')^2"
+ },
+ "definition": {
+  "tex": "\\langle P'(k)|\\bar q'\\gamma^\\mu q|P(p)\\rangle = f_+(q^2)\\left[(p+k)^\\mu - \\frac{m_P^2-m_{P'}^2}{q^2}q^\\mu\\right] + f_0(q^2)\\frac{m_P^2-m_{P'}^2}{q^2}q^\\mu,\\ q = p-k",
+  "conventions": "HPQCD 2019 normalisation, the same decomposition as FLAG; for B_s -> D_s- l+ nu. f_+(0) = f_0(0).",
+  "cite": "definition"
+ },
+ "components": {
+  "f_plus": {
+   "parametrisation": {
+    "form": "bcl",
+    "t_cut": 53.80515904000001,
+    "t0": 0.0,
+    "pole_mass": 6.329
+   },
+   "parameters": {
+    "a_0": {
+     "value": 0.666,
+     "error": 0.012,
+     "cite": "coeff-plus-0"
+    },
+    "a_1": {
+     "value": -3.24,
+     "error": 0.45,
+     "cite": "coeff-plus-1"
+    },
+    "a_2": {
+     "value": -0.1,
+     "error": 2.0,
+     "cite": "coeff-plus-2"
+    }
+   }
+  },
+  "f_zero": {
+   "parametrisation": {
+    "form": "z_expansion",
+    "t_cut": 53.80515904000001,
+    "t0": 0.0,
+    "pole_mass": 6.704
+   },
+   "parameters": {
+    "a_0": {
+     "derived": {
+      "equal_at": {
+       "component": "f_plus",
+       "x": 0.0
+      }
+     },
+     "cite": [
+      "hpqcd-constraint"
+     ]
+    },
+    "a_1": {
+     "value": -0.26,
+     "error": 0.25,
+     "cite": "coeff-zero-1"
+    },
+    "a_2": {
+     "value": -0.1,
+     "error": 1.8,
+     "cite": "coeff-zero-2"
+    }
+   }
+  }
+ },
+ "correlations": {
+  "names": [
+   "f_zero.a_1",
+   "f_zero.a_2",
+   "f_plus.a_0",
+   "f_plus.a_1",
+   "f_plus.a_2"
+  ],
+  "matrix": [
+   [
+    1.0,
+    0.36842,
+    0.62004,
+    0.12945,
+    2e-05
+   ],
+   [
+    0.36842,
+    1.0,
+    0.03149,
+    0.22854,
+    -0.00168
+   ],
+   [
+    0.62004,
+    0.03149,
+    1.0,
+    0.03973,
+    0.00122
+   ],
+   [
+    0.12945,
+    0.22854,
+    0.03973,
+    1.0,
+    0.11086
+   ],
+   [
+    2e-05,
+    -0.00168,
+    0.00122,
+    0.11086,
+    1.0
+   ]
+  ]
+ },
+ "alternatives": [],
+ "validation": [],
+ "citations": [
+  {
+   "id": "coeff-zero-1",
+   "source": "FlavourLatticeAveragingGroupFLAG:2024oxs, arXiv:2411.04268v3 (TeX source), Phys.Rev.D 113 (2026) 014508",
+   "locator": "Tab. 46, Sec. 8.4.1",
+   "quote": "\\begin{table}[t]\n\\begin{center}\n\\begin{tabular}{|c|c|cccccc|}\n\\multicolumn{7}{l}{$B_s\\to D_s \\; (\\Nf=2+1+1)$} \\\\[0.2em]\\hline\n$a_n^i$ & Central Values & \\multicolumn{6}{|c|}{Correlation Matrix}                        \\\\[0.2em]\\hline\n$a_0^0$ &    0.666(12)   & 1       & 0.62004 & 0.03149    & 1       & 0.03973 & 0.00122    \\\\[0.2em]\n$a_1^0$ & $-$0.26(25)    & 0.62004 & 1       & 0.36842    & 0.62004 & 0.12945 & 0.00002    \\\\[0.2em]\n$a_2^0$ & $-$0.1(1.8)    & 0.03149 & 0.36842 & 1          & 0.03149 & 0.22854 & $-$0.00168 \\\\[0.2em]\n$a_0^+$ &    0.666(12)   & 1       & 0.62004 & 0.03149    & 1       & 0.03973 & 0.00122    \\\\[0.2em]\n$a_1^+$ & $-$3.24(45)    & 0.03973 & 0.12945 & 0.22854    & 0.03973 & 1       & 0.11086    \\\\[0.2em]\n$a_2^+$ & $-$0.1(2.0)    & 0.00122 & 0.00002 & $-$0.00168 & 0.00122 & 0.11086 & 1          \\\\[0.2em]\n\\hline\n\\end{tabular}\n\\end{center}\n\\caption{Coefficients and correlation matrix for the $z$-expansion of the $B_s\\to D_s$ form factors $f_+$ and $f_0$. These results are a reproduction of Table~VIII of Ref.~\\cite{McLean:2019qcx} (HPQCD~19). The form factors can be reconstructed using parameterization and inputs given in Appendix~\\ref{sec:app_Bs2Ds}. \\label{tab:BsDs}}\n\\end{table}",
+   "file": "../../sources/arxiv/2411.04268/HQ/HQSubsections/BSL_B_to_heavy.tex",
+   "sha256": "d7bdeacf6c91d69308a82eb49b51fac35a892ac4cb83d9af4c9c7f4a7bb2c4bd"
+  },
+  {
+   "id": "coeff-zero-2",
+   "source": "FlavourLatticeAveragingGroupFLAG:2024oxs, arXiv:2411.04268v3 (TeX source), Phys.Rev.D 113 (2026) 014508",
+   "locator": "Tab. 46, Sec. 8.4.1",
+   "quote": "\\begin{table}[t]\n\\begin{center}\n\\begin{tabular}{|c|c|cccccc|}\n\\multicolumn{7}{l}{$B_s\\to D_s \\; (\\Nf=2+1+1)$} \\\\[0.2em]\\hline\n$a_n^i$ & Central Values & \\multicolumn{6}{|c|}{Correlation Matrix}                        \\\\[0.2em]\\hline\n$a_0^0$ &    0.666(12)   & 1       & 0.62004 & 0.03149    & 1       & 0.03973 & 0.00122    \\\\[0.2em]\n$a_1^0$ & $-$0.26(25)    & 0.62004 & 1       & 0.36842    & 0.62004 & 0.12945 & 0.00002    \\\\[0.2em]\n$a_2^0$ & $-$0.1(1.8)    & 0.03149 & 0.36842 & 1          & 0.03149 & 0.22854 & $-$0.00168 \\\\[0.2em]\n$a_0^+$ &    0.666(12)   & 1       & 0.62004 & 0.03149    & 1       & 0.03973 & 0.00122    \\\\[0.2em]\n$a_1^+$ & $-$3.24(45)    & 0.03973 & 0.12945 & 0.22854    & 0.03973 & 1       & 0.11086    \\\\[0.2em]\n$a_2^+$ & $-$0.1(2.0)    & 0.00122 & 0.00002 & $-$0.00168 & 0.00122 & 0.11086 & 1          \\\\[0.2em]\n\\hline\n\\end{tabular}\n\\end{center}\n\\caption{Coefficients and correlation matrix for the $z$-expansion of the $B_s\\to D_s$ form factors $f_+$ and $f_0$. These results are a reproduction of Table~VIII of Ref.~\\cite{McLean:2019qcx} (HPQCD~19). The form factors can be reconstructed using parameterization and inputs given in Appendix~\\ref{sec:app_Bs2Ds}. \\label{tab:BsDs}}\n\\end{table}",
+   "file": "../../sources/arxiv/2411.04268/HQ/HQSubsections/BSL_B_to_heavy.tex",
+   "sha256": "d7bdeacf6c91d69308a82eb49b51fac35a892ac4cb83d9af4c9c7f4a7bb2c4bd"
+  },
+  {
+   "id": "coeff-plus-0",
+   "source": "FlavourLatticeAveragingGroupFLAG:2024oxs, arXiv:2411.04268v3 (TeX source), Phys.Rev.D 113 (2026) 014508",
+   "locator": "Tab. 46, Sec. 8.4.1",
+   "quote": "\\begin{table}[t]\n\\begin{center}\n\\begin{tabular}{|c|c|cccccc|}\n\\multicolumn{7}{l}{$B_s\\to D_s \\; (\\Nf=2+1+1)$} \\\\[0.2em]\\hline\n$a_n^i$ & Central Values & \\multicolumn{6}{|c|}{Correlation Matrix}                        \\\\[0.2em]\\hline\n$a_0^0$ &    0.666(12)   & 1       & 0.62004 & 0.03149    & 1       & 0.03973 & 0.00122    \\\\[0.2em]\n$a_1^0$ & $-$0.26(25)    & 0.62004 & 1       & 0.36842    & 0.62004 & 0.12945 & 0.00002    \\\\[0.2em]\n$a_2^0$ & $-$0.1(1.8)    & 0.03149 & 0.36842 & 1          & 0.03149 & 0.22854 & $-$0.00168 \\\\[0.2em]\n$a_0^+$ &    0.666(12)   & 1       & 0.62004 & 0.03149    & 1       & 0.03973 & 0.00122    \\\\[0.2em]\n$a_1^+$ & $-$3.24(45)    & 0.03973 & 0.12945 & 0.22854    & 0.03973 & 1       & 0.11086    \\\\[0.2em]\n$a_2^+$ & $-$0.1(2.0)    & 0.00122 & 0.00002 & $-$0.00168 & 0.00122 & 0.11086 & 1          \\\\[0.2em]\n\\hline\n\\end{tabular}\n\\end{center}\n\\caption{Coefficients and correlation matrix for the $z$-expansion of the $B_s\\to D_s$ form factors $f_+$ and $f_0$. These results are a reproduction of Table~VIII of Ref.~\\cite{McLean:2019qcx} (HPQCD~19). The form factors can be reconstructed using parameterization and inputs given in Appendix~\\ref{sec:app_Bs2Ds}. \\label{tab:BsDs}}\n\\end{table}",
+   "file": "../../sources/arxiv/2411.04268/HQ/HQSubsections/BSL_B_to_heavy.tex",
+   "sha256": "d7bdeacf6c91d69308a82eb49b51fac35a892ac4cb83d9af4c9c7f4a7bb2c4bd"
+  },
+  {
+   "id": "coeff-plus-1",
+   "source": "FlavourLatticeAveragingGroupFLAG:2024oxs, arXiv:2411.04268v3 (TeX source), Phys.Rev.D 113 (2026) 014508",
+   "locator": "Tab. 46, Sec. 8.4.1",
+   "quote": "\\begin{table}[t]\n\\begin{center}\n\\begin{tabular}{|c|c|cccccc|}\n\\multicolumn{7}{l}{$B_s\\to D_s \\; (\\Nf=2+1+1)$} \\\\[0.2em]\\hline\n$a_n^i$ & Central Values & \\multicolumn{6}{|c|}{Correlation Matrix}                        \\\\[0.2em]\\hline\n$a_0^0$ &    0.666(12)   & 1       & 0.62004 & 0.03149    & 1       & 0.03973 & 0.00122    \\\\[0.2em]\n$a_1^0$ & $-$0.26(25)    & 0.62004 & 1       & 0.36842    & 0.62004 & 0.12945 & 0.00002    \\\\[0.2em]\n$a_2^0$ & $-$0.1(1.8)    & 0.03149 & 0.36842 & 1          & 0.03149 & 0.22854 & $-$0.00168 \\\\[0.2em]\n$a_0^+$ &    0.666(12)   & 1       & 0.62004 & 0.03149    & 1       & 0.03973 & 0.00122    \\\\[0.2em]\n$a_1^+$ & $-$3.24(45)    & 0.03973 & 0.12945 & 0.22854    & 0.03973 & 1       & 0.11086    \\\\[0.2em]\n$a_2^+$ & $-$0.1(2.0)    & 0.00122 & 0.00002 & $-$0.00168 & 0.00122 & 0.11086 & 1          \\\\[0.2em]\n\\hline\n\\end{tabular}\n\\end{center}\n\\caption{Coefficients and correlation matrix for the $z$-expansion of the $B_s\\to D_s$ form factors $f_+$ and $f_0$. These results are a reproduction of Table~VIII of Ref.~\\cite{McLean:2019qcx} (HPQCD~19). The form factors can be reconstructed using parameterization and inputs given in Appendix~\\ref{sec:app_Bs2Ds}. \\label{tab:BsDs}}\n\\end{table}",
+   "file": "../../sources/arxiv/2411.04268/HQ/HQSubsections/BSL_B_to_heavy.tex",
+   "sha256": "d7bdeacf6c91d69308a82eb49b51fac35a892ac4cb83d9af4c9c7f4a7bb2c4bd"
+  },
+  {
+   "id": "coeff-plus-2",
+   "source": "FlavourLatticeAveragingGroupFLAG:2024oxs, arXiv:2411.04268v3 (TeX source), Phys.Rev.D 113 (2026) 014508",
+   "locator": "Tab. 46, Sec. 8.4.1",
+   "quote": "\\begin{table}[t]\n\\begin{center}\n\\begin{tabular}{|c|c|cccccc|}\n\\multicolumn{7}{l}{$B_s\\to D_s \\; (\\Nf=2+1+1)$} \\\\[0.2em]\\hline\n$a_n^i$ & Central Values & \\multicolumn{6}{|c|}{Correlation Matrix}                        \\\\[0.2em]\\hline\n$a_0^0$ &    0.666(12)   & 1       & 0.62004 & 0.03149    & 1       & 0.03973 & 0.00122    \\\\[0.2em]\n$a_1^0$ & $-$0.26(25)    & 0.62004 & 1       & 0.36842    & 0.62004 & 0.12945 & 0.00002    \\\\[0.2em]\n$a_2^0$ & $-$0.1(1.8)    & 0.03149 & 0.36842 & 1          & 0.03149 & 0.22854 & $-$0.00168 \\\\[0.2em]\n$a_0^+$ &    0.666(12)   & 1       & 0.62004 & 0.03149    & 1       & 0.03973 & 0.00122    \\\\[0.2em]\n$a_1^+$ & $-$3.24(45)    & 0.03973 & 0.12945 & 0.22854    & 0.03973 & 1       & 0.11086    \\\\[0.2em]\n$a_2^+$ & $-$0.1(2.0)    & 0.00122 & 0.00002 & $-$0.00168 & 0.00122 & 0.11086 & 1          \\\\[0.2em]\n\\hline\n\\end{tabular}\n\\end{center}\n\\caption{Coefficients and correlation matrix for the $z$-expansion of the $B_s\\to D_s$ form factors $f_+$ and $f_0$. These results are a reproduction of Table~VIII of Ref.~\\cite{McLean:2019qcx} (HPQCD~19). The form factors can be reconstructed using parameterization and inputs given in Appendix~\\ref{sec:app_Bs2Ds}. \\label{tab:BsDs}}\n\\end{table}",
+   "file": "../../sources/arxiv/2411.04268/HQ/HQSubsections/BSL_B_to_heavy.tex",
+   "sha256": "d7bdeacf6c91d69308a82eb49b51fac35a892ac4cb83d9af4c9c7f4a7bb2c4bd"
+  },
+  {
+   "id": "correlations",
+   "source": "FlavourLatticeAveragingGroupFLAG:2024oxs, arXiv:2411.04268v3 (TeX source), Phys.Rev.D 113 (2026) 014508",
+   "locator": "Tab. 46, Sec. 8.4.1",
+   "quote": "\\begin{table}[t]\n\\begin{center}\n\\begin{tabular}{|c|c|cccccc|}\n\\multicolumn{7}{l}{$B_s\\to D_s \\; (\\Nf=2+1+1)$} \\\\[0.2em]\\hline\n$a_n^i$ & Central Values & \\multicolumn{6}{|c|}{Correlation Matrix}                        \\\\[0.2em]\\hline\n$a_0^0$ &    0.666(12)   & 1       & 0.62004 & 0.03149    & 1       & 0.03973 & 0.00122    \\\\[0.2em]\n$a_1^0$ & $-$0.26(25)    & 0.62004 & 1       & 0.36842    & 0.62004 & 0.12945 & 0.00002    \\\\[0.2em]\n$a_2^0$ & $-$0.1(1.8)    & 0.03149 & 0.36842 & 1          & 0.03149 & 0.22854 & $-$0.00168 \\\\[0.2em]\n$a_0^+$ &    0.666(12)   & 1       & 0.62004 & 0.03149    & 1       & 0.03973 & 0.00122    \\\\[0.2em]\n$a_1^+$ & $-$3.24(45)    & 0.03973 & 0.12945 & 0.22854    & 0.03973 & 1       & 0.11086    \\\\[0.2em]\n$a_2^+$ & $-$0.1(2.0)    & 0.00122 & 0.00002 & $-$0.00168 & 0.00122 & 0.11086 & 1          \\\\[0.2em]\n\\hline\n\\end{tabular}\n\\end{center}\n\\caption{Coefficients and correlation matrix for the $z$-expansion of the $B_s\\to D_s$ form factors $f_+$ and $f_0$. These results are a reproduction of Table~VIII of Ref.~\\cite{McLean:2019qcx} (HPQCD~19). The form factors can be reconstructed using parameterization and inputs given in Appendix~\\ref{sec:app_Bs2Ds}. \\label{tab:BsDs}}\n\\end{table}",
+   "file": "../../sources/arxiv/2411.04268/HQ/HQSubsections/BSL_B_to_heavy.tex",
+   "sha256": "d7bdeacf6c91d69308a82eb49b51fac35a892ac4cb83d9af4c9c7f4a7bb2c4bd"
+  },
+  {
+   "id": "setup-flag",
+   "source": "FlavourLatticeAveragingGroupFLAG:2024oxs, arXiv:2411.04268v3 (TeX source), Phys.Rev.D 113 (2026) 014508",
+   "locator": "Sec. 8.4.1",
+   "quote": "We thus proceed to quote the final result of HPQCD~19 as the FLAG estimate for the $\\Nf=2+1+1$\n$B_s \\to D_s$ form factors. The preferred fit is a constrained BCL form with the imposition\nof the kinematical constraint $f_+(0)=f_0(0)$, carried through $z^2$ for $f_0$ and $z^3$ for $f_+$.\nBoth form factors contain just one sub-threshold pole, to which the masses\n$M_{B_c^*}= 6.329~\\GeV$ and $M_{B_{c0}}= 6.704~\\GeV$, respectively, have been assigned.\nThe fit parameters and covariance matrix, quoted in Table~VIII of Ref.~\\cite{McLean:2019qcx},\nare reproduced in Tab.~\\ref{tab:BsDs}.",
+   "file": "../../sources/arxiv/2411.04268/HQ/HQSubsections/BSL_B_to_heavy.tex",
+   "sha256": "d7bdeacf6c91d69308a82eb49b51fac35a892ac4cb83d9af4c9c7f4a7bb2c4bd"
+  },
+  {
+   "id": "hpqcd-form",
+   "source": "McLean:2019qcx, arXiv:1906.00701v2 (TeX source), Phys.Rev.D 101 (2020) 074513",
+   "locator": "App. A, Eq. (BCLappendix)",
+   "quote": "&f^s_0(q^2) = {1\\over 1 - {q^2\\over M_{B_{c0}}^2} } \\sum_{n=0}^{2} a_n^0 z^n(q^2), \\\\\n  \\nonumber\n  &f^s_+(q^2) = {1\\over 1 - {q^2\\over M_{B_c^*}^2} } \\sum_{n=0}^{2} a_n^+ \\left( z^n(q^2) - {n\\over 3} (-1)^{n-3} z^3(q^2) \\right),  \\nonumber\n\\end{align}\nwhere the function $z(q^2)$ is defined by defined by\n\\begin{align}\n  z(q^2) = {\\sqrt{t_+ - q^2} - \\sqrt{t_+} \\over \\sqrt{t_+ - q^2} + \\sqrt{t_+} },\n\\end{align}\nand $t_+ = (M_{B_s}+M_{D_s})^2$. We take the PDG 2018 values for these masses, \n5.3669~GeV for the $B_s$ and 1.9683~GeV for the $D_s$~\\cite{Tanabashi:2018oca}.\nFor the position of the poles, we use $M_{B_{c0}} = 6.704$GeV \nand $M_{B_c^*} = 6.329$GeV.",
+   "file": "../../sources/arxiv/1906.00701/paper.tex",
+   "sha256": "f07cff4a4e5993995633a806b817944ba918c82b679af53edc4b39ead428fc0f"
+  },
+  {
+   "id": "hpqcd-constraint",
+   "source": "McLean:2019qcx, arXiv:1906.00701v2 (TeX source), Phys.Rev.D 101 (2020) 074513",
+   "locator": "Sec. Heavy Quark Mass and Discretisation Effects",
+   "quote": "The fact that $f^s_+(0) = f^s_0(0) \\,(\\,\\Rightarrow a^+_0 = a^0_0)$ is \na powerful constraint within the heavy-HISQ approach. Since this relation \nmust be true at all $m_h$, it translates to constraints on the \nfit parameters; $d^+_{i000}=d^0_{i000} \\,\\forall \\,i$ and $\\rho^+_0 = \\rho^0_0$.We impose these constraints in the fit.",
+   "file": "../../sources/arxiv/1906.00701/paper.tex",
+   "sha256": "f07cff4a4e5993995633a806b817944ba918c82b679af53edc4b39ead428fc0f"
+  },
+  {
+   "id": "definition",
+   "source": "McLean:2019qcx, arXiv:1906.00701v2 (TeX source), Phys.Rev.D 101 (2020) 074513",
+   "locator": "Eqs. (vectorcurrent), (q20constraint)",
+   "quote": "\\langle D_s | V^{\\mu} | B_s \\rangle &= f_+^s(q^2) \\left[ p_{B_s}^{\\mu} + p_{D_s}^{\\mu} - {M_{B_s}^2 - M_{D_s}^2 \\over q^2} q^{\\mu} \\right] \\nonumber \\\\\n  &+ f_0^s(q^2) { M_{B_s}^2 - M_{D_s}^2 \\over q^2} q^{\\mu}.\n  \\label{eq:vectorcurrent}\n\\end{align}\nAnalyticity of this matrix element demands that\n\\begin{align}\n  f_+^s(0) = f_0^s(0).\n  \\label{eq:q20constraint}",
+   "file": "../../sources/arxiv/1906.00701/paper.tex",
+   "sha256": "f07cff4a4e5993995633a806b817944ba918c82b679af53edc4b39ead428fc0f"
+  }
+ ],
+ "notes": "HPQCD 2019 (Nf = 2+1+1) as reproduced in FLAG 2024 Tab. 46. The fit imposes a_0^0 = a_0^+ (t_0 = 0, so z(0) = 0 and f_0(0) = a_0^0, f_+(0) = a_0^+), so a_0^0 is derived here and its row, identical to that of a_0^+ in Tab. 46, is left out of the correlations. t_+ = (5.3669 + 1.9683)^2 = 53.8052 GeV^2 (HPQCD's PDG 2018 masses); poles M_Bc* = 6.329 GeV (f_+) and M_Bc0 = 6.704 GeV (f_0)."
+}

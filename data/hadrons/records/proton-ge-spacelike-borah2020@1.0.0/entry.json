@@ -1,0 +1,211 @@
+{
+ "format": "heptapod-hadronic/1",
+ "id": "proton-ge-spacelike-borah2020",
+ "version": "1.0.0",
+ "kind": "elastic_ff",
+ "process": "p -> p gamma* (spacelike), G_E^p, low-Q2 fit, q2 = -Q2 <= 0",
+ "variable": {
+  "name": "q2",
+  "unit": "GeV^2",
+  "min": -1.0,
+  "max": 0.0,
+  "outside": "refuse"
+ },
+ "parametrisation": {
+  "form": "z_expansion",
+  "t_cut": 0.0779191396,
+  "t0": -0.21
+ },
+ "parameters": {
+  "a_0": {
+   "value": 0.5834490355194456,
+   "cite": [
+    "borah-free-coefs",
+    "borah-sumrules",
+    "borah-ge0"
+   ],
+   "rationale": "solved from the normalisation G(0) and the four sum rules (linear in a_0, a_5..a_8) given a_1..a_4 of the .dat file, with t_cut = 4 (0.13957)^2, t0 = -0.21 GeV^2"
+  },
+  "a_1": {
+   "value": -1.485958065859,
+   "cite": [
+    "borah-dat-ge",
+    "borah-dat-format"
+   ]
+  },
+  "a_2": {
+   "value": -0.096104515639,
+   "cite": [
+    "borah-dat-ge",
+    "borah-dat-format"
+   ]
+  },
+  "a_3": {
+   "value": 1.823367310007,
+   "cite": [
+    "borah-dat-ge",
+    "borah-dat-format"
+   ]
+  },
+  "a_4": {
+   "value": 1.287051328146,
+   "cite": [
+    "borah-dat-ge",
+    "borah-dat-format"
+   ]
+  },
+  "a_5": {
+   "value": -2.1244017838978952,
+   "cite": [
+    "borah-free-coefs",
+    "borah-sumrules",
+    "borah-ge0"
+   ],
+   "rationale": "solved from the normalisation G(0) and the four sum rules (linear in a_0, a_5..a_8) given a_1..a_4 of the .dat file, with t_cut = 4 (0.13957)^2, t0 = -0.21 GeV^2"
+  },
+  "a_6": {
+   "value": -3.2726615941727704,
+   "cite": [
+    "borah-free-coefs",
+    "borah-sumrules",
+    "borah-ge0"
+   ],
+   "rationale": "solved from the normalisation G(0) and the four sum rules (linear in a_0, a_5..a_8) given a_1..a_4 of the .dat file, with t_cut = 4 (0.13957)^2, t0 = -0.21 GeV^2"
+  },
+  "a_7": {
+   "value": 4.964227948111667,
+   "cite": [
+    "borah-free-coefs",
+    "borah-sumrules",
+    "borah-ge0"
+   ],
+   "rationale": "solved from the normalisation G(0) and the four sum rules (linear in a_0, a_5..a_8) given a_1..a_4 of the .dat file, with t_cut = 4 (0.13957)^2, t0 = -0.21 GeV^2"
+  },
+  "a_8": {
+   "value": -1.6789696622154457,
+   "cite": [
+    "borah-free-coefs",
+    "borah-sumrules",
+    "borah-ge0"
+   ],
+   "rationale": "solved from the normalisation G(0) and the four sum rules (linear in a_0, a_5..a_8) given a_1..a_4 of the .dat file, with t_cut = 4 (0.13957)^2, t0 = -0.21 GeV^2"
+  }
+ },
+ "normalisation": {
+  "value": 1.0,
+  "cite": "borah-ge0"
+ },
+ "alternatives": [
+  {
+   "id": "proton-ge-spacelike@1.0.0",
+   "why": "default: Ye et al. 2018 global fit to Q2 ~ 30 GeV^2"
+  }
+ ],
+ "validation": [
+  {
+   "quantity": "r_E^p in fm",
+   "value": 0.84089,
+   "error": 0.00039,
+   "tolerance": 0.0002,
+   "tolerance_rationale": "the paper quotes 0.84089 to 5 digits; the computed sum-rule coefficients must reproduce it to that precision, well inside the 0.00039 fm error",
+   "cite": "borah-radii",
+   "test": "tools/hadrons/tests/test_bremsstrahlung.py::test_spacelike_records_reproduce_validation",
+   "kind": "consistency",
+   "note": "Forced in the fit (normalisation, or the radius the fit was constrained to), so this checks the transcription; a comparison with data the fit did not force is pending."
+  },
+  {
+   "quantity": "G_E^p(0)",
+   "value": 1.0,
+   "error": 0.0,
+   "tolerance": 1e-09,
+   "tolerance_rationale": "normalisation imposed when solving for a_0",
+   "cite": "borah-ge0",
+   "test": "tools/hadrons/tests/test_bremsstrahlung.py::test_spacelike_records_reproduce_validation",
+   "kind": "consistency",
+   "note": "Forced in the fit (normalisation, or the radius the fit was constrained to), so this checks the transcription; a comparison with data the fit did not force is pending."
+  }
+ ],
+ "notes": "Borah, Hill, Lee, Tomalak 2020, default proton fit (Mainz data, Q2 <= 1 GeV^2, muonic-hydrogen radius, k_max = 8) [borah-settings, borah-mpi]. a_1..a_4 are transcribed from the ancillary .dat file (12 digits); a_0 and a_5..a_8 are computed here from the normalisation and the sum rules, exactly as the supplement says they are determined [borah-free-coefs]; the computation reproduces the paper's radii to 1e-5 fm. Uncertainty: the source gives the 8x8 covariance of the free coefficients (saved, sources/arxiv/2003.13640/proton_cov.dat), but the sum-rule coefficients depend on them linearly and heptapod-hadronic/1 propagates parameters independently, so errors are omitted here rather than propagated wrongly; evaluate() returns zero uncertainty. Valid for Q2 <= 1 GeV^2 (the fit range); the record refuses beyond.",
+ "citations": [
+  {
+   "id": "borah-zexp",
+   "source": "Borah:2020gte, arXiv:2003.13640, DOI 10.1103/PhysRevD.102.074012",
+   "locator": "arXiv:2003.13640v2 source, Eq. (zexp)",
+   "quote": "G_E^N(Q^2) = \\sum_{k=0}^{k_{\\max}} a_k z(Q^2)^k \\,, \\quad G_M^N(Q^2) = G_M(0) \\sum_{k=0}^{k_{\\max}} b_k z(Q^2)^k \\,,",
+   "file": "../../sources/arxiv/2003.13640/vector_ff_arXiv_v2.tex",
+   "sha256": "b9921de2081e8744155c8da217c327935fdb0ebefd274da4fb0c7a6f0880e878"
+  },
+  {
+   "id": "borah-sumrules",
+   "source": "Borah:2020gte, arXiv:2003.13640, DOI 10.1103/PhysRevD.102.074012",
+   "locator": "arXiv:2003.13640v2 source, sum rules below Eq. (t0opt)",
+   "quote": "\\sum_{k=n}^\\infty k(k-1) \\cdots (k-n+1) a_k = 0 \\,, \\qquad n = 0,1,2,3 \\,.",
+   "file": "../../sources/arxiv/2003.13640/vector_ff_arXiv_v2.tex",
+   "sha256": "b9921de2081e8744155c8da217c327935fdb0ebefd274da4fb0c7a6f0880e878"
+  },
+  {
+   "id": "borah-settings",
+   "source": "Borah:2020gte, arXiv:2003.13640, DOI 10.1103/PhysRevD.102.074012",
+   "locator": "arXiv:2003.13640v2 source, Table tab:zexpchoices",
+   "quote": "$G_E^p, G_M^p$ & $4m_\\pi^2$ & $-0.21$ & $4$ & 5 \\\\",
+   "file": "../../sources/arxiv/2003.13640/vector_ff_arXiv_v2.tex",
+   "sha256": "b9921de2081e8744155c8da217c327935fdb0ebefd274da4fb0c7a6f0880e878"
+  },
+  {
+   "id": "borah-mpi",
+   "source": "Borah:2020gte, arXiv:2003.13640, DOI 10.1103/PhysRevD.102.074012",
+   "locator": "arXiv:2003.13640v2 source, caption of Table tab:zexpchoices",
+   "quote": "we use the charged pion mass $m_\\pi = 0.13957$~GeV for the evaluation of $t_{\\rm cut}$.",
+   "file": "../../sources/arxiv/2003.13640/vector_ff_arXiv_v2.tex",
+   "sha256": "b9921de2081e8744155c8da217c327935fdb0ebefd274da4fb0c7a6f0880e878"
+  },
+  {
+   "id": "borah-free-coefs",
+   "source": "Borah:2020gte, arXiv:2003.13640, DOI 10.1103/PhysRevD.102.074012",
+   "locator": "arXiv:2003.13640v2 supplementary_material.tex",
+   "quote": "we choose the 4 coefficients not determined by sum rules as $a_1, \\ldots, a_4$, with $a_0$ and $a_5, \\ldots, a_8$ determined by the normalization $G(0)$ and the sum rules in Eq.~(6).",
+   "file": "../../sources/arxiv/2003.13640/supplementary_material.tex",
+   "sha256": "c6450c563e9a8c7d91c1eef3a4f71f1c901cc878f22654f4e82d2f01df12ea33"
+  },
+  {
+   "id": "borah-dat-format",
+   "source": "Borah:2020gte, arXiv:2003.13640, DOI 10.1103/PhysRevD.102.074012",
+   "locator": "arXiv:2003.13640v2 supplementary_material.tex",
+   "quote": "\\item \\texttt{proton\\char`_coefs\\char`_kmax8.dat}: the first line lists $a_1^p, \\ldots, a_4^p$, the second line lists $\\tilde{b}_1^p, \\ldots, \\tilde{b}_4^p$ correspodning to Eq.~(13).",
+   "file": "../../sources/arxiv/2003.13640/supplementary_material.tex",
+   "sha256": "c6450c563e9a8c7d91c1eef3a4f71f1c901cc878f22654f4e82d2f01df12ea33"
+  },
+  {
+   "id": "borah-dat-ge",
+   "source": "Borah:2020gte, arXiv:2003.13640, DOI 10.1103/PhysRevD.102.074012",
+   "locator": "arXiv:2003.13640v2 ancillary proton_coefs_kmax8.dat, line 1",
+   "quote": "-1.485958065859\t-0.096104515639\t1.823367310007\t1.287051328146",
+   "file": "../../sources/arxiv/2003.13640/proton_coefs_kmax8.dat",
+   "sha256": "5593825cf4007171f1f8419f4b8833717d181042b01a125773dfc83811bb17c8"
+  },
+  {
+   "id": "borah-cov",
+   "source": "Borah:2020gte, arXiv:2003.13640, DOI 10.1103/PhysRevD.102.074012",
+   "locator": "arXiv:2003.13640v2 ancillary proton_cov.dat, first row of the 8x8 covariance (a_1..a_4, b~_1..b~_4)",
+   "quote": "0.000093732380\t0.000153491405\t-0.001047707988\t0.000073356976\t-0.000116564457\t0.001053528932\t-0.000441307941\t-0.006816746443",
+   "file": "../../sources/arxiv/2003.13640/proton_cov.dat",
+   "sha256": "069dd0c51fc5ccb7325944342a0e8570c45f9de2e0b127e88452aa74562708c3"
+  },
+  {
+   "id": "borah-radii",
+   "source": "Borah:2020gte, arXiv:2003.13640, DOI 10.1103/PhysRevD.102.074012",
+   "locator": "arXiv:2003.13640v2 source, Table radii0, row 'p'",
+   "quote": "$p$ & $0.84089(39) $ & $0.739(41) $",
+   "file": "../../sources/arxiv/2003.13640/vector_ff_arXiv_v2.tex",
+   "sha256": "b9921de2081e8744155c8da217c327935fdb0ebefd274da4fb0c7a6f0880e878"
+  },
+  {
+   "id": "borah-ge0",
+   "source": "Borah:2020gte, arXiv:2003.13640, DOI 10.1103/PhysRevD.102.074012",
+   "locator": "arXiv:2003.13640v2 source, Sec. 2.1",
+   "quote": "Charge conservation requires that $G_E^p(0)=1$ and $G_E^n(0)=0$.",
+   "file": "../../sources/arxiv/2003.13640/vector_ff_arXiv_v2.tex",
+   "sha256": "b9921de2081e8744155c8da217c327935fdb0ebefd274da4fb0c7a6f0880e878"
+  }
+ ]
+}

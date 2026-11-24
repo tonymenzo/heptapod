@@ -1,0 +1,963 @@
+{
+ "format": "heptapod-experiment/1",
+ "id": "lhcb-13tev-run2",
+ "version": "0.1.1",
+ "class": "collider_pp",
+ "description": "LHCb, pp collisions at 13 TeV, Run 2 (2016-2018). A crude description of a forward detector ($2 < \\eta < 5$) for final states with muons, electrons, photons, jets and b-jets at low $p_T$ (prompt), and for displaced muon pairs decaying in the VELO, 12-30 mm from the beam.",
+ "overview": {
+  "name": "LHCb",
+  "facility": "Large Hadron Collider, CERN",
+  "collaboration": "LHCb",
+  "summary": "A single-arm forward spectrometer at the LHC, designed for b- and c-hadron physics: a silicon vertex detector around the interaction region, tracking stations either side of a dipole magnet, two RICH detectors, calorimeters and muon chambers. It covers $2 < \\eta < 5$ on one side of the interaction point only.",
+  "setup": [
+   {
+    "component": "Acceptance",
+    "description": "single arm, about 15-300 mrad (250 mrad in the non-bending plane)",
+    "coverage": {
+     "eta_min": 2,
+     "eta_max": 5
+    },
+    "cite": [
+     "acceptance",
+     "angular"
+    ]
+   },
+   {
+    "component": "Vertex locator (VELO)",
+    "description": "silicon strips, 8.2-42 mm from the beam, ending at $z = 835$ mm",
+    "cite": [
+     "velo-radius",
+     "velo-end"
+    ]
+   },
+   {
+    "component": "Tracking and magnet",
+    "description": "dipole of about 4 Tm with silicon-strip and straw-tube stations; momentum resolution 0.5-1.0%",
+    "cite": [
+     "magnet",
+     "mom-res"
+    ]
+   },
+   {
+    "component": "RICH",
+    "description": "two ring-imaging Cherenkov detectors for hadron identification",
+    "cite": "rich"
+   },
+   {
+    "component": "Calorimeters",
+    "description": "scintillating pads, preshower, shashlik ECAL and iron-scintillator HCAL",
+    "cite": [
+     "calo",
+     "ecal-acc"
+    ]
+   },
+   {
+    "component": "Muon system",
+    "description": "iron absorbers and multiwire proportional chambers",
+    "cite": "muon-system"
+   }
+  ],
+  "runs": [
+   {
+    "period": "Run 2",
+    "years": "2016-2018",
+    "beam": "pp",
+    "sqrt_s_gev": 13000,
+    "luminosity_fb": 5.4,
+    "cite": [
+     "lumi",
+     "lumi-years"
+    ]
+   }
+  ],
+  "links": [
+   {
+    "label": "Detector paper (JINST 3 S08005)",
+    "url": "https://doi.org/10.1088/1748-0221/3/08/S08005"
+   },
+   {
+    "label": "Detector performance (Int. J. Mod. Phys. A 30 1530022)",
+    "url": "https://arxiv.org/abs/1412.6352"
+   }
+  ]
+ },
+ "exposure": {
+  "sqrt_s_gev": 13000,
+  "luminosity_fb": 5.4,
+  "cite": [
+   "lumi",
+   "lumi-ap",
+   "lumi-dimuon",
+   "lumi-uncal"
+  ],
+  "comment": "The 13 TeV data of the semileptonic long-lived-particle search. The dimuon searches use a 5.1 fb$^{-1}$ sample (2016-2018, calibrated from Z production); the dark-photon search quotes an uncalibrated 5.5 fb$^{-1}$ for the same data."
+ },
+ "objects": {
+  "mu": {
+   "pt_min": 0.5,
+   "p_min": 10,
+   "eta_min": 2.0,
+   "eta_max": 4.5,
+   "efficiency": 0.86,
+   "resolution": {
+    "axes": [
+     "pt"
+    ],
+    "edges": [
+     [
+      0,
+      10,
+      20,
+      50,
+      1000000000.0
+     ]
+    ],
+    "values": [
+     0.005,
+     0.008,
+     0.01,
+     0.03
+    ]
+   },
+   "mass_resolution": {
+    "axes": [
+     "mass"
+    ],
+    "edges": [
+     [
+      0,
+      1,
+      10,
+      13000
+     ]
+    ],
+    "values": [
+     0.004,
+     0.007,
+     0.01
+    ]
+   },
+   "cite": [
+    "acceptance",
+    "mu-fid-p",
+    "mu-fid-eta",
+    "mu-sel",
+    "mu-p3",
+    "track-eff",
+    "mu-id",
+    "mom-res",
+    "mumu-mass-res",
+    "prompt-pv"
+   ],
+   "rationale": "Acceptance: the dimuon-search fiducial region, $p_T > 0.5$ GeV, $10 < p < 1000$ GeV and $2 < \\eta < 4.5$ (signed: LHCb sees the forward hemisphere only); the upper momentum bound is not applied. Efficiency: tracking above 96% times the HLT1 muon identification plateau of about 0.90, so 0.86 flat. Resolution: the quoted momentum resolution, 0.5% at low momentum to 1.0% at $p = 200$ GeV, taken as 0.5% below $p_T = 10$ GeV, 0.8% to 20 GeV and 1% to 50 GeV; 3% above 50 GeV ($p$ of several hundred GeV and more) is an assumption. Mass resolution: the quoted dimuon resolution, 0.6 MeV near threshold (0.3%) to 0.6 GeV at 60 GeV (1%), interpolated as 0.4% below 1 GeV, 0.7% to 10 GeV and 1% above. Muons from the collision vertex count, those from hadrons that decay there too (prompt_only \"vertex\"): the prompt-like selection keeps muons consistent with originating from the primary vertex (prompt-pv), so the muons of J/psi, phi, omega and eta decays count, and those of b- and c-hadron decays do not.",
+   "prompt_only": "vertex"
+  },
+  "e": {
+   "pt_min": 0.5,
+   "p_min": 3,
+   "eta_min": 2.0,
+   "eta_max": 4.5,
+   "efficiency": {
+    "axes": [
+     "pt",
+     "eta"
+    ],
+    "edges": [
+     [
+      0.5,
+      1.0,
+      3.0,
+      1000000000.0
+     ],
+     [
+      2.0,
+      2.9,
+      4.5
+     ]
+    ],
+    "values": [
+     [
+      0.45,
+      0.7
+     ],
+     [
+      0.7,
+      0.79
+     ],
+     [
+      0.81,
+      0.83
+     ]
+    ]
+   },
+   "resolution": 0.05,
+   "cite": [
+    "acceptance",
+    "e-eff",
+    "e-p3"
+   ],
+   "rationale": "Acceptance: $2 < \\eta < 4.5$ (signed), $p_T > 0.5$ GeV, and the minimal reconstructed momentum of 3 GeV that most LHCb analyses require. Reconstruction efficiency from the measured electron detection efficiency in data (outside the RF-foil region): about 0.5, 0.78 and 0.9 at $p_T$ 0.5-1, 1-3 and above 3 GeV for $1.9 < \\eta < 2.9$, and 0.78, 0.88 and 0.92 for $3.45 < \\eta < 4.0$, used up to 4.5; each is multiplied by an assumed electron identification efficiency of 0.9. The 5% momentum resolution is an assumption covering bremsstrahlung losses; no Run 2 electron resolution is quoted in the sources used."
+  },
+  "gamma": {
+   "pt_min": 3,
+   "p_min": 6,
+   "eta_min": 2.0,
+   "eta_max": 4.4,
+   "efficiency": 0.6,
+   "resolution": 0.03,
+   "mass_resolution": 0.02,
+   "cite": [
+    "acceptance",
+    "gamma-kin",
+    "ecal-acc",
+    "gamma-mass-res"
+   ],
+   "rationale": "Photons need $p_T > 3$ GeV and $p > 6$ GeV (the momentum requirement is implied by the $p_T$ one inside the acceptance). The acceptance is $2 < \\eta < 4.4$ (signed): the ECAL hole limits the inner acceptance to about 25 mrad, $\\eta < 4.4$. The identification efficiency is calibrated but not quoted as a number; 0.6 is assumed. The diphoton mass resolution is the quoted 2%; the single-photon resolution 3% follows as 2% times $\\sqrt{2}$."
+  },
+  "jet": {
+   "pt_min": 20,
+   "eta_min": 2.2,
+   "eta_max": 4.2,
+   "efficiency": 0.9,
+   "resolution": 0.15,
+   "cite": [
+    "jet-def",
+    "jet-acc",
+    "jet-eff"
+   ],
+   "rationale": "Anti-$k_T$ jets with $R = 0.5$ in the fiducial region $20 < p_T < 100$ GeV and $2.2 < \\eta < 4.2$ (signed) used by the LHCb jet analyses; the 0.9 is the quoted efficiency for a jet in the region to be reconstructed above 20 GeV. The 15% $p_T$ resolution is assumed (none is quoted). Jets above 100 GeV are outside the studied region and are kept here with the same efficiency."
+  },
+  "b-jet": {
+   "pt_min": 20,
+   "eta_min": 2.2,
+   "eta_max": 4.2,
+   "efficiency": 0.65,
+   "mistag_c": 0.24,
+   "mistag_light": 0.01,
+   "cite": [
+    "jet-acc",
+    "btag-eff",
+    "btag-sv",
+    "ctag-eff"
+   ],
+   "rationale": "In the jet fiducial region, $2.2 < \\eta < 4.2$ (signed). A b tag is the presence of a secondary vertex in the jet: 65% for b jets. The probability for a c jet to contain a reconstructed displaced vertex is the quoted c-tagging efficiency of about 24%. The light-jet probability is not quoted in the Run 2 sources used; 1% is assumed."
+  }
+ },
+ "triggers": [
+  {
+   "id": "dimuon-l0muon",
+   "objects": [
+    {
+     "type": "mu",
+     "pt_min": 1.8
+    },
+    {
+     "type": "mu",
+     "pt_min": 0.5,
+     "n_min": 2
+    }
+   ],
+   "efficiency": 0.4,
+   "cite": [
+    "l0-table-mu",
+    "ap-l0",
+    "l0-logic",
+    "l0-mu-res",
+    "l0-spd",
+    "l0-mu-eff",
+    "hlt1-dimu"
+   ],
+   "rationale": "Hardware: a muon above 1.8 GeV (2016; 1.35 GeV in 2017) with at most 450 SPD hits; software: a dimuon. The efficiency is the L0 plateau (about 0.9) times the SPD requirement (about 0.5 for these lines) times the HLT1 dimuon efficiency (about 0.88), rounded to 0.4. The L0 $p_T$ resolution of 25% smears the threshold."
+  },
+  {
+   "id": "dimuon-l0dimuon",
+   "objects": [
+    {
+     "type": "mu",
+     "pt_min": 1.5,
+     "n_min": 2
+    }
+   ],
+   "efficiency": 0.7,
+   "cite": [
+    "l0-table-dimu",
+    "ap-l0",
+    "l0-logic",
+    "l0-spd",
+    "hlt1-dimu"
+   ],
+   "rationale": "Hardware: the product of the two largest muon $p_T$ above (1.5 GeV)$^2$ (2016; (1.3 GeV)$^2$ in 2017), with at most 900 SPD hits. The format cannot express a product, so both muons are required above 1.5 GeV, which drops asymmetric pairs that the trigger keeps. The efficiency is the SPD requirement (about 0.9) times the HLT1 dimuon efficiency (about 0.88) times an assumed L0 plateau of 0.9, rounded to 0.7."
+  },
+  {
+   "id": "single-muon-10",
+   "objects": [
+    {
+     "type": "mu",
+     "pt_min": 10
+    }
+   ],
+   "efficiency": 0.8,
+   "cite": [
+    "l0-table-mu-high",
+    "trig-mu10"
+   ],
+   "rationale": "The high-$p_T$ muon line: 6 GeV in hardware without an SPD requirement, 10 GeV in the software trigger. Its efficiency is not quoted; 0.8 is assumed from the L0 muon and HLT1 muon plateaus."
+  },
+  {
+   "id": "electron-l0",
+   "objects": [
+    {
+     "type": "e",
+     "pt_min": 2.4
+    }
+   ],
+   "efficiency": 0.4,
+   "cite": [
+    "l0-table-e",
+    "l0-spd"
+   ],
+   "rationale": "The 2016 L0 electron threshold (2.11 GeV in 2017). The efficiency is the SPD requirement (about 0.5) times an assumed 0.8 for the calorimeter trigger and the software stage; no software electron line is described in the sources used."
+  },
+  {
+   "id": "diphoton",
+   "objects": [
+    {
+     "type": "gamma",
+     "pt_min": 3,
+     "n_min": 2
+    }
+   ],
+   "efficiency": 0.4,
+   "cite": [
+    "trig-gg",
+    "l0-table-gamma",
+    "l0-spd"
+   ],
+   "rationale": "A photon (or electron) cluster above about 3 GeV in hardware and the dedicated diphoton software selection of the 2018 data. The efficiency is calibrated but not quoted; 0.4 is assumed from the SPD requirement (about 0.5) and the purity-driven L0 photon working point."
+  }
+ ],
+ "regions": [
+  {
+   "id": "prompt",
+   "regime": "prompt",
+   "volume": {
+    "r_max_mm": 0.1,
+    "cite": [
+     "prompt-time",
+     "prompt-pv",
+     "ip-res"
+    ],
+    "rationale": "Prompt-like muons must be consistent with the primary vertex; the impact-parameter resolution is $(15 + 29/p_T)$ $\\mu$m, and the prompt fiducial region is a decay time below 0.1 ps. A decay within 0.1 mm of the beam line is taken as prompt."
+   },
+   "triggers": [
+    "dimuon-l0muon",
+    "dimuon-l0dimuon",
+    "single-muon-10",
+    "electron-l0"
+   ],
+   "comment": "Jets, b-jets and photons are recorded here only through the muon and electron triggers; diphoton final states use the prompt-diphoton region."
+  },
+  {
+   "id": "prompt-diphoton",
+   "regime": "prompt",
+   "volume": {
+    "r_max_mm": 0.1,
+    "rationale": "As the prompt region; the diphoton search assumes decays close to the primary vertex (lifetimes up to about 40 ps keep the mass resolution)."
+   },
+   "exposure": {
+    "luminosity_fb": 2.07,
+    "cite": "lumi-gg",
+    "comment": "The diphoton software selection ran in 2018 only."
+   },
+   "triggers": [
+    "diphoton"
+   ]
+  },
+  {
+   "id": "displaced-dimuon",
+   "regime": "displaced",
+   "volume": {
+    "r_min_mm": 12,
+    "r_max_mm": 30,
+    "z_max_mm": 835,
+    "cite": [
+     "dv-rho",
+     "velo-end",
+     "dv-velo-hits"
+    ],
+    "rationale": "The fiducial transverse displacement of the dimuon searches, $12 < \\rho_T < 30$ mm, inside the VELO; the muons need VELO hits, so the decay must be upstream of the end of the VELO at $z = 835$ mm (optimistic, since a minimum number of hits is required)."
+   },
+   "exposure": {
+    "luminosity_fb": 5.1,
+    "cite": [
+     "lumi-dimuon",
+     "lumi-uncal"
+    ]
+   },
+   "triggers": [
+    "dimuon-l0muon",
+    "dimuon-l0dimuon"
+   ],
+   "background": {
+    "events": 160,
+    "rel_unc": 1.0,
+    "cite": [
+     "dv-bkg-fig",
+     "dv-bkg-src",
+     "dv-trig",
+     "dv-kin",
+     "dv-angle"
+    ],
+    "rationale": "Inclusive displaced dimuons (any production point): about 20 candidates per $\\sigma/2$ mass bin between 0.5 and 3 GeV, so about 160 in a $\\pm 2\\sigma$ window, from material interactions and misidentified $K_S$ decays; below the $K_S$ veto it is several times larger. The search also requires $2 < p_T(X) < 10$ GeV and a dimuon opening angle above 3 mrad, which the format cannot express. The count is per mass window and is not reduced by the screen's window."
+   }
+  },
+  {
+   "id": "displaced-dimuon-pv",
+   "regime": "displaced",
+   "volume": {
+    "r_min_mm": 12,
+    "r_max_mm": 30,
+    "z_max_mm": 835,
+    "cite": [
+     "dv-rho",
+     "velo-end"
+    ],
+    "rationale": "As displaced-dimuon."
+   },
+   "exposure": {
+    "luminosity_fb": 5.1,
+    "cite": "lumi-dimuon"
+   },
+   "triggers": [
+    "dimuon-l0muon",
+    "dimuon-l0dimuon"
+   ],
+   "background": {
+    "events": 1,
+    "rel_unc": 1.0,
+    "cite": [
+     "dv-bkg-fig",
+     "dv-pointing"
+    ],
+    "rationale": "For a long-lived particle produced in the pp collision, the dimuon must point back to the primary vertex; the figure shows mostly zero or one candidate per $\\sigma/2$ bin above the $K_S$ veto, so about 1 in a $\\pm 2\\sigma$ window. Applies only when the long-lived particle is produced at the primary vertex, not in a b-hadron decay."
+   }
+  }
+ ],
+ "citations": [
+  {
+   "id": "acceptance",
+   "source": "LHCb:2019vmc, arXiv:1910.06926 (TeX source), Phys. Rev. Lett. 124 (2020) 041801",
+   "locator": "Main text (a letter without numbered sections) (line 287 of main.tex)",
+   "quote": "The \\lhcb detector is a single-arm forward spectrometer covering the pseudorapidity range $2<\\eta <5$",
+   "file": "sources/arxiv/1910.06926/main.tex",
+   "sha256": "a20454c521bd717f70dc5da10ecb945b8d0deb0b8ed52e1881c01a5593e17ef5"
+  },
+  {
+   "id": "angular",
+   "source": "LHCb:2014set, arXiv:1412.6352 (TeX source), Int. J. Mod. Phys. A 30 (2015) 1530022",
+   "locator": "Sec. 1, Introduction (line 121 of introduction.tex)",
+   "quote": "LHCb is a single-arm spectrometer with a forward angular coverage from approximately 15\\mrad\nto 300 (250)\\mrad in the bending (non-bending) plane",
+   "file": "sources/arxiv/1412.6352/introduction.tex",
+   "sha256": "72cf33985ea3c5618fd1ad3d9095042d6000817e446242e6a1955956e418dcc6"
+  },
+  {
+   "id": "magnet",
+   "source": "LHCb:2020ysn, arXiv:2007.03923 (TeX source), JHEP 10 (2020) 156",
+   "locator": "Sec. 2, Detector and simulation (line 183 of main.tex)",
+   "quote": "a large-area silicon-strip detector located\nupstream of a dipole magnet with a bending power of about\n$4{\\mathrm{\\,Tm}}$, and three stations of silicon-strip detectors and straw\ndrift tubes\nplaced downstream of the magnet.",
+   "file": "sources/arxiv/2007.03923/main.tex",
+   "sha256": "ae93e54eb9dd258a7d5e7d6f96eba23d20180a5978d9e93848172a60550c2955"
+  },
+  {
+   "id": "velo-radius",
+   "source": "LHCb:2014set, arXiv:1412.6352 (TeX source), Int. J. Mod. Phys. A 30 (2015) 1530022",
+   "locator": "Sec. 1, Introduction (line 154 of introduction.tex)",
+   "quote": "The pitch within a module varies from\n38\\mum at the inner radius of 8.2\\mm, increasing linearly to 102\\mum at the\nouter radius of 42\\mm.",
+   "file": "sources/arxiv/1412.6352/introduction.tex",
+   "sha256": "72cf33985ea3c5618fd1ad3d9095042d6000817e446242e6a1955956e418dcc6"
+  },
+  {
+   "id": "velo-end",
+   "source": "Aaij:2014zzy, arXiv:1405.7808 (TeX source), JINST 9 (2014) P09007",
+   "locator": "Sec. 2, Subsystem performance (line 229 of subsystem.tex)",
+   "quote": "before a particle leaves the \\velo at $z=835\\mm$",
+   "file": "sources/arxiv/1405.7808/subsystem.tex",
+   "sha256": "e95c01a5259522ef5e2597a440a94db0e8353ad220b273eb54bf4519ca76f0a3"
+  },
+  {
+   "id": "calo",
+   "source": "LHCb:2020ysn, arXiv:2007.03923 (TeX source), JHEP 10 (2020) 156",
+   "locator": "Sec. 2, Detector and simulation (line 196 of main.tex)",
+   "quote": "Photons, electrons and hadrons are identified by a calorimeter system consisting of\nscintillating-pad and preshower detectors, an electromagnetic\nand a hadronic calorimeter.",
+   "file": "sources/arxiv/2007.03923/main.tex",
+   "sha256": "ae93e54eb9dd258a7d5e7d6f96eba23d20180a5978d9e93848172a60550c2955"
+  },
+  {
+   "id": "ecal-acc",
+   "source": "LHCb:2014set, arXiv:1412.6352 (TeX source), Int. J. Mod. Phys. A 30 (2015) 1530022",
+   "locator": "Sec. 1, Introduction (line 214 of introduction.tex)",
+   "quote": "the square hole around the beam-pipe approximately limits the inner\nacceptance to projective polar angles $\\theta_{x,y} > 25$\\mrad.",
+   "file": "sources/arxiv/1412.6352/introduction.tex",
+   "sha256": "72cf33985ea3c5618fd1ad3d9095042d6000817e446242e6a1955956e418dcc6"
+  },
+  {
+   "id": "muon-system",
+   "source": "LHCb:2020ysn, arXiv:2007.03923 (TeX source), JHEP 10 (2020) 156",
+   "locator": "Sec. 2, Detector and simulation (line 198 of main.tex)",
+   "quote": "Muons are identified by a\nsystem composed of alternating layers of iron and multiwire\nproportional chambers.",
+   "file": "sources/arxiv/2007.03923/main.tex",
+   "sha256": "ae93e54eb9dd258a7d5e7d6f96eba23d20180a5978d9e93848172a60550c2955"
+  },
+  {
+   "id": "rich",
+   "source": "LHCb:2020ysn, arXiv:2007.03923 (TeX source), JHEP 10 (2020) 156",
+   "locator": "Sec. 2, Detector and simulation (line 194 of main.tex)",
+   "quote": "Different types of charged hadrons are distinguished using information\nfrom two ring-imaging Cherenkov detectors.",
+   "file": "sources/arxiv/2007.03923/main.tex",
+   "sha256": "ae93e54eb9dd258a7d5e7d6f96eba23d20180a5978d9e93848172a60550c2955"
+  },
+  {
+   "id": "lumi",
+   "source": "LHCb:2021dyu, arXiv:2110.07293 (TeX source), Eur. Phys. J. C 82 (2022) 373",
+   "locator": "Sec. 1, Introduction (line 21 of body.tex)",
+   "quote": "corresponding to a total integrated luminosity of 5.4\\invfb.",
+   "file": "sources/arxiv/2110.07293/body.tex",
+   "sha256": "9655f75a00bf6e5b46197cff091c576c57d3ffbf7cd0b153735231577090b6c5"
+  },
+  {
+   "id": "lumi-ap",
+   "source": "LHCb:2019vmc, arXiv:1910.06926 (TeX source), Phys. Rev. Lett. 124 (2020) 041801",
+   "locator": "Abstract (line 182 of main.tex)",
+   "quote": "These searches look for \\atomm decays using a data sample corresponding to an integrated luminosity of 5.5\\invfb collected with the LHCb detector.",
+   "file": "sources/arxiv/1910.06926/main.tex",
+   "sha256": "a20454c521bd717f70dc5da10ecb945b8d0deb0b8ed52e1881c01a5593e17ef5"
+  },
+  {
+   "id": "lumi-years",
+   "source": "LHCb:2019vmc, arXiv:1910.06926 (TeX source), Phys. Rev. Lett. 124 (2020) 041801",
+   "locator": "Main text (a letter without numbered sections) (line 264 of main.tex)",
+   "quote": "collected with the LHCb detector in 2016--2018.",
+   "file": "sources/arxiv/1910.06926/main.tex",
+   "sha256": "a20454c521bd717f70dc5da10ecb945b8d0deb0b8ed52e1881c01a5593e17ef5"
+  },
+  {
+   "id": "lumi-dimuon",
+   "source": "LHCb:2020ysn, arXiv:2007.03923 (TeX source), JHEP 10 (2020) 156",
+   "locator": "Sec. 5, Efficiency and luminosity (line 569 of main.tex)",
+   "quote": "the luminosity is determined to be $5.1\\pm0.3\\invfb$.",
+   "file": "sources/arxiv/2007.03923/main.tex",
+   "sha256": "ae93e54eb9dd258a7d5e7d6f96eba23d20180a5978d9e93848172a60550c2955"
+  },
+  {
+   "id": "lumi-uncal",
+   "source": "LHCb:2020ysn, arXiv:2007.03923 (TeX source), JHEP 10 (2020) 156",
+   "locator": "Sec. 5, Efficiency and luminosity (line 571 of main.tex)",
+   "quote": "quotes an uncalibrated luminosity value that is 7\\% larger.",
+   "file": "sources/arxiv/2007.03923/main.tex",
+   "sha256": "ae93e54eb9dd258a7d5e7d6f96eba23d20180a5978d9e93848172a60550c2955"
+  },
+  {
+   "id": "lumi-gg",
+   "source": "LHCb:2025gbn, arXiv:2507.14390 (TeX source)",
+   "locator": "Main text (a letter without numbered sections) (line 30 of body.tex)",
+   "quote": "The data used were collected in 2018 and correspond to a total integrated luminosity of \\mbox{$2.07\\pm0.05\\,\\invfb$}.",
+   "file": "sources/arxiv/2507.14390/body.tex",
+   "sha256": "d0e45a22f99563af67e73a83ee733513aed39efd071a8c994049ad9ab2303b62"
+  },
+  {
+   "id": "mu-fid-p",
+   "source": "LHCb:2020ysn, arXiv:2007.03923 (TeX source), JHEP 10 (2020) 156",
+   "locator": "Table 1, Sec. 1, Introduction (line 140 of main.tex)",
+   "quote": "$\\pt(\\mu) > 0.5\\gev$ \\\\ {}  & $10 \\!<\\! p(\\mu) \\!<\\! 1000\\gev$",
+   "file": "sources/arxiv/2007.03923/main.tex",
+   "sha256": "ae93e54eb9dd258a7d5e7d6f96eba23d20180a5978d9e93848172a60550c2955"
+  },
+  {
+   "id": "mu-fid-eta",
+   "source": "LHCb:2020ysn, arXiv:2007.03923 (TeX source), JHEP 10 (2020) 156",
+   "locator": "Table 1, Sec. 1, Introduction (line 141 of main.tex)",
+   "quote": "All searches & $2 \\!<\\! \\eta(\\mu) \\!<\\! 4.5$",
+   "file": "sources/arxiv/2007.03923/main.tex",
+   "sha256": "ae93e54eb9dd258a7d5e7d6f96eba23d20180a5978d9e93848172a60550c2955"
+  },
+  {
+   "id": "mu-sel",
+   "source": "LHCb:2019vmc, arXiv:1910.06926 (TeX source), Phys. Rev. Lett. 124 (2020) 041801",
+   "locator": "Main text (a letter without numbered sections) (line 306 of main.tex)",
+   "quote": "The long-lived \\aprime search uses muons that are inconsistent with originating from any PV with $\\pt(\\mu) > 0.5\\gev$ and ${p(\\mu) > 10\\gev}$,",
+   "file": "sources/arxiv/1910.06926/main.tex",
+   "sha256": "a20454c521bd717f70dc5da10ecb945b8d0deb0b8ed52e1881c01a5593e17ef5"
+  },
+  {
+   "id": "mu-p3",
+   "source": "LHCb:2018zdd, arXiv:1812.10790 (TeX source), JINST 14 (2019) P04013",
+   "locator": "Sec. 4, \\hltone partial event reconstruction (line 219 of reconstruction.tex)",
+   "quote": "Tracks with $p<3\\gevc$ cannot be identified as muons",
+   "file": "sources/arxiv/1812.10790/reconstruction.tex",
+   "sha256": "72850730d6efa0c6c44dc5e4a5083cc38cf3222c8935c8173674f1c3d82c4a8f"
+  },
+  {
+   "id": "track-eff",
+   "source": "LHCb:2014set, arXiv:1412.6352 (TeX source), Int. J. Mod. Phys. A 30 (2015) 1530022",
+   "locator": "Sec. 2, Charged particle reconstruction (line 309 of charged-particle-reco.tex)",
+   "quote": "the average efficiency is above $96\\%$ in the\nmomentum range $5\\gevc < p < 200\\gevc$ and in the pseudorapidity range $2 < \\eta\n< 5$",
+   "file": "sources/arxiv/1412.6352/charged-particle-reco.tex",
+   "sha256": "ae3c1db192845cac3f46b09f3f5deaf321957d6976dbea3b7c8e63fe13ef3abf"
+  },
+  {
+   "id": "mu-id",
+   "source": "LHCb:2018zdd, arXiv:1812.10790 (TeX source), JINST 14 (2019) P04013",
+   "locator": "Fig. 7 left (HLT1 muon ID, green points), plateau of about 0.90 above pT = 2 GeV read off the figure by eye to about 0.02; quoted from Sec. 4, \\hltone partial event reconstruction (line 268 of reconstruction.tex)",
+   "quote": "\\hltone muon identification efficiency for (left) muons from \\decay{\\jpsi}{\\mumu} decays",
+   "file": "sources/arxiv/1812.10790/reconstruction.tex",
+   "sha256": "72850730d6efa0c6c44dc5e4a5083cc38cf3222c8935c8173674f1c3d82c4a8f"
+  },
+  {
+   "id": "mom-res",
+   "source": "LHCb:2020ysn, arXiv:2007.03923 (TeX source), JHEP 10 (2020) 156",
+   "locator": "Sec. 2, Detector and simulation (line 189 of main.tex)",
+   "quote": "a relative uncertainty that varies from 0.5\\% at low momentum to 1.0\\% at 200\\gev.",
+   "file": "sources/arxiv/2007.03923/main.tex",
+   "sha256": "ae93e54eb9dd258a7d5e7d6f96eba23d20180a5978d9e93848172a60550c2955"
+  },
+  {
+   "id": "ip-res",
+   "source": "LHCb:2020ysn, arXiv:2007.03923 (TeX source), JHEP 10 (2020) 156",
+   "locator": "Sec. 2, Detector and simulation (line 191 of main.tex)",
+   "quote": "is measured with a resolution of $(15+29/\\pt)\\mum$,",
+   "file": "sources/arxiv/2007.03923/main.tex",
+   "sha256": "ae93e54eb9dd258a7d5e7d6f96eba23d20180a5978d9e93848172a60550c2955"
+  },
+  {
+   "id": "mumu-mass-res",
+   "source": "LHCb:2020ysn, arXiv:2007.03923 (TeX source), JHEP 10 (2020) 156",
+   "locator": "Sec. 3, Selection (line 262 of main.tex)",
+   "quote": "which varies from 0.6\\mev near threshold to 0.6\\gev at $\\mmm = 60\\gev$.",
+   "file": "sources/arxiv/2007.03923/main.tex",
+   "sha256": "ae93e54eb9dd258a7d5e7d6f96eba23d20180a5978d9e93848172a60550c2955"
+  },
+  {
+   "id": "e-eff",
+   "source": "LHCb:2019gvd, arXiv:1909.02957 (TeX source), JINST 14 (2019) P11023",
+   "locator": "Fig. 4 (data points, 1.90 < eta < 2.90 and 3.45 < eta < 4.00 panels), read off the figure by eye to about 0.03; quoted from Sec. 5, Efficiency extraction (line 12 of efficiency.tex)",
+   "quote": "Measured electron detection efficiency in each $\\pt$, $\\eta$ bin in data and simulation, for electrons which do not travel parallel to the RF-foil.",
+   "file": "sources/arxiv/1909.02957/efficiency.tex",
+   "sha256": "c8b3b7dd38c1de5d409780f3416c616c37f5da786049d6f8a6d6c51953e42e34"
+  },
+  {
+   "id": "e-p3",
+   "source": "LHCb:2019gvd, arXiv:1909.02957 (TeX source), JINST 14 (2019) P11023",
+   "locator": "Sec. 5, Efficiency extraction (line 27 of efficiency.tex)",
+   "quote": "Most \\lhcb physics analyses~\\cite{LHCb-DP-2019-001,LHCb-DP-2013-001} require a minimal reconstructed momentum of $3 \\gevc$",
+   "file": "sources/arxiv/1909.02957/efficiency.tex",
+   "sha256": "c8b3b7dd38c1de5d409780f3416c616c37f5da786049d6f8a6d6c51953e42e34"
+  },
+  {
+   "id": "gamma-kin",
+   "source": "LHCb:2025gbn, arXiv:2507.14390 (TeX source)",
+   "locator": "Main text (a letter without numbered sections) (line 49 of body.tex)",
+   "quote": "Photons are required to have \\mbox{$\\pt>3\\gev$} and \\mbox{$p$ $>6\\gev$}.",
+   "file": "sources/arxiv/2507.14390/body.tex",
+   "sha256": "d0e45a22f99563af67e73a83ee733513aed39efd071a8c994049ad9ab2303b62"
+  },
+  {
+   "id": "gamma-mass-res",
+   "source": "LHCb:2025gbn, arXiv:2507.14390 (TeX source)",
+   "locator": "Main text (a letter without numbered sections) (line 93 of body.tex)",
+   "quote": "the photon-pair mass resolution of about $2.0\\,\\%$ relative to the inspected mass.",
+   "file": "sources/arxiv/2507.14390/body.tex",
+   "sha256": "d0e45a22f99563af67e73a83ee733513aed39efd071a8c994049ad9ab2303b62"
+  },
+  {
+   "id": "trig-gg",
+   "source": "LHCb:2025gbn, arXiv:2507.14390 (TeX source)",
+   "locator": "Main text (a letter without numbered sections) (line 42 of body.tex)",
+   "quote": "Events are required to have a photon cluster with \\mbox{$\\pt \\gtrsim 3$\\gev}, or an electron cluster with \\mbox{$\\pt \\gtrsim 2.5$\\gev}, associated with one of the signal photon candidates,",
+   "file": "sources/arxiv/2507.14390/body.tex",
+   "sha256": "d0e45a22f99563af67e73a83ee733513aed39efd071a8c994049ad9ab2303b62"
+  },
+  {
+   "id": "jet-acc",
+   "source": "LHCb:2020ysn, arXiv:2007.03923 (TeX source), JHEP 10 (2020) 156",
+   "locator": "Sec. 1, Introduction (line 129 of main.tex)",
+   "quote": "The jets are required to have $20 < \\pt({\\rm jet}) < 100\\gev$ and a pseudorapidity in the range $2.2 < \\eta({\\rm jet}) < 4.2$ so that the $b$-tagging efficiency is nearly uniform within the fiducial region.",
+   "file": "sources/arxiv/2007.03923/main.tex",
+   "sha256": "ae93e54eb9dd258a7d5e7d6f96eba23d20180a5978d9e93848172a60550c2955"
+  },
+  {
+   "id": "jet-def",
+   "source": "LHCb:2020ysn, arXiv:2007.03923 (TeX source), JHEP 10 (2020) 156",
+   "locator": "Sec. 1, Introduction (line 129 of main.tex)",
+   "quote": "The $X+b$ analysis is performed using jets clustered with the anti-$k_{\\rm T}$ algorithm~\\cite{antikt} using a distance parameter $R = 0.5$.",
+   "file": "sources/arxiv/2007.03923/main.tex",
+   "sha256": "ae93e54eb9dd258a7d5e7d6f96eba23d20180a5978d9e93848172a60550c2955"
+  },
+  {
+   "id": "jet-eff",
+   "source": "LHCb:2020ysn, arXiv:2007.03923 (TeX source), JHEP 10 (2020) 156",
+   "locator": "Sec. 5, Efficiency and luminosity (line 526 of main.tex)",
+   "quote": "this efficiency is estimated to be $(90 \\pm 5)\\%$.",
+   "file": "sources/arxiv/2007.03923/main.tex",
+   "sha256": "ae93e54eb9dd258a7d5e7d6f96eba23d20180a5978d9e93848172a60550c2955"
+  },
+  {
+   "id": "btag-eff",
+   "source": "LHCb:2020ysn, arXiv:2007.03923 (TeX source), JHEP 10 (2020) 156",
+   "locator": "Sec. 5, Efficiency and luminosity (line 520 of main.tex)",
+   "quote": "The $b$-tagging efficiency is estimated to be $(65\\pm7)\\%$",
+   "file": "sources/arxiv/2007.03923/main.tex",
+   "sha256": "ae93e54eb9dd258a7d5e7d6f96eba23d20180a5978d9e93848172a60550c2955"
+  },
+  {
+   "id": "btag-sv",
+   "source": "LHCb:2020ysn, arXiv:2007.03923 (TeX source), JHEP 10 (2020) 156",
+   "locator": "Sec. 5, Efficiency and luminosity (line 518 of main.tex)",
+   "quote": "though without placing any criteria on the boosted decision tree algorithms; only the presence of an SV is required.",
+   "file": "sources/arxiv/2007.03923/main.tex",
+   "sha256": "ae93e54eb9dd258a7d5e7d6f96eba23d20180a5978d9e93848172a60550c2955"
+  },
+  {
+   "id": "ctag-eff",
+   "source": "LHCb:2021dlw, arXiv:2112.08435 (TeX source), JINST 17 (2022) P02028",
+   "locator": "Sec. 6, Summary (line 1398 of main.tex)",
+   "quote": "found to be about 24\\% for $20 < \\ptj < 100\\gev$ and $2.2 < \\eta(j) < 4.2$.",
+   "file": "sources/arxiv/2112.08435/main.tex",
+   "sha256": "4935c5e726f0d459f211e39490f38115df07e251defbdb7dca8d01a76eafd24a"
+  },
+  {
+   "id": "l0-table-mu",
+   "source": "LHCb:2018zdd, arXiv:1812.10790 (TeX source), JINST 14 (2019) P04013",
+   "locator": "Table 1, Sec. 3, Data acquisition and the \\lhcb trigger (line 70 of trigger.tex)",
+   "quote": "Muon & $>2.8$~GeV & $>1.8$~GeV & $>1.35$~GeV & $<450$\\\\",
+   "file": "sources/arxiv/1812.10790/trigger.tex",
+   "sha256": "e0f3bc39ae61a2e4b4d88a2c4c668104387b0d8796f05e5482bf7f1c108be9f3"
+  },
+  {
+   "id": "l0-table-mu-high",
+   "source": "LHCb:2018zdd, arXiv:1812.10790 (TeX source), JINST 14 (2019) P04013",
+   "locator": "Table 1, Sec. 3, Data acquisition and the \\lhcb trigger (line 71 of trigger.tex)",
+   "quote": "Muon high \\pt& $>6.0$~GeV & $>6.0$~GeV & $>6.0$~GeV & none\\\\",
+   "file": "sources/arxiv/1812.10790/trigger.tex",
+   "sha256": "e0f3bc39ae61a2e4b4d88a2c4c668104387b0d8796f05e5482bf7f1c108be9f3"
+  },
+  {
+   "id": "l0-table-dimu",
+   "source": "LHCb:2018zdd, arXiv:1812.10790 (TeX source), JINST 14 (2019) P04013",
+   "locator": "Table 1, Sec. 3, Data acquisition and the \\lhcb trigger (line 72 of trigger.tex)",
+   "quote": "Dimuon & $>1.69$~GeV$^{2}$ & $>2.25$~GeV$^{2}$ & $>1.69$~GeV$^{2}$ & $<900$\\\\",
+   "file": "sources/arxiv/1812.10790/trigger.tex",
+   "sha256": "e0f3bc39ae61a2e4b4d88a2c4c668104387b0d8796f05e5482bf7f1c108be9f3"
+  },
+  {
+   "id": "l0-table-e",
+   "source": "LHCb:2018zdd, arXiv:1812.10790 (TeX source), JINST 14 (2019) P04013",
+   "locator": "Table 1, Sec. 3, Data acquisition and the \\lhcb trigger (line 69 of trigger.tex)",
+   "quote": "Electron & $>2.7$~GeV & $>2.4$~GeV & $>2.11$~GeV & $<450$ \\\\",
+   "file": "sources/arxiv/1812.10790/trigger.tex",
+   "sha256": "e0f3bc39ae61a2e4b4d88a2c4c668104387b0d8796f05e5482bf7f1c108be9f3"
+  },
+  {
+   "id": "l0-table-gamma",
+   "source": "LHCb:2018zdd, arXiv:1812.10790 (TeX source), JINST 14 (2019) P04013",
+   "locator": "Table 1, Sec. 3, Data acquisition and the \\lhcb trigger (line 68 of trigger.tex)",
+   "quote": "Photon & $>2.7$~GeV & $>2.78$~GeV & $>2.47$~GeV & $<450$\\\\",
+   "file": "sources/arxiv/1812.10790/trigger.tex",
+   "sha256": "e0f3bc39ae61a2e4b4d88a2c4c668104387b0d8796f05e5482bf7f1c108be9f3"
+  },
+  {
+   "id": "l0-mu-res",
+   "source": "LHCb:2018zdd, arXiv:1812.10790 (TeX source), JINST 14 (2019) P04013",
+   "locator": "Sec. 3, Data acquisition and the \\lhcb trigger (line 29 of trigger.tex)",
+   "quote": "The \\pt resolution of the \\lz-muon trigger is about $25\\,\\%$ averaged over the relevant \\pt range.",
+   "file": "sources/arxiv/1812.10790/trigger.tex",
+   "sha256": "e0f3bc39ae61a2e4b4d88a2c4c668104387b0d8796f05e5482bf7f1c108be9f3"
+  },
+  {
+   "id": "l0-logic",
+   "source": "LHCb:2018zdd, arXiv:1812.10790 (TeX source), JINST 14 (2019) P04013",
+   "locator": "Sec. 3, Data acquisition and the \\lhcb trigger (line 31 of trigger.tex)",
+   "quote": "either the largest \\pt must be above the \\lzmuon threshold, or\nthe product of the largest and second largest \\pt values must be above the \\lzdimuon threshold.",
+   "file": "sources/arxiv/1812.10790/trigger.tex",
+   "sha256": "e0f3bc39ae61a2e4b4d88a2c4c668104387b0d8796f05e5482bf7f1c108be9f3"
+  },
+  {
+   "id": "l0-spd",
+   "source": "LHCb:2018zdd, arXiv:1812.10790 (TeX source), JINST 14 (2019) P04013",
+   "locator": "Sec. 6, Trigger performance (line 226 of performance.tex)",
+   "quote": "The efficiency of the \\spd thresholds is  generally around $90\\%$ for the \\lzdimuon and $50\\%$ for\nthe other heavy-flavour \\lz trigger lines.",
+   "file": "sources/arxiv/1812.10790/performance.tex",
+   "sha256": "139de18b5c285a4e8efee8f21b48cff03441b11cc69906959703eb73cc14b6a9"
+  },
+  {
+   "id": "l0-mu-eff",
+   "source": "LHCb:2018zdd, arXiv:1812.10790 (TeX source), JINST 14 (2019) P04013",
+   "locator": "Fig. 23 (L0 muon and L0 dimuon panels, efficiency versus b-hadron pT and eta); the L0 muon plateau of about 0.9 at high pT read off the figure by eye to about 0.05; quoted from Sec. 6, Trigger performance (line 295 of performance.tex)",
+   "quote": "Two-dimensional efficiencies of the \\lz trigger lines in Run~2 data",
+   "file": "sources/arxiv/1812.10790/performance.tex",
+   "sha256": "139de18b5c285a4e8efee8f21b48cff03441b11cc69906959703eb73cc14b6a9"
+  },
+  {
+   "id": "hlt1-dimu",
+   "source": "LHCb:2018zdd, arXiv:1812.10790 (TeX source), JINST 14 (2019) P04013",
+   "locator": "Fig. 6 (Run 2 points: about 0.85 at 0.5-1 GeV, 0.87-0.91 between 1 and 5 GeV), read off the figure by eye to about 0.02; quoted from Sec. 4, \\hltone partial event reconstruction (line 241 of reconstruction.tex)",
+   "quote": "\\hltone dimuon efficiency as a function of the minimum \\pt of the two muons.",
+   "file": "sources/arxiv/1812.10790/reconstruction.tex",
+   "sha256": "72850730d6efa0c6c44dc5e4a5083cc38cf3222c8935c8173674f1c3d82c4a8f"
+  },
+  {
+   "id": "ap-l0",
+   "source": "LHCb:2019vmc, arXiv:1910.06926 (TeX source), Phys. Rev. Lett. 124 (2020) 041801",
+   "locator": "Main text (a letter without numbered sections) (line 296 of main.tex)",
+   "quote": "At the hardware stage, events are required to have a muon with  momentum transverse to the beam direction ${\\pt(\\mu) \\gtrsim 1.8\\gev}$,\nor a dimuon pair with $\\pt(\\mu^+) \\pt(\\mu^-) \\gtrsim (1.5\\gev)^2$.",
+   "file": "sources/arxiv/1910.06926/main.tex",
+   "sha256": "a20454c521bd717f70dc5da10ecb945b8d0deb0b8ed52e1881c01a5593e17ef5"
+  },
+  {
+   "id": "trig-mu10",
+   "source": "LHCb:2021dyu, arXiv:2110.07293 (TeX source), Eur. Phys. J. C 82 (2022) 373",
+   "locator": "Sec. 3, Signal selection (line 151 of body.tex)",
+   "quote": "The events from $pp$ collisions are selected online by a trigger requiring muons with $\\pt>10\\gevc$.",
+   "file": "sources/arxiv/2110.07293/body.tex",
+   "sha256": "9655f75a00bf6e5b46197cff091c576c57d3ffbf7cd0b153735231577090b6c5"
+  },
+  {
+   "id": "prompt-time",
+   "source": "LHCb:2020ysn, arXiv:2007.03923 (TeX source), JHEP 10 (2020) 156",
+   "locator": "Table 1, Sec. 1, Introduction (line 147 of main.tex)",
+   "quote": "Prompt & $X$ decay time $< 0.1$\\,ps",
+   "file": "sources/arxiv/2007.03923/main.tex",
+   "sha256": "ae93e54eb9dd258a7d5e7d6f96eba23d20180a5978d9e93848172a60550c2955"
+  },
+  {
+   "id": "prompt-pv",
+   "source": "LHCb:2019vmc, arXiv:1910.06926 (TeX source), Phys. Rev. Lett. 124 (2020) 041801",
+   "locator": "Main text (a letter without numbered sections) (line 304 of main.tex)",
+   "quote": "The prompt-like \\aprime search uses muons that are consistent with originating from the PV,",
+   "file": "sources/arxiv/1910.06926/main.tex",
+   "sha256": "a20454c521bd717f70dc5da10ecb945b8d0deb0b8ed52e1881c01a5593e17ef5"
+  },
+  {
+   "id": "dv-rho",
+   "source": "LHCb:2020ysn, arXiv:2007.03923 (TeX source), JHEP 10 (2020) 156",
+   "locator": "Sec. 3, Selection (line 276 of main.tex)",
+   "quote": "Furthermore, the fiducial region requires a transverse displacement from the PV of $12 < \\rho_{\\rm T} < 30\\mm$, which is applied offline in both searches for displaced \\xtomm decays and highly suppresses the background from $b$-hadron decay chains that produce two muons.",
+   "file": "sources/arxiv/2007.03923/main.tex",
+   "sha256": "ae93e54eb9dd258a7d5e7d6f96eba23d20180a5978d9e93848172a60550c2955"
+  },
+  {
+   "id": "dv-kin",
+   "source": "LHCb:2020ysn, arXiv:2007.03923 (TeX source), JHEP 10 (2020) 156",
+   "locator": "Table 1, Sec. 1, Introduction (line 152 of main.tex)",
+   "quote": "$2 < \\pt(X) < 10\\gev$ \\\\",
+   "file": "sources/arxiv/2007.03923/main.tex",
+   "sha256": "ae93e54eb9dd258a7d5e7d6f96eba23d20180a5978d9e93848172a60550c2955"
+  },
+  {
+   "id": "dv-angle",
+   "source": "LHCb:2020ysn, arXiv:2007.03923 (TeX source), JHEP 10 (2020) 156",
+   "locator": "Table 1, Sec. 1, Introduction (line 154 of main.tex)",
+   "quote": "\\xtomm decays & $\\amm >3$\\,mrad \\\\",
+   "file": "sources/arxiv/2007.03923/main.tex",
+   "sha256": "ae93e54eb9dd258a7d5e7d6f96eba23d20180a5978d9e93848172a60550c2955"
+  },
+  {
+   "id": "dv-trig",
+   "source": "LHCb:2020ysn, arXiv:2007.03923 (TeX source), JHEP 10 (2020) 156",
+   "locator": "Sec. 3, Selection (line 274 of main.tex)",
+   "quote": "In the searches for displaced \\xtomm decays, contamination from prompt particles is negligible due to a stringent trigger criterion that requires muons to be inconsistent with originating from any PV.",
+   "file": "sources/arxiv/2007.03923/main.tex",
+   "sha256": "ae93e54eb9dd258a7d5e7d6f96eba23d20180a5978d9e93848172a60550c2955"
+  },
+  {
+   "id": "dv-bkg-src",
+   "source": "LHCb:2020ysn, arXiv:2007.03923 (TeX source), JHEP 10 (2020) 156",
+   "locator": "Sec. 3, Selection (line 278 of main.tex)",
+   "quote": "Therefore, the dominant background contributions are due to material interactions in the VELO, {\\em e.g.}\\ photons that convert into $\\mu^+\\mu^-$ pairs, and from $\\KS\\to\\pi^+\\pi^-$ decays, where both pions are misidentified as muons.",
+   "file": "sources/arxiv/2007.03923/main.tex",
+   "sha256": "ae93e54eb9dd258a7d5e7d6f96eba23d20180a5978d9e93848172a60550c2955"
+  },
+  {
+   "id": "dv-bkg-fig",
+   "source": "LHCb:2020ysn, arXiv:2007.03923 (TeX source), JHEP 10 (2020) 156",
+   "locator": "Fig. 2 (candidates per sigma/2 mass bin): about 10-30 inclusive candidates per bin between 0.5 and 3 GeV, and mostly zero or one promptly produced candidate per bin, read off the figure by eye to a factor of about 2; quoted from Sec. 3, Selection (line 291 of main.tex)",
+   "quote": "Displaced dimuon mass spectra  showing the (black) inclusive and (red) promptly produced candidates with all fiducial and selection requirements applied.",
+   "file": "sources/arxiv/2007.03923/main.tex",
+   "sha256": "ae93e54eb9dd258a7d5e7d6f96eba23d20180a5978d9e93848172a60550c2955"
+  },
+  {
+   "id": "dv-pointing",
+   "source": "LHCb:2020ysn, arXiv:2007.03923 (TeX source), JHEP 10 (2020) 156",
+   "locator": "Table 1, Sec. 1, Introduction (line 156 of main.tex)",
+   "quote": "$X$ produced in $pp$ collision (promptly produced $X$ only) \\\\",
+   "file": "sources/arxiv/2007.03923/main.tex",
+   "sha256": "ae93e54eb9dd258a7d5e7d6f96eba23d20180a5978d9e93848172a60550c2955"
+  },
+  {
+   "id": "dv-velo-hits",
+   "source": "LHCb:2020ysn, arXiv:2007.03923 (TeX source), JHEP 10 (2020) 156",
+   "locator": "Sec. 5, Efficiency and luminosity (line 543 of main.tex)",
+   "quote": "The efficiencies at both short and long distances, which  are driven by the muon displacement criterion and the minimum number of VELO hits required to form a track, respectively, are well described.",
+   "file": "sources/arxiv/2007.03923/main.tex",
+   "sha256": "ae93e54eb9dd258a7d5e7d6f96eba23d20180a5978d9e93848172a60550c2955"
+  },
+  {
+   "id": "z-xs",
+   "source": "LHCb:2016fbk, arXiv:1607.06495 (TeX source), JHEP 09 (2016) 136",
+   "locator": "Sec. 6, Results",
+   "quote": "\\csz^{\\Pmu\\Pmu} &= 198.0 \\pm 0.9 \\pm 4.7 \\pm 7.7\\pb,\\\\",
+   "file": "sources/arxiv/1607.06495/results.tex",
+   "sha256": "c10723f08add7fd5404270575174c7939c6f556f5eabefb3e5a245ac2de95dc1"
+  },
+  {
+   "id": "z-fid",
+   "source": "LHCb:2016fbk, arXiv:1607.06495 (TeX source), JHEP 09 (2016) 136",
+   "locator": "Sec. 7, Conclusions",
+   "quote": "The cross-section is measured in a fiducial acceptance defined by lepton pseudorapidity in the range $2.0 < \\eta < 4.5$, transverse momentum $\\pt > 20\\gev$, and dilepton invariant mass in the range $60<m(\\ell\\ell)<120\\gev$.",
+   "file": "sources/arxiv/1607.06495/results.tex",
+   "sha256": "c10723f08add7fd5404270575174c7939c6f556f5eabefb3e5a245ac2de95dc1"
+  },
+  {
+   "id": "jpsi-xs",
+   "source": "LHCb:2015foc, arXiv:1509.00771v5 (TeX source, with the erratum JHEP 05 (2017) 063), JHEP 10 (2015) 172",
+   "locator": "Sec. 6, Results",
+   "quote": "\\sigma(\\mathrm{prompt}~ \\jpsi, \\pt<14\\gevc,2.0<y<4.5) &=& 15.03\\pm 0.03\\pm 0.94\\mub,\\nonumber\\\\",
+   "file": "sources/arxiv/1509.00771/results.tex",
+   "sha256": "2cec7e6e9031002feebf2741e9ed6bca24558dcafcfef08c6e08a6fe36f02882"
+  },
+  {
+   "id": "upsilon-xs",
+   "source": "LHCb:2018yzj, arXiv:1804.09214 (TeX source), JHEP 07 (2018) 134",
+   "locator": "Sec. 5, Results",
+   "quote": "\\BR(\\OneS\\to\\mumu)\\times\\sigma(\\OneS, 0<\\pt<15\\gevc,2<y<4.5)     &= 4687 \\pm 10  \\pm 294~\\pb,\\nonumber\\\\\n\\BR(\\TwoS\\to\\mumu)\\times\\sigma(\\TwoS, 0<\\pt<15\\gevc,2<y<4.5)     &= 1134 \\pm \\phantom{0}6 \\pm \\phantom{0}71~\\pb,\\nonumber\\\\\n\\BR(\\ThreeS\\to\\mumu)\\times\\sigma(\\ThreeS, 0<\\pt<15\\gevc,2<y<4.5) &= \\phantom{0}561 \\pm \\phantom{0}4 \\pm \\phantom{0}36~\\pb,\\nonumber",
+   "file": "sources/arxiv/1804.09214/up-paper-body.tex",
+   "comment": "The erratum JHEP 05 (2019) 076 replaces figure 3 only (it showed the 8 TeV result); the integrated values are unchanged.",
+   "sha256": "f90414fd9c4517408b1f0963bd66dca23ddb193b5a66f461edeb21dc8f1d02de"
+  },
+  {
+   "id": "ap-bkg-types",
+   "source": "LHCb:2019vmc, arXiv:1910.06926 (TeX source), Phys. Rev. Lett. 124 (2020) 041801",
+   "locator": "Main text (a letter without sections), the prompt-like backgrounds",
+   "quote": "($hh$) two prompt hadrons misidentified as muons;",
+   "file": "sources/arxiv/1910.06926/main.tex",
+   "sha256": "a20454c521bd717f70dc5da10ecb945b8d0deb0b8ed52e1881c01a5593e17ef5"
+  },
+  {
+   "id": "ap-bkg-fig",
+   "source": "LHCb:2019vmc, arXiv:1910.06926 (TeX source), Phys. Rev. Lett. 124 (2020) 041801",
+   "locator": "Figure of the prompt-like mass spectrum by candidate type (fig:prompt_bytype), caption",
+   "quote": "where the categorization of the data as prompt $\\mu^+\\mu^-$, $\\mu_Q\\mu_Q$, and $hh+h\\mu_Q$ is determined using the \\mxip fits described in the text (examples of these fits are provided in the Supplemental Material).",
+   "file": "sources/arxiv/1910.06926/main.tex",
+   "sha256": "a20454c521bd717f70dc5da10ecb945b8d0deb0b8ed52e1881c01a5593e17ef5"
+  }
+ ],
+ "notes": [
+  "LHCb sees one hemisphere only: every object is accepted in a window of signed $\\eta$ starting at $\\eta = 2$, so a symmetric signal sample loses half its events.",
+  "No missing-$p_T$ object and no hadronic-tau object are described; LHCb does not use them in the searches considered.",
+  "No jet or $H_T$ trigger is described; final states with only jets or b-jets are not recorded in this description.",
+  "Run 1 searches in B decays ($B \\to K^{(*)}\\chi(\\mu\\mu)$) are not described: they use 7-8 TeV data and a count of B mesons, which one 13 TeV collider entry cannot hold.",
+  "The prompt dimuon background comes from the background library: Drell-Yan, prompt quarkonia and light mesons simulated with Pythia 8, the quarkonia scaled to the LHCb cross sections; misidentified hadrons and heavy-flavour muons taken as prompt are quoted from the dark-photon search's data, not simulated."
+ ],
+ "backgrounds": {
+  "library": "data/backgrounds/lhcb-13tev-run2/library.json"
+ }
+}

@@ -1,0 +1,72 @@
+{
+ "target": "Belle II luminosity measurement, arXiv:2407.00965, Table 3: N_obs / (f_L1 f_HLT) per channel",
+ "selection": "The measurement's selection is applied to the samples' truth objects, with the description's acceptance and no other response: the two highest-momentum oppositely charged tracks, both muons (dimuon: the measurement's limit of 0.5 GeV on a muon track's calorimeter energy, which rejects electrons) or the two highest-energy photons (digamma), each with c.m. energy between 2.50 and 5.82 GeV, the higher above 3 GeV (dimuon) or 4 GeV (digamma), back to back within 5 degrees in polar and azimuthal angle (2.5 degrees in azimuth for digamma) in the c.m. frame, lab polar angles between 37.8 and 120.5 degrees, and for dimuon a pair mass above 9 GeV. The library's yield in the measured luminosity is compared with the yield the measurement's simulation predicts, N_obs / (f_L1 f_HLT) = sigma epsilon L: the trigger corrections are those of simulated to recorded events, which truth objects do not need.",
+ "rows": [
+  {
+   "channel": "dimuon",
+   "luminosity_fb": 361.97,
+   "library": 154622434.23808998,
+   "published": 105470330.98826751,
+   "ratio": 1.466027770931051,
+   "by_sample": {
+    "ee-mumu": 154620105.68508,
+    "ee-tautau": 2328.55301,
+    "ee-uds": 0.0,
+    "ee-cc": 0.0,
+    "ups4s-bb": 0.0,
+    "ee-gg": 0.0,
+    "ee-bhabha": 0.0
+   },
+   "selected_mc": {
+    "ee-mumu": 372093,
+    "ee-tautau": 7,
+    "ee-uds": 0,
+    "ee-cc": 0,
+    "ups4s-bb": 0,
+    "ee-gg": 0,
+    "ee-bhabha": 0
+   },
+   "measurement": {
+    "n_obs": 123440000.0,
+    "f_l1": 1.1719,
+    "f_hlt": 0.9987,
+    "luminosity_fb": 361.97,
+    "sigma_nb": 1.1472,
+    "epsilon": 0.254
+   }
+  },
+  {
+   "channel": "digamma",
+   "luminosity_fb": 366.57,
+   "library": 398681082.1022335,
+   "published": 308864147.84334135,
+   "ratio": 1.2907975395851,
+   "by_sample": {
+    "ee-mumu": 841.64472,
+    "ee-tautau": 2695.02264,
+    "ee-uds": 24530.8644,
+    "ee-cc": 953.082,
+    "ups4s-bb": 0.0,
+    "ee-gg": 398652061.48847353,
+    "ee-bhabha": 0.0
+   },
+   "selected_mc": {
+    "ee-mumu": 2,
+    "ee-tautau": 8,
+    "ee-uds": 14,
+    "ee-cc": 1,
+    "ups4s-bb": 0,
+    "ee-gg": 210245,
+    "ee-bhabha": 0
+   },
+   "measurement": {
+    "n_obs": 312280000.0,
+    "f_l1": 1.014,
+    "f_hlt": 0.9971,
+    "luminosity_fb": 366.57,
+    "sigma_nb": 5.0686,
+    "epsilon": 0.1653
+   }
+  }
+ ]
+}

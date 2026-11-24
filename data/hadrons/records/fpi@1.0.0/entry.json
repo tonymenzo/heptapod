@@ -1,0 +1,82 @@
+{
+ "format": "heptapod-hadronic/2",
+ "id": "fpi",
+ "version": "1.0.0",
+ "kind": "decay_constant",
+ "process": "pi+ -> vacuum (axial current)",
+ "unit": "GeV",
+ "definition": {
+  "tex": "\\langle 0|\\bar d\\gamma_\\mu\\gamma_5 u|\\pi^+(p)\\rangle = i p_\\mu f_{\\pi^+}",
+  "conventions": "The normalisation in which f_pi+ is about 130 MeV (Gamma(P -> l nu) is proportional to f_P^2/(8 pi)); a source in the f_pi ~ 92 MeV normalisation must be multiplied by sqrt(2). The value is for the isospin-symmetric or charged meson as stated in the notes, in GeV.",
+  "cite": "definition"
+ },
+ "parametrisation": {
+  "form": "constant"
+ },
+ "parameters": {
+  "value": {
+   "value": 0.1302,
+   "error": 0.0008,
+   "cite": "value",
+   "note": "130.2(0.8) MeV as quoted; FLAG 2024, Nf = 2+1 (no Nf = 2+1+1 average: those calculations set the scale with f_pi)"
+  }
+ },
+ "alternatives": [],
+ "validation": [
+  {
+   "quantity": "BR(pi+ -> mu+ nu_mu)",
+   "value": 0.999877,
+   "error": 4e-07,
+   "tolerance": 0.03,
+   "cite": "check-br-pi-mu-nu-mu",
+   "test": "tools/hadrons/tests/test_weak_records.py::test_validation",
+   "kind": "independent",
+   "inputs": "f_pi, |V_ud| (superallowed beta decays), tau_pi, S_EW; the rate is evaluated at tree level times S_EW; the long-distance electromagnetic corrections are not included and the tolerance allows 2% for them"
+  },
+  {
+   "quantity": "BR(tau- -> pi- nu_tau)",
+   "value": 0.1081512536,
+   "error": 0.0005120351249,
+   "tolerance": 0.03,
+   "cite": "check-br-tau-pi-nu-tau",
+   "test": "tools/hadrons/tests/test_weak_records.py::test_validation",
+   "kind": "independent",
+   "inputs": "f_pi, |V_ud| (superallowed beta decays), tau_tau, S_EW; the rate is evaluated at tree level times S_EW; the long-distance electromagnetic corrections are not included and the tolerance allows 2% for them"
+  }
+ ],
+ "citations": [
+  {
+   "id": "value",
+   "source": "FlavourLatticeAveragingGroupFLAG:2024oxs, arXiv:2411.04268v3 (TeX source), Phys.Rev.D 113 (2026) 014508",
+   "locator": "Eq. (79), Sec. 5.6",
+   "quote": "\\label{eq:fPi}\n&\\Nf = 2 + 1:     &\\FLAGAVBEGIN f_{\\pi^\\pm}&= 130.2 ~ (0.8)\\FLAGAVEND  ~ \\mbox{MeV} &&\\Refs~\\mbox{\\cite{Follana:2007uv,Bazavov:2010hj,Blum:2014tka,CLQCD:2023sdb}},\\\\ \\nonumber",
+   "file": "../../sources/arxiv/2411.04268/Vudus/VudVus.tex",
+   "sha256": "fa4a0b2214d60518102d94575e98ab8643a7b6c56e9fde6df7125abe4c1b6b08"
+  },
+  {
+   "id": "definition",
+   "source": "FlavourLatticeAveragingGroupFLAG:2024oxs, arXiv:2411.04268v3 (TeX source), Phys.Rev.D 113 (2026) 014508",
+   "locator": "Eq. (67) and text below it, Sec. 5.1",
+   "quote": "\\lvac \\dbar\\gamma_\\mu\\gamma_5 \\hspace{0.05cm}u|\\pi^+(p)\\rangle=i\n\\hspace{0.05cm}p_\\mu f_{\\pi^+}\\co\\hspace{1cm} \\lvac \\sbar\\gamma_\\mu\\gamma_5\n\\hspace{0.05cm} u|K^+(p)\\rangle=i \\hspace{0.05cm}p_\\mu f_{K^+}\\fs\n\\ee\nIn this normalization, $f_{\\pi^\\pm} \\simeq 130$~MeV, $f_{K^\\pm}\\simeq 155$~MeV.",
+   "file": "../../sources/arxiv/2411.04268/Vudus/VudVus.tex",
+   "sha256": "fa4a0b2214d60518102d94575e98ab8643a7b6c56e9fde6df7125abe4c1b6b08"
+  },
+  {
+   "id": "check-br-pi-mu-nu-mu",
+   "source": "ParticleDataGroup:2026mpi, PDG API edition 2026 (https://pdgapi.lbl.gov/summaries/S008, data release 2026-05-30, CC BY 4.0), Int. J. Mod. Phys. A 41 (2026) 2630011",
+   "locator": "PDG 2026 summary, pdgid S008.1",
+   "quote": "\"pdgid\": \"S008.1\", \"description\": \"pi+ --> mu+ nu_mu\", \"mode_number\": 1, \"pdg_values\": [ { \"value\": 0.999877, \"error_positive\": 4.0E-7, \"error_negative\": 4.0E-7, \"value_text\": \"(99.98770+-0.00004)E-2\", \"type\": \"OUR EVALUATION\"",
+   "file": "../../sources/pdg/S008.json",
+   "sha256": "b6f058cb7ae8d373ba742c55791adc3df7b191bd9d5b3e9fce13165843214bd3"
+  },
+  {
+   "id": "check-br-tau-pi-nu-tau",
+   "source": "ParticleDataGroup:2026mpi, PDG API edition 2026 (https://pdgapi.lbl.gov/summaries/S035, data release 2026-05-30, CC BY 4.0), Int. J. Mod. Phys. A 41 (2026) 2630011",
+   "locator": "PDG 2026 summary, pdgid S035.12",
+   "quote": "\"pdgid\": \"S035.12\", \"description\": \"tau- --> pi- nu_tau\", \"mode_number\": 9, \"section\": \"Modes with one charged particle\", \"pdg_values\": [ { \"value\": 0.1081512536, \"error_positive\": 5.120351249E-4, \"error_negative\": 5.120351249E-4, \"value_text\": \"(10.82+-0.05)E-2\", \"type\": \"OUR FIT\"",
+   "file": "../../sources/pdg/S035.json",
+   "sha256": "8f08ca03e8b2fa259b6812018977a09597cee775c86b0c19c1388380105b4895"
+  }
+ ],
+ "notes": "Lattice value, so that the leptonic pion decays test it independently of their own use to extract f_pi. FLAG 2024 gives no Nf = 2+1+1 average for f_pi."
+}

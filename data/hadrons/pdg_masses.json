@@ -1,0 +1,722 @@
+{
+ "edition": "PDG 2026 (API edition 2026, data release 2026-05-30, CC BY 4.0)",
+ "about": "Masses and total widths (GeV) of the mesons used by the meson transition-form-factor and branching-fraction records, and the lepton masses for the Kroll-Wada kinematics. Values are the PDG value_text as quoted; each cite names a citation below, whose file is relative to data/hadrons/ and is the PDG summary saved with a branching-fraction record.",
+ "values": {
+  "pi0": {
+   "mass_gev": 0.1349768,
+   "mass_error_gev": 5e-07,
+   "cite": [
+    "pdg-S009M",
+    "pdg-S009T"
+   ],
+   "lifetime_s": 8.43e-17,
+   "lifetime_error_s": 1.3e-18,
+   "width_gev": 7.80797e-09,
+   "width_error_gev": 1.2e-10,
+   "width_rationale": "Gamma = hbar / tau with hbar = 6.582119569e-25 GeV s (exact in the 2019 SI); tau from PDG S009T"
+  },
+  "eta": {
+   "mass_gev": 0.547862,
+   "mass_error_gev": 1.7e-05,
+   "cite": [
+    "pdg-S014M",
+    "pdg-S014W"
+   ],
+   "width_gev": 1.31e-06,
+   "width_error_gev": 5e-08
+  },
+  "etaprime": {
+   "mass_gev": 0.95778,
+   "mass_error_gev": 6e-05,
+   "cite": [
+    "pdg-M002M",
+    "pdg-M002W"
+   ],
+   "width_gev": 0.000188,
+   "width_error_gev": 6e-06
+  },
+  "rho0": {
+   "mass_gev": 0.77526,
+   "mass_error_gev": 0.00023,
+   "cite": [
+    "pdg-M009M0",
+    "pdg-M009W0"
+   ],
+   "width_gev": 0.1474,
+   "width_error_gev": 0.0008,
+   "note": "neutral rho(770) mass and width from e+ e- (PDG M009M0, M009W0)"
+  },
+  "omega": {
+   "mass_gev": 0.78266,
+   "mass_error_gev": 0.00013,
+   "cite": [
+    "pdg-M001M",
+    "pdg-M001W"
+   ],
+   "width_gev": 0.00868,
+   "width_error_gev": 0.00013
+  },
+  "phi": {
+   "mass_gev": 1.01946,
+   "mass_error_gev": 1.6e-05,
+   "cite": [
+    "pdg-M004M",
+    "pdg-M004W"
+   ],
+   "width_gev": 0.004249,
+   "width_error_gev": 1.3e-05
+  },
+  "jpsi": {
+   "mass_gev": 3.0969,
+   "mass_error_gev": 6e-06,
+   "cite": [
+    "pdg-M070M",
+    "pdg-M070W"
+   ],
+   "width_gev": 9.26e-05,
+   "width_error_gev": 1.7e-06
+  },
+  "psi2s": {
+   "mass_gev": 3.686097,
+   "mass_error_gev": 1.1e-05,
+   "cite": [
+    "pdg-M071M",
+    "pdg-M071W"
+   ],
+   "width_gev": 0.000293,
+   "width_error_gev": 9e-06
+  },
+  "upsilon1s": {
+   "mass_gev": 9.4604,
+   "mass_error_gev": 0.0001,
+   "cite": [
+    "pdg-M049M",
+    "pdg-M049W"
+   ],
+   "width_gev": 5.402e-05,
+   "width_error_gev": 1.25e-06
+  },
+  "e": {
+   "mass_gev": 0.00051099895069,
+   "mass_error_gev": 1.6e-13,
+   "cite": [
+    "pdg-S003M"
+   ]
+  },
+  "mu": {
+   "mass_gev": 0.1056583755,
+   "mass_error_gev": 2.3e-09,
+   "cite": [
+    "pdg-S004M"
+   ]
+  },
+  "piplus": {
+   "cite": [
+    "pdg-S008M",
+    "pdg-S008T"
+   ],
+   "mass_gev": 0.13957039,
+   "mass_error_gev": 1.8e-07,
+   "lifetime_s": 2.6033e-08,
+   "lifetime_error_s": 5e-12,
+   "width_gev": 2.52837535782e-17,
+   "width_error_gev": 4.85609679602e-21,
+   "width_rationale": "Gamma = hbar / tau with hbar = 6.582119569e-25 GeV s (exact in the 2019 SI); tau from PDG S008T"
+  },
+  "kplus": {
+   "cite": [
+    "pdg-S010M",
+    "pdg-S010T"
+   ],
+   "mass_gev": 0.493677,
+   "mass_error_gev": 1.5e-05,
+   "lifetime_s": 1.238e-08,
+   "lifetime_error_s": 2e-11,
+   "width_gev": 5.31673632391e-17,
+   "width_error_gev": 8.58923477207e-20,
+   "width_rationale": "Gamma = hbar / tau with hbar = 6.582119569e-25 GeV s (exact in the 2019 SI); tau from PDG S010T"
+  },
+  "k0": {
+   "cite": [
+    "pdg-S011M"
+   ],
+   "mass_gev": 0.497611,
+   "mass_error_gev": 1.3e-05
+  },
+  "k0l": {
+   "cite": [
+    "pdg-S013T"
+   ],
+   "lifetime_s": 5.116e-08,
+   "lifetime_error_s": 2.1e-10,
+   "width_gev": 1.28657536532e-17,
+   "width_error_gev": 5.28109512741e-20,
+   "width_rationale": "Gamma = hbar / tau with hbar = 6.582119569e-25 GeV s (exact in the 2019 SI); tau from PDG S013T"
+  },
+  "k0s": {
+   "cite": [
+    "pdg-S012T"
+   ],
+   "lifetime_s": 8.954e-11,
+   "lifetime_error_s": 4e-14,
+   "width_gev": 7.3510381606e-15,
+   "width_error_gev": 3.28391251311e-18,
+   "width_rationale": "Gamma = hbar / tau with hbar = 6.582119569e-25 GeV s (exact in the 2019 SI); tau from PDG S012T"
+  },
+  "dplus": {
+   "cite": [
+    "pdg-S031M",
+    "pdg-S031T"
+   ],
+   "mass_gev": 1.86966,
+   "mass_error_gev": 5e-05,
+   "lifetime_s": 1.033e-12,
+   "lifetime_error_s": 5e-15,
+   "width_gev": 6.37184856631e-13,
+   "width_error_gev": 3.08414741835e-15,
+   "width_rationale": "Gamma = hbar / tau with hbar = 6.582119569e-25 GeV s (exact in the 2019 SI); tau from PDG S031T"
+  },
+  "d0": {
+   "cite": [
+    "pdg-S032M",
+    "pdg-S032T"
+   ],
+   "mass_gev": 1.86484,
+   "mass_error_gev": 4e-05,
+   "lifetime_s": 4.103e-13,
+   "lifetime_error_s": 1e-15,
+   "width_gev": 1.60422119644e-12,
+   "width_error_gev": 3.90987374224e-15,
+   "width_rationale": "Gamma = hbar / tau with hbar = 6.582119569e-25 GeV s (exact in the 2019 SI); tau from PDG S032T"
+  },
+  "dsplus": {
+   "cite": [
+    "pdg-S034M",
+    "pdg-S034T"
+   ],
+   "mass_gev": 1.96835,
+   "mass_error_gev": 7e-05,
+   "lifetime_s": 5.012e-13,
+   "lifetime_error_s": 2.2e-15,
+   "width_gev": 1.31327206085e-12,
+   "width_error_gev": 5.76456211867e-15,
+   "width_rationale": "Gamma = hbar / tau with hbar = 6.582119569e-25 GeV s (exact in the 2019 SI); tau from PDG S034T"
+  },
+  "bplus": {
+   "cite": [
+    "pdg-S041M",
+    "pdg-S041T"
+   ],
+   "mass_gev": 5.27941,
+   "mass_error_gev": 7e-05,
+   "lifetime_s": 1.637e-12,
+   "lifetime_error_s": 4e-15,
+   "width_gev": 4.02084274221e-13,
+   "width_error_gev": 9.82490590644e-16,
+   "width_rationale": "Gamma = hbar / tau with hbar = 6.582119569e-25 GeV s (exact in the 2019 SI); tau from PDG S041T"
+  },
+  "b0": {
+   "cite": [
+    "pdg-S042M",
+    "pdg-S042T"
+   ],
+   "mass_gev": 5.27972,
+   "mass_error_gev": 8e-05,
+   "lifetime_s": 1.5113e-12,
+   "lifetime_error_s": 2.7e-15,
+   "width_gev": 4.35527001191e-13,
+   "width_error_gev": 7.7808701331e-16,
+   "width_rationale": "Gamma = hbar / tau with hbar = 6.582119569e-25 GeV s (exact in the 2019 SI); tau from PDG S042T"
+  },
+  "bs0": {
+   "cite": [
+    "pdg-S086M",
+    "pdg-S086T"
+   ],
+   "mass_gev": 5.36693,
+   "mass_error_gev": 0.0001,
+   "lifetime_s": 1.515e-12,
+   "lifetime_error_s": 6e-15,
+   "width_gev": 4.34463337888e-13,
+   "width_error_gev": 1.72064688272e-15,
+   "width_rationale": "Gamma = hbar / tau with hbar = 6.582119569e-25 GeV s (exact in the 2019 SI); tau from PDG S086T"
+  },
+  "bcplus": {
+   "cite": [
+    "pdg-S091M",
+    "pdg-S091T"
+   ],
+   "mass_gev": 6.27447,
+   "mass_error_gev": 0.00032,
+   "lifetime_s": 5.1e-13,
+   "lifetime_error_s": 9e-15,
+   "width_gev": 1.2906116802e-12,
+   "width_error_gev": 2.27755002388e-14,
+   "width_rationale": "Gamma = hbar / tau with hbar = 6.582119569e-25 GeV s (exact in the 2019 SI); tau from PDG S091T"
+  },
+  "tau": {
+   "cite": [
+    "pdg-S035M",
+    "pdg-S035T"
+   ],
+   "mass_gev": 1.77693,
+   "mass_error_gev": 9e-05,
+   "lifetime_s": 2.903e-13,
+   "lifetime_error_s": 5e-16,
+   "width_gev": 2.26735086772e-12,
+   "width_error_gev": 3.90518578664e-15,
+   "width_rationale": "Gamma = hbar / tau with hbar = 6.582119569e-25 GeV s (exact in the 2019 SI); tau from PDG S035T"
+  },
+  "dstarplus": {
+   "cite": [
+    "pdg-M062M"
+   ],
+   "mass_gev": 2.01027,
+   "mass_error_gev": 4e-05
+  },
+  "dstar0": {
+   "cite": [
+    "pdg-M061M"
+   ],
+   "mass_gev": 2.00686,
+   "mass_error_gev": 5e-05
+  },
+  "dsstarplus": {
+   "cite": [
+    "pdg-S074M"
+   ],
+   "mass_gev": 2.1122,
+   "mass_error_gev": 0.0004
+  },
+  "kstarplus": {
+   "cite": [
+    "pdg-M018M1"
+   ],
+   "mass_gev": 0.89188,
+   "mass_error_gev": 0.00023
+  },
+  "kstarplus-tau": {
+   "cite": [
+    "pdg-M018MCT"
+   ],
+   "mass_gev": 0.8955,
+   "mass_error_gev": 0.0008
+  },
+  "kstar0": {
+   "cite": [
+    "pdg-M018M2"
+   ],
+   "mass_gev": 0.89556,
+   "mass_error_gev": 0.0002
+  },
+  "rhoplus": {
+   "cite": [
+    "pdg-M009M5"
+   ],
+   "mass_gev": 0.77511,
+   "mass_error_gev": 0.00034
+  }
+ },
+ "citations": [
+  {
+   "id": "pdg-S009M",
+   "source": "ParticleDataGroup:2026mpi, PDG API edition 2026 (https://pdgapi.lbl.gov/summaries/S009, data release 2026-05-30, CC BY 4.0), Int. J. Mod. Phys. A 41 (2026) 2630011",
+   "locator": "pdgid S009M, 'pi0 MASS', OUR FIT",
+   "quote": "\"pdgid\": \"S009M\", \"description\": \"pi0 MASS\", \"pdg_values\": [ { \"value\": 134.9768277676847, \"error_positive\": 4.856792822842335E-4, \"error_negative\": 4.856792822842335E-4, \"value_text\": \"134.9768+-0.0005\", \"unit\": \"MeV\"",
+   "file": "sources/pdg/S009.json",
+   "sha256": "0b7b367cbd54185fa2745bb4f1184bcde2e1985a201cea74f597b33da70d0694"
+  },
+  {
+   "id": "pdg-S009T",
+   "source": "ParticleDataGroup:2026mpi, PDG API edition 2026 (https://pdgapi.lbl.gov/summaries/S009, data release 2026-05-30, CC BY 4.0), Int. J. Mod. Phys. A 41 (2026) 2630011",
+   "locator": "pdgid S009T, 'pi0 MEAN LIFE', OUR AVERAGE",
+   "quote": "\"pdgid\": \"S009T\", \"description\": \"pi0 MEAN LIFE\", \"pdg_values\": [ { \"value\": 8.425512205250367E-17, \"error_positive\": 1.344748885230856E-18, \"error_negative\": 1.344748885230856E-18, \"value_text\": \"(8.43+-0.13)E-17\", \"unit\": \"s\"",
+   "file": "sources/pdg/S009.json",
+   "sha256": "0b7b367cbd54185fa2745bb4f1184bcde2e1985a201cea74f597b33da70d0694"
+  },
+  {
+   "id": "pdg-S014M",
+   "source": "ParticleDataGroup:2026mpi, PDG API edition 2026 (https://pdgapi.lbl.gov/summaries/S014, data release 2026-05-30, CC BY 4.0), Int. J. Mod. Phys. A 41 (2026) 2630011",
+   "locator": "pdgid S014M, 'eta MASS', OUR AVERAGE",
+   "quote": "\"pdgid\": \"S014M\", \"description\": \"eta MASS\", \"pdg_values\": [ { \"value\": 547.8618711440199, \"error_positive\": 0.01733421371191479, \"error_negative\": 0.01733421371191479, \"value_text\": \"547.862+-0.017\", \"unit\": \"MeV\"",
+   "file": "sources/pdg/S014.json",
+   "sha256": "1698263775f447a233bc2fae7498866809cb6b0bf1aeb14e9c20ab15dbe2f7fc"
+  },
+  {
+   "id": "pdg-S014W",
+   "source": "ParticleDataGroup:2026mpi, PDG API edition 2026 (https://pdgapi.lbl.gov/summaries/S014, data release 2026-05-30, CC BY 4.0), Int. J. Mod. Phys. A 41 (2026) 2630011",
+   "locator": "pdgid S014W, 'eta WIDTH', OUR FIT",
+   "quote": "\"pdgid\": \"S014W\", \"description\": \"eta WIDTH\", \"pdg_values\": [ { \"value\": 1.307801461299518, \"error_positive\": 0.0451989080791925, \"error_negative\": 0.0451989080791925, \"value_text\": \"1.31+-0.05\", \"unit\": \"keV\"",
+   "file": "sources/pdg/S014.json",
+   "sha256": "1698263775f447a233bc2fae7498866809cb6b0bf1aeb14e9c20ab15dbe2f7fc"
+  },
+  {
+   "id": "pdg-M002M",
+   "source": "ParticleDataGroup:2026mpi, PDG API edition 2026 (https://pdgapi.lbl.gov/summaries/M002, data release 2026-05-30, CC BY 4.0), Int. J. Mod. Phys. A 41 (2026) 2630011",
+   "locator": "pdgid M002M, 'eta'(958) MASS', OUR AVERAGE",
+   "quote": "\"pdgid\": \"M002M\", \"description\": \"eta'(958) MASS\", \"pdg_values\": [ { \"value\": 957.7837638923, \"error_positive\": 0.06263150681310402, \"error_negative\": 0.06263150681310402, \"value_text\": \"957.78+-0.06\", \"unit\": \"MeV\"",
+   "file": "sources/pdg/M002.json",
+   "sha256": "3b543e6d896c9b99c29a966a48df8e152ee55f9cf7d57a5ce225326c69f929e2"
+  },
+  {
+   "id": "pdg-M002W",
+   "source": "ParticleDataGroup:2026mpi, PDG API edition 2026 (https://pdgapi.lbl.gov/summaries/M002, data release 2026-05-30, CC BY 4.0), Int. J. Mod. Phys. A 41 (2026) 2630011",
+   "locator": "pdgid M002W, 'eta'(958) WIDTH', OUR FIT",
+   "quote": "\"pdgid\": \"M002W\", \"description\": \"eta'(958) WIDTH\", \"pdg_values\": [ { \"value\": 0.1880871745486892, \"error_positive\": 0.006444221226534003, \"error_negative\": 0.006444221226534003, \"value_text\": \"0.188+-0.006\", \"unit\": \"MeV\"",
+   "file": "sources/pdg/M002.json",
+   "sha256": "3b543e6d896c9b99c29a966a48df8e152ee55f9cf7d57a5ce225326c69f929e2"
+  },
+  {
+   "id": "pdg-M009M0",
+   "source": "ParticleDataGroup:2026mpi, PDG API edition 2026 (https://pdgapi.lbl.gov/summaries/M009, data release 2026-05-30, CC BY 4.0), Int. J. Mod. Phys. A 41 (2026) 2630011",
+   "locator": "pdgid M009M0, 'NEUTRAL ONLY, e+ e-', OUR AVERAGE",
+   "quote": "\"pdgid\": \"M009M0\", \"description\": \"NEUTRAL ONLY, e+ e-\", \"pdg_values\": [ { \"value\": 775.2611563582926, \"error_positive\": 0.2342918748358782, \"error_negative\": 0.2342918748358782, \"value_text\": \"775.26+-0.23\", \"unit\": \"MeV\"",
+   "file": "sources/pdg/M009.json",
+   "sha256": "272bdee139478ed8d01e8dc607ada414c6a2893ddb33473291ac926b7b32bec7"
+  },
+  {
+   "id": "pdg-M009W0",
+   "source": "ParticleDataGroup:2026mpi, PDG API edition 2026 (https://pdgapi.lbl.gov/summaries/M009, data release 2026-05-30, CC BY 4.0), Int. J. Mod. Phys. A 41 (2026) 2630011",
+   "locator": "pdgid M009W0, 'NEUTRAL ONLY, e+ e-', OUR AVERAGE",
+   "quote": "\"pdgid\": \"M009W0\", \"description\": \"NEUTRAL ONLY, e+ e-\", \"pdg_values\": [ { \"value\": 147.3913338702872, \"error_positive\": 0.8209632421126449, \"error_negative\": 0.8209632421126449, \"value_text\": \"147.4+-0.8\", \"unit\": \"MeV\"",
+   "file": "sources/pdg/M009.json",
+   "sha256": "272bdee139478ed8d01e8dc607ada414c6a2893ddb33473291ac926b7b32bec7"
+  },
+  {
+   "id": "pdg-M001M",
+   "source": "ParticleDataGroup:2026mpi, PDG API edition 2026 (https://pdgapi.lbl.gov/summaries/M001, data release 2026-05-30, CC BY 4.0), Int. J. Mod. Phys. A 41 (2026) 2630011",
+   "locator": "pdgid M001M, 'omega(782) MASS', OUR AVERAGE",
+   "quote": "\"pdgid\": \"M001M\", \"description\": \"omega(782) MASS\", \"pdg_values\": [ { \"value\": 782.655723752181, \"error_positive\": 0.1290126885507598, \"error_negative\": 0.1289970460347512, \"value_text\": \"782.66+-0.13\", \"unit\": \"MeV\"",
+   "file": "sources/pdg/M001.json",
+   "sha256": "6c2b5772a8732b488cedd30e87fbae4782061139aa4c789434e4a156fcdfc938"
+  },
+  {
+   "id": "pdg-M001W",
+   "source": "ParticleDataGroup:2026mpi, PDG API edition 2026 (https://pdgapi.lbl.gov/summaries/M001, data release 2026-05-30, CC BY 4.0), Int. J. Mod. Phys. A 41 (2026) 2630011",
+   "locator": "pdgid M001W, 'omega(782) WIDTH', OUR AVERAGE",
+   "quote": "\"pdgid\": \"M001W\", \"description\": \"omega(782) WIDTH\", \"pdg_values\": [ { \"value\": 8.68, \"error_positive\": 0.1320000870776446, \"error_negative\": 0.1320000870776446, \"value_text\": \"8.68+-0.13\", \"unit\": \"MeV\"",
+   "file": "sources/pdg/M001.json",
+   "sha256": "6c2b5772a8732b488cedd30e87fbae4782061139aa4c789434e4a156fcdfc938"
+  },
+  {
+   "id": "pdg-M004M",
+   "source": "ParticleDataGroup:2026mpi, PDG API edition 2026 (https://pdgapi.lbl.gov/summaries/M004, data release 2026-05-30, CC BY 4.0), Int. J. Mod. Phys. A 41 (2026) 2630011",
+   "locator": "pdgid M004M, 'phi(1020) MASS', OUR AVERAGE",
+   "quote": "\"pdgid\": \"M004M\", \"description\": \"phi(1020) MASS\", \"pdg_values\": [ { \"value\": 1019.459752114901, \"error_positive\": 0.0155652966373344, \"error_negative\": 0.0155652966373344, \"value_text\": \"1019.460+-0.016\", \"unit\": \"MeV\"",
+   "file": "sources/pdg/M004.json",
+   "sha256": "2d22a3be139f41f9817a67ae613b3da7f4aee3463ae064fe20d3888f0621df47"
+  },
+  {
+   "id": "pdg-M004W",
+   "source": "ParticleDataGroup:2026mpi, PDG API edition 2026 (https://pdgapi.lbl.gov/summaries/M004, data release 2026-05-30, CC BY 4.0), Int. J. Mod. Phys. A 41 (2026) 2630011",
+   "locator": "pdgid M004W, 'phi(1020) WIDTH', OUR AVERAGE",
+   "quote": "\"pdgid\": \"M004W\", \"description\": \"phi(1020) WIDTH\", \"pdg_values\": [ { \"value\": 4.248937147226261, \"error_positive\": 0.01311655783805327, \"error_negative\": 0.01311655783805327, \"value_text\": \"4.249+-0.013\", \"unit\": \"MeV\"",
+   "file": "sources/pdg/M004.json",
+   "sha256": "2d22a3be139f41f9817a67ae613b3da7f4aee3463ae064fe20d3888f0621df47"
+  },
+  {
+   "id": "pdg-M070M",
+   "source": "ParticleDataGroup:2026mpi, PDG API edition 2026 (https://pdgapi.lbl.gov/summaries/M070, data release 2026-05-30, CC BY 4.0), Int. J. Mod. Phys. A 41 (2026) 2630011",
+   "locator": "pdgid M070M, 'J/psi(1S) MASS', OUR AVERAGE",
+   "quote": "\"pdgid\": \"M070M\", \"description\": \"J/psi(1S) MASS\", \"pdg_values\": [ { \"value\": 3096.900354542921, \"error_positive\": 0.006185881129937449, \"error_negative\": 0.006185881129937449, \"value_text\": \"3096.900+-0.006\", \"unit\": \"MeV\"",
+   "file": "sources/pdg/M070.json",
+   "sha256": "2746bff733484f4511e35529e8c33ddd812c1ec41e0995ff8e35cac1b5cf5c79"
+  },
+  {
+   "id": "pdg-M070W",
+   "source": "ParticleDataGroup:2026mpi, PDG API edition 2026 (https://pdgapi.lbl.gov/summaries/M070, data release 2026-05-30, CC BY 4.0), Int. J. Mod. Phys. A 41 (2026) 2630011",
+   "locator": "pdgid M070W, 'J/psi(1S) WIDTH', OUR AVERAGE",
+   "quote": "\"pdgid\": \"M070W\", \"description\": \"J/psi(1S) WIDTH\", \"pdg_values\": [ { \"value\": 92.6029482296019, \"error_positive\": 1.718251160572071, \"error_negative\": 1.71191328371001, \"value_text\": \"92.6+-1.7\", \"unit\": \"keV\"",
+   "file": "sources/pdg/M070.json",
+   "sha256": "2746bff733484f4511e35529e8c33ddd812c1ec41e0995ff8e35cac1b5cf5c79"
+  },
+  {
+   "id": "pdg-M071M",
+   "source": "ParticleDataGroup:2026mpi, PDG API edition 2026 (https://pdgapi.lbl.gov/summaries/M071, data release 2026-05-30, CC BY 4.0), Int. J. Mod. Phys. A 41 (2026) 2630011",
+   "locator": "pdgid M071M, 'psi(2S) MASS', OUR FIT",
+   "quote": "\"pdgid\": \"M071M\", \"description\": \"psi(2S) MASS\", \"pdg_values\": [ { \"value\": 3686.097362258823, \"error_positive\": 0.01055310115798376, \"error_negative\": 0.01055310115798376, \"value_text\": \"3686.097+-0.011\", \"unit\": \"MeV\"",
+   "file": "sources/pdg/M071.json",
+   "sha256": "1c2f4741c31e996a167550ea0d0406854f3f09e5d7c56ca99f325dfcc34f4715"
+  },
+  {
+   "id": "pdg-M071W",
+   "source": "ParticleDataGroup:2026mpi, PDG API edition 2026 (https://pdgapi.lbl.gov/summaries/M071, data release 2026-05-30, CC BY 4.0), Int. J. Mod. Phys. A 41 (2026) 2630011",
+   "locator": "pdgid M071W, 'psi(2S) WIDTH', OUR FIT",
+   "quote": "\"pdgid\": \"M071W\", \"description\": \"psi(2S) WIDTH\", \"pdg_values\": [ { \"value\": 292.59543955218, \"error_positive\": 9.12161713271473, \"error_negative\": 9.12161713271473, \"value_text\": \"293+-9\", \"unit\": \"keV\"",
+   "file": "sources/pdg/M071.json",
+   "sha256": "1c2f4741c31e996a167550ea0d0406854f3f09e5d7c56ca99f325dfcc34f4715"
+  },
+  {
+   "id": "pdg-M049M",
+   "source": "ParticleDataGroup:2026mpi, PDG API edition 2026 (https://pdgapi.lbl.gov/summaries/M049, data release 2026-05-30, CC BY 4.0), Int. J. Mod. Phys. A 41 (2026) 2630011",
+   "locator": "pdgid M049M, 'Upsilon(1S) MASS', OUR AVERAGE",
+   "quote": "\"pdgid\": \"M049M\", \"description\": \"Upsilon(1S) MASS\", \"pdg_values\": [ { \"value\": 9460.399964216766, \"error_positive\": 0.09842982316061093, \"error_negative\": 0.09842982316061093, \"value_text\": \"9460.40+-0.10\", \"unit\": \"MeV\"",
+   "file": "sources/pdg/M049.json",
+   "sha256": "7cd624db4490394a0babef0c5544c420127c14930b53b21f30c4f60fdf57f061"
+  },
+  {
+   "id": "pdg-M049W",
+   "source": "ParticleDataGroup:2026mpi, PDG API edition 2026 (https://pdgapi.lbl.gov/summaries/M049, data release 2026-05-30, CC BY 4.0), Int. J. Mod. Phys. A 41 (2026) 2630011",
+   "locator": "pdgid M049W, 'Upsilon(1S) WIDTH', OUR EVALUATION",
+   "quote": "\"pdgid\": \"M049W\", \"description\": \"Upsilon(1S) WIDTH\", \"pdg_values\": [ { \"value\": 54.02, \"error_positive\": 1.25, \"error_negative\": 1.25, \"value_text\": \"54.02+-1.25\", \"unit\": \"keV\"",
+   "file": "sources/pdg/M049.json",
+   "sha256": "7cd624db4490394a0babef0c5544c420127c14930b53b21f30c4f60fdf57f061"
+  },
+  {
+   "id": "pdg-S003M",
+   "source": "ParticleDataGroup:2026mpi, PDG API edition 2026 (https://pdgapi.lbl.gov/summaries/S003, data release 2026-05-30, CC BY 4.0), Int. J. Mod. Phys. A 41 (2026) 2630011",
+   "locator": "pdgid S003M, 'e MASS', OUR AVERAGE",
+   "quote": "\"pdgid\": \"S003M\", \"description\": \"e MASS\", \"pdg_values\": [ { \"value\": 0.51099895069, \"error_positive\": 1.6E-10, \"error_negative\": 1.6E-10, \"value_text\": \"0.51099895069+-0.00000000016\", \"unit\": \"MeV\"",
+   "file": "sources/pdg/S003.json",
+   "sha256": "e65635bbd374bd97317eec9673cde467cf0ee90ba20cd14554b18cffcc0b5dcc"
+  },
+  {
+   "id": "pdg-S004M",
+   "source": "ParticleDataGroup:2026mpi, PDG API edition 2026 (https://pdgapi.lbl.gov/summaries/S004, data release 2026-05-30, CC BY 4.0), Int. J. Mod. Phys. A 41 (2026) 2630011",
+   "locator": "pdgid S004M, 'mu MASS', OUR AVERAGE",
+   "quote": "\"pdgid\": \"S004M\", \"description\": \"mu MASS\", \"pdg_values\": [ { \"value\": 105.6583755, \"error_positive\": 2.3E-6, \"error_negative\": 2.3E-6, \"value_text\": \"105.6583755+-0.0000023\", \"unit\": \"MeV\"",
+   "file": "sources/pdg/S004.json",
+   "sha256": "bc935ad8bd9fee9623bf4ac9828fd08200e702ef67d71f807e1223ba8c8cc859"
+  },
+  {
+   "id": "pdg-S008M",
+   "source": "ParticleDataGroup:2026mpi, PDG API edition 2026 (https://pdgapi.lbl.gov/summaries/S008, data release 2026-05-30, CC BY 4.0), Int. J. Mod. Phys. A 41 (2026) 2630011",
+   "locator": "pdgid S008M, pi+- MASS, OUR FIT",
+   "quote": "\"pdgid\": \"S008M\", \"description\": \"pi+- MASS\", \"pdg_values\": [ { \"value\": 139.5703909836813, \"error_positive\": 1.820071604082601E-4, \"error_negative\": 1.820071604082601E-4, \"value_text\": \"139.57039+-0.00018\", \"unit\": \"MeV\", \"scale_factor\": 1.76094, \"type\": \"OUR FIT\"",
+   "file": "sources/pdg/S008.json",
+   "sha256": "b6f058cb7ae8d373ba742c55791adc3df7b191bd9d5b3e9fce13165843214bd3"
+  },
+  {
+   "id": "pdg-S008T",
+   "source": "ParticleDataGroup:2026mpi, PDG API edition 2026 (https://pdgapi.lbl.gov/summaries/S008, data release 2026-05-30, CC BY 4.0), Int. J. Mod. Phys. A 41 (2026) 2630011",
+   "locator": "pdgid S008T, pi+- MEAN LIFE, OUR AVERAGE",
+   "quote": "\"pdgid\": \"S008T\", \"description\": \"pi+- MEAN LIFE\", \"pdg_values\": [ { \"value\": 2.603313199949126E-8, \"error_positive\": 5.291235720709906E-12, \"error_negative\": 5.291235720709906E-12, \"value_text\": \"(2.6033+-0.0005)E-8\", \"unit\": \"s\", \"scale_factor\": 1.174286, \"type\": \"OUR AVERAGE\"",
+   "file": "sources/pdg/S008.json",
+   "sha256": "b6f058cb7ae8d373ba742c55791adc3df7b191bd9d5b3e9fce13165843214bd3"
+  },
+  {
+   "id": "pdg-S010M",
+   "source": "ParticleDataGroup:2026mpi, PDG API edition 2026 (https://pdgapi.lbl.gov/summaries/S010, data release 2026-05-30, CC BY 4.0), Int. J. Mod. Phys. A 41 (2026) 2630011",
+   "locator": "pdgid S010M, K+- MASS, OUR FIT",
+   "quote": "\"pdgid\": \"S010M\", \"description\": \"K+- MASS\", \"pdg_values\": [ { \"value\": 493.6765994580406, \"error_positive\": 0.01540566522607151, \"error_negative\": 0.01540566522607151, \"value_text\": \"493.677+-0.015\", \"unit\": \"MeV\", \"scale_factor\": 2.81252, \"type\": \"OUR FIT\"",
+   "file": "sources/pdg/S010.json",
+   "sha256": "329043b0edace8061ccaa66a2a51a7989b15b493c5b4e08e3b600c1c0c58523d"
+  },
+  {
+   "id": "pdg-S010T",
+   "source": "ParticleDataGroup:2026mpi, PDG API edition 2026 (https://pdgapi.lbl.gov/summaries/S010, data release 2026-05-30, CC BY 4.0), Int. J. Mod. Phys. A 41 (2026) 2630011",
+   "locator": "pdgid S010T, K+- MEAN LIFE, OUR FIT",
+   "quote": "\"pdgid\": \"S010T\", \"description\": \"K+- MEAN LIFE\", \"pdg_values\": [ { \"value\": 1.237976028279926E-8, \"error_positive\": 2.022692731624734E-11, \"error_negative\": 2.022692731624734E-11, \"value_text\": \"(1.2380+-0.0020)E-8\", \"unit\": \"s\", \"scale_factor\": 1.839949, \"type\": \"OUR FIT\"",
+   "file": "sources/pdg/S010.json",
+   "sha256": "329043b0edace8061ccaa66a2a51a7989b15b493c5b4e08e3b600c1c0c58523d"
+  },
+  {
+   "id": "pdg-S011M",
+   "source": "ParticleDataGroup:2026mpi, PDG API edition 2026 (https://pdgapi.lbl.gov/summaries/S011, data release 2026-05-30, CC BY 4.0), Int. J. Mod. Phys. A 41 (2026) 2630011",
+   "locator": "pdgid S011M, K0 MASS, OUR FIT",
+   "quote": "\"pdgid\": \"S011M\", \"description\": \"K0 MASS\", \"pdg_values\": [ { \"value\": 497.6107675312575, \"error_positive\": 0.0129901997564242, \"error_negative\": 0.0129901997564242, \"value_text\": \"497.611+-0.013\", \"unit\": \"MeV\", \"scale_factor\": 1.169028, \"type\": \"OUR FIT\"",
+   "file": "sources/pdg/S011.json",
+   "sha256": "639cb9ed1059cb8fad0531b0292a2d5d2515efd5b4f6bc5e186e8765ab2a3b3f"
+  },
+  {
+   "id": "pdg-S013T",
+   "source": "ParticleDataGroup:2026mpi, PDG API edition 2026 (https://pdgapi.lbl.gov/summaries/S013, data release 2026-05-30, CC BY 4.0), Int. J. Mod. Phys. A 41 (2026) 2630011",
+   "locator": "pdgid S013T, K(L)0 MEAN LIFE, OUR FIT",
+   "quote": "\"pdgid\": \"S013T\", \"description\": \"K(L)0 MEAN LIFE\", \"pdg_values\": [ { \"value\": 5.115730445921984E-8, \"error_positive\": 2.106780516325306E-10, \"error_negative\": 2.106780516325306E-10, \"value_text\": \"(5.116+-0.021)E-8\", \"unit\": \"s\", \"scale_factor\": 1.067168, \"type\": \"OUR FIT\"",
+   "file": "sources/pdg/S013.json",
+   "sha256": "e541b9ba685b934df489bdb17db34fca35cea569af0a9572c7c776ed72f31f6e"
+  },
+  {
+   "id": "pdg-S012T",
+   "source": "ParticleDataGroup:2026mpi, PDG API edition 2026 (https://pdgapi.lbl.gov/summaries/S012, data release 2026-05-30, CC BY 4.0), Int. J. Mod. Phys. A 41 (2026) 2630011",
+   "locator": "pdgid S012T, tau_s, OUR FIT",
+   "quote": "\"pdgid\": \"S012T\", \"description\": \"tau_s\", \"pdg_values\": [ { \"value\": 8.954327104067105E-11, \"error_positive\": 3.558392220334313E-14, \"error_negative\": 3.558392220334313E-14, \"value_text\": \"(8.954+-0.004)E-11\", \"unit\": \"s\", \"scale_factor\": 1.122566, \"comment\": \"Assuming CPT\", \"type\": \"OUR FIT\"",
+   "file": "sources/pdg/S012.json",
+   "sha256": "1e75d9f8a284208582d9f29c02a2362f61fc61db9e2b8ca3fe0b5d2fcfc763f5"
+  },
+  {
+   "id": "pdg-S031M",
+   "source": "ParticleDataGroup:2026mpi, PDG API edition 2026 (https://pdgapi.lbl.gov/summaries/S031, data release 2026-05-30, CC BY 4.0), Int. J. Mod. Phys. A 41 (2026) 2630011",
+   "locator": "pdgid S031M, D+- MASS, OUR FIT",
+   "quote": "\"pdgid\": \"S031M\", \"description\": \"D+- MASS\", \"pdg_values\": [ { \"value\": 1869.664743570898, \"error_positive\": 0.04680602241160903, \"error_negative\": 0.04680602241160903, \"value_text\": \"1869.66+-0.05\", \"unit\": \"MeV\", \"scale_factor\": 1.028551, \"type\": \"OUR FIT\"",
+   "file": "sources/pdg/S031.json",
+   "sha256": "cc410fda4719cbb44f1a03e81813f9bb2f69b721977c27c355f966130c877ba1"
+  },
+  {
+   "id": "pdg-S031T",
+   "source": "ParticleDataGroup:2026mpi, PDG API edition 2026 (https://pdgapi.lbl.gov/summaries/S031, data release 2026-05-30, CC BY 4.0), Int. J. Mod. Phys. A 41 (2026) 2630011",
+   "locator": "pdgid S031T, D+- MEAN LIFE, OUR AVERAGE",
+   "quote": "\"pdgid\": \"S031T\", \"description\": \"D+- MEAN LIFE\", \"pdg_values\": [ { \"value\": 1.033276298013913E-12, \"error_positive\": 4.644247971164231E-15, \"error_negative\": 4.644247971164231E-15, \"value_text\": \"(1.033+-0.005)E-12\", \"unit\": \"s\", \"type\": \"OUR AVERAGE\"",
+   "file": "sources/pdg/S031.json",
+   "sha256": "cc410fda4719cbb44f1a03e81813f9bb2f69b721977c27c355f966130c877ba1"
+  },
+  {
+   "id": "pdg-S032M",
+   "source": "ParticleDataGroup:2026mpi, PDG API edition 2026 (https://pdgapi.lbl.gov/summaries/S032, data release 2026-05-30, CC BY 4.0), Int. J. Mod. Phys. A 41 (2026) 2630011",
+   "locator": "pdgid S032M, D0 MASS, OUR FIT",
+   "quote": "\"pdgid\": \"S032M\", \"description\": \"D0 MASS\", \"pdg_values\": [ { \"value\": 1864.842442150871, \"error_positive\": 0.04445870561980128, \"error_negative\": 0.04445870561980128, \"value_text\": \"1864.84+-0.04\", \"unit\": \"MeV\", \"scale_factor\": 1.026043, \"type\": \"OUR FIT\"",
+   "file": "sources/pdg/S032.json",
+   "sha256": "6d1a32eccab1bc9a6f051e5342788d08d412ae614f563405c316b845d1b771b4"
+  },
+  {
+   "id": "pdg-S032T",
+   "source": "ParticleDataGroup:2026mpi, PDG API edition 2026 (https://pdgapi.lbl.gov/summaries/S032, data release 2026-05-30, CC BY 4.0), Int. J. Mod. Phys. A 41 (2026) 2630011",
+   "locator": "pdgid S032T, D0 MEAN LIFE, OUR AVERAGE",
+   "quote": "\"pdgid\": \"S032T\", \"description\": \"D0 MEAN LIFE\", \"pdg_values\": [ { \"value\": 4.103159088861596E-13, \"error_positive\": 1.019388946809018E-15, \"error_negative\": 1.018945949854559E-15, \"value_text\": \"(4.103+-0.010)E-13\", \"unit\": \"s\", \"type\": \"OUR AVERAGE\"",
+   "file": "sources/pdg/S032.json",
+   "sha256": "6d1a32eccab1bc9a6f051e5342788d08d412ae614f563405c316b845d1b771b4"
+  },
+  {
+   "id": "pdg-S034M",
+   "source": "ParticleDataGroup:2026mpi, PDG API edition 2026 (https://pdgapi.lbl.gov/summaries/S034, data release 2026-05-30, CC BY 4.0), Int. J. Mod. Phys. A 41 (2026) 2630011",
+   "locator": "pdgid S034M, D_s+- MASS, OUR FIT",
+   "quote": "\"pdgid\": \"S034M\", \"description\": \"D_s+- MASS\", \"pdg_values\": [ { \"value\": 1968.3548722252, \"error_positive\": 0.06786120952959648, \"error_negative\": 0.06786120952959648, \"value_text\": \"1968.35+-0.07\", \"unit\": \"MeV\", \"scale_factor\": 1.022066, \"type\": \"OUR FIT\"",
+   "file": "sources/pdg/S034.json",
+   "sha256": "4b41ad745ae8e0bec7e164d783116fdda02ded68a36d861dc5c2b3e9e984bc0d"
+  },
+  {
+   "id": "pdg-S034T",
+   "source": "ParticleDataGroup:2026mpi, PDG API edition 2026 (https://pdgapi.lbl.gov/summaries/S034, data release 2026-05-30, CC BY 4.0), Int. J. Mod. Phys. A 41 (2026) 2630011",
+   "locator": "pdgid S034T, D_s+- MEAN LIFE, OUR AVERAGE",
+   "quote": "\"pdgid\": \"S034T\", \"description\": \"D_s+- MEAN LIFE\", \"pdg_values\": [ { \"value\": 5.012072250100241E-13, \"error_positive\": 2.151743597193912E-15, \"error_negative\": 2.151743597193912E-15, \"value_text\": \"(5.012+-0.022)E-13\", \"unit\": \"s\", \"scale_factor\": 1.28332, \"type\": \"OUR AVERAGE\"",
+   "file": "sources/pdg/S034.json",
+   "sha256": "4b41ad745ae8e0bec7e164d783116fdda02ded68a36d861dc5c2b3e9e984bc0d"
+  },
+  {
+   "id": "pdg-S041M",
+   "source": "ParticleDataGroup:2026mpi, PDG API edition 2026 (https://pdgapi.lbl.gov/summaries/S041, data release 2026-05-30, CC BY 4.0), Int. J. Mod. Phys. A 41 (2026) 2630011",
+   "locator": "pdgid S041M, B+- MASS, OUR FIT",
+   "quote": "\"pdgid\": \"S041M\", \"description\": \"B+- MASS\", \"pdg_values\": [ { \"value\": 5279.405997146907, \"error_positive\": 0.07108797774343734, \"error_negative\": 0.07108797774343734, \"value_text\": \"5279.41+-0.07\", \"unit\": \"MeV\", \"scale_factor\": 1.030912, \"type\": \"OUR FIT\"",
+   "file": "sources/pdg/S041.json",
+   "sha256": "03f856882bc44361153d0da1aff952b28cedddf3885fb2b2a01a49243a88011a"
+  },
+  {
+   "id": "pdg-S041T",
+   "source": "ParticleDataGroup:2026mpi, PDG API edition 2026 (https://pdgapi.lbl.gov/summaries/S041, data release 2026-05-30, CC BY 4.0), Int. J. Mod. Phys. A 41 (2026) 2630011",
+   "locator": "pdgid S041T, B+- MEAN LIFE, OUR EVALUATION",
+   "quote": "\"pdgid\": \"S041T\", \"description\": \"B+- MEAN LIFE\", \"pdg_values\": [ { \"value\": 1.637E-12, \"error_positive\": 4.0E-15, \"error_negative\": 4.0E-15, \"value_text\": \"1637+-4E-15\", \"unit\": \"s\", \"comment\": \"(Produced by HFLAV)\", \"type\": \"OUR EVALUATION\"",
+   "file": "sources/pdg/S041.json",
+   "sha256": "03f856882bc44361153d0da1aff952b28cedddf3885fb2b2a01a49243a88011a"
+  },
+  {
+   "id": "pdg-S042M",
+   "source": "ParticleDataGroup:2026mpi, PDG API edition 2026 (https://pdgapi.lbl.gov/summaries/S042, data release 2026-05-30, CC BY 4.0), Int. J. Mod. Phys. A 41 (2026) 2630011",
+   "locator": "pdgid S042M, B0 MASS, OUR FIT",
+   "quote": "\"pdgid\": \"S042M\", \"description\": \"B0 MASS\", \"pdg_values\": [ { \"value\": 5279.7166045222, \"error_positive\": 0.08435943092202255, \"error_negative\": 0.08435943092202255, \"value_text\": \"5279.72+-0.08\", \"unit\": \"MeV\", \"scale_factor\": 1.035637, \"type\": \"OUR FIT\"",
+   "file": "sources/pdg/S042.json",
+   "sha256": "00d4f57237a16ca1d66a063c285556b383cc734dd72b6d580ef9839304e912b0"
+  },
+  {
+   "id": "pdg-S042T",
+   "source": "ParticleDataGroup:2026mpi, PDG API edition 2026 (https://pdgapi.lbl.gov/summaries/S042, data release 2026-05-30, CC BY 4.0), Int. J. Mod. Phys. A 41 (2026) 2630011",
+   "locator": "pdgid S042T, B0 MEAN LIFE, OUR EVALUATION",
+   "quote": "\"pdgid\": \"S042T\", \"description\": \"B0 MEAN LIFE\", \"pdg_values\": [ { \"value\": 1.5113E-12, \"error_positive\": 2.7E-15, \"error_negative\": 2.7E-15, \"value_text\": \"1511.3+-2.7E-15\", \"unit\": \"s\", \"comment\": \"(Produced by HFLAV)\", \"type\": \"OUR EVALUATION\"",
+   "file": "sources/pdg/S042.json",
+   "sha256": "00d4f57237a16ca1d66a063c285556b383cc734dd72b6d580ef9839304e912b0"
+  },
+  {
+   "id": "pdg-S086M",
+   "source": "ParticleDataGroup:2026mpi, PDG API edition 2026 (https://pdgapi.lbl.gov/summaries/S086, data release 2026-05-30, CC BY 4.0), Int. J. Mod. Phys. A 41 (2026) 2630011",
+   "locator": "pdgid S086M, B_s0 MASS, OUR FIT",
+   "quote": "\"pdgid\": \"S086M\", \"description\": \"B_s0 MASS\", \"pdg_values\": [ { \"value\": 5366.931931225692, \"error_positive\": 0.09935167389588262, \"error_negative\": 0.09935167389588262, \"value_text\": \"5366.93+-0.10\", \"unit\": \"MeV\", \"scale_factor\": 1.011402, \"type\": \"OUR FIT\"",
+   "file": "sources/pdg/S086.json",
+   "sha256": "583f53ba0e796117c279c95d7fd0c8e0f79733276c6b2998f3b91cd5531bc70e"
+  },
+  {
+   "id": "pdg-S086T",
+   "source": "ParticleDataGroup:2026mpi, PDG API edition 2026 (https://pdgapi.lbl.gov/summaries/S086, data release 2026-05-30, CC BY 4.0), Int. J. Mod. Phys. A 41 (2026) 2630011",
+   "locator": "pdgid S086T, B_s0 MEAN LIFE, OUR EVALUATION",
+   "quote": "\"pdgid\": \"S086T\", \"description\": \"B_s0 MEAN LIFE\", \"pdg_values\": [ { \"value\": 1.515E-12, \"error_positive\": 6.0E-15, \"error_negative\": 6.0E-15, \"value_text\": \"1.515+-0.006E-12\", \"unit\": \"s\", \"comment\": \"(Produced by HFLAV)\", \"type\": \"OUR EVALUATION\"",
+   "file": "sources/pdg/S086.json",
+   "sha256": "583f53ba0e796117c279c95d7fd0c8e0f79733276c6b2998f3b91cd5531bc70e"
+  },
+  {
+   "id": "pdg-S091M",
+   "source": "ParticleDataGroup:2026mpi, PDG API edition 2026 (https://pdgapi.lbl.gov/summaries/S091, data release 2026-05-30, CC BY 4.0), Int. J. Mod. Phys. A 41 (2026) 2630011",
+   "locator": "pdgid S091M, B_c+ MASS, OUR AVERAGE",
+   "quote": "\"pdgid\": \"S091M\", \"description\": \"B_c+ MASS\", \"pdg_values\": [ { \"value\": 6274.47, \"error_positive\": 0.3190611226708764, \"error_negative\": 0.3190611226708764, \"value_text\": \"6274.47+-0.32\", \"unit\": \"MeV\", \"type\": \"OUR AVERAGE\"",
+   "file": "sources/pdg/S091.json",
+   "sha256": "3f4772727b8e1910ea1391777ed6d927a487ce15b9c11a6f18bc02918aa981fb"
+  },
+  {
+   "id": "pdg-S091T",
+   "source": "ParticleDataGroup:2026mpi, PDG API edition 2026 (https://pdgapi.lbl.gov/summaries/S091, data release 2026-05-30, CC BY 4.0), Int. J. Mod. Phys. A 41 (2026) 2630011",
+   "locator": "pdgid S091T, B_c+ MEAN LIFE, OUR EVALUATION",
+   "quote": "\"pdgid\": \"S091T\", \"description\": \"B_c+ MEAN LIFE\", \"pdg_values\": [ { \"value\": 5.1E-13, \"error_positive\": 9.0E-15, \"error_negative\": 9.0E-15, \"value_text\": \"0.510+-0.009E-12\", \"unit\": \"s\", \"comment\": \"(Produced by HFLAV)\", \"type\": \"OUR EVALUATION\"",
+   "file": "sources/pdg/S091.json",
+   "sha256": "3f4772727b8e1910ea1391777ed6d927a487ce15b9c11a6f18bc02918aa981fb"
+  },
+  {
+   "id": "pdg-S035M",
+   "source": "ParticleDataGroup:2026mpi, PDG API edition 2026 (https://pdgapi.lbl.gov/summaries/S035, data release 2026-05-30, CC BY 4.0), Int. J. Mod. Phys. A 41 (2026) 2630011",
+   "locator": "pdgid S035M, tau MASS, OUR AVERAGE",
+   "quote": "\"pdgid\": \"S035M\", \"description\": \"tau MASS\", \"pdg_values\": [ { \"value\": 1776.93246513409, \"error_positive\": 0.08491495391323055, \"error_negative\": 0.08758019173411406, \"value_text\": \"1776.93+-0.09\", \"unit\": \"MeV\", \"type\": \"OUR AVERAGE\"",
+   "file": "sources/pdg/S035.json",
+   "sha256": "8f08ca03e8b2fa259b6812018977a09597cee775c86b0c19c1388380105b4895"
+  },
+  {
+   "id": "pdg-S035T",
+   "source": "ParticleDataGroup:2026mpi, PDG API edition 2026 (https://pdgapi.lbl.gov/summaries/S035, data release 2026-05-30, CC BY 4.0), Int. J. Mod. Phys. A 41 (2026) 2630011",
+   "locator": "pdgid S035T, tau MEAN LIFE, OUR AVERAGE",
+   "quote": "\"pdgid\": \"S035T\", \"description\": \"tau MEAN LIFE\", \"pdg_values\": [ { \"value\": 2.902908481725749E-13, \"error_positive\": 5.252136673846729E-16, \"error_negative\": 5.252136673846729E-16, \"value_text\": \"(2.903+-0.005)E-13\", \"unit\": \"s\", \"type\": \"OUR AVERAGE\"",
+   "file": "sources/pdg/S035.json",
+   "sha256": "8f08ca03e8b2fa259b6812018977a09597cee775c86b0c19c1388380105b4895"
+  },
+  {
+   "id": "pdg-M062M",
+   "source": "ParticleDataGroup:2026mpi, PDG API edition 2026 (https://pdgapi.lbl.gov/summaries/M062, data release 2026-05-30, CC BY 4.0), Int. J. Mod. Phys. A 41 (2026) 2630011",
+   "locator": "pdgid M062M, D*(2010)+- MASS, OUR FIT",
+   "quote": "\"pdgid\": \"M062M\", \"description\": \"D*(2010)+- MASS\", \"pdg_values\": [ { \"value\": 2010.268190860256, \"error_positive\": 0.04449124559318879, \"error_negative\": 0.04449124559318879, \"value_text\": \"2010.27+-0.04\", \"unit\": \"MeV\", \"scale_factor\": 1.026086, \"type\": \"OUR FIT\"",
+   "file": "sources/pdg/M062.json",
+   "sha256": "274347b3b9e50908fa05cb0138718e902f199b91b4ed42f748662083cebb3285"
+  },
+  {
+   "id": "pdg-M061M",
+   "source": "ParticleDataGroup:2026mpi, PDG API edition 2026 (https://pdgapi.lbl.gov/summaries/M061, data release 2026-05-30, CC BY 4.0), Int. J. Mod. Phys. A 41 (2026) 2630011",
+   "locator": "pdgid M061M, D*(2007)0 MASS, OUR FIT",
+   "quote": "\"pdgid\": \"M061M\", \"description\": \"D*(2007)0 MASS\", \"pdg_values\": [ { \"value\": 2006.856662548903, \"error_positive\": 0.05376901475059818, \"error_negative\": 0.05376901475059818, \"value_text\": \"2006.86+-0.05\", \"unit\": \"MeV\", \"scale_factor\": 1.130446, \"type\": \"OUR FIT\"",
+   "file": "sources/pdg/M061.json",
+   "sha256": "b29ee4d7c5f47ff5580689a98f61d7b4b7250589e1a414409a33b4702ce675b6"
+  },
+  {
+   "id": "pdg-S074M",
+   "source": "ParticleDataGroup:2026mpi, PDG API edition 2026 (https://pdgapi.lbl.gov/summaries/S074, data release 2026-05-30, CC BY 4.0), Int. J. Mod. Phys. A 41 (2026) 2630011",
+   "locator": "pdgid S074M, D_s*+- MASS, OUR FIT",
+   "quote": "\"pdgid\": \"S074M\", \"description\": \"D_s*+- MASS\", \"pdg_values\": [ { \"value\": 2112.198041153834, \"error_positive\": 0.3951867091160954, \"error_negative\": 0.3951867091160954, \"value_text\": \"2112.2+-0.4\", \"unit\": \"MeV\", \"scale_factor\": 1.03372, \"type\": \"OUR FIT\"",
+   "file": "sources/pdg/S074.json",
+   "sha256": "fe5726de1a614ee6b0e5bf44a31e3ac1983c5d3c7c16fb25fd4bf49dcb278e68"
+  },
+  {
+   "id": "pdg-M018M1",
+   "source": "ParticleDataGroup:2026mpi, PDG API edition 2026 (https://pdgapi.lbl.gov/summaries/M018, data release 2026-05-30, CC BY 4.0), Int. J. Mod. Phys. A 41 (2026) 2630011",
+   "locator": "pdgid M018M1, CHARGED ONLY, HADROPRODUCED, OUR AVERAGE",
+   "quote": "\"pdgid\": \"M018M1\", \"description\": \"CHARGED ONLY, HADROPRODUCED\", \"pdg_values\": [ { \"value\": 891.882454260085, \"error_positive\": 0.2311072255904166, \"error_negative\": 0.2311072255904166, \"value_text\": \"891.88+-0.23\", \"unit\": \"MeV\", \"scale_factor\": 1.005251, \"type\": \"OUR AVERAGE\"",
+   "file": "sources/pdg/M018.json",
+   "sha256": "89ba5e1814ff7f1ad1f3b2a42e5dfc0a15d13a0984b143e18f6477d7b391c3b8"
+  },
+  {
+   "id": "pdg-M018MCT",
+   "source": "ParticleDataGroup:2026mpi, PDG API edition 2026 (https://pdgapi.lbl.gov/summaries/M018, data release 2026-05-30, CC BY 4.0), Int. J. Mod. Phys. A 41 (2026) 2630011",
+   "locator": "pdgid M018MCT, CHARGED ONLY, PRODUCED IN tau LEPTON DECAYS, OUR AVERAGE",
+   "quote": "\"pdgid\": \"M018MCT\", \"description\": \"CHARGED ONLY, PRODUCED IN tau LEPTON DECAYS\", \"pdg_values\": [ { \"value\": 895.47, \"error_positive\": 0.766550715869472, \"error_negative\": 0.766550715869472, \"value_text\": \"895.5+-0.8\", \"unit\": \"MeV\", \"type\": \"OUR AVERAGE\"",
+   "file": "sources/pdg/M018.json",
+   "sha256": "89ba5e1814ff7f1ad1f3b2a42e5dfc0a15d13a0984b143e18f6477d7b391c3b8"
+  },
+  {
+   "id": "pdg-M018M2",
+   "source": "ParticleDataGroup:2026mpi, PDG API edition 2026 (https://pdgapi.lbl.gov/summaries/M018, data release 2026-05-30, CC BY 4.0), Int. J. Mod. Phys. A 41 (2026) 2630011",
+   "locator": "pdgid M018M2, NEUTRAL ONLY, OUR AVERAGE",
+   "quote": "\"pdgid\": \"M018M2\", \"description\": \"NEUTRAL ONLY\", \"pdg_values\": [ { \"value\": 895.5564491633554, \"error_positive\": 0.2035793881115591, \"error_negative\": 0.2050633570239769, \"value_text\": \"895.56+-0.20\", \"unit\": \"MeV\", \"scale_factor\": 1.665971, \"type\": \"OUR AVERAGE\"",
+   "file": "sources/pdg/M018.json",
+   "sha256": "89ba5e1814ff7f1ad1f3b2a42e5dfc0a15d13a0984b143e18f6477d7b391c3b8"
+  },
+  {
+   "id": "pdg-M009M5",
+   "source": "ParticleDataGroup:2026mpi, PDG API edition 2026 (https://pdgapi.lbl.gov/summaries/M009, data release 2026-05-30, CC BY 4.0), Int. J. Mod. Phys. A 41 (2026) 2630011",
+   "locator": "pdgid M009M5, CHARGED ONLY, tau DECAYS and e+ e-, OUR AVERAGE",
+   "quote": "\"pdgid\": \"M009M5\", \"description\": \"CHARGED ONLY, tau DECAYS and e+ e-\", \"pdg_values\": [ { \"value\": 775.1078715868065, \"error_positive\": 0.3407387799856298, \"error_negative\": 0.3407387799856298, \"value_text\": \"775.11+-0.34\", \"unit\": \"MeV\", \"type\": \"OUR AVERAGE\"",
+   "file": "sources/pdg/M009.json",
+   "sha256": "272bdee139478ed8d01e8dc607ada414c6a2893ddb33473291ac926b7b32bec7"
+  }
+ ]
+}

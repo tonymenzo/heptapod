@@ -1,0 +1,228 @@
+{
+ "format": "heptapod-hadronic/2",
+ "id": "bd-ff",
+ "version": "1.0.0",
+ "kind": "meson_meson_ff",
+ "process": "B -> D (b -> c vector current)",
+ "variable": {
+  "name": "q2",
+  "unit": "GeV^2",
+  "min": 0.0,
+  "max": 11.642221684899999,
+  "outside": "refuse",
+  "domain_rationale": "the physical region of B -> D with the fit's own masses, 0 <= q^2 <= (m_P - m_P')^2"
+ },
+ "definition": {
+  "tex": "\\langle P'(k)|\\bar q'\\gamma^\\mu q|P(p)\\rangle = f_+(q^2)\\left[(p+k)^\\mu - \\frac{m_P^2-m_{P'}^2}{q^2}q^\\mu\\right] + f_0(q^2)\\frac{m_P^2-m_{P'}^2}{q^2}q^\\mu,\\ q = p-k",
+  "conventions": "FLAG normalisation; for B0 -> D- l+ nu. f_+(0) = f_0(0).",
+  "cite": "definition"
+ },
+ "components": {
+  "f_plus": {
+   "parametrisation": {
+    "form": "bcl",
+    "t_cut": 51.073176902499995,
+    "t0": 6.1970791302667285
+   },
+   "parameters": {
+    "a_0": {
+     "value": 0.896,
+     "error": 0.01,
+     "cite": "coeff-plus-0"
+    },
+    "a_1": {
+     "value": -7.94,
+     "error": 0.2,
+     "cite": "coeff-plus-1"
+    },
+    "a_2": {
+     "value": 51.4,
+     "error": 3.2,
+     "cite": "coeff-plus-2"
+    }
+   }
+  },
+  "f_zero": {
+   "parametrisation": {
+    "form": "z_expansion",
+    "t_cut": 51.073176902499995,
+    "t0": 6.1970791302667285
+   },
+   "parameters": {
+    "a_0": {
+     "value": 0.7821,
+     "error": 0.0081,
+     "cite": "coeff-zero-0"
+    },
+    "a_1": {
+     "value": -3.28,
+     "error": 0.2,
+     "cite": "coeff-zero-1"
+    },
+    "a_2": {
+     "derived": {
+      "equal_at": {
+       "component": "f_plus",
+       "x": 0.0
+      }
+     },
+     "cite": [
+      "setup-0",
+      "setup-1",
+      "setup-2"
+     ]
+    }
+   }
+  }
+ },
+ "correlations": {
+  "names": [
+   "f_plus.a_0",
+   "f_plus.a_1",
+   "f_plus.a_2",
+   "f_zero.a_0",
+   "f_zero.a_1"
+  ],
+  "matrix": [
+   [
+    1.0,
+    0.423,
+    -0.231,
+    0.958,
+    0.596
+   ],
+   [
+    0.423,
+    1.0,
+    0.325,
+    0.498,
+    0.919
+   ],
+   [
+    -0.231,
+    0.325,
+    1.0,
+    -0.146,
+    0.317
+   ],
+   [
+    0.958,
+    0.498,
+    -0.146,
+    1.0,
+    0.593
+   ],
+   [
+    0.596,
+    0.919,
+    0.317,
+    0.593,
+    1.0
+   ]
+  ]
+ },
+ "alternatives": [],
+ "validation": [
+  {
+   "quantity": "BR(B0 -> D- l+ nu_l)",
+   "value": 0.0212,
+   "error": 0.0006,
+   "tolerance": 0.12,
+   "cite": "check-br-b0-d-l-nu-l",
+   "test": "tools/hadrons/tests/test_weak_records.py::test_ff_validation",
+   "kind": "consistency",
+   "inputs": "the record's f_+, |V_cb| from exclusive B -> D* l nu (PDG review; a different channel), tau_B0, S_EW; tree level times S_EW. With the unitarity-fit |V_cb| = 0.04189 the prediction is about 16% above the measurement, which is the inclusive-exclusive |V_cb| tension"
+  }
+ ],
+ "citations": [
+  {
+   "id": "coeff-plus-0",
+   "source": "FlavourLatticeAveragingGroupFLAG:2024oxs, arXiv:2411.04268v3 (TeX source), Phys.Rev.D 113 (2026) 014508",
+   "locator": "Tab. 45, Sec. 8.4.1",
+   "quote": "\\begin{table}[t]\n\\begin{center}\n\\begin{tabular}{|c|c|ccccc|}\n\\multicolumn{7}{l}{$B\\to D \\; (\\Nf=2+1)$} \\\\[0.2em]\\hline\n$a_n^i$ & Central Values & \\multicolumn{5}{|c|}{Correlation Matrix}       \\\\[0.2em]\\hline\n$a_0^+$ &    0.896 (10)  & 1        & 0.423 & $-$0.231 & 0.958    & 0.596 \\\\[0.2em]\n$a_1^+$ & $-$7.94 (20)   & 0.423    & 1     & 0.325    & 0.498    & 0.919 \\\\[0.2em]\n$a_2^+$ &    51.4 (3.2)  & $-$0.231 & 0.325 & 1        & $-$0.146 & 0.317 \\\\[0.2em]\n$a_0^0$ &    0.7821 (81) & 0.958    & 0.498 & $-$0.146 & 1        & 0.593 \\\\[0.2em]\n$a_1^0$ & $-$3.28 (20)   & 0.596    & 0.919 & 0.317    & 0.593    & 1     \\\\[0.2em]\n\\hline\n\\end{tabular}\n\\end{center}\n\\caption{Coefficients and correlation matrix for the $N^+ =N^0=3$ $z$-expansion of the $B\\to D$ form factors $f_+$ and $f_0$. The chi-square per degree of freedom is $\\chi^2/{\\rm dof} = 4.6/6=0.77$. The lattice calculations that enter this fit are taken from \\SLfnalmilcBD~\\cite{Lattice:2015rga} and \\SLhpqcdBD~\\cite{Na:2015kha}. The form factors can be reconstructed using parameterization and inputs given in Appendix~\\ref{sec:app_B2D}. \\label{tab:FFD}}\n\\end{table}",
+   "file": "../../sources/arxiv/2411.04268/HQ/HQSubsections/BSL_B_to_heavy.tex",
+   "sha256": "d7bdeacf6c91d69308a82eb49b51fac35a892ac4cb83d9af4c9c7f4a7bb2c4bd"
+  },
+  {
+   "id": "coeff-plus-1",
+   "source": "FlavourLatticeAveragingGroupFLAG:2024oxs, arXiv:2411.04268v3 (TeX source), Phys.Rev.D 113 (2026) 014508",
+   "locator": "Tab. 45, Sec. 8.4.1",
+   "quote": "\\begin{table}[t]\n\\begin{center}\n\\begin{tabular}{|c|c|ccccc|}\n\\multicolumn{7}{l}{$B\\to D \\; (\\Nf=2+1)$} \\\\[0.2em]\\hline\n$a_n^i$ & Central Values & \\multicolumn{5}{|c|}{Correlation Matrix}       \\\\[0.2em]\\hline\n$a_0^+$ &    0.896 (10)  & 1        & 0.423 & $-$0.231 & 0.958    & 0.596 \\\\[0.2em]\n$a_1^+$ & $-$7.94 (20)   & 0.423    & 1     & 0.325    & 0.498    & 0.919 \\\\[0.2em]\n$a_2^+$ &    51.4 (3.2)  & $-$0.231 & 0.325 & 1        & $-$0.146 & 0.317 \\\\[0.2em]\n$a_0^0$ &    0.7821 (81) & 0.958    & 0.498 & $-$0.146 & 1        & 0.593 \\\\[0.2em]\n$a_1^0$ & $-$3.28 (20)   & 0.596    & 0.919 & 0.317    & 0.593    & 1     \\\\[0.2em]\n\\hline\n\\end{tabular}\n\\end{center}\n\\caption{Coefficients and correlation matrix for the $N^+ =N^0=3$ $z$-expansion of the $B\\to D$ form factors $f_+$ and $f_0$. The chi-square per degree of freedom is $\\chi^2/{\\rm dof} = 4.6/6=0.77$. The lattice calculations that enter this fit are taken from \\SLfnalmilcBD~\\cite{Lattice:2015rga} and \\SLhpqcdBD~\\cite{Na:2015kha}. The form factors can be reconstructed using parameterization and inputs given in Appendix~\\ref{sec:app_B2D}. \\label{tab:FFD}}\n\\end{table}",
+   "file": "../../sources/arxiv/2411.04268/HQ/HQSubsections/BSL_B_to_heavy.tex",
+   "sha256": "d7bdeacf6c91d69308a82eb49b51fac35a892ac4cb83d9af4c9c7f4a7bb2c4bd"
+  },
+  {
+   "id": "coeff-plus-2",
+   "source": "FlavourLatticeAveragingGroupFLAG:2024oxs, arXiv:2411.04268v3 (TeX source), Phys.Rev.D 113 (2026) 014508",
+   "locator": "Tab. 45, Sec. 8.4.1",
+   "quote": "\\begin{table}[t]\n\\begin{center}\n\\begin{tabular}{|c|c|ccccc|}\n\\multicolumn{7}{l}{$B\\to D \\; (\\Nf=2+1)$} \\\\[0.2em]\\hline\n$a_n^i$ & Central Values & \\multicolumn{5}{|c|}{Correlation Matrix}       \\\\[0.2em]\\hline\n$a_0^+$ &    0.896 (10)  & 1        & 0.423 & $-$0.231 & 0.958    & 0.596 \\\\[0.2em]\n$a_1^+$ & $-$7.94 (20)   & 0.423    & 1     & 0.325    & 0.498    & 0.919 \\\\[0.2em]\n$a_2^+$ &    51.4 (3.2)  & $-$0.231 & 0.325 & 1        & $-$0.146 & 0.317 \\\\[0.2em]\n$a_0^0$ &    0.7821 (81) & 0.958    & 0.498 & $-$0.146 & 1        & 0.593 \\\\[0.2em]\n$a_1^0$ & $-$3.28 (20)   & 0.596    & 0.919 & 0.317    & 0.593    & 1     \\\\[0.2em]\n\\hline\n\\end{tabular}\n\\end{center}\n\\caption{Coefficients and correlation matrix for the $N^+ =N^0=3$ $z$-expansion of the $B\\to D$ form factors $f_+$ and $f_0$. The chi-square per degree of freedom is $\\chi^2/{\\rm dof} = 4.6/6=0.77$. The lattice calculations that enter this fit are taken from \\SLfnalmilcBD~\\cite{Lattice:2015rga} and \\SLhpqcdBD~\\cite{Na:2015kha}. The form factors can be reconstructed using parameterization and inputs given in Appendix~\\ref{sec:app_B2D}. \\label{tab:FFD}}\n\\end{table}",
+   "file": "../../sources/arxiv/2411.04268/HQ/HQSubsections/BSL_B_to_heavy.tex",
+   "sha256": "d7bdeacf6c91d69308a82eb49b51fac35a892ac4cb83d9af4c9c7f4a7bb2c4bd"
+  },
+  {
+   "id": "coeff-zero-0",
+   "source": "FlavourLatticeAveragingGroupFLAG:2024oxs, arXiv:2411.04268v3 (TeX source), Phys.Rev.D 113 (2026) 014508",
+   "locator": "Tab. 45, Sec. 8.4.1",
+   "quote": "\\begin{table}[t]\n\\begin{center}\n\\begin{tabular}{|c|c|ccccc|}\n\\multicolumn{7}{l}{$B\\to D \\; (\\Nf=2+1)$} \\\\[0.2em]\\hline\n$a_n^i$ & Central Values & \\multicolumn{5}{|c|}{Correlation Matrix}       \\\\[0.2em]\\hline\n$a_0^+$ &    0.896 (10)  & 1        & 0.423 & $-$0.231 & 0.958    & 0.596 \\\\[0.2em]\n$a_1^+$ & $-$7.94 (20)   & 0.423    & 1     & 0.325    & 0.498    & 0.919 \\\\[0.2em]\n$a_2^+$ &    51.4 (3.2)  & $-$0.231 & 0.325 & 1        & $-$0.146 & 0.317 \\\\[0.2em]\n$a_0^0$ &    0.7821 (81) & 0.958    & 0.498 & $-$0.146 & 1        & 0.593 \\\\[0.2em]\n$a_1^0$ & $-$3.28 (20)   & 0.596    & 0.919 & 0.317    & 0.593    & 1     \\\\[0.2em]\n\\hline\n\\end{tabular}\n\\end{center}\n\\caption{Coefficients and correlation matrix for the $N^+ =N^0=3$ $z$-expansion of the $B\\to D$ form factors $f_+$ and $f_0$. The chi-square per degree of freedom is $\\chi^2/{\\rm dof} = 4.6/6=0.77$. The lattice calculations that enter this fit are taken from \\SLfnalmilcBD~\\cite{Lattice:2015rga} and \\SLhpqcdBD~\\cite{Na:2015kha}. The form factors can be reconstructed using parameterization and inputs given in Appendix~\\ref{sec:app_B2D}. \\label{tab:FFD}}\n\\end{table}",
+   "file": "../../sources/arxiv/2411.04268/HQ/HQSubsections/BSL_B_to_heavy.tex",
+   "sha256": "d7bdeacf6c91d69308a82eb49b51fac35a892ac4cb83d9af4c9c7f4a7bb2c4bd"
+  },
+  {
+   "id": "coeff-zero-1",
+   "source": "FlavourLatticeAveragingGroupFLAG:2024oxs, arXiv:2411.04268v3 (TeX source), Phys.Rev.D 113 (2026) 014508",
+   "locator": "Tab. 45, Sec. 8.4.1",
+   "quote": "\\begin{table}[t]\n\\begin{center}\n\\begin{tabular}{|c|c|ccccc|}\n\\multicolumn{7}{l}{$B\\to D \\; (\\Nf=2+1)$} \\\\[0.2em]\\hline\n$a_n^i$ & Central Values & \\multicolumn{5}{|c|}{Correlation Matrix}       \\\\[0.2em]\\hline\n$a_0^+$ &    0.896 (10)  & 1        & 0.423 & $-$0.231 & 0.958    & 0.596 \\\\[0.2em]\n$a_1^+$ & $-$7.94 (20)   & 0.423    & 1     & 0.325    & 0.498    & 0.919 \\\\[0.2em]\n$a_2^+$ &    51.4 (3.2)  & $-$0.231 & 0.325 & 1        & $-$0.146 & 0.317 \\\\[0.2em]\n$a_0^0$ &    0.7821 (81) & 0.958    & 0.498 & $-$0.146 & 1        & 0.593 \\\\[0.2em]\n$a_1^0$ & $-$3.28 (20)   & 0.596    & 0.919 & 0.317    & 0.593    & 1     \\\\[0.2em]\n\\hline\n\\end{tabular}\n\\end{center}\n\\caption{Coefficients and correlation matrix for the $N^+ =N^0=3$ $z$-expansion of the $B\\to D$ form factors $f_+$ and $f_0$. The chi-square per degree of freedom is $\\chi^2/{\\rm dof} = 4.6/6=0.77$. The lattice calculations that enter this fit are taken from \\SLfnalmilcBD~\\cite{Lattice:2015rga} and \\SLhpqcdBD~\\cite{Na:2015kha}. The form factors can be reconstructed using parameterization and inputs given in Appendix~\\ref{sec:app_B2D}. \\label{tab:FFD}}\n\\end{table}",
+   "file": "../../sources/arxiv/2411.04268/HQ/HQSubsections/BSL_B_to_heavy.tex",
+   "sha256": "d7bdeacf6c91d69308a82eb49b51fac35a892ac4cb83d9af4c9c7f4a7bb2c4bd"
+  },
+  {
+   "id": "correlations",
+   "source": "FlavourLatticeAveragingGroupFLAG:2024oxs, arXiv:2411.04268v3 (TeX source), Phys.Rev.D 113 (2026) 014508",
+   "locator": "Tab. 45, Sec. 8.4.1",
+   "quote": "\\begin{table}[t]\n\\begin{center}\n\\begin{tabular}{|c|c|ccccc|}\n\\multicolumn{7}{l}{$B\\to D \\; (\\Nf=2+1)$} \\\\[0.2em]\\hline\n$a_n^i$ & Central Values & \\multicolumn{5}{|c|}{Correlation Matrix}       \\\\[0.2em]\\hline\n$a_0^+$ &    0.896 (10)  & 1        & 0.423 & $-$0.231 & 0.958    & 0.596 \\\\[0.2em]\n$a_1^+$ & $-$7.94 (20)   & 0.423    & 1     & 0.325    & 0.498    & 0.919 \\\\[0.2em]\n$a_2^+$ &    51.4 (3.2)  & $-$0.231 & 0.325 & 1        & $-$0.146 & 0.317 \\\\[0.2em]\n$a_0^0$ &    0.7821 (81) & 0.958    & 0.498 & $-$0.146 & 1        & 0.593 \\\\[0.2em]\n$a_1^0$ & $-$3.28 (20)   & 0.596    & 0.919 & 0.317    & 0.593    & 1     \\\\[0.2em]\n\\hline\n\\end{tabular}\n\\end{center}\n\\caption{Coefficients and correlation matrix for the $N^+ =N^0=3$ $z$-expansion of the $B\\to D$ form factors $f_+$ and $f_0$. The chi-square per degree of freedom is $\\chi^2/{\\rm dof} = 4.6/6=0.77$. The lattice calculations that enter this fit are taken from \\SLfnalmilcBD~\\cite{Lattice:2015rga} and \\SLhpqcdBD~\\cite{Na:2015kha}. The form factors can be reconstructed using parameterization and inputs given in Appendix~\\ref{sec:app_B2D}. \\label{tab:FFD}}\n\\end{table}",
+   "file": "../../sources/arxiv/2411.04268/HQ/HQSubsections/BSL_B_to_heavy.tex",
+   "sha256": "d7bdeacf6c91d69308a82eb49b51fac35a892ac4cb83d9af4c9c7f4a7bb2c4bd"
+  },
+  {
+   "id": "definition",
+   "source": "FlavourLatticeAveragingGroupFLAG:2024oxs, arXiv:2411.04268v3 (TeX source), Phys.Rev.D 113 (2026) 014508",
+   "locator": "Eq. (134), Sec. 7.2",
+   "quote": "The vector and scalar form\nfactors $f_+(q^2)$ and $f_0(q^2)$ parameterize the hadronic matrix\nelement of the heavy-to-light quark flavour-changing vector current\n$V_\\mu = \\overline{x} \\gamma_\\mu c$,\n%\n\\begin{equation}\n\\langle P| V_\\mu | D \\rangle  = f_+(q^2) \\left( {p_D}_\\mu+ {p_P}_\\mu - \\frac{m_D^2 - m_P^2}{q^2}\\,q_\\mu \\right) + f_0(q^2) \\frac{m_D^2 - m_P^2}{q^2}\\,q_\\mu \\,,\n\\end{equation}\n%\nand satisfy the kinematic constraint $f_+(0) = f_0(0)$.  Because the contribution to the decay width from",
+   "file": "../../sources/arxiv/2411.04268/HQ/HQSubsections/DSL.tex",
+   "sha256": "7d6f325000f07bbac023c3377a4b5bb3559fb1311f17c97c9208f3d8cb77671d"
+  },
+  {
+   "id": "setup-0",
+   "source": "FlavourLatticeAveragingGroupFLAG:2024oxs, arXiv:2411.04268v3 (TeX source), Phys.Rev.D 113 (2026) 014508",
+   "locator": "Sec. 8.4.1",
+   "quote": "and \\SLfnalmilcBD. We then fit this data set to a BCL ansatz, using\n$t_+=(M_{B^0}+M_{D^\\pm})^2 \\simeq 51.12~\\GeV^2$ and\n$t_0=(M_{B^0}+M_{D^\\pm})(\\sqrt{M_{B^0}}-\\sqrt{M_{D^\\pm}})^2 \\simeq 6.19~\\GeV^2$.\nIn our fits, pole factors have been set to unity, i.e., we do not\ntake into account the effect of sub-threshold poles, which is then\nimplicitly absorbed into the series coefficients. The reason for this",
+   "file": "../../sources/arxiv/2411.04268/HQ/HQSubsections/BSL_B_to_heavy.tex",
+   "sha256": "d7bdeacf6c91d69308a82eb49b51fac35a892ac4cb83d9af4c9c7f4a7bb2c4bd"
+  },
+  {
+   "id": "setup-1",
+   "source": "FlavourLatticeAveragingGroupFLAG:2024oxs, arXiv:2411.04268v3 (TeX source), Phys.Rev.D 113 (2026) 014508",
+   "locator": "Sec. 8.4.1",
+   "quote": "With a procedure similar to what we adopted for the $B\\to \\pi$ and\n$B_s\\to K$ cases, we impose the kinematic constraint at $q^2=0$ by\nexpressing the $a^0_{N^0-1}$ coefficient in the $z$-expansion of $f_0$\nin terms of all the other coefficients. As mentioned above, \\SLfnalmilcBD \\;\nprovides synthetic data for $f_+$ and $f_0$ including correlations;\n\\SLhpqcdBD~presents the result of simultaneous $z$-fits to the two form\nfactors including all correlations, thus enabling us to generate a\ncomplete set of synthetic data for $f_+$ and $f_0$. Since both\ncalculations are based on MILC ensembles, we then reconstruct the\noff-diagonal \\SLhpqcdBD-\\SLfnalmilcBD \\; entries of the covariance matrix by\nconservatively assuming that statistical uncertainties are 100\\%\ncorrelated. The \\SLfnalmilcBD \\; (\\SLhpqcdBD) statistical error is 58\\% (31\\%)\nof the total error for every $f_+$ value, and 64\\% (49\\%) for every\n$f_0$ one. Using this information we can easily build the off-diagonal\nblock of the overall covariance matrix (e.g., the covariance between\n$[f_+(q_1^2)]_{\\rm FNAL}$ and $[f_0(q_2^2)]_{\\rm HPQCD}$ is $(\\delta\n[f_+(q_1^2)]_{\\rm FNAL} \\times 0.58)\\; (\\delta [f_0(q_2^2)]_{\\rm\n  HPQCD} \\times 0.49)$, where $\\delta f$ is the total error). \n\nFor our central value, we choose an $N^+ =N^0=3$ BCL fit, shown in Tab.~\\ref{tab:FFD}. The coefficient $a_3^+$ can be obtained from the values for $a_0^+$--$a_2^+$ using Eq.~(\\ref{eq:red_coeff}).  We find $\\chi^2/{\\rm dof} = 4.6/6 = 0.77$. The fit, which is dominated by the \\SLfnalmilcBD~calculation, is illustrated in Fig.~\\ref{fig:LQCDzfitBD}.",
+   "file": "../../sources/arxiv/2411.04268/HQ/HQSubsections/BSL_B_to_heavy.tex",
+   "sha256": "d7bdeacf6c91d69308a82eb49b51fac35a892ac4cb83d9af4c9c7f4a7bb2c4bd"
+  },
+  {
+   "id": "setup-2",
+   "source": "FlavourLatticeAveragingGroupFLAG:2024oxs, arXiv:2411.04268v3 (TeX source), Phys.Rev.D 113 (2026) 014508",
+   "locator": "App. B.3.5, Eqs. (544)-(545)",
+   "quote": "\\subsubsection{$B\\to D$ form factors}\n\\label{sec:app_B2D}\n%\nBCL parameterization:\n%\n\\begin{align}\nf_+(q^2) &= \\sum_{n=0}^{N^+-1} a_n^{+}\\left[z^n-(-1)^{n-N^+}\\,\\frac{n}{N^+}\\,z^N\\right] \\; , \\\\\nf_0(q^2) &= \\sum_{n=0}^{N^0-1} a_n^{0} z^n \\; . \n\\end{align}\n%\nThe kinematical constraint $f_+(0)=f_0(0)$ is implemented expressing $a^0_{N^0-1}$ in terms of the other coefficients. We use $t_+=(m_B+m_D)^2$ and $t_0 = (m_B+m_D)(\\sqrt{m_B}-\\sqrt{m_D})$. The numerical inputs are: $m_B = 5.27931$ GeV and $m_D = (1.86483 + 1.86965)/2$ GeV.",
+   "file": "../../sources/arxiv/2411.04268/Glossary/app_zParameterization.tex",
+   "sha256": "1308c274a55b52ad881c90849b61d1e6e7e7709b3522a9cbde19f4614c3fc155"
+  },
+  {
+   "id": "check-br-b0-d-l-nu-l",
+   "source": "ParticleDataGroup:2026mpi, PDG API edition 2026 (https://pdgapi.lbl.gov/summaries/S042, data release 2026-05-30, CC BY 4.0), Int. J. Mod. Phys. A 41 (2026) 2630011",
+   "locator": "PDG 2026 summary, pdgid S042.37",
+   "quote": "\"pdgid\": \"S042.37\", \"description\": \"B0 --> D- lepton+ nu_lepton\", \"mode_number\": 5, \"section\": \"Semileptonic and leptonic modes\", \"pdg_values\": [ { \"value\": 0.0212, \"error_positive\": 6.0E-4, \"error_negative\": 6.0E-4, \"value_text\": \"(2.12+-0.06)E-2\", \"type\": \"OUR AVERAGE\"",
+   "file": "../../sources/pdg/S042.json",
+   "sha256": "00d4f57237a16ca1d66a063c285556b383cc734dd72b6d580ef9839304e912b0"
+  }
+ ],
+ "notes": "FLAG 2024 fit (Nf = 2+1) to FNAL/MILC 15C and HPQCD 15, N+ = N0 = 3, with the pole factors set to 1. App. B.3.5 prints t_0 without the square of the main text's (M_B0 + M_D)(sqrt(M_B0) - sqrt(M_D))^2 ~ 6.19 GeV^2; the record uses the squared form with the appendix masses. Kinematic inputs (FLAG App. B.3): m = 5.27931 and 1.86724 GeV, t_+ = 51.0732 GeV^2, t_- = 11.6422 GeV^2, t_0 = 6.19708 GeV^2, no f_+ pole, no f_0 pole."
+}

@@ -1,0 +1,44 @@
+{
+ "format": "heptapod-hadronic/2",
+ "id": "ckm-vcb",
+ "version": "1.0.0",
+ "kind": "sm_input",
+ "process": "|V_cb|",
+ "unit": "",
+ "parametrisation": {
+  "form": "constant"
+ },
+ "parameters": {
+  "value": {
+   "value": 0.04189,
+   "error": 0.00081,
+   "cite": "value"
+  }
+ },
+ "alternatives": [
+  {
+   "id": "ckm-vcb-inclusive@1.0.0",
+   "why": "inclusive B -> X_c l nu"
+  },
+  {
+   "id": "ckm-vcb-exclusive@1.0.0",
+   "why": "exclusive B -> D* l nu"
+  },
+  {
+   "id": "ckm-vcb-average@1.0.0",
+   "why": "the review's average of both, Eq. (12.11)"
+  }
+ ],
+ "validation": [],
+ "citations": [
+  {
+   "id": "value",
+   "source": "ParticleDataGroup:2026mpi, Review of Particle Physics 2026, Sec. 12, CKM Quark-Mixing Matrix (https://pdg.lbl.gov/2026/reviews/rpp2026-rev-ckm-matrix.pdf, CC BY 4.0), Int. J. Mod. Phys. A 41 (2026) 2630011; quoted from the text extracted by pdftotext 25.12.0 -layout",
+   "locator": "Eq. (12.27)",
+   "quote": "0.22503 ± 0.00068 0.97345 ± 0.00016 0.04189+0.00081 −0.00069  , (12.27)",
+   "file": "../../sources/pdg/rpp2026-rev-ckm-matrix.txt",
+   "sha256": "397ebb54833ac48200b1c75bf0cab744e28fbeafa0ca209c3e6909c9b443efae"
+  }
+ ],
+ "notes": "PDG 2026 CKM unitarity fit, Eq. (12.27); the default for every |V_ij|. The fit quotes an asymmetric error (+0.00081, -0.00069); the record carries the larger, 0.00081, as a symmetric one-sigma error."
+}

@@ -1,0 +1,559 @@
+{
+  "status_code": 200,
+  "status_message": "OK",
+  "request_timestamp": "2026-11-11 11:35:03 PST",
+  "request_url": "https://pdgapi.lbl.gov/summaries/M004",
+  "edition": "2026",
+  "about": "For further information see https://pdg.lbl.gov/api",
+  "pdgid": "M004",
+  "description": "phi(1020)",
+  "summaries": {
+    "properties": [
+      {
+        "pdgid": "M004M",
+        "description": "phi(1020) MASS",
+        "pdg_values": [
+          {
+            "value": 1019.459752114901,
+            "error_positive": 0.0155652966373344,
+            "error_negative": 0.0155652966373344,
+            "value_text": "1019.460+-0.016",
+            "unit": "MeV",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M004W",
+        "description": "phi(1020) WIDTH",
+        "pdg_values": [
+          {
+            "value": 4.248937147226261,
+            "error_positive": 0.01311655783805327,
+            "error_negative": 0.01311655783805327,
+            "value_text": "4.249+-0.013",
+            "unit": "MeV",
+            "scale_factor": 1.139851,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M004D1",
+        "description": "pi+ pi- pi0 / rho pi AMPLITUDE RATIO a_1 IN DECAY OF phi --> pi+ pi- pi0",
+        "pdg_values": [
+          {
+            "value": 0.09072502099076406,
+            "error_positive": 0.01210999476184123,
+            "error_negative": 0.01210999476184123,
+            "value_text": "0.091+-0.012",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M004A00",
+        "description": "PARAMETER beta IN phi --> pi0 e+ e- DECAY",
+        "pdg_values": [
+          {
+            "value": 2.02,
+            "error_positive": 0.11,
+            "error_negative": 0.11,
+            "value_text": "2.02+-0.11",
+            "unit": "GeV**-2",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M004BFP",
+        "description": "PARAMETER beta IN phi --> eta e+ e- DECAY",
+        "pdg_values": [
+          {
+            "value": 1.293387838263834,
+            "error_positive": 0.1341620197029303,
+            "error_negative": 0.1277396012367054,
+            "value_text": "1.29+-0.13",
+            "unit": "GeV**-2",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      }
+    ],
+    "branching_fractions": [
+      {
+        "pdgid": "M004.1",
+        "description": "phi(1020) --> K+ K-",
+        "mode_number": 1,
+        "pdg_values": [
+          {
+            "value": 0.5011384412120011,
+            "error_positive": 0.005534627811828749,
+            "error_negative": 0.005534627811828749,
+            "value_text": "(50.1+-0.6)E-2",
+            "scale_factor": 1.568537,
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "M004.2",
+        "description": "phi(1020) --> K0L K0S",
+        "mode_number": 2,
+        "pdg_values": [
+          {
+            "value": 0.3362776408401737,
+            "error_positive": 0.004017070842175578,
+            "error_negative": 0.004017070842175578,
+            "value_text": "(33.6+-0.4)E-2",
+            "scale_factor": 1.345812,
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "M004.24",
+        "description": "phi(1020) --> rho pi + pi+ pi- pi0",
+        "mode_number": 3,
+        "pdg_values": [
+          {
+            "value": 0.1468891729800047,
+            "error_positive": 0.003953342289306975,
+            "error_negative": 0.003953342289306975,
+            "value_text": "(14.7+-0.4)E-2",
+            "scale_factor": 1.467166,
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "M004.3",
+        "description": "phi(1020) --> pi+ pi- pi0",
+        "mode_number": 4,
+        "pdg_values": "no summary value"
+      },
+      {
+        "pdgid": "M004.4",
+        "description": "phi(1020) --> eta gamma",
+        "mode_number": 5,
+        "pdg_values": [
+          {
+            "value": 0.01306430697838521,
+            "error_positive": 2.422389213570191E-4,
+            "error_negative": 2.422389213570191E-4,
+            "value_text": "(1.306+-0.024)E-2",
+            "scale_factor": 1.1896,
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "M004.7",
+        "description": "phi(1020) --> pi0 gamma",
+        "mode_number": 6,
+        "pdg_values": [
+          {
+            "value": 0.001328216171418615,
+            "error_positive": 5.497927521034964E-5,
+            "error_negative": 5.497927521034964E-5,
+            "value_text": "(1.33+-0.05)E-3",
+            "scale_factor": 1.019579,
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "M004.256",
+        "description": "phi(1020) --> lepton+ lepton-",
+        "mode_number": 7
+      },
+      {
+        "pdgid": "M004.5",
+        "description": "phi(1020) --> e+ e-",
+        "mode_number": 8,
+        "pdg_values": [
+          {
+            "value": 2.963107568832848E-4,
+            "error_positive": 3.417741120038359E-6,
+            "error_negative": 3.417741120038359E-6,
+            "value_text": "(2.963+-0.034)E-4",
+            "scale_factor": 1.403462,
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "M004.6",
+        "description": "phi(1020) --> mu+ mu-",
+        "mode_number": 9,
+        "pdg_values": [
+          {
+            "value": 2.862580526793565E-4,
+            "error_positive": 2.187992828716061E-5,
+            "error_negative": 2.187992828716061E-5,
+            "value_text": "(2.86+-0.22)E-4",
+            "scale_factor": 1.193136,
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "M004.17",
+        "description": "phi(1020) --> eta e+ e-",
+        "mode_number": 10,
+        "pdg_values": [
+          {
+            "value": 1.084247044701395E-4,
+            "error_positive": 3.619949510663244E-6,
+            "error_negative": 3.619949510663244E-6,
+            "value_text": "(1.08+-0.04)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M004.8",
+        "description": "phi(1020) --> pi+ pi-",
+        "mode_number": 11,
+        "pdg_values": [
+          {
+            "value": 9.503207844752859E-5,
+            "error_positive": 1.877625389022255E-5,
+            "error_negative": 1.851859966068151E-5,
+            "value_text": "(9.5+-1.9)E-5",
+            "scale_factor": 1.958825,
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "M004.25",
+        "description": "phi(1020) --> omega pi0",
+        "mode_number": 12,
+        "pdg_values": [
+          {
+            "value": 4.73164303737955E-5,
+            "error_positive": 5.275725251755673E-6,
+            "error_negative": 5.157318667966041E-6,
+            "value_text": "(4.7+-0.5)E-5",
+            "scale_factor": 1.001814,
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "M004.10",
+        "description": "phi(1020) --> omega gamma",
+        "mode_number": 13,
+        "pdg_values": [
+          {
+            "value": 0.05,
+            "value_text": "<5 E-2",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 84.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M004.12",
+        "description": "phi(1020) --> rho gamma",
+        "mode_number": 14,
+        "pdg_values": [
+          {
+            "value": 1.2E-5,
+            "value_text": "<1.2 E-5",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M004.9",
+        "description": "phi(1020) --> pi+ pi- gamma",
+        "mode_number": 15,
+        "pdg_values": [
+          {
+            "value": 4.1E-5,
+            "error_positive": 1.264911064067352E-5,
+            "error_negative": 1.264911064067352E-5,
+            "value_text": "(4.1+-1.3)E-5",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M004.20",
+        "description": "phi(1020) --> f_0(980) gamma",
+        "mode_number": 16,
+        "pdg_values": [
+          {
+            "value": 3.223719414075825E-4,
+            "error_positive": 1.831762713466319E-5,
+            "error_negative": 2.018679695084031E-5,
+            "value_text": "(3.22+-0.19)E-4",
+            "scale_factor": 1.061834,
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "M004.19",
+        "description": "phi(1020) --> pi0 pi0 gamma",
+        "mode_number": 17,
+        "pdg_values": [
+          {
+            "value": 1.126050945576679E-4,
+            "error_positive": 5.563259406336652E-6,
+            "error_negative": 5.945442826305521E-6,
+            "value_text": "(1.13+-0.06)E-4",
+            "scale_factor": 1.010828,
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "M004.15",
+        "description": "phi(1020) --> pi+ pi- pi+ pi-",
+        "mode_number": 18,
+        "pdg_values": [
+          {
+            "value": 3.949370726806795E-6,
+            "error_positive": 2.783548483843076E-6,
+            "error_negative": 2.22652652797908E-6,
+            "value_text": "(3.9+2.8-2.2)E-6",
+            "scale_factor": 1.000146,
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "M004.14",
+        "description": "phi(1020) --> pi+ pi+ pi- pi- pi0",
+        "mode_number": 19,
+        "pdg_values": [
+          {
+            "value": 4.599999999999999E-6,
+            "value_text": "<4.6 E-6",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M004.21",
+        "description": "phi(1020) --> pi0 e+ e-",
+        "mode_number": 20,
+        "pdg_values": [
+          {
+            "value": 1.328122724642802E-5,
+            "error_positive": 6.861306326982786E-7,
+            "error_negative": 1.040225239337725E-6,
+            "value_text": "(1.33+0.07-0.10)E-5",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M004.22",
+        "description": "phi(1020) --> pi0 eta gamma",
+        "mode_number": 21,
+        "pdg_values": [
+          {
+            "value": 7.266613333622268E-5,
+            "error_positive": 2.994916110377405E-6,
+            "error_negative": 2.994916110377405E-6,
+            "value_text": "(7.27+-0.30)E-5",
+            "scale_factor": 1.491534,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M004.23",
+        "description": "phi(1020) --> a_0(980) gamma",
+        "mode_number": 22,
+        "pdg_values": [
+          {
+            "value": 7.603398613156041E-5,
+            "error_positive": 6.472746002920356E-6,
+            "error_negative": 6.472746002920356E-6,
+            "value_text": "(7.6+-0.6)E-5",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "M004.257",
+        "description": "phi(1020) --> K0 Kbar0 gamma",
+        "mode_number": 23,
+        "pdg_values": [
+          {
+            "value": 1.9E-8,
+            "value_text": "<1.9 E-8",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M004.194",
+        "description": "phi(1020) --> eta^'(958) gamma",
+        "mode_number": 24,
+        "pdg_values": [
+          {
+            "value": 6.234410680908383E-5,
+            "error_positive": 2.055266558372563E-6,
+            "error_negative": 2.055266558372563E-6,
+            "value_text": "(6.23+-0.21)E-5",
+            "scale_factor": 1.025017,
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "M004.195",
+        "description": "phi(1020) --> eta pi0 pi0 gamma",
+        "mode_number": 25,
+        "pdg_values": [
+          {
+            "value": 2.0E-5,
+            "value_text": "<2 E-5",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M004.196",
+        "description": "phi(1020) --> mu+ mu- gamma",
+        "mode_number": 26,
+        "pdg_values": [
+          {
+            "value": 1.43E-5,
+            "error_positive": 4.712748667179271E-6,
+            "error_negative": 4.712748667179271E-6,
+            "value_text": "(1.4+-0.5)E-5",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M004.250",
+        "description": "phi(1020) --> rho gamma gamma",
+        "mode_number": 27,
+        "pdg_values": [
+          {
+            "value": 1.2E-4,
+            "value_text": "<1.2 E-4",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M004.255",
+        "description": "phi(1020) --> eta pi+ pi-",
+        "mode_number": 28,
+        "pdg_values": [
+          {
+            "value": 1.8E-5,
+            "value_text": "<1.8 E-5",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M004.26",
+        "description": "phi(1020) --> eta mu+ mu-",
+        "mode_number": 29,
+        "pdg_values": [
+          {
+            "value": 9.4E-6,
+            "value_text": "<9.4 E-6",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M004.259",
+        "description": "phi(1020) --> eta U --> eta e+ e-",
+        "mode_number": 30,
+        "pdg_values": [
+          {
+            "value": 1.0E-6,
+            "value_text": "<1 E-6",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M004.260",
+        "description": "phi(1020) --> invisible",
+        "mode_number": 31,
+        "pdg_values": [
+          {
+            "value": 1.7E-4,
+            "value_text": "<1.7 E-4",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M004.258",
+        "description": "phi(1020) --> e+- mu-+",
+        "mode_number": 32,
+        "section": "Lepton Family number (LF) violating modes",
+        "pdg_values": [
+          {
+            "value": 2.0E-6,
+            "value_text": "<2 E-6",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M004.261",
+        "description": "phi(1020) --> pi+ pi+ e- e-",
+        "mode_number": 33,
+        "section": "Lepton Family number (LF) violating modes",
+        "pdg_values": [
+          {
+            "value": 1.3E-5,
+            "value_text": "<1.3 E-5",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      }
+    ]
+  }
+}

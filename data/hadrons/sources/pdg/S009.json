@@ -1,0 +1,300 @@
+{
+  "status_code": 200,
+  "status_message": "OK",
+  "request_timestamp": "2026-11-11 11:34:50 PST",
+  "request_url": "https://pdgapi.lbl.gov/summaries/S009",
+  "edition": "2026",
+  "about": "For further information see https://pdg.lbl.gov/api",
+  "pdgid": "S009",
+  "description": "pi0",
+  "summaries": {
+    "properties": [
+      {
+        "pdgid": "S009M",
+        "description": "pi0 MASS",
+        "pdg_values": [
+          {
+            "value": 134.9768277676847,
+            "error_positive": 4.856792822842335E-4,
+            "error_negative": 4.856792822842335E-4,
+            "value_text": "134.9768+-0.0005",
+            "unit": "MeV",
+            "scale_factor": 1.051262,
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S009D",
+        "description": "mass(pi+-)-mass(pi0)",
+        "pdg_values": [
+          {
+            "value": 4.593563215996653,
+            "error_positive": 4.502863075869063E-4,
+            "error_negative": 4.502863075869063E-4,
+            "value_text": "4.5936+-0.0005",
+            "unit": "MeV",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S009T",
+        "description": "pi0 MEAN LIFE",
+        "pdg_values": [
+          {
+            "value": 8.425512205250367E-17,
+            "error_positive": 1.344748885230856E-18,
+            "error_negative": 1.344748885230856E-18,
+            "value_text": "(8.43+-0.13)E-17",
+            "unit": "s",
+            "scale_factor": 1.245535,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S009A",
+        "description": "LINEAR COEFFICIENT OF pi0 ELECTROMAGNETIC FORM FACTOR",
+        "pdg_values": [
+          {
+            "value": 0.0332316869622127,
+            "error_positive": 0.002928617002719416,
+            "error_negative": 0.002928617002719416,
+            "value_text": "0.0332+-0.0029",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      }
+    ],
+    "branching_fractions": [
+      {
+        "pdgid": "S009.1",
+        "description": "pi0 --> 2gamma",
+        "mode_number": 1,
+        "pdg_values": [
+          {
+            "value": 0.9882312200541876,
+            "error_positive": 3.44994511056095E-4,
+            "error_negative": 3.44994511056095E-4,
+            "value_text": "(98.823+-0.034)E-2",
+            "scale_factor": 1.466206,
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S009.2",
+        "description": "pi0 --> e+ e- gamma",
+        "mode_number": 2,
+        "pdg_values": [
+          {
+            "value": 0.01173537929795153,
+            "error_positive": 3.450026103035864E-4,
+            "error_negative": 3.450026103035864E-4,
+            "value_text": "(1.174+-0.035)E-2",
+            "scale_factor": 1.466224,
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S009.20",
+        "description": "pi0 --> gamma positronium",
+        "mode_number": 3,
+        "pdg_values": [
+          {
+            "value": 1.818345444899705E-9,
+            "error_positive": 2.865877568441973E-10,
+            "error_negative": 2.865877568441973E-10,
+            "value_text": "(1.82+-0.29)E-9",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S009.3",
+        "description": "pi0 --> e+ e+ e- e-",
+        "mode_number": 4,
+        "pdg_values": [
+          {
+            "value": 3.340064786079736E-5,
+            "error_positive": 1.586248116900921E-6,
+            "error_negative": 1.586248116900921E-6,
+            "value_text": "(3.34+-0.16)E-5",
+            "scale_factor": 1.00001,
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S009.6",
+        "description": "pi0 --> e+ e-",
+        "mode_number": 5,
+        "pdg_values": [
+          {
+            "value": 6.463822920794632E-8,
+            "error_positive": 3.277438537142871E-9,
+            "error_negative": 3.276007346228839E-9,
+            "value_text": "(6.46+-0.33)E-8",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S009.5",
+        "description": "pi0 --> 4gamma",
+        "mode_number": 6,
+        "pdg_values": [
+          {
+            "value": 2.0E-8,
+            "value_text": "<2 E-8",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S009.23",
+        "description": "pi0 --> invisible",
+        "mode_number": 7,
+        "pdg_values": [
+          {
+            "value": 4.400000000000001E-9,
+            "value_text": "<4.4 E-9",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S009.11",
+        "description": "pi0 --> nu_e nubar_e",
+        "mode_number": 8,
+        "pdg_values": [
+          {
+            "value": 1.7E-6,
+            "value_text": "<1.7 E-6",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S009.12",
+        "description": "pi0 --> nu_mu nubar_mu",
+        "mode_number": 9,
+        "pdg_values": [
+          {
+            "value": 1.6E-6,
+            "value_text": "<1.6 E-6",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S009.13",
+        "description": "pi0 --> nu_tau nubar_tau",
+        "mode_number": 10,
+        "pdg_values": [
+          {
+            "value": 2.1E-6,
+            "value_text": "<2.1 E-6",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S009.15",
+        "description": "pi0 --> gamma nu nubar",
+        "mode_number": 11,
+        "pdg_values": [
+          {
+            "value": 1.9E-7,
+            "value_text": "<1.9 E-7",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S009.4",
+        "description": "pi0 --> 3gamma",
+        "mode_number": 12,
+        "section": "Charge conjugation (C) or Lepton Family number (LF) violating modes",
+        "pdg_values": [
+          {
+            "value": 3.1E-8,
+            "value_text": "<3.1 E-8",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S009.14",
+        "description": "pi0 --> mu+ e-",
+        "mode_number": 13,
+        "section": "Charge conjugation (C) or Lepton Family number (LF) violating modes",
+        "pdg_values": [
+          {
+            "value": 3.8E-10,
+            "value_text": "<3.8 E-10",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S009.22",
+        "description": "pi0 --> mu- e+",
+        "mode_number": 14,
+        "section": "Charge conjugation (C) or Lepton Family number (LF) violating modes",
+        "pdg_values": [
+          {
+            "value": 3.2E-10,
+            "value_text": "<3.2 E-10",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S009.8",
+        "description": "pi0 --> mu+ e- + mu- e+",
+        "mode_number": 15,
+        "section": "Charge conjugation (C) or Lepton Family number (LF) violating modes",
+        "pdg_values": [
+          {
+            "value": 3.6E-10,
+            "value_text": "<3.6 E-10",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      }
+    ]
+  }
+}

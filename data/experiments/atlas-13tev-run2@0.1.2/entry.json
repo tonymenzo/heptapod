@@ -1,0 +1,1981 @@
+{
+ "format": "heptapod-experiment/1",
+ "id": "atlas-13tev-run2",
+ "version": "0.1.2",
+ "class": "collider_pp",
+ "description": "ATLAS, pp collisions at 13 TeV, Run 2 (2015-2018). A crude description for any final state with electrons, muons, photons, jets, b-jets, hadronic taus and missing $p_T$ (prompt), displaced vertices with jets and displaced lepton pairs in the inner detector, and pairs of displaced hadronic decays in the muon-spectrometer barrel.",
+ "overview": {
+  "name": "ATLAS",
+  "facility": "Large Hadron Collider, CERN",
+  "collaboration": "ATLAS",
+  "summary": "A general-purpose detector at the LHC: an inner tracker in a thin 2 T solenoid, liquid-argon electromagnetic and steel-scintillator hadronic calorimeters with forward calorimetry, and an air-core toroidal muon spectrometer that leaves a large instrumented volume out to more than 10 m.",
+  "setup": [
+   {
+    "component": "Magnet",
+    "description": "thin superconducting solenoid, 2 T axial field; three air-core toroids with eight coils each, 2.0-6.0 Tm",
+    "cite": [
+     "solenoid",
+     "ms",
+     "toroid"
+    ]
+   },
+   {
+    "component": "Inner detector",
+    "description": "silicon pixel, silicon microstrip and transition radiation trackers",
+    "coverage": {
+     "abs_eta_max": 2.5
+    },
+    "cite": [
+     "id-acc",
+     "id-layers"
+    ]
+   },
+   {
+    "component": "Electromagnetic calorimeter",
+    "description": "lead/liquid-argon sampling calorimeters with high granularity",
+    "cite": "ecal"
+   },
+   {
+    "component": "Hadron calorimeter",
+    "description": "steel and scintillator tiles in the barrel ($|\\eta| < 1.7$), from 2.25 m to 4.25 m in radius; liquid argon in the endcaps",
+    "cite": [
+     "hcal",
+     "hcal-r"
+    ]
+   },
+   {
+    "component": "Forward calorimeters",
+    "description": "liquid-argon calorimetry for electromagnetic and hadronic energy up to $|\\eta| = 4.9$",
+    "cite": "forward"
+   },
+   {
+    "component": "Muon spectrometer",
+    "description": "precision tracking chambers and trigger chambers (resistive-plate in the barrel, from 7-8 m in radius; thin-gap in the endcaps, $|\\eta| < 2.4$) in the toroidal field",
+    "coverage": {
+     "abs_eta_max": 2.7
+    },
+    "cite": [
+     "ms",
+     "ms-trig-cov",
+     "rpc-r"
+    ]
+   }
+  ],
+  "runs": [
+   {
+    "period": "Run 2",
+    "years": "2015-2018",
+    "beam": "pp",
+    "sqrt_s_gev": 13000,
+    "luminosity_fb": 139,
+    "cite": [
+     "lumi",
+     "years"
+    ]
+   }
+  ],
+  "links": [
+   {
+    "label": "Detector paper (JINST 3 S08003)",
+    "url": "https://doi.org/10.1088/1748-0221/3/08/S08003"
+   }
+  ]
+ },
+ "exposure": {
+  "sqrt_s_gev": 13000,
+  "luminosity_fb": 139,
+  "cite": "lumi",
+  "comment": "The 139 fb$^{-1}$ used by the Run 2 searches cited here (2015-2018)."
+ },
+ "objects": {
+  "mu": {
+   "pt_min": 5,
+   "abs_eta_max": 2.7,
+   "efficiency": {
+    "axes": [
+     "pt"
+    ],
+    "edges": [
+     [
+      5,
+      10,
+      1000000000.0
+     ]
+    ],
+    "values": [
+     0.98,
+     0.995
+    ]
+   },
+   "resolution": {
+    "axes": [
+     "pt",
+     "abs_eta"
+    ],
+    "edges": [
+     [
+      0,
+      100,
+      300,
+      700,
+      1000000000.0
+     ],
+     [
+      0,
+      1.05,
+      2.7
+     ]
+    ],
+    "values": [
+     [
+      0.02,
+      0.03
+     ],
+     [
+      0.034,
+      0.048
+     ],
+     [
+      0.072,
+      0.098
+     ],
+     [
+      0.14,
+      0.19
+     ]
+    ]
+   },
+   "cite": [
+    "mu-acc",
+    "mu-eff",
+    "mu-eff-medium",
+    "mu-res",
+    "mu-res-tev"
+   ],
+   "rationale": "Efficiency: the loose identification, at least 98% at 5 GeV and 99.5% at higher $p_T$; isolation is not included. Resolution: the quoted 2% (3%) at 45 GeV and 14% (19%) at 1 TeV in $|\\eta| < 1.05$ ($> 1.05$), with the bins between taken from a constant term added in quadrature to a term linear in $p_T$ that reproduces both (evaluated at 200 and 500 GeV). Bins above 700 GeV use the 1 TeV value."
+  },
+  "e": {
+   "pt_min": 7,
+   "abs_eta_max": 2.47,
+   "efficiency": {
+    "axes": [
+     "pt",
+     "abs_eta"
+    ],
+    "edges": [
+     [
+      7,
+      30,
+      1000000000.0
+     ],
+     [
+      0,
+      1.37,
+      1.52,
+      2.47
+     ]
+    ],
+    "values": [
+     [
+      0.87,
+      0.0,
+      0.87
+     ],
+     [
+      0.9,
+      0.0,
+      0.9
+     ]
+    ]
+   },
+   "resolution": {
+    "axes": [
+     "pt",
+     "abs_eta"
+    ],
+    "edges": [
+     [
+      0,
+      20,
+      50,
+      100,
+      300,
+      1000000000.0
+     ],
+     [
+      0,
+      1.37,
+      2.5
+     ]
+    ],
+    "values": [
+     [
+      0.033,
+      0.05
+     ],
+     [
+      0.021,
+      0.031
+     ],
+     [
+      0.016,
+      0.023
+     ],
+     [
+      0.012,
+      0.018
+     ],
+     [
+      0.011,
+      0.016
+     ]
+    ]
+   },
+   "cite": [
+    "e-acc",
+    "e-eff",
+    "e-crack",
+    "eg-sampling",
+    "eg-constant"
+   ],
+   "rationale": "Efficiency: the quoted reconstruction and loose identification, at least 90% above 30 GeV and 85-90% below (0.87 taken); the barrel-endcap transition $1.37 < |\\eta| < 1.52$ is excluded, as the searches do. Resolution: the quoted sampling term (10% (15%) over $\\sqrt{E}$ in the barrel (endcap)) in quadrature with the quoted constant term (1% in the barrel, 1.5% within the quoted 1-2% in the endcap), with $E$ taken as $p_T$ at 10, 30, 70, 200 and 500 GeV for the five $p_T$ bins. The sampling term is quoted for unconverted photons; electrons are worse at low energy, so the low-$p_T$ bins are optimistic.",
+   "working_point": "loose",
+   "working_points": {
+    "medium": {
+     "efficiency": {
+      "axes": [
+       "pt",
+       "abs_eta"
+      ],
+      "edges": [
+       [
+        7,
+        30,
+        1000000000.0
+       ],
+       [
+        0,
+        1.37,
+        1.52,
+        2.47
+       ]
+      ],
+      "values": [
+       [
+        0.823,
+        0.0,
+        0.823
+       ],
+       [
+        0.852,
+        0.0,
+        0.852
+       ]
+      ]
+     },
+     "cite": [
+      "e-wp-eff",
+      "e-eff",
+      "e-acc"
+     ],
+     "rationale": "The loose efficiency (reconstruction and loose identification) times the quoted ratio of the Medium to the Loose identification efficiency at 40 GeV, 88% over 93%, applied at all pT."
+    },
+    "tight": {
+     "efficiency": {
+      "axes": [
+       "pt",
+       "abs_eta"
+      ],
+      "edges": [
+       [
+        7,
+        30,
+        1000000000.0
+       ],
+       [
+        0,
+        1.37,
+        1.52,
+        2.47
+       ]
+      ],
+      "values": [
+       [
+        0.748,
+        0.0,
+        0.748
+       ],
+       [
+        0.774,
+        0.0,
+        0.774
+       ]
+      ]
+     },
+     "cite": [
+      "e-wp-eff",
+      "e-eff",
+      "e-acc"
+     ],
+     "rationale": "The loose efficiency (reconstruction and loose identification) times the quoted ratio of the Tight to the Loose identification efficiency at 40 GeV, 80% over 93%, applied at all pT."
+    }
+   }
+  },
+  "gamma": {
+   "pt_min": 25,
+   "abs_eta_max": 2.37,
+   "efficiency": {
+    "axes": [
+     "abs_eta"
+    ],
+    "edges": [
+     [
+      0,
+      1.37,
+      1.52,
+      2.37
+     ]
+    ],
+    "values": [
+     0.85,
+     0.0,
+     0.85
+    ]
+   },
+   "resolution": {
+    "axes": [
+     "pt",
+     "abs_eta"
+    ],
+    "edges": [
+     [
+      0,
+      20,
+      50,
+      100,
+      300,
+      1000000000.0
+     ],
+     [
+      0,
+      1.37,
+      2.5
+     ]
+    ],
+    "values": [
+     [
+      0.033,
+      0.05
+     ],
+     [
+      0.021,
+      0.031
+     ],
+     [
+      0.016,
+      0.023
+     ],
+     [
+      0.012,
+      0.018
+     ],
+     [
+      0.011,
+      0.016
+     ]
+    ]
+   },
+   "cite": [
+    "gamma-acc",
+    "gamma-id",
+    "gamma-id-perf",
+    "eg-iso",
+    "eg-sampling",
+    "eg-constant"
+   ],
+   "rationale": "Tight identification above 90% (92% for unconverted photons at 70 GeV and above) times an isolation efficiency of about 95%, within the quoted 90-99%, gives 0.85; the barrel-endcap transition is excluded. The resolution is the electron table, built from the photon sampling and constant terms.",
+   "working_point": "tight",
+   "working_points": {
+    "loose": {
+     "efficiency": {
+      "axes": [
+       "pt",
+       "abs_eta"
+      ],
+      "edges": [
+       [
+        0,
+        40,
+        1000000000.0
+       ],
+       [
+        0,
+        1.37,
+        1.52,
+        2.37
+       ]
+      ],
+      "values": [
+       [
+        0.97,
+        0.0,
+        0.97
+       ],
+       [
+        0.99,
+        0.0,
+        0.99
+       ]
+      ]
+     },
+     "cite": [
+      "fake-g-loose",
+      "fake-g-loose-def",
+      "gamma-acc"
+     ],
+     "rationale": "Loose identification without isolation: the quoted 97% at 20 GeV (taken below 40 GeV) and above 99% from 40 GeV (0.99 taken), with respect to reconstruction, whose efficiency is not quoted and is taken as 1. Run 1 numbers. No isolation is applied; a screen that needs it sets it with object_thresholds. The barrel-endcap transition is excluded."
+    }
+   }
+  },
+  "jet": {
+   "pt_min": 30,
+   "abs_eta_max": 2.8,
+   "efficiency": 0.98,
+   "resolution": {
+    "axes": [
+     "pt"
+    ],
+    "edges": [
+     [
+      0,
+      30,
+      50,
+      100,
+      300,
+      1000,
+      1000000000.0
+     ]
+    ],
+    "values": [
+     0.22,
+     0.17,
+     0.12,
+     0.08,
+     0.05,
+     0.04
+    ]
+   },
+   "cite": [
+    "jet-acc",
+    "jet-res"
+   ],
+   "rationale": "The resolution interpolates the quoted 24% at 20 GeV and 6% at 300 GeV; above 300 GeV it is extrapolated to 5% and 4%, an assumption. The 0.98 efficiency for jet quality and pile-up rejection is assumed. A jet is a final-state quark or gluon in a hard-process record, so radiation outside the jet is not modelled."
+  },
+  "b-jet": {
+   "pt_min": 20,
+   "abs_eta_max": 2.5,
+   "efficiency": 0.77,
+   "mistag_c": 0.2,
+   "mistag_light": 0.0059,
+   "cite": [
+    "btag",
+    "btag-acc"
+   ],
+   "comment": "The DL1r 77% operating point in simulated $t\\bar{t}$ events: c-jet rejection 5 (0.2) and light-jet rejection 170 (0.0059). The efficiencies depend on $p_T$ and are flat here."
+  },
+  "tau_h": {
+   "pt_min": 25,
+   "abs_eta_max": 2.5,
+   "efficiency": {
+    "axes": [
+     "abs_eta"
+    ],
+    "edges": [
+     [
+      0,
+      1.37,
+      1.52,
+      2.5
+     ]
+    ],
+    "values": [
+     0.7,
+     0.0,
+     0.7
+    ]
+   },
+   "resolution": 0.1,
+   "cite": [
+    "tau-acc",
+    "tau-id"
+   ],
+   "rationale": "The medium identification, 75% for one-track and 60% for three-track candidates, weighted to about 0.7; the reconstruction efficiency of the seed jet is not quoted and is taken as 1. The 10% visible-$p_T$ resolution is assumed. A hadronic tau needs tau decays in the event record."
+  },
+  "met": {
+   "pt_min": 0,
+   "cite": "met-trig",
+   "rationale": "Missing $p_T$ is the vector sum of the invisible particles; its resolution is not modelled, so backgrounds with no genuine missing $p_T$ never fake it. The threshold is set by the trigger."
+  }
+ },
+ "misidentification": [
+  {
+   "id": "jet-gamma",
+   "from": "jet",
+   "to": "gamma",
+   "rate": {
+    "axes": [
+     "pt"
+    ],
+    "edges": [
+     [
+      20,
+      1000000000.0
+     ]
+    ],
+    "values": [
+     2e-05
+    ]
+   },
+   "binned_in": "from",
+   "pt_fraction": 0.8,
+   "unc_factor": 3.0,
+   "working_point": "tight identification with isolation, the gamma object's (0.85)",
+   "cite": [
+    "fake-g-rej-def",
+    "fake-g-tight",
+    "fake-g-meson",
+    "fake-g-iso",
+    "gamma-id-perf"
+   ],
+   "rationale": "The probability that a jet is reconstructed as a photon passing tight identification is one over the quoted rejection factor of about 5000 for jets above 40 GeV (2.0e-4, simulation, Run 1 identification at 85% efficiency, no isolation); the quoted factor of about ten from the isolation requirement at 13 TeV gives 2.0e-5 per jet. The rate is taken flat in the jet's pT and is extended from 40 GeV down to 20 GeV, the samples' jet threshold, an assumption. The misidentified photon carries 0.8 of the jet's momentum, an assumption from the quoted neutral meson that carries most of the jet energy. The factor-3 uncertainty (an assumption) covers the Run 1 identification, the isolation factor quoted without an uncertainty, and the extrapolation; the rate per jet depends on the jets' flavour and fragmentation, which this does not follow.",
+   "to_working_point": "tight"
+  },
+  {
+   "id": "jet-gamma-loose",
+   "from": "jet",
+   "to": "gamma",
+   "to_working_point": "loose",
+   "rate": {
+    "axes": [
+     "pt"
+    ],
+    "edges": [
+     [
+      20,
+      1000000000.0
+     ]
+    ],
+    "values": [
+     0.001
+    ]
+   },
+   "binned_in": "from",
+   "pt_fraction": 0.8,
+   "unc_factor": 3.0,
+   "working_point": "loose identification without isolation",
+   "cite": [
+    "fake-g-rej-def",
+    "fake-g-loose",
+    "fake-g-meson"
+   ],
+   "rationale": "One over the quoted rejection factor of about 1000 per jet above 40 GeV for the loose identification (simulation, Run 1), with no isolation: 1.0e-3 per jet. Flat in the jet's pT and extended from 40 GeV down to 20 GeV, an assumption; the photon carries 0.8 of the jet's momentum (an assumption from the quoted neutral meson that carries most of the jet energy). A screen that requires isolation sees fewer misidentified jets than this rate gives, so with isolation set it is an upper estimate. The factor 3 (an assumption) covers the Run 1 identification and the extrapolation."
+  },
+  {
+   "id": "jet-e",
+   "from": "jet",
+   "to": "e",
+   "rate": {
+    "axes": [
+     "pt"
+    ],
+    "edges": [
+     [
+      20,
+      1000000000.0
+     ]
+    ],
+    "values": [
+     0.0005
+    ]
+   },
+   "binned_in": "to",
+   "pt_fraction": 0.8,
+   "unc_factor": 3.0,
+   "working_point": "loose likelihood identification without isolation, the e object's",
+   "cite": [
+    "fake-e-jets",
+    "fake-e-multiply",
+    "fake-e-columns",
+    "fake-e-composition",
+    "fake-e-loose",
+    "fake-e-run2",
+    "fake-e-ambiguity"
+   ],
+   "rationale": "The quoted 8.89% of simulated jets that become electron candidates above 20 GeV, times the quoted LooseLH efficiencies of the background categories weighted by their shares of the candidates (hadrons 82.8% at 0.20%, conversion and Dalitz electrons 16.1% at 2.44%), gives 5.0e-4 per jet (Run 1 simulation at 8 TeV; the Run 2 paper quotes rejections relative to Loose similar to these). Non-isolated electrons from heavy-flavour decays (1.1% at 34.8%, a further 3.4e-4 per jet) are left out: the screen treats electrons from hadron decays as the e object's prompt_only says. No isolation is applied, as for the e object's efficiency, so an analysis that requires isolated electrons sees fewer. The electron carries 0.8 of the jet's momentum, an assumption, and the rate holds for electrons above 20 GeV, the quoted range. The factor-3 uncertainty (an assumption) covers the quoted ambiguity of absolute rejections and the Run 1 simulation.",
+   "to_working_point": "loose"
+  },
+  {
+   "id": "jet-e-medium",
+   "from": "jet",
+   "to": "e",
+   "to_working_point": "medium",
+   "rate": {
+    "axes": [
+     "pt"
+    ],
+    "edges": [
+     [
+      20,
+      1000000000.0
+     ]
+    ],
+    "values": [
+     0.0002
+    ]
+   },
+   "binned_in": "to",
+   "pt_fraction": 0.8,
+   "unc_factor": 3.0,
+   "working_point": "medium likelihood identification without isolation",
+   "cite": [
+    "fake-e-jets",
+    "fake-e-multiply",
+    "fake-e-columns",
+    "fake-e-composition",
+    "fake-e-loose",
+    "fake-e-wp-rej"
+   ],
+   "rationale": "The loose rate per jet, 5.0e-4 (jet-e), over the quoted factor of about 2.5 by which the Medium identification raises the rejection of electrons misidentified in multijet production over Loose (13 TeV simulation, 4-50 GeV). Same assumptions and factor-3 uncertainty as jet-e."
+  },
+  {
+   "id": "jet-e-tight",
+   "from": "jet",
+   "to": "e",
+   "to_working_point": "tight",
+   "rate": {
+    "axes": [
+     "pt"
+    ],
+    "edges": [
+     [
+      20,
+      1000000000.0
+     ]
+    ],
+    "values": [
+     0.0001
+    ]
+   },
+   "binned_in": "to",
+   "pt_fraction": 0.8,
+   "unc_factor": 3.0,
+   "working_point": "tight likelihood identification without isolation",
+   "cite": [
+    "fake-e-jets",
+    "fake-e-multiply",
+    "fake-e-columns",
+    "fake-e-composition",
+    "fake-e-loose",
+    "fake-e-wp-rej"
+   ],
+   "rationale": "The loose rate per jet, 5.0e-4 (jet-e), over the quoted factor of about 5 by which the Tight identification raises the rejection over Loose (13 TeV simulation, 4-50 GeV). Same assumptions and factor-3 uncertainty as jet-e."
+  },
+  {
+   "id": "e-gamma",
+   "from": "e",
+   "to": "gamma",
+   "rate": {
+    "axes": [
+     "abs_eta"
+    ],
+    "edges": [
+     [
+      0,
+      1.37,
+      1.52,
+      2.37
+     ]
+    ],
+    "values": [
+     0.045,
+     0.0,
+     0.1
+    ]
+   },
+   "binned_in": "to",
+   "pt_fraction": 1.0,
+   "source_isolation": {
+    "max_rel": 0.06
+   },
+   "unc_factor": 1.6,
+   "working_point": "tight photon identification with loose isolation; the gamma object's is tight with isolation",
+   "cite": [
+    "fake-eg-def",
+    "fake-eg-int",
+    "fake-eg-regions",
+    "fake-eg-wp",
+    "fake-eg-eiso",
+    "e-iso-fixtight"
+   ],
+   "rationale": "The quoted fake rates into converted and unconverted photons, measured in data with Z to ee above 25 GeV, summed: 0.045 averaged over eta, 3-6% in the barrel (0.045 taken) and 6-16% in the endcaps (0.10 taken). They are ratios to the probability of reconstructing the electron correctly, which is below one, so the probability is somewhat lower; the factor 1.6 (an assumption) covers that and the quoted ranges. The barrel-endcap transition has no photons. The rate is measured on electrons that pass the tight isolation, so it applies to electrons that pass it: the quoted Fix (Tight) calorimeter requirement, 0.06 of the pT, taken on the visible pT sum within 0.3 (a larger cone than the quoted 0.2, so stricter). An electron with a partner from a photon splitting in the shower nearby fails it.",
+   "to_working_point": "tight"
+  }
+ ],
+ "triggers": [
+  {
+   "id": "single-muon-26",
+   "objects": [
+    {
+     "type": "mu",
+     "pt_min": 26,
+     "abs_eta_max": 2.4
+    }
+   ],
+   "efficiency": 0.75,
+   "cite": [
+    "trig-mu26",
+    "trig-mu50",
+    "trig-mu-eff",
+    "ms-trig-cov"
+   ],
+   "rationale": "HLT_mu26_ivarmedium or HLT_mu50; the quoted single-muon efficiency is about 68% in the barrel and 85% in the endcaps, taken as 0.75 per event. It is higher for events with two muons, which this underestimates. The trigger chambers cover $|\\eta| < 2.4$."
+  },
+  {
+   "id": "double-muon-14",
+   "objects": [
+    {
+     "type": "mu",
+     "pt_min": 14,
+     "n_min": 2,
+     "abs_eta_max": 2.4
+    }
+   ],
+   "efficiency": 0.6,
+   "cite": [
+    "trig-2mu14",
+    "trig-mu-eff"
+   ],
+   "rationale": "Each muon must fire a single-muon trigger; the per-muon efficiency of about 0.75 gives 0.6 for the pair, an assumption."
+  },
+  {
+   "id": "muon-22-8",
+   "objects": [
+    {
+     "type": "mu",
+     "pt_min": 22,
+     "abs_eta_max": 2.4
+    },
+    {
+     "type": "mu",
+     "pt_min": 8,
+     "n_min": 2
+    }
+   ],
+   "efficiency": 0.75,
+   "cite": [
+    "trig-mu22mu8",
+    "trig-mu-eff"
+   ],
+   "rationale": "Only the leading muon passes the first-level trigger; the second is found in software, taken as fully efficient, so the single-muon efficiency is used."
+  },
+  {
+   "id": "single-electron-26",
+   "objects": [
+    {
+     "type": "e",
+     "pt_min": 26,
+     "abs_eta_max": 2.47
+    }
+   ],
+   "efficiency": 0.9,
+   "cite": [
+    "trig-e26",
+    "trig-e-eff"
+   ],
+   "rationale": "e26_lhtight_nod0_ivarloose (2016-2018); the quoted efficiency is at least 75% at 31 GeV rising to 96% at 60 GeV, taken as 0.9."
+  },
+  {
+   "id": "double-electron-17",
+   "objects": [
+    {
+     "type": "e",
+     "pt_min": 17,
+     "n_min": 2,
+     "abs_eta_max": 2.47
+    }
+   ],
+   "efficiency": 0.9,
+   "cite": [
+    "trig-2e17",
+    "trig-2e17-eff"
+   ],
+   "rationale": "2e17_lhvloose_nod0; no efficiency is quoted as a number and it is lower in 2017-2018 below 60 GeV; 0.9 is assumed."
+  },
+  {
+   "id": "single-photon-140",
+   "objects": [
+    {
+     "type": "gamma",
+     "pt_min": 140,
+     "abs_eta_max": 2.37
+    }
+   ],
+   "efficiency": 0.95,
+   "cite": [
+    "trig-g140",
+    "trig-g-eff"
+   ],
+   "rationale": "g140_loose (2016-2018); its efficiency is not quoted as a number; 0.95 is assumed from the quoted 96% of a diphoton leg."
+  },
+  {
+   "id": "diphoton-35-25",
+   "objects": [
+    {
+     "type": "gamma",
+     "pt_min": 35
+    },
+    {
+     "type": "gamma",
+     "pt_min": 25,
+     "n_min": 2
+    }
+   ],
+   "efficiency": 0.98,
+   "cite": [
+    "trig-gg",
+    "trig-gg-eff"
+   ],
+   "comment": "Relative to the diphoton search's selection: above 99% in 2015-2016 and above 98% in 2017-2018."
+  },
+  {
+   "id": "single-tau-160",
+   "objects": [
+    {
+     "type": "tau_h",
+     "pt_min": 160
+    }
+   ],
+   "efficiency": 0.9,
+   "cite": "trig-tau",
+   "rationale": "The 2016-2018 threshold (124 of 139 fb$^{-1}$); the efficiency is not quoted; 0.9 is assumed."
+  },
+  {
+   "id": "single-jet-420",
+   "objects": [
+    {
+     "type": "jet",
+     "pt_min": 420
+    }
+   ],
+   "efficiency": 1.0,
+   "cite": [
+    "trig-jet",
+    "trig-jet-eff"
+   ],
+   "comment": "The lowest unprescaled single-jet trigger, used by the dijet resonance search, which is fully efficient above its dijet-mass bound."
+  },
+  {
+   "id": "met-200",
+   "objects": [
+    {
+     "type": "met",
+     "pt_min": 200
+    }
+   ],
+   "efficiency": 1.0,
+   "cite": "met-trig",
+   "comment": "The offline threshold above which the missing-$p_T$ trigger is fully efficient."
+  },
+  {
+   "id": "multijet-4j250",
+   "objects": [
+    {
+     "type": "jet",
+     "pt_min": 250,
+     "n_min": 4
+    }
+   ],
+   "efficiency": 1.0,
+   "cite": [
+    "dvj-jets",
+    "dvj-offline"
+   ],
+   "rationale": "The offline jet selection of the displaced-vertex search, set to be fully efficient relative to its multijet triggers and filter."
+  },
+  {
+   "id": "multijet-5j195",
+   "objects": [
+    {
+     "type": "jet",
+     "pt_min": 195,
+     "n_min": 5
+    }
+   ],
+   "efficiency": 1.0,
+   "cite": [
+    "dvj-jets",
+    "dvj-offline"
+   ],
+   "rationale": "As for multijet-4j250."
+  },
+  {
+   "id": "multijet-6j116",
+   "objects": [
+    {
+     "type": "jet",
+     "pt_min": 116,
+     "n_min": 6
+    }
+   ],
+   "efficiency": 1.0,
+   "cite": [
+    "dvj-jets2",
+    "dvj-offline"
+   ],
+   "rationale": "As for multijet-4j250."
+  },
+  {
+   "id": "multijet-7j90",
+   "objects": [
+    {
+     "type": "jet",
+     "pt_min": 90,
+     "n_min": 7
+    }
+   ],
+   "efficiency": 1.0,
+   "cite": [
+    "dvj-jets2",
+    "dvj-offline"
+   ],
+   "rationale": "As for multijet-4j250."
+  },
+  {
+   "id": "displaced-electron-photon-140",
+   "objects": [
+    {
+     "type": "e",
+     "pt_min": 140
+    }
+   ],
+   "efficiency": 0.95,
+   "cite": [
+    "dl-trig",
+    "dl-trig-acc",
+    "trig-g-eff"
+   ],
+   "rationale": "A displaced electron is triggered as a photon above 140 GeV; the acceptance does not depend on the displacement. The efficiency is assumed as for single-photon-140."
+  },
+  {
+   "id": "displaced-electron-diphoton-50",
+   "objects": [
+    {
+     "type": "e",
+     "pt_min": 50,
+     "n_min": 2
+    }
+   ],
+   "efficiency": 0.95,
+   "cite": [
+    "dl-trig",
+    "dl-trig-acc",
+    "trig-g-eff"
+   ],
+   "rationale": "Two displaced electrons triggered as photons above 50 GeV; the efficiency is assumed."
+  },
+  {
+   "id": "displaced-muon-msonly-60",
+   "objects": [
+    {
+     "type": "mu",
+     "pt_min": 60,
+     "abs_eta_max": 1.05
+    }
+   ],
+   "efficiency": 0.7,
+   "cite": [
+    "dl-trig",
+    "dl-trig-acc",
+    "trig-mu-eff"
+   ],
+   "rationale": "The spectrometer-only muon trigger, barrel only; the efficiency is taken from the quoted 68% barrel single-muon efficiency."
+  },
+  {
+   "id": "ms-roi-cluster",
+   "objects": [
+    {
+     "type": "jet",
+     "pt_min": 10,
+     "abs_eta_max": 0.7
+    }
+   ],
+   "efficiency": 1.0,
+   "cite": "ms-trig",
+   "rationale": "The Muon RoI Cluster trigger fires on a cluster of muon regions of interest (each above 10 GeV at L1) made by a hadronic decay in the spectrometer; it has no counterpart among the object types, so it is written as one jet above 10 GeV in the barrel and its efficiency is folded into the region's jet efficiency."
+  }
+ ],
+ "regions": [
+  {
+   "id": "prompt",
+   "regime": "prompt",
+   "volume": {
+    "r_max_mm": 1,
+    "cite": "prompt-d0",
+    "rationale": "Prompt muons are rejected above a transverse impact parameter of 1 mm; a decay within 1 mm of the beam line is taken as prompt."
+   },
+   "triggers": [
+    "single-muon-26",
+    "double-muon-14",
+    "muon-22-8",
+    "single-electron-26",
+    "double-electron-17",
+    "single-photon-140",
+    "diphoton-35-25",
+    "single-tau-160",
+    "single-jet-420",
+    "met-200"
+   ]
+  },
+  {
+   "id": "displaced-vertex-jets",
+   "regime": "displaced",
+   "volume": {
+    "r_min_mm": 4,
+    "r_max_mm": 300,
+    "abs_z_max_mm": 300,
+    "cite": [
+     "dvj-vol",
+     "dvj-rmin",
+     "dvj-matveto"
+    ],
+    "rationale": "The fiducial volume of the inner-detector displaced-vertex search: at least 4 mm from the collision vertex in the transverse plane, within 300 mm in radius and $|z|$. The material veto removes 48% of this volume; it is folded into the region's jet efficiency rather than the geometry."
+   },
+   "exposure": {
+    "luminosity_fb": 139,
+    "cite": "dvj-lumi"
+   },
+   "objects": {
+    "jet": {
+     "abs_eta_max": 2.5,
+     "efficiency": 0.9,
+     "cite": [
+      "dvj-eff",
+      "dvj-matveto"
+     ],
+     "rationale": "The total signal efficiency of the High-$p_T$ jet signal region, 50-80% for long-lived neutralinos at 0.1 ns, is taken as about 0.65 for the four jets the loosest jet selection needs, 0.9 per jet. It includes the vertex reconstruction (at least five tracks, vertex mass above 10 GeV) and the material veto; it is optimistic for light particles and for lifetimes away from 0.1 ns, and a final state without a massive multi-track vertex is not selected at all. $|\\eta| < 2.5$, the tracker, is assumed."
+    }
+   },
+   "triggers": [
+    "multijet-4j250",
+    "multijet-5j195",
+    "multijet-6j116",
+    "multijet-7j90"
+   ],
+   "background": {
+    "events": 0.46,
+    "rel_unc": 0.63,
+    "cite": "dvj-bkg",
+    "rationale": "The expected background in the High-$p_T$ jet signal region, $0.46^{+0.27}_{-0.30}$ events (one observed); the Trackless jet region (0.83 events, none observed) is not described."
+   }
+  },
+  {
+   "id": "displaced-leptons",
+   "regime": "displaced",
+   "volume": {
+    "r_min_mm": 3,
+    "r_max_mm": 300,
+    "abs_z_max_mm": 300,
+    "cite": "dl-d0",
+    "rationale": "The search requires transverse impact parameters between 3 and 300 mm. The impact parameter of a decay product is at most the decay radius, so taking the radius as the impact parameter is optimistic near the inner edge. The $|z|$ bound is not given; 300 mm is assumed, as for the displaced-vertex search."
+   },
+   "exposure": {
+    "luminosity_fb": 139,
+    "cite": "dl-lumi"
+   },
+   "objects": {
+    "e": {
+     "pt_min": 65,
+     "abs_eta_max": 2.5,
+     "efficiency": 0.45,
+     "cite": [
+      "dl-d0",
+      "dl-eta",
+      "dl-eff"
+     ],
+     "rationale": "Read off Fig. 1: the displaced-electron efficiency is about 0.6 at $|d_0| = 50$ mm and falls to 0.07-0.35 above 100 mm; 0.45 is a rough average over 3-300 mm, optimistic for long lifetimes. The format cannot bin efficiency in the decay position."
+    },
+    "mu": {
+     "pt_min": 65,
+     "abs_eta_max": 2.5,
+     "efficiency": 0.5,
+     "cite": [
+      "dl-d0",
+      "dl-eta",
+      "dl-eff"
+     ],
+     "rationale": "As for electrons; the displaced-muon efficiency is a little higher (about 0.65 at 50 mm, 0.14-0.45 above 100 mm)."
+    }
+   },
+   "triggers": [
+    "displaced-electron-photon-140",
+    "displaced-electron-diphoton-50",
+    "displaced-muon-msonly-60"
+   ],
+   "background": {
+    "events": 0.58,
+    "rel_unc": 0.4,
+    "cite": [
+     "dl-bkg",
+     "dl-sr"
+    ],
+    "rationale": "The sum of the three signal regions ($ee$ $0.46 \\pm 0.10$, $\\mu\\mu$ $0.11^{+0.20}_{-0.11}$, $e\\mu$ 0.007), with uncertainties added in quadrature; none observed. A screen in one flavour pair alone is conservative by this sum."
+   }
+  },
+  {
+   "id": "ms-vertices-barrel",
+   "regime": "displaced",
+   "volume": {
+    "r_min_mm": 3000,
+    "r_max_mm": 8000,
+    "abs_z_max_mm": 4000,
+    "cite": [
+     "ms-vol",
+     "ms-eta",
+     "ms-range",
+     "hcal-r",
+     "ms-eff-ec"
+    ],
+    "rationale": "The barrel signal volume, 3 m $< L_{xy} <$ 8 m with $|\\eta_{\\mathrm{vx}}| < 0.7$: from the outer hadron calorimeter to the middle muon stations. The $\\eta$ bound is not a cylinder; $|z| < 4$ m, between $0.76\\,r$ at the inner (2.3 m) and outer (6.1 m) radius, approximates it, and the region's jets are limited to $|\\eta| < 0.7$. The endcap volume ($L_{xy} < 10$ m, 5 m $< |z| <$ 15 m) is two disjoint cylinders and is not described."
+   },
+   "exposure": {
+    "luminosity_fb": 139,
+    "cite": "ms-lumi"
+   },
+   "objects": {
+    "jet": {
+     "pt_min": 10,
+     "abs_eta_max": 0.7,
+     "efficiency": 0.3,
+     "cite": [
+      "ms-eff",
+      "ms-trig"
+     ],
+     "rationale": "The barrel vertex reconstruction efficiency is quoted as 2-15% per decay near the outer calorimeter and falls towards 7 m; with two jets per decay, 0.3 per jet gives about 0.09 per decay, near the top of that range, so it is optimistic. The trigger efficiency (shown only in a figure) is folded in. The search needs both long-lived particles to decay in the spectrometer, as the screen does by default."
+    }
+   },
+   "triggers": [
+    "ms-roi-cluster"
+   ],
+   "background": {
+    "events": 0.32,
+    "rel_unc": 0.16,
+    "cite": "ms-bkg",
+    "rationale": "The expected background with two vertices, $0.32 \\pm 0.05$ (statistical only; the validation region agreed, so no systematic is assigned), for barrel and endcap together; none observed. Applying it to the barrel alone is conservative."
+   }
+  }
+ ],
+ "citations": [
+  {
+   "id": "lumi",
+   "source": "ATLAS:2019erb, arXiv:1903.06248 (TeX source), Phys. Lett. B 796 (2019) 68",
+   "locator": "Sec. 3, Data and simulation",
+   "quote": "The integrated luminosity of the dataset is determined to be $139.0\\pm 2.4$~\\ifb{}",
+   "file": "sources/arxiv/1903.06248/ANA-EXOT-2018-08-PAPER.tex",
+   "sha256": "4c00ac15709723c9d91a9cd17f66cac6640e6ec97d268d2ecc3f4b3a96e6a9bc"
+  },
+  {
+   "id": "years",
+   "source": "ATLAS:2021uiz, arXiv:2102.13405 (TeX source), Phys. Lett. B 822 (2021) 136651",
+   "locator": "Sec. 3, Data and simulated event samples",
+   "quote": "collected from 2015 to 2018, with stable beam conditions and all ATLAS subsystems operational, which corresponds to an integrated luminosity of $139.0\\pm2.4~\\ifb$",
+   "file": "sources/arxiv/2102.13405/ANA-HIGG-2018-27-PAPER.tex",
+   "sha256": "1f9ec9cc6991f0f25e68fe3988c35cdac4ba8a51ff65a779bab6e6692c455515"
+  },
+  {
+   "id": "solenoid",
+   "source": "ATLAS:2021uiz, arXiv:2102.13405 (TeX source), Phys. Lett. B 822 (2021) 136651",
+   "locator": "Sec. 2, ATLAS detector",
+   "quote": "It consists of an inner tracking detector surrounded by a thin superconducting solenoid\nproviding a \\SI{2}{\\tesla} axial magnetic field",
+   "file": "sources/arxiv/2102.13405/ANA-HIGG-2018-27-PAPER.tex",
+   "sha256": "1f9ec9cc6991f0f25e68fe3988c35cdac4ba8a51ff65a779bab6e6692c455515"
+  },
+  {
+   "id": "id-acc",
+   "source": "ATLAS:2021uiz, arXiv:2102.13405 (TeX source), Phys. Lett. B 822 (2021) 136651",
+   "locator": "Sec. 2, ATLAS detector",
+   "quote": "The inner tracking detector covers the pseudorapidity range \\(|\\eta| < 2.5\\).",
+   "file": "sources/arxiv/2102.13405/ANA-HIGG-2018-27-PAPER.tex",
+   "sha256": "1f9ec9cc6991f0f25e68fe3988c35cdac4ba8a51ff65a779bab6e6692c455515"
+  },
+  {
+   "id": "id-layers",
+   "source": "ATLAS:2021uiz, arXiv:2102.13405 (TeX source), Phys. Lett. B 822 (2021) 136651",
+   "locator": "Sec. 2, ATLAS detector",
+   "quote": "It consists of silicon pixel, silicon microstrip, and transition radiation tracking detectors.",
+   "file": "sources/arxiv/2102.13405/ANA-HIGG-2018-27-PAPER.tex",
+   "sha256": "1f9ec9cc6991f0f25e68fe3988c35cdac4ba8a51ff65a779bab6e6692c455515"
+  },
+  {
+   "id": "ecal",
+   "source": "ATLAS:2021uiz, arXiv:2102.13405 (TeX source), Phys. Lett. B 822 (2021) 136651",
+   "locator": "Sec. 2, ATLAS detector",
+   "quote": "Lead/liquid-argon (LAr) sampling calorimeters provide electromagnetic (EM) energy measurements\nwith high granularity.",
+   "file": "sources/arxiv/2102.13405/ANA-HIGG-2018-27-PAPER.tex",
+   "sha256": "1f9ec9cc6991f0f25e68fe3988c35cdac4ba8a51ff65a779bab6e6692c455515"
+  },
+  {
+   "id": "hcal",
+   "source": "ATLAS:2021uiz, arXiv:2102.13405 (TeX source), Phys. Lett. B 822 (2021) 136651",
+   "locator": "Sec. 2, ATLAS detector",
+   "quote": "A hadron sampling calorimeter made of steel and scintillator tiles covers the central pseudorapidity range (\\(|\\eta| < 1.7\\)).",
+   "file": "sources/arxiv/2102.13405/ANA-HIGG-2018-27-PAPER.tex",
+   "sha256": "1f9ec9cc6991f0f25e68fe3988c35cdac4ba8a51ff65a779bab6e6692c455515"
+  },
+  {
+   "id": "forward",
+   "source": "ATLAS:2021uiz, arXiv:2102.13405 (TeX source), Phys. Lett. B 822 (2021) 136651",
+   "locator": "Sec. 2, ATLAS detector",
+   "quote": "The endcap and forward regions are instrumented with LAr calorimeters\nfor EM and hadronic energy measurements up to \\(|\\eta| = 4.9\\).",
+   "file": "sources/arxiv/2102.13405/ANA-HIGG-2018-27-PAPER.tex",
+   "sha256": "1f9ec9cc6991f0f25e68fe3988c35cdac4ba8a51ff65a779bab6e6692c455515"
+  },
+  {
+   "id": "ms",
+   "source": "ATLAS:2019erb, arXiv:1903.06248 (TeX source), Phys. Lett. B 796 (2019) 68",
+   "locator": "Sec. 2, ATLAS detector",
+   "quote": "muon spectrometer (MS) within  $|\\eta|<2.7$, incorporating three large toroidal magnetic assemblies with eight coils each.",
+   "file": "sources/arxiv/1903.06248/ANA-EXOT-2018-08-PAPER.tex",
+   "sha256": "4c00ac15709723c9d91a9cd17f66cac6640e6ec97d268d2ecc3f4b3a96e6a9bc"
+  },
+  {
+   "id": "toroid",
+   "source": "ATLAS:2019erb, arXiv:1903.06248 (TeX source), Phys. Lett. B 796 (2019) 68",
+   "locator": "Sec. 2, ATLAS detector",
+   "quote": "The field integral of the toroids ranges between 2.0 and 6.0$\\,$Tm for most of the acceptance.",
+   "file": "sources/arxiv/1903.06248/ANA-EXOT-2018-08-PAPER.tex",
+   "sha256": "4c00ac15709723c9d91a9cd17f66cac6640e6ec97d268d2ecc3f4b3a96e6a9bc"
+  },
+  {
+   "id": "ms-trig-cov",
+   "source": "ATLAS:2021kxv, arXiv:2102.10874 (TeX source), Phys. Rev. D 103 (2021) 112006",
+   "locator": "Sec. 2, ATLAS detector",
+   "quote": "The muon trigger system covers the range \\(|\\eta| < 2.4\\) with resistive-plate chambers in the barrel, and thin-gap chambers in the endcap regions.",
+   "file": "sources/arxiv/2102.10874/ANA-EXOT-2018-06-PAPER.tex",
+   "sha256": "01b2a7b691e2aff4abff1d55462b02ed7fb84dbda211e3862c4e5b7231d93609"
+  },
+  {
+   "id": "hcal-r",
+   "source": "ATLAS:2022gbw, arXiv:2203.00587 (TeX source), Phys. Rev. D 106 (2022) 032005",
+   "locator": "Sec. 2, ATLAS detector",
+   "quote": "The HCal covers the region from 2.25~m to 4.25~m in $r$ in the barrel",
+   "file": "sources/arxiv/2203.00587/ANA-EXOT-2019-24-PAPER.tex",
+   "sha256": "e56c3979bf01d4531ff3e326d477e86df727471708d98f902b8dd595fd6687b1"
+  },
+  {
+   "id": "rpc-r",
+   "source": "ATLAS:2022gbw, arXiv:2203.00587 (TeX source), Phys. Rev. D 106 (2022) 032005",
+   "locator": "Sec. 2, ATLAS detector",
+   "quote": "The first two RPC stations, which are radially separated by 0.5~m, begin at a radius of either 7~m (large sectors) or 8~m (small sectors).",
+   "file": "sources/arxiv/2203.00587/ANA-EXOT-2019-24-PAPER.tex",
+   "sha256": "e56c3979bf01d4531ff3e326d477e86df727471708d98f902b8dd595fd6687b1"
+  },
+  {
+   "id": "mu-acc",
+   "source": "ATLAS:2020rej, arXiv:2004.03447 (TeX source), Eur. Phys. J. C 80 (2020) 957",
+   "locator": "Table 3, in Sec. 4, Event selection",
+   "quote": "$\\pt\\ > 5\\ \\GeV$ and $|\\eta| < 2.7$, calorimeter-tagged: $\\pt > 15$~\\GeV",
+   "file": "sources/arxiv/2004.03447/ANA-HIGG-2018-28-PAPER.tex",
+   "sha256": "aec5a458ca5b1d76bfdd45100217a8844c6767cbc9080156a5316b43a5150eb0"
+  },
+  {
+   "id": "mu-eff",
+   "source": "ATLAS:2020rej, arXiv:2004.03447 (TeX source), Eur. Phys. J. C 80 (2020) 957",
+   "locator": "Sec. 4, Event selection",
+   "quote": "This criterion has an efficiency of\nat least 98\\% for isolated muons with $\\pt = 5$~\\GeV\\ and rises to 99.5\\% at higher \\pt.",
+   "file": "sources/arxiv/2004.03447/ANA-HIGG-2018-28-PAPER.tex",
+   "sha256": "aec5a458ca5b1d76bfdd45100217a8844c6767cbc9080156a5316b43a5150eb0"
+  },
+  {
+   "id": "mu-eff-medium",
+   "source": "ATLAS:2020auj, arXiv:2012.00578 (TeX source), Eur. Phys. J. C 81 (2021) 578",
+   "locator": "Sec. 7, Results",
+   "quote": "The efficiency of the \\loose\\ and \\medium\\ criteria exceeds 98\\% for tracks with $0.1<|\\eta|<2.5$.",
+   "file": "sources/arxiv/2012.00578/ANA-MUON-2018-03-PAPER.tex",
+   "sha256": "a6da2786b80706b2a5d1ec399d901f9ffac2b8ca939dbac5a47cac48aa28c0ba"
+  },
+  {
+   "id": "mu-res",
+   "source": "ATLAS:2022jjr, arXiv:2212.07338 (TeX source), Eur. Phys. J. C 83 (2023) 686",
+   "locator": "Sec. 5, Momentum scale corrections",
+   "quote": "The resolution is approximately 2\\% (3\\%) at \\pt\\ values of 45~\\GeV{} in the $|\\eta|<1.05$ ($|\\eta|>1.05$) region and increases with \\pt.",
+   "file": "sources/arxiv/2212.07338/ANA-MUON-2022-01-PAPER.tex",
+   "sha256": "6d7295d759224ddb79c4314917bce59237978fb5dbd5c9f8f464ed9efe9cffd1"
+  },
+  {
+   "id": "mu-res-tev",
+   "source": "ATLAS:2022jjr, arXiv:2212.07338 (TeX source), Eur. Phys. J. C 83 (2023) 686",
+   "locator": "Sec. 5, Momentum scale corrections",
+   "quote": "The resolution is approximately 14\\% (19\\%) at 1~\\TeV{} in the $|\\eta|<1.05$ ($|\\eta|>1.05$) region.",
+   "file": "sources/arxiv/2212.07338/ANA-MUON-2022-01-PAPER.tex",
+   "sha256": "6d7295d759224ddb79c4314917bce59237978fb5dbd5c9f8f464ed9efe9cffd1"
+  },
+  {
+   "id": "prompt-d0",
+   "source": "ATLAS:2020rej, arXiv:2004.03447 (TeX source), Eur. Phys. J. C 80 (2020) 957",
+   "locator": "Sec. 4, Event selection",
+   "quote": "Muons with transverse impact parameter greater than 1~mm are rejected.",
+   "file": "sources/arxiv/2004.03447/ANA-HIGG-2018-28-PAPER.tex",
+   "sha256": "aec5a458ca5b1d76bfdd45100217a8844c6767cbc9080156a5316b43a5150eb0"
+  },
+  {
+   "id": "e-acc",
+   "source": "ATLAS:2020rej, arXiv:2004.03447 (TeX source), Eur. Phys. J. C 80 (2020) 957",
+   "locator": "Sec. 4, Event selection",
+   "quote": "Electrons are required to have $\\et>$~7~\\GeV\\ and pseudorapidity $|\\eta|<$~2.47",
+   "file": "sources/arxiv/2004.03447/ANA-HIGG-2018-28-PAPER.tex",
+   "sha256": "aec5a458ca5b1d76bfdd45100217a8844c6767cbc9080156a5316b43a5150eb0"
+  },
+  {
+   "id": "e-eff",
+   "source": "ATLAS:2020rej, arXiv:2004.03447 (TeX source), Eur. Phys. J. C 80 (2020) 957",
+   "locator": "Sec. 4, Event selection",
+   "quote": "provide an electron reconstruction and identification efficiency of\nat least 90\\% for isolated electrons with $\\pt > 30$~\\GeV\\ and 85\\%--90\\% below",
+   "file": "sources/arxiv/2004.03447/ANA-HIGG-2018-28-PAPER.tex",
+   "sha256": "aec5a458ca5b1d76bfdd45100217a8844c6767cbc9080156a5316b43a5150eb0"
+  },
+  {
+   "id": "e-crack",
+   "source": "ATLAS:2019erb, arXiv:1903.06248 (TeX source), Phys. Lett. B 796 (2019) 68",
+   "locator": "Sec. 4, Event selection",
+   "quote": "be outside the range $1.37 < |\\eta| < 1.52$ corresponding to the transition\nregion between the barrel and endcap EM calorimeters.",
+   "file": "sources/arxiv/1903.06248/ANA-EXOT-2018-08-PAPER.tex",
+   "sha256": "4c00ac15709723c9d91a9cd17f66cac6640e6ec97d268d2ecc3f4b3a96e6a9bc"
+  },
+  {
+   "id": "eg-sampling",
+   "source": "ATLAS:2018krz, arXiv:1812.03848 (TeX source), JINST 14 (2019) P03017",
+   "locator": "Sec. 5, Electron and photon energy estimate and expected resolution from the simulation (file sections/mc_calibration.tex)",
+   "quote": "follows the expected sampling term of the calorimeter ($\\approx$~10\\%/$\\sqrt{E/\\GeV}$ in the barrel and \n$\\approx$~15\\%/$\\sqrt{E/\\GeV}$ in the endcap).",
+   "file": "sources/arxiv/1812.03848/sections/mc_calibration.tex",
+   "sha256": "40312dfc732bbcde56e77797a6fa605f0bed7ba557e8d267e801f008f0f6e0e7"
+  },
+  {
+   "id": "eg-constant",
+   "source": "ATLAS:2018krz, arXiv:1812.03848 (TeX source), JINST 14 (2019) P03017",
+   "locator": "Sec. 7, Data/MC energy scale and resolution measurements with Z->ee decays (file sections/zee_calibration.tex)",
+   "quote": "The additional constant term of the energy resolution present in the data is typically less than 1\\% in most of the\nbarrel calorimeter. It is between 1\\% and 2\\% in the endcap",
+   "file": "sources/arxiv/1812.03848/sections/zee_calibration.tex",
+   "sha256": "23b9a1a184d27e348e4945d0f8ab92bdd3da92c4ba399f8838f18bbfc232c5a4"
+  },
+  {
+   "id": "gamma-acc",
+   "source": "ATLAS:2021uiz, arXiv:2102.13405 (TeX source), Phys. Lett. B 822 (2021) 136651",
+   "locator": "Sec. 4, Object and event selection",
+   "quote": "The event selection requires at least two photon candidates with $\\ET> 25$~\\GeV\\ and $|\\eta|< 2.37$, excluding the barrel-to-endcap transition regions of the calorimeter, $1.37 <|\\eta|< 1.52$.",
+   "file": "sources/arxiv/2102.13405/ANA-HIGG-2018-27-PAPER.tex",
+   "sha256": "1f9ec9cc6991f0f25e68fe3988c35cdac4ba8a51ff65a779bab6e6692c455515"
+  },
+  {
+   "id": "gamma-id",
+   "source": "ATLAS:2021uiz, arXiv:2102.13405 (TeX source), Phys. Lett. B 822 (2021) 136651",
+   "locator": "Sec. 4, Object and event selection",
+   "quote": "to have an identification efficiency greater than 90\\% for the \\ET\\ range considered in this analysis.",
+   "file": "sources/arxiv/2102.13405/ANA-HIGG-2018-27-PAPER.tex",
+   "sha256": "1f9ec9cc6991f0f25e68fe3988c35cdac4ba8a51ff65a779bab6e6692c455515"
+  },
+  {
+   "id": "gamma-id-perf",
+   "source": "ATLAS:2019qmc, arXiv:1908.00005 (TeX source), JINST 14 (2019) P12006",
+   "locator": "Sec. 10, Conclusions",
+   "quote": "In the case of photons, the identification efficiency reaches 92\\% for unconverted photons,\nand 98\\% for converted photons, for $\\et\\sim 70$~GeV and above.",
+   "file": "sources/arxiv/1908.00005/ANA-EGAM-2018-01-PAPER.tex",
+   "sha256": "9804cfb12de9ec27709d92918c4830eae6a0caf0b39549b171daf76d70ec0ed7"
+  },
+  {
+   "id": "eg-iso",
+   "source": "ATLAS:2019qmc, arXiv:1908.00005 (TeX source), JINST 14 (2019) P12006",
+   "locator": "Sec. 10, Conclusions",
+   "quote": "The efficiencies of the isolation selections vary from about\n99\\% for the loosest, to about 90\\% for the tightest criterion, depending on the physics process.",
+   "file": "sources/arxiv/1908.00005/ANA-EGAM-2018-01-PAPER.tex",
+   "sha256": "9804cfb12de9ec27709d92918c4830eae6a0caf0b39549b171daf76d70ec0ed7"
+  },
+  {
+   "id": "jet-acc",
+   "source": "ATLAS:2021kxv, arXiv:2102.10874 (TeX source), Phys. Rev. D 103 (2021) 112006",
+   "locator": "Sec. 5, Event selection",
+   "quote": "up to three additional jets with $\\pt > \\SI{30}{GeV}$ and $|\\eta| < 2.8$.",
+   "file": "sources/arxiv/2102.10874/ANA-EXOT-2018-06-PAPER.tex",
+   "sha256": "01b2a7b691e2aff4abff1d55462b02ed7fb84dbda211e3862c4e5b7231d93609"
+  },
+  {
+   "id": "jet-res",
+   "source": "ATLAS:2020cli, arXiv:2007.02645 (TeX source), Eur. Phys. J. C 81 (2021) 689",
+   "locator": "Abstract",
+   "quote": "The relative jet energy resolution is measured and ranges from ($24 \\pm 1.5$)\\% at 20~\\GeV{} to ($6 \\pm 0.5$)\\% at 300~\\GeV.",
+   "file": "sources/arxiv/2007.02645/ANA-JETM-2018-05-PAPER.tex",
+   "sha256": "365bd875fb2f75c675d6638aca569ab307ee4cccdaa7e2f5f3a546c1630383ce"
+  },
+  {
+   "id": "btag",
+   "source": "ATLAS:2022qxm, arXiv:2211.16345 (TeX source), Eur. Phys. J. C 83 (2023) 681",
+   "locator": "Abstract",
+   "quote": "At the 77\\% $b$-jet identification efficiency operating point, light-jet\n(charm-jet) rejection factors of 170 (5) are achieved in a sample of simulated Standard\nModel $t\\bar{t}$ events",
+   "file": "sources/arxiv/2211.16345/ANA-FTAG-2019-07-PAPER.tex",
+   "sha256": "d125f0fd45cd4b4749750fb995ca53a26d8c7bd51e362837c14113f65074c500"
+  },
+  {
+   "id": "btag-acc",
+   "source": "ATLAS:2022qxm, arXiv:2211.16345 (TeX source), Eur. Phys. J. C 83 (2023) 681",
+   "locator": "Sec. 4, Key ingredients for flavour-tagging",
+   "quote": "Jets with $\\pt < 20~\\GeV$ or $|\\eta| \\ge 2.5$ are not considered for jet flavour\nidentification",
+   "file": "sources/arxiv/2211.16345/ANA-FTAG-2019-07-PAPER.tex",
+   "sha256": "d125f0fd45cd4b4749750fb995ca53a26d8c7bd51e362837c14113f65074c500"
+  },
+  {
+   "id": "tau-acc",
+   "source": "ATLAS:2020zms, arXiv:2002.12223 (TeX source), Phys. Rev. Lett. 125 (2020) 051801",
+   "locator": "main text (a letter without numbered sections)",
+   "quote": "must have $\\pt > 25$~($65$)\\,$\\GeV$ in the \\lephad~(\\hadhad) channel,\n$|\\eta| < 2.5$ excluding $1.37 < |\\eta| < 1.52$, one or three associated tracks and an electric charge of $\\pm 1$.",
+   "file": "sources/arxiv/2002.12223/ANA-HDBS-2018-46-PAPER.tex",
+   "sha256": "fcc95ff53ae4aae0c0e857938fe01ac65350d318fb198fc05975c23bbc4975ff"
+  },
+  {
+   "id": "tau-id",
+   "source": "ATLAS:2020zms, arXiv:2002.12223 (TeX source), Phys. Rev. Lett. 125 (2020) 051801",
+   "locator": "main text (a letter without numbered sections)",
+   "quote": "with efficiencies of about 85\\%~(75\\%) and 75\\%~(60\\%) for one-track~(three-track) \\tauhadvis candidates, respectively.",
+   "file": "sources/arxiv/2002.12223/ANA-HDBS-2018-46-PAPER.tex",
+   "sha256": "fcc95ff53ae4aae0c0e857938fe01ac65350d318fb198fc05975c23bbc4975ff"
+  },
+  {
+   "id": "met-trig",
+   "source": "ATLAS:2021kxv, arXiv:2102.10874 (TeX source), Phys. Rev. D 103 (2021) 112006",
+   "locator": "Sec. 5, Event selection",
+   "quote": "After analysis selections, the trigger was measured to be fully efficient for\nevents with $\\met > \\SI{200}{GeV}$",
+   "file": "sources/arxiv/2102.10874/ANA-EXOT-2018-06-PAPER.tex",
+   "sha256": "01b2a7b691e2aff4abff1d55462b02ed7fb84dbda211e3862c4e5b7231d93609"
+  },
+  {
+   "id": "trig-mu26",
+   "source": "ATLAS:2020gty, arXiv:2004.13447 (TeX source), JINST 15 (2020) P09015",
+   "locator": "Table 1, in Sec. 6, Muon trigger menu",
+   "quote": "HLT\\_mu26\\_ivarmedium     & L1\\_MU20  & $\\geq$ 1 CB muon with \\pT > 26 \\GeV{}",
+   "file": "sources/arxiv/2004.13447/ANA-TRIG-2018-01-PAPER.tex",
+   "sha256": "43c60eb13e94bb483baff2c3363d12e9071dbcc392ae47ed07a1bcf823ab4642"
+  },
+  {
+   "id": "trig-mu50",
+   "source": "ATLAS:2020gty, arXiv:2004.13447 (TeX source), JINST 15 (2020) P09015",
+   "locator": "Table 1, in Sec. 6, Muon trigger menu",
+   "quote": "HLT\\_mu50                  & L1\\_MU20  & $\\geq$ 1 CB muon with \\pT > 50 \\GeV{}",
+   "file": "sources/arxiv/2004.13447/ANA-TRIG-2018-01-PAPER.tex",
+   "sha256": "43c60eb13e94bb483baff2c3363d12e9071dbcc392ae47ed07a1bcf823ab4642"
+  },
+  {
+   "id": "trig-mu-eff",
+   "source": "ATLAS:2020gty, arXiv:2004.13447 (TeX source), JINST 15 (2020) P09015",
+   "locator": "Abstract",
+   "quote": "Overall, the efficiency of the single-muon triggers is about 68\\% in the barrel region and 85\\% in the endcap region.",
+   "file": "sources/arxiv/2004.13447/ANA-TRIG-2018-01-PAPER.tex",
+   "sha256": "43c60eb13e94bb483baff2c3363d12e9071dbcc392ae47ed07a1bcf823ab4642"
+  },
+  {
+   "id": "trig-2mu14",
+   "source": "ATLAS:2020gty, arXiv:2004.13447 (TeX source), JINST 15 (2020) P09015",
+   "locator": "Table 1, in Sec. 6, Muon trigger menu",
+   "quote": "HLT\\_2mu14                 & L1\\_2MU10 & $\\geq$ 2 CB muons with \\pT > 14 \\GeV{}",
+   "file": "sources/arxiv/2004.13447/ANA-TRIG-2018-01-PAPER.tex",
+   "sha256": "43c60eb13e94bb483baff2c3363d12e9071dbcc392ae47ed07a1bcf823ab4642"
+  },
+  {
+   "id": "trig-mu22mu8",
+   "source": "ATLAS:2020gty, arXiv:2004.13447 (TeX source), JINST 15 (2020) P09015",
+   "locator": "Sec. 6, Muon trigger menu",
+   "quote": "subsequently employs the FS algorithm to find two or more muon candidates with $\\pT > 22$ and 8~\\GeV{} for leading and subleading muons.",
+   "file": "sources/arxiv/2004.13447/ANA-TRIG-2018-01-PAPER.tex",
+   "sha256": "43c60eb13e94bb483baff2c3363d12e9071dbcc392ae47ed07a1bcf823ab4642"
+  },
+  {
+   "id": "trig-e26",
+   "source": "ATLAS:2019dpa, arXiv:1909.00761 (TeX source), Eur. Phys. J. C 80 (2020) 47",
+   "locator": "Table 7, in Sec. 10, Electron trigger evolution and performance in pp data-taking",
+   "quote": "e26\\_lhtight\\_nod0\\_ivarloose (EM22VHI)",
+   "file": "sources/arxiv/1909.00761/ANA-TRIG-2018-05-PAPER.tex",
+   "sha256": "09fef0bf11d393d2088847f564d57dcc6b66bd88bd10493114584d26ee117366"
+  },
+  {
+   "id": "trig-e-eff",
+   "source": "ATLAS:2019dpa, arXiv:1909.00761 (TeX source), Eur. Phys. J. C 80 (2020) 47",
+   "locator": "Abstract",
+   "quote": "the single-electron trigger efficiency relative to a single-electron offline selection\nis at least 75\\%\nfor an offline electron of 31~\\GeV{}, and rises to 96\\% at 60~\\GeV;",
+   "file": "sources/arxiv/1909.00761/ANA-TRIG-2018-05-PAPER.tex",
+   "sha256": "09fef0bf11d393d2088847f564d57dcc6b66bd88bd10493114584d26ee117366"
+  },
+  {
+   "id": "trig-2e17",
+   "source": "ATLAS:2019dpa, arXiv:1909.00761 (TeX source), Eur. Phys. J. C 80 (2020) 47",
+   "locator": "Table 7, in Sec. 10, Electron trigger evolution and performance in pp data-taking",
+   "quote": "2e17\\_lhvloose\\_nod0 & 2e17\\_lhvloose\\_nod0 (2EM15VHI)",
+   "file": "sources/arxiv/1909.00761/ANA-TRIG-2018-05-PAPER.tex",
+   "sha256": "09fef0bf11d393d2088847f564d57dcc6b66bd88bd10493114584d26ee117366"
+  },
+  {
+   "id": "trig-2e17-eff",
+   "source": "ATLAS:2019dpa, arXiv:1909.00761 (TeX source), Eur. Phys. J. C 80 (2020) 47",
+   "locator": "Sec. 10, Electron trigger evolution and performance in pp data-taking",
+   "quote": "The dielectron triggers with an \\et{} threshold of 17~\\GeV{} have a lower efficiency in 2017\nand 2018 than in previous years for \\et{} below 60~\\GeV.",
+   "file": "sources/arxiv/1909.00761/ANA-TRIG-2018-05-PAPER.tex",
+   "sha256": "09fef0bf11d393d2088847f564d57dcc6b66bd88bd10493114584d26ee117366"
+  },
+  {
+   "id": "trig-g140",
+   "source": "ATLAS:2019dpa, arXiv:1909.00761 (TeX source), Eur. Phys. J. C 80 (2020) 47",
+   "locator": "Table 6, in Sec. 9, Photon trigger evolution and performance in pp data-taking",
+   "quote": "\\multicolumn{2}{c}{g140\\_loose }",
+   "file": "sources/arxiv/1909.00761/ANA-TRIG-2018-05-PAPER.tex",
+   "sha256": "09fef0bf11d393d2088847f564d57dcc6b66bd88bd10493114584d26ee117366"
+  },
+  {
+   "id": "trig-g-eff",
+   "source": "ATLAS:2019dpa, arXiv:1909.00761 (TeX source), Eur. Phys. J. C 80 (2020) 47",
+   "locator": "Abstract",
+   "quote": "the trigger efficiency of a 25~\\gev{} leg of the primary diphoton trigger\nrelative to a tight offline photon selection is more than 96\\% for an offline photon of 30~\\GeV{}.",
+   "file": "sources/arxiv/1909.00761/ANA-TRIG-2018-05-PAPER.tex",
+   "sha256": "09fef0bf11d393d2088847f564d57dcc6b66bd88bd10493114584d26ee117366"
+  },
+  {
+   "id": "trig-gg",
+   "source": "ATLAS:2021uiz, arXiv:2102.13405 (TeX source), Phys. Lett. B 822 (2021) 136651",
+   "locator": "Sec. 3, Data and simulated event samples",
+   "quote": "The data were recorded using a diphoton trigger that required two electromagnetic clusters with transverse energies \\ET\\ above 35 and 25~\\GeV, respectively",
+   "file": "sources/arxiv/2102.13405/ANA-HIGG-2018-27-PAPER.tex",
+   "sha256": "1f9ec9cc6991f0f25e68fe3988c35cdac4ba8a51ff65a779bab6e6692c455515"
+  },
+  {
+   "id": "trig-gg-eff",
+   "source": "ATLAS:2021uiz, arXiv:2102.13405 (TeX source), Phys. Lett. B 822 (2021) 136651",
+   "locator": "Sec. 3, Data and simulated event samples",
+   "quote": "The efficiency of the diphoton trigger with respect to the full event selection is above 99\\% for 2015--2016 and above 98\\% for 2017--2018",
+   "file": "sources/arxiv/2102.13405/ANA-HIGG-2018-27-PAPER.tex",
+   "sha256": "1f9ec9cc6991f0f25e68fe3988c35cdac4ba8a51ff65a779bab6e6692c455515"
+  },
+  {
+   "id": "trig-tau",
+   "source": "ATLAS:2020zms, arXiv:2002.12223 (TeX source), Phys. Rev. Lett. 125 (2020) 051801",
+   "locator": "main text (a letter without numbered sections)",
+   "quote": "Events in the \\hadhad channel are selected by single-$\\tau$ triggers with \\pt thresholds of 80\\,\\GeV{} (5.4\\,fb$^{-1}$ from June 2015 to May 2016), 125\\,\\GeV{} (9.3\\,fb$^{-1}$ in May--June 2016) and 160\\,\\GeV{} (124\\,fb$^{-1}$ from June 2016 to October 2018).",
+   "file": "sources/arxiv/2002.12223/ANA-HDBS-2018-46-PAPER.tex",
+   "sha256": "fcc95ff53ae4aae0c0e857938fe01ac65350d318fb198fc05975c23bbc4975ff"
+  },
+  {
+   "id": "trig-jet",
+   "source": "ATLAS:2019fgd, arXiv:1910.08447 (TeX source), JHEP 03 (2020) 145",
+   "locator": "Sec. 4, Data and event selection",
+   "quote": "Events are selected using a trigger that requires at least one jet with \\pt greater than $420~\\GeV$, the lowest-\\pt non-prescaled single-jet trigger.",
+   "file": "sources/arxiv/1910.08447/ANA-EXOT-2019-03-PAPER.tex",
+   "sha256": "8cb16f005d2194a2bfb251b5afacf517f87ea74d0ccd429b068722bde5e4bdc5"
+  },
+  {
+   "id": "trig-jet-eff",
+   "source": "ATLAS:2019fgd, arXiv:1910.08447 (TeX source), JHEP 03 (2020) 145",
+   "locator": "Sec. 4, Data and event selection",
+   "quote": "A lower bound on the dijet invariant mass \\mjj is required to ensure a fully efficient selection without any kinematic bias",
+   "file": "sources/arxiv/1910.08447/ANA-EXOT-2019-03-PAPER.tex",
+   "sha256": "8cb16f005d2194a2bfb251b5afacf517f87ea74d0ccd429b068722bde5e4bdc5"
+  },
+  {
+   "id": "dvj-lumi",
+   "source": "ATLAS:2023oti, arXiv:2301.13866 (TeX source), JHEP 06 (2023) 200",
+   "locator": "Sec. 3, Data and simulated event samples",
+   "quote": "the total integrated luminosity of the data is 139~\\ifb.",
+   "file": "sources/arxiv/2301.13866/ANA-SUSY-2018-13-PAPER.tex",
+   "sha256": "5f7de1c9ea5e7d69939ba32eec7e29746569069919c6e3075455d59d65883519"
+  },
+  {
+   "id": "dvj-vol",
+   "source": "ATLAS:2023oti, arXiv:2301.13866 (TeX source), JHEP 06 (2023) 200",
+   "locator": "Sec. 5, Event selection",
+   "quote": "The reconstructed vertex must be within a fiducial region, which has an outermost boundary defined as $R_\\text{DV}=\\sqrt{x_\\text{DV}^2+y_\\text{DV}^2}<300$~mm and $|z_\\text{DV}|<300$~mm",
+   "file": "sources/arxiv/2301.13866/ANA-SUSY-2018-13-PAPER.tex",
+   "sha256": "5f7de1c9ea5e7d69939ba32eec7e29746569069919c6e3075455d59d65883519"
+  },
+  {
+   "id": "dvj-rmin",
+   "source": "ATLAS:2023oti, arXiv:2301.13866 (TeX source), JHEP 06 (2023) 200",
+   "locator": "Sec. 5, Event selection",
+   "quote": "the DV must be at least $4$~mm away from any collision vertex in the transverse plane",
+   "file": "sources/arxiv/2301.13866/ANA-SUSY-2018-13-PAPER.tex",
+   "sha256": "5f7de1c9ea5e7d69939ba32eec7e29746569069919c6e3075455d59d65883519"
+  },
+  {
+   "id": "dvj-matveto",
+   "source": "ATLAS:2023oti, arXiv:2301.13866 (TeX source), JHEP 06 (2023) 200",
+   "locator": "Sec. 5, Event selection",
+   "quote": "The material map veto removes 48\\% of the fiducial volume.",
+   "file": "sources/arxiv/2301.13866/ANA-SUSY-2018-13-PAPER.tex",
+   "sha256": "5f7de1c9ea5e7d69939ba32eec7e29746569069919c6e3075455d59d65883519"
+  },
+  {
+   "id": "dvj-jets",
+   "source": "ATLAS:2023oti, arXiv:2301.13866 (TeX source), JHEP 06 (2023) 200",
+   "locator": "Table 2, in Sec. 5, Event selection",
+   "quote": "$n_{\\text{jet}}^{250} \\geq 4$ or $n_{\\text{jet}}^{195} \\geq 5$ or",
+   "file": "sources/arxiv/2301.13866/ANA-SUSY-2018-13-PAPER.tex",
+   "sha256": "5f7de1c9ea5e7d69939ba32eec7e29746569069919c6e3075455d59d65883519"
+  },
+  {
+   "id": "dvj-jets2",
+   "source": "ATLAS:2023oti, arXiv:2301.13866 (TeX source), JHEP 06 (2023) 200",
+   "locator": "Table 2, in Sec. 5, Event selection",
+   "quote": "$n_{\\text{jet}}^{116} \\geq 6$ or $n_{\\text{jet}}^{90} \\geq 7$",
+   "file": "sources/arxiv/2301.13866/ANA-SUSY-2018-13-PAPER.tex",
+   "sha256": "5f7de1c9ea5e7d69939ba32eec7e29746569069919c6e3075455d59d65883519"
+  },
+  {
+   "id": "dvj-offline",
+   "source": "ATLAS:2023oti, arXiv:2301.13866 (TeX source), JHEP 06 (2023) 200",
+   "locator": "Sec. 5, Event selection",
+   "quote": "These thresholds depend on the jet multiplicity and range from 55 to 137~\\GeV\\ for the events passing the Trackless jet filter and from 90 to 250~\\GeV\\ for the events passing the High-\\pT\\ jet filter.",
+   "file": "sources/arxiv/2301.13866/ANA-SUSY-2018-13-PAPER.tex",
+   "sha256": "5f7de1c9ea5e7d69939ba32eec7e29746569069919c6e3075455d59d65883519"
+  },
+  {
+   "id": "dvj-eff",
+   "source": "ATLAS:2023oti, arXiv:2301.13866 (TeX source), JHEP 06 (2023) 200",
+   "locator": "Sec. 5, Event selection",
+   "quote": "For the Strong RPV model, the total efficiency of the high-$\\pt$ jet SR ranges from 50\\% to 80\\% for ${m(\\ninoone)=200}$ \\GeV\\ to ${m(\\ninoone)=1250}$ \\GeV\\ with $m(\\gluino)=2.6$ \\TeV\\ and $\\tau(\\ninoone)=0.1$~ns.",
+   "file": "sources/arxiv/2301.13866/ANA-SUSY-2018-13-PAPER.tex",
+   "sha256": "5f7de1c9ea5e7d69939ba32eec7e29746569069919c6e3075455d59d65883519"
+  },
+  {
+   "id": "dvj-bkg",
+   "source": "ATLAS:2023oti, arXiv:2301.13866 (TeX source), JHEP 06 (2023) 200",
+   "locator": "Table 6, in Sec. 8, Results",
+   "quote": "High-\\pT\\ jet SR   &1 &$0.46^{+0.27}_{-0.30}$",
+   "file": "sources/arxiv/2301.13866/ANA-SUSY-2018-13-PAPER.tex",
+   "sha256": "5f7de1c9ea5e7d69939ba32eec7e29746569069919c6e3075455d59d65883519"
+  },
+  {
+   "id": "dl-lumi",
+   "source": "ATLAS:2020wjh, arXiv:2011.07812 (TeX source), Phys. Rev. Lett. 127 (2021) 051802",
+   "locator": "main text (a letter without numbered sections)",
+   "quote": "This search uses $139~\\ifb$ of data",
+   "file": "sources/arxiv/2011.07812/ANA-SUSY-2018-14-PAPER.tex",
+   "sha256": "0be04ba92f6044c39fa2b2f4d26c6557a5bf7cc59eb0fa879c1569e5630de12a"
+  },
+  {
+   "id": "dl-d0",
+   "source": "ATLAS:2020wjh, arXiv:2011.07812 (TeX source), Phys. Rev. Lett. 127 (2021) 051802",
+   "locator": "main text (a letter without numbered sections)",
+   "quote": "Signal leptons must have high transverse momentum, $\\pt > 65~\\gev$, and large transverse impact parameter, $3~\\text{mm} < \\absdz < 300$~mm, to remove SM backgrounds.",
+   "file": "sources/arxiv/2011.07812/ANA-SUSY-2018-14-PAPER.tex",
+   "sha256": "0be04ba92f6044c39fa2b2f4d26c6557a5bf7cc59eb0fa879c1569e5630de12a"
+  },
+  {
+   "id": "dl-eta",
+   "source": "ATLAS:2020wjh, arXiv:2011.07812 (TeX source), Phys. Rev. Lett. 127 (2021) 051802",
+   "locator": "main text (a letter without numbered sections)",
+   "quote": "to reconstruct electrons, or with tracks composed of segments measured in the MS to reconstruct muons, both in the range $|\\eta| < 2.5$.",
+   "file": "sources/arxiv/2011.07812/ANA-SUSY-2018-14-PAPER.tex",
+   "sha256": "0be04ba92f6044c39fa2b2f4d26c6557a5bf7cc59eb0fa879c1569e5630de12a"
+  },
+  {
+   "id": "dl-sr",
+   "source": "ATLAS:2020wjh, arXiv:2011.07812 (TeX source), Phys. Rev. Lett. 127 (2021) 051802",
+   "locator": "main text (a letter without numbered sections)",
+   "quote": "Three orthogonal signal regions are defined with at least two signal leptons",
+   "file": "sources/arxiv/2011.07812/ANA-SUSY-2018-14-PAPER.tex",
+   "sha256": "0be04ba92f6044c39fa2b2f4d26c6557a5bf7cc59eb0fa879c1569e5630de12a"
+  },
+  {
+   "id": "dl-trig",
+   "source": "ATLAS:2020wjh, arXiv:2011.07812 (TeX source), Phys. Rev. Lett. 127 (2021) 051802",
+   "locator": "main text (a letter without numbered sections)",
+   "quote": "Single-photon and diphoton triggers select EM signatures with energy greater than 140~\\GeV\\ and 50~\\GeV, respectively, and the muon trigger selects MS signatures with transverse momentum (\\pt) greater than 60~\\GeV\\ in the range $|\\eta| < 1.05$.",
+   "file": "sources/arxiv/2011.07812/ANA-SUSY-2018-14-PAPER.tex",
+   "sha256": "0be04ba92f6044c39fa2b2f4d26c6557a5bf7cc59eb0fa879c1569e5630de12a"
+  },
+  {
+   "id": "dl-trig-acc",
+   "source": "ATLAS:2020wjh, arXiv:2011.07812 (TeX source), Phys. Rev. Lett. 127 (2021) 051802",
+   "locator": "main text (a letter without numbered sections)",
+   "quote": "These triggers have an acceptance independent of lepton displacement in the range probed by this search",
+   "file": "sources/arxiv/2011.07812/ANA-SUSY-2018-14-PAPER.tex",
+   "sha256": "0be04ba92f6044c39fa2b2f4d26c6557a5bf7cc59eb0fa879c1569e5630de12a"
+  },
+  {
+   "id": "dl-eff",
+   "source": "ATLAS:2020wjh, arXiv:2011.07812 (TeX source), Phys. Rev. Lett. 127 (2021) 051802",
+   "locator": "Fig. 1 (extended tracking, modified identification, read off by eye to about 0.05: about 0.6 (0.65) for electrons (muons) near |d0| = 50 mm, 0.35 (0.45) at 100-150 mm, 0.25 (0.33) at 150-200 mm and 0.07 (0.14) at 200-300 mm); quoted from its caption",
+   "quote": "Electron (left) and muon (right) reconstruction and identification efficiency in signal MC simulation.",
+   "file": "sources/arxiv/2011.07812/ANA-SUSY-2018-14-PAPER.tex",
+   "sha256": "0be04ba92f6044c39fa2b2f4d26c6557a5bf7cc59eb0fa879c1569e5630de12a"
+  },
+  {
+   "id": "dl-bkg",
+   "source": "ATLAS:2020wjh, arXiv:2011.07812 (TeX source), Phys. Rev. Lett. 127 (2021) 051802",
+   "locator": "Table 2, in main text (a letter without numbered sections)",
+   "quote": "Expected background \t& $0.46 \\pm 0.10$ \t& $0.11 ^{+0.20}_{-0.11}$\t& $0.007^{+0.019}_{-0.007}$",
+   "file": "sources/arxiv/2011.07812/ANA-SUSY-2018-14-PAPER.tex",
+   "sha256": "0be04ba92f6044c39fa2b2f4d26c6557a5bf7cc59eb0fa879c1569e5630de12a"
+  },
+  {
+   "id": "ms-lumi",
+   "source": "ATLAS:2022gbw, arXiv:2203.00587 (TeX source), Phys. Rev. D 106 (2022) 032005",
+   "locator": "Sec. 5, Data and MC simulation",
+   "quote": "the total integrated luminosity is 139~fb$^{-1}$.",
+   "file": "sources/arxiv/2203.00587/ANA-EXOT-2019-24-PAPER.tex",
+   "sha256": "e56c3979bf01d4531ff3e326d477e86df727471708d98f902b8dd595fd6687b1"
+  },
+  {
+   "id": "ms-range",
+   "source": "ATLAS:2022gbw, arXiv:2203.00587 (TeX source), Phys. Rev. D 106 (2022) 032005",
+   "locator": "Abstract",
+   "quote": "displaced between 3 m and 14 m with respect to the primary interaction vertex",
+   "file": "sources/arxiv/2203.00587/ANA-EXOT-2019-24-PAPER.tex",
+   "sha256": "e56c3979bf01d4531ff3e326d477e86df727471708d98f902b8dd595fd6687b1"
+  },
+  {
+   "id": "ms-vol",
+   "source": "ATLAS:2022gbw, arXiv:2203.00587 (TeX source), Phys. Rev. D 106 (2022) 032005",
+   "locator": "Table 2, in Sec. 7, Event selection",
+   "quote": "MS DV with $3\\,\\text{m} < L_{xy} < 8\\,\\text{m}$ & MS DV with $L_{xy} < 10\\,\\text{m}$ and $5\\,\\text{m} < |L_z| < 15\\,\\text{m}$",
+   "file": "sources/arxiv/2203.00587/ANA-EXOT-2019-24-PAPER.tex",
+   "sha256": "e56c3979bf01d4531ff3e326d477e86df727471708d98f902b8dd595fd6687b1"
+  },
+  {
+   "id": "ms-eta",
+   "source": "ATLAS:2022gbw, arXiv:2203.00587 (TeX source), Phys. Rev. D 106 (2022) 032005",
+   "locator": "Table 2, in Sec. 7, Event selection",
+   "quote": "MS DV with $|\\eta_{\\textrm{vx}}| < 0.7$  & MS DV with $1.3 < |\\eta_{\\textrm{vx}}| < 2.5$",
+   "file": "sources/arxiv/2203.00587/ANA-EXOT-2019-24-PAPER.tex",
+   "sha256": "e56c3979bf01d4531ff3e326d477e86df727471708d98f902b8dd595fd6687b1"
+  },
+  {
+   "id": "ms-trig",
+   "source": "ATLAS:2022gbw, arXiv:2203.00587 (TeX source), Phys. Rev. D 106 (2022) 032005",
+   "locator": "Sec. 6, Trigger selection and event reconstruction",
+   "quote": "Events must contain at L1 two muon RoIs with a \\pT higher than 10~\\GeV, and in the HLT a cluster of three (four) muon RoIs within a $\\Delta R=0.4$ cone centered on the L1 object in the barrel (endcaps).",
+   "file": "sources/arxiv/2203.00587/ANA-EXOT-2019-24-PAPER.tex",
+   "sha256": "e56c3979bf01d4531ff3e326d477e86df727471708d98f902b8dd595fd6687b1"
+  },
+  {
+   "id": "ms-eff",
+   "source": "ATLAS:2022gbw, arXiv:2203.00587 (TeX source), Phys. Rev. D 106 (2022) 032005",
+   "locator": "Sec. 7, Event selection",
+   "quote": "the MS barrel vertex reconstruction efficiency is $\\mathcal{O}(2-15)$\\% near the outer edge of the hadronic calorimeter ($r\\approx4$\\,m) and decreases substantially as the decay occurs closer to the middle stations ($r\\approx7$\\,m).",
+   "file": "sources/arxiv/2203.00587/ANA-EXOT-2019-24-PAPER.tex",
+   "sha256": "e56c3979bf01d4531ff3e326d477e86df727471708d98f902b8dd595fd6687b1"
+  },
+  {
+   "id": "ms-eff-ec",
+   "source": "ATLAS:2022gbw, arXiv:2203.00587 (TeX source), Phys. Rev. D 106 (2022) 032005",
+   "locator": "Sec. 7, Event selection",
+   "quote": "The efficiency for reconstructing vertices is higher in the MS endcaps due to a more efficient selection and vertex reconstruction, and it reaches 40\\% for higher-mass benchmark models.",
+   "file": "sources/arxiv/2203.00587/ANA-EXOT-2019-24-PAPER.tex",
+   "sha256": "e56c3979bf01d4531ff3e326d477e86df727471708d98f902b8dd595fd6687b1"
+  },
+  {
+   "id": "ms-bkg",
+   "source": "ATLAS:2022gbw, arXiv:2203.00587 (TeX source), Phys. Rev. D 106 (2022) 032005",
+   "locator": "Sec. 8, Background estimation",
+   "quote": "The number of expected background events with two MS DVs is $0.32 \\pm 0.05$, where the uncertainty is statistical only.",
+   "file": "sources/arxiv/2203.00587/ANA-EXOT-2019-24-PAPER.tex",
+   "sha256": "e56c3979bf01d4531ff3e326d477e86df727471708d98f902b8dd595fd6687b1"
+  },
+  {
+   "id": "monojet-sr-yields",
+   "source": "ATLAS:2021kxv, arXiv:2102.10874 (TeX source), Phys. Rev. D 103 (2021) 112006",
+   "locator": "Sec. 8, Results and interpretations, the table labelled tab:srsum (data and SM predictions in the signal region)",
+   "quote": "IM0 && 3\\,120\\,000 & 40\\,000 && 3\\,148\\,643 && EM0 && 1\\,783\\,000 & 26\\,000 && 1\\,791\\,624\\\\",
+   "file": "sources/arxiv/2102.10874/ANA-EXOT-2018-06-PAPER.tex",
+   "sha256": "01b2a7b691e2aff4abff1d55462b02ed7fb84dbda211e3862c4e5b7231d93609"
+  },
+  {
+   "id": "monojet-selection",
+   "source": "ATLAS:2021kxv, arXiv:2102.10874 (TeX source), Phys. Rev. D 103 (2021) 112006",
+   "locator": "Sec. 6, Background estimation, the table labelled tab:regions (event selection criteria)",
+   "quote": "\\multicolumn{6}{c}{up to $4$ with $\\pt>\\SI{30}{GeV}, |\\eta|<2.8$}",
+   "file": "sources/arxiv/2102.10874/ANA-EXOT-2018-06-PAPER.tex",
+   "sha256": "01b2a7b691e2aff4abff1d55462b02ed7fb84dbda211e3862c4e5b7231d93609"
+  },
+  {
+   "id": "fake-g-rej-def",
+   "source": "ATLAS:2016ecu, arXiv:1606.01813 (TeX source), Eur. Phys. J. C 76 (2016) 666",
+   "locator": "Sec. Photon reconstruction and identification, subsection Photon identification (file ReconstructionAndIdentification.tex)",
+   "quote": "The rejection factor is defined as the ratio of the \nnumber of initial jets with $\\pT>40$~\\GeV\\ \nin the acceptance of the calorimeter to the number of\nreconstructed background photon candidates satisfying the\nidentification criteria.",
+   "file": "sources/arxiv/1606.01813/ReconstructionAndIdentification.tex",
+   "sha256": "8cb20f88dde03db95ef0284564f1643cdebc23a28cded2b966de7c2b8207c284"
+  },
+  {
+   "id": "fake-g-tight",
+   "source": "ATLAS:2016ecu, arXiv:1606.01813 (TeX source), Eur. Phys. J. C 76 (2016) 666",
+   "locator": "Sec. Photon reconstruction and identification, subsection Photon identification (file ReconstructionAndIdentification.tex)",
+   "quote": "about 85\\% for photon candidates with transverse energy $\\ET > 40~\\GeV$\nand a corresponding background rejection factor of about\n5000~\\cite{ATL-PHYS-PUB-2011-007}.",
+   "file": "sources/arxiv/1606.01813/ReconstructionAndIdentification.tex",
+   "sha256": "8cb20f88dde03db95ef0284564f1643cdebc23a28cded2b966de7c2b8207c284"
+  },
+  {
+   "id": "fake-g-meson",
+   "source": "ATLAS:2016ecu, arXiv:1606.01813 (TeX source), Eur. Phys. J. C 76 (2016) 666",
+   "locator": "Sec. Photon reconstruction and identification, subsection Photon identification (file ReconstructionAndIdentification.tex)",
+   "quote": "jets where a neutral meson carries most of the jet energy.",
+   "file": "sources/arxiv/1606.01813/ReconstructionAndIdentification.tex",
+   "sha256": "8cb20f88dde03db95ef0284564f1643cdebc23a28cded2b966de7c2b8207c284"
+  },
+  {
+   "id": "fake-g-iso",
+   "source": "ATLAS:2016gzy, arXiv:1606.03833 (TeX source), JHEP 09 (2016) 001",
+   "locator": "Sec. Photon selection (file DiphotonPublication.tex)",
+   "quote": "The isolation requirement reduces the \nrate at which jet are misidentified as photons by about one order of magnitude.",
+   "file": "sources/arxiv/1606.03833/DiphotonPublication.tex",
+   "sha256": "e999503e3246e93d813c16ef7f9ff58401819044bc15f4a77a836e95f770b1f7"
+  },
+  {
+   "id": "fake-e-jets",
+   "source": "ATLAS:2016tmt, arXiv:1612.01456 (TeX source), Eur. Phys. J. C 77 (2017) 195",
+   "locator": "Sec. Identification efficiency for background processes, subsection Background efficiency from Monte Carlo simulation (file Rejection.tex)",
+   "quote": "$8.89\\%\\pm0.16\\%$ (stat.) of the simulated jets built from hadrons, photon conversions or heavy-flavour decays are reconstructed as electrons with \\et\\ $>$ 20~\\GeV\\ and pass trigger \nand track quality requirements.",
+   "file": "sources/arxiv/1612.01456/Rejection.tex",
+   "sha256": "f008da36d52f14335d7630e4339c35828c1803a88a8e0eefe355dfb1ec214a42"
+  },
+  {
+   "id": "fake-e-multiply",
+   "source": "ATLAS:2016tmt, arXiv:1612.01456 (TeX source), Eur. Phys. J. C 77 (2017) 195",
+   "locator": "Sec. Identification efficiency for background processes, subsection Background efficiency from Monte Carlo simulation (file Rejection.tex)",
+   "quote": "The efficiencies in Table~\\ref{tab:bkg_composition_table1} can be multiplied by this number to obtain absolute background efficiencies for jets with \\et\\ $>$ 20~\\GeV.",
+   "file": "sources/arxiv/1612.01456/Rejection.tex",
+   "sha256": "f008da36d52f14335d7630e4339c35828c1803a88a8e0eefe355dfb1ec214a42"
+  },
+  {
+   "id": "fake-e-columns",
+   "source": "ATLAS:2016tmt, arXiv:1612.01456 (TeX source), Eur. Phys. J. C 77 (2017) 195",
+   "locator": "Table 3 (tab:bkg_composition_table1), header (file Rejection.tex)",
+   "quote": "(prompt iso $e$) & (prompt $e$ excluded) & non-iso $e$ & bkg $e$ & hadron & non-iso $e$ & bkg $e$ & hadron \\\\\\hline",
+   "file": "sources/arxiv/1612.01456/Rejection.tex",
+   "sha256": "f008da36d52f14335d7630e4339c35828c1803a88a8e0eefe355dfb1ec214a42"
+  },
+  {
+   "id": "fake-e-composition",
+   "source": "ATLAS:2016tmt, arXiv:1612.01456 (TeX source), Eur. Phys. J. C 77 (2017) 195",
+   "locator": "Table 3 (tab:bkg_composition_table1), track quality row (file Rejection.tex)",
+   "quote": "Track quality        & 100            & 100         & \\hphantom{0}1.1 & 16.1 & 82.8   & 100             & 100          & 100                \\\\\\hline",
+   "file": "sources/arxiv/1612.01456/Rejection.tex",
+   "sha256": "f008da36d52f14335d7630e4339c35828c1803a88a8e0eefe355dfb1ec214a42"
+  },
+  {
+   "id": "fake-e-loose",
+   "source": "ATLAS:2016tmt, arXiv:1612.01456 (TeX source), Eur. Phys. J. C 77 (2017) 195",
+   "locator": "Table 3 (tab:bkg_composition_table1), LooseLH row (file Rejection.tex)",
+   "quote": "\\looseLLH          & 92.8 $\\pm$ 0.2 & 0.94 $\\pm$ 0.02 & 40.2 & 42.0 & 17.9 & 34.8$\\pm$0.8 & \\hphantom{0}2.44$\\pm$0.07 & 0.20$\\pm$0.01   \\\\\\hline",
+   "file": "sources/arxiv/1612.01456/Rejection.tex",
+   "sha256": "f008da36d52f14335d7630e4339c35828c1803a88a8e0eefe355dfb1ec214a42"
+  },
+  {
+   "id": "fake-e-run2",
+   "source": "ATLAS:2019jvq, arXiv:1902.04655 (TeX source), Eur. Phys. J. C 79 (2019) 639",
+   "locator": "Subsection LH-identification operating points and their corresponding efficiencies (file sections/identification.tex)",
+   "quote": "The factors mentioned above are similar to those published in Table~3 of the ATLAS Run-1 publication~\\cite{PERF-2016-01}",
+   "file": "sources/arxiv/1902.04655/sections/identification.tex",
+   "sha256": "2be4f048bfab4a89b91046b973a22bcfc7c8c94754174ca43c213b6aa442eed7"
+  },
+  {
+   "id": "fake-e-ambiguity",
+   "source": "ATLAS:2019jvq, arXiv:1902.04655 (TeX source), Eur. Phys. J. C 79 (2019) 639",
+   "locator": "Subsection LH-identification operating points and their corresponding efficiencies (file sections/identification.tex)",
+   "quote": "Computations and measurements of the rejection, especially absolute rejections, are typically associated with large uncertainties due to ambiguities in the definition of the denominator, and the diversity of the sources of background.",
+   "file": "sources/arxiv/1902.04655/sections/identification.tex",
+   "sha256": "2be4f048bfab4a89b91046b973a22bcfc7c8c94754174ca43c213b6aa442eed7"
+  },
+  {
+   "id": "fake-eg-def",
+   "source": "ATLAS:2018fzd, arXiv:1810.05087 (TeX source), Eur. Phys. J. C 79 (2019) 205",
+   "locator": "Sec. Measurement of the e-to-gamma fake-rate (file photonID_egfake.tex)",
+   "quote": "The electron-to-photon fake-rate is defined as the ratio of the probability of wrongly reconstructing and identifying an electron as a photon to the probability of correctly reconstructing an electron:",
+   "file": "sources/arxiv/1810.05087/photonID_egfake.tex",
+   "sha256": "78cc5c5f19abad230f01dd842cfa13b8ec2dba6b3bc002cba18ea5d9543ee3fc"
+  },
+  {
+   "id": "fake-eg-int",
+   "source": "ATLAS:2018fzd, arXiv:1810.05087 (TeX source), Eur. Phys. J. C 79 (2019) 205",
+   "locator": "Sec. Measurement of the e-to-gamma fake-rate (file photonID_egfake.tex)",
+   "quote": "The integrated $e\\to\\gamma$ fake-rate, averaged over $\\eta$ and for $\\pt > 25\\,\\GeV$, is 0.015 $\\pm$ 0.001 for converted photons and 0.030 $\\pm$ 0.002 for unconverted photons.",
+   "file": "sources/arxiv/1810.05087/photonID_egfake.tex",
+   "sha256": "78cc5c5f19abad230f01dd842cfa13b8ec2dba6b3bc002cba18ea5d9543ee3fc"
+  },
+  {
+   "id": "fake-eg-regions",
+   "source": "ATLAS:2018fzd, arXiv:1810.05087 (TeX source), Eur. Phys. J. C 79 (2019) 205",
+   "locator": "Sec. Measurement of the e-to-gamma fake-rate (file photonID_egfake.tex)",
+   "quote": "The fake-rate of electrons reconstructed as converted (unconverted) photons is 2--4\\,\\% (1--2\\,\\%) in the barrel and 4--12\\,\\% (2--4\\,\\%) in the endcaps.",
+   "file": "sources/arxiv/1810.05087/photonID_egfake.tex",
+   "sha256": "78cc5c5f19abad230f01dd842cfa13b8ec2dba6b3bc002cba18ea5d9543ee3fc"
+  },
+  {
+   "id": "fake-eg-wp",
+   "source": "ATLAS:2018fzd, arXiv:1810.05087 (TeX source), Eur. Phys. J. C 79 (2019) 205",
+   "locator": "Sec. Measurement of the e-to-gamma fake-rate (file photonID_egfake.tex)",
+   "quote": "Photon candidates are required to meet the tight identification criterion and the \\emph{loose} isolation criterion",
+   "file": "sources/arxiv/1810.05087/photonID_egfake.tex",
+   "sha256": "78cc5c5f19abad230f01dd842cfa13b8ec2dba6b3bc002cba18ea5d9543ee3fc"
+  },
+  {
+   "id": "fake-g-loose",
+   "source": "ATLAS:2016ecu, arXiv:1606.01813 (TeX source), Eur. Phys. J. C 76 (2016) 666",
+   "locator": "Sec. Photon reconstruction and identification, subsection Photon identification (file ReconstructionAndIdentification.tex)",
+   "quote": "Their efficiency rises from 97\\% at $\\ET^\\gamma = 20~\\GeV$ to above\n99\\% for $\\ET^\\gamma > 40~\\GeV$ for both the converted and unconverted photons,\nand the corresponding background rejection factor is about\n1000~\\cite{ATL-PHYS-PUB-2011-007}.",
+   "file": "sources/arxiv/1606.01813/ReconstructionAndIdentification.tex",
+   "sha256": "8cb20f88dde03db95ef0284564f1643cdebc23a28cded2b966de7c2b8207c284"
+  },
+  {
+   "id": "fake-g-loose-def",
+   "source": "ATLAS:2016ecu, arXiv:1606.01813 (TeX source), Eur. Phys. J. C 76 (2016) 666",
+   "locator": "Sec. Photon reconstruction and identification, subsection Photon identification (file ReconstructionAndIdentification.tex)",
+   "quote": "a high prompt-photon identification efficiency with respect to reconstruction.",
+   "file": "sources/arxiv/1606.01813/ReconstructionAndIdentification.tex",
+   "sha256": "8cb20f88dde03db95ef0284564f1643cdebc23a28cded2b966de7c2b8207c284"
+  },
+  {
+   "id": "e-wp-eff",
+   "source": "ATLAS:2019jvq, arXiv:1902.04655 (TeX source), Eur. Phys. J. C 79 (2019) 639",
+   "locator": "Subsection LH-identification operating points and their corresponding efficiencies (file sections/identification.tex)",
+   "quote": "a prompt electron with $\\Et = 40$~\\GeV\\ are 93\\%, 88\\%, and 80\\% for the\n\\Loose, \\Medium, and \\Tight operating points, respectively.",
+   "file": "sources/arxiv/1902.04655/sections/identification.tex",
+   "sha256": "2be4f048bfab4a89b91046b973a22bcfc7c8c94754174ca43c213b6aa442eed7"
+  },
+  {
+   "id": "fake-e-wp-rej",
+   "source": "ATLAS:2019jvq, arXiv:1902.04655 (TeX source), Eur. Phys. J. C 79 (2019) 639",
+   "locator": "Subsection LH-identification operating points and their corresponding efficiencies (file sections/identification.tex)",
+   "quote": "the rejection factors for misidentified electrons from multijet production (evaluated with the two-to-two process simulation sample described in Section~\\ref{sec:samples}) increase typically by factors of approximately 2.5 for \\Medium and 5 for \\Tight compared to \\Loose, in the \\ET range of $4-50$~\\GeV.",
+   "file": "sources/arxiv/1902.04655/sections/identification.tex",
+   "sha256": "2be4f048bfab4a89b91046b973a22bcfc7c8c94754174ca43c213b6aa442eed7"
+  },
+  {
+   "id": "fake-eg-eiso",
+   "source": "ATLAS:2018fzd, arXiv:1810.05087 (TeX source), Eur. Phys. J. C 79 (2019) 205",
+   "locator": "Sec. Measurement of the e-to-gamma fake-rate (file photonID_egfake.tex)",
+   "quote": "Electron candidates are required to satisfy the electron tight identification criterion and the electron tight isolation criterion",
+   "file": "sources/arxiv/1810.05087/photonID_egfake.tex",
+   "sha256": "78cc5c5f19abad230f01dd842cfa13b8ec2dba6b3bc002cba18ea5d9543ee3fc"
+  },
+  {
+   "id": "e-iso-fixtight",
+   "source": "ATLAS:2019jvq, arXiv:1902.04655 (TeX source), Eur. Phys. J. C 79 (2019) 639",
+   "locator": "Table 3 (tab:leptonWP), Sec. Isolation (file sections/isolation.tex)",
+   "quote": "Fix (Tight)             & $\\ETcorr/\\pt<0.06$  & $\\pTvar/\\pt<0.06$  & - \\\\",
+   "file": "sources/arxiv/1902.04655/sections/isolation.tex",
+   "sha256": "84a46fb1b6fbae72569500c776928662ca1309f7ce1a475b748c965c529e9625"
+  }
+ ],
+ "notes": [
+  "Version 0.1.1 is the crude description (objects, triggers, prompt and displaced regions) in HEPTAPOD's experiment format with its background library; it has no published signatures or calibration.",
+  "No electron-muon trigger is described; electron-muon final states are recorded through the single-lepton triggers.",
+  "The muon-spectrometer endcap volume (5 m $< |z| <$ 15 m), which has the higher vertex efficiency, cannot be written as one cylinder about the beam axis and is not described; neither are the calorimeter-ratio (displaced jets in the calorimeter) searches.",
+  "The luminosity is the 139 fb$^{-1}$ used by the searches cited; the later Run 2 luminosity paper (arXiv:2212.09379) quotes 140.1 fb$^{-1}$, a 0.8% change that is not applied.",
+  "Version 0.1.2 adds the misidentification rates (jets reconstructed as photons and electrons, electrons as photons), which the screen applies to background and signal in the prompt region; the rest is 0.1.1's."
+ ],
+ "backgrounds": {
+  "library": "data/backgrounds/atlas-13tev-run2/library.json"
+ }
+}

@@ -1,0 +1,9 @@
+# Papers the data cite are not tracked (see .gitignore and CITATIONS.md); these
+# lines keep any saved source a checkout fetched out of release archives too.
+data/experiments/*/sources/arxiv export-ignore
+data/experiments/*/sources/journal export-ignore
+data/experiments/*/sources/preprint export-ignore
+data/backgrounds/*/sources export-ignore
+data/hadrons/sources/arxiv export-ignore
+data/hadrons/sources/journal export-ignore
+data/hadrons/sources/preprint export-ignore

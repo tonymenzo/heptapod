@@ -1,0 +1,1702 @@
+{
+  "status_code": 200,
+  "status_message": "OK",
+  "request_timestamp": "2026-11-13 10:51:03 PST",
+  "request_url": "https://pdgapi.lbl.gov/summaries/S010",
+  "edition": "2026",
+  "about": "For further information see https://pdg.lbl.gov/api",
+  "pdgid": "S010",
+  "description": "K+-",
+  "summaries": {
+    "properties": [
+      {
+        "pdgid": "S010M",
+        "description": "K+- MASS",
+        "pdg_values": [
+          {
+            "value": 493.6765994580406,
+            "error_positive": 0.01540566522607151,
+            "error_negative": 0.01540566522607151,
+            "value_text": "493.677+-0.015",
+            "unit": "MeV",
+            "scale_factor": 2.81252,
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S010DM",
+        "description": "mass(K+)-mass(K-)",
+        "pdg_values": [
+          {
+            "value": -0.032,
+            "error_positive": 0.09,
+            "error_negative": 0.09,
+            "value_text": "-0.03+-0.09",
+            "unit": "MeV",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S010T",
+        "description": "K+- MEAN LIFE",
+        "pdg_values": [
+          {
+            "value": 1.237976028279926E-8,
+            "error_positive": 2.022692731624734E-11,
+            "error_negative": 2.022692731624734E-11,
+            "value_text": "(1.2380+-0.0020)E-8",
+            "unit": "s",
+            "scale_factor": 1.839949,
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S010DT",
+        "description": "(meanlife(K+)-meanlife(K-))/meanlife(average)",
+        "pdg_values": [
+          {
+            "value": 9.638168456755229E-4,
+            "error_positive": 9.25833163781706E-4,
+            "error_negative": 9.25833163781706E-4,
+            "value_text": "(1.0+-0.9)E-3",
+            "scale_factor": 1.248079,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S010D1",
+        "description": "Delta(K+- --> mu+- nu_mu) RATE DIFFERENCE/SUM",
+        "pdg_values": [
+          {
+            "value": -0.0027,
+            "error_positive": 0.0021,
+            "error_negative": 0.0021,
+            "value_text": "-0.0027+-0.0021",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S010D4",
+        "description": "Delta(K+- --> pi+- pi0) RATE DIFFERENCE/SUM",
+        "pdg_values": [
+          {
+            "value": 0.004,
+            "error_positive": 0.006,
+            "error_negative": 0.006,
+            "value_text": "0.004+-0.006",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S010CPE",
+        "description": "Delta(K+- --> pi+- e+ e-) RATE DIFFERENCE/SUM",
+        "pdg_values": [
+          {
+            "value": -0.022,
+            "error_positive": 0.01615549442140351,
+            "error_negative": 0.01615549442140351,
+            "value_text": "-0.022+-0.016",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S010CP",
+        "description": "Delta(K+- --> pi+- mu+ mu-) RATE DIFFERENCE/SUM",
+        "pdg_values": [
+          {
+            "value": 0.009847494553376905,
+            "error_positive": 0.02256840827832797,
+            "error_negative": 0.02256840827832797,
+            "value_text": "0.010+-0.023",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S010CPG",
+        "description": "Delta(K+- --> pi+- pi0 gamma) RATE DIFFERENCE/SUM",
+        "pdg_values": [
+          {
+            "value": 2.335133339343607E-5,
+            "error_positive": 0.001163275881210329,
+            "error_negative": 0.001163275881210329,
+            "value_text": "0.0000+-0.0012",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S010D2",
+        "description": "Delta(K+- --> pi+- pi+ pi-) RATE DIFFERENCE/SUM",
+        "pdg_values": [
+          {
+            "value": 4.0E-4,
+            "error_positive": 6.0E-4,
+            "error_negative": 6.0E-4,
+            "value_text": "(4+-6)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S010D3",
+        "description": "Delta(K+- --> pi+- pi0 pi0) RATE DIFFERENCE/SUM",
+        "pdg_values": [
+          {
+            "value": -2.01990828766357E-4,
+            "error_positive": 0.002760243907080352,
+            "error_negative": 0.002760243907080352,
+            "value_text": "-0.0002+-0.0028",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S010PTM",
+        "description": "P(T) in K+ --> pi0 mu+ nu_mu",
+        "pdg_values": [
+          {
+            "value": -0.0017,
+            "error_positive": 0.002549509756796392,
+            "error_negative": 0.002549509756796392,
+            "value_text": "-0.0017+-0.0025",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S010PT",
+        "description": "P(T) in K+ --> mu+ nu_mu gamma",
+        "pdg_values": [
+          {
+            "value": -0.0064,
+            "error_positive": 0.01852700731364891,
+            "error_negative": 0.01852700731364891,
+            "value_text": "-0.006+-0.019",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S010IXI",
+        "description": "Im(xi) in K+ --> pi0 mu+ nu_mu DECAY (from transverse mu pol.)",
+        "pdg_values": [
+          {
+            "value": -0.006285021136888592,
+            "error_positive": 0.007585267388847604,
+            "error_negative": 0.007585267388847604,
+            "value_text": "-0.006+-0.008",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S010GT",
+        "description": "LINEAR COEFFICIENT g FOR K+- --> pi+- pi+ pi-",
+        "pdg_values": [
+          {
+            "value": -0.21134,
+            "error_positive": 1.7E-4,
+            "error_negative": 1.7E-4,
+            "value_text": "-0.21134+-0.00017",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S010HT",
+        "description": "QUADRATIC COEFFICIENT h FOR K+- --> pi+- pi+ pi-",
+        "pdg_values": [
+          {
+            "value": 0.01848,
+            "error_positive": 4.0E-4,
+            "error_negative": 4.0E-4,
+            "value_text": "0.0185+-0.0004",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S010KT",
+        "description": "QUADRATIC COEFFICIENT k FOR K+- --> pi+- pi+ pi-",
+        "pdg_values": [
+          {
+            "value": -0.00463,
+            "error_positive": 1.4E-4,
+            "error_negative": 1.4E-4,
+            "value_text": "-0.00463+-0.00014",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S010DG",
+        "description": "(g(+) - g(-)) / (g(+) + g(-))  FOR K+- --> pi+- pi+ pi-",
+        "pdg_values": [
+          {
+            "value": -1.5E-4,
+            "error_positive": 2.193171219946131E-4,
+            "error_negative": 2.193171219946131E-4,
+            "value_text": "(-1.5+-2.2)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S010GTP",
+        "description": "LINEAR COEFFICIENT g FOR K+- --> pi+- pi0 pi0",
+        "pdg_values": [
+          {
+            "value": 0.6264225721784777,
+            "error_positive": 0.007423450110868694,
+            "error_negative": 0.007423450110868694,
+            "value_text": "0.626+-0.007",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S010HTP",
+        "description": "QUADRATIC COEFFICIENT h FOR K+- --> pi+- pi0 pi0",
+        "pdg_values": [
+          {
+            "value": 0.05174767093004895,
+            "error_positive": 0.00767737257019333,
+            "error_negative": 0.00767737257019333,
+            "value_text": "0.052+-0.008",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S010KTP",
+        "description": "QUADRATIC COEFFICIENT k FOR K+- --> pi+- pi0 pi0",
+        "pdg_values": [
+          {
+            "value": 0.005406364749082009,
+            "error_positive": 0.003508529088487701,
+            "error_negative": 0.003508529088487701,
+            "value_text": "0.0054+-0.0035",
+            "scale_factor": 2.518961,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S010DG0",
+        "description": "(g(+) - g(-)) / (g(+) + g(-))  FOR K+- --> pi+- pi0 pi0",
+        "pdg_values": [
+          {
+            "value": 1.801845280340667E-4,
+            "error_positive": 1.794439799621085E-4,
+            "error_negative": 1.794439799621085E-4,
+            "value_text": "(1.8+-1.8)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S010G0",
+        "description": "LINEAR COEFFICIENT electron g-factor(0) FOR K+- --> pi+- pi0 pi0",
+        "pdg_values": [
+          {
+            "value": 0.6525,
+            "error_positive": 0.003420526275297414,
+            "error_negative": 0.003420526275297414,
+            "value_text": "0.6525+-0.0034",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S010HP",
+        "description": "QUADRATIC COEFFICIENT h**' FOR K+- --> pi+- pi0 pi0",
+        "pdg_values": [
+          {
+            "value": -0.0433,
+            "error_positive": 0.002720294101747088,
+            "error_negative": 0.002720294101747088,
+            "value_text": "-0.0433+-0.0027",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S010K0F",
+        "description": "QUADRATIC COEFFICIENT k_0 FOR K+- --> pi+- pi0 pi0",
+        "pdg_values": [
+          {
+            "value": 0.0095,
+            "error_positive": 5.092150822589606E-4,
+            "error_negative": 5.092150822589606E-4,
+            "value_text": "0.0095+-0.0005",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S010GBB",
+        "description": "LINEAR COEFFICIENT g_BB FOR K+- --> pi+- pi0 pi0",
+        "pdg_values": [
+          {
+            "value": 0.6219,
+            "error_positive": 0.003420526275297414,
+            "error_negative": 0.003420526275297414,
+            "value_text": "0.6219+-0.0034",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S010HBB",
+        "description": "QUADRATIC COEFFICIENT h_BB' FOR K+- --> pi+- pi0 pi0",
+        "pdg_values": [
+          {
+            "value": -0.052,
+            "error_positive": 0.002751363298439521,
+            "error_negative": 0.002751363298439521,
+            "value_text": "-0.0520+-0.0028",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S010L+E",
+        "description": "lambda(+) (LINEAR ENERGY DEPENDENCE OF f(+) IN K_e3+- DECAY)",
+        "pdg_values": [
+          {
+            "value": 0.02959007609508999,
+            "error_positive": 2.485424441286581E-4,
+            "error_negative": 2.485424441286581E-4,
+            "value_text": "0.02959+-0.00025",
+            "scale_factor": 1.009716,
+            "comment": "Assuming mu-e universality",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S010L+M",
+        "description": "lambda(+) (LINEAR ENERGY DEPENDENCE OF f(+) IN K_mu3+- DECAY)",
+        "pdg_values": [
+          {
+            "value": 0.0295900760951392,
+            "error_positive": 2.485424443231699E-4,
+            "error_negative": 2.485424443231699E-4,
+            "value_text": "0.02959+-0.00025",
+            "scale_factor": 1.009716,
+            "comment": "Assuming mu-e universality",
+            "type": "OUR FIT"
+          },
+          {
+            "value": 0.03092148380077356,
+            "error_positive": 0.002470793670476715,
+            "error_negative": 0.002470793670476715,
+            "value_text": "0.0309+-0.0025",
+            "scale_factor": 1.502063,
+            "comment": "Not assuming mu-e universality",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S010L0",
+        "description": "lambda(0) (LINEAR ENERGY DEPENDENCE OF f(0) IN K_mu3+- DECAY)",
+        "pdg_values": [
+          {
+            "value": 0.01760433321160958,
+            "error_positive": 0.00252773533080288,
+            "error_negative": 0.00252773533080288,
+            "value_text": "0.0176+-0.0025",
+            "scale_factor": 2.653633,
+            "comment": "Assuming mu-e universality",
+            "type": "OUR FIT"
+          },
+          {
+            "value": 0.017309977618094,
+            "error_positive": 0.002697298420210445,
+            "error_negative": 0.002697298420210445,
+            "value_text": "0.0173+-0.0027",
+            "scale_factor": 2.649177,
+            "comment": "Not assuming mu-e universality",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S010LPE",
+        "description": "lambda'(+) (LINEAR K_e3+- FORM FACTOR FROM QUADRATIC FIT)",
+        "pdg_values": [
+          {
+            "value": 0.0258918655408271,
+            "error_positive": 4.161838780482147E-4,
+            "error_negative": 4.161838780482147E-4,
+            "value_text": "0.0259+-0.0004",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S010LQE",
+        "description": "lambda''(+)(QUADRATIC K_e3+- FORM FACTOR)",
+        "pdg_values": [
+          {
+            "value": 0.001862433512093468,
+            "error_positive": 2.075719284478123E-4,
+            "error_negative": 2.075719284478123E-4,
+            "value_text": "0.00186+-0.00021",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S010LPM",
+        "description": "lambda'(+) (LINEAR K_mu3+- FORM FACTOR FROM QUADRATIC FIT)",
+        "pdg_values": [
+          {
+            "value": 0.02427,
+            "error_positive": 0.004080012254883556,
+            "error_negative": 0.004080012254883556,
+            "value_text": "0.024+-0.004",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S010LQM",
+        "description": "lambda''(+) (QUADRATIC K_mu3+- FORM FACTOR)",
+        "pdg_values": [
+          {
+            "value": 0.00183,
+            "error_positive": 0.001513472827638475,
+            "error_negative": 0.001513472827638475,
+            "value_text": "0.0018+-0.0015",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S010MVE",
+        "description": "M_V (VECTOR POLE MASS FOR K_e3+- DECAY)",
+        "pdg_values": [
+          {
+            "value": 890.2722710163112,
+            "error_positive": 2.805488436999521,
+            "error_negative": 2.805488436999521,
+            "value_text": "890.3+-2.8",
+            "unit": "MeV",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S010MVM",
+        "description": "M_V (VECTOR POLE MASS FOR K_mu3+- DECAY)",
+        "pdg_values": [
+          {
+            "value": 878.4,
+            "error_positive": 12.09669376317347,
+            "error_negative": 12.09669376317347,
+            "value_text": "878+-12",
+            "unit": "MeV",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S010MSM",
+        "description": "M_S (SCALAR POLE MASS FOR K_mu3+- DECAY)",
+        "pdg_values": [
+          {
+            "value": 1214.8,
+            "error_positive": 54.52421480406665,
+            "error_negative": 54.52421480406665,
+            "value_text": "1210+-50",
+            "unit": "MeV",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S010LAM",
+        "description": "Lambda_+ (DISPERSIVE VECTOR FORM FACTOR IN K_e3+- DECAY)",
+        "pdg_values": [
+          {
+            "value": 0.02460399506274429,
+            "error_positive": 1.738977985858757E-4,
+            "error_negative": 1.738977985858757E-4,
+            "value_text": "0.02460+-0.00017",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S010LMM",
+        "description": "Lambda_+ (DISPERSIVE VECTOR FORM FACTOR IN K_mu3+- DECAY)",
+        "pdg_values": [
+          {
+            "value": 0.02536,
+            "error_positive": 9.245539465060976E-4,
+            "error_negative": 9.245539465060976E-4,
+            "value_text": "0.0254+-0.0009",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S010LLM",
+        "description": "ln(C) (DISPERSIVE SCALAR FORM FACTOR in K_mu3+- decays )",
+        "pdg_values": [
+          {
+            "value": 0.18217,
+            "error_positive": 0.01576764408527793,
+            "error_negative": 0.01576764408527793,
+            "value_text": "0.182+-0.016",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S010FS",
+        "description": "|f(S)/f(+)| FOR K_e3+- DECAY",
+        "pdg_values": [
+          {
+            "value": -7.571921108287312E-4,
+            "error_positive": 0.003391031164497128,
+            "error_negative": 0.003802375449308807,
+            "value_text": "-0.0008+0.0034-0.0040",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S010FT",
+        "description": "|f(T)/f(+)| FOR K_e3+- DECAY",
+        "pdg_values": [
+          {
+            "value": -0.0121716842278714,
+            "error_positive": 0.01322017059595623,
+            "error_negative": 0.01137199494638861,
+            "value_text": "-0.012+0.013-0.011",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S010FSM",
+        "description": "f(S)/f(+) FOR K_mu3+- DECAY",
+        "pdg_values": [
+          {
+            "value": 0.0017,
+            "error_positive": 0.005578530272392542,
+            "error_negative": 0.005578530272392542,
+            "value_text": "0.002+-0.006",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S010FTM",
+        "description": "f(T)/f(+) FOR K_mu3+- DECAY",
+        "pdg_values": [
+          {
+            "value": -7.000000000000001E-4,
+            "error_positive": 0.00737631344236401,
+            "error_negative": 0.00737631344236401,
+            "value_text": "-0.001+-0.007",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S010FSF",
+        "description": "f_s",
+        "pdg_values": [
+          {
+            "value": 5.711911874533234,
+            "error_positive": 0.03231812247915317,
+            "error_negative": 0.03231812247915317,
+            "value_text": "5.712+-0.032",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S010RSP",
+        "description": "f_s'/f_s FOR K+- --> pi+ pi- e+- nu DECAY",
+        "pdg_values": [
+          {
+            "value": 0.152,
+            "error_positive": 0.008602325267042627,
+            "error_negative": 0.008602325267042627,
+            "value_text": "0.152+-0.009",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S010RPB",
+        "description": "f_s''/f_s FOR K+- --> pi+ pi- e+- nu DECAY",
+        "pdg_values": [
+          {
+            "value": -0.073,
+            "error_positive": 0.009219544457292887,
+            "error_negative": 0.009219544457292887,
+            "value_text": "-0.073+-0.009",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S010REF",
+        "description": "f_e'/f_s FOR K+- --> pi+ pi- e+- nu DECAY",
+        "pdg_values": [
+          {
+            "value": 0.068,
+            "error_positive": 0.009219544457292887,
+            "error_negative": 0.009219544457292887,
+            "value_text": "0.068+-0.009",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S010RPF",
+        "description": "f_p/f_s FOR K+- --> pi+ pi- e+- nu DECAY",
+        "pdg_values": [
+          {
+            "value": -0.048,
+            "error_positive": 0.005,
+            "error_negative": 0.005,
+            "value_text": "-0.048+-0.005",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S010RGF",
+        "description": "g_p/f_s FOR K+- --> pi+ pi- e+- nu DECAY",
+        "pdg_values": [
+          {
+            "value": 0.868,
+            "error_positive": 0.01414213562373095,
+            "error_negative": 0.01414213562373095,
+            "value_text": "0.868+-0.014",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S010RGP",
+        "description": "g_p'/f_s FOR K+- --> pi+ pi- e+- nu DECAY",
+        "pdg_values": [
+          {
+            "value": 0.08900000000000001,
+            "error_positive": 0.0214009345590327,
+            "error_negative": 0.0214009345590327,
+            "value_text": "0.089+-0.021",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S010RHP",
+        "description": "h_p/f_s FOR K+- --> pi+ pi- e+- nu DECAY",
+        "pdg_values": [
+          {
+            "value": -0.398,
+            "error_positive": 0.017,
+            "error_negative": 0.017,
+            "value_text": "-0.398+-0.017",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S010KF4",
+        "description": "DECAY FORM FACTOR FOR K+- --> pi0 pi0 e+- nu"
+      },
+      {
+        "pdgid": "S010F+E",
+        "description": "F(A) + F(V), SUM OF AXIAL-VECTOR AND VECTOR FORM FACTOR FOR K --> e nu(e) gamma",
+        "pdg_values": [
+          {
+            "value": 0.1326650875260152,
+            "error_positive": 0.007446817879170725,
+            "error_negative": 0.007593067033159748,
+            "value_text": "0.133+-0.008",
+            "scale_factor": 1.318547,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S010F+M",
+        "description": "F(A) + F(V), SUM OF AXIAL-VECTOR AND VECTOR FORM FACTOR FOR K --> mu nu_mu gamma",
+        "pdg_values": [
+          {
+            "value": 0.165,
+            "error_positive": 0.0130384048104053,
+            "error_negative": 0.0130384048104053,
+            "value_text": "0.165+-0.013",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S010F-E",
+        "description": "F(A) - F(V), DIFFERENCE OF AXIAL-VECTOR AND VECTOR FORM FACTOR FOR K --> e nu(e) gamma",
+        "pdg_values": [
+          {
+            "value": 0.49,
+            "value_text": "<0.49",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "BEST LIMIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S010F-M",
+        "description": "F(A) - F(V), DIFFERENCE OF AXIAL-VECTOR AND VECTOR FORM FACTOR FOR K --> mu nu_mu gamma",
+        "pdg_values": [
+          {
+            "value": -0.1526415094339623,
+            "error_positive": 0.03269936905647432,
+            "error_negative": 0.03269936905647432,
+            "value_text": "-0.153+-0.033",
+            "scale_factor": 1.10041,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S010CR",
+        "description": "K+- CHARGE RADIUS",
+        "pdg_values": [
+          {
+            "value": 0.5604878048780487,
+            "error_positive": 0.03123475237772121,
+            "error_negative": 0.03123475237772121,
+            "value_text": "0.560+-0.031",
+            "unit": "fm",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S010PL",
+        "description": "K+ LONGITUDINAL POLARIZATION OF EMITTED mu+",
+        "pdg_values": [
+          {
+            "value": -0.99,
+            "value_text": "<-0.990",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "BEST LIMIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S010AFB",
+        "description": "A(FB)(K+-(pi mu mu)) = Gamma(cos(theta(K mu))>0)-Gamma(cos(theta(K mu))<0)/Gamma(cos(theta(K mu))>0)+Gamma(cos(theta(K mu))<0)",
+        "pdg_values": [
+          {
+            "value": 0.009000000000000001,
+            "value_text": "< 0.9 E-2",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "BEST LIMIT"
+          }
+        ]
+      }
+    ],
+    "branching_fractions": [
+      {
+        "pdgid": "S010.11",
+        "description": "K+ --> e+ nu_e",
+        "mode_number": 1,
+        "section": "Leptonic and semileptonic modes",
+        "pdg_values": [
+          {
+            "value": 1.581666685179284E-5,
+            "error_positive": 6.566180013983488E-8,
+            "error_negative": 6.566180013983488E-8,
+            "value_text": "(1.582+-0.007)E-5",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S010.1",
+        "description": "K+ --> mu+ nu_mu",
+        "mode_number": 2,
+        "section": "Leptonic and semileptonic modes",
+        "pdg_values": [
+          {
+            "value": 0.6356026422917163,
+            "error_positive": 0.001070997633729529,
+            "error_negative": 0.001070997633729529,
+            "value_text": "(63.56+-0.11)E-2",
+            "scale_factor": 1.239679,
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S010.6",
+        "description": "K+ --> pi0 e+ nu_e",
+        "mode_number": 3,
+        "section": "Leptonic and semileptonic modes",
+        "pdg_values": [
+          {
+            "value": 0.05071898455649143,
+            "error_positive": 4.321283616822069E-4,
+            "error_negative": 4.321283616822069E-4,
+            "value_text": "(5.07+-0.04)E-2",
+            "scale_factor": 2.126003,
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S010.5",
+        "description": "K+ --> pi0 mu+ nu_mu",
+        "mode_number": 4,
+        "section": "Leptonic and semileptonic modes",
+        "pdg_values": [
+          {
+            "value": 0.03351664433160081,
+            "error_positive": 3.372134078421342E-4,
+            "error_negative": 3.372134078421342E-4,
+            "value_text": "(3.352+-0.034)E-2",
+            "scale_factor": 1.881123,
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S010.24",
+        "description": "K+ --> pi0 pi0 e+ nu_e",
+        "mode_number": 5,
+        "section": "Leptonic and semileptonic modes",
+        "pdg_values": [
+          {
+            "value": 2.549284007951234E-5,
+            "error_positive": 3.602341287094932E-7,
+            "error_negative": 3.602341287094932E-7,
+            "value_text": "(2.55+-0.04)E-5",
+            "scale_factor": 1.059428,
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S010.124",
+        "description": "K+ --> pi0 pi0 mu+ nu_mu",
+        "mode_number": 6,
+        "section": "Leptonic and semileptonic modes",
+        "pdg_values": [
+          {
+            "value": 3.45E-6,
+            "error_positive": 1.6E-7,
+            "error_negative": 1.6E-7,
+            "value_text": "(3.45+-0.16)E-6",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S010.7",
+        "description": "K+ --> pi+ pi- e+ nu_e",
+        "mode_number": 7,
+        "section": "Leptonic and semileptonic modes",
+        "pdg_values": [
+          {
+            "value": 4.246643343895868E-5,
+            "error_positive": 2.442678252513949E-7,
+            "error_negative": 2.442678252513949E-7,
+            "value_text": "(4.247+-0.024)E-5",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S010.9",
+        "description": "K+ --> pi+ pi- mu+ nu_mu",
+        "mode_number": 8,
+        "section": "Leptonic and semileptonic modes",
+        "pdg_values": [
+          {
+            "value": 1.434953676116709E-5,
+            "error_positive": 8.65461443693018E-6,
+            "error_negative": 8.65461443693018E-6,
+            "value_text": "(1.4+-0.9)E-5",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S010.44",
+        "description": "K+ --> pi0 pi0 pi0 e+ nu_e",
+        "mode_number": 9,
+        "section": "Leptonic and semileptonic modes",
+        "pdg_values": [
+          {
+            "value": 5.4E-8,
+            "value_text": "<5.4 E-8",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S010.2",
+        "description": "K+ --> pi+ pi0",
+        "mode_number": 10,
+        "section": "Hadronic modes",
+        "pdg_values": [
+          {
+            "value": 0.2067049769407654,
+            "error_positive": 7.533435602685098E-4,
+            "error_negative": 7.533435602685098E-4,
+            "value_text": "(20.67+-0.08)E-2",
+            "scale_factor": 1.219994,
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S010.4",
+        "description": "K+ --> pi+ pi0 pi0",
+        "mode_number": 11,
+        "section": "Hadronic modes",
+        "pdg_values": [
+          {
+            "value": 0.01759648564959143,
+            "error_positive": 2.260614258419429E-4,
+            "error_negative": 2.260614258419429E-4,
+            "value_text": "(1.760+-0.023)E-2",
+            "scale_factor": 1.0705,
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S010.3",
+        "description": "K+ --> pi+ pi+ pi-",
+        "mode_number": 12,
+        "section": "Hadronic modes",
+        "pdg_values": [
+          {
+            "value": 0.0558347733897552,
+            "error_positive": 2.425887113819864E-4,
+            "error_negative": 2.425887113819864E-4,
+            "value_text": "(5.583+-0.024)E-2",
+            "scale_factor": 1.027153,
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S010.12",
+        "description": "K+ --> mu+ nu_mu gamma",
+        "mode_number": 13,
+        "section": "Leptonic and semileptonic modes with photons CP violation parameters (Delta = rate difference/sum)",
+        "pdg_values": [
+          {
+            "value": 0.006158823529411765,
+            "error_positive": 7.717436331412898E-4,
+            "error_negative": 7.717436331412898E-4,
+            "value_text": "(6.2+-0.8)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S010.39",
+        "description": "K+ --> mu+ nu_mu gamma (SD**+)",
+        "mode_number": 14,
+        "section": "Leptonic and semileptonic modes with photons CP violation parameters (Delta = rate difference/sum)",
+        "pdg_values": [
+          {
+            "value": 1.33E-5,
+            "error_positive": 2.163330765278394E-6,
+            "error_negative": 2.163330765278394E-6,
+            "value_text": "(1.33+-0.22)E-5",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S010.81",
+        "description": "K+ --> mu+ nu_mu gamma (SD**+INT)",
+        "mode_number": 15,
+        "section": "Leptonic and semileptonic modes with photons CP violation parameters (Delta = rate difference/sum)",
+        "pdg_values": [
+          {
+            "value": 2.7E-5,
+            "value_text": "<2.7 E-5",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S010.40",
+        "description": "K+ --> mu+ nu_mu gamma (SD**- + SD**-INT)",
+        "mode_number": 16,
+        "section": "Leptonic and semileptonic modes with photons CP violation parameters (Delta = rate difference/sum)",
+        "pdg_values": [
+          {
+            "value": 2.6E-4,
+            "value_text": "<2.6 E-4",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S010.21",
+        "description": "K+ --> e+ nu_e gamma",
+        "mode_number": 17,
+        "section": "Leptonic and semileptonic modes with photons CP violation parameters (Delta = rate difference/sum)",
+        "pdg_values": [
+          {
+            "value": 1.028579029635361E-5,
+            "error_positive": 1.40609734783894E-6,
+            "error_negative": 1.40609734783894E-6,
+            "value_text": "(1.03+-0.14)E-5",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S010.18",
+        "description": "K+ --> pi0 e+ nu_e gamma",
+        "mode_number": 18,
+        "section": "Leptonic and semileptonic modes with photons CP violation parameters (Delta = rate difference/sum)",
+        "pdg_values": [
+          {
+            "value": 2.69808972815739E-4,
+            "error_positive": 3.304488570658535E-6,
+            "error_negative": 3.304488570658535E-6,
+            "value_text": "(2.698+-0.033)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S010.41",
+        "description": "K+ --> pi0 e+ nu_e gamma (SD)",
+        "mode_number": 19,
+        "section": "Leptonic and semileptonic modes with photons CP violation parameters (Delta = rate difference/sum)",
+        "pdg_values": [
+          {
+            "value": 5.3E-5,
+            "value_text": "<5.3 E-5",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S010.28",
+        "description": "K+ --> pi0 mu+ nu_mu gamma",
+        "mode_number": 20,
+        "section": "Leptonic and semileptonic modes with photons CP violation parameters (Delta = rate difference/sum)",
+        "pdg_values": [
+          {
+            "value": 1.247688697692609E-5,
+            "error_positive": 2.487270682453034E-6,
+            "error_negative": 2.487270682453034E-6,
+            "value_text": "(1.25+-0.25)E-5",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S010.47",
+        "description": "K+ --> pi0 pi0 e+ nu_e gamma",
+        "mode_number": 21,
+        "section": "Leptonic and semileptonic modes with photons CP violation parameters (Delta = rate difference/sum)",
+        "pdg_values": [
+          {
+            "value": 5.0E-6,
+            "value_text": "<5 E-6",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S010.119",
+        "description": "K+ --> pi+ pi0 gamma (INT)",
+        "mode_number": 22,
+        "section": "Hadronic modes with photons or lepton leptonbar pairs",
+        "pdg_values": [
+          {
+            "value": -4.24E-6,
+            "error_positive": 9.417536832951597E-7,
+            "error_negative": 9.417536832951597E-7,
+            "value_text": "(-4.2+-0.9)E-6",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S010.38",
+        "description": "K+ --> pi+ pi0 gamma (DE)",
+        "mode_number": 23,
+        "section": "Hadronic modes with photons or lepton leptonbar pairs",
+        "pdg_values": [
+          {
+            "value": 5.99E-6,
+            "error_positive": 3.67967389859482E-7,
+            "error_negative": 3.67967389859482E-7,
+            "value_text": "(6.0+-0.4)E-6",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S010.120",
+        "description": "K+ --> pi+ pi0 e+ e-",
+        "mode_number": 24,
+        "section": "Hadronic modes with photons or lepton leptonbar pairs",
+        "pdg_values": [
+          {
+            "value": 4.24E-6,
+            "error_positive": 1.4E-7,
+            "error_negative": 1.4E-7,
+            "value_text": "(4.24+-0.14)E-6",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S010.37",
+        "description": "K+ --> pi+ pi0 pi0 gamma",
+        "mode_number": 25,
+        "section": "Hadronic modes with photons or lepton leptonbar pairs",
+        "pdg_values": [
+          {
+            "value": 4.003480684098128E-6,
+            "error_positive": 1.08045990792967E-6,
+            "error_negative": 1.049204975843265E-6,
+            "value_text": "(4.0+-1.1)E-6",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S010.14",
+        "description": "K+ --> pi+ pi+ pi- gamma",
+        "mode_number": 26,
+        "section": "Hadronic modes with photons or lepton leptonbar pairs",
+        "pdg_values": [
+          {
+            "value": 7.125674192162666E-6,
+            "error_positive": 4.999338239040348E-7,
+            "error_negative": 4.999338239040348E-7,
+            "value_text": "(7.1+-0.5)E-6",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S010.17",
+        "description": "K+ --> pi+ gamma gamma",
+        "mode_number": 27,
+        "section": "Hadronic modes with photons or lepton leptonbar pairs",
+        "pdg_values": [
+          {
+            "value": 9.646760337351077E-7,
+            "error_positive": 1.586223411544833E-8,
+            "error_negative": 1.586223411544833E-8,
+            "value_text": "(9.65+-0.16)E-7",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S010.23",
+        "description": "K+ --> pi+ 3gamma",
+        "mode_number": 28,
+        "section": "Hadronic modes with photons or lepton leptonbar pairs",
+        "pdg_values": [
+          {
+            "value": 1.0E-4,
+            "value_text": "<1.0 E-4",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S010.118",
+        "description": "K+ --> pi+ e+ e- gamma",
+        "mode_number": 29,
+        "section": "Hadronic modes with photons or lepton leptonbar pairs",
+        "pdg_values": [
+          {
+            "value": 1.19E-8,
+            "error_positive": 1.264911064067352E-9,
+            "error_negative": 1.264911064067352E-9,
+            "value_text": "(1.19+-0.13)E-8",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S010.33",
+        "description": "K+ --> e+ nu_e nu nubar",
+        "mode_number": 30,
+        "section": "Leptonic modes with lepton leptonbar pairs",
+        "pdg_values": [
+          {
+            "value": 6.0E-5,
+            "value_text": "<6 E-5",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S010.27",
+        "description": "K+ --> mu+ nu_mu nu nubar",
+        "mode_number": 31,
+        "section": "Leptonic modes with lepton leptonbar pairs",
+        "pdg_values": [
+          {
+            "value": 1.0E-6,
+            "value_text": "<1.0 E-6",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S010.32",
+        "description": "K+ --> e+ nu_e e+ e-",
+        "mode_number": 32,
+        "section": "Leptonic modes with lepton leptonbar pairs",
+        "pdg_values": [
+          {
+            "value": 2.48E-8,
+            "error_positive": 1.979898987322333E-9,
+            "error_negative": 1.979898987322333E-9,
+            "value_text": "(2.48+-0.20)E-8",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S010.30",
+        "description": "K+ --> mu+ nu_mu e+ e-",
+        "mode_number": 33,
+        "section": "Leptonic modes with lepton leptonbar pairs",
+        "pdg_values": [
+          {
+            "value": 7.06E-8,
+            "error_positive": 3.05286750449475E-9,
+            "error_negative": 3.05286750449475E-9,
+            "value_text": "(7.06+-0.31)E-8",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S010.48",
+        "description": "K+ --> e+ nu_e mu+ mu-",
+        "mode_number": 34,
+        "section": "Leptonic modes with lepton leptonbar pairs",
+        "pdg_values": [
+          {
+            "value": 1.72E-8,
+            "error_positive": 4.500000000000001E-9,
+            "error_negative": 4.500000000000001E-9,
+            "value_text": "(1.7+-0.5)E-8",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S010.117",
+        "description": "K+ --> mu+ nu_mu mu+ mu-",
+        "mode_number": 35,
+        "section": "Leptonic modes with lepton leptonbar pairs",
+        "pdg_values": [
+          {
+            "value": 4.099999999999999E-7,
+            "value_text": "<4.1 E-7",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S010.8",
+        "description": "K+ --> pi+ pi+ e- nubar_e",
+        "mode_number": 36,
+        "section": "K+- decay form factors Assuming mu-e universality Lepton family number (LF), Lepton number (L), DeltaS = DeltaQ (SQ) violating modes, or DeltaS = 1 weak neutral current (S1) modes",
+        "pdg_values": [
+          {
+            "value": 1.3E-8,
+            "value_text": "<1.3 E-8",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S010.10",
+        "description": "K+ --> pi+ pi+ mu- nubar_mu",
+        "mode_number": 37,
+        "section": "K+- decay form factors Assuming mu-e universality Lepton family number (LF), Lepton number (L), DeltaS = DeltaQ (SQ) violating modes, or DeltaS = 1 weak neutral current (S1) modes",
+        "pdg_values": [
+          {
+            "value": 3.0E-6,
+            "value_text": "<3.0 E-6",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 95.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S010.15",
+        "description": "K+ --> pi+ e+ e-",
+        "mode_number": 38,
+        "section": "K+- decay form factors Assuming mu-e universality Lepton family number (LF), Lepton number (L), DeltaS = DeltaQ (SQ) violating modes, or DeltaS = 1 weak neutral current (S1) modes",
+        "pdg_values": [
+          {
+            "value": 2.995069669069413E-7,
+            "error_positive": 8.906039608197115E-9,
+            "error_negative": 8.906039608197115E-9,
+            "value_text": "(3.00+-0.09)E-7",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S010.16",
+        "description": "K+ --> pi+ mu+ mu-",
+        "mode_number": 39,
+        "section": "K+- decay form factors Assuming mu-e universality Lepton family number (LF), Lepton number (L), DeltaS = DeltaQ (SQ) violating modes, or DeltaS = 1 weak neutral current (S1) modes",
+        "pdg_values": [
+          {
+            "value": 9.172103689051213E-8,
+            "error_positive": 1.353739671890526E-9,
+            "error_negative": 1.353739671890526E-9,
+            "value_text": "(9.17+-0.14)E-8",
+            "scale_factor": 1.835429,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S010.123",
+        "description": "K+ --> pi+ e+ e- e+ e-",
+        "mode_number": 40,
+        "section": "K+- decay form factors Assuming mu-e universality Lepton family number (LF), Lepton number (L), DeltaS = DeltaQ (SQ) violating modes, or DeltaS = 1 weak neutral current (S1) modes",
+        "pdg_values": [
+          {
+            "value": 1.4E-8,
+            "value_text": "<1.4 E-8",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S010.20",
+        "description": "K+ --> pi+ nu nubar",
+        "mode_number": 41,
+        "section": "K+- decay form factors Assuming mu-e universality Lepton family number (LF), Lepton number (L), DeltaS = DeltaQ (SQ) violating modes, or DeltaS = 1 weak neutral current (S1) modes",
+        "pdg_values": [
+          {
+            "value": 1.333896769012077E-10,
+            "error_positive": 3.171986087365122E-11,
+            "error_negative": 2.88457184292247E-11,
+            "value_text": "(1.33+-0.30)E-10",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S010.50",
+        "description": "K+ --> pi+ pi0 nu nubar",
+        "mode_number": 42,
+        "section": "K+- decay form factors Assuming mu-e universality Lepton family number (LF), Lepton number (L), DeltaS = DeltaQ (SQ) violating modes, or DeltaS = 1 weak neutral current (S1) modes",
+        "pdg_values": [
+          {
+            "value": 4.299999999999999E-5,
+            "value_text": "<4.3 E-5",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S010.31",
+        "description": "K+ --> mu- nu e+ e+",
+        "mode_number": 43,
+        "section": "K+- decay form factors Assuming mu-e universality Lepton family number (LF), Lepton number (L), DeltaS = DeltaQ (SQ) violating modes, or DeltaS = 1 weak neutral current (S1) modes",
+        "pdg_values": [
+          {
+            "value": 8.099999999999999E-11,
+            "value_text": "<8.1 E-11",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S010.34",
+        "description": "K+ --> mu+ nu_e",
+        "mode_number": 44,
+        "section": "K+- decay form factors Assuming mu-e universality Lepton family number (LF), Lepton number (L), DeltaS = DeltaQ (SQ) violating modes, or DeltaS = 1 weak neutral current (S1) modes",
+        "pdg_values": [
+          {
+            "value": 0.004,
+            "value_text": "<4 E-3",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S010.29",
+        "description": "K+ --> pi+ mu+ e-",
+        "mode_number": 45,
+        "section": "K+- decay form factors Assuming mu-e universality Lepton family number (LF), Lepton number (L), DeltaS = DeltaQ (SQ) violating modes, or DeltaS = 1 weak neutral current (S1) modes",
+        "pdg_values": [
+          {
+            "value": 1.3E-11,
+            "value_text": "<1.3 E-11",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S010.127",
+        "description": "K+ --> pi0 pi+ mu+ e-",
+        "mode_number": 46,
+        "section": "K+- decay form factors Assuming mu-e universality Lepton family number (LF), Lepton number (L), DeltaS = DeltaQ (SQ) violating modes, or DeltaS = 1 weak neutral current (S1) modes",
+        "pdg_values": [
+          {
+            "value": 5.0E-10,
+            "value_text": "<5.0 E-10",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S010.25",
+        "description": "K+ --> pi+ mu- e+",
+        "mode_number": 47,
+        "section": "K+- decay form factors Assuming mu-e universality Lepton family number (LF), Lepton number (L), DeltaS = DeltaQ (SQ) violating modes, or DeltaS = 1 weak neutral current (S1) modes",
+        "pdg_values": [
+          {
+            "value": 6.599999999999999E-11,
+            "value_text": "<6.6 E-11",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S010.126",
+        "description": "K+ --> pi0 pi+ mu- e+",
+        "mode_number": 48,
+        "section": "K+- decay form factors Assuming mu-e universality Lepton family number (LF), Lepton number (L), DeltaS = DeltaQ (SQ) violating modes, or DeltaS = 1 weak neutral current (S1) modes",
+        "pdg_values": [
+          {
+            "value": 3.1E-10,
+            "value_text": "<3.1 E-10",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S010.45",
+        "description": "K+ --> pi- mu+ e+",
+        "mode_number": 49,
+        "section": "K+- decay form factors Assuming mu-e universality Lepton family number (LF), Lepton number (L), DeltaS = DeltaQ (SQ) violating modes, or DeltaS = 1 weak neutral current (S1) modes",
+        "pdg_values": [
+          {
+            "value": 4.199999999999999E-11,
+            "value_text": "<4.2 E-11",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S010.125",
+        "description": "K+ --> pi0 pi- mu+ e+",
+        "mode_number": 50,
+        "section": "K+- decay form factors Assuming mu-e universality Lepton family number (LF), Lepton number (L), DeltaS = DeltaQ (SQ) violating modes, or DeltaS = 1 weak neutral current (S1) modes",
+        "pdg_values": [
+          {
+            "value": 2.9E-10,
+            "value_text": "<2.9 E-10",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S010.19",
+        "description": "K+ --> pi- e+ e+",
+        "mode_number": 51,
+        "section": "K+- decay form factors Assuming mu-e universality Lepton family number (LF), Lepton number (L), DeltaS = DeltaQ (SQ) violating modes, or DeltaS = 1 weak neutral current (S1) modes",
+        "pdg_values": [
+          {
+            "value": 5.3E-11,
+            "value_text": "<5.3 E-11",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S010.46",
+        "description": "K+ --> pi- mu+ mu+",
+        "mode_number": 52,
+        "section": "K+- decay form factors Assuming mu-e universality Lepton family number (LF), Lepton number (L), DeltaS = DeltaQ (SQ) violating modes, or DeltaS = 1 weak neutral current (S1) modes",
+        "pdg_values": [
+          {
+            "value": 4.199999999999999E-11,
+            "value_text": "<4.2 E-11",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S010.121",
+        "description": "K+ --> pi- pi0 e+ e+",
+        "mode_number": 53,
+        "section": "K+- decay form factors Assuming mu-e universality Lepton family number (LF), Lepton number (L), DeltaS = DeltaQ (SQ) violating modes, or DeltaS = 1 weak neutral current (S1) modes",
+        "pdg_values": [
+          {
+            "value": 8.5E-10,
+            "value_text": "<8.5 E-10",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S010.35",
+        "description": "K+ --> mu+ nubar_e",
+        "mode_number": 54,
+        "section": "K+- decay form factors Assuming mu-e universality Lepton family number (LF), Lepton number (L), DeltaS = DeltaQ (SQ) violating modes, or DeltaS = 1 weak neutral current (S1) modes",
+        "pdg_values": [
+          {
+            "value": 0.0033,
+            "value_text": "<3.3 E-3",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S010.36",
+        "description": "K+ --> pi0 e+ nubar_e",
+        "mode_number": 55,
+        "section": "K+- decay form factors Assuming mu-e universality Lepton family number (LF), Lepton number (L), DeltaS = DeltaQ (SQ) violating modes, or DeltaS = 1 weak neutral current (S1) modes",
+        "pdg_values": [
+          {
+            "value": 0.003,
+            "value_text": "<3 E-3",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S010.22",
+        "description": "K+ --> pi+ gamma",
+        "mode_number": 56,
+        "section": "K+- decay form factors Assuming mu-e universality Lepton family number (LF), Lepton number (L), DeltaS = DeltaQ (SQ) violating modes, or DeltaS = 1 weak neutral current (S1) modes",
+        "pdg_values": [
+          {
+            "value": 2.3E-9,
+            "value_text": "<2.3 E-9",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,293 @@
+{
+ "format": "heptapod-hadronic/1",
+ "id": "proton-f1-timelike-vmd",
+ "version": "1.0.0",
+ "kind": "timelike_ff",
+ "process": "p -> p V* (timelike), Dirac form factor F_1^p(q2) = F^rho + F^omega, extended VMD, fitted below the N Nbar threshold and extrapolated to 4 GeV^2",
+ "variable": {
+  "name": "q2",
+  "unit": "GeV^2",
+  "min": 0.0,
+  "max": 4.0,
+  "outside": "refuse",
+  "domain_rationale": "Valid to 4 GeV^2 (m_V up to 2 GeV). The N Nbar threshold is at 4 m_p^2 = 3.52 GeV^2; between 3.52 and 4 GeV^2 the extended-VMD fit is an extrapolation of the below-threshold model, used there as in Foroughi-Abari and Ritz 2022, whose Fig. 1 extends to m_V = 1.95 GeV. Above 4 GeV^2 it is refused."
+ },
+ "parametrisation": {
+  "form": "vmd",
+  "isospin": {
+   "isovector": [
+    1,
+    2,
+    3
+   ],
+   "isoscalar": [
+    4,
+    5,
+    6
+   ]
+  }
+ },
+ "parameters": {
+  "c_1": {
+   "value": 0.616,
+   "cite": "far-coefs"
+  },
+  "m_1": {
+   "value": 0.77,
+   "cite": "fkm-masses"
+  },
+  "Gamma_1": {
+   "value": 0.15,
+   "cite": "fkm-widths"
+  },
+  "c_2": {
+   "value": 0.223,
+   "cite": "far-coefs"
+  },
+  "m_2": {
+   "value": 1.25,
+   "cite": "fkm-masses"
+  },
+  "Gamma_2": {
+   "value": 0.3,
+   "cite": "fkm-widths"
+  },
+  "c_3": {
+   "value": -0.339,
+   "cite": "far-coefs"
+  },
+  "m_3": {
+   "value": 1.45,
+   "cite": "fkm-masses"
+  },
+  "Gamma_3": {
+   "value": 0.5,
+   "cite": "fkm-widths"
+  },
+  "c_4": {
+   "value": 1.011,
+   "cite": "far-coefs"
+  },
+  "m_4": {
+   "value": 0.77,
+   "cite": "fkm-masses"
+  },
+  "Gamma_4": {
+   "value": 0.0085,
+   "cite": "fkm-widths"
+  },
+  "c_5": {
+   "value": -0.881,
+   "cite": "far-coefs"
+  },
+  "m_5": {
+   "value": 1.25,
+   "cite": "fkm-masses"
+  },
+  "Gamma_5": {
+   "value": 0.3,
+   "cite": "fkm-widths"
+  },
+  "c_6": {
+   "value": 0.369,
+   "cite": "far-coefs"
+  },
+  "m_6": {
+   "value": 1.45,
+   "cite": "fkm-masses"
+  },
+  "Gamma_6": {
+   "value": 0.5,
+   "cite": "fkm-widths"
+  }
+ },
+ "normalisation": {
+  "value": 1.0,
+  "cite": "fkm-norm"
+ },
+ "alternatives": [],
+ "validation": [
+  {
+   "quantity": "|F_1^p(0)| (the coefficients sum to 0.999; the constant widths in the denominators give F(0) = 1.009 - 0.013i)",
+   "value": 1.0,
+   "error": 0.0,
+   "tolerance": 0.01,
+   "tolerance_rationale": "the printed coefficients sum to 0.999 and the constant widths shift F(0) by 0.9%; this is the model as written, not a fit error",
+   "cite": "fkm-norm",
+   "test": "tools/hadrons/tests/test_bremsstrahlung.py::test_timelike_record_normalisation_and_fkm_partial_fractions",
+   "kind": "consistency",
+   "note": "Reproduces another paper's evaluation of the same model, so it checks the transcription, not the model."
+  },
+  {
+   "quantity": "each coefficient c_i equals the residue of FKM's multiplicative form, (1/2)(1 - c m_i^2) prod_{j != i} m_j^2/(m_j^2 - m_i^2), c = c^p - c^n (rho) or c^p + c^n (omega); value: c_1",
+   "value": 0.616,
+   "error": 0.0,
+   "tolerance": 0.002,
+   "tolerance_rationale": "the printed coefficients have three decimals",
+   "cite": [
+    "fkm-cpn",
+    "fkm-multiplicative",
+    "fkm-isospin",
+    "fkm-masses"
+   ],
+   "test": "tools/hadrons/tests/test_bremsstrahlung.py::test_timelike_record_normalisation_and_fkm_partial_fractions",
+   "kind": "consistency",
+   "note": "Reproduces another paper's evaluation of the same model, so it checks the transcription, not the model."
+  },
+  {
+   "quantity": "|F_1^p(q2)| over 0 < q2 < 1 GeV^2 (1282 points) against the curve of deNiverville et al. 2017, tolerance relative (value: the curve's peak, at q2 = 0.5930 GeV^2)",
+   "value": 94.48,
+   "error": 0.0,
+   "tolerance": 0.01,
+   "tolerance_rationale": "line width and axis calibration of the vector figure; the curve and the record agree to 0.1% at every point",
+   "cite": "dnv-fig",
+   "test": "tools/hadrons/tests/test_bremsstrahlung.py::test_timelike_record_reproduces_deniverville_curve",
+   "kind": "consistency",
+   "note": "Reproduces another paper's evaluation of the same model, so it checks the transcription, not the model."
+  },
+  {
+   "quantity": "proton bremsstrahlung dP/(dE_V dcos theta_V)/eps^2 at E_beam = 120 GeV, m_V = 0.5 GeV, theta_V = 5 mrad, the modified-WW (Blumlein-Brunner) curve of FAR 2022 at its 20 points, 10 < E_V < 105 GeV, tolerance relative (value: the curve at E_V = 54.56 GeV); computed by tools/hadrons/bremsstrahlung.py with this record, splitting blumlein_brunner and cross_section far2022_total",
+   "value": 1.45,
+   "error": 0.0,
+   "tolerance": 0.03,
+   "tolerance_rationale": "FAR 2022 do not tabulate the curve; 3% covers the figure reading and the O(m/E) choices of the reduced invariant and kinematics, the largest observed deviation is 1.4%",
+   "cite": [
+    "far-fig5",
+    "far-fig5-ff",
+    "bb-splitting"
+   ],
+   "test": "tools/hadrons/tests/test_bremsstrahlung.py::test_flux_reproduces_far2022_splitting_curve",
+   "kind": "consistency",
+   "note": "Reproduces another paper's evaluation of the same model, so it checks the transcription, not the model."
+  },
+  {
+   "quantity": "sigma(p p -> V X)/eps^2 in mb for E_beam = 120 GeV, theta_V < 50 mrad, pT < 1 GeV, modified-WW curve of FAR 2022 Fig. 1, 0.25 < m_V < 2 GeV (all 45 drawn points), tolerance relative (value: the curve at its peak, m_V = 0.770 GeV); the z range of the figure is not stated, the tool's 20% validity conditions are used",
+   "value": 1530.0,
+   "error": 0.0,
+   "tolerance": 0.1,
+   "tolerance_rationale": "the z range and grid of the figure are not stated; with the 20% validity conditions the deviation is -9% at 0.25 GeV, -3% at the peak and within +8% above 1.2 GeV",
+   "cite": [
+    "far-fig1",
+    "bb-splitting"
+   ],
+   "test": "tools/hadrons/tests/test_bremsstrahlung.py::test_flux_reproduces_far2022_cross_section_curve",
+   "kind": "consistency",
+   "note": "Reproduces another paper's evaluation of the same model, so it checks the transcription, not the model."
+  }
+ ],
+ "notes": "Faessler, Krivoruchenko, Martemyanov 2010 extended VMD: rho, rho', rho'' and omega, omega', omega'' with degenerate masses [fkm-masses] and the widths of [fkm-widths]; the per-resonance coefficients are those written out in Foroughi-Abari and Ritz 2022 [far-coefs] (the residues of FKM's multiplicative form, checked in the validation). Parameters 1-3 are the isovector (rho) family and 4-6 the isoscalar (omega) family (parametrisation.isospin); F^rho and F^omega are the matrix elements of (ubar u - dbar d)/2 and (ubar u + dbar d)/6, each normalised to 1/2 at q2 = 0 [fkm-isospin, fkm-norm], so a vector with quark couplings g_u, g_d couples to the proton with (g_u - g_d) F^rho + 3 (g_u + g_d) F^omega [dnv-baryonic for the baryonic case]. The fit does not resolve rho and omega (deNiverville 2017 [dnv-fig]); no phi family; no data-driven uncertainty exists below the N Nbar threshold (data_availability.md, D), so parameter errors are omitted. Domain 0 <= q2 <= 4 GeV^2 (m_V <= 2 GeV, the range of the bremsstrahlung studies); refused outside. The FAR figure files and the Blumlein-Brunner source are kept for the bremsstrahlung validation entry, which uses this record.",
+ "citations": [
+  {
+   "id": "far-coefs",
+   "source": "Foroughi-Abari:2021zbm, arXiv:2108.05900, DOI 10.1103/PhysRevD.105.095045",
+   "locator": "arXiv:2108.05900 source, Sec. 'Time-like and off-shell form factors', below Eq. (TLFFVector)",
+   "quote": "The fit parameters are $f_{\\rho}=\\{0.616,0.223,-0.339\\}$, and $f_{\\omega}=\\{1.011,-0.881,0.369\\}$, which account for mixing with $\\rho$ and $\\omega$ resonances.",
+   "file": "../../sources/arxiv/2108.05900/pBrem.tex",
+   "sha256": "b4a55dda48088d555b04803dea2e7f59d17a578ed1ee51765db75fbcda55b8d6"
+  },
+  {
+   "id": "far-form",
+   "source": "Foroughi-Abari:2021zbm, arXiv:2108.05900, DOI 10.1103/PhysRevD.105.095045",
+   "locator": "arXiv:2108.05900 source, Eq. (TLFFVector)",
+   "quote": "F_{1,V}^{p}(k_V^2)=\\sum_{\\rho,\\omega}\\frac{f_{\\rho,\\omega}m_{\\rho,\\omega}^2}{m_{\\rho,\\omega}^2-k_V^2-im_{\\rho,\\omega}\\Gamma_{\\rho,\\omega}}.",
+   "file": "../../sources/arxiv/2108.05900/pBrem.tex",
+   "sha256": "b4a55dda48088d555b04803dea2e7f59d17a578ed1ee51765db75fbcda55b8d6"
+  },
+  {
+   "id": "fkm-masses",
+   "source": "Faessler:2009tn, arXiv:0910.5589, DOI 10.1103/PhysRevC.82.038201",
+   "locator": "arXiv:0910.5589 source, Sec. 2 (space-like fit)",
+   "quote": "With the choice $m_\\rho=m_\\omega=0.770$ GeV, $m_{\\rho^\\prime}=m_{\\omega^\\prime}=1.250$ GeV, $m_{\\rho^{\\prime\\prime}}=m_{\\omega^{\\prime\\prime}}=1.450$ GeV",
+   "file": "../../sources/arxiv/0910.5589/phi.tex",
+   "sha256": "f5bfef3a37a4f1679af66ae58517d0bcdbb287b491169c6a2f80654e3a082e14"
+  },
+  {
+   "id": "fkm-widths",
+   "source": "Faessler:2009tn, arXiv:0910.5589, DOI 10.1103/PhysRevC.82.038201",
+   "locator": "arXiv:0910.5589 source, Sec. 3 (time-like region)",
+   "quote": "We took $\\Gamma_\\rho=0.150$ GeV, $\\Gamma_\\omega=0.0085$ GeV, $\\Gamma_{\\rho^\\prime} = \\Gamma_{\\omega^\\prime} =0.300$ GeV, $\\Gamma_{\\rho^{\\prime\\prime}} = \\Gamma_{\\omega^{\\prime\\prime}} = 0.500$ GeV.",
+   "file": "../../sources/arxiv/0910.5589/phi.tex",
+   "sha256": "f5bfef3a37a4f1679af66ae58517d0bcdbb287b491169c6a2f80654e3a082e14"
+  },
+  {
+   "id": "fkm-cpn",
+   "source": "Faessler:2009tn, arXiv:0910.5589, DOI 10.1103/PhysRevC.82.038201",
+   "locator": "arXiv:0910.5589 source, Sec. 2",
+   "quote": "They were fitted and are equal to  $c^p=0.463$ GeV$^{-2}$ and $c^n=-0.297$ GeV$^{-2}$.",
+   "file": "../../sources/arxiv/0910.5589/phi.tex",
+   "sha256": "f5bfef3a37a4f1679af66ae58517d0bcdbb287b491169c6a2f80654e3a082e14"
+  },
+  {
+   "id": "fkm-multiplicative",
+   "source": "Faessler:2009tn, arXiv:0910.5589, DOI 10.1103/PhysRevC.82.038201",
+   "locator": "arXiv:0910.5589 source, Eq. (4)",
+   "quote": "F_1^N(Q^2) = \\frac{F_1^N(0)+c^N Q^2}{(1+\\frac{Q^2}{m^2_V})(1+\\frac{Q^2}{m^2_{V^\\prime}})(1+\\frac{Q^2}{m^2_{V^{\\prime\\prime}}})},",
+   "file": "../../sources/arxiv/0910.5589/phi.tex",
+   "sha256": "f5bfef3a37a4f1679af66ae58517d0bcdbb287b491169c6a2f80654e3a082e14"
+  },
+  {
+   "id": "fkm-isospin",
+   "source": "Faessler:2009tn, arXiv:0910.5589, DOI 10.1103/PhysRevC.82.038201",
+   "locator": "arXiv:0910.5589 source, Eq. (5)",
+   "quote": "F_{1,2}^\\rho(Q^2) = \\frac{F_{1,2}^p(Q^2)-F_{1,2}^n(Q^2)}{2},~~~F_{1,2}^\\omega(Q^2) = \\frac{F_{1,2}^p(Q^2)+F_{1,2}^n(Q^2)}{2}~",
+   "file": "../../sources/arxiv/0910.5589/phi.tex",
+   "sha256": "f5bfef3a37a4f1679af66ae58517d0bcdbb287b491169c6a2f80654e3a082e14"
+  },
+  {
+   "id": "fkm-norm",
+   "source": "Faessler:2009tn, arXiv:0910.5589, DOI 10.1103/PhysRevC.82.038201",
+   "locator": "arXiv:0910.5589 source, Eq. (2)",
+   "quote": "F_1^p(0) = 1,~~~F_2^p(0) = 1.79,~~~F_1^n(0) = 0,~~~F_2^n(0) = -1.92~.",
+   "file": "../../sources/arxiv/0910.5589/phi.tex",
+   "sha256": "f5bfef3a37a4f1679af66ae58517d0bcdbb287b491169c6a2f80654e3a082e14"
+  },
+  {
+   "id": "dnv-fig",
+   "source": "deNiverville:2016rqh, arXiv:1609.01770, DOI 10.1103/PhysRevD.95.035006",
+   "locator": "arXiv:1609.01770 source, figure brem_form.pdf (saved: sources/arxiv/1609.01770/brem_form.pdf), caption; read by extracting the vector path of the curve (axes: q2 linear 0..1 GeV^2, |F_{1,p}| logarithmic 1..100)",
+   "quote": "The timelike form factor $F_{1,p}(q^2)$ from \\cite{Faessler:2009tn}. The resonant enhancement around the $\\rho/\\omega$ region is not fully resolved in the fit.",
+   "file": "../../sources/arxiv/1609.01770/NCpi12.tex",
+   "sha256": "e350d173aca88ec1f24f13ebc645097299be5549729cf44184c4df866c981a72"
+  },
+  {
+   "id": "dnv-baryonic",
+   "source": "deNiverville:2016rqh, arXiv:1609.01770, DOI 10.1103/PhysRevD.95.035006",
+   "locator": "arXiv:1609.01770 source, bremsstrahlung section",
+   "quote": "For the baryonic portal, we retain only the isoscalar components",
+   "file": "../../sources/arxiv/1609.01770/NCpi12.tex",
+   "sha256": "e350d173aca88ec1f24f13ebc645097299be5549729cf44184c4df866c981a72"
+  },
+  {
+   "id": "far-fig5",
+   "source": "Foroughi-Abari:2021zbm, arXiv:2108.05900, DOI 10.1103/PhysRevD.105.095045",
+   "locator": "arXiv:2108.05900 source, Fig. diffsplitVector, top-left panel (saved: sources/arxiv/2108.05900/Brem_Prob_Vector_Elastic_120GeV_0.5GeV_5mrad.pdf); curves read from the vector paths: grey dashed 'Modified W.W. Approx.', red dash-dotted 'Quasi-real Approx. ISR'",
+   "quote": "The splitting probability for the proton to emit a dark vector with $m_V=0.5~\\gev$ as a function of energy (left) and radiated angle (right), corresponding to beam energies $E_{\\rm beam}=120~\\gev$ and $\\sqrt{s}=14~\\tev$.",
+   "file": "../../sources/arxiv/2108.05900/pBrem.tex",
+   "sha256": "b4a55dda48088d555b04803dea2e7f59d17a578ed1ee51765db75fbcda55b8d6"
+  },
+  {
+   "id": "far-fig5-ff",
+   "source": "Foroughi-Abari:2021zbm, arXiv:2108.05900, DOI 10.1103/PhysRevD.105.095045",
+   "locator": "arXiv:2108.05900 source, Sec. 'Results and comparisons'",
+   "quote": "The form factor at the radiation vertex, as defined in Eq.~(\\ref{FormFactor}), is used in all approaches except for the modified WW approximation, where following \\cite{Feng:2017uoz} we use only a time-like form factor but restrict the transverse momentum of the radiated dark vector, $p_T < 1~\\gev$.",
+   "file": "../../sources/arxiv/2108.05900/pBrem.tex",
+   "sha256": "b4a55dda48088d555b04803dea2e7f59d17a578ed1ee51765db75fbcda55b8d6"
+  },
+  {
+   "id": "far-fig1",
+   "source": "Foroughi-Abari:2021zbm, arXiv:2108.05900, DOI 10.1103/PhysRevD.105.095045",
+   "locator": "arXiv:2108.05900 source, Fig. Production120GeV, left panel (saved: sources/arxiv/2108.05900/DarkVector_CrossSection_Comparison_120GeV_50mrad.pdf), grey dashed curve",
+   "quote": "In the vector case, the dashed grey curve uses the modified WW approximation of \\cite{Blumlein:2013cua} with a cut on transverse momentum $p_T<1~\\gev$",
+   "file": "../../sources/arxiv/2108.05900/pBrem.tex",
+   "sha256": "b4a55dda48088d555b04803dea2e7f59d17a578ed1ee51765db75fbcda55b8d6"
+  },
+  {
+   "id": "bb-splitting",
+   "source": "Blumlein:2013cua, arXiv:1311.3870, DOI 10.1016/j.physletb.2014.02.029",
+   "locator": "arXiv:1311.3870 source, Eq. (MAT1) and (MAT1pt)",
+   "quote": "The $p_\\perp^2$-integral in (\\ref{eq:MAT1}) is regularized by both masses $m_{\\gamma'}$ and $M$ individually. It is given by",
+   "file": "../../sources/arxiv/1311.3870/paper.tex",
+   "sha256": "b1ff5bb7df91c025cbc7e518967a2146e85cf8f7923fad8e8e5b36a2193edcc2"
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "format": "heptapod-hadronic/1",
+ "id": "pdg-phi-pi0gamma",
+ "version": "1.0.0",
+ "kind": "branching_fraction",
+ "process": "phi(1020) -> pi0 gamma",
+ "parametrisation": {
+  "form": "constant"
+ },
+ "parameters": {
+  "value": {
+   "value": 0.00133,
+   "error": 5e-05,
+   "cite": "pdg-M004.7"
+  }
+ },
+ "alternatives": [],
+ "validation": [],
+ "notes": "PDG 2026 value as quoted (value_text, rounded as the PDG quotes it); the unrounded fit value in the saved summary is 0.001328216171418615. The total width that converts it to a partial width is in data/hadrons/pdg_masses.json.",
+ "citations": [
+  {
+   "id": "pdg-M004.7",
+   "source": "ParticleDataGroup:2026mpi, PDG API edition 2026 (https://pdgapi.lbl.gov/summaries/M004, data release 2026-05-30, CC BY 4.0), Int. J. Mod. Phys. A 41 (2026) 2630011",
+   "locator": "pdgid M004.7, 'phi(1020) --> pi0 gamma', OUR FIT (value_text read from the summary JSON)",
+   "quote": "\"pdgid\": \"M004.7\", \"description\": \"phi(1020) --> pi0 gamma\", \"mode_number\": 6, \"pdg_values\": [ { \"value\": 0.001328216171418615, \"error_positive\": 5.497927521034964E-5, \"error_negative\": 5.497927521034964E-5, \"value_text\": \"(1.33+-0.05)E-3\"",
+   "file": "../../sources/pdg/M004.json",
+   "sha256": "2d22a3be139f41f9817a67ae613b3da7f4aee3463ae064fe20d3888f0621df47"
+  }
+ ]
+}

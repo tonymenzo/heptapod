@@ -1,0 +1,2049 @@
+{
+ "area": "flag",
+ "collected": "2026-11-13",
+ "references": [
+  {
+   "key": "FLAG2024",
+   "texkey": "FlavourLatticeAveragingGroupFLAG:2024oxs",
+   "inspire_recid": 2846474,
+   "arxiv": "2411.04268",
+   "arxiv_version": 3,
+   "doi": "10.1103/nfzp-p5dn",
+   "journal": "Phys.Rev.D 113 (2026) 014508",
+   "year": 2026,
+   "title": "FLAG Review 2024",
+   "first_author": "Aoki, Y.",
+   "collaboration": "Flavour Lattice Averaging Group (FLAG)",
+   "arxiv_license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+   "quantity": "FLAG 2024 lattice averages: f_pi, f_K, f_K/f_pi, K->pi f_+(0), f_D, f_Ds, f_B, f_Bs and ratios, D->pi/K f_+(0), BCL/BGL z-expansion fits (D->K, B->pi, Bs->K, B->D, Bs->Ds, B->D*) with correlation matrices and their conventions. Input lattice papers are listed in each value's quantity string (FLAG short name [arXiv id]).",
+   "use": "default: the community lattice average; Nf=2+1+1 where FLAG gives one, Nf=2+1 otherwise (see flag.md). FLAG asks users to cite the original lattice papers too.",
+   "values": [
+    {
+     "quantity": "Convention: pi+ and K+ decay constants defined by <0|dbar gamma_mu gamma_5 u|pi+(p)> = i p_mu f_pi+ (and s for K+); f_pi+- ~ 130 MeV normalisation",
+     "kind": "convention",
+     "value": null,
+     "error": null,
+     "unit": "",
+     "as_quoted": "In this normalization, $f_{\\pi^\\pm} \\simeq 130$~MeV, $f_{K^\\pm}\\simeq 155$~MeV.",
+     "locator": {
+      "kind": "equation",
+      "value": "Eq. (67) and text below it, Sec. 5.1"
+     },
+     "quote": "\\lvac \\dbar\\gamma_\\mu\\gamma_5 \\hspace{0.05cm}u|\\pi^+(p)\\rangle=i\n\\hspace{0.05cm}p_\\mu f_{\\pi^+}\\co\\hspace{1cm} \\lvac \\sbar\\gamma_\\mu\\gamma_5\n\\hspace{0.05cm} u|K^+(p)\\rangle=i \\hspace{0.05cm}p_\\mu f_{K^+}\\fs\n\\ee\nIn this normalization, $f_{\\pi^\\pm} \\simeq 130$~MeV, $f_{K^\\pm}\\simeq 155$~MeV.",
+     "file": "sources/arxiv/2411.04268/Vudus/VudVus.tex",
+     "sha256": "fa4a0b2214d60518102d94575e98ab8643a7b6c56e9fde6df7125abe4c1b6b08",
+     "label": "V"
+    },
+    {
+     "quantity": "Convention: K->pi f_+(0) defined for K0 -> pi- (f_+(0) = f_0(0))",
+     "kind": "convention",
+     "value": null,
+     "error": null,
+     "unit": "",
+     "as_quoted": "f_+(0) \\equiv f_+^{K^0\\pi^-}(0) = f_0^{K^0\\pi^-}(0)",
+     "locator": {
+      "kind": "equation",
+      "value": "Eq. (66), Sec. 5.1"
+     },
+     "quote": "\\be\n f_+(0) \\equiv f_+^{K^0\\pi^-}(0) = f_0^{K^0\\pi^-}(0) = q^\\mu \\langle \\pi^-(p^\\prime) | \\bar{s} \\gamma_\\mu u | K^0(p) \\rangle / (M_K^2 - M_\\pi^2)\n \\,\\rule[-0.15cm]{0.02cm}{0.5cm}_{\\;q^2\\rightarrow 0}.\n\\ee",
+     "file": "sources/arxiv/2411.04268/Vudus/VudVus.tex",
+     "sha256": "fa4a0b2214d60518102d94575e98ab8643a7b6c56e9fde6df7125abe4c1b6b08",
+     "label": "V"
+    },
+    {
+     "quantity": "K->pi f_+(0) (Nf=2+1+1, FLAG average; inputs ETM 16 [1602.04113], FNAL/MILC 18 [1809.02827])",
+     "value": 0.9698,
+     "error": 0.0017,
+     "unit": "",
+     "as_quoted": "f_+(0) & = 0.9698(17)",
+     "locator": {
+      "kind": "equation",
+      "value": "Eq. (72), Sec. 5.3"
+     },
+     "quote": "&\\label{eq:fplus_direct_2p1p1}\n\\mbox{direct},\\,\\Nf=2+1+1:&\\FLAGAVBEGIN f_+(0) & = 0.9698(17)\\FLAGAVEND  && \\Refs~\\mbox{\\cite{Carrasco:2016kpy,Bazavov:2018kjg}},\\\\",
+     "file": "sources/arxiv/2411.04268/Vudus/VudVus.tex",
+     "sha256": "fa4a0b2214d60518102d94575e98ab8643a7b6c56e9fde6df7125abe4c1b6b08",
+     "label": "V"
+    },
+    {
+     "quantity": "K->pi f_+(0) (Nf=2+1, FLAG average; inputs FNAL/MILC 12I [1212.4993], RBC/UKQCD 15A [1504.01692])",
+     "value": 0.9677,
+     "error": 0.0027,
+     "unit": "",
+     "as_quoted": "f_+(0) &= 0.9677(27)",
+     "locator": {
+      "kind": "equation",
+      "value": "Eq. (73), Sec. 5.3"
+     },
+     "quote": "&\\label{eq:fplus_direct_2p1}                                                               \n\\mbox{direct},\\,\\Nf=2+1:  &\\FLAGAVBEGIN f_+(0) &= 0.9677(27) \\FLAGAVEND     &&\\Refs~\\mbox{\\cite{Bazavov:2012cd,Boyle:2015hfa}}.   % \\\\",
+     "file": "sources/arxiv/2411.04268/Vudus/VudVus.tex",
+     "sha256": "fa4a0b2214d60518102d94575e98ab8643a7b6c56e9fde6df7125abe4c1b6b08",
+     "label": "V"
+    },
+    {
+     "quantity": "f_K+-/f_pi+- (Nf=2+1+1, FLAG average, isospin-broken; inputs HPQCD 13A [1303.1670], ETM 14E [1411.7908], FNAL/MILC 17 [1712.09262], CalLat 20 [2005.04795], ETM 21 [2104.06747])",
+     "value": 1.1934,
+     "error": 0.0019,
+     "unit": "",
+     "as_quoted": "f_{K^\\pm} / f_{\\pi^\\pm} & =  1.1934(19)",
+     "locator": {
+      "kind": "equation",
+      "value": "Eq. (76), Sec. 5.3"
+     },
+     "quote": "\\label{eq:fKfpi_direct_broken_2p1p1} \n&\\mbox{direct},\\,\\Nf=2+1+1:&\\FLAGAVBEGIN f_{K^\\pm} / f_{\\pi^\\pm} & =  1.1934(19)\\FLAGAVEND     && \\Refs~\\mbox{\\cite{Dowdall:2013rya,Carrasco:2014poa,Bazavov:2017lyh,Miller:2020xhy,Alexandrou:2021bfr}},        \\\\",
+     "file": "sources/arxiv/2411.04268/Vudus/VudVus.tex",
+     "sha256": "fa4a0b2214d60518102d94575e98ab8643a7b6c56e9fde6df7125abe4c1b6b08",
+     "label": "V"
+    },
+    {
+     "quantity": "f_K+-/f_pi+- (Nf=2+1, FLAG average, isospin-broken; inputs HPQCD/UKQCD 07 [0706.1726], MILC 10 [1012.0868], BMW 10 [1001.4692], RBC/UKQCD 14B [1411.7017], BMW 16 [1601.05998], QCDSF/UKQCD 16 [1612.04798], CLQCD 23 [2310.00814])",
+     "value": 1.1916,
+     "error": 0.0034,
+     "unit": "",
+     "as_quoted": "f_{K^\\pm} / f_{\\pi^\\pm} & =  1.1916(34)",
+     "error_note": "BMW 10, HPQCD/UKQCD 07 and RBC/UKQCD 14B were corrected to the isospin-broken ratio by FLAG (Tab. 'correctedfKfPi')",
+     "locator": {
+      "kind": "equation",
+      "value": "Eq. (77), Sec. 5.3"
+     },
+     "quote": "\\label{eq:fKfpi_direct_broken_2p1}                                                                             \n&\\mbox{direct},\\,\\Nf=2+1:  &\\FLAGAVBEGIN f_{K^\\pm} / f_{\\pi^\\pm} & =  1.1916(34)\\FLAGAVEND     && \\Refs~\\mbox{\\cite{Follana:2007uv,Bazavov:2010hj,Durr:2010hr,Blum:2014tka,Durr:2016ulb,Bornyakov:2016dzn,CLQCD:2023sdb}}, %\\\\",
+     "file": "sources/arxiv/2411.04268/Vudus/VudVus.tex",
+     "sha256": "fa4a0b2214d60518102d94575e98ab8643a7b6c56e9fde6df7125abe4c1b6b08",
+     "label": "V"
+    },
+    {
+     "quantity": "f_pi+- (Nf=2+1, FLAG average; inputs HPQCD/UKQCD 07 [0706.1726], MILC 10 [1012.0868], RBC/UKQCD 14B [1411.7017], CLQCD 23 [2310.00814])",
+     "value": 130.2,
+     "error": 0.8,
+     "unit": "MeV",
+     "as_quoted": "f_{\\pi^\\pm}&= 130.2 ~ (0.8)",
+     "note": "FLAG gives no Nf=2+1+1 f_pi average: those calculations use f_pi to set the scale (see Sec. 5.6 text).",
+     "locator": {
+      "kind": "equation",
+      "value": "Eq. (79), Sec. 5.6"
+     },
+     "quote": "\\label{eq:fPi}\n&\\Nf = 2 + 1:     &\\FLAGAVBEGIN f_{\\pi^\\pm}&= 130.2 ~ (0.8)\\FLAGAVEND  ~ \\mbox{MeV} &&\\Refs~\\mbox{\\cite{Follana:2007uv,Bazavov:2010hj,Blum:2014tka,CLQCD:2023sdb}},\\\\ \\nonumber",
+     "file": "sources/arxiv/2411.04268/Vudus/VudVus.tex",
+     "sha256": "fa4a0b2214d60518102d94575e98ab8643a7b6c56e9fde6df7125abe4c1b6b08",
+     "label": "V"
+    },
+    {
+     "quantity": "f_K+- (Nf=2+1+1, FLAG average; inputs HPQCD 13A [1303.1670], FNAL/MILC 14A [1407.3772], ETM 14E [1411.7908], ETM 21 [2104.06747])",
+     "value": 155.7,
+     "error": 0.3,
+     "unit": "MeV",
+     "as_quoted": "f_{K^\\pm} & = 155.7 ~ (0.3)",
+     "note": "Based on calculations that use f_pi+ to set the lattice scale.",
+     "locator": {
+      "kind": "equation",
+      "value": "Eq. (80), Sec. 5.6"
+     },
+     "quote": "&\\Nf = 2 + 1 + 1: &\\FLAGAVBEGIN f_{K^\\pm} & = 155.7 ~ (0.3)\\FLAGAVEND  ~ \\mbox{MeV} &&\\Refs~\\mbox{\\cite{Dowdall:2013rya,Bazavov:2014wgs,Carrasco:2014poa,Alexandrou:2021bfr}}         ,\\\\",
+     "file": "sources/arxiv/2411.04268/Vudus/VudVus.tex",
+     "sha256": "fa4a0b2214d60518102d94575e98ab8643a7b6c56e9fde6df7125abe4c1b6b08",
+     "label": "V"
+    },
+    {
+     "quantity": "f_K+- (Nf=2+1, FLAG average; inputs HPQCD/UKQCD 07 [0706.1726], MILC 10 [1012.0868], RBC/UKQCD 14B [1411.7017], CLQCD 23 [2310.00814])",
+     "value": 155.7,
+     "error": 0.7,
+     "unit": "MeV",
+     "as_quoted": "f_{K^\\pm} & = 155.7 ~ (0.7)",
+     "locator": {
+      "kind": "equation",
+      "value": "Eq. (81), Sec. 5.6"
+     },
+     "quote": "&\\Nf = 2 + 1:     &\\FLAGAVBEGIN f_{K^\\pm} & = 155.7 ~ (0.7)\\FLAGAVEND  ~ \\mbox{MeV} &&\\Refs~\\mbox{\\cite{Follana:2007uv,Bazavov:2010hj,Blum:2014tka,CLQCD:2023sdb}},\\label{eq:fK}",
+     "file": "sources/arxiv/2411.04268/Vudus/VudVus.tex",
+     "sha256": "fa4a0b2214d60518102d94575e98ab8643a7b6c56e9fde6df7125abe4c1b6b08",
+     "label": "V"
+    },
+    {
+     "quantity": "Note: Nf=2+1+1 f_K average uses f_pi to set the scale; Nf=2+1 does not",
+     "kind": "convention",
+     "value": null,
+     "error": null,
+     "unit": "",
+     "as_quoted": "Note that the FLAG average of $f_{K^\\pm}$ for $\\Nf = 2 + 1 + 1$ is based on calculations in which $f_{\\pi^\\pm}$ is used to set the lattice scale",
+     "locator": {
+      "kind": "section",
+      "value": "Sec. 5.6, text after Eq. (81)"
+     },
+     "quote": "Note that the FLAG average of $f_{K^\\pm}$ for $\\Nf = 2 + 1 + 1$ is based on calculations in which $f_{\\pi^\\pm}$ is used to set the lattice scale, while the $\\Nf = 2 + 1$ average does not rely on that.",
+     "file": "sources/arxiv/2411.04268/Vudus/VudVus.tex",
+     "sha256": "fa4a0b2214d60518102d94575e98ab8643a7b6c56e9fde6df7125abe4c1b6b08",
+     "label": "V"
+    },
+    {
+     "quantity": "Convention: D_q decay constant <0|A^mu_cq|D_q(p)> = i f_Dq p^mu, A = cbar gamma^mu gamma_5 q; isospin-averaged quantities",
+     "kind": "convention",
+     "value": null,
+     "error": null,
+     "unit": "",
+     "as_quoted": "\\langle 0| A^{\\mu}_{cq} | D_q(p) \\rangle = if_{D_q}\\;p_{D_q}^\\mu",
+     "locator": {
+      "kind": "equation",
+      "value": "Eq. (125), Sec. 7.1"
+     },
+     "quote": "\\be\n\\langle 0| A^{\\mu}_{cq} | D_q(p) \\rangle = if_{D_q}\\;p_{D_q}^\\mu  \\;,\n\\label{eq:dkconst}\n\\ee\n% \nwith $q=d,s$ and $A^{\\mu}_{cq} =\\bar{c}\\gamma^\\mu \\gamma_5 q$.\nSuch matrix elements can be extracted from Euclidean two-point\nfunctions computed on the lattice.\n\nResults for $\\Nf=2+1$ and $2+1+1$ dynamical flavours are\nsummarized in Tab.~\\ref{tab_FDsummary} and Fig.~\\ref{fig:fD}.\nSince the publication of FLAG 21, a handful of results\nfor  $f_D$ and $f_{D_s}$ have appeared, as described below.\nWe consider isospin-averaged quantities, although, in a few cases, results for $f_{D^+}$ \nare quoted\n(see, for example, the FNAL/MILC~11,14A and 17 computations, where\nthe strong-isospin-breaking effect given by the difference \nbetween $f_D$ and $f_{D^+}$ has been estimated to be around 0.5 MeV).",
+     "file": "sources/arxiv/2411.04268/HQ/HQSubsections/DL.tex",
+     "sha256": "ec71363477e1692f6cd04ad25216996fb05aa1e9539278e8c688da29e187561e",
+     "label": "V"
+    },
+    {
+     "quantity": "f_D (Nf=2+1, FLAG average; inputs ALPHA 23 [2309.14154], HPQCD 12A [1206.4936], FNAL/MILC 11 [1112.3051], RBC/UKQCD 17 [1701.02644])",
+     "value": 210.4,
+     "error": 1.5,
+     "unit": "MeV",
+     "as_quoted": "f_D &= 210.4(1.5)",
+     "locator": {
+      "kind": "equation",
+      "value": "Eq. (126), Sec. 7.1"
+     },
+     "quote": "&\\label{eq:fD2+1}\n\\Nf=2+1:&\\FLAGAVBEGIN f_D &= 210.4(1.5) \\FLAGAVEND\\;{\\rm MeV}\n&&\\Refs~\\mbox{\\cite{Bussone:2023kag,Na:2012iu,Bazavov:2011aa,Boyle:2017jwu}},\\\\",
+     "file": "sources/arxiv/2411.04268/HQ/HQSubsections/DL.tex",
+     "sha256": "ec71363477e1692f6cd04ad25216996fb05aa1e9539278e8c688da29e187561e",
+     "label": "V"
+    },
+    {
+     "quantity": "f_Ds (Nf=2+1, FLAG average; inputs ALPHA 23 [2309.14154], HPQCD 10A [1008.4018], FNAL/MILC 11 [1112.3051], RBC/UKQCD 17 [1701.02644], chiQCD 14 [1410.3343])",
+     "value": 247.7,
+     "error": 1.2,
+     "unit": "MeV",
+     "as_quoted": "f_{D_s} &= 247.7(1.2)",
+     "locator": {
+      "kind": "equation",
+      "value": "Eq. (127), Sec. 7.1"
+     },
+     "quote": "&\\label{eq:fDs2+1}\n\\Nf=2+1: &\\FLAGAVBEGIN f_{D_s} &= 247.7(1.2) \\FLAGAVEND\\; {\\rm MeV} \n&&\\Refs~\\mbox{\\cite{Bussone:2023kag,Davies:2010ip,Bazavov:2011aa,Boyle:2017jwu,Yang:2014sea}}, \n\\\\",
+     "file": "sources/arxiv/2411.04268/HQ/HQSubsections/DL.tex",
+     "sha256": "ec71363477e1692f6cd04ad25216996fb05aa1e9539278e8c688da29e187561e",
+     "label": "V"
+    },
+    {
+     "quantity": "f_Ds/f_D (Nf=2+1, FLAG average; inputs ALPHA 23 [2309.14154], HPQCD 12A [1206.4936], FNAL/MILC 11 [1112.3051], RBC/UKQCD 17 [1701.02644])",
+     "value": 1.174,
+     "error": 0.007,
+     "unit": "",
+     "as_quoted": "f_{D_s}\\over{f_D} &= 1.174(0.007)",
+     "locator": {
+      "kind": "equation",
+      "value": "Eq. (128), Sec. 7.1"
+     },
+     "quote": "&\\label{eq:fDratio2+1}\n\\Nf=2+1: &\\FLAGAVBEGIN f_{D_s}\\over{f_D} &= 1.174(0.007)\\FLAGAVEND\n&&\\Refs~\\mbox{\\cite{Bussone:2023kag,Na:2012iu,Bazavov:2011aa,Boyle:2017jwu}}.",
+     "file": "sources/arxiv/2411.04268/HQ/HQSubsections/DL.tex",
+     "sha256": "ec71363477e1692f6cd04ad25216996fb05aa1e9539278e8c688da29e187561e",
+     "label": "V"
+    },
+    {
+     "quantity": "f_D (Nf=2+1+1, FLAG average; inputs FNAL/MILC 17 [1712.09262], ETM 14E [1411.7908])",
+     "value": 212.0,
+     "error": 0.7,
+     "unit": "MeV",
+     "as_quoted": "f_D &= 212.0(0.7)",
+     "error_note": "error rescaled by sqrt(chi^2/dof)=1.22 (text below Eq. (131))",
+     "locator": {
+      "kind": "equation",
+      "value": "Eq. (129), Sec. 7.1"
+     },
+     "quote": "&\\label{eq:fD2+1+1}\n\\Nf=2+1+1:&\\FLAGAVBEGIN f_D &= 212.0(0.7) \\FLAGAVEND\\;{\\rm MeV}\n&&\\Refs~\\mbox{\\cite{Bazavov:2017lyh,Carrasco:2014poa}},\\\\\n&\\label{eq:fDs2+1+1}\n\\Nf=2+1+1: &\\FLAGAVBEGIN f_{D_s} &= 249.9(0.5) \\FLAGAVEND\\; {\\rm MeV} \n&&\\Refs~\\mbox{\\cite{Bazavov:2017lyh,Carrasco:2014poa}}, \\\\\n&\\label{eq:fDratio2+1+1}\n\\Nf=2+1+1: &\\FLAGAVBEGIN f_{D_s}\\over{f_D} &= 1.1783(0.0016)\\FLAGAVEND\n&&\\Refs~\\mbox{\\cite{Bazavov:2017lyh,Carrasco:2014poa}},\n\\end{align}\n%FLAGRESULTFORMULA END\nwhere the error on the average of $f_{D}$ has been rescaled by the factor $\\sqrt{\\chi^2/\\mbox{dof}}=1.22$.",
+     "file": "sources/arxiv/2411.04268/HQ/HQSubsections/DL.tex",
+     "sha256": "ec71363477e1692f6cd04ad25216996fb05aa1e9539278e8c688da29e187561e",
+     "label": "V"
+    },
+    {
+     "quantity": "f_Ds (Nf=2+1+1, FLAG average; inputs FNAL/MILC 17 [1712.09262], ETM 14E [1411.7908])",
+     "value": 249.9,
+     "error": 0.5,
+     "unit": "MeV",
+     "as_quoted": "f_{D_s} &= 249.9(0.5)",
+     "locator": {
+      "kind": "equation",
+      "value": "Eq. (130), Sec. 7.1"
+     },
+     "quote": "&\\label{eq:fDs2+1+1}\n\\Nf=2+1+1: &\\FLAGAVBEGIN f_{D_s} &= 249.9(0.5) \\FLAGAVEND\\; {\\rm MeV} \n&&\\Refs~\\mbox{\\cite{Bazavov:2017lyh,Carrasco:2014poa}}, \\\\",
+     "file": "sources/arxiv/2411.04268/HQ/HQSubsections/DL.tex",
+     "sha256": "ec71363477e1692f6cd04ad25216996fb05aa1e9539278e8c688da29e187561e",
+     "label": "V"
+    },
+    {
+     "quantity": "f_Ds/f_D (Nf=2+1+1, FLAG average; inputs FNAL/MILC 17 [1712.09262], ETM 14E [1411.7908])",
+     "value": 1.1783,
+     "error": 0.0016,
+     "unit": "",
+     "as_quoted": "f_{D_s}\\over{f_D} &= 1.1783(0.0016)",
+     "locator": {
+      "kind": "equation",
+      "value": "Eq. (131), Sec. 7.1"
+     },
+     "quote": "&\\label{eq:fDratio2+1+1}\n\\Nf=2+1+1: &\\FLAGAVBEGIN f_{D_s}\\over{f_D} &= 1.1783(0.0016)\\FLAGAVEND\n&&\\Refs~\\mbox{\\cite{Bazavov:2017lyh,Carrasco:2014poa}},",
+     "file": "sources/arxiv/2411.04268/HQ/HQSubsections/DL.tex",
+     "sha256": "ec71363477e1692f6cd04ad25216996fb05aa1e9539278e8c688da29e187561e",
+     "label": "V"
+    },
+    {
+     "quantity": "Convention: B_q decay constant <0|A^mu|B_q(p)> = i p^mu f_Bq, A = bbar gamma^mu gamma^5 q",
+     "kind": "convention",
+     "value": null,
+     "error": null,
+     "unit": "",
+     "as_quoted": "\\langle 0| A^{\\mu} | B_q(p) \\rangle = i p_{B_q}^{\\mu} f_{B_q} \\;.",
+     "locator": {
+      "kind": "equation",
+      "value": "Eq. (160), Sec. 8.1"
+     },
+     "quote": "The decay constants $f_{B_q}$ (with $q=u,d,s$) parameterize the matrix\nelements of the corresponding axial-vector currents $A^{\\mu}_{bq}\n= \\bar{b}\\gamma^{\\mu}\\gamma^5q$ analogously to the definition of\n$f_{D_q}$ in Sec.~\\ref{sec:fD}:\n\\be\n\\langle 0| A^{\\mu} | B_q(p) \\rangle = i p_{B_q}^{\\mu} f_{B_q} \\;.\n\\label{eq:fB_from_ME}",
+     "file": "sources/arxiv/2411.04268/HQ/HQSubsections/BL.tex",
+     "sha256": "87131c06e5bd48a0adfa3ff7d0dfe508c5963ed641633a536c8ad40c984b1086",
+     "label": "V"
+    },
+    {
+     "quantity": "Convention: FLAG averages only the isospin-averaged f_B (no separate f_B+ / f_B0 averages); f_B+ - f_B ~ 0.5 MeV (FNAL/MILC 17)",
+     "kind": "convention",
+     "value": null,
+     "error": null,
+     "unit": "",
+     "as_quoted": "we\nwill therefore concentrate on the isospin-averaged result $f_{B}$",
+     "locator": {
+      "kind": "section",
+      "value": "Sec. 8.1"
+     },
+     "quote": "mass fixed when varying the quark masses in their analysis procedure.\nTheir finding indicates that the strong isospin-breaking effects, $f_{B^+}-f_B\\sim \n0.5$ MeV, could be smaller than those suggested by previous computations. One would \nhave to take into\naccount QED effects in the $B$-meson leptonic decay rates to properly use these results \nfor extracting phenomenologically relevant information.\\footnote{See Ref.~\\cite{Carrasco:2015xwa} \nfor a strategy that\nhas been proposed to account for QED effects.}  Currently, errors on the\nexperimental measurements of these decay rates are still very large.   In this review, \nwe\nwill therefore concentrate on the isospin-averaged result $f_{B}$ and the\n$B_{s}$-meson decay constant, as well as the SU(3)-breaking ratio\n$f_{B_{s}}/f_{B}$.",
+     "file": "sources/arxiv/2411.04268/HQ/HQSubsections/BL.tex",
+     "sha256": "87131c06e5bd48a0adfa3ff7d0dfe508c5963ed641633a536c8ad40c984b1086",
+     "label": "V"
+    },
+    {
+     "quantity": "f_B (Nf=2+1, FLAG average, isospin-averaged; inputs FNAL/MILC 11 [1112.3051], HPQCD 11A [1110.4510], HPQCD 12 [1202.4914], RBC/UKQCD 14A [1406.6192], RBC/UKQCD 14 [1404.4670])",
+     "value": 192.0,
+     "error": 4.3,
+     "unit": "MeV",
+     "as_quoted": "f_{B} &= 192.0(4.3)",
+     "locator": {
+      "kind": "equation",
+      "value": "Eq. (165), Sec. 8.1"
+     },
+     "quote": "&\\label{eq:fB21}\n\\Nf=2+1:&\\FLAGAVBEGIN f_{B} &= 192.0(4.3) \\FLAGAVEND\\;{\\rm MeV}\n&&\\Refs~\\mbox{\\cite{Bazavov:2011aa,McNeile:2011ng,Na:2012kp,Aoki:2014nga,Christ:2014uea}},\\\\",
+     "file": "sources/arxiv/2411.04268/HQ/HQSubsections/BL.tex",
+     "sha256": "87131c06e5bd48a0adfa3ff7d0dfe508c5963ed641633a536c8ad40c984b1086",
+     "label": "V"
+    },
+    {
+     "quantity": "f_Bs (Nf=2+1, FLAG average; inputs FNAL/MILC 11 [1112.3051], HPQCD 11A [1110.4510], HPQCD 12 [1202.4914], RBC/UKQCD 14A [1406.6192], RBC/UKQCD 14 [1404.4670])",
+     "value": 228.4,
+     "error": 3.7,
+     "unit": "MeV",
+     "as_quoted": "f_{B_{s}} &= 228.4(3.7)",
+     "locator": {
+      "kind": "equation",
+      "value": "Eq. (166), Sec. 8.1"
+     },
+     "quote": "&\\label{eq:fBs21}\n\\Nf=2+1: &\\FLAGAVBEGIN f_{B_{s}} &= 228.4(3.7)\\FLAGAVEND \\; {\\rm MeV} \n&&\\Refs~\\mbox{\\cite{Bazavov:2011aa,McNeile:2011ng,Na:2012kp,Aoki:2014nga,Christ:2014uea}}, \n\\\\",
+     "file": "sources/arxiv/2411.04268/HQ/HQSubsections/BL.tex",
+     "sha256": "87131c06e5bd48a0adfa3ff7d0dfe508c5963ed641633a536c8ad40c984b1086",
+     "label": "V"
+    },
+    {
+     "quantity": "f_Bs/f_B (Nf=2+1, FLAG average; inputs FNAL/MILC 11 [1112.3051], HPQCD 12 [1202.4914], RBC/UKQCD 14A [1406.6192], RBC/UKQCD 14 [1404.4670], RBC/UKQCD 18A [1812.08791])",
+     "value": 1.201,
+     "error": 0.016,
+     "unit": "",
+     "as_quoted": "f_{B_{s}}\\over{f_B} &= 1.201(0.016)",
+     "locator": {
+      "kind": "equation",
+      "value": "Eq. (167), Sec. 8.1"
+     },
+     "quote": "&\\label{eq:fBratio21}\n%\\label{eq:fbav21}\n\\Nf=2+1: &\\FLAGAVBEGIN f_{B_{s}}\\over{f_B} &= 1.201(0.016)\\FLAGAVEND\n&&\\Refs~\\mbox{\\cite{Bazavov:2011aa,Na:2012kp,Aoki:2014nga,Christ:2014uea,Boyle:2018knm}}.",
+     "file": "sources/arxiv/2411.04268/HQ/HQSubsections/BL.tex",
+     "sha256": "87131c06e5bd48a0adfa3ff7d0dfe508c5963ed641633a536c8ad40c984b1086",
+     "label": "V"
+    },
+    {
+     "quantity": "f_B (Nf=2+1+1, FLAG average, isospin-averaged; inputs HPQCD 13 [1302.2644], ETM 16B [1603.04306], HPQCD 17A [1711.09981], FNAL/MILC 17 [1712.09262])",
+     "value": 190.0,
+     "error": 1.3,
+     "unit": "MeV",
+     "as_quoted": "f_{B} &= 190.0(1.3)",
+     "locator": {
+      "kind": "equation",
+      "value": "Eq. (168), Sec. 8.1"
+     },
+     "quote": "&\\label{eq:fB211}\n\\Nf=2+1+1:&\\FLAGAVBEGIN f_{B} &= 190.0(1.3) \\FLAGAVEND\\;{\\rm MeV}\n&&\\Refs~\\mbox{\\cite{Dowdall:2013tga,Bussone:2016iua,Hughes:2017spc,Bazavov:2017lyh}},\\\\",
+     "file": "sources/arxiv/2411.04268/HQ/HQSubsections/BL.tex",
+     "sha256": "87131c06e5bd48a0adfa3ff7d0dfe508c5963ed641633a536c8ad40c984b1086",
+     "label": "V"
+    },
+    {
+     "quantity": "f_Bs (Nf=2+1+1, FLAG average; inputs HPQCD 13 [1302.2644], ETM 16B [1603.04306], HPQCD 17A [1711.09981], FNAL/MILC 17 [1712.09262])",
+     "value": 230.3,
+     "error": 1.3,
+     "unit": "MeV",
+     "as_quoted": "f_{B_{s}} &= 230.3(1.3)",
+     "locator": {
+      "kind": "equation",
+      "value": "Eq. (169), Sec. 8.1"
+     },
+     "quote": "&\\label{eq:fBs211}\n\\Nf=2+1+1: &\\FLAGAVBEGIN f_{B_{s}} &= 230.3(1.3)  \\FLAGAVEND\\; {\\rm MeV}\n&&\\Refs~\\mbox{\\cite{Dowdall:2013tga,Bussone:2016iua,Hughes:2017spc,Bazavov:2017lyh}}, \n\\\\",
+     "file": "sources/arxiv/2411.04268/HQ/HQSubsections/BL.tex",
+     "sha256": "87131c06e5bd48a0adfa3ff7d0dfe508c5963ed641633a536c8ad40c984b1086",
+     "label": "V"
+    },
+    {
+     "quantity": "f_Bs/f_B (Nf=2+1+1, FLAG average; inputs HPQCD 13 [1302.2644], ETM 16B [1603.04306], HPQCD 17A [1711.09981], FNAL/MILC 17 [1712.09262])",
+     "value": 1.209,
+     "error": 0.005,
+     "unit": "",
+     "as_quoted": "f_{B_{s}}\\over{f_B} &= 1.209(0.005)",
+     "locator": {
+      "kind": "equation",
+      "value": "Eq. (170), Sec. 8.1"
+     },
+     "quote": "&\\label{eq:fBratio211}\n\\Nf=2+1+1: &\\FLAGAVBEGIN f_{B_{s}}\\over{f_B} &= 1.209(0.005)\\FLAGAVEND\n&&\\Refs~\\mbox{\\cite{Dowdall:2013tga,Bussone:2016iua,Hughes:2017spc,Bazavov:2017lyh}}.",
+     "file": "sources/arxiv/2411.04268/HQ/HQSubsections/BL.tex",
+     "sha256": "87131c06e5bd48a0adfa3ff7d0dfe508c5963ed641633a536c8ad40c984b1086",
+     "label": "V"
+    },
+    {
+     "quantity": "Convention: D -> P form factors f_+, f_0 defined by <P|V_mu|D> with V_mu = xbar gamma_mu c; f_+(0) = f_0(0)",
+     "kind": "convention",
+     "value": null,
+     "error": null,
+     "unit": "",
+     "as_quoted": "and satisfy the kinematic constraint $f_+(0) = f_0(0)$.",
+     "locator": {
+      "kind": "equation",
+      "value": "Eq. (134), Sec. 7.2"
+     },
+     "quote": "The vector and scalar form\nfactors $f_+(q^2)$ and $f_0(q^2)$ parameterize the hadronic matrix\nelement of the heavy-to-light quark flavour-changing vector current\n$V_\\mu = \\overline{x} \\gamma_\\mu c$,\n%\n\\begin{equation}\n\\langle P| V_\\mu | D \\rangle  = f_+(q^2) \\left( {p_D}_\\mu+ {p_P}_\\mu - \\frac{m_D^2 - m_P^2}{q^2}\\,q_\\mu \\right) + f_0(q^2) \\frac{m_D^2 - m_P^2}{q^2}\\,q_\\mu \\,,\n\\end{equation}\n%\nand satisfy the kinematic constraint $f_+(0) = f_0(0)$.  Because the contribution to the decay width from",
+     "file": "sources/arxiv/2411.04268/HQ/HQSubsections/DSL.tex",
+     "sha256": "7d6f325000f07bbac023c3377a4b5bb3559fb1311f17c97c9208f3d8cb77671d",
+     "label": "V"
+    },
+    {
+     "quantity": "D->pi f_+(0) (Nf=2+1, FLAG estimate; input HPQCD 11 [1109.1501])",
+     "value": 0.666,
+     "error": 0.029,
+     "unit": "",
+     "as_quoted": "f_+^{D\\to \\pi}(0)&=  0.666(29)",
+     "locator": {
+      "kind": "equation",
+      "value": "Eq. (137), Sec. 7.2"
+     },
+     "quote": "&&\\FLAGAVBEGIN f_+^{D\\to \\pi}(0)&=  0.666(29)\\FLAGAVEND&&\\Ref~\\mbox{\\cite{Na:2011mc}},\\nonumber\\\\[-3mm]\n&\\Nf=2+1:&\\label{eq:Nf=2p1Dsemi}\\\\[-3mm]\n        &&\\FLAGAVBEGIN f_+^{D\\to K}(0)  &= 0.747(19)\\FLAGAVEND &&\\Ref~\\mbox{\\cite{Na:2010uf}},\\nonumber",
+     "file": "sources/arxiv/2411.04268/HQ/HQSubsections/DSL.tex",
+     "sha256": "7d6f325000f07bbac023c3377a4b5bb3559fb1311f17c97c9208f3d8cb77671d",
+     "label": "V"
+    },
+    {
+     "quantity": "D->K f_+(0) (Nf=2+1, FLAG estimate; input HPQCD 10B [1008.4562])",
+     "value": 0.747,
+     "error": 0.019,
+     "unit": "",
+     "as_quoted": "f_+^{D\\to K}(0)  &= 0.747(19)",
+     "locator": {
+      "kind": "equation",
+      "value": "Eq. (137), Sec. 7.2"
+     },
+     "quote": "&&\\FLAGAVBEGIN f_+^{D\\to \\pi}(0)&=  0.666(29)\\FLAGAVEND&&\\Ref~\\mbox{\\cite{Na:2011mc}},\\nonumber\\\\[-3mm]\n&\\Nf=2+1:&\\label{eq:Nf=2p1Dsemi}\\\\[-3mm]\n        &&\\FLAGAVBEGIN f_+^{D\\to K}(0)  &= 0.747(19)\\FLAGAVEND &&\\Ref~\\mbox{\\cite{Na:2010uf}},\\nonumber",
+     "file": "sources/arxiv/2411.04268/HQ/HQSubsections/DSL.tex",
+     "sha256": "7d6f325000f07bbac023c3377a4b5bb3559fb1311f17c97c9208f3d8cb77671d",
+     "label": "V"
+    },
+    {
+     "quantity": "D->pi f_+(0) (Nf=2+1+1, FLAG average; inputs ETM 17D [1706.03017], FNAL/MILC 22 [2212.12648])",
+     "value": 0.6296,
+     "error": 0.005,
+     "unit": "",
+     "as_quoted": "f_+^{D\\to \\pi}(0)&=  0.6296(50)",
+     "locator": {
+      "kind": "equation",
+      "value": "Eq. (138), Sec. 7.2"
+     },
+     "quote": "&&\\FLAGAVBEGIN f_+^{D\\to \\pi}(0)&=  0.6296(50)\\FLAGAVEND&&\\Refs~\\mbox{\\cite{Lubicz:2017syv,FermilabLattice:2022gku}},\\nonumber\\\\[-3mm]\n&\\Nf=2+1+1:&\\label{eq:Nf=2p1p1Dsemi}\\\\[-3mm]\n        &&\\FLAGAVBEGIN f_+^{D\\to K}(0)  &= 0.7430(27)\\FLAGAVEND &&\\Refs~\\mbox{\\cite{Lubicz:2017syv,Chakraborty:2021qav,FermilabLattice:2022gku}}.\\nonumber",
+     "file": "sources/arxiv/2411.04268/HQ/HQSubsections/DSL.tex",
+     "sha256": "7d6f325000f07bbac023c3377a4b5bb3559fb1311f17c97c9208f3d8cb77671d",
+     "label": "V"
+    },
+    {
+     "quantity": "D->K f_+(0) (Nf=2+1+1, FLAG average; inputs ETM 17D [1706.03017], HPQCD 21A [2104.09883], FNAL/MILC 22 [2212.12648])",
+     "value": 0.743,
+     "error": 0.0027,
+     "unit": "",
+     "as_quoted": "f_+^{D\\to K}(0)  &= 0.7430(27)",
+     "locator": {
+      "kind": "equation",
+      "value": "Eq. (138), Sec. 7.2"
+     },
+     "quote": "&&\\FLAGAVBEGIN f_+^{D\\to \\pi}(0)&=  0.6296(50)\\FLAGAVEND&&\\Refs~\\mbox{\\cite{Lubicz:2017syv,FermilabLattice:2022gku}},\\nonumber\\\\[-3mm]\n&\\Nf=2+1+1:&\\label{eq:Nf=2p1p1Dsemi}\\\\[-3mm]\n        &&\\FLAGAVBEGIN f_+^{D\\to K}(0)  &= 0.7430(27)\\FLAGAVEND &&\\Refs~\\mbox{\\cite{Lubicz:2017syv,Chakraborty:2021qav,FermilabLattice:2022gku}}.\\nonumber",
+     "file": "sources/arxiv/2411.04268/HQ/HQSubsections/DSL.tex",
+     "sha256": "7d6f325000f07bbac023c3377a4b5bb3559fb1311f17c97c9208f3d8cb77671d",
+     "label": "V"
+    },
+    {
+     "quantity": "Convention: D->K Nf=2+1+1 BCL fit set-up: constraint f_+(0)=f_0(0) eliminates a^0_{N0-1}; Blaschke poles D_s* (vector) and D_s0* (scalar); inputs m_D=1.87265 GeV, m_K=495.644 MeV, m_Ds*=2.1122 GeV, m_Ds0*=2.317 GeV; N+=N0=4; chi2/dof~2.39, errors scaled by ~1.55",
+     "kind": "convention",
+     "value": null,
+     "error": null,
+     "unit": "",
+     "as_quoted": "$m_{D_s^*}=2.1122~{\\rm GeV}$, and $m_{D_{s0}^*}=2.317~{\\rm GeV}$",
+     "locator": {
+      "kind": "section",
+      "value": "Sec. 7.2, text before Tab. 30"
+     },
+     "quote": "For $D\\to K$, we update our previous BCL fit to include the FNAL/MILC~22 results. We consider the statistical correlations\nbetween the final HPQCD~21A and FNAL/MILC~22 results to be negligible, given that there is only partial overlap among the ensembles, the source positions\nfor the correlation functions are different, and the analyses are performed with different fit methodologies. As in FLAG~21,\nwe generate synthetic data from the parameterizations provided by the collaborations. The inputs to our fit from ETM~17D and HPQCD~21A are unchanged;\nfor FNAL/MILC~22 we use four $q^2$ values because the parameterization used in\nthat reference is of higher order.  In both cases, this includes the kinematical endpoints $q^2=0$ and $q^2=(m_D-m_K)^2$ of the semileptonic interval.\nWe fit the resulting dataset to a BCL ansatz (cf. Eqs.~(\\ref{eq:bcl_c}) and (\\ref{eq:bcl_f0}));\nthe constraint $f_+(0)=f_0(0)$ is used to rewrite the highest-order coefficient $a^0_{N_0-1}$\nin $f_0$ in terms of the other $N_++N_0-1$ coefficients. In both form factors, we include\nnontrivial Blaschke factors, with pole masses set to the experimental values of the $D_s^*$\n(for the vector channel) and $D_{s0}^*$ (scalar channel) masses found in the PDG~\\cite{Zyla:2020zbs}.\nWe take flavour averages of charged and neutral states for the $D$ and $K$ masses.\nOur external input is thus $m_D=1.87265~{\\rm GeV}$, $m_K=495.644~{\\rm MeV}$,\n$m_{D_s^*}=2.1122~{\\rm GeV}$, and $m_{D_{s0}^*}=2.317~{\\rm GeV}$. As a result of including the new FNAL/MILC~22\ndata points, we found it necessary to increase the order of the $z$ expansion from $N_+=N_0=3$ (as used in FLAG~21)\nto  $N_+=N_0=4$. The fit has $\\chi^2/{\\rm dof}\\approx 2.39$ (due to the tension between the ETM~17D results at high $q^2$ and the results from the\nother two collaborations, and due to a slight tension between the results from HPQCD~21A and  FNAL/MILC~22 in $f_0$) and we have scaled the uncertainties of all parameters by a factor of $\\sqrt{\\chi^2/{\\rm dof}}\\approx1.55$. The results\nare quoted in full in Tab.~\\ref{tab:FFDK} and illustrated in Fig.~\\ref{fig:LQCDzfitDK}.",
+     "file": "sources/arxiv/2411.04268/HQ/HQSubsections/DSL.tex",
+     "sha256": "7d6f325000f07bbac023c3377a4b5bb3559fb1311f17c97c9208f3d8cb77671d",
+     "label": "V"
+    },
+    {
+     "quantity": "Convention: no FLAG q^2 shape for D->pi (ETM 17D vs FNAL/MILC 22 tension, chi2/dof ~ 100)",
+     "kind": "convention",
+     "value": null,
+     "error": null,
+     "unit": "",
+     "as_quoted": "We therefore do not quote any results for\nthe $D\\to \\pi$ form factors away from $q^2=0$.",
+     "locator": {
+      "kind": "section",
+      "value": "Sec. 7.2"
+     },
+     "quote": "Ref.~\\cite{FermilabLattice:2022gku}, for $D\\to \\pi$ there is a very large tension between the ETM~17D and FNAL/MILC~22\n results at high $q^2$, in the same direction as the tension also seen for $D\\to K$. In this case, the tension is so significant\n that attempting BCL fits to average the ETM~17D and FNAL/MILC~22 results gives values of $\\chi^2/{\\rm dof}$\nof order 100. We are concerned about possible excited-state contamination in ETM~17D, but the authors of ETM~17D\nstated that there is no evidence of an uncontrolled systematic effect; the tension remains unexplained. We therefore do not quote any results for\nthe $D\\to \\pi$ form factors away from $q^2=0$.",
+     "file": "sources/arxiv/2411.04268/HQ/HQSubsections/DSL.tex",
+     "sha256": "7d6f325000f07bbac023c3377a4b5bb3559fb1311f17c97c9208f3d8cb77671d",
+     "label": "V"
+    },
+    {
+     "quantity": "Convention: D->K BCL parametrisation and inputs: t_+=(m_D+m_K)^2, t_-=(m_D-m_K)^2, t_0 = t_+ - sqrt(t_+(t_+-t_-)); f_+ pole m_Ds*=2.1122 GeV, f_0 pole m_Ds*(0+)=2.317 GeV, m_D=1.87265 GeV, m_K=0.495644 GeV",
+     "kind": "convention",
+     "value": null,
+     "error": null,
+     "unit": "",
+     "as_quoted": "We use $t_+=(m_D+m_K)^2$, $t_- = (m_D-m_K)^2$ and  $t_0 = t_+ - \\sqrt{t_+ (t_+ - t_-)}$.",
+     "locator": {
+      "kind": "section",
+      "value": "App. B.3.1, Eqs. (535)-(536)"
+     },
+     "quote": "\\subsubsection{$D\\to K$ form factors}\n\\label{sec:app_D2K}\n\n\nBCL parameterization:\n%\n\\begin{align}\nf_+(q^2) &= \\frac{1}{1-q^2/m_{D_s^*}^2}\\,\\sum_{n=0}^{N^+-1} a_n^{+}\\left[z^n-(-1)^{n-N^+}\\,\\frac{n}{N^+}\\,z^N\\right] \\; , \\\\\nf_0(q^2) &= \\frac{1}{1-q^2/m_{D_s^*(0^+)}^2}\\,\\sum_{n=0}^{N^0-1} a_n^{0} z^n \\; .  \n\\end{align}\n%\nThe kinematical constraint $f_+(0)=f_0(0)$ is implemented expressing $a^0_{N^0-1}$ in terms of the other coefficients. We use $t_+=(m_D+m_K)^2$, $t_- = (m_D-m_K)^2$ and  $t_0 = t_+ - \\sqrt{t_+ (t_+ - t_-)}$. The numerical inputs are: $m_D = 1.87265$ GeV, $m_{D_s^*} = 2.1122$ GeV, $m_{D_s^*(0^+)} = 2.317$ GeV, and $m_K = 0.495644$ GeV.",
+     "file": "sources/arxiv/2411.04268/Glossary/app_zParameterization.tex",
+     "sha256": "1308c274a55b52ad881c90849b61d1e6e7e7709b3522a9cbde19f4614c3fc155",
+     "label": "V"
+    },
+    {
+     "quantity": "D->K BCL (Nf=2+1+1, N+=4, N0=4, FLAG fit to ETM 17D [1706.03017], HPQCD 21A [2104.09883], FNAL/MILC 22 [2212.12648]) coefficient a_0^+",
+     "value": 0.7953,
+     "error": 0.0053,
+     "unit": "",
+     "error_note": "errors already scaled by sqrt(chi2/dof)~1.55; a^0_3 fixed by f_+(0)=f_0(0); a^+_4 from Eq. (523)",
+     "locator": {
+      "kind": "table",
+      "value": "Tab. 30, Sec. 7.2"
+     },
+     "quote": "\\begin{table}[t]\\footnotesize\n\\begin{center}\n\\begin{tabular}{|c|r|rrrrrrr|}\n\\multicolumn{7}{l}{$D\\to K\\ell\\nu \\; (\\Nf=2+1+1)$} \\\\[0.2em]\\hline\n        & \\multicolumn{1}{c}{values} & \\multicolumn{7}{|c|}{correlation matrix} \\\\[0.2em]\\hline\n$a_0^+$  & 0.7953(53)    &    1.       & $-$0.690759 & $-$0.051101 & $-$0.061092 &    0.501293 & 0.469810 &    0.132470 \\\\[0.2em]\n$a_1^+$  & $-$1.0090(87) & $-$0.690759 &    1.       & $-$0.231861 &    0.133663 &    0.004097 & 0.149657 &    0.137516 \\\\[0.2em]\n$a_2^+$  & 0.22(59)      & $-$0.051101 & $-$0.231861 &    1.       & $-$0.113075 & $-$0.095636 & 0.101738 &    0.238861 \\\\[0.2em]\n$a_3^+$  & 0.14(10)      & $-$0.061092 &    0.133663 & $-$0.113075 &    1.       & $-$0.109883 & 0.116543 &    0.112918 \\\\[0.2em]\n$a_0^0$  & 0.7026(21)    &    0.501293 &    0.004097 & $-$0.095636 & $-$0.109883 &    1.       & 0.339786 & $-$0.251322 \\\\[0.2em]\n$a_1^0$  & 0.773(39)     &    0.469810 &    0.149657 &    0.101738 &    0.116543 &    0.339786 & 1.       &    0.589149  \\\\[0.2em]\n$a_2^0$  & 0.54(40)      &    0.132470 &    0.137516 &    0.238861 &    0.112918 & $-$0.251322 & 0.589149 &    1. \\\\[0.2em]\n\\hline\n\\end{tabular}\n\\end{center}\n\\caption{Coefficients for the $N^+ =4, N^0=4$ $z$-expansion of the $\\Nf=2+1+1$ FLAG average for the $D\\to K$ form factors $f_+$ and $f_0$, and their correlation matrix. The inputs are from ETM~17D, HPQCD~21A, and FNAL/MILC~22. The form factors can be reconstructed using parameterization and inputs given in Appendix~\\ref{sec:app_D2K}.\n\\label{tab:FFDK}}\n\\end{table}",
+     "file": "sources/arxiv/2411.04268/HQ/HQSubsections/DSL.tex",
+     "sha256": "7d6f325000f07bbac023c3377a4b5bb3559fb1311f17c97c9208f3d8cb77671d",
+     "label": "V",
+     "as_quoted": "0.7953(53)"
+    },
+    {
+     "quantity": "D->K BCL (Nf=2+1+1, N+=4, N0=4, FLAG fit to ETM 17D [1706.03017], HPQCD 21A [2104.09883], FNAL/MILC 22 [2212.12648]) coefficient a_1^+",
+     "value": -1.009,
+     "error": 0.0087,
+     "unit": "",
+     "error_note": "errors already scaled by sqrt(chi2/dof)~1.55; a^0_3 fixed by f_+(0)=f_0(0); a^+_4 from Eq. (523)",
+     "locator": {
+      "kind": "table",
+      "value": "Tab. 30, Sec. 7.2"
+     },
+     "quote": "\\begin{table}[t]\\footnotesize\n\\begin{center}\n\\begin{tabular}{|c|r|rrrrrrr|}\n\\multicolumn{7}{l}{$D\\to K\\ell\\nu \\; (\\Nf=2+1+1)$} \\\\[0.2em]\\hline\n        & \\multicolumn{1}{c}{values} & \\multicolumn{7}{|c|}{correlation matrix} \\\\[0.2em]\\hline\n$a_0^+$  & 0.7953(53)    &    1.       & $-$0.690759 & $-$0.051101 & $-$0.061092 &    0.501293 & 0.469810 &    0.132470 \\\\[0.2em]\n$a_1^+$  & $-$1.0090(87) & $-$0.690759 &    1.       & $-$0.231861 &    0.133663 &    0.004097 & 0.149657 &    0.137516 \\\\[0.2em]\n$a_2^+$  & 0.22(59)      & $-$0.051101 & $-$0.231861 &    1.       & $-$0.113075 & $-$0.095636 & 0.101738 &    0.238861 \\\\[0.2em]\n$a_3^+$  & 0.14(10)      & $-$0.061092 &    0.133663 & $-$0.113075 &    1.       & $-$0.109883 & 0.116543 &    0.112918 \\\\[0.2em]\n$a_0^0$  & 0.7026(21)    &    0.501293 &    0.004097 & $-$0.095636 & $-$0.109883 &    1.       & 0.339786 & $-$0.251322 \\\\[0.2em]\n$a_1^0$  & 0.773(39)     &    0.469810 &    0.149657 &    0.101738 &    0.116543 &    0.339786 & 1.       &    0.589149  \\\\[0.2em]\n$a_2^0$  & 0.54(40)      &    0.132470 &    0.137516 &    0.238861 &    0.112918 & $-$0.251322 & 0.589149 &    1. \\\\[0.2em]\n\\hline\n\\end{tabular}\n\\end{center}\n\\caption{Coefficients for the $N^+ =4, N^0=4$ $z$-expansion of the $\\Nf=2+1+1$ FLAG average for the $D\\to K$ form factors $f_+$ and $f_0$, and their correlation matrix. The inputs are from ETM~17D, HPQCD~21A, and FNAL/MILC~22. The form factors can be reconstructed using parameterization and inputs given in Appendix~\\ref{sec:app_D2K}.\n\\label{tab:FFDK}}\n\\end{table}",
+     "file": "sources/arxiv/2411.04268/HQ/HQSubsections/DSL.tex",
+     "sha256": "7d6f325000f07bbac023c3377a4b5bb3559fb1311f17c97c9208f3d8cb77671d",
+     "label": "V",
+     "as_quoted": "$-$1.0090(87)"
+    },
+    {
+     "quantity": "D->K BCL (Nf=2+1+1, N+=4, N0=4, FLAG fit to ETM 17D [1706.03017], HPQCD 21A [2104.09883], FNAL/MILC 22 [2212.12648]) coefficient a_2^+",
+     "value": 0.22,
+     "error": 0.59,
+     "unit": "",
+     "error_note": "errors already scaled by sqrt(chi2/dof)~1.55; a^0_3 fixed by f_+(0)=f_0(0); a^+_4 from Eq. (523)",
+     "locator": {
+      "kind": "table",
+      "value": "Tab. 30, Sec. 7.2"
+     },
+     "quote": "\\begin{table}[t]\\footnotesize\n\\begin{center}\n\\begin{tabular}{|c|r|rrrrrrr|}\n\\multicolumn{7}{l}{$D\\to K\\ell\\nu \\; (\\Nf=2+1+1)$} \\\\[0.2em]\\hline\n        & \\multicolumn{1}{c}{values} & \\multicolumn{7}{|c|}{correlation matrix} \\\\[0.2em]\\hline\n$a_0^+$  & 0.7953(53)    &    1.       & $-$0.690759 & $-$0.051101 & $-$0.061092 &    0.501293 & 0.469810 &    0.132470 \\\\[0.2em]\n$a_1^+$  & $-$1.0090(87) & $-$0.690759 &    1.       & $-$0.231861 &    0.133663 &    0.004097 & 0.149657 &    0.137516 \\\\[0.2em]\n$a_2^+$  & 0.22(59)      & $-$0.051101 & $-$0.231861 &    1.       & $-$0.113075 & $-$0.095636 & 0.101738 &    0.238861 \\\\[0.2em]\n$a_3^+$  & 0.14(10)      & $-$0.061092 &    0.133663 & $-$0.113075 &    1.       & $-$0.109883 & 0.116543 &    0.112918 \\\\[0.2em]\n$a_0^0$  & 0.7026(21)    &    0.501293 &    0.004097 & $-$0.095636 & $-$0.109883 &    1.       & 0.339786 & $-$0.251322 \\\\[0.2em]\n$a_1^0$  & 0.773(39)     &    0.469810 &    0.149657 &    0.101738 &    0.116543 &    0.339786 & 1.       &    0.589149  \\\\[0.2em]\n$a_2^0$  & 0.54(40)      &    0.132470 &    0.137516 &    0.238861 &    0.112918 & $-$0.251322 & 0.589149 &    1. \\\\[0.2em]\n\\hline\n\\end{tabular}\n\\end{center}\n\\caption{Coefficients for the $N^+ =4, N^0=4$ $z$-expansion of the $\\Nf=2+1+1$ FLAG average for the $D\\to K$ form factors $f_+$ and $f_0$, and their correlation matrix. The inputs are from ETM~17D, HPQCD~21A, and FNAL/MILC~22. The form factors can be reconstructed using parameterization and inputs given in Appendix~\\ref{sec:app_D2K}.\n\\label{tab:FFDK}}\n\\end{table}",
+     "file": "sources/arxiv/2411.04268/HQ/HQSubsections/DSL.tex",
+     "sha256": "7d6f325000f07bbac023c3377a4b5bb3559fb1311f17c97c9208f3d8cb77671d",
+     "label": "V",
+     "as_quoted": "0.22(59)"
+    },
+    {
+     "quantity": "D->K BCL (Nf=2+1+1, N+=4, N0=4, FLAG fit to ETM 17D [1706.03017], HPQCD 21A [2104.09883], FNAL/MILC 22 [2212.12648]) coefficient a_3^+",
+     "value": 0.14,
+     "error": 0.1,
+     "unit": "",
+     "error_note": "errors already scaled by sqrt(chi2/dof)~1.55; a^0_3 fixed by f_+(0)=f_0(0); a^+_4 from Eq. (523)",
+     "locator": {
+      "kind": "table",
+      "value": "Tab. 30, Sec. 7.2"
+     },
+     "quote": "\\begin{table}[t]\\footnotesize\n\\begin{center}\n\\begin{tabular}{|c|r|rrrrrrr|}\n\\multicolumn{7}{l}{$D\\to K\\ell\\nu \\; (\\Nf=2+1+1)$} \\\\[0.2em]\\hline\n        & \\multicolumn{1}{c}{values} & \\multicolumn{7}{|c|}{correlation matrix} \\\\[0.2em]\\hline\n$a_0^+$  & 0.7953(53)    &    1.       & $-$0.690759 & $-$0.051101 & $-$0.061092 &    0.501293 & 0.469810 &    0.132470 \\\\[0.2em]\n$a_1^+$  & $-$1.0090(87) & $-$0.690759 &    1.       & $-$0.231861 &    0.133663 &    0.004097 & 0.149657 &    0.137516 \\\\[0.2em]\n$a_2^+$  & 0.22(59)      & $-$0.051101 & $-$0.231861 &    1.       & $-$0.113075 & $-$0.095636 & 0.101738 &    0.238861 \\\\[0.2em]\n$a_3^+$  & 0.14(10)      & $-$0.061092 &    0.133663 & $-$0.113075 &    1.       & $-$0.109883 & 0.116543 &    0.112918 \\\\[0.2em]\n$a_0^0$  & 0.7026(21)    &    0.501293 &    0.004097 & $-$0.095636 & $-$0.109883 &    1.       & 0.339786 & $-$0.251322 \\\\[0.2em]\n$a_1^0$  & 0.773(39)     &    0.469810 &    0.149657 &    0.101738 &    0.116543 &    0.339786 & 1.       &    0.589149  \\\\[0.2em]\n$a_2^0$  & 0.54(40)      &    0.132470 &    0.137516 &    0.238861 &    0.112918 & $-$0.251322 & 0.589149 &    1. \\\\[0.2em]\n\\hline\n\\end{tabular}\n\\end{center}\n\\caption{Coefficients for the $N^+ =4, N^0=4$ $z$-expansion of the $\\Nf=2+1+1$ FLAG average for the $D\\to K$ form factors $f_+$ and $f_0$, and their correlation matrix. The inputs are from ETM~17D, HPQCD~21A, and FNAL/MILC~22. The form factors can be reconstructed using parameterization and inputs given in Appendix~\\ref{sec:app_D2K}.\n\\label{tab:FFDK}}\n\\end{table}",
+     "file": "sources/arxiv/2411.04268/HQ/HQSubsections/DSL.tex",
+     "sha256": "7d6f325000f07bbac023c3377a4b5bb3559fb1311f17c97c9208f3d8cb77671d",
+     "label": "V",
+     "as_quoted": "0.14(10)"
+    },
+    {
+     "quantity": "D->K BCL (Nf=2+1+1, N+=4, N0=4, FLAG fit to ETM 17D [1706.03017], HPQCD 21A [2104.09883], FNAL/MILC 22 [2212.12648]) coefficient a_0^0",
+     "value": 0.7026,
+     "error": 0.0021,
+     "unit": "",
+     "error_note": "errors already scaled by sqrt(chi2/dof)~1.55; a^0_3 fixed by f_+(0)=f_0(0); a^+_4 from Eq. (523)",
+     "locator": {
+      "kind": "table",
+      "value": "Tab. 30, Sec. 7.2"
+     },
+     "quote": "\\begin{table}[t]\\footnotesize\n\\begin{center}\n\\begin{tabular}{|c|r|rrrrrrr|}\n\\multicolumn{7}{l}{$D\\to K\\ell\\nu \\; (\\Nf=2+1+1)$} \\\\[0.2em]\\hline\n        & \\multicolumn{1}{c}{values} & \\multicolumn{7}{|c|}{correlation matrix} \\\\[0.2em]\\hline\n$a_0^+$  & 0.7953(53)    &    1.       & $-$0.690759 & $-$0.051101 & $-$0.061092 &    0.501293 & 0.469810 &    0.132470 \\\\[0.2em]\n$a_1^+$  & $-$1.0090(87) & $-$0.690759 &    1.       & $-$0.231861 &    0.133663 &    0.004097 & 0.149657 &    0.137516 \\\\[0.2em]\n$a_2^+$  & 0.22(59)      & $-$0.051101 & $-$0.231861 &    1.       & $-$0.113075 & $-$0.095636 & 0.101738 &    0.238861 \\\\[0.2em]\n$a_3^+$  & 0.14(10)      & $-$0.061092 &    0.133663 & $-$0.113075 &    1.       & $-$0.109883 & 0.116543 &    0.112918 \\\\[0.2em]\n$a_0^0$  & 0.7026(21)    &    0.501293 &    0.004097 & $-$0.095636 & $-$0.109883 &    1.       & 0.339786 & $-$0.251322 \\\\[0.2em]\n$a_1^0$  & 0.773(39)     &    0.469810 &    0.149657 &    0.101738 &    0.116543 &    0.339786 & 1.       &    0.589149  \\\\[0.2em]\n$a_2^0$  & 0.54(40)      &    0.132470 &    0.137516 &    0.238861 &    0.112918 & $-$0.251322 & 0.589149 &    1. \\\\[0.2em]\n\\hline\n\\end{tabular}\n\\end{center}\n\\caption{Coefficients for the $N^+ =4, N^0=4$ $z$-expansion of the $\\Nf=2+1+1$ FLAG average for the $D\\to K$ form factors $f_+$ and $f_0$, and their correlation matrix. The inputs are from ETM~17D, HPQCD~21A, and FNAL/MILC~22. The form factors can be reconstructed using parameterization and inputs given in Appendix~\\ref{sec:app_D2K}.\n\\label{tab:FFDK}}\n\\end{table}",
+     "file": "sources/arxiv/2411.04268/HQ/HQSubsections/DSL.tex",
+     "sha256": "7d6f325000f07bbac023c3377a4b5bb3559fb1311f17c97c9208f3d8cb77671d",
+     "label": "V",
+     "as_quoted": "0.7026(21)"
+    },
+    {
+     "quantity": "D->K BCL (Nf=2+1+1, N+=4, N0=4, FLAG fit to ETM 17D [1706.03017], HPQCD 21A [2104.09883], FNAL/MILC 22 [2212.12648]) coefficient a_1^0",
+     "value": 0.773,
+     "error": 0.039,
+     "unit": "",
+     "error_note": "errors already scaled by sqrt(chi2/dof)~1.55; a^0_3 fixed by f_+(0)=f_0(0); a^+_4 from Eq. (523)",
+     "locator": {
+      "kind": "table",
+      "value": "Tab. 30, Sec. 7.2"
+     },
+     "quote": "\\begin{table}[t]\\footnotesize\n\\begin{center}\n\\begin{tabular}{|c|r|rrrrrrr|}\n\\multicolumn{7}{l}{$D\\to K\\ell\\nu \\; (\\Nf=2+1+1)$} \\\\[0.2em]\\hline\n        & \\multicolumn{1}{c}{values} & \\multicolumn{7}{|c|}{correlation matrix} \\\\[0.2em]\\hline\n$a_0^+$  & 0.7953(53)    &    1.       & $-$0.690759 & $-$0.051101 & $-$0.061092 &    0.501293 & 0.469810 &    0.132470 \\\\[0.2em]\n$a_1^+$  & $-$1.0090(87) & $-$0.690759 &    1.       & $-$0.231861 &    0.133663 &    0.004097 & 0.149657 &    0.137516 \\\\[0.2em]\n$a_2^+$  & 0.22(59)      & $-$0.051101 & $-$0.231861 &    1.       & $-$0.113075 & $-$0.095636 & 0.101738 &    0.238861 \\\\[0.2em]\n$a_3^+$  & 0.14(10)      & $-$0.061092 &    0.133663 & $-$0.113075 &    1.       & $-$0.109883 & 0.116543 &    0.112918 \\\\[0.2em]\n$a_0^0$  & 0.7026(21)    &    0.501293 &    0.004097 & $-$0.095636 & $-$0.109883 &    1.       & 0.339786 & $-$0.251322 \\\\[0.2em]\n$a_1^0$  & 0.773(39)     &    0.469810 &    0.149657 &    0.101738 &    0.116543 &    0.339786 & 1.       &    0.589149  \\\\[0.2em]\n$a_2^0$  & 0.54(40)      &    0.132470 &    0.137516 &    0.238861 &    0.112918 & $-$0.251322 & 0.589149 &    1. \\\\[0.2em]\n\\hline\n\\end{tabular}\n\\end{center}\n\\caption{Coefficients for the $N^+ =4, N^0=4$ $z$-expansion of the $\\Nf=2+1+1$ FLAG average for the $D\\to K$ form factors $f_+$ and $f_0$, and their correlation matrix. The inputs are from ETM~17D, HPQCD~21A, and FNAL/MILC~22. The form factors can be reconstructed using parameterization and inputs given in Appendix~\\ref{sec:app_D2K}.\n\\label{tab:FFDK}}\n\\end{table}",
+     "file": "sources/arxiv/2411.04268/HQ/HQSubsections/DSL.tex",
+     "sha256": "7d6f325000f07bbac023c3377a4b5bb3559fb1311f17c97c9208f3d8cb77671d",
+     "label": "V",
+     "as_quoted": "0.773(39)"
+    },
+    {
+     "quantity": "D->K BCL (Nf=2+1+1, N+=4, N0=4, FLAG fit to ETM 17D [1706.03017], HPQCD 21A [2104.09883], FNAL/MILC 22 [2212.12648]) coefficient a_2^0",
+     "value": 0.54,
+     "error": 0.4,
+     "unit": "",
+     "error_note": "errors already scaled by sqrt(chi2/dof)~1.55; a^0_3 fixed by f_+(0)=f_0(0); a^+_4 from Eq. (523)",
+     "locator": {
+      "kind": "table",
+      "value": "Tab. 30, Sec. 7.2"
+     },
+     "quote": "\\begin{table}[t]\\footnotesize\n\\begin{center}\n\\begin{tabular}{|c|r|rrrrrrr|}\n\\multicolumn{7}{l}{$D\\to K\\ell\\nu \\; (\\Nf=2+1+1)$} \\\\[0.2em]\\hline\n        & \\multicolumn{1}{c}{values} & \\multicolumn{7}{|c|}{correlation matrix} \\\\[0.2em]\\hline\n$a_0^+$  & 0.7953(53)    &    1.       & $-$0.690759 & $-$0.051101 & $-$0.061092 &    0.501293 & 0.469810 &    0.132470 \\\\[0.2em]\n$a_1^+$  & $-$1.0090(87) & $-$0.690759 &    1.       & $-$0.231861 &    0.133663 &    0.004097 & 0.149657 &    0.137516 \\\\[0.2em]\n$a_2^+$  & 0.22(59)      & $-$0.051101 & $-$0.231861 &    1.       & $-$0.113075 & $-$0.095636 & 0.101738 &    0.238861 \\\\[0.2em]\n$a_3^+$  & 0.14(10)      & $-$0.061092 &    0.133663 & $-$0.113075 &    1.       & $-$0.109883 & 0.116543 &    0.112918 \\\\[0.2em]\n$a_0^0$  & 0.7026(21)    &    0.501293 &    0.004097 & $-$0.095636 & $-$0.109883 &    1.       & 0.339786 & $-$0.251322 \\\\[0.2em]\n$a_1^0$  & 0.773(39)     &    0.469810 &    0.149657 &    0.101738 &    0.116543 &    0.339786 & 1.       &    0.589149  \\\\[0.2em]\n$a_2^0$  & 0.54(40)      &    0.132470 &    0.137516 &    0.238861 &    0.112918 & $-$0.251322 & 0.589149 &    1. \\\\[0.2em]\n\\hline\n\\end{tabular}\n\\end{center}\n\\caption{Coefficients for the $N^+ =4, N^0=4$ $z$-expansion of the $\\Nf=2+1+1$ FLAG average for the $D\\to K$ form factors $f_+$ and $f_0$, and their correlation matrix. The inputs are from ETM~17D, HPQCD~21A, and FNAL/MILC~22. The form factors can be reconstructed using parameterization and inputs given in Appendix~\\ref{sec:app_D2K}.\n\\label{tab:FFDK}}\n\\end{table}",
+     "file": "sources/arxiv/2411.04268/HQ/HQSubsections/DSL.tex",
+     "sha256": "7d6f325000f07bbac023c3377a4b5bb3559fb1311f17c97c9208f3d8cb77671d",
+     "label": "V",
+     "as_quoted": "0.54(40)"
+    },
+    {
+     "quantity": "D->K BCL (Nf=2+1+1, N+=4, N0=4, FLAG fit to ETM 17D [1706.03017], HPQCD 21A [2104.09883], FNAL/MILC 22 [2212.12648]) correlation matrix",
+     "matrix": [
+      [
+       1.0,
+       -0.690759,
+       -0.051101,
+       -0.061092,
+       0.501293,
+       0.46981,
+       0.13247
+      ],
+      [
+       -0.690759,
+       1.0,
+       -0.231861,
+       0.133663,
+       0.004097,
+       0.149657,
+       0.137516
+      ],
+      [
+       -0.051101,
+       -0.231861,
+       1.0,
+       -0.113075,
+       -0.095636,
+       0.101738,
+       0.238861
+      ],
+      [
+       -0.061092,
+       0.133663,
+       -0.113075,
+       1.0,
+       -0.109883,
+       0.116543,
+       0.112918
+      ],
+      [
+       0.501293,
+       0.004097,
+       -0.095636,
+       -0.109883,
+       1.0,
+       0.339786,
+       -0.251322
+      ],
+      [
+       0.46981,
+       0.149657,
+       0.101738,
+       0.116543,
+       0.339786,
+       1.0,
+       0.589149
+      ],
+      [
+       0.13247,
+       0.137516,
+       0.238861,
+       0.112918,
+       -0.251322,
+       0.589149,
+       1.0
+      ]
+     ],
+     "names": [
+      "a_0^+",
+      "a_1^+",
+      "a_2^+",
+      "a_3^+",
+      "a_0^0",
+      "a_1^0",
+      "a_2^0"
+     ],
+     "error_note": "errors already scaled by sqrt(chi2/dof)~1.55; a^0_3 fixed by f_+(0)=f_0(0); a^+_4 from Eq. (523)",
+     "locator": {
+      "kind": "table",
+      "value": "Tab. 30, Sec. 7.2"
+     },
+     "quote": "\\begin{table}[t]\\footnotesize\n\\begin{center}\n\\begin{tabular}{|c|r|rrrrrrr|}\n\\multicolumn{7}{l}{$D\\to K\\ell\\nu \\; (\\Nf=2+1+1)$} \\\\[0.2em]\\hline\n        & \\multicolumn{1}{c}{values} & \\multicolumn{7}{|c|}{correlation matrix} \\\\[0.2em]\\hline\n$a_0^+$  & 0.7953(53)    &    1.       & $-$0.690759 & $-$0.051101 & $-$0.061092 &    0.501293 & 0.469810 &    0.132470 \\\\[0.2em]\n$a_1^+$  & $-$1.0090(87) & $-$0.690759 &    1.       & $-$0.231861 &    0.133663 &    0.004097 & 0.149657 &    0.137516 \\\\[0.2em]\n$a_2^+$  & 0.22(59)      & $-$0.051101 & $-$0.231861 &    1.       & $-$0.113075 & $-$0.095636 & 0.101738 &    0.238861 \\\\[0.2em]\n$a_3^+$  & 0.14(10)      & $-$0.061092 &    0.133663 & $-$0.113075 &    1.       & $-$0.109883 & 0.116543 &    0.112918 \\\\[0.2em]\n$a_0^0$  & 0.7026(21)    &    0.501293 &    0.004097 & $-$0.095636 & $-$0.109883 &    1.       & 0.339786 & $-$0.251322 \\\\[0.2em]\n$a_1^0$  & 0.773(39)     &    0.469810 &    0.149657 &    0.101738 &    0.116543 &    0.339786 & 1.       &    0.589149  \\\\[0.2em]\n$a_2^0$  & 0.54(40)      &    0.132470 &    0.137516 &    0.238861 &    0.112918 & $-$0.251322 & 0.589149 &    1. \\\\[0.2em]\n\\hline\n\\end{tabular}\n\\end{center}\n\\caption{Coefficients for the $N^+ =4, N^0=4$ $z$-expansion of the $\\Nf=2+1+1$ FLAG average for the $D\\to K$ form factors $f_+$ and $f_0$, and their correlation matrix. The inputs are from ETM~17D, HPQCD~21A, and FNAL/MILC~22. The form factors can be reconstructed using parameterization and inputs given in Appendix~\\ref{sec:app_D2K}.\n\\label{tab:FFDK}}\n\\end{table}",
+     "file": "sources/arxiv/2411.04268/HQ/HQSubsections/DSL.tex",
+     "sha256": "7d6f325000f07bbac023c3377a4b5bb3559fb1311f17c97c9208f3d8cb77671d",
+     "label": "V"
+    },
+    {
+     "quantity": "Convention: z(q^2,t_0) = (sqrt(t_+-q^2)-sqrt(t_+-t_0))/(sqrt(t_+-q^2)+sqrt(t_+-t_0))",
+     "kind": "convention",
+     "value": null,
+     "error": null,
+     "unit": "",
+     "as_quoted": "z(q^2,t_0) = \\frac{\\sqrt{t_+-q^2}-\\sqrt{t_+-t_0}}{\\sqrt{t_+-q^2}+\\sqrt{t_+-t_0}}",
+     "locator": {
+      "kind": "equation",
+      "value": "Eqs. (514)-(515), App. B.2"
+     },
+     "quote": "Any form factor $f$ can be shown to admit a series expansion of the\nform\n\\begin{gather}\nf(q^2) = \\frac{1}{B(q^2)\\phi(q^2,t_0)}\\,\\sum_{n=0}^\\infty a_n(t_0)\\,z(q^2,t_0)^n\\,,\n\\end{gather}\nwhere the squared momentum transfer is replaced by the variable\n\\begin{gather}\nz(q^2,t_0) = \\frac{\\sqrt{t_+-q^2}-\\sqrt{t_+-t_0}}{\\sqrt{t_+-q^2}+\\sqrt{t_+-t_0}}\\,.\n\\end{gather}",
+     "file": "sources/arxiv/2411.04268/Glossary/app_zParameterization.tex",
+     "sha256": "1308c274a55b52ad881c90849b61d1e6e7e7709b3522a9cbde19f4614c3fc155",
+     "label": "V"
+    },
+    {
+     "quantity": "Convention: BCL f_+ with B* pole",
+     "kind": "convention",
+     "value": null,
+     "error": null,
+     "unit": "",
+     "as_quoted": "f_+(q^2)=\\frac{1}{1-q^2/m_{B^*}^2}\\,\\sum_{n=0}^N a_n^{+}(t_0) z(q^2,t_0)^n",
+     "locator": {
+      "kind": "equation",
+      "value": "Eq. (520), App. B.2"
+     },
+     "quote": "A simpler choice of outer function has been proposed by Bourrely,\nCaprini and Lellouch (BCL) in Ref.~\\cite{Bourrely:2008za}, which leads to a\nparameterization of the form\n\\begin{gather}\n\\label{eq:bcl}\nf_+(q^2)=\\frac{1}{1-q^2/m_{B^*}^2}\\,\\sum_{n=0}^N a_n^{+}(t_0) z(q^2,t_0)^n\\,.",
+     "file": "sources/arxiv/2411.04268/Glossary/app_zParameterization.tex",
+     "sha256": "1308c274a55b52ad881c90849b61d1e6e7e7709b3522a9cbde19f4614c3fc155",
+     "label": "V"
+    },
+    {
+     "quantity": "Convention: t_0 = t_opt = (m_B+m_pi)(sqrt(m_B)-sqrt(m_pi))^2 for B->pi",
+     "kind": "convention",
+     "value": null,
+     "error": null,
+     "unit": "",
+     "as_quoted": "t_0 = t_{\\rm opt} = (m_B+m_\\pi)(\\sqrt{m_B}-\\sqrt{m_\\pi})^2",
+     "locator": {
+      "kind": "equation",
+      "value": "Eq. (522), App. B.2"
+     },
+     "quote": "provides sufficiently stringent bounds for the current level of\nexperimental and theoretical precision.  It is actually possible to\noptimize the properties of the expansion by taking\n\\begin{gather}\nt_0 = t_{\\rm opt} = (m_B+m_\\pi)(\\sqrt{m_B}-\\sqrt{m_\\pi})^2\\,,\n\\end{gather}",
+     "file": "sources/arxiv/2411.04268/Glossary/app_zParameterization.tex",
+     "sha256": "1308c274a55b52ad881c90849b61d1e6e7e7709b3522a9cbde19f4614c3fc155",
+     "label": "V"
+    },
+    {
+     "quantity": "Convention: threshold constraint on highest BCL coefficient a_N^+",
+     "kind": "convention",
+     "value": null,
+     "error": null,
+     "unit": "",
+     "as_quoted": "a_N^{+}=-\\,\\frac{(-1)^N}{N}\\,\\sum_{n=0}^{N-1}(-1)^n\\,n\\,a_n^{+}",
+     "locator": {
+      "kind": "equation",
+      "value": "Eq. (523), App. B.2"
+     },
+     "quote": "which for physical values of the masses results in the semileptonic\ndomain being mapped onto the symmetric interval $|z| \\ltapprox 0.279$\n(where this range differs slightly for the $B^{\\pm}$ and $B^0$ decay\nchannels), minimizing the maximum truncation error.  If one also\nimposes that the asymptotic behaviour ${\\rm Im}\\,f_+(q^2) \\sim\n(q^2-t_+)^{3/2}$ near threshold is satisfied, then the highest-order\ncoefficient is further constrained as\n\\begin{gather}\n\\label{eq:red_coeff}\na_N^{+}=-\\,\\frac{(-1)^N}{N}\\,\\sum_{n=0}^{N-1}(-1)^n\\,n\\,a_n^{+}\\,.",
+     "file": "sources/arxiv/2411.04268/Glossary/app_zParameterization.tex",
+     "sha256": "1308c274a55b52ad881c90849b61d1e6e7e7709b3522a9cbde19f4614c3fc155",
+     "label": "V"
+    },
+    {
+     "quantity": "Convention: constrained BCL f_+ (N free coefficients a_0..a_{N-1})",
+     "kind": "convention",
+     "value": null,
+     "error": null,
+     "unit": "",
+     "as_quoted": "f_+(q^2)=\\frac{1}{1-q^2/m_{B^*}^2}\\,\\sum_{n=0}^{N-1} a_n^{+}\\left[z^n-(-1)^{n-N}\\,\\frac{n}{N}\\,z^N\\right]",
+     "locator": {
+      "kind": "equation",
+      "value": "Eq. (524), App. B.2"
+     },
+     "quote": "\\end{gather}\nSubstituting the above constraint on $a_N^{+}$ into Eq.~(\\ref{eq:bcl})\nleads to the constrained BCL parameterization\n\\begin{gather}\n\\label{eq:bcl_c}\nf_+(q^2)=\\frac{1}{1-q^2/m_{B^*}^2}\\,\\sum_{n=0}^{N-1} a_n^{+}\\left[z^n-(-1)^{n-N}\\,\\frac{n}{N}\\,z^N\\right]\\,,\n\\end{gather}\nwhich is the standard implementation of the BCL parameterization used",
+     "file": "sources/arxiv/2411.04268/Glossary/app_zParameterization.tex",
+     "sha256": "1308c274a55b52ad881c90849b61d1e6e7e7709b3522a9cbde19f4614c3fc155",
+     "label": "V"
+    },
+    {
+     "quantity": "Convention: f_0 = sum_{n=0}^{N-1} a_n^0 z^n; f_+(0)=f_0(0) imposed by eliminating a_{N-1}^0",
+     "kind": "convention",
+     "value": null,
+     "error": null,
+     "unit": "",
+     "as_quoted": "We do impose the exact kinematical constraint $f_+ (0) = f_0 (0)$ by expressing the $a_{N-1}^0$ coefficient in terms of all remaining $a_n^+$ and $a_n^0$ coefficients.",
+     "locator": {
+      "kind": "equation",
+      "value": "Eq. (525), App. B.2"
+     },
+     "quote": "\\paragraph{The scalar form factor for $B\\to\\pi\\ell\\nu$}\n\nThe discussion of the scalar $B\\to \\pi$ form factor is very similar. The main differences are the absence of a constraint analogue to Eq.~(\\ref{eq:red_coeff}) and the choice of the overall pole function. In our fits we adopt the simple expansion:\n%\n\\begin{gather}\n\\label{eq:bcl_f0}\nf_0 (q^2) = \\sum_{n=0}^{N-1} a_n^0 \\; z^n \\, .\n\\end{gather}\n%\nWe do impose the exact kinematical constraint $f_+ (0) = f_0 (0)$ by expressing the $a_{N-1}^0$ coefficient in terms of all remaining $a_n^+$ and $a_n^0$ coefficients. This constraint introduces important correlations between the $a_n^+$ and $a_n^0$ coefficients; thus only lattice calculations that present the correlations between the vector and scalar form factors can be used in an average that takes into account the constraint at $q^2 = 0$.",
+     "file": "sources/arxiv/2411.04268/Glossary/app_zParameterization.tex",
+     "sha256": "1308c274a55b52ad881c90849b61d1e6e7e7709b3522a9cbde19f4614c3fc155",
+     "label": "V"
+    },
+    {
+     "quantity": "Convention: general optimal t_0 = t_+(1-sqrt(1-t_-/t_+)), t_pm=(m_H pm m_L)^2",
+     "kind": "convention",
+     "value": null,
+     "error": null,
+     "unit": "",
+     "as_quoted": "value of $t_0$ required in $z$-parameterizations is $t_0=t_+(1-\\sqrt{1-t_-/t_+})$",
+     "locator": {
+      "kind": "section",
+      "value": "App. B.2"
+     },
+     "quote": "e.g., in Ref.~\\cite{Hill:2006ub}. Extending what has been discussed above for\n$B\\to\\pi$, the form factors for a generic $H \\to L$\ntransition will display a cut starting at the production threshold $t_+$, and the optimal\nvalue of $t_0$ required in $z$-parameterizations is $t_0=t_+(1-\\sqrt{1-t_-/t_+})$\n(where $t_\\pm=(m_H\\pm m_L)^2$).",
+     "file": "sources/arxiv/2411.04268/Glossary/app_zParameterization.tex",
+     "sha256": "1308c274a55b52ad881c90849b61d1e6e7e7709b3522a9cbde19f4614c3fc155",
+     "label": "V"
+    },
+    {
+     "quantity": "Convention: users must use exactly FLAG's ancillary inputs (poles, masses) with the coefficients",
+     "kind": "convention",
+     "value": null,
+     "error": null,
+     "unit": "",
+     "as_quoted": "users must avoid utilizing the most updated numerical inputs for these quantities with $z$-coefficients extracted using older values",
+     "locator": {
+      "kind": "section",
+      "value": "App. B.3"
+     },
+     "quote": "In order to reconstruct the form factors from the results of fits performed using a $z$-parameterization it is necessary not only to use the correct version of the parameterization but also to adopt {\\em exactly} the same numerical values for all ancillary quantities that enter the fit (e.g., location of poles). In particular, users must avoid utilizing the most updated numerical inputs for these quantities with $z$-coefficients extracted using older values. The purpose of this appendix is to eliminate all ambiguities in the implementation of the fit results presented in Secs.~\\ref{sec:DDecays} and \\ref{sec:BDecays}.",
+     "file": "sources/arxiv/2411.04268/Glossary/app_zParameterization.tex",
+     "sha256": "1308c274a55b52ad881c90849b61d1e6e7e7709b3522a9cbde19f4614c3fc155",
+     "label": "V"
+    },
+    {
+     "quantity": "Convention: B->pi BCL inputs (App. B.3.2): t_+=(m_B+m_pi)^2, t_0 as printed, m_B*=5.32471 GeV, m_B=5.27934 GeV, m_pi=0.1349768 GeV; f_0 has no pole; a^0_{N0-1} eliminated by f_+(0)=f_0(0)",
+     "kind": "convention",
+     "value": null,
+     "error": null,
+     "unit": "",
+     "as_quoted": "We use $t_+=(m_B+m_\\pi)^2$ and $t_0 = (m_B+m_\\pi)(\\sqrt{m_B}-\\sqrt{m_\\pi})$. The numerical inputs are: $m_{B^*} = 5.32471$ GeV, $m_B = 5.27934$ GeV and $m_\\pi = 0.1349768$ GeV.",
+     "note": "As printed, t_0 lacks the square on (sqrt(m_B)-sqrt(m_pi)) that Eq. (522) has; see open_items.",
+     "locator": {
+      "kind": "section",
+      "value": "App. B.3.2, Eqs. (537)-(538)"
+     },
+     "quote": "\\subsubsection{$B\\to \\pi$ form factors}\n\\label{sec:app_B2pi}\n%\nBCL parameterization:\n%\n\\begin{align}\nf_+(q^2) &= \\frac{1}{1-q^2/m_{B^*}^2}\\,\\sum_{n=0}^{N^+-1} a_n^{+}\\left[z^n-(-1)^{n-N^+}\\,\\frac{n}{N^+}\\,z^N\\right] \\; , \\\\\nf_0(q^2) &= \\sum_{n=0}^{N^0-1} a_n^{0} z^n \\; .\n\\end{align}\n%\nThe kinematical constraint $f_+(0)=f_0(0)$ is implemented expressing $a^0_{N^0-1}$ in terms of the other coefficients. We use $t_+=(m_B+m_\\pi)^2$ and $t_0 = (m_B+m_\\pi)(\\sqrt{m_B}-\\sqrt{m_\\pi})$. The numerical inputs are: $m_{B^*} = 5.32471$ GeV, $m_B = 5.27934$ GeV and $m_\\pi = 0.1349768$ GeV.",
+     "file": "sources/arxiv/2411.04268/Glossary/app_zParameterization.tex",
+     "sha256": "1308c274a55b52ad881c90849b61d1e6e7e7709b3522a9cbde19f4614c3fc155",
+     "label": "V"
+    },
+    {
+     "quantity": "Convention: B->pi fit: N+=N0=3, chi2/dof=43.6/12, errors rescaled by 1.9; a_3^+ from Eq. (523); a_2^0 from f_+(0)=f_0(0)",
+     "kind": "convention",
+     "value": null,
+     "error": null,
+     "unit": "",
+     "as_quoted": "The fit has $\\chi^2/{\\rm dof} = 43.6/12$ with\n$N^+ = N^0 = 3$.",
+     "locator": {
+      "kind": "section",
+      "value": "Sec. 8.3.1"
+     },
+     "quote": "uncertainty due to truncating the series expansion by considering fits\nto different orders in $z$.  In Fig.~\\ref{fig:LQCDzfit} (left), we show\n$(1-q^2/m_{B^*}^2)\nf_+(q^2)$ and $f_0 (q^2)$ versus $z$; Fig.~\\ref{fig:LQCDzfit} (right) shows the full form factors versus $q^2$.\nThe fit has $\\chi^2/{\\rm dof} = 43.6/12$ with\n$N^+ = N^0 = 3$. \nThe poor quality of the fit is caused by tensions between the results from the different\ncollaborations; in particular in the slopes of $f_0$, which are very constrained due to strong correlations between data points. We have therefore\nrescaled the uncertainties of the $z$ parameters by $\\sqrt{\\chi^2/{\\rm dof}} = 1.9$.\nWe point out that tensions in the form factors, especially in $f_0$, might be an artifact associated with the basis of form factors employed to take the continuum limit, as explained in Appendix~\\ref{sec:zparam}.\nThe outcome of the five-parameter $N^+ =N^0=3$ BCL fit to the FNAL/MILC~15, RBC/UKQCD~15, and \\SLjlqcdBpi~calculations is shown in Tab.~\\ref{tab:FFPI}. \n\nThe fit shown in Tab.~\\ref{tab:FFPI}\ncan therefore be used as the averaged FLAG result for the lattice-computed form\nfactor $f_+(q^2)$. The coefficient $a_3^+$ can be obtained from the\nvalues for $a_0^+$--$a_2^+$ using Eq.~(\\ref{eq:red_coeff}). The\ncoefficient $a_2^0$ can be obtained from all other coefficients",
+     "file": "sources/arxiv/2411.04268/HQ/HQSubsections/BSL_B_to_light.tex",
+     "sha256": "749c7c724c4e7f2ca431b869879ab30cad29247a931c7497f54b7366307411d8",
+     "label": "V"
+    },
+    {
+     "quantity": "B->pi BCL (Nf=2+1, N+=N0=3, FLAG fit to FNAL/MILC 15 [1503.07839], RBC/UKQCD 15 [1501.05373], JLQCD 22 [2203.04938]) coefficient a_0^+",
+     "value": 0.423,
+     "error": 0.021,
+     "unit": "",
+     "error_note": "errors already rescaled by sqrt(chi2/dof)=1.9; a_2^0 fixed by f_+(0)=f_0(0); a_3^+ from Eq. (523)",
+     "locator": {
+      "kind": "table",
+      "value": "Tab. 38, Sec. 8.3.1"
+     },
+     "quote": "\\begin{table}[t]\n\\begin{center}\n\\begin{tabular}{|c|c|ccccc|}\n\\multicolumn{7}{l}{$B\\to \\pi \\; (\\Nf=2+1)$} \\\\[0.2em]\\hline\n        & Central Values & \\multicolumn{5}{|c|}{Correlation Matrix} \\\\[0.2em]\\hline\n$a_0^+$ & 0.423 (21)  &   1 & $-$0.00466 & $-$0.0749 & 0.402 & 0.0920 \\\\[0.2em]\n$a_1^+$ & $-$0.507 (93)  &   $-$0.00466 & 1 & 0.498 & $-$0.0556 & 0.659 \\\\[0.2em]\n$a_2^+$ & $-$0.75 (34)  &  $-$0.0749 & 0.498 & 1 & $-$0.152 & 0.677 \\\\[0.2em]\n$a_0^0$ & 0.561 (24)  &    0.402 & $-$0.0556 & $-$0.152 & 1 & $-$0.548  \\\\[0.2em]\n$a_1^0$ & $-$1.42 (11)  &    0.0920 & 0.659 & 0.677 & $-$0.548 & 1 \\\\[0.2em]\n\\hline\n\\end{tabular}\n\\end{center}\n\\caption{Coefficients and correlation matrix for the $N^+ =N^0=3$ $z$-expansion fit of the $B\\to \\pi$ form factors $f_+$ and $f_0$. The coefficient $a_2^0$ is fixed by the $f_+(q^2=0) = f_0(q^2=0)$ constraint. The chi-square per degree of freedom is $\\chi^2/{\\rm dof} = 43.6/12$ and the errors on the $z$-parameters have been rescaled by  $\\sqrt{\\chi^2/{\\rm dof}} = 1.9$. The lattice calculations that enter this fit are taken from \\SLfnalmilcBpi~\\cite{Lattice:2015tia}, \\SLrbcukqcdBpi~\\cite{Flynn:2015mha} and \\SLjlqcdBpi~\\cite{Colquhoun:2022atw}. The parameterizations are defined in Eqs.~(\\ref{eq:bcl_c}) and (\\ref{eq:bcl_f0}). The form factors can be reconstructed using parameterization and inputs given in Appendix~\\ref{sec:app_B2pi}.\n\\label{tab:FFPI} }",
+     "file": "sources/arxiv/2411.04268/HQ/HQSubsections/BSL_B_to_light.tex",
+     "sha256": "749c7c724c4e7f2ca431b869879ab30cad29247a931c7497f54b7366307411d8",
+     "label": "V",
+     "as_quoted": "0.423 (21)"
+    },
+    {
+     "quantity": "B->pi BCL (Nf=2+1, N+=N0=3, FLAG fit to FNAL/MILC 15 [1503.07839], RBC/UKQCD 15 [1501.05373], JLQCD 22 [2203.04938]) coefficient a_1^+",
+     "value": -0.507,
+     "error": 0.093,
+     "unit": "",
+     "error_note": "errors already rescaled by sqrt(chi2/dof)=1.9; a_2^0 fixed by f_+(0)=f_0(0); a_3^+ from Eq. (523)",
+     "locator": {
+      "kind": "table",
+      "value": "Tab. 38, Sec. 8.3.1"
+     },
+     "quote": "\\begin{table}[t]\n\\begin{center}\n\\begin{tabular}{|c|c|ccccc|}\n\\multicolumn{7}{l}{$B\\to \\pi \\; (\\Nf=2+1)$} \\\\[0.2em]\\hline\n        & Central Values & \\multicolumn{5}{|c|}{Correlation Matrix} \\\\[0.2em]\\hline\n$a_0^+$ & 0.423 (21)  &   1 & $-$0.00466 & $-$0.0749 & 0.402 & 0.0920 \\\\[0.2em]\n$a_1^+$ & $-$0.507 (93)  &   $-$0.00466 & 1 & 0.498 & $-$0.0556 & 0.659 \\\\[0.2em]\n$a_2^+$ & $-$0.75 (34)  &  $-$0.0749 & 0.498 & 1 & $-$0.152 & 0.677 \\\\[0.2em]\n$a_0^0$ & 0.561 (24)  &    0.402 & $-$0.0556 & $-$0.152 & 1 & $-$0.548  \\\\[0.2em]\n$a_1^0$ & $-$1.42 (11)  &    0.0920 & 0.659 & 0.677 & $-$0.548 & 1 \\\\[0.2em]\n\\hline\n\\end{tabular}\n\\end{center}\n\\caption{Coefficients and correlation matrix for the $N^+ =N^0=3$ $z$-expansion fit of the $B\\to \\pi$ form factors $f_+$ and $f_0$. The coefficient $a_2^0$ is fixed by the $f_+(q^2=0) = f_0(q^2=0)$ constraint. The chi-square per degree of freedom is $\\chi^2/{\\rm dof} = 43.6/12$ and the errors on the $z$-parameters have been rescaled by  $\\sqrt{\\chi^2/{\\rm dof}} = 1.9$. The lattice calculations that enter this fit are taken from \\SLfnalmilcBpi~\\cite{Lattice:2015tia}, \\SLrbcukqcdBpi~\\cite{Flynn:2015mha} and \\SLjlqcdBpi~\\cite{Colquhoun:2022atw}. The parameterizations are defined in Eqs.~(\\ref{eq:bcl_c}) and (\\ref{eq:bcl_f0}). The form factors can be reconstructed using parameterization and inputs given in Appendix~\\ref{sec:app_B2pi}.\n\\label{tab:FFPI} }",
+     "file": "sources/arxiv/2411.04268/HQ/HQSubsections/BSL_B_to_light.tex",
+     "sha256": "749c7c724c4e7f2ca431b869879ab30cad29247a931c7497f54b7366307411d8",
+     "label": "V",
+     "as_quoted": "$-$0.507 (93)"
+    },
+    {
+     "quantity": "B->pi BCL (Nf=2+1, N+=N0=3, FLAG fit to FNAL/MILC 15 [1503.07839], RBC/UKQCD 15 [1501.05373], JLQCD 22 [2203.04938]) coefficient a_2^+",
+     "value": -0.75,
+     "error": 0.34,
+     "unit": "",
+     "error_note": "errors already rescaled by sqrt(chi2/dof)=1.9; a_2^0 fixed by f_+(0)=f_0(0); a_3^+ from Eq. (523)",
+     "locator": {
+      "kind": "table",
+      "value": "Tab. 38, Sec. 8.3.1"
+     },
+     "quote": "\\begin{table}[t]\n\\begin{center}\n\\begin{tabular}{|c|c|ccccc|}\n\\multicolumn{7}{l}{$B\\to \\pi \\; (\\Nf=2+1)$} \\\\[0.2em]\\hline\n        & Central Values & \\multicolumn{5}{|c|}{Correlation Matrix} \\\\[0.2em]\\hline\n$a_0^+$ & 0.423 (21)  &   1 & $-$0.00466 & $-$0.0749 & 0.402 & 0.0920 \\\\[0.2em]\n$a_1^+$ & $-$0.507 (93)  &   $-$0.00466 & 1 & 0.498 & $-$0.0556 & 0.659 \\\\[0.2em]\n$a_2^+$ & $-$0.75 (34)  &  $-$0.0749 & 0.498 & 1 & $-$0.152 & 0.677 \\\\[0.2em]\n$a_0^0$ & 0.561 (24)  &    0.402 & $-$0.0556 & $-$0.152 & 1 & $-$0.548  \\\\[0.2em]\n$a_1^0$ & $-$1.42 (11)  &    0.0920 & 0.659 & 0.677 & $-$0.548 & 1 \\\\[0.2em]\n\\hline\n\\end{tabular}\n\\end{center}\n\\caption{Coefficients and correlation matrix for the $N^+ =N^0=3$ $z$-expansion fit of the $B\\to \\pi$ form factors $f_+$ and $f_0$. The coefficient $a_2^0$ is fixed by the $f_+(q^2=0) = f_0(q^2=0)$ constraint. The chi-square per degree of freedom is $\\chi^2/{\\rm dof} = 43.6/12$ and the errors on the $z$-parameters have been rescaled by  $\\sqrt{\\chi^2/{\\rm dof}} = 1.9$. The lattice calculations that enter this fit are taken from \\SLfnalmilcBpi~\\cite{Lattice:2015tia}, \\SLrbcukqcdBpi~\\cite{Flynn:2015mha} and \\SLjlqcdBpi~\\cite{Colquhoun:2022atw}. The parameterizations are defined in Eqs.~(\\ref{eq:bcl_c}) and (\\ref{eq:bcl_f0}). The form factors can be reconstructed using parameterization and inputs given in Appendix~\\ref{sec:app_B2pi}.\n\\label{tab:FFPI} }",
+     "file": "sources/arxiv/2411.04268/HQ/HQSubsections/BSL_B_to_light.tex",
+     "sha256": "749c7c724c4e7f2ca431b869879ab30cad29247a931c7497f54b7366307411d8",
+     "label": "V",
+     "as_quoted": "$-$0.75 (34)"
+    },
+    {
+     "quantity": "B->pi BCL (Nf=2+1, N+=N0=3, FLAG fit to FNAL/MILC 15 [1503.07839], RBC/UKQCD 15 [1501.05373], JLQCD 22 [2203.04938]) coefficient a_0^0",
+     "value": 0.561,
+     "error": 0.024,
+     "unit": "",
+     "error_note": "errors already rescaled by sqrt(chi2/dof)=1.9; a_2^0 fixed by f_+(0)=f_0(0); a_3^+ from Eq. (523)",
+     "locator": {
+      "kind": "table",
+      "value": "Tab. 38, Sec. 8.3.1"
+     },
+     "quote": "\\begin{table}[t]\n\\begin{center}\n\\begin{tabular}{|c|c|ccccc|}\n\\multicolumn{7}{l}{$B\\to \\pi \\; (\\Nf=2+1)$} \\\\[0.2em]\\hline\n        & Central Values & \\multicolumn{5}{|c|}{Correlation Matrix} \\\\[0.2em]\\hline\n$a_0^+$ & 0.423 (21)  &   1 & $-$0.00466 & $-$0.0749 & 0.402 & 0.0920 \\\\[0.2em]\n$a_1^+$ & $-$0.507 (93)  &   $-$0.00466 & 1 & 0.498 & $-$0.0556 & 0.659 \\\\[0.2em]\n$a_2^+$ & $-$0.75 (34)  &  $-$0.0749 & 0.498 & 1 & $-$0.152 & 0.677 \\\\[0.2em]\n$a_0^0$ & 0.561 (24)  &    0.402 & $-$0.0556 & $-$0.152 & 1 & $-$0.548  \\\\[0.2em]\n$a_1^0$ & $-$1.42 (11)  &    0.0920 & 0.659 & 0.677 & $-$0.548 & 1 \\\\[0.2em]\n\\hline\n\\end{tabular}\n\\end{center}\n\\caption{Coefficients and correlation matrix for the $N^+ =N^0=3$ $z$-expansion fit of the $B\\to \\pi$ form factors $f_+$ and $f_0$. The coefficient $a_2^0$ is fixed by the $f_+(q^2=0) = f_0(q^2=0)$ constraint. The chi-square per degree of freedom is $\\chi^2/{\\rm dof} = 43.6/12$ and the errors on the $z$-parameters have been rescaled by  $\\sqrt{\\chi^2/{\\rm dof}} = 1.9$. The lattice calculations that enter this fit are taken from \\SLfnalmilcBpi~\\cite{Lattice:2015tia}, \\SLrbcukqcdBpi~\\cite{Flynn:2015mha} and \\SLjlqcdBpi~\\cite{Colquhoun:2022atw}. The parameterizations are defined in Eqs.~(\\ref{eq:bcl_c}) and (\\ref{eq:bcl_f0}). The form factors can be reconstructed using parameterization and inputs given in Appendix~\\ref{sec:app_B2pi}.\n\\label{tab:FFPI} }",
+     "file": "sources/arxiv/2411.04268/HQ/HQSubsections/BSL_B_to_light.tex",
+     "sha256": "749c7c724c4e7f2ca431b869879ab30cad29247a931c7497f54b7366307411d8",
+     "label": "V",
+     "as_quoted": "0.561 (24)"
+    },
+    {
+     "quantity": "B->pi BCL (Nf=2+1, N+=N0=3, FLAG fit to FNAL/MILC 15 [1503.07839], RBC/UKQCD 15 [1501.05373], JLQCD 22 [2203.04938]) coefficient a_1^0",
+     "value": -1.42,
+     "error": 0.11,
+     "unit": "",
+     "error_note": "errors already rescaled by sqrt(chi2/dof)=1.9; a_2^0 fixed by f_+(0)=f_0(0); a_3^+ from Eq. (523)",
+     "locator": {
+      "kind": "table",
+      "value": "Tab. 38, Sec. 8.3.1"
+     },
+     "quote": "\\begin{table}[t]\n\\begin{center}\n\\begin{tabular}{|c|c|ccccc|}\n\\multicolumn{7}{l}{$B\\to \\pi \\; (\\Nf=2+1)$} \\\\[0.2em]\\hline\n        & Central Values & \\multicolumn{5}{|c|}{Correlation Matrix} \\\\[0.2em]\\hline\n$a_0^+$ & 0.423 (21)  &   1 & $-$0.00466 & $-$0.0749 & 0.402 & 0.0920 \\\\[0.2em]\n$a_1^+$ & $-$0.507 (93)  &   $-$0.00466 & 1 & 0.498 & $-$0.0556 & 0.659 \\\\[0.2em]\n$a_2^+$ & $-$0.75 (34)  &  $-$0.0749 & 0.498 & 1 & $-$0.152 & 0.677 \\\\[0.2em]\n$a_0^0$ & 0.561 (24)  &    0.402 & $-$0.0556 & $-$0.152 & 1 & $-$0.548  \\\\[0.2em]\n$a_1^0$ & $-$1.42 (11)  &    0.0920 & 0.659 & 0.677 & $-$0.548 & 1 \\\\[0.2em]\n\\hline\n\\end{tabular}\n\\end{center}\n\\caption{Coefficients and correlation matrix for the $N^+ =N^0=3$ $z$-expansion fit of the $B\\to \\pi$ form factors $f_+$ and $f_0$. The coefficient $a_2^0$ is fixed by the $f_+(q^2=0) = f_0(q^2=0)$ constraint. The chi-square per degree of freedom is $\\chi^2/{\\rm dof} = 43.6/12$ and the errors on the $z$-parameters have been rescaled by  $\\sqrt{\\chi^2/{\\rm dof}} = 1.9$. The lattice calculations that enter this fit are taken from \\SLfnalmilcBpi~\\cite{Lattice:2015tia}, \\SLrbcukqcdBpi~\\cite{Flynn:2015mha} and \\SLjlqcdBpi~\\cite{Colquhoun:2022atw}. The parameterizations are defined in Eqs.~(\\ref{eq:bcl_c}) and (\\ref{eq:bcl_f0}). The form factors can be reconstructed using parameterization and inputs given in Appendix~\\ref{sec:app_B2pi}.\n\\label{tab:FFPI} }",
+     "file": "sources/arxiv/2411.04268/HQ/HQSubsections/BSL_B_to_light.tex",
+     "sha256": "749c7c724c4e7f2ca431b869879ab30cad29247a931c7497f54b7366307411d8",
+     "label": "V",
+     "as_quoted": "$-$1.42 (11)"
+    },
+    {
+     "quantity": "B->pi BCL (Nf=2+1, N+=N0=3, FLAG fit to FNAL/MILC 15 [1503.07839], RBC/UKQCD 15 [1501.05373], JLQCD 22 [2203.04938]) correlation matrix",
+     "matrix": [
+      [
+       1.0,
+       -0.00466,
+       -0.0749,
+       0.402,
+       0.092
+      ],
+      [
+       -0.00466,
+       1.0,
+       0.498,
+       -0.0556,
+       0.659
+      ],
+      [
+       -0.0749,
+       0.498,
+       1.0,
+       -0.152,
+       0.677
+      ],
+      [
+       0.402,
+       -0.0556,
+       -0.152,
+       1.0,
+       -0.548
+      ],
+      [
+       0.092,
+       0.659,
+       0.677,
+       -0.548,
+       1.0
+      ]
+     ],
+     "names": [
+      "a_0^+",
+      "a_1^+",
+      "a_2^+",
+      "a_0^0",
+      "a_1^0"
+     ],
+     "error_note": "errors already rescaled by sqrt(chi2/dof)=1.9; a_2^0 fixed by f_+(0)=f_0(0); a_3^+ from Eq. (523)",
+     "locator": {
+      "kind": "table",
+      "value": "Tab. 38, Sec. 8.3.1"
+     },
+     "quote": "\\begin{table}[t]\n\\begin{center}\n\\begin{tabular}{|c|c|ccccc|}\n\\multicolumn{7}{l}{$B\\to \\pi \\; (\\Nf=2+1)$} \\\\[0.2em]\\hline\n        & Central Values & \\multicolumn{5}{|c|}{Correlation Matrix} \\\\[0.2em]\\hline\n$a_0^+$ & 0.423 (21)  &   1 & $-$0.00466 & $-$0.0749 & 0.402 & 0.0920 \\\\[0.2em]\n$a_1^+$ & $-$0.507 (93)  &   $-$0.00466 & 1 & 0.498 & $-$0.0556 & 0.659 \\\\[0.2em]\n$a_2^+$ & $-$0.75 (34)  &  $-$0.0749 & 0.498 & 1 & $-$0.152 & 0.677 \\\\[0.2em]\n$a_0^0$ & 0.561 (24)  &    0.402 & $-$0.0556 & $-$0.152 & 1 & $-$0.548  \\\\[0.2em]\n$a_1^0$ & $-$1.42 (11)  &    0.0920 & 0.659 & 0.677 & $-$0.548 & 1 \\\\[0.2em]\n\\hline\n\\end{tabular}\n\\end{center}\n\\caption{Coefficients and correlation matrix for the $N^+ =N^0=3$ $z$-expansion fit of the $B\\to \\pi$ form factors $f_+$ and $f_0$. The coefficient $a_2^0$ is fixed by the $f_+(q^2=0) = f_0(q^2=0)$ constraint. The chi-square per degree of freedom is $\\chi^2/{\\rm dof} = 43.6/12$ and the errors on the $z$-parameters have been rescaled by  $\\sqrt{\\chi^2/{\\rm dof}} = 1.9$. The lattice calculations that enter this fit are taken from \\SLfnalmilcBpi~\\cite{Lattice:2015tia}, \\SLrbcukqcdBpi~\\cite{Flynn:2015mha} and \\SLjlqcdBpi~\\cite{Colquhoun:2022atw}. The parameterizations are defined in Eqs.~(\\ref{eq:bcl_c}) and (\\ref{eq:bcl_f0}). The form factors can be reconstructed using parameterization and inputs given in Appendix~\\ref{sec:app_B2pi}.\n\\label{tab:FFPI} }",
+     "file": "sources/arxiv/2411.04268/HQ/HQSubsections/BSL_B_to_light.tex",
+     "sha256": "749c7c724c4e7f2ca431b869879ab30cad29247a931c7497f54b7366307411d8",
+     "label": "V"
+    },
+    {
+     "quantity": "Convention: Bs->K BCL set-up (main text): t_+=(M_B+M_pi)^2, t_0=t_+-sqrt(t_+(t_+-t_-)), t_-=(M_Bs-M_K)^2, poles M_B*=5.32465 GeV, M_B*(0+)=5.68 GeV; N+=N0=4; chi2/dof=3.82, errors scaled by 1.95",
+     "kind": "convention",
+     "value": null,
+     "error": null,
+     "unit": "",
+     "as_quoted": "we take the mass values $M_{B^*}=5.32465~\\GeV$\nand $M_{B^*(0^+)}=5.68~\\GeV$.",
+     "locator": {
+      "kind": "section",
+      "value": "Sec. 8.3.3"
+     },
+     "quote": "Our fits employ a BCL ansatz with $t_+=(M_{B}+M_{\\pi})^2$ and\n$t_0=t_+-\\sqrt{t_+(t_+ - t_-)}$, with $t_-=(M_{B_s}-M_K)^2$.\nOur pole factors will contain a single pole in both the vector and scalar\nchannels, for which we take the mass values $M_{B^*}=5.32465~\\GeV$\nand $M_{B^*(0^+)}=5.68~\\GeV$.\\footnote{These are the values used in the\n\\SLfnalmilcBsK~determination, while \\SLhpqcdBsK~and \\SLrbcukqcdBpi~use $M_{B^*(0+)}=5.6794(10)~\\GeV$\nand $M_{B^*(0+)}=5.63~\\GeV$, respectively. They also employ different values of $t_+$\nand $t_0$ than employed here, which again coincide with \\SLfnalmilcBsK's choice.}\nThe constraint $f_+(0)=f_0(0)$ is imposed by expressing the coefficient $b^0_{N^0-1}$ in\nterms of all others.\nThe outcome of the seven-parameter $N^+ = N^0 = 4$ BCL fit, which we\nquote as our preferred result, is shown in Tab.~\\ref{tab:FFBSK}. The fit has a chi-square per degree of freedom $\\chi^2/{\\rm dof} = 3.82$. Following the PDG recommendation, we rescale the whole covariance matrix by $\\chi^2/{\\rm dof}$: the errors on the $z$-parameters are increased by $\\sqrt{\\chi^2/{\\rm dof}} = 1.95$ and the correlation matrix is unaffected. The parameters shown in Tab.~\\ref{tab:FFBSK} provide the averaged FLAG results\nfor the lattice-computed form factors $f_+(q^2)$ and $f_0(q^2)$. The\ncoefficient $a_4^+$ can be obtained from the values for\n$a_0^+$--$a_3^+$ using Eq.~(\\ref{eq:red_coeff}). The fit is",
+     "file": "sources/arxiv/2411.04268/HQ/HQSubsections/BSL_B_to_light.tex",
+     "sha256": "749c7c724c4e7f2ca431b869879ab30cad29247a931c7497f54b7366307411d8",
+     "label": "V"
+    },
+    {
+     "quantity": "Convention: Bs->K BCL inputs (App. B.3.3): m_B=5.27931, m_B*=5.3251, m_Bs=5.36688, m_B*(0+)=5.68, m_K=0.493677, m_pi=0.1349766 GeV",
+     "kind": "convention",
+     "value": null,
+     "error": null,
+     "unit": "",
+     "as_quoted": "$m_{B^*} = 5.3251$ GeV",
+     "note": "Main text gives M_B*=5.32465 GeV, the appendix 5.3251 GeV; see open_items.",
+     "locator": {
+      "kind": "section",
+      "value": "App. B.3.3, Eqs. (539)-(540)"
+     },
+     "quote": "\\subsubsection{$B_s\\to K$ form factors}\n\\label{sec:app_Bs2K}\n%\nBCL parameterization:\n%\n\\begin{align}\nf_+(q^2) &= \\frac{1}{1-q^2/m_{B^*}^2}\\,\\sum_{n=0}^{N^+-1} a_n^{+}\\left[z^n-(-1)^{n-N^+}\\,\\frac{n}{N^+}\\,z^N\\right] \\; , \\\\\nf_0(q^2) &= \\frac{1}{1-q^2/m_{B^*(0^+)}^2}\\,\\sum_{n=0}^{N^0-1} a_n^{0} z^n \\; .  \n\\end{align}\n%\nThe kinematical constraint $f_+(0)=f_0(0)$ is implemented expressing $a^0_{N^0-1}$ in terms of the other coefficients. We use $t_+=(m_B+m_\\pi)^2$, $t_- = (m_{B_s}-m_K)^2$ and  $t_0 = t_+ - \\sqrt{t_+ (t_+ - t_-)}$. The numerical inputs are: $m_B = 5.27931$ GeV, $m_{B^*} = 5.3251$ GeV, $m_{B_s} = 5.36688$ GeV, $m_{B^*(0^+)} = 5.68$ GeV, $m_K = 0.493677$ GeV and $m_\\pi = 0.1349766$ GeV.",
+     "file": "sources/arxiv/2411.04268/Glossary/app_zParameterization.tex",
+     "sha256": "1308c274a55b52ad881c90849b61d1e6e7e7709b3522a9cbde19f4614c3fc155",
+     "label": "V"
+    },
+    {
+     "quantity": "Bs->K BCL (Nf=2+1, N+=N0=4, FLAG fit to HPQCD 14 [1406.2279], RBC/UKQCD 23 [2303.11280], FNAL/MILC 19 [1901.02561]) coefficient a_0^+",
+     "value": 0.37,
+     "error": 0.021,
+     "unit": "",
+     "error_note": "errors already rescaled by sqrt(chi2/dof)=1.95; a_3^0 fixed by f_+(0)=f_0(0); a_4^+ from Eq. (523)",
+     "locator": {
+      "kind": "table",
+      "value": "Tab. 40, Sec. 8.3.3"
+     },
+     "quote": "\\begin{table}[t]\n\\begin{center}\n\\begin{tabular}{|c|c|ccccccc|}\n\\multicolumn{9}{l}{$B_s\\to K \\; (\\Nf=2+1)$} \\\\[0.2em]\\hline\n        & Central Values & \\multicolumn{7}{|c|}{Correlation Matrix} \\\\[0.2em]\\hline\n$a_0^+$ & 0.370(21)   & 1. & 0.2781 & $-0.3169$ & $-0.3576$ & 0.6130 & 0.3421 & 0.2826 \\\\[0.2em]\n$a_1^+$ & $-0.68(10)$ & 0.2781 & 1. & 0.3672 & 0.1117 & 0.4733 & 0.8487 & 0.8141 \\\\[0.2em]\n$a_2^+$ & 0.55(48)    &  $-0.3169$ & 0.3672 & 1. & 0.8195 & 0.3323 & 0.6614 & 0.6838 \\\\[0.2em]\n$a_3^+$ & 2.11(83)    &  $-0.3576$ & 0.1117 & 0.8195 & 1. & 0.2350 & 0.4482 & 0.4877 \\\\[0.2em]\n$a_0^0$ & 0.234(10)   & 0.6130 & 0.4733 & 0.3323 & 0.2350 & 1. & 0.6544 & 0.5189 \\\\[0.2em]\n$a_1^0$ & 0.135(86)   & 0.3421 & 0.8487 & 0.6614 & 0.4482 & 0.6544 & 1. & 0.9440 \\\\ [0.2em]\n$a_2^0$ & 0.20(35)    &  0.2826 & 0.8141 & 0.6838 & 0.4877 & 0.5189 & 0.9440 & 1. \\\\[0.2em]\n\\hline\n\\end{tabular}\n\\end{center}\n\\caption{Coefficients and correlation matrix for the $N^+ =N^0=4$ $z$-expansion of the $B_s\\to K$ form factors $f_+$ and $f_0$. The coefficient $a_3^0$ is fixed by the $f_+(q^2=0) = f_0(q^2=0)$ constraint. The chi-square per degree of freedom is $\\chi^2/{\\rm dof} = 3.82$ and the errors on the $z$-parameters have been rescaled by  $\\sqrt{\\chi^2/{\\rm dof}} = 1.95$. The form factors can be reconstructed using parameterization and inputs given in Appendix~\\ref{sec:app_Bs2K}.\n\\label{tab:FFBSK}}",
+     "file": "sources/arxiv/2411.04268/HQ/HQSubsections/BSL_B_to_light.tex",
+     "sha256": "749c7c724c4e7f2ca431b869879ab30cad29247a931c7497f54b7366307411d8",
+     "label": "V",
+     "as_quoted": "0.370(21)"
+    },
+    {
+     "quantity": "Bs->K BCL (Nf=2+1, N+=N0=4, FLAG fit to HPQCD 14 [1406.2279], RBC/UKQCD 23 [2303.11280], FNAL/MILC 19 [1901.02561]) coefficient a_1^+",
+     "value": -0.68,
+     "error": 0.1,
+     "unit": "",
+     "error_note": "errors already rescaled by sqrt(chi2/dof)=1.95; a_3^0 fixed by f_+(0)=f_0(0); a_4^+ from Eq. (523)",
+     "locator": {
+      "kind": "table",
+      "value": "Tab. 40, Sec. 8.3.3"
+     },
+     "quote": "\\begin{table}[t]\n\\begin{center}\n\\begin{tabular}{|c|c|ccccccc|}\n\\multicolumn{9}{l}{$B_s\\to K \\; (\\Nf=2+1)$} \\\\[0.2em]\\hline\n        & Central Values & \\multicolumn{7}{|c|}{Correlation Matrix} \\\\[0.2em]\\hline\n$a_0^+$ & 0.370(21)   & 1. & 0.2781 & $-0.3169$ & $-0.3576$ & 0.6130 & 0.3421 & 0.2826 \\\\[0.2em]\n$a_1^+$ & $-0.68(10)$ & 0.2781 & 1. & 0.3672 & 0.1117 & 0.4733 & 0.8487 & 0.8141 \\\\[0.2em]\n$a_2^+$ & 0.55(48)    &  $-0.3169$ & 0.3672 & 1. & 0.8195 & 0.3323 & 0.6614 & 0.6838 \\\\[0.2em]\n$a_3^+$ & 2.11(83)    &  $-0.3576$ & 0.1117 & 0.8195 & 1. & 0.2350 & 0.4482 & 0.4877 \\\\[0.2em]\n$a_0^0$ & 0.234(10)   & 0.6130 & 0.4733 & 0.3323 & 0.2350 & 1. & 0.6544 & 0.5189 \\\\[0.2em]\n$a_1^0$ & 0.135(86)   & 0.3421 & 0.8487 & 0.6614 & 0.4482 & 0.6544 & 1. & 0.9440 \\\\ [0.2em]\n$a_2^0$ & 0.20(35)    &  0.2826 & 0.8141 & 0.6838 & 0.4877 & 0.5189 & 0.9440 & 1. \\\\[0.2em]\n\\hline\n\\end{tabular}\n\\end{center}\n\\caption{Coefficients and correlation matrix for the $N^+ =N^0=4$ $z$-expansion of the $B_s\\to K$ form factors $f_+$ and $f_0$. The coefficient $a_3^0$ is fixed by the $f_+(q^2=0) = f_0(q^2=0)$ constraint. The chi-square per degree of freedom is $\\chi^2/{\\rm dof} = 3.82$ and the errors on the $z$-parameters have been rescaled by  $\\sqrt{\\chi^2/{\\rm dof}} = 1.95$. The form factors can be reconstructed using parameterization and inputs given in Appendix~\\ref{sec:app_Bs2K}.\n\\label{tab:FFBSK}}",
+     "file": "sources/arxiv/2411.04268/HQ/HQSubsections/BSL_B_to_light.tex",
+     "sha256": "749c7c724c4e7f2ca431b869879ab30cad29247a931c7497f54b7366307411d8",
+     "label": "V",
+     "as_quoted": "$-0.68(10)$"
+    },
+    {
+     "quantity": "Bs->K BCL (Nf=2+1, N+=N0=4, FLAG fit to HPQCD 14 [1406.2279], RBC/UKQCD 23 [2303.11280], FNAL/MILC 19 [1901.02561]) coefficient a_2^+",
+     "value": 0.55,
+     "error": 0.48,
+     "unit": "",
+     "error_note": "errors already rescaled by sqrt(chi2/dof)=1.95; a_3^0 fixed by f_+(0)=f_0(0); a_4^+ from Eq. (523)",
+     "locator": {
+      "kind": "table",
+      "value": "Tab. 40, Sec. 8.3.3"
+     },
+     "quote": "\\begin{table}[t]\n\\begin{center}\n\\begin{tabular}{|c|c|ccccccc|}\n\\multicolumn{9}{l}{$B_s\\to K \\; (\\Nf=2+1)$} \\\\[0.2em]\\hline\n        & Central Values & \\multicolumn{7}{|c|}{Correlation Matrix} \\\\[0.2em]\\hline\n$a_0^+$ & 0.370(21)   & 1. & 0.2781 & $-0.3169$ & $-0.3576$ & 0.6130 & 0.3421 & 0.2826 \\\\[0.2em]\n$a_1^+$ & $-0.68(10)$ & 0.2781 & 1. & 0.3672 & 0.1117 & 0.4733 & 0.8487 & 0.8141 \\\\[0.2em]\n$a_2^+$ & 0.55(48)    &  $-0.3169$ & 0.3672 & 1. & 0.8195 & 0.3323 & 0.6614 & 0.6838 \\\\[0.2em]\n$a_3^+$ & 2.11(83)    &  $-0.3576$ & 0.1117 & 0.8195 & 1. & 0.2350 & 0.4482 & 0.4877 \\\\[0.2em]\n$a_0^0$ & 0.234(10)   & 0.6130 & 0.4733 & 0.3323 & 0.2350 & 1. & 0.6544 & 0.5189 \\\\[0.2em]\n$a_1^0$ & 0.135(86)   & 0.3421 & 0.8487 & 0.6614 & 0.4482 & 0.6544 & 1. & 0.9440 \\\\ [0.2em]\n$a_2^0$ & 0.20(35)    &  0.2826 & 0.8141 & 0.6838 & 0.4877 & 0.5189 & 0.9440 & 1. \\\\[0.2em]\n\\hline\n\\end{tabular}\n\\end{center}\n\\caption{Coefficients and correlation matrix for the $N^+ =N^0=4$ $z$-expansion of the $B_s\\to K$ form factors $f_+$ and $f_0$. The coefficient $a_3^0$ is fixed by the $f_+(q^2=0) = f_0(q^2=0)$ constraint. The chi-square per degree of freedom is $\\chi^2/{\\rm dof} = 3.82$ and the errors on the $z$-parameters have been rescaled by  $\\sqrt{\\chi^2/{\\rm dof}} = 1.95$. The form factors can be reconstructed using parameterization and inputs given in Appendix~\\ref{sec:app_Bs2K}.\n\\label{tab:FFBSK}}",
+     "file": "sources/arxiv/2411.04268/HQ/HQSubsections/BSL_B_to_light.tex",
+     "sha256": "749c7c724c4e7f2ca431b869879ab30cad29247a931c7497f54b7366307411d8",
+     "label": "V",
+     "as_quoted": "0.55(48)"
+    },
+    {
+     "quantity": "Bs->K BCL (Nf=2+1, N+=N0=4, FLAG fit to HPQCD 14 [1406.2279], RBC/UKQCD 23 [2303.11280], FNAL/MILC 19 [1901.02561]) coefficient a_3^+",
+     "value": 2.11,
+     "error": 0.83,
+     "unit": "",
+     "error_note": "errors already rescaled by sqrt(chi2/dof)=1.95; a_3^0 fixed by f_+(0)=f_0(0); a_4^+ from Eq. (523)",
+     "locator": {
+      "kind": "table",
+      "value": "Tab. 40, Sec. 8.3.3"
+     },
+     "quote": "\\begin{table}[t]\n\\begin{center}\n\\begin{tabular}{|c|c|ccccccc|}\n\\multicolumn{9}{l}{$B_s\\to K \\; (\\Nf=2+1)$} \\\\[0.2em]\\hline\n        & Central Values & \\multicolumn{7}{|c|}{Correlation Matrix} \\\\[0.2em]\\hline\n$a_0^+$ & 0.370(21)   & 1. & 0.2781 & $-0.3169$ & $-0.3576$ & 0.6130 & 0.3421 & 0.2826 \\\\[0.2em]\n$a_1^+$ & $-0.68(10)$ & 0.2781 & 1. & 0.3672 & 0.1117 & 0.4733 & 0.8487 & 0.8141 \\\\[0.2em]\n$a_2^+$ & 0.55(48)    &  $-0.3169$ & 0.3672 & 1. & 0.8195 & 0.3323 & 0.6614 & 0.6838 \\\\[0.2em]\n$a_3^+$ & 2.11(83)    &  $-0.3576$ & 0.1117 & 0.8195 & 1. & 0.2350 & 0.4482 & 0.4877 \\\\[0.2em]\n$a_0^0$ & 0.234(10)   & 0.6130 & 0.4733 & 0.3323 & 0.2350 & 1. & 0.6544 & 0.5189 \\\\[0.2em]\n$a_1^0$ & 0.135(86)   & 0.3421 & 0.8487 & 0.6614 & 0.4482 & 0.6544 & 1. & 0.9440 \\\\ [0.2em]\n$a_2^0$ & 0.20(35)    &  0.2826 & 0.8141 & 0.6838 & 0.4877 & 0.5189 & 0.9440 & 1. \\\\[0.2em]\n\\hline\n\\end{tabular}\n\\end{center}\n\\caption{Coefficients and correlation matrix for the $N^+ =N^0=4$ $z$-expansion of the $B_s\\to K$ form factors $f_+$ and $f_0$. The coefficient $a_3^0$ is fixed by the $f_+(q^2=0) = f_0(q^2=0)$ constraint. The chi-square per degree of freedom is $\\chi^2/{\\rm dof} = 3.82$ and the errors on the $z$-parameters have been rescaled by  $\\sqrt{\\chi^2/{\\rm dof}} = 1.95$. The form factors can be reconstructed using parameterization and inputs given in Appendix~\\ref{sec:app_Bs2K}.\n\\label{tab:FFBSK}}",
+     "file": "sources/arxiv/2411.04268/HQ/HQSubsections/BSL_B_to_light.tex",
+     "sha256": "749c7c724c4e7f2ca431b869879ab30cad29247a931c7497f54b7366307411d8",
+     "label": "V",
+     "as_quoted": "2.11(83)"
+    },
+    {
+     "quantity": "Bs->K BCL (Nf=2+1, N+=N0=4, FLAG fit to HPQCD 14 [1406.2279], RBC/UKQCD 23 [2303.11280], FNAL/MILC 19 [1901.02561]) coefficient a_0^0",
+     "value": 0.234,
+     "error": 0.01,
+     "unit": "",
+     "error_note": "errors already rescaled by sqrt(chi2/dof)=1.95; a_3^0 fixed by f_+(0)=f_0(0); a_4^+ from Eq. (523)",
+     "locator": {
+      "kind": "table",
+      "value": "Tab. 40, Sec. 8.3.3"
+     },
+     "quote": "\\begin{table}[t]\n\\begin{center}\n\\begin{tabular}{|c|c|ccccccc|}\n\\multicolumn{9}{l}{$B_s\\to K \\; (\\Nf=2+1)$} \\\\[0.2em]\\hline\n        & Central Values & \\multicolumn{7}{|c|}{Correlation Matrix} \\\\[0.2em]\\hline\n$a_0^+$ & 0.370(21)   & 1. & 0.2781 & $-0.3169$ & $-0.3576$ & 0.6130 & 0.3421 & 0.2826 \\\\[0.2em]\n$a_1^+$ & $-0.68(10)$ & 0.2781 & 1. & 0.3672 & 0.1117 & 0.4733 & 0.8487 & 0.8141 \\\\[0.2em]\n$a_2^+$ & 0.55(48)    &  $-0.3169$ & 0.3672 & 1. & 0.8195 & 0.3323 & 0.6614 & 0.6838 \\\\[0.2em]\n$a_3^+$ & 2.11(83)    &  $-0.3576$ & 0.1117 & 0.8195 & 1. & 0.2350 & 0.4482 & 0.4877 \\\\[0.2em]\n$a_0^0$ & 0.234(10)   & 0.6130 & 0.4733 & 0.3323 & 0.2350 & 1. & 0.6544 & 0.5189 \\\\[0.2em]\n$a_1^0$ & 0.135(86)   & 0.3421 & 0.8487 & 0.6614 & 0.4482 & 0.6544 & 1. & 0.9440 \\\\ [0.2em]\n$a_2^0$ & 0.20(35)    &  0.2826 & 0.8141 & 0.6838 & 0.4877 & 0.5189 & 0.9440 & 1. \\\\[0.2em]\n\\hline\n\\end{tabular}\n\\end{center}\n\\caption{Coefficients and correlation matrix for the $N^+ =N^0=4$ $z$-expansion of the $B_s\\to K$ form factors $f_+$ and $f_0$. The coefficient $a_3^0$ is fixed by the $f_+(q^2=0) = f_0(q^2=0)$ constraint. The chi-square per degree of freedom is $\\chi^2/{\\rm dof} = 3.82$ and the errors on the $z$-parameters have been rescaled by  $\\sqrt{\\chi^2/{\\rm dof}} = 1.95$. The form factors can be reconstructed using parameterization and inputs given in Appendix~\\ref{sec:app_Bs2K}.\n\\label{tab:FFBSK}}",
+     "file": "sources/arxiv/2411.04268/HQ/HQSubsections/BSL_B_to_light.tex",
+     "sha256": "749c7c724c4e7f2ca431b869879ab30cad29247a931c7497f54b7366307411d8",
+     "label": "V",
+     "as_quoted": "0.234(10)"
+    },
+    {
+     "quantity": "Bs->K BCL (Nf=2+1, N+=N0=4, FLAG fit to HPQCD 14 [1406.2279], RBC/UKQCD 23 [2303.11280], FNAL/MILC 19 [1901.02561]) coefficient a_1^0",
+     "value": 0.135,
+     "error": 0.086,
+     "unit": "",
+     "error_note": "errors already rescaled by sqrt(chi2/dof)=1.95; a_3^0 fixed by f_+(0)=f_0(0); a_4^+ from Eq. (523)",
+     "locator": {
+      "kind": "table",
+      "value": "Tab. 40, Sec. 8.3.3"
+     },
+     "quote": "\\begin{table}[t]\n\\begin{center}\n\\begin{tabular}{|c|c|ccccccc|}\n\\multicolumn{9}{l}{$B_s\\to K \\; (\\Nf=2+1)$} \\\\[0.2em]\\hline\n        & Central Values & \\multicolumn{7}{|c|}{Correlation Matrix} \\\\[0.2em]\\hline\n$a_0^+$ & 0.370(21)   & 1. & 0.2781 & $-0.3169$ & $-0.3576$ & 0.6130 & 0.3421 & 0.2826 \\\\[0.2em]\n$a_1^+$ & $-0.68(10)$ & 0.2781 & 1. & 0.3672 & 0.1117 & 0.4733 & 0.8487 & 0.8141 \\\\[0.2em]\n$a_2^+$ & 0.55(48)    &  $-0.3169$ & 0.3672 & 1. & 0.8195 & 0.3323 & 0.6614 & 0.6838 \\\\[0.2em]\n$a_3^+$ & 2.11(83)    &  $-0.3576$ & 0.1117 & 0.8195 & 1. & 0.2350 & 0.4482 & 0.4877 \\\\[0.2em]\n$a_0^0$ & 0.234(10)   & 0.6130 & 0.4733 & 0.3323 & 0.2350 & 1. & 0.6544 & 0.5189 \\\\[0.2em]\n$a_1^0$ & 0.135(86)   & 0.3421 & 0.8487 & 0.6614 & 0.4482 & 0.6544 & 1. & 0.9440 \\\\ [0.2em]\n$a_2^0$ & 0.20(35)    &  0.2826 & 0.8141 & 0.6838 & 0.4877 & 0.5189 & 0.9440 & 1. \\\\[0.2em]\n\\hline\n\\end{tabular}\n\\end{center}\n\\caption{Coefficients and correlation matrix for the $N^+ =N^0=4$ $z$-expansion of the $B_s\\to K$ form factors $f_+$ and $f_0$. The coefficient $a_3^0$ is fixed by the $f_+(q^2=0) = f_0(q^2=0)$ constraint. The chi-square per degree of freedom is $\\chi^2/{\\rm dof} = 3.82$ and the errors on the $z$-parameters have been rescaled by  $\\sqrt{\\chi^2/{\\rm dof}} = 1.95$. The form factors can be reconstructed using parameterization and inputs given in Appendix~\\ref{sec:app_Bs2K}.\n\\label{tab:FFBSK}}",
+     "file": "sources/arxiv/2411.04268/HQ/HQSubsections/BSL_B_to_light.tex",
+     "sha256": "749c7c724c4e7f2ca431b869879ab30cad29247a931c7497f54b7366307411d8",
+     "label": "V",
+     "as_quoted": "0.135(86)"
+    },
+    {
+     "quantity": "Bs->K BCL (Nf=2+1, N+=N0=4, FLAG fit to HPQCD 14 [1406.2279], RBC/UKQCD 23 [2303.11280], FNAL/MILC 19 [1901.02561]) coefficient a_2^0",
+     "value": 0.2,
+     "error": 0.35,
+     "unit": "",
+     "error_note": "errors already rescaled by sqrt(chi2/dof)=1.95; a_3^0 fixed by f_+(0)=f_0(0); a_4^+ from Eq. (523)",
+     "locator": {
+      "kind": "table",
+      "value": "Tab. 40, Sec. 8.3.3"
+     },
+     "quote": "\\begin{table}[t]\n\\begin{center}\n\\begin{tabular}{|c|c|ccccccc|}\n\\multicolumn{9}{l}{$B_s\\to K \\; (\\Nf=2+1)$} \\\\[0.2em]\\hline\n        & Central Values & \\multicolumn{7}{|c|}{Correlation Matrix} \\\\[0.2em]\\hline\n$a_0^+$ & 0.370(21)   & 1. & 0.2781 & $-0.3169$ & $-0.3576$ & 0.6130 & 0.3421 & 0.2826 \\\\[0.2em]\n$a_1^+$ & $-0.68(10)$ & 0.2781 & 1. & 0.3672 & 0.1117 & 0.4733 & 0.8487 & 0.8141 \\\\[0.2em]\n$a_2^+$ & 0.55(48)    &  $-0.3169$ & 0.3672 & 1. & 0.8195 & 0.3323 & 0.6614 & 0.6838 \\\\[0.2em]\n$a_3^+$ & 2.11(83)    &  $-0.3576$ & 0.1117 & 0.8195 & 1. & 0.2350 & 0.4482 & 0.4877 \\\\[0.2em]\n$a_0^0$ & 0.234(10)   & 0.6130 & 0.4733 & 0.3323 & 0.2350 & 1. & 0.6544 & 0.5189 \\\\[0.2em]\n$a_1^0$ & 0.135(86)   & 0.3421 & 0.8487 & 0.6614 & 0.4482 & 0.6544 & 1. & 0.9440 \\\\ [0.2em]\n$a_2^0$ & 0.20(35)    &  0.2826 & 0.8141 & 0.6838 & 0.4877 & 0.5189 & 0.9440 & 1. \\\\[0.2em]\n\\hline\n\\end{tabular}\n\\end{center}\n\\caption{Coefficients and correlation matrix for the $N^+ =N^0=4$ $z$-expansion of the $B_s\\to K$ form factors $f_+$ and $f_0$. The coefficient $a_3^0$ is fixed by the $f_+(q^2=0) = f_0(q^2=0)$ constraint. The chi-square per degree of freedom is $\\chi^2/{\\rm dof} = 3.82$ and the errors on the $z$-parameters have been rescaled by  $\\sqrt{\\chi^2/{\\rm dof}} = 1.95$. The form factors can be reconstructed using parameterization and inputs given in Appendix~\\ref{sec:app_Bs2K}.\n\\label{tab:FFBSK}}",
+     "file": "sources/arxiv/2411.04268/HQ/HQSubsections/BSL_B_to_light.tex",
+     "sha256": "749c7c724c4e7f2ca431b869879ab30cad29247a931c7497f54b7366307411d8",
+     "label": "V",
+     "as_quoted": "0.20(35)"
+    },
+    {
+     "quantity": "Bs->K BCL (Nf=2+1, N+=N0=4, FLAG fit to HPQCD 14 [1406.2279], RBC/UKQCD 23 [2303.11280], FNAL/MILC 19 [1901.02561]) correlation matrix",
+     "matrix": [
+      [
+       1.0,
+       0.2781,
+       -0.3169,
+       -0.3576,
+       0.613,
+       0.3421,
+       0.2826
+      ],
+      [
+       0.2781,
+       1.0,
+       0.3672,
+       0.1117,
+       0.4733,
+       0.8487,
+       0.8141
+      ],
+      [
+       -0.3169,
+       0.3672,
+       1.0,
+       0.8195,
+       0.3323,
+       0.6614,
+       0.6838
+      ],
+      [
+       -0.3576,
+       0.1117,
+       0.8195,
+       1.0,
+       0.235,
+       0.4482,
+       0.4877
+      ],
+      [
+       0.613,
+       0.4733,
+       0.3323,
+       0.235,
+       1.0,
+       0.6544,
+       0.5189
+      ],
+      [
+       0.3421,
+       0.8487,
+       0.6614,
+       0.4482,
+       0.6544,
+       1.0,
+       0.944
+      ],
+      [
+       0.2826,
+       0.8141,
+       0.6838,
+       0.4877,
+       0.5189,
+       0.944,
+       1.0
+      ]
+     ],
+     "names": [
+      "a_0^+",
+      "a_1^+",
+      "a_2^+",
+      "a_3^+",
+      "a_0^0",
+      "a_1^0",
+      "a_2^0"
+     ],
+     "error_note": "errors already rescaled by sqrt(chi2/dof)=1.95; a_3^0 fixed by f_+(0)=f_0(0); a_4^+ from Eq. (523)",
+     "locator": {
+      "kind": "table",
+      "value": "Tab. 40, Sec. 8.3.3"
+     },
+     "quote": "\\begin{table}[t]\n\\begin{center}\n\\begin{tabular}{|c|c|ccccccc|}\n\\multicolumn{9}{l}{$B_s\\to K \\; (\\Nf=2+1)$} \\\\[0.2em]\\hline\n        & Central Values & \\multicolumn{7}{|c|}{Correlation Matrix} \\\\[0.2em]\\hline\n$a_0^+$ & 0.370(21)   & 1. & 0.2781 & $-0.3169$ & $-0.3576$ & 0.6130 & 0.3421 & 0.2826 \\\\[0.2em]\n$a_1^+$ & $-0.68(10)$ & 0.2781 & 1. & 0.3672 & 0.1117 & 0.4733 & 0.8487 & 0.8141 \\\\[0.2em]\n$a_2^+$ & 0.55(48)    &  $-0.3169$ & 0.3672 & 1. & 0.8195 & 0.3323 & 0.6614 & 0.6838 \\\\[0.2em]\n$a_3^+$ & 2.11(83)    &  $-0.3576$ & 0.1117 & 0.8195 & 1. & 0.2350 & 0.4482 & 0.4877 \\\\[0.2em]\n$a_0^0$ & 0.234(10)   & 0.6130 & 0.4733 & 0.3323 & 0.2350 & 1. & 0.6544 & 0.5189 \\\\[0.2em]\n$a_1^0$ & 0.135(86)   & 0.3421 & 0.8487 & 0.6614 & 0.4482 & 0.6544 & 1. & 0.9440 \\\\ [0.2em]\n$a_2^0$ & 0.20(35)    &  0.2826 & 0.8141 & 0.6838 & 0.4877 & 0.5189 & 0.9440 & 1. \\\\[0.2em]\n\\hline\n\\end{tabular}\n\\end{center}\n\\caption{Coefficients and correlation matrix for the $N^+ =N^0=4$ $z$-expansion of the $B_s\\to K$ form factors $f_+$ and $f_0$. The coefficient $a_3^0$ is fixed by the $f_+(q^2=0) = f_0(q^2=0)$ constraint. The chi-square per degree of freedom is $\\chi^2/{\\rm dof} = 3.82$ and the errors on the $z$-parameters have been rescaled by  $\\sqrt{\\chi^2/{\\rm dof}} = 1.95$. The form factors can be reconstructed using parameterization and inputs given in Appendix~\\ref{sec:app_Bs2K}.\n\\label{tab:FFBSK}}",
+     "file": "sources/arxiv/2411.04268/HQ/HQSubsections/BSL_B_to_light.tex",
+     "sha256": "749c7c724c4e7f2ca431b869879ab30cad29247a931c7497f54b7366307411d8",
+     "label": "V"
+    },
+    {
+     "quantity": "Convention: B->D BCL set-up (main text): t_+=(M_B0+M_D+-)^2 ~ 51.12 GeV^2, t_0=(M_B0+M_D+-)(sqrt(M_B0)-sqrt(M_D+-))^2 ~ 6.19 GeV^2; pole factors set to unity",
+     "kind": "convention",
+     "value": null,
+     "error": null,
+     "unit": "",
+     "as_quoted": "In our fits, pole factors have been set to unity",
+     "locator": {
+      "kind": "section",
+      "value": "Sec. 8.4.1"
+     },
+     "quote": "and \\SLfnalmilcBD. We then fit this data set to a BCL ansatz, using\n$t_+=(M_{B^0}+M_{D^\\pm})^2 \\simeq 51.12~\\GeV^2$ and\n$t_0=(M_{B^0}+M_{D^\\pm})(\\sqrt{M_{B^0}}-\\sqrt{M_{D^\\pm}})^2 \\simeq 6.19~\\GeV^2$.\nIn our fits, pole factors have been set to unity, i.e., we do not\ntake into account the effect of sub-threshold poles, which is then\nimplicitly absorbed into the series coefficients. The reason for this",
+     "file": "sources/arxiv/2411.04268/HQ/HQSubsections/BSL_B_to_heavy.tex",
+     "sha256": "d7bdeacf6c91d69308a82eb49b51fac35a892ac4cb83d9af4c9c7f4a7bb2c4bd",
+     "label": "V"
+    },
+    {
+     "quantity": "Convention: B->D: a^0_{N0-1} eliminated by f_+(0)=f_0(0); N+=N0=3; chi2/dof=4.6/6",
+     "kind": "convention",
+     "value": null,
+     "error": null,
+     "unit": "",
+     "as_quoted": "For our central value, we choose an $N^+ =N^0=3$ BCL fit",
+     "locator": {
+      "kind": "section",
+      "value": "Sec. 8.4.1"
+     },
+     "quote": "With a procedure similar to what we adopted for the $B\\to \\pi$ and\n$B_s\\to K$ cases, we impose the kinematic constraint at $q^2=0$ by\nexpressing the $a^0_{N^0-1}$ coefficient in the $z$-expansion of $f_0$\nin terms of all the other coefficients. As mentioned above, \\SLfnalmilcBD \\;\nprovides synthetic data for $f_+$ and $f_0$ including correlations;\n\\SLhpqcdBD~presents the result of simultaneous $z$-fits to the two form\nfactors including all correlations, thus enabling us to generate a\ncomplete set of synthetic data for $f_+$ and $f_0$. Since both\ncalculations are based on MILC ensembles, we then reconstruct the\noff-diagonal \\SLhpqcdBD-\\SLfnalmilcBD \\; entries of the covariance matrix by\nconservatively assuming that statistical uncertainties are 100\\%\ncorrelated. The \\SLfnalmilcBD \\; (\\SLhpqcdBD) statistical error is 58\\% (31\\%)\nof the total error for every $f_+$ value, and 64\\% (49\\%) for every\n$f_0$ one. Using this information we can easily build the off-diagonal\nblock of the overall covariance matrix (e.g., the covariance between\n$[f_+(q_1^2)]_{\\rm FNAL}$ and $[f_0(q_2^2)]_{\\rm HPQCD}$ is $(\\delta\n[f_+(q_1^2)]_{\\rm FNAL} \\times 0.58)\\; (\\delta [f_0(q_2^2)]_{\\rm\n  HPQCD} \\times 0.49)$, where $\\delta f$ is the total error). \n\nFor our central value, we choose an $N^+ =N^0=3$ BCL fit, shown in Tab.~\\ref{tab:FFD}. The coefficient $a_3^+$ can be obtained from the values for $a_0^+$--$a_2^+$ using Eq.~(\\ref{eq:red_coeff}).  We find $\\chi^2/{\\rm dof} = 4.6/6 = 0.77$. The fit, which is dominated by the \\SLfnalmilcBD~calculation, is illustrated in Fig.~\\ref{fig:LQCDzfitBD}.",
+     "file": "sources/arxiv/2411.04268/HQ/HQSubsections/BSL_B_to_heavy.tex",
+     "sha256": "d7bdeacf6c91d69308a82eb49b51fac35a892ac4cb83d9af4c9c7f4a7bb2c4bd",
+     "label": "V"
+    },
+    {
+     "quantity": "Convention: B->D BCL inputs (App. B.3.5): no poles, t_+=(m_B+m_D)^2, t_0 as printed, m_B=5.27931 GeV, m_D=(1.86483+1.86965)/2 GeV",
+     "kind": "convention",
+     "value": null,
+     "error": null,
+     "unit": "",
+     "as_quoted": "We use $t_+=(m_B+m_D)^2$ and $t_0 = (m_B+m_D)(\\sqrt{m_B}-\\sqrt{m_D})$.",
+     "note": "As printed, t_0 lacks the square that the main text (Sec. 8.4.1, ~6.19 GeV^2) has; see open_items.",
+     "locator": {
+      "kind": "section",
+      "value": "App. B.3.5, Eqs. (544)-(545)"
+     },
+     "quote": "\\subsubsection{$B\\to D$ form factors}\n\\label{sec:app_B2D}\n%\nBCL parameterization:\n%\n\\begin{align}\nf_+(q^2) &= \\sum_{n=0}^{N^+-1} a_n^{+}\\left[z^n-(-1)^{n-N^+}\\,\\frac{n}{N^+}\\,z^N\\right] \\; , \\\\\nf_0(q^2) &= \\sum_{n=0}^{N^0-1} a_n^{0} z^n \\; . \n\\end{align}\n%\nThe kinematical constraint $f_+(0)=f_0(0)$ is implemented expressing $a^0_{N^0-1}$ in terms of the other coefficients. We use $t_+=(m_B+m_D)^2$ and $t_0 = (m_B+m_D)(\\sqrt{m_B}-\\sqrt{m_D})$. The numerical inputs are: $m_B = 5.27931$ GeV and $m_D = (1.86483 + 1.86965)/2$ GeV.",
+     "file": "sources/arxiv/2411.04268/Glossary/app_zParameterization.tex",
+     "sha256": "1308c274a55b52ad881c90849b61d1e6e7e7709b3522a9cbde19f4614c3fc155",
+     "label": "V"
+    },
+    {
+     "quantity": "B->D BCL (Nf=2+1, N+=N0=3, FLAG fit to FNAL/MILC 15C [1503.07237], HPQCD 15 [1505.03925]) coefficient a_0^+",
+     "value": 0.896,
+     "error": 0.01,
+     "unit": "",
+     "error_note": "chi2/dof=0.77, no rescaling stated; a_2^0 fixed by f_+(0)=f_0(0); a_3^+ from Eq. (523)",
+     "locator": {
+      "kind": "table",
+      "value": "Tab. 45, Sec. 8.4.1"
+     },
+     "quote": "\\begin{table}[t]\n\\begin{center}\n\\begin{tabular}{|c|c|ccccc|}\n\\multicolumn{7}{l}{$B\\to D \\; (\\Nf=2+1)$} \\\\[0.2em]\\hline\n$a_n^i$ & Central Values & \\multicolumn{5}{|c|}{Correlation Matrix}       \\\\[0.2em]\\hline\n$a_0^+$ &    0.896 (10)  & 1        & 0.423 & $-$0.231 & 0.958    & 0.596 \\\\[0.2em]\n$a_1^+$ & $-$7.94 (20)   & 0.423    & 1     & 0.325    & 0.498    & 0.919 \\\\[0.2em]\n$a_2^+$ &    51.4 (3.2)  & $-$0.231 & 0.325 & 1        & $-$0.146 & 0.317 \\\\[0.2em]\n$a_0^0$ &    0.7821 (81) & 0.958    & 0.498 & $-$0.146 & 1        & 0.593 \\\\[0.2em]\n$a_1^0$ & $-$3.28 (20)   & 0.596    & 0.919 & 0.317    & 0.593    & 1     \\\\[0.2em]\n\\hline\n\\end{tabular}\n\\end{center}\n\\caption{Coefficients and correlation matrix for the $N^+ =N^0=3$ $z$-expansion of the $B\\to D$ form factors $f_+$ and $f_0$. The chi-square per degree of freedom is $\\chi^2/{\\rm dof} = 4.6/6=0.77$. The lattice calculations that enter this fit are taken from \\SLfnalmilcBD~\\cite{Lattice:2015rga} and \\SLhpqcdBD~\\cite{Na:2015kha}. The form factors can be reconstructed using parameterization and inputs given in Appendix~\\ref{sec:app_B2D}. \\label{tab:FFD}}\n\\end{table}",
+     "file": "sources/arxiv/2411.04268/HQ/HQSubsections/BSL_B_to_heavy.tex",
+     "sha256": "d7bdeacf6c91d69308a82eb49b51fac35a892ac4cb83d9af4c9c7f4a7bb2c4bd",
+     "label": "V",
+     "as_quoted": "0.896 (10)"
+    },
+    {
+     "quantity": "B->D BCL (Nf=2+1, N+=N0=3, FLAG fit to FNAL/MILC 15C [1503.07237], HPQCD 15 [1505.03925]) coefficient a_1^+",
+     "value": -7.94,
+     "error": 0.2,
+     "unit": "",
+     "error_note": "chi2/dof=0.77, no rescaling stated; a_2^0 fixed by f_+(0)=f_0(0); a_3^+ from Eq. (523)",
+     "locator": {
+      "kind": "table",
+      "value": "Tab. 45, Sec. 8.4.1"
+     },
+     "quote": "\\begin{table}[t]\n\\begin{center}\n\\begin{tabular}{|c|c|ccccc|}\n\\multicolumn{7}{l}{$B\\to D \\; (\\Nf=2+1)$} \\\\[0.2em]\\hline\n$a_n^i$ & Central Values & \\multicolumn{5}{|c|}{Correlation Matrix}       \\\\[0.2em]\\hline\n$a_0^+$ &    0.896 (10)  & 1        & 0.423 & $-$0.231 & 0.958    & 0.596 \\\\[0.2em]\n$a_1^+$ & $-$7.94 (20)   & 0.423    & 1     & 0.325    & 0.498    & 0.919 \\\\[0.2em]\n$a_2^+$ &    51.4 (3.2)  & $-$0.231 & 0.325 & 1        & $-$0.146 & 0.317 \\\\[0.2em]\n$a_0^0$ &    0.7821 (81) & 0.958    & 0.498 & $-$0.146 & 1        & 0.593 \\\\[0.2em]\n$a_1^0$ & $-$3.28 (20)   & 0.596    & 0.919 & 0.317    & 0.593    & 1     \\\\[0.2em]\n\\hline\n\\end{tabular}\n\\end{center}\n\\caption{Coefficients and correlation matrix for the $N^+ =N^0=3$ $z$-expansion of the $B\\to D$ form factors $f_+$ and $f_0$. The chi-square per degree of freedom is $\\chi^2/{\\rm dof} = 4.6/6=0.77$. The lattice calculations that enter this fit are taken from \\SLfnalmilcBD~\\cite{Lattice:2015rga} and \\SLhpqcdBD~\\cite{Na:2015kha}. The form factors can be reconstructed using parameterization and inputs given in Appendix~\\ref{sec:app_B2D}. \\label{tab:FFD}}\n\\end{table}",
+     "file": "sources/arxiv/2411.04268/HQ/HQSubsections/BSL_B_to_heavy.tex",
+     "sha256": "d7bdeacf6c91d69308a82eb49b51fac35a892ac4cb83d9af4c9c7f4a7bb2c4bd",
+     "label": "V",
+     "as_quoted": "$-$7.94 (20)"
+    },
+    {
+     "quantity": "B->D BCL (Nf=2+1, N+=N0=3, FLAG fit to FNAL/MILC 15C [1503.07237], HPQCD 15 [1505.03925]) coefficient a_2^+",
+     "value": 51.4,
+     "error": 3.2,
+     "unit": "",
+     "error_note": "chi2/dof=0.77, no rescaling stated; a_2^0 fixed by f_+(0)=f_0(0); a_3^+ from Eq. (523)",
+     "locator": {
+      "kind": "table",
+      "value": "Tab. 45, Sec. 8.4.1"
+     },
+     "quote": "\\begin{table}[t]\n\\begin{center}\n\\begin{tabular}{|c|c|ccccc|}\n\\multicolumn{7}{l}{$B\\to D \\; (\\Nf=2+1)$} \\\\[0.2em]\\hline\n$a_n^i$ & Central Values & \\multicolumn{5}{|c|}{Correlation Matrix}       \\\\[0.2em]\\hline\n$a_0^+$ &    0.896 (10)  & 1        & 0.423 & $-$0.231 & 0.958    & 0.596 \\\\[0.2em]\n$a_1^+$ & $-$7.94 (20)   & 0.423    & 1     & 0.325    & 0.498    & 0.919 \\\\[0.2em]\n$a_2^+$ &    51.4 (3.2)  & $-$0.231 & 0.325 & 1        & $-$0.146 & 0.317 \\\\[0.2em]\n$a_0^0$ &    0.7821 (81) & 0.958    & 0.498 & $-$0.146 & 1        & 0.593 \\\\[0.2em]\n$a_1^0$ & $-$3.28 (20)   & 0.596    & 0.919 & 0.317    & 0.593    & 1     \\\\[0.2em]\n\\hline\n\\end{tabular}\n\\end{center}\n\\caption{Coefficients and correlation matrix for the $N^+ =N^0=3$ $z$-expansion of the $B\\to D$ form factors $f_+$ and $f_0$. The chi-square per degree of freedom is $\\chi^2/{\\rm dof} = 4.6/6=0.77$. The lattice calculations that enter this fit are taken from \\SLfnalmilcBD~\\cite{Lattice:2015rga} and \\SLhpqcdBD~\\cite{Na:2015kha}. The form factors can be reconstructed using parameterization and inputs given in Appendix~\\ref{sec:app_B2D}. \\label{tab:FFD}}\n\\end{table}",
+     "file": "sources/arxiv/2411.04268/HQ/HQSubsections/BSL_B_to_heavy.tex",
+     "sha256": "d7bdeacf6c91d69308a82eb49b51fac35a892ac4cb83d9af4c9c7f4a7bb2c4bd",
+     "label": "V",
+     "as_quoted": "51.4 (3.2)"
+    },
+    {
+     "quantity": "B->D BCL (Nf=2+1, N+=N0=3, FLAG fit to FNAL/MILC 15C [1503.07237], HPQCD 15 [1505.03925]) coefficient a_0^0",
+     "value": 0.7821,
+     "error": 0.0081,
+     "unit": "",
+     "error_note": "chi2/dof=0.77, no rescaling stated; a_2^0 fixed by f_+(0)=f_0(0); a_3^+ from Eq. (523)",
+     "locator": {
+      "kind": "table",
+      "value": "Tab. 45, Sec. 8.4.1"
+     },
+     "quote": "\\begin{table}[t]\n\\begin{center}\n\\begin{tabular}{|c|c|ccccc|}\n\\multicolumn{7}{l}{$B\\to D \\; (\\Nf=2+1)$} \\\\[0.2em]\\hline\n$a_n^i$ & Central Values & \\multicolumn{5}{|c|}{Correlation Matrix}       \\\\[0.2em]\\hline\n$a_0^+$ &    0.896 (10)  & 1        & 0.423 & $-$0.231 & 0.958    & 0.596 \\\\[0.2em]\n$a_1^+$ & $-$7.94 (20)   & 0.423    & 1     & 0.325    & 0.498    & 0.919 \\\\[0.2em]\n$a_2^+$ &    51.4 (3.2)  & $-$0.231 & 0.325 & 1        & $-$0.146 & 0.317 \\\\[0.2em]\n$a_0^0$ &    0.7821 (81) & 0.958    & 0.498 & $-$0.146 & 1        & 0.593 \\\\[0.2em]\n$a_1^0$ & $-$3.28 (20)   & 0.596    & 0.919 & 0.317    & 0.593    & 1     \\\\[0.2em]\n\\hline\n\\end{tabular}\n\\end{center}\n\\caption{Coefficients and correlation matrix for the $N^+ =N^0=3$ $z$-expansion of the $B\\to D$ form factors $f_+$ and $f_0$. The chi-square per degree of freedom is $\\chi^2/{\\rm dof} = 4.6/6=0.77$. The lattice calculations that enter this fit are taken from \\SLfnalmilcBD~\\cite{Lattice:2015rga} and \\SLhpqcdBD~\\cite{Na:2015kha}. The form factors can be reconstructed using parameterization and inputs given in Appendix~\\ref{sec:app_B2D}. \\label{tab:FFD}}\n\\end{table}",
+     "file": "sources/arxiv/2411.04268/HQ/HQSubsections/BSL_B_to_heavy.tex",
+     "sha256": "d7bdeacf6c91d69308a82eb49b51fac35a892ac4cb83d9af4c9c7f4a7bb2c4bd",
+     "label": "V",
+     "as_quoted": "0.7821 (81)"
+    },
+    {
+     "quantity": "B->D BCL (Nf=2+1, N+=N0=3, FLAG fit to FNAL/MILC 15C [1503.07237], HPQCD 15 [1505.03925]) coefficient a_1^0",
+     "value": -3.28,
+     "error": 0.2,
+     "unit": "",
+     "error_note": "chi2/dof=0.77, no rescaling stated; a_2^0 fixed by f_+(0)=f_0(0); a_3^+ from Eq. (523)",
+     "locator": {
+      "kind": "table",
+      "value": "Tab. 45, Sec. 8.4.1"
+     },
+     "quote": "\\begin{table}[t]\n\\begin{center}\n\\begin{tabular}{|c|c|ccccc|}\n\\multicolumn{7}{l}{$B\\to D \\; (\\Nf=2+1)$} \\\\[0.2em]\\hline\n$a_n^i$ & Central Values & \\multicolumn{5}{|c|}{Correlation Matrix}       \\\\[0.2em]\\hline\n$a_0^+$ &    0.896 (10)  & 1        & 0.423 & $-$0.231 & 0.958    & 0.596 \\\\[0.2em]\n$a_1^+$ & $-$7.94 (20)   & 0.423    & 1     & 0.325    & 0.498    & 0.919 \\\\[0.2em]\n$a_2^+$ &    51.4 (3.2)  & $-$0.231 & 0.325 & 1        & $-$0.146 & 0.317 \\\\[0.2em]\n$a_0^0$ &    0.7821 (81) & 0.958    & 0.498 & $-$0.146 & 1        & 0.593 \\\\[0.2em]\n$a_1^0$ & $-$3.28 (20)   & 0.596    & 0.919 & 0.317    & 0.593    & 1     \\\\[0.2em]\n\\hline\n\\end{tabular}\n\\end{center}\n\\caption{Coefficients and correlation matrix for the $N^+ =N^0=3$ $z$-expansion of the $B\\to D$ form factors $f_+$ and $f_0$. The chi-square per degree of freedom is $\\chi^2/{\\rm dof} = 4.6/6=0.77$. The lattice calculations that enter this fit are taken from \\SLfnalmilcBD~\\cite{Lattice:2015rga} and \\SLhpqcdBD~\\cite{Na:2015kha}. The form factors can be reconstructed using parameterization and inputs given in Appendix~\\ref{sec:app_B2D}. \\label{tab:FFD}}\n\\end{table}",
+     "file": "sources/arxiv/2411.04268/HQ/HQSubsections/BSL_B_to_heavy.tex",
+     "sha256": "d7bdeacf6c91d69308a82eb49b51fac35a892ac4cb83d9af4c9c7f4a7bb2c4bd",
+     "label": "V",
+     "as_quoted": "$-$3.28 (20)"
+    },
+    {
+     "quantity": "B->D BCL (Nf=2+1, N+=N0=3, FLAG fit to FNAL/MILC 15C [1503.07237], HPQCD 15 [1505.03925]) correlation matrix",
+     "matrix": [
+      [
+       1.0,
+       0.423,
+       -0.231,
+       0.958,
+       0.596
+      ],
+      [
+       0.423,
+       1.0,
+       0.325,
+       0.498,
+       0.919
+      ],
+      [
+       -0.231,
+       0.325,
+       1.0,
+       -0.146,
+       0.317
+      ],
+      [
+       0.958,
+       0.498,
+       -0.146,
+       1.0,
+       0.593
+      ],
+      [
+       0.596,
+       0.919,
+       0.317,
+       0.593,
+       1.0
+      ]
+     ],
+     "names": [
+      "a_0^+",
+      "a_1^+",
+      "a_2^+",
+      "a_0^0",
+      "a_1^0"
+     ],
+     "error_note": "chi2/dof=0.77, no rescaling stated; a_2^0 fixed by f_+(0)=f_0(0); a_3^+ from Eq. (523)",
+     "locator": {
+      "kind": "table",
+      "value": "Tab. 45, Sec. 8.4.1"
+     },
+     "quote": "\\begin{table}[t]\n\\begin{center}\n\\begin{tabular}{|c|c|ccccc|}\n\\multicolumn{7}{l}{$B\\to D \\; (\\Nf=2+1)$} \\\\[0.2em]\\hline\n$a_n^i$ & Central Values & \\multicolumn{5}{|c|}{Correlation Matrix}       \\\\[0.2em]\\hline\n$a_0^+$ &    0.896 (10)  & 1        & 0.423 & $-$0.231 & 0.958    & 0.596 \\\\[0.2em]\n$a_1^+$ & $-$7.94 (20)   & 0.423    & 1     & 0.325    & 0.498    & 0.919 \\\\[0.2em]\n$a_2^+$ &    51.4 (3.2)  & $-$0.231 & 0.325 & 1        & $-$0.146 & 0.317 \\\\[0.2em]\n$a_0^0$ &    0.7821 (81) & 0.958    & 0.498 & $-$0.146 & 1        & 0.593 \\\\[0.2em]\n$a_1^0$ & $-$3.28 (20)   & 0.596    & 0.919 & 0.317    & 0.593    & 1     \\\\[0.2em]\n\\hline\n\\end{tabular}\n\\end{center}\n\\caption{Coefficients and correlation matrix for the $N^+ =N^0=3$ $z$-expansion of the $B\\to D$ form factors $f_+$ and $f_0$. The chi-square per degree of freedom is $\\chi^2/{\\rm dof} = 4.6/6=0.77$. The lattice calculations that enter this fit are taken from \\SLfnalmilcBD~\\cite{Lattice:2015rga} and \\SLhpqcdBD~\\cite{Na:2015kha}. The form factors can be reconstructed using parameterization and inputs given in Appendix~\\ref{sec:app_B2D}. \\label{tab:FFD}}\n\\end{table}",
+     "file": "sources/arxiv/2411.04268/HQ/HQSubsections/BSL_B_to_heavy.tex",
+     "sha256": "d7bdeacf6c91d69308a82eb49b51fac35a892ac4cb83d9af4c9c7f4a7bb2c4bd",
+     "label": "V"
+    },
+    {
+     "quantity": "Convention: Bs->Ds (Nf=2+1+1) = HPQCD 19 [1906.00701] Table VIII reproduced; constrained BCL, f_+(0)=f_0(0), through z^2 (f_0) and z^3 (f_+); poles M_Bc*=6.329 GeV, M_Bc0=6.704 GeV",
+     "kind": "convention",
+     "value": null,
+     "error": null,
+     "unit": "",
+     "as_quoted": "$M_{B_c^*}= 6.329~\\GeV$ and $M_{B_{c0}}= 6.704~\\GeV$",
+     "locator": {
+      "kind": "section",
+      "value": "Sec. 8.4.1"
+     },
+     "quote": "We thus proceed to quote the final result of HPQCD~19 as the FLAG estimate for the $\\Nf=2+1+1$\n$B_s \\to D_s$ form factors. The preferred fit is a constrained BCL form with the imposition\nof the kinematical constraint $f_+(0)=f_0(0)$, carried through $z^2$ for $f_0$ and $z^3$ for $f_+$.\nBoth form factors contain just one sub-threshold pole, to which the masses\n$M_{B_c^*}= 6.329~\\GeV$ and $M_{B_{c0}}= 6.704~\\GeV$, respectively, have been assigned.\nThe fit parameters and covariance matrix, quoted in Table~VIII of Ref.~\\cite{McLean:2019qcx},\nare reproduced in Tab.~\\ref{tab:BsDs}.",
+     "file": "sources/arxiv/2411.04268/HQ/HQSubsections/BSL_B_to_heavy.tex",
+     "sha256": "d7bdeacf6c91d69308a82eb49b51fac35a892ac4cb83d9af4c9c7f4a7bb2c4bd",
+     "label": "V"
+    },
+    {
+     "quantity": "Bs->Ds z-expansion (Nf=2+1+1, HPQCD 19 [1906.00701], quoted by FLAG) coefficient a_0^0",
+     "value": 0.666,
+     "error": 0.012,
+     "unit": "",
+     "error_note": "reproduction of Table VIII of HPQCD 19; parametrisation details in that paper (App. B.3.6)",
+     "locator": {
+      "kind": "table",
+      "value": "Tab. 46, Sec. 8.4.1"
+     },
+     "quote": "\\begin{table}[t]\n\\begin{center}\n\\begin{tabular}{|c|c|cccccc|}\n\\multicolumn{7}{l}{$B_s\\to D_s \\; (\\Nf=2+1+1)$} \\\\[0.2em]\\hline\n$a_n^i$ & Central Values & \\multicolumn{6}{|c|}{Correlation Matrix}                        \\\\[0.2em]\\hline\n$a_0^0$ &    0.666(12)   & 1       & 0.62004 & 0.03149    & 1       & 0.03973 & 0.00122    \\\\[0.2em]\n$a_1^0$ & $-$0.26(25)    & 0.62004 & 1       & 0.36842    & 0.62004 & 0.12945 & 0.00002    \\\\[0.2em]\n$a_2^0$ & $-$0.1(1.8)    & 0.03149 & 0.36842 & 1          & 0.03149 & 0.22854 & $-$0.00168 \\\\[0.2em]\n$a_0^+$ &    0.666(12)   & 1       & 0.62004 & 0.03149    & 1       & 0.03973 & 0.00122    \\\\[0.2em]\n$a_1^+$ & $-$3.24(45)    & 0.03973 & 0.12945 & 0.22854    & 0.03973 & 1       & 0.11086    \\\\[0.2em]\n$a_2^+$ & $-$0.1(2.0)    & 0.00122 & 0.00002 & $-$0.00168 & 0.00122 & 0.11086 & 1          \\\\[0.2em]\n\\hline\n\\end{tabular}\n\\end{center}\n\\caption{Coefficients and correlation matrix for the $z$-expansion of the $B_s\\to D_s$ form factors $f_+$ and $f_0$. These results are a reproduction of Table~VIII of Ref.~\\cite{McLean:2019qcx} (HPQCD~19). The form factors can be reconstructed using parameterization and inputs given in Appendix~\\ref{sec:app_Bs2Ds}. \\label{tab:BsDs}}\n\\end{table}",
+     "file": "sources/arxiv/2411.04268/HQ/HQSubsections/BSL_B_to_heavy.tex",
+     "sha256": "d7bdeacf6c91d69308a82eb49b51fac35a892ac4cb83d9af4c9c7f4a7bb2c4bd",
+     "label": "V",
+     "as_quoted": "0.666(12)"
+    },
+    {
+     "quantity": "Bs->Ds z-expansion (Nf=2+1+1, HPQCD 19 [1906.00701], quoted by FLAG) coefficient a_1^0",
+     "value": -0.26,
+     "error": 0.25,
+     "unit": "",
+     "error_note": "reproduction of Table VIII of HPQCD 19; parametrisation details in that paper (App. B.3.6)",
+     "locator": {
+      "kind": "table",
+      "value": "Tab. 46, Sec. 8.4.1"
+     },
+     "quote": "\\begin{table}[t]\n\\begin{center}\n\\begin{tabular}{|c|c|cccccc|}\n\\multicolumn{7}{l}{$B_s\\to D_s \\; (\\Nf=2+1+1)$} \\\\[0.2em]\\hline\n$a_n^i$ & Central Values & \\multicolumn{6}{|c|}{Correlation Matrix}                        \\\\[0.2em]\\hline\n$a_0^0$ &    0.666(12)   & 1       & 0.62004 & 0.03149    & 1       & 0.03973 & 0.00122    \\\\[0.2em]\n$a_1^0$ & $-$0.26(25)    & 0.62004 & 1       & 0.36842    & 0.62004 & 0.12945 & 0.00002    \\\\[0.2em]\n$a_2^0$ & $-$0.1(1.8)    & 0.03149 & 0.36842 & 1          & 0.03149 & 0.22854 & $-$0.00168 \\\\[0.2em]\n$a_0^+$ &    0.666(12)   & 1       & 0.62004 & 0.03149    & 1       & 0.03973 & 0.00122    \\\\[0.2em]\n$a_1^+$ & $-$3.24(45)    & 0.03973 & 0.12945 & 0.22854    & 0.03973 & 1       & 0.11086    \\\\[0.2em]\n$a_2^+$ & $-$0.1(2.0)    & 0.00122 & 0.00002 & $-$0.00168 & 0.00122 & 0.11086 & 1          \\\\[0.2em]\n\\hline\n\\end{tabular}\n\\end{center}\n\\caption{Coefficients and correlation matrix for the $z$-expansion of the $B_s\\to D_s$ form factors $f_+$ and $f_0$. These results are a reproduction of Table~VIII of Ref.~\\cite{McLean:2019qcx} (HPQCD~19). The form factors can be reconstructed using parameterization and inputs given in Appendix~\\ref{sec:app_Bs2Ds}. \\label{tab:BsDs}}\n\\end{table}",
+     "file": "sources/arxiv/2411.04268/HQ/HQSubsections/BSL_B_to_heavy.tex",
+     "sha256": "d7bdeacf6c91d69308a82eb49b51fac35a892ac4cb83d9af4c9c7f4a7bb2c4bd",
+     "label": "V",
+     "as_quoted": "$-$0.26(25)"
+    },
+    {
+     "quantity": "Bs->Ds z-expansion (Nf=2+1+1, HPQCD 19 [1906.00701], quoted by FLAG) coefficient a_2^0",
+     "value": -0.1,
+     "error": 1.8,
+     "unit": "",
+     "error_note": "reproduction of Table VIII of HPQCD 19; parametrisation details in that paper (App. B.3.6)",
+     "locator": {
+      "kind": "table",
+      "value": "Tab. 46, Sec. 8.4.1"
+     },
+     "quote": "\\begin{table}[t]\n\\begin{center}\n\\begin{tabular}{|c|c|cccccc|}\n\\multicolumn{7}{l}{$B_s\\to D_s \\; (\\Nf=2+1+1)$} \\\\[0.2em]\\hline\n$a_n^i$ & Central Values & \\multicolumn{6}{|c|}{Correlation Matrix}                        \\\\[0.2em]\\hline\n$a_0^0$ &    0.666(12)   & 1       & 0.62004 & 0.03149    & 1       & 0.03973 & 0.00122    \\\\[0.2em]\n$a_1^0$ & $-$0.26(25)    & 0.62004 & 1       & 0.36842    & 0.62004 & 0.12945 & 0.00002    \\\\[0.2em]\n$a_2^0$ & $-$0.1(1.8)    & 0.03149 & 0.36842 & 1          & 0.03149 & 0.22854 & $-$0.00168 \\\\[0.2em]\n$a_0^+$ &    0.666(12)   & 1       & 0.62004 & 0.03149    & 1       & 0.03973 & 0.00122    \\\\[0.2em]\n$a_1^+$ & $-$3.24(45)    & 0.03973 & 0.12945 & 0.22854    & 0.03973 & 1       & 0.11086    \\\\[0.2em]\n$a_2^+$ & $-$0.1(2.0)    & 0.00122 & 0.00002 & $-$0.00168 & 0.00122 & 0.11086 & 1          \\\\[0.2em]\n\\hline\n\\end{tabular}\n\\end{center}\n\\caption{Coefficients and correlation matrix for the $z$-expansion of the $B_s\\to D_s$ form factors $f_+$ and $f_0$. These results are a reproduction of Table~VIII of Ref.~\\cite{McLean:2019qcx} (HPQCD~19). The form factors can be reconstructed using parameterization and inputs given in Appendix~\\ref{sec:app_Bs2Ds}. \\label{tab:BsDs}}\n\\end{table}",
+     "file": "sources/arxiv/2411.04268/HQ/HQSubsections/BSL_B_to_heavy.tex",
+     "sha256": "d7bdeacf6c91d69308a82eb49b51fac35a892ac4cb83d9af4c9c7f4a7bb2c4bd",
+     "label": "V",
+     "as_quoted": "$-$0.1(1.8)"
+    },
+    {
+     "quantity": "Bs->Ds z-expansion (Nf=2+1+1, HPQCD 19 [1906.00701], quoted by FLAG) coefficient a_0^+",
+     "value": 0.666,
+     "error": 0.012,
+     "unit": "",
+     "error_note": "reproduction of Table VIII of HPQCD 19; parametrisation details in that paper (App. B.3.6)",
+     "locator": {
+      "kind": "table",
+      "value": "Tab. 46, Sec. 8.4.1"
+     },
+     "quote": "\\begin{table}[t]\n\\begin{center}\n\\begin{tabular}{|c|c|cccccc|}\n\\multicolumn{7}{l}{$B_s\\to D_s \\; (\\Nf=2+1+1)$} \\\\[0.2em]\\hline\n$a_n^i$ & Central Values & \\multicolumn{6}{|c|}{Correlation Matrix}                        \\\\[0.2em]\\hline\n$a_0^0$ &    0.666(12)   & 1       & 0.62004 & 0.03149    & 1       & 0.03973 & 0.00122    \\\\[0.2em]\n$a_1^0$ & $-$0.26(25)    & 0.62004 & 1       & 0.36842    & 0.62004 & 0.12945 & 0.00002    \\\\[0.2em]\n$a_2^0$ & $-$0.1(1.8)    & 0.03149 & 0.36842 & 1          & 0.03149 & 0.22854 & $-$0.00168 \\\\[0.2em]\n$a_0^+$ &    0.666(12)   & 1       & 0.62004 & 0.03149    & 1       & 0.03973 & 0.00122    \\\\[0.2em]\n$a_1^+$ & $-$3.24(45)    & 0.03973 & 0.12945 & 0.22854    & 0.03973 & 1       & 0.11086    \\\\[0.2em]\n$a_2^+$ & $-$0.1(2.0)    & 0.00122 & 0.00002 & $-$0.00168 & 0.00122 & 0.11086 & 1          \\\\[0.2em]\n\\hline\n\\end{tabular}\n\\end{center}\n\\caption{Coefficients and correlation matrix for the $z$-expansion of the $B_s\\to D_s$ form factors $f_+$ and $f_0$. These results are a reproduction of Table~VIII of Ref.~\\cite{McLean:2019qcx} (HPQCD~19). The form factors can be reconstructed using parameterization and inputs given in Appendix~\\ref{sec:app_Bs2Ds}. \\label{tab:BsDs}}\n\\end{table}",
+     "file": "sources/arxiv/2411.04268/HQ/HQSubsections/BSL_B_to_heavy.tex",
+     "sha256": "d7bdeacf6c91d69308a82eb49b51fac35a892ac4cb83d9af4c9c7f4a7bb2c4bd",
+     "label": "V",
+     "as_quoted": "0.666(12)"
+    },
+    {
+     "quantity": "Bs->Ds z-expansion (Nf=2+1+1, HPQCD 19 [1906.00701], quoted by FLAG) coefficient a_1^+",
+     "value": -3.24,
+     "error": 0.45,
+     "unit": "",
+     "error_note": "reproduction of Table VIII of HPQCD 19; parametrisation details in that paper (App. B.3.6)",
+     "locator": {
+      "kind": "table",
+      "value": "Tab. 46, Sec. 8.4.1"
+     },
+     "quote": "\\begin{table}[t]\n\\begin{center}\n\\begin{tabular}{|c|c|cccccc|}\n\\multicolumn{7}{l}{$B_s\\to D_s \\; (\\Nf=2+1+1)$} \\\\[0.2em]\\hline\n$a_n^i$ & Central Values & \\multicolumn{6}{|c|}{Correlation Matrix}                        \\\\[0.2em]\\hline\n$a_0^0$ &    0.666(12)   & 1       & 0.62004 & 0.03149    & 1       & 0.03973 & 0.00122    \\\\[0.2em]\n$a_1^0$ & $-$0.26(25)    & 0.62004 & 1       & 0.36842    & 0.62004 & 0.12945 & 0.00002    \\\\[0.2em]\n$a_2^0$ & $-$0.1(1.8)    & 0.03149 & 0.36842 & 1          & 0.03149 & 0.22854 & $-$0.00168 \\\\[0.2em]\n$a_0^+$ &    0.666(12)   & 1       & 0.62004 & 0.03149    & 1       & 0.03973 & 0.00122    \\\\[0.2em]\n$a_1^+$ & $-$3.24(45)    & 0.03973 & 0.12945 & 0.22854    & 0.03973 & 1       & 0.11086    \\\\[0.2em]\n$a_2^+$ & $-$0.1(2.0)    & 0.00122 & 0.00002 & $-$0.00168 & 0.00122 & 0.11086 & 1          \\\\[0.2em]\n\\hline\n\\end{tabular}\n\\end{center}\n\\caption{Coefficients and correlation matrix for the $z$-expansion of the $B_s\\to D_s$ form factors $f_+$ and $f_0$. These results are a reproduction of Table~VIII of Ref.~\\cite{McLean:2019qcx} (HPQCD~19). The form factors can be reconstructed using parameterization and inputs given in Appendix~\\ref{sec:app_Bs2Ds}. \\label{tab:BsDs}}\n\\end{table}",
+     "file": "sources/arxiv/2411.04268/HQ/HQSubsections/BSL_B_to_heavy.tex",
+     "sha256": "d7bdeacf6c91d69308a82eb49b51fac35a892ac4cb83d9af4c9c7f4a7bb2c4bd",
+     "label": "V",
+     "as_quoted": "$-$3.24(45)"
+    },
+    {
+     "quantity": "Bs->Ds z-expansion (Nf=2+1+1, HPQCD 19 [1906.00701], quoted by FLAG) coefficient a_2^+",
+     "value": -0.1,
+     "error": 2.0,
+     "unit": "",
+     "error_note": "reproduction of Table VIII of HPQCD 19; parametrisation details in that paper (App. B.3.6)",
+     "locator": {
+      "kind": "table",
+      "value": "Tab. 46, Sec. 8.4.1"
+     },
+     "quote": "\\begin{table}[t]\n\\begin{center}\n\\begin{tabular}{|c|c|cccccc|}\n\\multicolumn{7}{l}{$B_s\\to D_s \\; (\\Nf=2+1+1)$} \\\\[0.2em]\\hline\n$a_n^i$ & Central Values & \\multicolumn{6}{|c|}{Correlation Matrix}                        \\\\[0.2em]\\hline\n$a_0^0$ &    0.666(12)   & 1       & 0.62004 & 0.03149    & 1       & 0.03973 & 0.00122    \\\\[0.2em]\n$a_1^0$ & $-$0.26(25)    & 0.62004 & 1       & 0.36842    & 0.62004 & 0.12945 & 0.00002    \\\\[0.2em]\n$a_2^0$ & $-$0.1(1.8)    & 0.03149 & 0.36842 & 1          & 0.03149 & 0.22854 & $-$0.00168 \\\\[0.2em]\n$a_0^+$ &    0.666(12)   & 1       & 0.62004 & 0.03149    & 1       & 0.03973 & 0.00122    \\\\[0.2em]\n$a_1^+$ & $-$3.24(45)    & 0.03973 & 0.12945 & 0.22854    & 0.03973 & 1       & 0.11086    \\\\[0.2em]\n$a_2^+$ & $-$0.1(2.0)    & 0.00122 & 0.00002 & $-$0.00168 & 0.00122 & 0.11086 & 1          \\\\[0.2em]\n\\hline\n\\end{tabular}\n\\end{center}\n\\caption{Coefficients and correlation matrix for the $z$-expansion of the $B_s\\to D_s$ form factors $f_+$ and $f_0$. These results are a reproduction of Table~VIII of Ref.~\\cite{McLean:2019qcx} (HPQCD~19). The form factors can be reconstructed using parameterization and inputs given in Appendix~\\ref{sec:app_Bs2Ds}. \\label{tab:BsDs}}\n\\end{table}",
+     "file": "sources/arxiv/2411.04268/HQ/HQSubsections/BSL_B_to_heavy.tex",
+     "sha256": "d7bdeacf6c91d69308a82eb49b51fac35a892ac4cb83d9af4c9c7f4a7bb2c4bd",
+     "label": "V",
+     "as_quoted": "$-$0.1(2.0)"
+    },
+    {
+     "quantity": "Bs->Ds z-expansion (Nf=2+1+1, HPQCD 19 [1906.00701], quoted by FLAG) correlation matrix",
+     "matrix": [
+      [
+       1.0,
+       0.62004,
+       0.03149,
+       1.0,
+       0.03973,
+       0.00122
+      ],
+      [
+       0.62004,
+       1.0,
+       0.36842,
+       0.62004,
+       0.12945,
+       2e-05
+      ],
+      [
+       0.03149,
+       0.36842,
+       1.0,
+       0.03149,
+       0.22854,
+       -0.00168
+      ],
+      [
+       1.0,
+       0.62004,
+       0.03149,
+       1.0,
+       0.03973,
+       0.00122
+      ],
+      [
+       0.03973,
+       0.12945,
+       0.22854,
+       0.03973,
+       1.0,
+       0.11086
+      ],
+      [
+       0.00122,
+       2e-05,
+       -0.00168,
+       0.00122,
+       0.11086,
+       1.0
+      ]
+     ],
+     "names": [
+      "a_0^0",
+      "a_1^0",
+      "a_2^0",
+      "a_0^+",
+      "a_1^+",
+      "a_2^+"
+     ],
+     "error_note": "reproduction of Table VIII of HPQCD 19; parametrisation details in that paper (App. B.3.6)",
+     "locator": {
+      "kind": "table",
+      "value": "Tab. 46, Sec. 8.4.1"
+     },
+     "quote": "\\begin{table}[t]\n\\begin{center}\n\\begin{tabular}{|c|c|cccccc|}\n\\multicolumn{7}{l}{$B_s\\to D_s \\; (\\Nf=2+1+1)$} \\\\[0.2em]\\hline\n$a_n^i$ & Central Values & \\multicolumn{6}{|c|}{Correlation Matrix}                        \\\\[0.2em]\\hline\n$a_0^0$ &    0.666(12)   & 1       & 0.62004 & 0.03149    & 1       & 0.03973 & 0.00122    \\\\[0.2em]\n$a_1^0$ & $-$0.26(25)    & 0.62004 & 1       & 0.36842    & 0.62004 & 0.12945 & 0.00002    \\\\[0.2em]\n$a_2^0$ & $-$0.1(1.8)    & 0.03149 & 0.36842 & 1          & 0.03149 & 0.22854 & $-$0.00168 \\\\[0.2em]\n$a_0^+$ &    0.666(12)   & 1       & 0.62004 & 0.03149    & 1       & 0.03973 & 0.00122    \\\\[0.2em]\n$a_1^+$ & $-$3.24(45)    & 0.03973 & 0.12945 & 0.22854    & 0.03973 & 1       & 0.11086    \\\\[0.2em]\n$a_2^+$ & $-$0.1(2.0)    & 0.00122 & 0.00002 & $-$0.00168 & 0.00122 & 0.11086 & 1          \\\\[0.2em]\n\\hline\n\\end{tabular}\n\\end{center}\n\\caption{Coefficients and correlation matrix for the $z$-expansion of the $B_s\\to D_s$ form factors $f_+$ and $f_0$. These results are a reproduction of Table~VIII of Ref.~\\cite{McLean:2019qcx} (HPQCD~19). The form factors can be reconstructed using parameterization and inputs given in Appendix~\\ref{sec:app_Bs2Ds}. \\label{tab:BsDs}}\n\\end{table}",
+     "file": "sources/arxiv/2411.04268/HQ/HQSubsections/BSL_B_to_heavy.tex",
+     "sha256": "d7bdeacf6c91d69308a82eb49b51fac35a892ac4cb83d9af4c9c7f4a7bb2c4bd",
+     "label": "V"
+    },
+    {
+     "quantity": "B->D* F(1)=h_A1(1) (Nf=2+1+1, FLAG average = HPQCD 23 [2304.03137])",
+     "value": 0.903,
+     "error": 0.014,
+     "unit": "",
+     "as_quoted": "{\\cal F}^{B \\rightarrow D^\\ast}(1) =  0.903(14)",
+     "locator": {
+      "kind": "equation",
+      "value": "Eq. (218), Sec. 8.4.2"
+     },
+     "quote": "{\n\\begin{equation}\n\\Nf=2+1+1 \\text{: } {\\cal F}^{B \\rightarrow D^\\ast}(1) =  0.903(14) \\quad\\quad [\\text{FLAG average, HPQCD~23~\\cite{Harrison:2023dzh}}]\\,,\n\\label{eq:BDstarHPQCD}",
+     "file": "sources/arxiv/2411.04268/HQ/HQSubsections/BSL_B_to_heavy.tex",
+     "sha256": "d7bdeacf6c91d69308a82eb49b51fac35a892ac4cb83d9af4c9c7f4a7bb2c4bd",
+     "label": "V"
+    },
+    {
+     "quantity": "B->D* F(1)=h_A1(1) (Nf=2+1, FLAG average from BGL fit to FNAL/MILC 21 [2105.14019], JLQCD 23 [2306.05657])",
+     "value": 0.894,
+     "error": 0.01,
+     "unit": "",
+     "as_quoted": "{\\mathcal F}^{B\\to D^*}(1) = 0.894 (10)",
+     "locator": {
+      "kind": "equation",
+      "value": "Eq. (219), Sec. 8.4.2"
+     },
+     "quote": "For completeness, we present the result for ${\\cal F}^{B\\to D^*}(1)$ as extracted from the fits in Tab.~\\ref{tab:BDstar_latt}:\n%\n{\n\\begin{alignat}{2}\n\\Nf=2+1 \\text{: }&  {\\mathcal F}^{B\\to D^*}(1) = 0.894 (10) \\quad\\quad [\\text{FLAG average, Refs.~\\cite{FermilabLattice:2021cdg, Aoki:2023qpa}}]. \\label{eq:BDstarNf2+1FLAG}",
+     "file": "sources/arxiv/2411.04268/HQ/HQSubsections/BSL_B_to_heavy.tex",
+     "sha256": "d7bdeacf6c91d69308a82eb49b51fac35a892ac4cb83d9af4c9c7f4a7bb2c4bd",
+     "label": "V"
+    },
+    {
+     "quantity": "Convention: F(1) = h_A1(1) = f(1)/(2 sqrt(m_B m_D*))",
+     "kind": "convention",
+     "value": null,
+     "error": null,
+     "unit": "",
+     "as_quoted": "\\mathcal{F}(1)=h_{A_1}(1) = \\frac{f(1)}{2 \\sqrt{m_B m_{D^*}}}",
+     "locator": {
+      "kind": "equation",
+      "value": "Eq. (212), Sec. 8.4.2"
+     },
+     "quote": "%\n\\begin{align}\n\\mathcal{F}(1)=h_{A_1}(1) = \\frac{f(1)}{2 \\sqrt{m_B m_{D^*}}} \\; .\n\\label{defF}",
+     "file": "sources/arxiv/2411.04268/HQ/HQSubsections/BSL_B_to_heavy.tex",
+     "sha256": "d7bdeacf6c91d69308a82eb49b51fac35a892ac4cb83d9af4c9c7f4a7bb2c4bd",
+     "label": "V"
+    },
+    {
+     "quantity": "Convention: B->D* BGL fit (Nf=2+1): FNAL/MILC 21 outer functions/poles/z (Sec. 5.1 of 2105.14019); a_0^F1 and a_0^F2 eliminated by zero/max-recoil constraints; no priors, no unitarity; (N_g,N_f,N_F1,N_F2)=(2,3,3,2); chi2/dof=15.0/16",
+     "kind": "convention",
+     "value": null,
+     "error": null,
+     "unit": "",
+     "as_quoted": "by eliminating the coefficients $a^{F_1}_0$ and $a^{F_2}_0$.",
+     "locator": {
+      "kind": "section",
+      "value": "Sec. 8.4.2 and App. B.3.7"
+     },
+     "quote": "We use synthetic data points provided by FNAL/MILC~21~\\cite{FermilabLattice:2021cdg} and JLQCD~23~\\cite{Aoki:2023qpa}\nto fit the form factors $g$, $f$, $F_1$, and $F_2$ using a BGL parameterization.\nWe adopt the same outer functions, poles, and $z$ definition as in Sec.~5.1 of Ref.~\\cite{FermilabLattice:2021cdg}.\nIn particular, we impose the kinematic constraints at zero and maximal recoil (see Eqs.(72, 73) of Ref.~\\cite{FermilabLattice:2021cdg}) by eliminating the coefficients $a^{F_1}_0$ and $a^{F_2}_0$.\nWe also do not adopt priors for any of the coefficients and do not impose unitarity constraints.\nWe found that a fit with $(N_g,\\Nf,N_{F_1},N_{F_2}) = (2,3,3,2)$ provides an adequate description of the lattice data.\\footnote{Adequate in the sense that the coefficients do not change much when adding more terms in the $z$ expansion,\nbut any extra coefficient becomes unphysically large with equally large errors.\nHence, our choice is the maximum number of coefficients that can be reasonably determined with the given data without including extra information, like unitarity constraints.}\nThe results of the fits are presented in Tab.~\\ref{tab:BDstar_latt} and in Fig.~\\ref{fig:BDstar_latt}.\nThe two $\\Nf = 2+1$ calculations of FNAL/MILC~21~\\cite{FermilabLattice:2021cdg} and JLQCD~23~\\cite{Aoki:2023qpa} are quite compatible and the combined fit yields $\\chi^2_{\\rm min}/{\\rm dof} = 15.0/16$.\n{",
+     "file": "sources/arxiv/2411.04268/HQ/HQSubsections/BSL_B_to_heavy.tex",
+     "sha256": "d7bdeacf6c91d69308a82eb49b51fac35a892ac4cb83d9af4c9c7f4a7bb2c4bd",
+     "label": "V"
+    },
+    {
+     "quantity": "B->D* BGL (Nf=2+1, (N_g,N_f,N_F1,N_F2)=(2,3,3,2), FLAG fit to FNAL/MILC 21 [2105.14019], JLQCD 23 [2306.05657]) coefficient a^g_0",
+     "value": 0.03132,
+     "error": 0.00093,
+     "unit": "",
+     "error_note": "parametrisation of FNAL/MILC 21 (App. B.3.7); lower priority",
+     "locator": {
+      "kind": "table",
+      "value": "Tab. 47, Sec. 8.4.2"
+     },
+     "quote": "\\begin{table}[ht]\n \\begin{center}\n%\\small\n\\tiny\n  \\begin{tabular}{|c|c|cccccccc|}\n  \\multicolumn{10}{l}{$B\\to D^* \\; (\\Nf=2+1)$} \\\\[0.2em]\\hline\n  coeff & Central Values & \\multicolumn{8}{|c|}{Correlation Matrix} \\\\[0.2em]\\hline\n  $a^g_0$ & 0.03132(93) & 1 & 0.1331 & 0.1786 & 0.03800 & 0.006578 & 0.06997 & 0.1061 & 0.03250 \\\\[0.2em]\n$a^g_1$ & -0.057(26) & 0.1331 & 1 & 0.001304 & 0.2425 & 0.1505 & 0.1342 & 0.1966 & 0.2331 \\\\[0.2em]\n$a^f_0$ & 0.01208(14) & 0.1786 & 0.001304 & 1 & -0.02370 & 0.09098 & 0.04710 & 0.1573 & 0.1161 \\\\[0.2em]\n$a^f_1$ & 0.0135(72) & 0.03800 & 0.2425 & -0.02370 & 1 & -0.3968 & 0.6172 & -0.01165 & 0.5136 \\\\[0.2em]\n$a^f_2$ & -0.08(27) & 0.006578 & 0.1505 & 0.09098 & -0.3968 & 1 & -0.2518 & 0.1880 & -0.05661 \\\\[0.2em]\n$a^{F_1}_1$ & -0.0032(18) & 0.06997 & 0.1342 & 0.04710 & 0.6172 & -0.2518 & 1 & -0.1105 & 0.6653 \\\\[0.2em]\n$a^{F_1}_2$ & -0.014(25) & 0.1061 & 0.1966 & 0.1573 & -0.01165 & 0.1880 & -0.1105 & 1 & 0.5974 \\\\[0.2em]\n$a^{F_2}_1$ & -0.188(44) & 0.03250 & 0.2331 & 0.1161 & 0.5136 & -0.05661 & 0.6653 & 0.5974 & 1 \\\\[0.2em]\n  \\hline\n  \\end{tabular}\n\\end{center}\n  \\caption{Coefficients and correlation matrix for the $(N_g,\\Nf,N_{F_1},N_{F_2}) = (2,3,3,2)$ BGL fit to the $B\\to D^*$ form factors $g$, $f$, $F_1$ and $F_2$ for $\\Nf=2+1$. The form factors can be reconstructed using parameterization and inputs given in Appendix~\\ref{sec:app_B2D*}. \\label{tab:BDstar_latt}}\n\\end{table}",
+     "file": "sources/arxiv/2411.04268/HQ/HQSubsections/BSL_B_to_heavy.tex",
+     "sha256": "d7bdeacf6c91d69308a82eb49b51fac35a892ac4cb83d9af4c9c7f4a7bb2c4bd",
+     "label": "V",
+     "as_quoted": "0.03132(93)"
+    },
+    {
+     "quantity": "B->D* BGL (Nf=2+1, (N_g,N_f,N_F1,N_F2)=(2,3,3,2), FLAG fit to FNAL/MILC 21 [2105.14019], JLQCD 23 [2306.05657]) coefficient a^g_1",
+     "value": -0.057,
+     "error": 0.026,
+     "unit": "",
+     "error_note": "parametrisation of FNAL/MILC 21 (App. B.3.7); lower priority",
+     "locator": {
+      "kind": "table",
+      "value": "Tab. 47, Sec. 8.4.2"
+     },
+     "quote": "\\begin{table}[ht]\n \\begin{center}\n%\\small\n\\tiny\n  \\begin{tabular}{|c|c|cccccccc|}\n  \\multicolumn{10}{l}{$B\\to D^* \\; (\\Nf=2+1)$} \\\\[0.2em]\\hline\n  coeff & Central Values & \\multicolumn{8}{|c|}{Correlation Matrix} \\\\[0.2em]\\hline\n  $a^g_0$ & 0.03132(93) & 1 & 0.1331 & 0.1786 & 0.03800 & 0.006578 & 0.06997 & 0.1061 & 0.03250 \\\\[0.2em]\n$a^g_1$ & -0.057(26) & 0.1331 & 1 & 0.001304 & 0.2425 & 0.1505 & 0.1342 & 0.1966 & 0.2331 \\\\[0.2em]\n$a^f_0$ & 0.01208(14) & 0.1786 & 0.001304 & 1 & -0.02370 & 0.09098 & 0.04710 & 0.1573 & 0.1161 \\\\[0.2em]\n$a^f_1$ & 0.0135(72) & 0.03800 & 0.2425 & -0.02370 & 1 & -0.3968 & 0.6172 & -0.01165 & 0.5136 \\\\[0.2em]\n$a^f_2$ & -0.08(27) & 0.006578 & 0.1505 & 0.09098 & -0.3968 & 1 & -0.2518 & 0.1880 & -0.05661 \\\\[0.2em]\n$a^{F_1}_1$ & -0.0032(18) & 0.06997 & 0.1342 & 0.04710 & 0.6172 & -0.2518 & 1 & -0.1105 & 0.6653 \\\\[0.2em]\n$a^{F_1}_2$ & -0.014(25) & 0.1061 & 0.1966 & 0.1573 & -0.01165 & 0.1880 & -0.1105 & 1 & 0.5974 \\\\[0.2em]\n$a^{F_2}_1$ & -0.188(44) & 0.03250 & 0.2331 & 0.1161 & 0.5136 & -0.05661 & 0.6653 & 0.5974 & 1 \\\\[0.2em]\n  \\hline\n  \\end{tabular}\n\\end{center}\n  \\caption{Coefficients and correlation matrix for the $(N_g,\\Nf,N_{F_1},N_{F_2}) = (2,3,3,2)$ BGL fit to the $B\\to D^*$ form factors $g$, $f$, $F_1$ and $F_2$ for $\\Nf=2+1$. The form factors can be reconstructed using parameterization and inputs given in Appendix~\\ref{sec:app_B2D*}. \\label{tab:BDstar_latt}}\n\\end{table}",
+     "file": "sources/arxiv/2411.04268/HQ/HQSubsections/BSL_B_to_heavy.tex",
+     "sha256": "d7bdeacf6c91d69308a82eb49b51fac35a892ac4cb83d9af4c9c7f4a7bb2c4bd",
+     "label": "V",
+     "as_quoted": "-0.057(26)"
+    },
+    {
+     "quantity": "B->D* BGL (Nf=2+1, (N_g,N_f,N_F1,N_F2)=(2,3,3,2), FLAG fit to FNAL/MILC 21 [2105.14019], JLQCD 23 [2306.05657]) coefficient a^f_0",
+     "value": 0.01208,
+     "error": 0.00014,
+     "unit": "",
+     "error_note": "parametrisation of FNAL/MILC 21 (App. B.3.7); lower priority",
+     "locator": {
+      "kind": "table",
+      "value": "Tab. 47, Sec. 8.4.2"
+     },
+     "quote": "\\begin{table}[ht]\n \\begin{center}\n%\\small\n\\tiny\n  \\begin{tabular}{|c|c|cccccccc|}\n  \\multicolumn{10}{l}{$B\\to D^* \\; (\\Nf=2+1)$} \\\\[0.2em]\\hline\n  coeff & Central Values & \\multicolumn{8}{|c|}{Correlation Matrix} \\\\[0.2em]\\hline\n  $a^g_0$ & 0.03132(93) & 1 & 0.1331 & 0.1786 & 0.03800 & 0.006578 & 0.06997 & 0.1061 & 0.03250 \\\\[0.2em]\n$a^g_1$ & -0.057(26) & 0.1331 & 1 & 0.001304 & 0.2425 & 0.1505 & 0.1342 & 0.1966 & 0.2331 \\\\[0.2em]\n$a^f_0$ & 0.01208(14) & 0.1786 & 0.001304 & 1 & -0.02370 & 0.09098 & 0.04710 & 0.1573 & 0.1161 \\\\[0.2em]\n$a^f_1$ & 0.0135(72) & 0.03800 & 0.2425 & -0.02370 & 1 & -0.3968 & 0.6172 & -0.01165 & 0.5136 \\\\[0.2em]\n$a^f_2$ & -0.08(27) & 0.006578 & 0.1505 & 0.09098 & -0.3968 & 1 & -0.2518 & 0.1880 & -0.05661 \\\\[0.2em]\n$a^{F_1}_1$ & -0.0032(18) & 0.06997 & 0.1342 & 0.04710 & 0.6172 & -0.2518 & 1 & -0.1105 & 0.6653 \\\\[0.2em]\n$a^{F_1}_2$ & -0.014(25) & 0.1061 & 0.1966 & 0.1573 & -0.01165 & 0.1880 & -0.1105 & 1 & 0.5974 \\\\[0.2em]\n$a^{F_2}_1$ & -0.188(44) & 0.03250 & 0.2331 & 0.1161 & 0.5136 & -0.05661 & 0.6653 & 0.5974 & 1 \\\\[0.2em]\n  \\hline\n  \\end{tabular}\n\\end{center}\n  \\caption{Coefficients and correlation matrix for the $(N_g,\\Nf,N_{F_1},N_{F_2}) = (2,3,3,2)$ BGL fit to the $B\\to D^*$ form factors $g$, $f$, $F_1$ and $F_2$ for $\\Nf=2+1$. The form factors can be reconstructed using parameterization and inputs given in Appendix~\\ref{sec:app_B2D*}. \\label{tab:BDstar_latt}}\n\\end{table}",
+     "file": "sources/arxiv/2411.04268/HQ/HQSubsections/BSL_B_to_heavy.tex",
+     "sha256": "d7bdeacf6c91d69308a82eb49b51fac35a892ac4cb83d9af4c9c7f4a7bb2c4bd",
+     "label": "V",
+     "as_quoted": "0.01208(14)"
+    },
+    {
+     "quantity": "B->D* BGL (Nf=2+1, (N_g,N_f,N_F1,N_F2)=(2,3,3,2), FLAG fit to FNAL/MILC 21 [2105.14019], JLQCD 23 [2306.05657]) coefficient a^f_1",
+     "value": 0.0135,
+     "error": 0.0072,
+     "unit": "",
+     "error_note": "parametrisation of FNAL/MILC 21 (App. B.3.7); lower priority",
+     "locator": {
+      "kind": "table",
+      "value": "Tab. 47, Sec. 8.4.2"
+     },
+     "quote": "\\begin{table}[ht]\n \\begin{center}\n%\\small\n\\tiny\n  \\begin{tabular}{|c|c|cccccccc|}\n  \\multicolumn{10}{l}{$B\\to D^* \\; (\\Nf=2+1)$} \\\\[0.2em]\\hline\n  coeff & Central Values & \\multicolumn{8}{|c|}{Correlation Matrix} \\\\[0.2em]\\hline\n  $a^g_0$ & 0.03132(93) & 1 & 0.1331 & 0.1786 & 0.03800 & 0.006578 & 0.06997 & 0.1061 & 0.03250 \\\\[0.2em]\n$a^g_1$ & -0.057(26) & 0.1331 & 1 & 0.001304 & 0.2425 & 0.1505 & 0.1342 & 0.1966 & 0.2331 \\\\[0.2em]\n$a^f_0$ & 0.01208(14) & 0.1786 & 0.001304 & 1 & -0.02370 & 0.09098 & 0.04710 & 0.1573 & 0.1161 \\\\[0.2em]\n$a^f_1$ & 0.0135(72) & 0.03800 & 0.2425 & -0.02370 & 1 & -0.3968 & 0.6172 & -0.01165 & 0.5136 \\\\[0.2em]\n$a^f_2$ & -0.08(27) & 0.006578 & 0.1505 & 0.09098 & -0.3968 & 1 & -0.2518 & 0.1880 & -0.05661 \\\\[0.2em]\n$a^{F_1}_1$ & -0.0032(18) & 0.06997 & 0.1342 & 0.04710 & 0.6172 & -0.2518 & 1 & -0.1105 & 0.6653 \\\\[0.2em]\n$a^{F_1}_2$ & -0.014(25) & 0.1061 & 0.1966 & 0.1573 & -0.01165 & 0.1880 & -0.1105 & 1 & 0.5974 \\\\[0.2em]\n$a^{F_2}_1$ & -0.188(44) & 0.03250 & 0.2331 & 0.1161 & 0.5136 & -0.05661 & 0.6653 & 0.5974 & 1 \\\\[0.2em]\n  \\hline\n  \\end{tabular}\n\\end{center}\n  \\caption{Coefficients and correlation matrix for the $(N_g,\\Nf,N_{F_1},N_{F_2}) = (2,3,3,2)$ BGL fit to the $B\\to D^*$ form factors $g$, $f$, $F_1$ and $F_2$ for $\\Nf=2+1$. The form factors can be reconstructed using parameterization and inputs given in Appendix~\\ref{sec:app_B2D*}. \\label{tab:BDstar_latt}}\n\\end{table}",
+     "file": "sources/arxiv/2411.04268/HQ/HQSubsections/BSL_B_to_heavy.tex",
+     "sha256": "d7bdeacf6c91d69308a82eb49b51fac35a892ac4cb83d9af4c9c7f4a7bb2c4bd",
+     "label": "V",
+     "as_quoted": "0.0135(72)"
+    },
+    {
+     "quantity": "B->D* BGL (Nf=2+1, (N_g,N_f,N_F1,N_F2)=(2,3,3,2), FLAG fit to FNAL/MILC 21 [2105.14019], JLQCD 23 [2306.05657]) coefficient a^f_2",
+     "value": -0.08,
+     "error": 0.27,
+     "unit": "",
+     "error_note": "parametrisation of FNAL/MILC 21 (App. B.3.7); lower priority",
+     "locator": {
+      "kind": "table",
+      "value": "Tab. 47, Sec. 8.4.2"
+     },
+     "quote": "\\begin{table}[ht]\n \\begin{center}\n%\\small\n\\tiny\n  \\begin{tabular}{|c|c|cccccccc|}\n  \\multicolumn{10}{l}{$B\\to D^* \\; (\\Nf=2+1)$} \\\\[0.2em]\\hline\n  coeff & Central Values & \\multicolumn{8}{|c|}{Correlation Matrix} \\\\[0.2em]\\hline\n  $a^g_0$ & 0.03132(93) & 1 & 0.1331 & 0.1786 & 0.03800 & 0.006578 & 0.06997 & 0.1061 & 0.03250 \\\\[0.2em]\n$a^g_1$ & -0.057(26) & 0.1331 & 1 & 0.001304 & 0.2425 & 0.1505 & 0.1342 & 0.1966 & 0.2331 \\\\[0.2em]\n$a^f_0$ & 0.01208(14) & 0.1786 & 0.001304 & 1 & -0.02370 & 0.09098 & 0.04710 & 0.1573 & 0.1161 \\\\[0.2em]\n$a^f_1$ & 0.0135(72) & 0.03800 & 0.2425 & -0.02370 & 1 & -0.3968 & 0.6172 & -0.01165 & 0.5136 \\\\[0.2em]\n$a^f_2$ & -0.08(27) & 0.006578 & 0.1505 & 0.09098 & -0.3968 & 1 & -0.2518 & 0.1880 & -0.05661 \\\\[0.2em]\n$a^{F_1}_1$ & -0.0032(18) & 0.06997 & 0.1342 & 0.04710 & 0.6172 & -0.2518 & 1 & -0.1105 & 0.6653 \\\\[0.2em]\n$a^{F_1}_2$ & -0.014(25) & 0.1061 & 0.1966 & 0.1573 & -0.01165 & 0.1880 & -0.1105 & 1 & 0.5974 \\\\[0.2em]\n$a^{F_2}_1$ & -0.188(44) & 0.03250 & 0.2331 & 0.1161 & 0.5136 & -0.05661 & 0.6653 & 0.5974 & 1 \\\\[0.2em]\n  \\hline\n  \\end{tabular}\n\\end{center}\n  \\caption{Coefficients and correlation matrix for the $(N_g,\\Nf,N_{F_1},N_{F_2}) = (2,3,3,2)$ BGL fit to the $B\\to D^*$ form factors $g$, $f$, $F_1$ and $F_2$ for $\\Nf=2+1$. The form factors can be reconstructed using parameterization and inputs given in Appendix~\\ref{sec:app_B2D*}. \\label{tab:BDstar_latt}}\n\\end{table}",
+     "file": "sources/arxiv/2411.04268/HQ/HQSubsections/BSL_B_to_heavy.tex",
+     "sha256": "d7bdeacf6c91d69308a82eb49b51fac35a892ac4cb83d9af4c9c7f4a7bb2c4bd",
+     "label": "V",
+     "as_quoted": "-0.08(27)"
+    },
+    {
+     "quantity": "B->D* BGL (Nf=2+1, (N_g,N_f,N_F1,N_F2)=(2,3,3,2), FLAG fit to FNAL/MILC 21 [2105.14019], JLQCD 23 [2306.05657]) coefficient a^{F_1}_1",
+     "value": -0.0032,
+     "error": 0.0018,
+     "unit": "",
+     "error_note": "parametrisation of FNAL/MILC 21 (App. B.3.7); lower priority",
+     "locator": {
+      "kind": "table",
+      "value": "Tab. 47, Sec. 8.4.2"
+     },
+     "quote": "\\begin{table}[ht]\n \\begin{center}\n%\\small\n\\tiny\n  \\begin{tabular}{|c|c|cccccccc|}\n  \\multicolumn{10}{l}{$B\\to D^* \\; (\\Nf=2+1)$} \\\\[0.2em]\\hline\n  coeff & Central Values & \\multicolumn{8}{|c|}{Correlation Matrix} \\\\[0.2em]\\hline\n  $a^g_0$ & 0.03132(93) & 1 & 0.1331 & 0.1786 & 0.03800 & 0.006578 & 0.06997 & 0.1061 & 0.03250 \\\\[0.2em]\n$a^g_1$ & -0.057(26) & 0.1331 & 1 & 0.001304 & 0.2425 & 0.1505 & 0.1342 & 0.1966 & 0.2331 \\\\[0.2em]\n$a^f_0$ & 0.01208(14) & 0.1786 & 0.001304 & 1 & -0.02370 & 0.09098 & 0.04710 & 0.1573 & 0.1161 \\\\[0.2em]\n$a^f_1$ & 0.0135(72) & 0.03800 & 0.2425 & -0.02370 & 1 & -0.3968 & 0.6172 & -0.01165 & 0.5136 \\\\[0.2em]\n$a^f_2$ & -0.08(27) & 0.006578 & 0.1505 & 0.09098 & -0.3968 & 1 & -0.2518 & 0.1880 & -0.05661 \\\\[0.2em]\n$a^{F_1}_1$ & -0.0032(18) & 0.06997 & 0.1342 & 0.04710 & 0.6172 & -0.2518 & 1 & -0.1105 & 0.6653 \\\\[0.2em]\n$a^{F_1}_2$ & -0.014(25) & 0.1061 & 0.1966 & 0.1573 & -0.01165 & 0.1880 & -0.1105 & 1 & 0.5974 \\\\[0.2em]\n$a^{F_2}_1$ & -0.188(44) & 0.03250 & 0.2331 & 0.1161 & 0.5136 & -0.05661 & 0.6653 & 0.5974 & 1 \\\\[0.2em]\n  \\hline\n  \\end{tabular}\n\\end{center}\n  \\caption{Coefficients and correlation matrix for the $(N_g,\\Nf,N_{F_1},N_{F_2}) = (2,3,3,2)$ BGL fit to the $B\\to D^*$ form factors $g$, $f$, $F_1$ and $F_2$ for $\\Nf=2+1$. The form factors can be reconstructed using parameterization and inputs given in Appendix~\\ref{sec:app_B2D*}. \\label{tab:BDstar_latt}}\n\\end{table}",
+     "file": "sources/arxiv/2411.04268/HQ/HQSubsections/BSL_B_to_heavy.tex",
+     "sha256": "d7bdeacf6c91d69308a82eb49b51fac35a892ac4cb83d9af4c9c7f4a7bb2c4bd",
+     "label": "V",
+     "as_quoted": "-0.0032(18)"
+    },
+    {
+     "quantity": "B->D* BGL (Nf=2+1, (N_g,N_f,N_F1,N_F2)=(2,3,3,2), FLAG fit to FNAL/MILC 21 [2105.14019], JLQCD 23 [2306.05657]) coefficient a^{F_1}_2",
+     "value": -0.014,
+     "error": 0.025,
+     "unit": "",
+     "error_note": "parametrisation of FNAL/MILC 21 (App. B.3.7); lower priority",
+     "locator": {
+      "kind": "table",
+      "value": "Tab. 47, Sec. 8.4.2"
+     },
+     "quote": "\\begin{table}[ht]\n \\begin{center}\n%\\small\n\\tiny\n  \\begin{tabular}{|c|c|cccccccc|}\n  \\multicolumn{10}{l}{$B\\to D^* \\; (\\Nf=2+1)$} \\\\[0.2em]\\hline\n  coeff & Central Values & \\multicolumn{8}{|c|}{Correlation Matrix} \\\\[0.2em]\\hline\n  $a^g_0$ & 0.03132(93) & 1 & 0.1331 & 0.1786 & 0.03800 & 0.006578 & 0.06997 & 0.1061 & 0.03250 \\\\[0.2em]\n$a^g_1$ & -0.057(26) & 0.1331 & 1 & 0.001304 & 0.2425 & 0.1505 & 0.1342 & 0.1966 & 0.2331 \\\\[0.2em]\n$a^f_0$ & 0.01208(14) & 0.1786 & 0.001304 & 1 & -0.02370 & 0.09098 & 0.04710 & 0.1573 & 0.1161 \\\\[0.2em]\n$a^f_1$ & 0.0135(72) & 0.03800 & 0.2425 & -0.02370 & 1 & -0.3968 & 0.6172 & -0.01165 & 0.5136 \\\\[0.2em]\n$a^f_2$ & -0.08(27) & 0.006578 & 0.1505 & 0.09098 & -0.3968 & 1 & -0.2518 & 0.1880 & -0.05661 \\\\[0.2em]\n$a^{F_1}_1$ & -0.0032(18) & 0.06997 & 0.1342 & 0.04710 & 0.6172 & -0.2518 & 1 & -0.1105 & 0.6653 \\\\[0.2em]\n$a^{F_1}_2$ & -0.014(25) & 0.1061 & 0.1966 & 0.1573 & -0.01165 & 0.1880 & -0.1105 & 1 & 0.5974 \\\\[0.2em]\n$a^{F_2}_1$ & -0.188(44) & 0.03250 & 0.2331 & 0.1161 & 0.5136 & -0.05661 & 0.6653 & 0.5974 & 1 \\\\[0.2em]\n  \\hline\n  \\end{tabular}\n\\end{center}\n  \\caption{Coefficients and correlation matrix for the $(N_g,\\Nf,N_{F_1},N_{F_2}) = (2,3,3,2)$ BGL fit to the $B\\to D^*$ form factors $g$, $f$, $F_1$ and $F_2$ for $\\Nf=2+1$. The form factors can be reconstructed using parameterization and inputs given in Appendix~\\ref{sec:app_B2D*}. \\label{tab:BDstar_latt}}\n\\end{table}",
+     "file": "sources/arxiv/2411.04268/HQ/HQSubsections/BSL_B_to_heavy.tex",
+     "sha256": "d7bdeacf6c91d69308a82eb49b51fac35a892ac4cb83d9af4c9c7f4a7bb2c4bd",
+     "label": "V",
+     "as_quoted": "-0.014(25)"
+    },
+    {
+     "quantity": "B->D* BGL (Nf=2+1, (N_g,N_f,N_F1,N_F2)=(2,3,3,2), FLAG fit to FNAL/MILC 21 [2105.14019], JLQCD 23 [2306.05657]) coefficient a^{F_2}_1",
+     "value": -0.188,
+     "error": 0.044,
+     "unit": "",
+     "error_note": "parametrisation of FNAL/MILC 21 (App. B.3.7); lower priority",
+     "locator": {
+      "kind": "table",
+      "value": "Tab. 47, Sec. 8.4.2"
+     },
+     "quote": "\\begin{table}[ht]\n \\begin{center}\n%\\small\n\\tiny\n  \\begin{tabular}{|c|c|cccccccc|}\n  \\multicolumn{10}{l}{$B\\to D^* \\; (\\Nf=2+1)$} \\\\[0.2em]\\hline\n  coeff & Central Values & \\multicolumn{8}{|c|}{Correlation Matrix} \\\\[0.2em]\\hline\n  $a^g_0$ & 0.03132(93) & 1 & 0.1331 & 0.1786 & 0.03800 & 0.006578 & 0.06997 & 0.1061 & 0.03250 \\\\[0.2em]\n$a^g_1$ & -0.057(26) & 0.1331 & 1 & 0.001304 & 0.2425 & 0.1505 & 0.1342 & 0.1966 & 0.2331 \\\\[0.2em]\n$a^f_0$ & 0.01208(14) & 0.1786 & 0.001304 & 1 & -0.02370 & 0.09098 & 0.04710 & 0.1573 & 0.1161 \\\\[0.2em]\n$a^f_1$ & 0.0135(72) & 0.03800 & 0.2425 & -0.02370 & 1 & -0.3968 & 0.6172 & -0.01165 & 0.5136 \\\\[0.2em]\n$a^f_2$ & -0.08(27) & 0.006578 & 0.1505 & 0.09098 & -0.3968 & 1 & -0.2518 & 0.1880 & -0.05661 \\\\[0.2em]\n$a^{F_1}_1$ & -0.0032(18) & 0.06997 & 0.1342 & 0.04710 & 0.6172 & -0.2518 & 1 & -0.1105 & 0.6653 \\\\[0.2em]\n$a^{F_1}_2$ & -0.014(25) & 0.1061 & 0.1966 & 0.1573 & -0.01165 & 0.1880 & -0.1105 & 1 & 0.5974 \\\\[0.2em]\n$a^{F_2}_1$ & -0.188(44) & 0.03250 & 0.2331 & 0.1161 & 0.5136 & -0.05661 & 0.6653 & 0.5974 & 1 \\\\[0.2em]\n  \\hline\n  \\end{tabular}\n\\end{center}\n  \\caption{Coefficients and correlation matrix for the $(N_g,\\Nf,N_{F_1},N_{F_2}) = (2,3,3,2)$ BGL fit to the $B\\to D^*$ form factors $g$, $f$, $F_1$ and $F_2$ for $\\Nf=2+1$. The form factors can be reconstructed using parameterization and inputs given in Appendix~\\ref{sec:app_B2D*}. \\label{tab:BDstar_latt}}\n\\end{table}",
+     "file": "sources/arxiv/2411.04268/HQ/HQSubsections/BSL_B_to_heavy.tex",
+     "sha256": "d7bdeacf6c91d69308a82eb49b51fac35a892ac4cb83d9af4c9c7f4a7bb2c4bd",
+     "label": "V",
+     "as_quoted": "-0.188(44)"
+    },
+    {
+     "quantity": "B->D* BGL (Nf=2+1, (N_g,N_f,N_F1,N_F2)=(2,3,3,2), FLAG fit to FNAL/MILC 21 [2105.14019], JLQCD 23 [2306.05657]) correlation matrix",
+     "matrix": [
+      [
+       1.0,
+       0.1331,
+       0.1786,
+       0.038,
+       0.006578,
+       0.06997,
+       0.1061,
+       0.0325
+      ],
+      [
+       0.1331,
+       1.0,
+       0.001304,
+       0.2425,
+       0.1505,
+       0.1342,
+       0.1966,
+       0.2331
+      ],
+      [
+       0.1786,
+       0.001304,
+       1.0,
+       -0.0237,
+       0.09098,
+       0.0471,
+       0.1573,
+       0.1161
+      ],
+      [
+       0.038,
+       0.2425,
+       -0.0237,
+       1.0,
+       -0.3968,
+       0.6172,
+       -0.01165,
+       0.5136
+      ],
+      [
+       0.006578,
+       0.1505,
+       0.09098,
+       -0.3968,
+       1.0,
+       -0.2518,
+       0.188,
+       -0.05661
+      ],
+      [
+       0.06997,
+       0.1342,
+       0.0471,
+       0.6172,
+       -0.2518,
+       1.0,
+       -0.1105,
+       0.6653
+      ],
+      [
+       0.1061,
+       0.1966,
+       0.1573,
+       -0.01165,
+       0.188,
+       -0.1105,
+       1.0,
+       0.5974
+      ],
+      [
+       0.0325,
+       0.2331,
+       0.1161,
+       0.5136,
+       -0.05661,
+       0.6653,
+       0.5974,
+       1.0
+      ]
+     ],
+     "names": [
+      "a^g_0",
+      "a^g_1",
+      "a^f_0",
+      "a^f_1",
+      "a^f_2",
+      "a^{F_1}_1",
+      "a^{F_1}_2",
+      "a^{F_2}_1"
+     ],
+     "error_note": "parametrisation of FNAL/MILC 21 (App. B.3.7); lower priority",
+     "locator": {
+      "kind": "table",
+      "value": "Tab. 47, Sec. 8.4.2"
+     },
+     "quote": "\\begin{table}[ht]\n \\begin{center}\n%\\small\n\\tiny\n  \\begin{tabular}{|c|c|cccccccc|}\n  \\multicolumn{10}{l}{$B\\to D^* \\; (\\Nf=2+1)$} \\\\[0.2em]\\hline\n  coeff & Central Values & \\multicolumn{8}{|c|}{Correlation Matrix} \\\\[0.2em]\\hline\n  $a^g_0$ & 0.03132(93) & 1 & 0.1331 & 0.1786 & 0.03800 & 0.006578 & 0.06997 & 0.1061 & 0.03250 \\\\[0.2em]\n$a^g_1$ & -0.057(26) & 0.1331 & 1 & 0.001304 & 0.2425 & 0.1505 & 0.1342 & 0.1966 & 0.2331 \\\\[0.2em]\n$a^f_0$ & 0.01208(14) & 0.1786 & 0.001304 & 1 & -0.02370 & 0.09098 & 0.04710 & 0.1573 & 0.1161 \\\\[0.2em]\n$a^f_1$ & 0.0135(72) & 0.03800 & 0.2425 & -0.02370 & 1 & -0.3968 & 0.6172 & -0.01165 & 0.5136 \\\\[0.2em]\n$a^f_2$ & -0.08(27) & 0.006578 & 0.1505 & 0.09098 & -0.3968 & 1 & -0.2518 & 0.1880 & -0.05661 \\\\[0.2em]\n$a^{F_1}_1$ & -0.0032(18) & 0.06997 & 0.1342 & 0.04710 & 0.6172 & -0.2518 & 1 & -0.1105 & 0.6653 \\\\[0.2em]\n$a^{F_1}_2$ & -0.014(25) & 0.1061 & 0.1966 & 0.1573 & -0.01165 & 0.1880 & -0.1105 & 1 & 0.5974 \\\\[0.2em]\n$a^{F_2}_1$ & -0.188(44) & 0.03250 & 0.2331 & 0.1161 & 0.5136 & -0.05661 & 0.6653 & 0.5974 & 1 \\\\[0.2em]\n  \\hline\n  \\end{tabular}\n\\end{center}\n  \\caption{Coefficients and correlation matrix for the $(N_g,\\Nf,N_{F_1},N_{F_2}) = (2,3,3,2)$ BGL fit to the $B\\to D^*$ form factors $g$, $f$, $F_1$ and $F_2$ for $\\Nf=2+1$. The form factors can be reconstructed using parameterization and inputs given in Appendix~\\ref{sec:app_B2D*}. \\label{tab:BDstar_latt}}\n\\end{table}",
+     "file": "sources/arxiv/2411.04268/HQ/HQSubsections/BSL_B_to_heavy.tex",
+     "sha256": "d7bdeacf6c91d69308a82eb49b51fac35a892ac4cb83d9af4c9c7f4a7bb2c4bd",
+     "label": "V"
+    }
+   ],
+   "inputs": {
+    "K->pi f+(0) 2+1+1": [
+     "ETM 16 1602.04113",
+     "FNAL/MILC 18 1809.02827"
+    ],
+    "K->pi f+(0) 2+1": [
+     "FNAL/MILC 12I 1212.4993",
+     "RBC/UKQCD 15A 1504.01692"
+    ],
+    "fK/fpi 2+1+1": [
+     "HPQCD 13A 1303.1670",
+     "ETM 14E 1411.7908",
+     "FNAL/MILC 17 1712.09262",
+     "CalLat 20 2005.04795",
+     "ETM 21 2104.06747"
+    ],
+    "fK/fpi 2+1": [
+     "HPQCD/UKQCD 07 0706.1726",
+     "MILC 10 1012.0868",
+     "BMW 10 1001.4692",
+     "RBC/UKQCD 14B 1411.7017",
+     "BMW 16 1601.05998",
+     "QCDSF/UKQCD 16 1612.04798",
+     "CLQCD 23 2310.00814"
+    ],
+    "fpi 2+1, fK 2+1": [
+     "HPQCD/UKQCD 07 0706.1726",
+     "MILC 10 1012.0868",
+     "RBC/UKQCD 14B 1411.7017",
+     "CLQCD 23 2310.00814"
+    ],
+    "fK 2+1+1": [
+     "HPQCD 13A 1303.1670",
+     "FNAL/MILC 14A 1407.3772",
+     "ETM 14E 1411.7908",
+     "ETM 21 2104.06747"
+    ],
+    "fD, fDs/fD 2+1": [
+     "ALPHA 23 2309.14154",
+     "HPQCD 12A 1206.4936",
+     "FNAL/MILC 11 1112.3051",
+     "RBC/UKQCD 17 1701.02644"
+    ],
+    "fDs 2+1": [
+     "ALPHA 23 2309.14154",
+     "HPQCD 10A 1008.4018",
+     "FNAL/MILC 11 1112.3051",
+     "RBC/UKQCD 17 1701.02644",
+     "chiQCD 14 1410.3343"
+    ],
+    "fD, fDs, fDs/fD 2+1+1": [
+     "FNAL/MILC 17 1712.09262",
+     "ETM 14E 1411.7908"
+    ],
+    "fB, fBs 2+1": [
+     "FNAL/MILC 11 1112.3051",
+     "HPQCD 11A 1110.4510",
+     "HPQCD 12 1202.4914",
+     "RBC/UKQCD 14A 1406.6192",
+     "RBC/UKQCD 14 1404.4670"
+    ],
+    "fBs/fB 2+1": [
+     "FNAL/MILC 11 1112.3051",
+     "HPQCD 12 1202.4914",
+     "RBC/UKQCD 14A 1406.6192",
+     "RBC/UKQCD 14 1404.4670",
+     "RBC/UKQCD 18A 1812.08791"
+    ],
+    "fB, fBs, fBs/fB 2+1+1": [
+     "HPQCD 13 1302.2644",
+     "ETM 16B 1603.04306",
+     "HPQCD 17A 1711.09981",
+     "FNAL/MILC 17 1712.09262"
+    ],
+    "D->pi f+(0) 2+1": [
+     "HPQCD 11 1109.1501"
+    ],
+    "D->K f+(0) 2+1": [
+     "HPQCD 10B 1008.4562"
+    ],
+    "D->pi f+(0) 2+1+1": [
+     "ETM 17D 1706.03017",
+     "FNAL/MILC 22 2212.12648"
+    ],
+    "D->K f+(0) and BCL fit 2+1+1": [
+     "ETM 17D 1706.03017",
+     "HPQCD 21A 2104.09883",
+     "FNAL/MILC 22 2212.12648"
+    ],
+    "B->pi BCL 2+1": [
+     "FNAL/MILC 15 1503.07839",
+     "RBC/UKQCD 15 1501.05373",
+     "JLQCD 22 2203.04938"
+    ],
+    "Bs->K BCL 2+1": [
+     "HPQCD 14 1406.2279",
+     "RBC/UKQCD 23 2303.11280",
+     "FNAL/MILC 19 1901.02561"
+    ],
+    "B->D BCL 2+1": [
+     "FNAL/MILC 15C 1503.07237",
+     "HPQCD 15 1505.03925"
+    ],
+    "Bs->Ds 2+1+1": [
+     "HPQCD 19 1906.00701"
+    ],
+    "B->D* BGL and F(1) 2+1": [
+     "FNAL/MILC 21 2105.14019",
+     "JLQCD 23 2306.05657"
+    ],
+    "B->D* F(1) 2+1+1": [
+     "HPQCD 23 2304.03137"
+    ]
+   }
+  }
+ ],
+ "open_items": [
+  "Equation/table numbers are those of the arXiv v3 PDF (2026-02-06), read with pdftotext; they match the Table 38 / Table 43 numbering already cited in LITERATURE.md from the flag.unibe.ch section PDFs. PRD numbering not checked.",
+  "App. B.3.2 (B->pi) prints t_0 = (m_B+m_pi)(sqrt(m_B)-sqrt(m_pi)) without the square; Eq. (522) gives t_opt = (m_B+m_pi)(sqrt(m_B)-sqrt(m_pi))^2. Almost certainly a typo in B.3.2; the squared form should be used, but this is an inference, not stated by FLAG. Reproduce f_+(0)=f_0(0) with the coefficients to confirm.",
+  "App. B.3.5 (B->D) prints t_0 = (m_B+m_D)(sqrt(m_B)-sqrt(m_D)) without the square; the main text (Sec. 8.4.1) gives t_0=(M_B0+M_D+-)(sqrt(M_B0)-sqrt(M_D+-))^2 ~ 6.19 GeV^2 and t_+ ~ 51.12 GeV^2 with M_B0 and M_D+-, while the appendix uses m_B=5.27931 GeV and the isospin-averaged m_D=(1.86483+1.86965)/2 GeV. Which masses the fit used is ambiguous.",
+  "Bs->K pole mass: main text Sec. 8.3.3 gives M_B*=5.32465 GeV, App. B.3.3 gives m_B*=5.3251 GeV. The appendix claims to remove ambiguity; which one entered the fit is not stated.",
+  "App. B.3 formulas write z^N in the constrained f_+ with the upper limit N^+ - 1; read z^N as z^{N^+}.",
+  "D->pi: FLAG gives only f_+(0); no q^2 shape (ETM 17D vs FNAL/MILC 22 tension, chi2/dof ~ 100). A shape must come from a single collaboration (FNAL/MILC 22 is the default in LITERATURE.md).",
+  "f_pi: FLAG gives only an Nf=2+1 average (130.2(0.8) MeV); Nf=2+1+1 calculations use f_pi to set the scale, so the Nf=2+1+1 f_K average is not independent of f_pi.",
+  "f_B+ / f_B0: FLAG averages only the isospin-averaged f_B. Separate f_B+ and f_B0 appear only as individual-collaboration results in Tab. 33 (not collected).",
+  "Bs->Ds: FLAG reproduces HPQCD 19 Table VIII and does not restate t_+, t_0 or the parametrisation (App. B.3.6 refers to HPQCD 19). Only the pole masses (M_Bc*=6.329, M_Bc0=6.704 GeV) are in FLAG. The a_0^0 and a_0^+ rows are identical (correlation 1), consistent with f_+(0)=f_0(0) but meaning the 6x6 matrix is singular.",
+  "B->D*: BGL outer functions, Blaschke poles and numerical inputs are not in FLAG; they are in FNAL/MILC 21 (2105.14019) Eqs. (63)-(64), (67)-(70), Tables 9-10. Needs that source if the BGL fit is used.",
+  "FLAG's '% REFS' TeX comments for D->pi/D->K Nf=2+1+1 list fewer papers than the printed equations (they omit FNAL/MILC 22); the printed reference lists (used here) are authoritative.",
+  "D->K: Tab. 32 (lattice + experiment simultaneous fit) was not collected; Tab. 30 is the lattice-only average.",
+  "B->K (Tab. 43, Nf=2+1) and B->pi f_T (Tab. 42) are in FLAG but outside this task's scope; not collected here (B->K is already described in LITERATURE.md)."
+ ]
+}
