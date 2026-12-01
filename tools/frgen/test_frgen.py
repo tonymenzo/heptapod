@@ -320,6 +320,19 @@ def test_fr_parser_sm() -> bool:
     return True
 
 
+try:
+    import pytest
+
+    @pytest.fixture(autouse=True, scope="module")
+    def _fresh_test_dir():
+        """Under pytest, start from and leave behind an empty TEST_DIR."""
+        shutil.rmtree(TEST_DIR, ignore_errors=True)
+        yield
+        shutil.rmtree(TEST_DIR, ignore_errors=True)
+except ImportError:  # run as a script
+    pass
+
+
 def cleanup_test_files() -> None:
     print("\n>> Cleaning up test files...\n")
     if TEST_DIR.exists():
