@@ -1,0 +1,87 @@
+{
+ "format": "heptapod-hadronic/2",
+ "id": "fk",
+ "version": "1.0.0",
+ "kind": "decay_constant",
+ "process": "K+ -> vacuum (axial current)",
+ "unit": "GeV",
+ "definition": {
+  "tex": "\\langle 0|\\bar s\\gamma_\\mu\\gamma_5 u|K^+(p)\\rangle = i p_\\mu f_{K^+}",
+  "conventions": "The normalisation in which f_pi+ is about 130 MeV (Gamma(P -> l nu) is proportional to f_P^2/(8 pi)); a source in the f_pi ~ 92 MeV normalisation must be multiplied by sqrt(2). The value is for the isospin-symmetric or charged meson as stated in the notes, in GeV.",
+  "cite": "definition"
+ },
+ "parametrisation": {
+  "form": "constant"
+ },
+ "parameters": {
+  "value": {
+   "value": 0.1557,
+   "error": 0.0003,
+   "cite": "value",
+   "note": "155.7(0.3) MeV as quoted; FLAG 2024, Nf = 2+1+1"
+  }
+ },
+ "alternatives": [
+  {
+   "id": "fk-nf21@1.0.0",
+   "why": "FLAG 2024 Nf = 2+1 average, without dynamical charm"
+  }
+ ],
+ "validation": [
+  {
+   "quantity": "BR(K+ -> mu+ nu_mu)",
+   "value": 0.6356026422917163,
+   "error": 0.001070997633729529,
+   "tolerance": 0.03,
+   "cite": "check-br-k-mu-nu-mu",
+   "test": "tools/hadrons/tests/test_weak_records.py::test_validation",
+   "kind": "consistency",
+   "inputs": "f_K, |V_us| (PDG average, which uses K_l2), tau_K, S_EW; the rate is evaluated at tree level times S_EW; the long-distance electromagnetic corrections are not included and the tolerance allows 2% for them"
+  },
+  {
+   "quantity": "BR(tau- -> K- nu_tau)",
+   "value": 0.00696539233,
+   "error": 9.598156738e-05,
+   "tolerance": 0.04,
+   "cite": "check-br-tau-k-nu-tau",
+   "test": "tools/hadrons/tests/test_weak_records.py::test_validation",
+   "kind": "independent",
+   "inputs": "f_K, |V_us| (PDG average, which does not use tau decays), tau_tau, S_EW; the rate is evaluated at tree level times S_EW; the long-distance electromagnetic corrections are not included and the tolerance allows 2% for them"
+  }
+ ],
+ "citations": [
+  {
+   "id": "value",
+   "source": "FlavourLatticeAveragingGroupFLAG:2024oxs, arXiv:2411.04268v3 (TeX source), Phys.Rev.D 113 (2026) 014508",
+   "locator": "Eq. (80), Sec. 5.6",
+   "quote": "&\\Nf = 2 + 1 + 1: &\\FLAGAVBEGIN f_{K^\\pm} & = 155.7 ~ (0.3)\\FLAGAVEND  ~ \\mbox{MeV} &&\\Refs~\\mbox{\\cite{Dowdall:2013rya,Bazavov:2014wgs,Carrasco:2014poa,Alexandrou:2021bfr}}         ,\\\\",
+   "file": "../../sources/arxiv/2411.04268/Vudus/VudVus.tex",
+   "sha256": "fa4a0b2214d60518102d94575e98ab8643a7b6c56e9fde6df7125abe4c1b6b08"
+  },
+  {
+   "id": "definition",
+   "source": "FlavourLatticeAveragingGroupFLAG:2024oxs, arXiv:2411.04268v3 (TeX source), Phys.Rev.D 113 (2026) 014508",
+   "locator": "Eq. (67) and text below it, Sec. 5.1",
+   "quote": "\\lvac \\dbar\\gamma_\\mu\\gamma_5 \\hspace{0.05cm}u|\\pi^+(p)\\rangle=i\n\\hspace{0.05cm}p_\\mu f_{\\pi^+}\\co\\hspace{1cm} \\lvac \\sbar\\gamma_\\mu\\gamma_5\n\\hspace{0.05cm} u|K^+(p)\\rangle=i \\hspace{0.05cm}p_\\mu f_{K^+}\\fs\n\\ee\nIn this normalization, $f_{\\pi^\\pm} \\simeq 130$~MeV, $f_{K^\\pm}\\simeq 155$~MeV.",
+   "file": "../../sources/arxiv/2411.04268/Vudus/VudVus.tex",
+   "sha256": "fa4a0b2214d60518102d94575e98ab8643a7b6c56e9fde6df7125abe4c1b6b08"
+  },
+  {
+   "id": "check-br-k-mu-nu-mu",
+   "source": "ParticleDataGroup:2026mpi, PDG API edition 2026 (https://pdgapi.lbl.gov/summaries/S010, data release 2026-05-30, CC BY 4.0), Int. J. Mod. Phys. A 41 (2026) 2630011",
+   "locator": "PDG 2026 summary, pdgid S010.1",
+   "quote": "\"pdgid\": \"S010.1\", \"description\": \"K+ --> mu+ nu_mu\", \"mode_number\": 2, \"section\": \"Leptonic and semileptonic modes\", \"pdg_values\": [ { \"value\": 0.6356026422917163, \"error_positive\": 0.001070997633729529, \"error_negative\": 0.001070997633729529, \"value_text\": \"(63.56+-0.11)E-2\", \"scale_factor\": 1.239679, \"type\": \"OUR FIT\"",
+   "file": "../../sources/pdg/S010.json",
+   "sha256": "329043b0edace8061ccaa66a2a51a7989b15b493c5b4e08e3b600c1c0c58523d"
+  },
+  {
+   "id": "check-br-tau-k-nu-tau",
+   "source": "ParticleDataGroup:2026mpi, PDG API edition 2026 (https://pdgapi.lbl.gov/summaries/S035, data release 2026-05-30, CC BY 4.0), Int. J. Mod. Phys. A 41 (2026) 2630011",
+   "locator": "PDG 2026 summary, pdgid S035.7",
+   "quote": "\"pdgid\": \"S035.7\", \"description\": \"tau- --> K- nu_tau\", \"mode_number\": 10, \"section\": \"Modes with one charged particle\", \"pdg_values\": [ { \"value\": 0.00696539233, \"error_positive\": 9.598156738E-5, \"error_negative\": 9.598156738E-5, \"value_text\": \"(6.97+-0.10)E-3\", \"type\": \"OUR FIT\"",
+   "file": "../../sources/pdg/S035.json",
+   "sha256": "8f08ca03e8b2fa259b6812018977a09597cee775c86b0c19c1388380105b4895"
+  }
+ ],
+ "notes": "The Nf = 2+1+1 average uses f_pi to set the lattice scale (FLAG Sec. 5.6)."
+}

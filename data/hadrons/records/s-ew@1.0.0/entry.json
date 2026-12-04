@@ -1,0 +1,31 @@
+{
+ "format": "heptapod-hadronic/2",
+ "id": "s-ew",
+ "version": "1.0.0",
+ "kind": "sm_input",
+ "process": "S_EW, short-distance electroweak correction to semileptonic and leptonic rates",
+ "unit": "",
+ "parametrisation": {
+  "form": "constant"
+ },
+ "parameters": {
+  "value": {
+   "value": 1.0223,
+   "error": 0.0005,
+   "cite": "value"
+  }
+ },
+ "alternatives": [],
+ "validation": [],
+ "citations": [
+  {
+   "id": "value",
+   "source": "Cirigliano:2011ny, arXiv:1107.6001v3 (TeX source), Rev.Mod.Phys. 84 (2012) 399",
+   "locator": "Eq. (SEW)",
+   "quote": "S_{\\rm EW} &=& 1 + \\frac{2 \\alpha}{\\pi} \\left(1-\\frac{\\alpha_s}{4\\pi}\n\\right)\\ln \\frac{M_Z}{M_\\rho} + \\cO \\left(\\frac{\\alpha \\alpha_s}{\\pi^2}\n\\right) \\nn\n&=&  1.0223 \\pm 0.0005\n\\label{SEW}\n\\end{eqnarray}\nencodes electroweak corrections not included in $G_F$ \\cite{Sirlin:1977sv,Sirlin:1981ie}\nand small QCD effects \\cite{Marciano:1993sh}.",
+   "file": "../../sources/arxiv/1107.6001/kaons_archive_v4.tex",
+   "sha256": "4987ab93d7efbd1e1cbcc0486e5fcc77f84ea352a4591ca985d15ecc244e845b"
+  }
+ ],
+ "notes": "As written by Cirigliano et al. 2012, Eq. (SEW), for leptonic decays of pseudoscalars. FlaviaNet 2010 uses 1.0232(3) for K_l3; the two are not reconciled in any source read."
+}

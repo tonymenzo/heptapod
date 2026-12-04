@@ -219,9 +219,10 @@ def _evaluated(details, diagram, parent, final, lines, couplings, coupling_value
     # Vertices whose coupling multiplies a momentum.
     for k, v in enumerate(details.get("derivative_vertices") or []):
         E = r"E_{v%s}" % ("" if len(details["derivative_vertices"]) == 1 else k + 1)
-        parts.append(E + "^2")
+        p = 2 * int(v.get("power", 1))
+        parts.append(E + "^{%d}" % p if p > 9 else E + "^%d" % p)
         definitions.append(r"%s=%s\,\mathrm{GeV}" % (E, number(v["energy"])))
-        value *= v["energy"] ** 2
+        value *= v["energy"] ** p
 
     # Propagators.
     names = Counter(bare_name(label) for label in lines)

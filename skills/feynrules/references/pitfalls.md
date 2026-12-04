@@ -11,6 +11,8 @@ For failures that appear once MG5 is running, see the `mg5` skill.
 
 **Fix:** Remove from `M$Parameters`. Only add to `M$Parameters` with `ParameterType -> Internal` if the mass is a derived quantity (e.g., `MZprime = gx * vx`).
 
+The same error has a second cause: two indexed External parameters on one `BlockName`. FeynRules writes the components of the second one twice (`name zS1 define multiple time` for `yS` and `zS`, both `Indices -> {Index[Generation]}`, both in block `NPYUK`). Give each indexed parameter its own `BlockName`. An SM parameter redeclared External does the same: `lam` in your `M$Parameters` gives `name lam define multiple time`. Use a new name.
+
 ## P2. Coupling with no interaction order
 
 **Symptom (MG5):** `Some couplings have '1' order. This is not allowed in MG.`
@@ -72,7 +74,7 @@ For a current $\bar\psi_L\,\gamma^\mu\,\chi_L = \bar\psi\,\gamma^\mu\,P_L\,\chi$
 
 **Cause:** The MCP server runs in its own process and doesn't inherit shell env vars set after server startup.
 
-**Fix:** Set `FR_PATH` in MCP server's launch environment (e.g., in `~/.claude/mcp.json` or a wrapper script). Alternatively, fall back to running wolframscript directly with absolute paths.
+**Fix:** Set `FR_PATH` in the MCP server's launch environment (e.g., in `~/.claude/mcp.json` or a wrapper script). An agent that hits this reports it as a blocked step rather than running wolframscript around the tool.
 
 ## P10. Lagrangian name assumed, or the SM added when it shouldn't be
 
@@ -98,24 +100,31 @@ For a current $\bar\psi_L\,\gamma^\mu\,\chi_L = \bar\psi\,\gamma^\mu\,P_L\,\chi$
 
 **Fix:** Apply FeynRules upstream PR #6 (unprotect/reprotect around the redefinitions in `Core/ExtractVertexTools.m`), or run on Wolfram ≤ 13.x. The generator warns on ≥ 14 and defaults `add_decays` off there, since the 1→2 partial-width routine is also broken — let MadGraph compute widths from the UFO instead.
 
-## P13. Diagonality checks fail for any model with a mixing angle
+## P13. Diagonality checks fail for a model with a mixing angle
 
-**Symptom:** `kinetic_diagonal` and `mass_diagonal` fail, and `mass_spectrum` comes back inconclusive, on a model that is correct and whose mass eigenstates are right. The detail names a cross term between two mass eigenstates proportional to a product of mixing-angle parameters:
+**Symptom:** `mass_diagonal` (sometimes `kinetic_diagonal`) fails and `mass_spectrum` comes back inconclusive. The detail names a cross term between two mass eigenstates whose coefficient contains mixing-angle parameters:
 
 ```
-Non diagonal kinetic term found: -(ch sh del[h1, mu] del[h2, mu])
-Non diagonal mass term found:      ch h1 h2 sh (kappa xi^2 + ...)
+Non diagonal mass term found: ca H H2 lamHS sa vev^2 + ...
 ```
 
-**Cause:** The eigenstates are defined through an angle, `ch = Cos[thh]`, `sh = Sin[thh]`, with `thh` an external parameter. The cross terms vanish only when `thh` takes the value that diagonalises the mass matrix — a relation involving the potential parameters that is never written down anywhere FeynRules can see. Symbolically the terms are non-zero, so the check reports them; numerically, at the physical point, they cancel.
+**Cause:** The checks are not symbolic. `CheckDiagonalMassTerms` and `CheckDiagonalKineticTerms` evaluate each cross term's coefficient at the model's declared parameter values and fail when it is not zero there. They do not know how the angle is related to the potential. When the angle and the potential's couplings are all External, nothing ties them together, so the cross term is non-zero at almost every parameter point, and the UFO's "mass eigenstates" are not mass eigenstates.
 
-This is not a defect in the model. The published FeynRules implementation of the Hidden Abelian Higgs Model (`Hidden.fr`, C. Duhr) fails both checks for exactly this reason, and it is the reference implementation of a paper.
+**Fix:** Write the potential in the *inverted* parametrisation. Make the physical masses and the angle External, and make the potential's couplings Internal functions of them. For a singlet `Ss = vs + sa H + ca H2` mixed with the doublet, with `V = -muh2 |Phi|^2 + lamh |Phi|^4 - muS2/2 Ss^2 + lamS/4 Ss^4 + lamHS/2 |Phi|^2 Ss^2`:
 
-**Fix:** Nothing to fix in the model. Treat a diagonality failure whose detail is a product of mixing parameters as a false positive, and confirm it numerically instead: evaluate the cross term at the parameter point you care about and check it vanishes.
+```mathematica
+lamh  == { ParameterType -> Internal, Value -> (ca^2 MH^2 + sa^2 MH2^2)/(2 vev^2), InteractionOrder -> {QED, 2} },
+lamS  == { ParameterType -> Internal, Value -> (sa^2 MH^2 + ca^2 MH2^2)/(2 vs^2),  InteractionOrder -> {QED, 2} },
+lamHS == { ParameterType -> Internal, Value -> sa ca (MH^2 - MH2^2)/(vev vs),      InteractionOrder -> {QED, 2} },
+muh2  == { ParameterType -> Internal, Value -> lamh vev^2 + lamHS vs^2/2 },
+muS2  == { ParameterType -> Internal, Value -> lamS vs^2 + lamHS vev^2/2 }
+```
 
-**Do not disable the whole check family over this.** The caveat covers `kinetic_diagonal` and `mass_diagonal`, which test symbolic diagonality. It does **not** cover `mass_spectrum`, which compares the declared mass of each state against the one the Lagrangian actually produces, numerically — a mixing angle cannot confuse a numeric comparison. An earlier version of this entry said to fall back to `checks="hermiticity"`, and an agent following that advice switched off `mass_spectrum` and shipped a model with a sign error in its scalar mass matrix: hermitian, cleanly compiled, right interactions, and a 125 GeV declaration against a 164 GeV Lagrangian pole. Hermiticity passes for plenty of wrong Lagrangians; `mass_spectrum` is the one check in the default set that catches a wrong mass.
+The cross term is then zero at every parameter point, and `kinetic_diagonal`, `mass_diagonal` and `mass_spectrum` pass. If a cross term survives this, it is a real defect: most often a replacement rule that did not match, or a field with two kinetic terms.
 
-The general shape, and P11 is the other instance: FeynRules' structural checks assume the Lagrangian is diagonal *symbolically*. Correct models routinely are not, because parameterising by an angle is how mixing is normally written.
+Do not tune the default angle until the check passes. It passes at that one point, and the UFO is wrong for every other parameter card.
+
+**Do not disable the whole check family over this.** `mass_spectrum` compares the declared mass of each state against the one the Lagrangian produces. Do not fall back to `checks="hermiticity"`: a sign error in a scalar mass matrix leaves the model hermitian, compiling and with the right interactions, and only `mass_spectrum` finds that the declared mass differs from the Lagrangian's pole.
 
 ## P14. Gauge is inherited silently from `SM.fr`
 
@@ -133,6 +142,54 @@ Because `SM.fr`'s Lagrangians are all `SetDelayed`, they read `FeynmanGauge` whe
 
 **Fix:** Decide it explicitly. `FeynRulesToUFO` and `ValidateLagrangian` take `feynman_gauge`; setting it false gives unitary gauge, which is conventional for a tree-level UFO, and MadGraph ignores the Goldstone and ghost vertices either way. Measured on a bare `SM.fr` add-on, the total Lagrangian goes from 272 terms to 150.
 
-Setting `FeynmanGauge = False` at the top of your own `.fr` does **not** work when `SM.fr` is loaded after it — `SM.fr` assigns the symbol itself and overwrites you. The tool applies the override after the load and before the Lagrangian is evaluated, which is the only window where it takes effect.
+Setting `FeynmanGauge = False;` at the top of your own `.fr` also works with these tools. They load `SM.fr` first and your file second, so your assignment comes after `SM.fr`'s, and the Lagrangians read it when they are evaluated. `feynman_gauge`, when you pass it, is applied after both files and wins over either.
 
 Whatever you choose, the gauge actually used now comes back in the result as `gauge`, and `vertex_inventory` splits its counts into `physical` and `gauge_artifact`, so this is visible rather than inferred.
+
+## P15. The Levi-Civita sign differs between FeynRules/UFO and FeynCalc
+
+**Symptom:** A CP-odd interference (an `Eps` operator against a γ⁵ coupling) has opposite signs in MadGraph and in a FeynCalc calculation of the same model.
+
+**Cause:** FeynRules' `Eps` and the UFO's `Epsilon` (ALOHA, MadGraph) have ε^{0123} = −1; FeynCalc with `$LeviCivitaSign = −1` (its default, which every heptapod FeynCalc program sets) has ε^{0123} = +1, with Tr[γ^μγ^νγ^ργ^σγ⁵] = −4iε^{μνρσ}. FeynArts passes `Eps` through unconverted, so one `.fr` written to both describes operators of opposite sign.
+
+**Fix:** Nothing to do with heptapod's tools. `WriteFeynArtsModel` writes each four-index `Eps` of the `.fr` negated into the FeynArts model (the manifest's `levi_civita` says so), and an `Eps` in a `LagrangianToFeynRules` spec has ε^{0123} = +1 and is written to the `.fr` as `(-Eps[...])`. A `.fr` written by hand is in FeynRules' convention: write `Eps` there with ε^{0123} = −1 in mind.
+
+## P16. A fermion written with some but not all of its indices
+
+**Symptom:** The model compiles. Then one of these: hermiticity fails, MadGraph refuses the UFO, a vertex you wrote is missing, or every check passes and the UFO has vertices your term does not have. `yS Sx lbar[ff].l[ff]` gave nine `Sx l l` vertices, six of them lepton-flavour violating, with all four checks green and a clean MadGraph import. `yS Sx lbar.l` gives the three diagonal ones.
+
+**Cause:** FeynRules fills a fermion's indices from the left, and the spin index comes first. `l` and `vl` are `(spin, generation)`; `uq` and `dq` are `(spin, generation, colour)`. So `l[ff]` puts `ff` in the spin slot and leaves the generation free.
+
+**Fix:** In a `Dot` chain, write the fermion with no index (`lbar.l`, `Nbar.Ga[mu].ProjM.l`) or with all of them (`lbar[sp, ff].l[sp, ff]`).
+
+## P17. A line that starts with `+` or `-`
+
+**Symptom:** Every check passes and MadGraph imports the UFO, but a whole piece of the Lagrangian is not in it. A new particle can end up in no vertex.
+
+**Cause:** Mathematica ends a statement at a line end when the line is already a complete expression. In
+
+```mathematica
+LTotal := LSM + LSkin
+  + LSint;
+```
+
+`LTotal` is `LSM + LSkin`, and `+ LSint;` is a separate statement that is evaluated and discarded.
+
+**Fix:** End the continued line with the operator (`LTotal := LSM + LSkin +`), or put the right-hand side in parentheses. `FeynRulesToUFO` lists such lines in its `warnings`; `ValidateLagrangian` does not.
+
+## P18. An SM class redeclared outside `M$ClassesDescription`
+
+**Symptom:** The change you made to an SM field (a new state in `Phi`, say) has no effect. The model is the same as without it, and the log has no `Doubly defined particle classes` line.
+
+**Cause:** FeynRules reads classes from the `M$ClassesDescription = { ... }` list. `S[11] == { ClassName -> Phi, ... };` written as its own statement after the list is evaluated and discarded.
+
+**Fix:** Put the class inside the list, with SM.fr's key. When it applies, the log has `Doubly defined particle classes`. `FeynRulesToUFO` refuses an SM class name outside the list; `ValidateLagrangian` does not.
+
+## P19. A new particle in no vertex
+
+**Symptom:** The model compiles and MadGraph imports it, but a new particle has only its kinetic and mass terms. `ValidateUFOModel` fails `new_particles_interact` and names the particle; `FeynRulesToUFO` gives the same message in `warnings`.
+
+**Cause:** Usually one of P16 to P18, or a term that was never added to the total Lagrangian.
+
+**Fix:** `InspectUFO(ufo_dir=..., what="vertices", names=["X"])` lists the vertices of `X`. If one is missing, compile the pieces one at a time and see which one has lost its terms.
+

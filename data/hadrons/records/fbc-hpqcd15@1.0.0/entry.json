@@ -1,0 +1,41 @@
+{
+ "format": "heptapod-hadronic/2",
+ "id": "fbc-hpqcd15",
+ "version": "1.0.0",
+ "kind": "decay_constant",
+ "process": "B_c+ -> vacuum (axial current)",
+ "unit": "GeV",
+ "definition": {
+  "tex": "\\langle 0|\\bar b\\gamma^\\mu\\gamma_5 c|B_c^-(p)\\rangle = i p^\\mu f_{B_c}",
+  "conventions": "The normalisation in which f_pi+ is about 130 MeV (Gamma(P -> l nu) is proportional to f_P^2/(8 pi)); a source in the f_pi ~ 92 MeV normalisation must be multiplied by sqrt(2). The value is for the isospin-symmetric or charged meson as stated in the notes, in GeV."
+ },
+ "parametrisation": {
+  "form": "constant"
+ },
+ "parameters": {
+  "value": {
+   "value": 0.434,
+   "error": 0.015,
+   "cite": "value",
+   "note": "0.434(0.015) GeV as quoted; HPQCD 2015, Nf = 2+1+1, NRQCD b quarks"
+  }
+ },
+ "alternatives": [
+  {
+   "id": "fbc@1.0.0",
+   "why": "HPQCD 2012, the default"
+  }
+ ],
+ "validation": [],
+ "citations": [
+  {
+   "id": "value",
+   "source": "Colquhoun:2015oha, arXiv:1503.05762v2 (TeX source), Phys.Rev.D 91 (2015) 114509",
+   "locator": "Eq. (fbcval)",
+   "quote": "f_{B_c} = 0.434(15) \\mathrm{GeV} .",
+   "file": "../../sources/arxiv/1503.05762/hlvectors.tex",
+   "sha256": "1fdf034949f4a0cdfa41965595a987fe48567cd5d76f29ca93a9bb14a8e03b28"
+  }
+ ],
+ "notes": "Alternative to fbc."
+}

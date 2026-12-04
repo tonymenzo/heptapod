@@ -269,6 +269,13 @@ energy. Treat the PDF as a systematic, not a detail.
 Beam basics: `Beams:idA` / `Beams:idB` (default 2212), `Beams:frameType`
 (1 = collider CM), `Beams:eCM`.
 
+A fixed target (a proton beam dump, NuMI, the SPS) is `Beams:frameType = 2`
+with `Beams:eA` the beam energy and `Beams:eB = 0.` (the target at rest), and
+the particles come out in the lab frame. Harvest with
+`fold_hemispheres=false`: there is one forward cone, and folding would halve
+it. The card uses proton-proton collisions; a nuclear target changes the
+forward yields at the tens-of-percent level, which a study should state.
+
 ---
 
 ## 5. Reproducibility
@@ -358,6 +365,9 @@ HardQCD:all       = off
 ! Harvest parents at production -- list every species you intend to count.
 ! Anything not listed decays normally. Never disable a species whose
 ! daughters you also count.
+! 111:mayDecay    = off              ! pi0  (dark photons, ALPs, millicharges from pi0 decays)
+! 221:mayDecay    = off              ! eta
+! 331:mayDecay    = off              ! eta'
 ! 321:mayDecay    = off              ! K+-
 ! 431:mayDecay    = off              ! D_s+-
 

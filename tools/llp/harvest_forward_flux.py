@@ -78,7 +78,9 @@ class HarvestForwardFluxTool(BaseTool):
                     "therefore carries HALF the per-collision weight, so the "
                     "summed weight still equals the mean number of parents per "
                     "collision entering ONE forward cone -- which is what a "
-                    "single-arm detector sees. Set false to keep only pz>0.")
+                    "single-arm detector sees. Set false to keep only pz>0, "
+                    "and always for a fixed-target sample (one cone; the "
+                    "tool warns when the cones look asymmetric).")
     cap: int = RuntimeField(
         default=100000,
         description="Max harvested parents per species (default 100000; 0 = no "
@@ -198,6 +200,7 @@ class HarvestForwardFluxTool(BaseTool):
         seen = {name: 0 for name in names}          # for prescaling
         n_events = 0
         fold = bool(self.fold_hemispheres)
+        cones = [0, 0]                    # requested species inside the cone, pz>0 and pz<0
 
         # ----------------------- scan the events ----------------------- #
         # Read through the event IO layer, in chunks, so either format works
@@ -217,6 +220,8 @@ class HarvestForwardFluxTool(BaseTool):
                         pmag = math.sqrt(px * px + py * py + pz * pz)
                         if pmag <= 0.0:
                             continue
+                        if math.acos(max(-1.0, min(1.0, abs(pz) / pmag))) <= theta_max:
+                            cones[0 if pz > 0 else 1] += 1
                         theta = math.acos(max(-1.0, min(1.0, pz_used / pmag)))
                         if theta > theta_max:
                             continue
@@ -324,8 +329,24 @@ class HarvestForwardFluxTool(BaseTool):
         with open(man_path, "w") as fh:
             json.dump(manifest, fh, indent=2)
 
+        warnings = []
+        missing = [s["name"] for s in species if s["n_total"] == 0]
+        if missing:
+            ids = ", ".join(f"{name_to_pid.get(n)}:mayDecay = off" for n in missing if name_to_pid.get(n))
+            warnings.append(f"no {', '.join(missing)} harvested. A species the generator decays is gone "
+                            f"from the record before it is read; switch its decays off in the run card "
+                            f"({ids}) and regenerate, unless none is expected in the cone")
+        if fold and sum(cones) >= 20 and min(cones) < 0.2 * max(cones):
+            warnings.append(f"fold_hemispheres is on but the cones are asymmetric ({cones[0]} forward, "
+                            f"{cones[1]} backward): this looks like a fixed-target or asymmetric sample, "
+                            "where folding halves the weight of the one real cone. Set fold_hemispheres=false")
+        manifest["warnings"] = warnings
+        with open(man_path, "w") as fh:
+            json.dump(manifest, fh, indent=2)
+
         result = {
             "status": "ok",
+            **({"warnings": warnings} if warnings else {}),
             "n_events_read": n_events,
             "n_gen": n_gen,
             "sigma_gen_mb": sigma_gen,

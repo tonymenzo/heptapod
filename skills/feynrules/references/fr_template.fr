@@ -8,7 +8,7 @@
 (*   - phid -> A' A' coupling                                           *)
 (*   - LFV scalar Yukawa  yLFV * phid * (taubar P_R mu + h.c.)          *)
 (*                                                                      *)
-(* This template was derived from a working FR -> UFO -> MG5 pipeline.  *)
+(* This template runs through the FR -> UFO -> MG5 pipeline as is.      *)
 (* It exhibits all four "must do" patterns:                             *)
 (*   - InteractionOrderHierarchy with NP                                *)
 (*   - InteractionOrder tag on each BSM parameter                       *)

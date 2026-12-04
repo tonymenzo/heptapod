@@ -1,0 +1,2171 @@
+{
+ "experiment": "cms-13tev-run2@0.2.2",
+ "description": "Standard Model backgrounds for the common final states at this experiment, generated once as full events with Pythia 8 (showers, multiparton interactions, hadronization) and reused by every theory screened against it. Each final state lists the processes that make it and the events expected after the description's thresholds, efficiencies and triggers.",
+ "generation": {
+  "generate.py": {
+   "uri": "generation/generate.py",
+   "sha256": "f432fbb0b949dade57fc96386faef29967d9458db6c235ec8a67abfcdcce74b0"
+  },
+  "histograms.py": {
+   "uri": "generation/histograms.py",
+   "sha256": "4ccf7d951a73c3cfceb8b956d8c8f350abb27d94f62965df27dd3210aa151b40"
+  },
+  "validate.py": {
+   "uri": "generation/validate.py",
+   "sha256": "792b5fa1f6fd868f7e7735f473d9de6e0437b490d9d5eaee5668eb3bb137f6b8"
+  },
+  "build_library.py": {
+   "uri": "generation/build_library.py",
+   "sha256": "5f3c2d747377af6ce47811fb98ad1678f3e7801be3dc0df00e91c3bff9c2f78e"
+  }
+ },
+ "final_states": {
+  "2l": {
+   "label": "two leptons ($e$, $\\mu$)",
+   "requires": {
+    "l": 2
+   },
+   "cuts": {},
+   "selection": "the objects at the description's thresholds after its prompt response, and a prompt-region trigger",
+   "samples": [
+    {
+     "id": "dy-ll-m60-120",
+     "events": 189199550.5037364,
+     "selected_mc": 70826
+    },
+    {
+     "id": "dy-ll-m12-60",
+     "events": 21304484.445862133,
+     "selected_mc": 3492
+    },
+    {
+     "id": "tt-2l",
+     "events": 3894606.6974244444,
+     "selected_mc": 66570
+    },
+    {
+     "id": "dy-tautau-m60-120",
+     "events": 2599409.241737018,
+     "selected_mc": 1950
+    },
+    {
+     "id": "dy-ll-m120-400",
+     "events": 2539091.1901198127,
+     "selected_mc": 81741
+    },
+    {
+     "id": "ww-2l",
+     "events": 211089.39910838602,
+     "selected_mc": 23371
+    },
+    {
+     "id": "tt-2l-m1000-3000",
+     "events": 100904.49832199754,
+     "selected_mc": 32247
+    },
+    {
+     "id": "dy-tautau-m120-1500",
+     "events": 80539.89110359299,
+     "selected_mc": 2562
+    },
+    {
+     "id": "dy-ll-m400-1500",
+     "events": 41771.260829989114,
+     "selected_mc": 115423
+    },
+    {
+     "id": "wz-3l",
+     "events": 40843.911399239936,
+     "selected_mc": 64770
+    },
+    {
+     "id": "zz-4l",
+     "events": 8701.141943322551,
+     "selected_mc": 81360
+    },
+    {
+     "id": "ww-2l-m600",
+     "events": 6120.52590979156,
+     "selected_mc": 19067
+    },
+    {
+     "id": "wz-3l-m500",
+     "events": 4677.598631485574,
+     "selected_mc": 61972
+    },
+    {
+     "id": "dy-ll-m1500",
+     "events": 201.228499823194,
+     "selected_mc": 146432
+    },
+    {
+     "id": "tt-2l-m3000",
+     "events": 106.71771760408852,
+     "selected_mc": 24857
+    },
+    {
+     "id": "dy-tautau-m1500",
+     "events": 12.148580665563905,
+     "selected_mc": 8844
+    }
+   ],
+   "events": 220032110.40092573,
+   "histograms": {
+    "data": {
+     "uri": "histograms/2l.json",
+     "sha256": "944fe70e028ea23707b42c8198495b0a2e1a2c0ff373af6222bef0902bdbe430"
+    },
+    "figure": {
+     "uri": "histograms/2l.png",
+     "sha256": "92bf895cb5b619dd16a14e94ab0ffd05d9d669b7201a0c37d22ade3c5171d61b"
+    }
+   },
+   "observables": {
+    "m_ll": "$m_{\\ell\\ell}$ [GeV]",
+    "pt_l1": "leading lepton $p_T$ [GeV]",
+    "eta_l1": "leading lepton $\\eta$",
+    "n_l": "lepton multiplicity"
+   },
+   "validated": true
+  },
+  "e-mu": {
+   "label": "an electron and a muon",
+   "requires": {
+    "e": 1,
+    "mu": 1
+   },
+   "cuts": {},
+   "selection": "the objects at the description's thresholds after its prompt response, and a prompt-region trigger",
+   "samples": [
+    {
+     "id": "tt-2l",
+     "events": 1930182.5197894415,
+     "selected_mc": 32992
+    },
+    {
+     "id": "dy-tautau-m60-120",
+     "events": 1108121.9189522855,
+     "selected_mc": 831
+    },
+    {
+     "id": "ww-2l",
+     "events": 104055.57588674402,
+     "selected_mc": 11521
+    },
+    {
+     "id": "tt-2l-m1000-3000",
+     "events": 50964.716897288075,
+     "selected_mc": 16287
+    },
+    {
+     "id": "dy-tautau-m120-1500",
+     "events": 39422.43518343806,
+     "selected_mc": 1254
+    },
+    {
+     "id": "wz-3l",
+     "events": 13260.522665641078,
+     "selected_mc": 21028
+    },
+    {
+     "id": "ww-2l-m600",
+     "events": 3023.9313151055276,
+     "selected_mc": 9421
+    },
+    {
+     "id": "wz-3l-m500",
+     "events": 1312.851689403864,
+     "selected_mc": 17394
+    },
+    {
+     "id": "tt-2l-m3000",
+     "events": 53.618112374120976,
+     "selected_mc": 12489
+    },
+    {
+     "id": "dy-tautau-m1500",
+     "events": 6.021603363847825,
+     "selected_mc": 4384
+    }
+   ],
+   "events": 3250404.1120950854,
+   "histograms": {
+    "data": {
+     "uri": "histograms/e-mu.json",
+     "sha256": "318bbe029c9e89418cd6546f437f1bf4bef4258437594a0c1eefabec25592a87"
+    },
+    "figure": {
+     "uri": "histograms/e-mu.png",
+     "sha256": "a87112acfb81a55b78bd8c1072cfe76372f7df089f2a6bfd557bf81dcd1e0320"
+    }
+   },
+   "observables": {
+    "m_emu": "$m_{e\\mu}$ [GeV]",
+    "pt_l1": "leading lepton $p_T$ [GeV]",
+    "met": "$p_T^{\\mathrm{miss}}$ [GeV]",
+    "n_l": "lepton multiplicity"
+   }
+  },
+  "3l": {
+   "label": "three leptons",
+   "requires": {
+    "l": 3
+   },
+   "cuts": {},
+   "selection": "the objects at the description's thresholds after its prompt response, and a prompt-region trigger",
+   "samples": [
+    {
+     "id": "wz-3l",
+     "events": 16402.496370752247,
+     "selected_mc": 26011
+    },
+    {
+     "id": "zz-4l",
+     "events": 5878.055964705695,
+     "selected_mc": 54963
+    },
+    {
+     "id": "wz-3l-m500",
+     "events": 1451.1720977175653,
+     "selected_mc": 19226
+    }
+   ],
+   "events": 23731.724433175506,
+   "histograms": {
+    "data": {
+     "uri": "histograms/3l.json",
+     "sha256": "da8a46a7aae8397c44b9e05d692b637342c09e0f4594d72d0ad1ff590d10ac10"
+    },
+    "figure": {
+     "uri": "histograms/3l.png",
+     "sha256": "f4b7839b94c359deb604e1707f8389dcf79eb00924c3d592b20e1a03bfc5f0e3"
+    }
+   },
+   "observables": {
+    "m_3l": "$m_{3\\ell}$ [GeV]",
+    "pt_l3": "third lepton $p_T$ [GeV]",
+    "met": "$p_T^{\\mathrm{miss}}$ [GeV]",
+    "n_l": "lepton multiplicity"
+   }
+  },
+  "4l": {
+   "label": "four leptons",
+   "requires": {
+    "l": 4
+   },
+   "cuts": {},
+   "selection": "the objects at the description's thresholds after its prompt response, and a prompt-region trigger",
+   "samples": [
+    {
+     "id": "zz-4l",
+     "events": 2429.2733039400005,
+     "selected_mc": 22715
+    }
+   ],
+   "events": 2429.2733039400005,
+   "histograms": {
+    "data": {
+     "uri": "histograms/4l.json",
+     "sha256": "96531f1de207358d623af1b7b3c59e15da359ec7974a19b724ad80a26fccffe4"
+    },
+    "figure": {
+     "uri": "histograms/4l.png",
+     "sha256": "3729011b4075565a781f2cb1b735791d1bed10a4f01f67077a5efe101f6c1220"
+    }
+   },
+   "observables": {
+    "m_4l": "$m_{4\\ell}$ [GeV]",
+    "m_z1": "$m_{Z_1}$ [GeV]",
+    "pt_l4": "fourth lepton $p_T$ [GeV]",
+    "n_l": "lepton multiplicity"
+   }
+  },
+  "l-met": {
+   "label": "a lepton and missing $p_T$",
+   "requires": {
+    "l": 1
+   },
+   "cuts": {
+    "met_min": 30
+   },
+   "selection": "the objects at the description's thresholds after its prompt response, and a prompt-region trigger",
+   "samples": [
+    {
+     "id": "w-lv-m40-200",
+     "events": 39261833.58701186,
+     "selected_mc": 1250
+    },
+    {
+     "id": "tt-2l",
+     "events": 4392722.221975865,
+     "selected_mc": 75084
+    },
+    {
+     "id": "w-lv-m200-1000",
+     "events": 639901.1326804964,
+     "selected_mc": 24857
+    },
+    {
+     "id": "dy-tautau-m60-120",
+     "events": 575214.6328874611,
+     "selected_mc": 432
+    },
+    {
+     "id": "ww-2l",
+     "events": 196290.1092950519,
+     "selected_mc": 21732
+    },
+    {
+     "id": "tt-2l-m1000-3000",
+     "events": 141230.85124850518,
+     "selected_mc": 45135
+    },
+    {
+     "id": "dy-tautau-m120-1500",
+     "events": 55737.95284970273,
+     "selected_mc": 1773
+    },
+    {
+     "id": "wz-3l",
+     "events": 30258.06124567666,
+     "selected_mc": 47983
+    },
+    {
+     "id": "ww-2l-m600",
+     "events": 8952.06982102501,
+     "selected_mc": 27889
+    },
+    {
+     "id": "wz-3l-m500",
+     "events": 3905.4552964909276,
+     "selected_mc": 51742
+    },
+    {
+     "id": "w-lv-m1000",
+     "events": 3171.3649234693826,
+     "selected_mc": 59807
+    },
+    {
+     "id": "tt-2l-m3000",
+     "events": 196.3243559821354,
+     "selected_mc": 45728
+    },
+    {
+     "id": "dy-tautau-m1500",
+     "events": 50.02968026126583,
+     "selected_mc": 36421
+    }
+   ],
+   "events": 45309463.79327185,
+   "histograms": {
+    "data": {
+     "uri": "histograms/l-met.json",
+     "sha256": "ae3c7a3f280f2fa5b3805f30ed12a03d7b4efed7b9e437ffe4f09fcc19b1c4fe"
+    },
+    "figure": {
+     "uri": "histograms/l-met.png",
+     "sha256": "f46d077975e75450cbf85c7cbac317ff73bcc8108fd7bc4a0b235557bff94f84"
+    }
+   },
+   "observables": {
+    "mt": "$m_T(\\ell, p_T^{\\mathrm{miss}})$ [GeV]",
+    "met": "$p_T^{\\mathrm{miss}}$ [GeV]",
+    "pt_l1": "leading lepton $p_T$ [GeV]",
+    "n_l": "lepton multiplicity"
+   }
+  },
+  "gamma-gamma": {
+   "label": "two photons",
+   "requires": {
+    "gamma": 2
+   },
+   "cuts": {},
+   "selection": "the objects at the description's thresholds after its prompt response, and a prompt-region trigger",
+   "samples": [
+    {
+     "id": "aa-pt20-200",
+     "events": 1828827.8377376653,
+     "selected_mc": 17905
+    },
+    {
+     "id": "aa-pt200",
+     "events": 4172.472272683636,
+     "selected_mc": 45045
+    }
+   ],
+   "events": 1833000.310010349,
+   "histograms": {
+    "data": {
+     "uri": "histograms/gamma-gamma.json",
+     "sha256": "d9a54e86f2edffd1cd3311bff848bd810f6b8cade3e3f74517bf7fc1093721dd"
+    },
+    "figure": {
+     "uri": "histograms/gamma-gamma.png",
+     "sha256": "2f568424a3db172565b1c7cddd01657c35187e2cb3303403f7819e92288542d1"
+    }
+   },
+   "observables": {
+    "m_gg": "$m_{\\gamma\\gamma}$ [GeV]",
+    "pt_g1": "leading photon $p_T$ [GeV]",
+    "eta_g1": "leading photon $\\eta$",
+    "n_gamma": "photon multiplicity"
+   }
+  },
+  "3gamma": {
+   "label": "three photons",
+   "requires": {
+    "gamma": 3
+   },
+   "cuts": {},
+   "selection": "the objects at the description's thresholds after its prompt response, and a prompt-region trigger",
+   "samples": [
+    {
+     "id": "aa-pt20-200",
+     "events": 194.07097551196674,
+     "selected_mc": 2
+    },
+    {
+     "id": "aj-pt400",
+     "events": 34.764418505111166,
+     "selected_mc": 11
+    },
+    {
+     "id": "aa-pt200",
+     "events": 23.407155438598235,
+     "selected_mc": 253
+    },
+    {
+     "id": "aj-pt20-100",
+     "events": 0.0,
+     "selected_mc": 0
+    },
+    {
+     "id": "aj-pt100-400",
+     "events": 0.0,
+     "selected_mc": 0
+    },
+    {
+     "id": "jj-pt20-100",
+     "events": 0.0,
+     "selected_mc": 0
+    }
+   ],
+   "events": 252.24254945567614,
+   "histograms": {
+    "data": {
+     "uri": "histograms/3gamma.json",
+     "sha256": "eecb0df26138b2819b27fc93369e08eede3b7a75abef5d990b638035274cd80a"
+    },
+    "figure": {
+     "uri": "histograms/3gamma.png",
+     "sha256": "284369a666c06a22d2b471454cee1c3153a28f5ce758395ef38db63467294f9a"
+    }
+   },
+   "observables": {
+    "m_3g": "$m_{3\\gamma}$ [GeV]",
+    "pt_g1": "leading photon $p_T$ [GeV]",
+    "pt_g3": "third photon $p_T$ [GeV]",
+    "n_gamma": "photon multiplicity"
+   }
+  },
+  "gamma-met": {
+   "label": "a photon and missing $p_T$",
+   "requires": {
+    "gamma": 1
+   },
+   "cuts": {
+    "met_min": 100,
+    "veto": [
+     "l"
+    ]
+   },
+   "selection": "the objects at the description's thresholds after its prompt response, and a prompt-region trigger",
+   "samples": [
+    {
+     "id": "za-vva",
+     "events": 4522.680902545722,
+     "selected_mc": 14189
+    },
+    {
+     "id": "aj-pt100-400",
+     "events": 1742.4917924409149,
+     "selected_mc": 2
+    },
+    {
+     "id": "wa-lva",
+     "events": 1190.750775788776,
+     "selected_mc": 2742
+    },
+    {
+     "id": "aj-pt400",
+     "events": 800.3406740565292,
+     "selected_mc": 264
+    }
+   ],
+   "events": 8256.264144831943,
+   "histograms": {
+    "data": {
+     "uri": "histograms/gamma-met.json",
+     "sha256": "a96274cf70f5880cea44b8421d6abff7ce5c515691d3d4f542b3d8eb4951dfbe"
+    },
+    "figure": {
+     "uri": "histograms/gamma-met.png",
+     "sha256": "92f0779af20eba8175b5f7c9c5dc19bcaa6c1d2b24ad4c2eafc04bfb3b8d24b0"
+    }
+   },
+   "observables": {
+    "pt_g1": "leading photon $p_T$ [GeV]",
+    "met": "$p_T^{\\mathrm{miss}}$ [GeV]",
+    "eta_g1": "leading photon $\\eta$",
+    "n_gamma": "photon multiplicity"
+   }
+  },
+  "jet-met": {
+   "label": "jets and missing $p_T$",
+   "requires": {
+    "jet": 1
+   },
+   "cuts": {
+    "met_min": 250,
+    "veto": [
+     "l",
+     "gamma"
+    ]
+   },
+   "selection": "the objects at the description's thresholds after its prompt response, and a prompt-region trigger",
+   "samples": [
+    {
+     "id": "zj-vvj-pt150-500",
+     "events": 680697.2662620529,
+     "selected_mc": 15427
+    },
+    {
+     "id": "wj-lvj-pt150-500",
+     "events": 395051.40935441625,
+     "selected_mc": 2289
+    },
+    {
+     "id": "zj-vvj-pt500",
+     "events": 27460.546882972056,
+     "selected_mc": 93104
+    },
+    {
+     "id": "wj-lvj-pt500",
+     "events": 26499.52279109667,
+     "selected_mc": 23641
+    },
+    {
+     "id": "tt-2l",
+     "events": 9190.938591991642,
+     "selected_mc": 157
+    },
+    {
+     "id": "tt-2l-m1000-3000",
+     "events": 2260.9284865157038,
+     "selected_mc": 723
+    },
+    {
+     "id": "tt-2l-m3000",
+     "events": 10.088928857696247,
+     "selected_mc": 2350
+    }
+   ],
+   "events": 1141170.701297903,
+   "histograms": {
+    "data": {
+     "uri": "histograms/jet-met.json",
+     "sha256": "0dac2484b147e1ea0f38df343033e51e145671fac3829510b4e337850b29a972"
+    },
+    "figure": {
+     "uri": "histograms/jet-met.png",
+     "sha256": "a39f8e0055e75145c95373a25ac90a8763c3da979f07b3ffba0cd172861637a4"
+    }
+   },
+   "observables": {
+    "met": "$p_T^{\\mathrm{miss}}$ [GeV]",
+    "pt_j1": "leading jet $p_T$ [GeV]",
+    "ht": "$H_T$ [GeV]",
+    "n_jet": "jet multiplicity"
+   }
+  }
+ },
+ "stated": [
+  {
+   "region": "displaced-muon",
+   "regime": "displaced",
+   "events": 8,
+   "rel_unc": 1.0,
+   "luminosity_fb": 97.6,
+   "cite": "dv-bkg",
+   "rationale": "For dimuon masses above 20 GeV, 4 STA-STA and 4 STA-TMS events were observed in 97.6 fb$^{-1}$, consistent with background; the TMS-TMS category is shown only in figures and is not counted. Below 20 GeV the count is 23."
+  },
+  {
+   "region": "displaced-jets",
+   "regime": "displaced",
+   "events": 0.75,
+   "rel_unc": 0.78,
+   "luminosity_fb": 95.9,
+   "cite": "dj-bkg",
+   "rationale": "The predicted background in the signal region, with the statistical and systematic uncertainties added in quadrature (0.59 events)."
+  }
+ ],
+ "quoted": [
+  {
+   "id": "multijet",
+   "label": "jets only (dijet and multijet)",
+   "treatment": "QCD multijet production is not simulated: the hard process misses the jet energy response and the tails. A dijet signal is compared with the background fitted to data in the CMS dijet search, quoted per dijet-mass bin from its HEPData record when a theory needs it.",
+   "cite": [
+    "trig-ht"
+   ]
+  },
+  {
+   "id": "nonprompt",
+   "label": "same-sign and nonprompt leptons, and multijet events faking leptons or photons",
+   "treatment": "The screen makes photons and electrons from the samples' jets, and photons from their electrons, at the description's misidentification rates, as weights per event. Multijet production is simulated only at 20 < pT < 100 GeV (jj-pt20-100, in the three-photon final state), and nonprompt leptons from heavy-flavour decays are not counted. Where these matter they are quoted from the published search whose final state matches the theory's.",
+   "cite": []
+  }
+ ],
+ "samples": [
+  {
+   "id": "aa-pt20-200",
+   "process": "p p > gamma gamma, 20 < pT < 200 GeV",
+   "generator": "Pythia 8.317",
+   "level": "full events (showers, multiparton interactions, hadronization, decays), stored as truth objects",
+   "objects": {
+    "R": 0.4,
+    "jet_ptmin": 20.0,
+    "jet_eta_max": 4.9,
+    "isolation_cone": 0.3
+   },
+   "settings": [
+    "Beams:eCM = 13000",
+    "Next:numberCount = 0",
+    "Init:showChangedSettings = off",
+    "Init:showProcesses = off",
+    "Init:showChangedParticleData = off",
+    "Next:numberShowEvent = 0",
+    "Next:numberShowProcess = 0",
+    "Next:numberShowInfo = 0",
+    "Random:setSeed = on",
+    "PromptPhoton:ffbar2gammagamma = on",
+    "PromptPhoton:gg2gammagamma = on",
+    "PhaseSpace:pTHatMin = 20",
+    "PhaseSpace:pTHatMax = 200",
+    "Random:seed = 801"
+   ],
+   "cross_section_pb": 148.03278071088232,
+   "cross_section_error_pb": 0.16966623202337971,
+   "events": 200000,
+   "file": {
+    "uri": "samples/aa-pt20-200.objects.jsonl.gz",
+    "sha256": "57d2cc8ed65585fd114b169c118b267dbd1aa492808f2faff58e8037d71c8f4d"
+   },
+   "k_factor": 1.0,
+   "source": "none: leading order, an assumption",
+   "reach": null,
+   "seconds": 3743.0,
+   "final_states": [
+    "gamma-gamma",
+    "3gamma"
+   ]
+  },
+  {
+   "id": "aa-pt200",
+   "process": "p p > gamma gamma, pT > 200 GeV",
+   "generator": "Pythia 8.317",
+   "level": "full events (showers, multiparton interactions, hadronization, decays), stored as truth objects",
+   "objects": {
+    "R": 0.4,
+    "jet_ptmin": 20.0,
+    "jet_eta_max": 4.9,
+    "isolation_cone": 0.3
+   },
+   "settings": [
+    "Beams:eCM = 13000",
+    "Next:numberCount = 0",
+    "Init:showChangedSettings = off",
+    "Init:showProcesses = off",
+    "Init:showChangedParticleData = off",
+    "Next:numberShowEvent = 0",
+    "Next:numberShowProcess = 0",
+    "Next:numberShowInfo = 0",
+    "Random:setSeed = on",
+    "PromptPhoton:ffbar2gammagamma = on",
+    "PromptPhoton:gg2gammagamma = on",
+    "PhaseSpace:pTHatMin = 200",
+    "Random:seed = 802"
+   ],
+   "cross_section_pb": 0.06712191072245359,
+   "cross_section_error_pb": 0.00011134413938727003,
+   "events": 100000,
+   "file": {
+    "uri": "samples/aa-pt200.objects.jsonl.gz",
+    "sha256": "c46b5291aa7cd8e050302649fc1b5f482ee08ad5d0fce2fc9ac84654d658e783"
+   },
+   "k_factor": 1.0,
+   "source": "none: leading order, an assumption",
+   "reach": null,
+   "seconds": 2036.8,
+   "final_states": [
+    "gamma-gamma",
+    "3gamma"
+   ]
+  },
+  {
+   "id": "aj-pt100-400",
+   "process": "p p > gamma j, 100 < pT < 400 GeV",
+   "generator": "Pythia 8.317",
+   "level": "full events (showers, multiparton interactions, hadronization, decays), stored as truth objects",
+   "objects": {
+    "R": 0.4,
+    "jet_ptmin": 20.0,
+    "jet_eta_max": 4.9,
+    "isolation_cone": 0.3
+   },
+   "settings": [
+    "Beams:eCM = 13000",
+    "Next:numberCount = 0",
+    "Init:showChangedSettings = off",
+    "Init:showProcesses = off",
+    "Init:showChangedParticleData = off",
+    "Next:numberShowEvent = 0",
+    "Next:numberShowProcess = 0",
+    "Next:numberShowInfo = 0",
+    "Random:setSeed = on",
+    "PromptPhoton:qg2qgamma = on",
+    "PromptPhoton:qqbar2ggamma = on",
+    "PhaseSpace:pTHatMin = 100",
+    "PhaseSpace:pTHatMax = 400",
+    "Random:seed = 811"
+   ],
+   "cross_section_pb": 664.5659010072138,
+   "cross_section_error_pb": 1.0940063992785116,
+   "events": 100000,
+   "file": {
+    "uri": "samples/aj-pt100-400.objects.jsonl.gz",
+    "sha256": "edfc10b5f0249843d92a0046726699432c9d9e19c9530fd8433d4e15e4785671"
+   },
+   "k_factor": 1.0,
+   "source": "none: leading order, an assumption",
+   "reach": null,
+   "seconds": 2219.7,
+   "final_states": [
+    "3gamma",
+    "gamma-met"
+   ]
+  },
+  {
+   "id": "aj-pt20-100",
+   "process": "p p > gamma j, 20 < pT < 100 GeV",
+   "generator": "Pythia 8.317",
+   "level": "full events (showers, multiparton interactions, hadronization, decays), stored as truth objects",
+   "objects": {
+    "R": 0.4,
+    "jet_ptmin": 20.0,
+    "jet_eta_max": 4.9,
+    "isolation_cone": 0.3
+   },
+   "settings": [
+    "Beams:eCM = 13000",
+    "Next:numberCount = 0",
+    "Init:showChangedSettings = off",
+    "Init:showProcesses = off",
+    "Init:showChangedParticleData = off",
+    "Next:numberShowEvent = 0",
+    "Next:numberShowProcess = 0",
+    "Next:numberShowInfo = 0",
+    "Random:setSeed = on",
+    "PromptPhoton:qg2qgamma = on",
+    "PromptPhoton:qqbar2ggamma = on",
+    "PhaseSpace:pTHatMin = 20",
+    "PhaseSpace:pTHatMax = 100",
+    "Random:seed = 813"
+   ],
+   "cross_section_pb": 153723.96542708977,
+   "cross_section_error_pb": 242.55979859290727,
+   "events": 100000,
+   "file": {
+    "uri": "samples/aj-pt20-100.objects.jsonl.gz",
+    "sha256": "78f602504358a8b02fc5ce59f2353ef125081a6734598e48f6ef5febdd6f56ad"
+   },
+   "k_factor": 1.0,
+   "source": "none: leading order, an assumption",
+   "reach": null,
+   "seconds": 1547.6,
+   "final_states": [
+    "3gamma"
+   ]
+  },
+  {
+   "id": "aj-pt400",
+   "process": "p p > gamma j, pT > 400 GeV",
+   "generator": "Pythia 8.317",
+   "level": "full events (showers, multiparton interactions, hadronization, decays), stored as truth objects",
+   "objects": {
+    "R": 0.4,
+    "jet_ptmin": 20.0,
+    "jet_eta_max": 4.9,
+    "isolation_cone": 0.3
+   },
+   "settings": [
+    "Beams:eCM = 13000",
+    "Next:numberCount = 0",
+    "Init:showChangedSettings = off",
+    "Init:showProcesses = off",
+    "Init:showChangedParticleData = off",
+    "Next:numberShowEvent = 0",
+    "Next:numberShowProcess = 0",
+    "Next:numberShowInfo = 0",
+    "Random:setSeed = on",
+    "PromptPhoton:qg2qgamma = on",
+    "PromptPhoton:qqbar2ggamma = on",
+    "PhaseSpace:pTHatMin = 400",
+    "Random:seed = 812"
+   ],
+   "cross_section_pb": 2.200140402829642,
+   "cross_section_error_pb": 0.003883586642793322,
+   "events": 100000,
+   "file": {
+    "uri": "samples/aj-pt400.objects.jsonl.gz",
+    "sha256": "28d5e5024137dcaf4efbfccba1621554544e13cc87afa6d37c43923a6e527879"
+   },
+   "k_factor": 1.0,
+   "source": "none: leading order, an assumption",
+   "reach": null,
+   "seconds": 2276.7,
+   "final_states": [
+    "3gamma",
+    "gamma-met"
+   ]
+  },
+  {
+   "id": "dy-ll-m12-60",
+   "process": "p p > gamma*/Z > l+ l-, 12 < m_ll < 60 GeV",
+   "generator": "Pythia 8.317",
+   "level": "full events (showers, multiparton interactions, hadronization, decays), stored as truth objects",
+   "objects": {
+    "R": 0.4,
+    "jet_ptmin": 20.0,
+    "jet_eta_max": 4.9,
+    "isolation_cone": 0.3
+   },
+   "settings": [
+    "Beams:eCM = 13000",
+    "Next:numberCount = 0",
+    "Init:showChangedSettings = off",
+    "Init:showProcesses = off",
+    "Init:showChangedParticleData = off",
+    "Next:numberShowEvent = 0",
+    "Next:numberShowProcess = 0",
+    "Next:numberShowInfo = 0",
+    "Random:setSeed = on",
+    "WeakSingleBoson:ffbar2gmZ = on",
+    "PhaseSpace:mHatMin = 12",
+    "PhaseSpace:mHatMax = 60",
+    "23:onMode = off",
+    "23:onIfAny = 11 13",
+    "23:mMin = 4",
+    "23:mMax = 13000",
+    "Random:seed = 101"
+   ],
+   "cross_section_pb": 6678.414939509253,
+   "cross_section_error_pb": 7.4347613087877535,
+   "events": 200000,
+   "file": {
+    "uri": "samples/dy-ll-m12-60.objects.jsonl.gz",
+    "sha256": "a63a64883c0331aa127a4c3ef215a121b0795a94cfec06005aeee314aad21c1e"
+   },
+   "k_factor": 1.324,
+   "source": "1928 pb (NNLO QCD, NLO EW, FEWZ, per flavour, 60-120 GeV; CMS-EXO-19-019 Sec. 9) / 1455.7 pb (Pythia LO)",
+   "reach": {
+    "mass_max_gev": 60.0,
+    "rationale": "The products of the hard scattering share its invariant mass, which the generation bounds by PhaseSpace:mHatMax, and any subset of them has a mass no larger. Showers only lower it. Objects from initial-state radiation or multiparton interactions are not bounded."
+   },
+   "seconds": 3759.4,
+   "final_states": [
+    "2l"
+   ]
+  },
+  {
+   "id": "dy-ll-m120-400",
+   "process": "p p > gamma*/Z > l+ l-, 120 < m_ll < 400 GeV",
+   "generator": "Pythia 8.317",
+   "level": "full events (showers, multiparton interactions, hadronization, decays), stored as truth objects",
+   "objects": {
+    "R": 0.4,
+    "jet_ptmin": 20.0,
+    "jet_eta_max": 4.9,
+    "isolation_cone": 0.3
+   },
+   "settings": [
+    "Beams:eCM = 13000",
+    "Next:numberCount = 0",
+    "Init:showChangedSettings = off",
+    "Init:showProcesses = off",
+    "Init:showChangedParticleData = off",
+    "Next:numberShowEvent = 0",
+    "Next:numberShowProcess = 0",
+    "Next:numberShowInfo = 0",
+    "Random:setSeed = on",
+    "WeakSingleBoson:ffbar2gmZ = on",
+    "PhaseSpace:mHatMin = 120",
+    "PhaseSpace:mHatMax = 400",
+    "23:onMode = off",
+    "23:onIfAny = 11 13",
+    "23:mMin = 4",
+    "23:mMax = 13000",
+    "Random:seed = 103"
+   ],
+   "cross_section_pb": 34.00183369882364,
+   "cross_section_error_pb": 0.03453395529629028,
+   "events": 200000,
+   "file": {
+    "uri": "samples/dy-ll-m120-400.objects.jsonl.gz",
+    "sha256": "8998ee7d1be304aeaff91e33817b0dc6090ca7da9f83422d51aa49d5a1a19aae"
+   },
+   "k_factor": 1.324,
+   "source": "1928 pb (NNLO QCD, NLO EW, FEWZ, per flavour, 60-120 GeV; CMS-EXO-19-019 Sec. 9) / 1455.7 pb (Pythia LO)",
+   "reach": {
+    "mass_max_gev": 400.0,
+    "rationale": "The products of the hard scattering share its invariant mass, which the generation bounds by PhaseSpace:mHatMax, and any subset of them has a mass no larger. Showers only lower it. Objects from initial-state radiation or multiparton interactions are not bounded."
+   },
+   "seconds": 4068.6,
+   "final_states": [
+    "2l"
+   ]
+  },
+  {
+   "id": "dy-ll-m1500",
+   "process": "p p > gamma*/Z > l+ l-, m_ll > 1500 GeV",
+   "generator": "Pythia 8.317",
+   "level": "full events (showers, multiparton interactions, hadronization, decays), stored as truth objects",
+   "objects": {
+    "R": 0.4,
+    "jet_ptmin": 20.0,
+    "jet_eta_max": 4.9,
+    "isolation_cone": 0.3
+   },
+   "settings": [
+    "Beams:eCM = 13000",
+    "Next:numberCount = 0",
+    "Init:showChangedSettings = off",
+    "Init:showProcesses = off",
+    "Init:showChangedParticleData = off",
+    "Next:numberShowEvent = 0",
+    "Next:numberShowProcess = 0",
+    "Next:numberShowInfo = 0",
+    "Random:setSeed = on",
+    "WeakSingleBoson:ffbar2gmZ = on",
+    "PhaseSpace:mHatMin = 1500",
+    "PhaseSpace:mHatMax = -1",
+    "23:onMode = off",
+    "23:onIfAny = 11 13",
+    "23:mMin = 4",
+    "23:mMax = 13000",
+    "Random:seed = 105"
+   ],
+   "cross_section_pb": 0.0015042401996398609,
+   "cross_section_error_pb": 1.972028564969295e-06,
+   "events": 200000,
+   "file": {
+    "uri": "samples/dy-ll-m1500.objects.jsonl.gz",
+    "sha256": "6937a20fd8b8a049cac318ac7d7dfad1cf28623ba95c76b27cb21b139f88661f"
+   },
+   "k_factor": 1.324,
+   "source": "1928 pb (NNLO QCD, NLO EW, FEWZ, per flavour, 60-120 GeV; CMS-EXO-19-019 Sec. 9) / 1455.7 pb (Pythia LO)",
+   "reach": null,
+   "seconds": 3966.4,
+   "final_states": [
+    "2l"
+   ]
+  },
+  {
+   "id": "dy-ll-m400-1500",
+   "process": "p p > gamma*/Z > l+ l-, 400 < m_ll < 1500 GeV",
+   "generator": "Pythia 8.317",
+   "level": "full events (showers, multiparton interactions, hadronization, decays), stored as truth objects",
+   "objects": {
+    "R": 0.4,
+    "jet_ptmin": 20.0,
+    "jet_eta_max": 4.9,
+    "isolation_cone": 0.3
+   },
+   "settings": [
+    "Beams:eCM = 13000",
+    "Next:numberCount = 0",
+    "Init:showChangedSettings = off",
+    "Init:showProcesses = off",
+    "Init:showChangedParticleData = off",
+    "Next:numberShowEvent = 0",
+    "Next:numberShowProcess = 0",
+    "Next:numberShowInfo = 0",
+    "Random:setSeed = on",
+    "WeakSingleBoson:ffbar2gmZ = on",
+    "PhaseSpace:mHatMin = 400",
+    "PhaseSpace:mHatMax = 1500",
+    "23:onMode = off",
+    "23:onIfAny = 11 13",
+    "23:mMin = 4",
+    "23:mMax = 13000",
+    "Random:seed = 104"
+   ],
+   "cross_section_pb": 0.39613829998828304,
+   "cross_section_error_pb": 0.00044662146706758146,
+   "events": 200000,
+   "file": {
+    "uri": "samples/dy-ll-m400-1500.objects.jsonl.gz",
+    "sha256": "658619ff523796878fd78381386cff3abab375bf0622221e84a40a5c62e8bd26"
+   },
+   "k_factor": 1.324,
+   "source": "1928 pb (NNLO QCD, NLO EW, FEWZ, per flavour, 60-120 GeV; CMS-EXO-19-019 Sec. 9) / 1455.7 pb (Pythia LO)",
+   "reach": {
+    "mass_max_gev": 1500.0,
+    "rationale": "The products of the hard scattering share its invariant mass, which the generation bounds by PhaseSpace:mHatMax, and any subset of them has a mass no larger. Showers only lower it. Objects from initial-state radiation or multiparton interactions are not bounded."
+   },
+   "seconds": 4170.4,
+   "final_states": [
+    "2l"
+   ]
+  },
+  {
+   "id": "dy-ll-m60-120",
+   "process": "p p > gamma*/Z > l+ l-, 60 < m_ll < 120 GeV",
+   "generator": "Pythia 8.317",
+   "level": "full events (showers, multiparton interactions, hadronization, decays), stored as truth objects",
+   "objects": {
+    "R": 0.4,
+    "jet_ptmin": 20.0,
+    "jet_eta_max": 4.9,
+    "isolation_cone": 0.3
+   },
+   "settings": [
+    "Beams:eCM = 13000",
+    "Next:numberCount = 0",
+    "Init:showChangedSettings = off",
+    "Init:showProcesses = off",
+    "Init:showChangedParticleData = off",
+    "Next:numberShowEvent = 0",
+    "Next:numberShowProcess = 0",
+    "Next:numberShowInfo = 0",
+    "Random:setSeed = on",
+    "WeakSingleBoson:ffbar2gmZ = on",
+    "PhaseSpace:mHatMin = 60",
+    "PhaseSpace:mHatMax = 120",
+    "23:onMode = off",
+    "23:onIfAny = 11 13",
+    "23:mMin = 4",
+    "23:mMax = 13000",
+    "Random:seed = 102"
+   ],
+   "cross_section_pb": 2924.0999289391398,
+   "cross_section_error_pb": 3.8516185133131753,
+   "events": 200000,
+   "file": {
+    "uri": "samples/dy-ll-m60-120.objects.jsonl.gz",
+    "sha256": "712756d4d8b07000b279bf68d0140e2e7d16462b1b3ff6973166e1a89ebf47bb"
+   },
+   "k_factor": 1.324,
+   "source": "1928 pb (NNLO QCD, NLO EW, FEWZ, per flavour, 60-120 GeV; CMS-EXO-19-019 Sec. 9) / 1455.7 pb (Pythia LO)",
+   "reach": {
+    "mass_max_gev": 120.0,
+    "rationale": "The products of the hard scattering share its invariant mass, which the generation bounds by PhaseSpace:mHatMax, and any subset of them has a mass no larger. Showers only lower it. Objects from initial-state radiation or multiparton interactions are not bounded."
+   },
+   "seconds": 4028.0,
+   "final_states": [
+    "2l"
+   ]
+  },
+  {
+   "id": "dy-tautau-m120-1500",
+   "process": "p p > gamma*/Z > tau+ tau-, 120 < m_tautau < 1500 GeV",
+   "generator": "Pythia 8.317",
+   "level": "full events (showers, multiparton interactions, hadronization, decays), stored as truth objects",
+   "objects": {
+    "R": 0.4,
+    "jet_ptmin": 20.0,
+    "jet_eta_max": 4.9,
+    "isolation_cone": 0.3
+   },
+   "settings": [
+    "Beams:eCM = 13000",
+    "Next:numberCount = 0",
+    "Init:showChangedSettings = off",
+    "Init:showProcesses = off",
+    "Init:showChangedParticleData = off",
+    "Next:numberShowEvent = 0",
+    "Next:numberShowProcess = 0",
+    "Next:numberShowInfo = 0",
+    "Random:setSeed = on",
+    "WeakSingleBoson:ffbar2gmZ = on",
+    "PhaseSpace:mHatMin = 120",
+    "PhaseSpace:mHatMax = 1500",
+    "23:onMode = off",
+    "23:onIfAny = 15",
+    "WeakZ0:gmZmode = 0",
+    "Random:seed = 703"
+   ],
+   "cross_section_pb": 17.20513404906994,
+   "cross_section_error_pb": 0.026479043796541195,
+   "events": 100000,
+   "file": {
+    "uri": "samples/dy-tautau-m120-1500.objects.jsonl.gz",
+    "sha256": "61d84d5fe51430d1120f00e388efb0345e10f3bf10bff14fa39a85e764170866"
+   },
+   "k_factor": 1.324,
+   "source": "1928 pb (NNLO QCD, NLO EW, FEWZ, per flavour, 60-120 GeV; CMS-EXO-19-019 Sec. 9) / 1455.7 pb (Pythia LO)",
+   "reach": {
+    "mass_max_gev": 1500.0,
+    "rationale": "The products of the hard scattering share its invariant mass, which the generation bounds by PhaseSpace:mHatMax, and any subset of them has a mass no larger. Showers only lower it. Objects from initial-state radiation or multiparton interactions are not bounded."
+   },
+   "seconds": 2096.4,
+   "final_states": [
+    "2l",
+    "e-mu",
+    "l-met"
+   ]
+  },
+  {
+   "id": "dy-tautau-m1500",
+   "process": "p p > gamma*/Z > tau+ tau-, m_tautau > 1500 GeV",
+   "generator": "Pythia 8.317",
+   "level": "full events (showers, multiparton interactions, hadronization, decays), stored as truth objects",
+   "objects": {
+    "R": 0.4,
+    "jet_ptmin": 20.0,
+    "jet_eta_max": 4.9,
+    "isolation_cone": 0.3
+   },
+   "settings": [
+    "Beams:eCM = 13000",
+    "Next:numberCount = 0",
+    "Init:showChangedSettings = off",
+    "Init:showProcesses = off",
+    "Init:showChangedParticleData = off",
+    "Next:numberShowEvent = 0",
+    "Next:numberShowProcess = 0",
+    "Next:numberShowInfo = 0",
+    "Random:setSeed = on",
+    "WeakSingleBoson:ffbar2gmZ = on",
+    "PhaseSpace:mHatMin = 1500",
+    "23:onMode = off",
+    "23:onIfAny = 15",
+    "WeakZ0:gmZmode = 0",
+    "Random:seed = 704"
+   ],
+   "cross_section_pb": 0.0007518204867760563,
+   "cross_section_error_pb": 1.393802145374819e-06,
+   "events": 100000,
+   "file": {
+    "uri": "samples/dy-tautau-m1500.objects.jsonl.gz",
+    "sha256": "73afa2d54c4617f9b326d630e9e06b17817c53b1fb3ca2306f47f86d7c0814dd"
+   },
+   "k_factor": 1.324,
+   "source": "1928 pb (NNLO QCD, NLO EW, FEWZ, per flavour, 60-120 GeV; CMS-EXO-19-019 Sec. 9) / 1455.7 pb (Pythia LO)",
+   "reach": null,
+   "seconds": 2069.9,
+   "final_states": [
+    "2l",
+    "e-mu",
+    "l-met"
+   ]
+  },
+  {
+   "id": "dy-tautau-m60-120",
+   "process": "p p > gamma*/Z > tau+ tau-, 60 < m_tautau < 120 GeV",
+   "generator": "Pythia 8.317",
+   "level": "full events (showers, multiparton interactions, hadronization, decays), stored as truth objects",
+   "objects": {
+    "R": 0.4,
+    "jet_ptmin": 20.0,
+    "jet_eta_max": 4.9,
+    "isolation_cone": 0.3
+   },
+   "settings": [
+    "Beams:eCM = 13000",
+    "Next:numberCount = 0",
+    "Init:showChangedSettings = off",
+    "Init:showProcesses = off",
+    "Init:showChangedParticleData = off",
+    "Next:numberShowEvent = 0",
+    "Next:numberShowProcess = 0",
+    "Next:numberShowInfo = 0",
+    "Random:setSeed = on",
+    "WeakSingleBoson:ffbar2gmZ = on",
+    "PhaseSpace:mHatMin = 60",
+    "PhaseSpace:mHatMax = 120",
+    "23:onMode = off",
+    "23:onIfAny = 15",
+    "WeakZ0:gmZmode = 0",
+    "Random:seed = 701"
+   ],
+   "cross_section_pb": 1459.055434238882,
+   "cross_section_error_pb": 1.920379930648674,
+   "events": 200000,
+   "file": {
+    "uri": "samples/dy-tautau-m60-120.objects.jsonl.gz",
+    "sha256": "9c4412d58c692e3f8fb5b66c3b19d3c22ad68dfe6138c3ceb3e9951dcda394ee"
+   },
+   "k_factor": 1.324,
+   "source": "1928 pb (NNLO QCD, NLO EW, FEWZ, per flavour, 60-120 GeV; CMS-EXO-19-019 Sec. 9) / 1455.7 pb (Pythia LO)",
+   "reach": {
+    "mass_max_gev": 120.0,
+    "rationale": "The products of the hard scattering share its invariant mass, which the generation bounds by PhaseSpace:mHatMax, and any subset of them has a mass no larger. Showers only lower it. Objects from initial-state radiation or multiparton interactions are not bounded."
+   },
+   "seconds": 4660.8,
+   "final_states": [
+    "2l",
+    "e-mu",
+    "l-met"
+   ]
+  },
+  {
+   "id": "jj-pt20-100",
+   "process": "p p > j j (QCD), 20 < pT < 100 GeV",
+   "generator": "Pythia 8.317",
+   "level": "full events (showers, multiparton interactions, hadronization, decays), stored as truth objects",
+   "objects": {
+    "R": 0.4,
+    "jet_ptmin": 20.0,
+    "jet_eta_max": 4.9,
+    "isolation_cone": 0.3
+   },
+   "settings": [
+    "Beams:eCM = 13000",
+    "Next:numberCount = 0",
+    "Init:showChangedSettings = off",
+    "Init:showProcesses = off",
+    "Init:showChangedParticleData = off",
+    "Next:numberShowEvent = 0",
+    "Next:numberShowProcess = 0",
+    "Next:numberShowInfo = 0",
+    "Random:setSeed = on",
+    "HardQCD:all = on",
+    "PhaseSpace:pTHatMin = 20",
+    "PhaseSpace:pTHatMax = 100",
+    "Random:seed = 921"
+   ],
+   "cross_section_pb": 720282976.3197712,
+   "cross_section_error_pb": 1130372.9322905645,
+   "events": 100000,
+   "file": {
+    "uri": "samples/jj-pt20-100.objects.jsonl.gz",
+    "sha256": "8ba45e4c269ba27a9766e35cbb4db54422ec77643aa9d2f735934042f747901a"
+   },
+   "k_factor": 1.0,
+   "source": "none: leading order, an assumption",
+   "reach": null,
+   "seconds": 1711.6,
+   "final_states": [
+    "3gamma"
+   ]
+  },
+  {
+   "id": "tt-2l-m1000-3000",
+   "process": "p p > t t~, t > b l+ nu, t~ > b~ l- nu~, 1000 < m_tt < 3000 GeV",
+   "generator": "Pythia 8.317",
+   "level": "full events (showers, multiparton interactions, hadronization, decays), stored as truth objects",
+   "objects": {
+    "R": 0.4,
+    "jet_ptmin": 20.0,
+    "jet_eta_max": 4.9,
+    "isolation_cone": 0.3
+   },
+   "settings": [
+    "Beams:eCM = 13000",
+    "Next:numberCount = 0",
+    "Init:showChangedSettings = off",
+    "Init:showProcesses = off",
+    "Init:showChangedParticleData = off",
+    "Next:numberShowEvent = 0",
+    "Next:numberShowProcess = 0",
+    "Next:numberShowInfo = 0",
+    "Random:setSeed = on",
+    "Top:gg2ttbar = on",
+    "Top:qqbar2ttbar = on",
+    "PhaseSpace:mHatMin = 1000",
+    "PhaseSpace:mHatMax = 3000",
+    "24:onMode = off",
+    "24:onIfAny = 11 13 15",
+    "Random:seed = 203"
+   ],
+   "cross_section_pb": 1.3936453852348172,
+   "cross_section_error_pb": 0.002005127634008928,
+   "events": 100000,
+   "file": {
+    "uri": "samples/tt-2l-m1000-3000.objects.jsonl.gz",
+    "sha256": "7a7e092f7648c495df2e7442a9f1de768e1f74cc42255a9c92be946f28c3e374"
+   },
+   "k_factor": 1.627,
+   "source": "832 pb (NNLO+NNLL, Top++; CMS-TOP-17-001) / 511.5 pb (Pythia LO, inclusive)",
+   "reach": {
+    "mass_max_gev": 3000.0,
+    "rationale": "The products of the hard scattering share its invariant mass, which the generation bounds by PhaseSpace:mHatMax, and any subset of them has a mass no larger. Showers only lower it. Objects from initial-state radiation or multiparton interactions are not bounded."
+   },
+   "seconds": 2148.5,
+   "final_states": [
+    "2l",
+    "e-mu",
+    "l-met",
+    "jet-met"
+   ]
+  },
+  {
+   "id": "tt-2l-m3000",
+   "process": "p p > t t~, t > b l+ nu, t~ > b~ l- nu~, m_tt > 3000 GeV",
+   "generator": "Pythia 8.317",
+   "level": "full events (showers, multiparton interactions, hadronization, decays), stored as truth objects",
+   "objects": {
+    "R": 0.4,
+    "jet_ptmin": 20.0,
+    "jet_eta_max": 4.9,
+    "isolation_cone": 0.3
+   },
+   "settings": [
+    "Beams:eCM = 13000",
+    "Next:numberCount = 0",
+    "Init:showChangedSettings = off",
+    "Init:showProcesses = off",
+    "Init:showChangedParticleData = off",
+    "Next:numberShowEvent = 0",
+    "Next:numberShowProcess = 0",
+    "Next:numberShowInfo = 0",
+    "Random:setSeed = on",
+    "Top:gg2ttbar = on",
+    "Top:qqbar2ttbar = on",
+    "PhaseSpace:mHatMin = 3000",
+    "24:onMode = off",
+    "24:onIfAny = 11 13 15",
+    "Random:seed = 204"
+   ],
+   "cross_section_pb": 0.0019121811779154933,
+   "cross_section_error_pb": 2.563975699092066e-06,
+   "events": 100000,
+   "file": {
+    "uri": "samples/tt-2l-m3000.objects.jsonl.gz",
+    "sha256": "a697e2478b75f827f3fc71a984f3d9a303e459336592e66d3b503e2bf5416169"
+   },
+   "k_factor": 1.627,
+   "source": "832 pb (NNLO+NNLL, Top++; CMS-TOP-17-001) / 511.5 pb (Pythia LO, inclusive)",
+   "reach": null,
+   "seconds": 2039.4,
+   "final_states": [
+    "2l",
+    "e-mu",
+    "l-met",
+    "jet-met"
+   ]
+  },
+  {
+   "id": "tt-2l",
+   "process": "p p > t t~, t > b l+ nu, t~ > b~ l- nu~, m_tt < 1000 GeV",
+   "generator": "Pythia 8.317",
+   "level": "full events (showers, multiparton interactions, hadronization, decays), stored as truth objects",
+   "objects": {
+    "R": 0.4,
+    "jet_ptmin": 20.0,
+    "jet_eta_max": 4.9,
+    "isolation_cone": 0.3
+   },
+   "settings": [
+    "Beams:eCM = 13000",
+    "Next:numberCount = 0",
+    "Init:showChangedSettings = off",
+    "Init:showProcesses = off",
+    "Init:showChangedParticleData = off",
+    "Next:numberShowEvent = 0",
+    "Next:numberShowProcess = 0",
+    "Next:numberShowInfo = 0",
+    "Random:setSeed = on",
+    "Top:gg2ttbar = on",
+    "Top:qqbar2ttbar = on",
+    "PhaseSpace:mHatMax = 1000",
+    "24:onMode = off",
+    "24:onIfAny = 11 13 15",
+    "Random:seed = 201"
+   ],
+   "cross_section_pb": 52.1131152803714,
+   "cross_section_error_pb": 0.05779353843734677,
+   "events": 200000,
+   "file": {
+    "uri": "samples/tt-2l.objects.jsonl.gz",
+    "sha256": "1412d06b43464d018d72c7af24e8c8362b3ee0b5eba0629038c3c7a6dde49e12"
+   },
+   "k_factor": 1.627,
+   "source": "832 pb (NNLO+NNLL, Top++; CMS-TOP-17-001) / 511.5 pb (Pythia LO, inclusive)",
+   "reach": {
+    "mass_max_gev": 1000.0,
+    "rationale": "The products of the hard scattering share its invariant mass, which the generation bounds by PhaseSpace:mHatMax, and any subset of them has a mass no larger. Showers only lower it. Objects from initial-state radiation or multiparton interactions are not bounded."
+   },
+   "seconds": 5195.5,
+   "final_states": [
+    "2l",
+    "e-mu",
+    "l-met",
+    "jet-met"
+   ]
+  },
+  {
+   "id": "w-lv-m1000",
+   "process": "p p > W* > l nu, m_lnu > 1000 GeV",
+   "generator": "Pythia 8.317",
+   "level": "full events (showers, multiparton interactions, hadronization, decays), stored as truth objects",
+   "objects": {
+    "R": 0.4,
+    "jet_ptmin": 20.0,
+    "jet_eta_max": 4.9,
+    "isolation_cone": 0.3
+   },
+   "settings": [
+    "Beams:eCM = 13000",
+    "Next:numberCount = 0",
+    "Init:showChangedSettings = off",
+    "Init:showProcesses = off",
+    "Init:showChangedParticleData = off",
+    "Next:numberShowEvent = 0",
+    "Next:numberShowProcess = 0",
+    "Next:numberShowInfo = 0",
+    "Random:setSeed = on",
+    "WeakSingleBoson:ffbar2W = on",
+    "PhaseSpace:mHatMin = 1000",
+    "24:onMode = off",
+    "24:onIfAny = 11 13 15",
+    "Random:seed = 603"
+   ],
+   "cross_section_pb": 0.03842521872928133,
+   "cross_section_error_pb": 7.048765293959697e-05,
+   "events": 100000,
+   "file": {
+    "uri": "samples/w-lv-m1000.objects.jsonl.gz",
+    "sha256": "3a28b1546834e4a279c10069d3a111ade6a2b9315ce12cb8cc8b952c5deff395"
+   },
+   "k_factor": 1.0,
+   "source": "none: leading order, an assumption",
+   "reach": null,
+   "seconds": 2020.0,
+   "final_states": [
+    "l-met"
+   ]
+  },
+  {
+   "id": "w-lv-m200-1000",
+   "process": "p p > W* > l nu, 200 < m_lnu < 1000 GeV",
+   "generator": "Pythia 8.317",
+   "level": "full events (showers, multiparton interactions, hadronization, decays), stored as truth objects",
+   "objects": {
+    "R": 0.4,
+    "jet_ptmin": 20.0,
+    "jet_eta_max": 4.9,
+    "isolation_cone": 0.3
+   },
+   "settings": [
+    "Beams:eCM = 13000",
+    "Next:numberCount = 0",
+    "Init:showChangedSettings = off",
+    "Init:showProcesses = off",
+    "Init:showChangedParticleData = off",
+    "Next:numberShowEvent = 0",
+    "Next:numberShowProcess = 0",
+    "Next:numberShowInfo = 0",
+    "Random:setSeed = on",
+    "WeakSingleBoson:ffbar2W = on",
+    "PhaseSpace:mHatMin = 200",
+    "PhaseSpace:mHatMax = 1000",
+    "24:onMode = off",
+    "24:onIfAny = 11 13 15",
+    "Random:seed = 602"
+   ],
+   "cross_section_pb": 18.654810678851337,
+   "cross_section_error_pb": 0.029158506886783772,
+   "events": 100000,
+   "file": {
+    "uri": "samples/w-lv-m200-1000.objects.jsonl.gz",
+    "sha256": "0b872865a6ba7fb8139b83644d837e5a84fbd91927e5d02389022c255fd0594c"
+   },
+   "k_factor": 1.0,
+   "source": "none: leading order, an assumption",
+   "reach": {
+    "mass_max_gev": 1000.0,
+    "rationale": "The products of the hard scattering share its invariant mass, which the generation bounds by PhaseSpace:mHatMax, and any subset of them has a mass no larger. Showers only lower it. Objects from initial-state radiation or multiparton interactions are not bounded."
+   },
+   "seconds": 2116.5,
+   "final_states": [
+    "l-met"
+   ]
+  },
+  {
+   "id": "w-lv-m40-200",
+   "process": "p p > W > l nu, 40 < m_lnu < 200 GeV",
+   "generator": "Pythia 8.317",
+   "level": "full events (showers, multiparton interactions, hadronization, decays), stored as truth objects",
+   "objects": {
+    "R": 0.4,
+    "jet_ptmin": 20.0,
+    "jet_eta_max": 4.9,
+    "isolation_cone": 0.3
+   },
+   "settings": [
+    "Beams:eCM = 13000",
+    "Next:numberCount = 0",
+    "Init:showChangedSettings = off",
+    "Init:showProcesses = off",
+    "Init:showChangedParticleData = off",
+    "Next:numberShowEvent = 0",
+    "Next:numberShowProcess = 0",
+    "Next:numberShowInfo = 0",
+    "Random:setSeed = on",
+    "WeakSingleBoson:ffbar2W = on",
+    "PhaseSpace:mHatMin = 40",
+    "PhaseSpace:mHatMax = 200",
+    "24:onMode = off",
+    "24:onIfAny = 11 13 15",
+    "Random:seed = 601"
+   ],
+   "cross_section_pb": 45530.80113073878,
+   "cross_section_error_pb": 62.17448697007019,
+   "events": 200000,
+   "file": {
+    "uri": "samples/w-lv-m40-200.objects.jsonl.gz",
+    "sha256": "0f061169aedf3442eeb0c8c075e6dfd14df4bac19b56bc99e90a499232d499d7"
+   },
+   "k_factor": 1.0,
+   "source": "none: leading order, an assumption",
+   "reach": {
+    "mass_max_gev": 200.0,
+    "rationale": "The products of the hard scattering share its invariant mass, which the generation bounds by PhaseSpace:mHatMax, and any subset of them has a mass no larger. Showers only lower it. Objects from initial-state radiation or multiparton interactions are not bounded."
+   },
+   "seconds": 4061.4,
+   "final_states": [
+    "l-met"
+   ]
+  },
+  {
+   "id": "wa-lva",
+   "process": "p p > W gamma, W > l nu, pT > 100 GeV",
+   "generator": "Pythia 8.317",
+   "level": "full events (showers, multiparton interactions, hadronization, decays), stored as truth objects",
+   "objects": {
+    "R": 0.4,
+    "jet_ptmin": 20.0,
+    "jet_eta_max": 4.9,
+    "isolation_cone": 0.3
+   },
+   "settings": [
+    "Beams:eCM = 13000",
+    "Next:numberCount = 0",
+    "Init:showChangedSettings = off",
+    "Init:showProcesses = off",
+    "Init:showChangedParticleData = off",
+    "Next:numberShowEvent = 0",
+    "Next:numberShowProcess = 0",
+    "Next:numberShowInfo = 0",
+    "Random:setSeed = on",
+    "WeakBosonAndParton:ffbar2Wgm = on",
+    "PhaseSpace:pTHatMin = 100",
+    "24:onMode = off",
+    "24:onIfAny = 11 13 15",
+    "Random:seed = 822"
+   ],
+   "cross_section_pb": 0.3147181971063135,
+   "cross_section_error_pb": 0.0005590771461790662,
+   "events": 100000,
+   "file": {
+    "uri": "samples/wa-lva.objects.jsonl.gz",
+    "sha256": "d97c630f66407e931d0e0100a2b3b944caf85f470f772242e8ee122d4a6c1955"
+   },
+   "k_factor": 1.0,
+   "source": "none: leading order, an assumption",
+   "reach": null,
+   "seconds": 1837.0,
+   "final_states": [
+    "gamma-met"
+   ]
+  },
+  {
+   "id": "wj-lvj-pt150-500",
+   "process": "p p > W j, W > l nu, 150 < pT < 500 GeV",
+   "generator": "Pythia 8.317",
+   "level": "full events (showers, multiparton interactions, hadronization, decays), stored as truth objects",
+   "objects": {
+    "R": 0.4,
+    "jet_ptmin": 20.0,
+    "jet_eta_max": 4.9,
+    "isolation_cone": 0.3
+   },
+   "settings": [
+    "Beams:eCM = 13000",
+    "Next:numberCount = 0",
+    "Init:showChangedSettings = off",
+    "Init:showProcesses = off",
+    "Init:showChangedParticleData = off",
+    "Next:numberShowEvent = 0",
+    "Next:numberShowProcess = 0",
+    "Next:numberShowInfo = 0",
+    "Random:setSeed = on",
+    "WeakBosonAndParton:qqbar2Wg = on",
+    "WeakBosonAndParton:qg2Wq = on",
+    "PhaseSpace:pTHatMin = 150",
+    "PhaseSpace:pTHatMax = 500",
+    "24:onMode = off",
+    "24:onIfAny = 11 13 15",
+    "Random:seed = 911"
+   ],
+   "cross_section_pb": 125.08209521479573,
+   "cross_section_error_pb": 0.21592719053173157,
+   "events": 100000,
+   "file": {
+    "uri": "samples/wj-lvj-pt150-500.objects.jsonl.gz",
+    "sha256": "762639f770183fe171c91df7592c1d473b68dc338ca77dbcea39b38a7fd61491"
+   },
+   "k_factor": 1.0,
+   "source": "none: leading order, an assumption",
+   "reach": null,
+   "seconds": 2113.9,
+   "final_states": [
+    "jet-met"
+   ]
+  },
+  {
+   "id": "wj-lvj-pt500",
+   "process": "p p > W j, W > l nu, pT > 500 GeV",
+   "generator": "Pythia 8.317",
+   "level": "full events (showers, multiparton interactions, hadronization, decays), stored as truth objects",
+   "objects": {
+    "R": 0.4,
+    "jet_ptmin": 20.0,
+    "jet_eta_max": 4.9,
+    "isolation_cone": 0.3
+   },
+   "settings": [
+    "Beams:eCM = 13000",
+    "Next:numberCount = 0",
+    "Init:showChangedSettings = off",
+    "Init:showProcesses = off",
+    "Init:showChangedParticleData = off",
+    "Next:numberShowEvent = 0",
+    "Next:numberShowProcess = 0",
+    "Next:numberShowInfo = 0",
+    "Random:setSeed = on",
+    "WeakBosonAndParton:qqbar2Wg = on",
+    "WeakBosonAndParton:qg2Wq = on",
+    "PhaseSpace:pTHatMin = 500",
+    "24:onMode = off",
+    "24:onIfAny = 11 13 15",
+    "Random:seed = 912"
+   ],
+   "cross_section_pb": 0.8122409051544683,
+   "cross_section_error_pb": 0.0014372717787896282,
+   "events": 100000,
+   "file": {
+    "uri": "samples/wj-lvj-pt500.objects.jsonl.gz",
+    "sha256": "1d4263a59e0c02745d17f89030255fb2a4364eb413283a80369bed3da279276f"
+   },
+   "k_factor": 1.0,
+   "source": "none: leading order, an assumption",
+   "reach": null,
+   "seconds": 2242.0,
+   "final_states": [
+    "jet-met"
+   ]
+  },
+  {
+   "id": "ww-2l-m600",
+   "process": "p p > W+ W-, W > l nu, m_WW > 600 GeV",
+   "generator": "Pythia 8.317",
+   "level": "full events (showers, multiparton interactions, hadronization, decays), stored as truth objects",
+   "objects": {
+    "R": 0.4,
+    "jet_ptmin": 20.0,
+    "jet_eta_max": 4.9,
+    "isolation_cone": 0.3
+   },
+   "settings": [
+    "Beams:eCM = 13000",
+    "Next:numberCount = 0",
+    "Init:showChangedSettings = off",
+    "Init:showProcesses = off",
+    "Init:showChangedParticleData = off",
+    "Next:numberShowEvent = 0",
+    "Next:numberShowProcess = 0",
+    "Next:numberShowInfo = 0",
+    "Random:setSeed = on",
+    "WeakDoubleBoson:ffbar2WW = on",
+    "PhaseSpace:mHatMin = 600",
+    "24:onMode = off",
+    "24:onIfAny = 11 13 15",
+    "Random:seed = 302"
+   ],
+   "cross_section_pb": 0.23260392463315935,
+   "cross_section_error_pb": 0.00033394603540548747,
+   "events": 100000,
+   "file": {
+    "uri": "samples/ww-2l-m600.objects.jsonl.gz",
+    "sha256": "4f82cfe0f0fb3245b3bd1b6d652294bc9a2b08744624198edb6ec36819cd6204"
+   },
+   "k_factor": 1.0,
+   "source": "none: leading order, an assumption",
+   "reach": null,
+   "seconds": 2155.6,
+   "final_states": [
+    "2l",
+    "e-mu",
+    "l-met"
+   ]
+  },
+  {
+   "id": "ww-2l",
+   "process": "p p > W+ W-, W > l nu, m_WW < 600 GeV",
+   "generator": "Pythia 8.317",
+   "level": "full events (showers, multiparton interactions, hadronization, decays), stored as truth objects",
+   "objects": {
+    "R": 0.4,
+    "jet_ptmin": 20.0,
+    "jet_eta_max": 4.9,
+    "isolation_cone": 0.3
+   },
+   "settings": [
+    "Beams:eCM = 13000",
+    "Next:numberCount = 0",
+    "Init:showChangedSettings = off",
+    "Init:showProcesses = off",
+    "Init:showChangedParticleData = off",
+    "Next:numberShowEvent = 0",
+    "Next:numberShowProcess = 0",
+    "Next:numberShowInfo = 0",
+    "Random:setSeed = on",
+    "WeakDoubleBoson:ffbar2WW = on",
+    "PhaseSpace:mHatMax = 600",
+    "24:onMode = off",
+    "24:onIfAny = 11 13 15",
+    "Random:seed = 301"
+   ],
+   "cross_section_pb": 6.545005891368463,
+   "cross_section_error_pb": 0.009532016838570146,
+   "events": 100000,
+   "file": {
+    "uri": "samples/ww-2l.objects.jsonl.gz",
+    "sha256": "e76e183e917921bd52021b30c09b4f62b48a37eb686196889d6d5faec60b932b"
+   },
+   "k_factor": 1.0,
+   "source": "none: leading order, an assumption",
+   "reach": {
+    "mass_max_gev": 600.0,
+    "rationale": "The products of the hard scattering share its invariant mass, which the generation bounds by PhaseSpace:mHatMax, and any subset of them has a mass no larger. Showers only lower it. Objects from initial-state radiation or multiparton interactions are not bounded."
+   },
+   "seconds": 2122.0,
+   "final_states": [
+    "2l",
+    "e-mu",
+    "l-met"
+   ]
+  },
+  {
+   "id": "wz-3l-m500",
+   "process": "p p > W Z, W > l nu, Z > l+ l-, m_WZ > 500 GeV",
+   "generator": "Pythia 8.317",
+   "level": "full events (showers, multiparton interactions, hadronization, decays), stored as truth objects",
+   "objects": {
+    "R": 0.4,
+    "jet_ptmin": 20.0,
+    "jet_eta_max": 4.9,
+    "isolation_cone": 0.3
+   },
+   "settings": [
+    "Beams:eCM = 13000",
+    "Next:numberCount = 0",
+    "Init:showChangedSettings = off",
+    "Init:showProcesses = off",
+    "Init:showChangedParticleData = off",
+    "Next:numberShowEvent = 0",
+    "Next:numberShowProcess = 0",
+    "Next:numberShowInfo = 0",
+    "Random:setSeed = on",
+    "WeakDoubleBoson:ffbar2ZW = on",
+    "PhaseSpace:mHatMin = 500",
+    "23:onMode = off",
+    "23:onIfAny = 11 13",
+    "23:mMin = 4",
+    "23:mMax = 13000",
+    "24:onMode = off",
+    "24:onIfAny = 11 13 15",
+    "Random:seed = 502"
+   ],
+   "cross_section_pb": 0.05469487110306866,
+   "cross_section_error_pb": 7.946102555978762e-05,
+   "events": 100000,
+   "file": {
+    "uri": "samples/wz-3l-m500.objects.jsonl.gz",
+    "sha256": "559fd40152c6dedf1e8e36f8ec664da3ac29b854551e01758bc0212ecddda93d"
+   },
+   "k_factor": 1.0,
+   "source": "none: leading order, an assumption",
+   "reach": null,
+   "seconds": 2156.7,
+   "final_states": [
+    "2l",
+    "e-mu",
+    "3l",
+    "l-met"
+   ]
+  },
+  {
+   "id": "wz-3l",
+   "process": "p p > W Z, W > l nu, Z > l+ l-, m_WZ < 500 GeV",
+   "generator": "Pythia 8.317",
+   "level": "full events (showers, multiparton interactions, hadronization, decays), stored as truth objects",
+   "objects": {
+    "R": 0.4,
+    "jet_ptmin": 20.0,
+    "jet_eta_max": 4.9,
+    "isolation_cone": 0.3
+   },
+   "settings": [
+    "Beams:eCM = 13000",
+    "Next:numberCount = 0",
+    "Init:showChangedSettings = off",
+    "Init:showProcesses = off",
+    "Init:showChangedParticleData = off",
+    "Next:numberShowEvent = 0",
+    "Next:numberShowProcess = 0",
+    "Next:numberShowInfo = 0",
+    "Random:setSeed = on",
+    "WeakDoubleBoson:ffbar2ZW = on",
+    "PhaseSpace:mHatMax = 500",
+    "23:onMode = off",
+    "23:onIfAny = 11 13",
+    "23:mMin = 4",
+    "23:mMax = 13000",
+    "24:onMode = off",
+    "24:onIfAny = 11 13 15",
+    "Random:seed = 501"
+   ],
+   "cross_section_pb": 0.4569578604983469,
+   "cross_section_error_pb": 0.0006570353552836657,
+   "events": 100000,
+   "file": {
+    "uri": "samples/wz-3l.objects.jsonl.gz",
+    "sha256": "31cdbc0a26bd8ff34153fd93ba7adbb03c53cfa6342a7c816967dcc6095e1b5b"
+   },
+   "k_factor": 1.0,
+   "source": "none: leading order, an assumption",
+   "reach": {
+    "mass_max_gev": 500.0,
+    "rationale": "The products of the hard scattering share its invariant mass, which the generation bounds by PhaseSpace:mHatMax, and any subset of them has a mass no larger. Showers only lower it. Objects from initial-state radiation or multiparton interactions are not bounded."
+   },
+   "seconds": 2144.1,
+   "final_states": [
+    "2l",
+    "e-mu",
+    "3l",
+    "l-met"
+   ]
+  },
+  {
+   "id": "za-vva",
+   "process": "p p > Z gamma, Z > nu nu~, pT > 100 GeV",
+   "generator": "Pythia 8.317",
+   "level": "full events (showers, multiparton interactions, hadronization, decays), stored as truth objects",
+   "objects": {
+    "R": 0.4,
+    "jet_ptmin": 20.0,
+    "jet_eta_max": 4.9,
+    "isolation_cone": 0.3
+   },
+   "settings": [
+    "Beams:eCM = 13000",
+    "Next:numberCount = 0",
+    "Init:showChangedSettings = off",
+    "Init:showProcesses = off",
+    "Init:showChangedParticleData = off",
+    "Next:numberShowEvent = 0",
+    "Next:numberShowProcess = 0",
+    "Next:numberShowInfo = 0",
+    "Random:setSeed = on",
+    "WeakBosonAndParton:ffbar2gmZgm = on",
+    "PhaseSpace:pTHatMin = 100",
+    "23:onMode = off",
+    "23:onIfAny = 12 14 16",
+    "WeakZ0:gmZmode = 2",
+    "Random:seed = 821"
+   ],
+   "cross_section_pb": 0.23097179558001307,
+   "cross_section_error_pb": 0.0003932013446946858,
+   "events": 100000,
+   "file": {
+    "uri": "samples/za-vva.objects.jsonl.gz",
+    "sha256": "f7f899b8a24d8b4bbc4e337c0bbb475f93dd0d70c5539c2b7a86ea31a909f260"
+   },
+   "k_factor": 1.0,
+   "source": "none: leading order, an assumption",
+   "reach": null,
+   "seconds": 1810.0,
+   "final_states": [
+    "gamma-met"
+   ]
+  },
+  {
+   "id": "zj-vvj-pt150-500",
+   "process": "p p > Z j, Z > nu nu~, 150 < pT < 500 GeV",
+   "generator": "Pythia 8.317",
+   "level": "full events (showers, multiparton interactions, hadronization, decays), stored as truth objects",
+   "objects": {
+    "R": 0.4,
+    "jet_ptmin": 20.0,
+    "jet_eta_max": 4.9,
+    "isolation_cone": 0.3
+   },
+   "settings": [
+    "Beams:eCM = 13000",
+    "Next:numberCount = 0",
+    "Init:showChangedSettings = off",
+    "Init:showProcesses = off",
+    "Init:showChangedParticleData = off",
+    "Next:numberShowEvent = 0",
+    "Next:numberShowProcess = 0",
+    "Next:numberShowInfo = 0",
+    "Random:setSeed = on",
+    "WeakBosonAndParton:qqbar2gmZg = on",
+    "WeakBosonAndParton:qg2gmZq = on",
+    "PhaseSpace:pTHatMin = 150",
+    "PhaseSpace:pTHatMax = 500",
+    "23:onMode = off",
+    "23:onIfAny = 12 14 16",
+    "WeakZ0:gmZmode = 2",
+    "Random:seed = 901"
+   ],
+   "cross_section_pb": 31.974672794341497,
+   "cross_section_error_pb": 0.055562904271564635,
+   "events": 100000,
+   "file": {
+    "uri": "samples/zj-vvj-pt150-500.objects.jsonl.gz",
+    "sha256": "a103c040cb640ffa982ce94496ac977a00b15211fe8e03cac86e7a12c6176288"
+   },
+   "k_factor": 1.0,
+   "source": "none: leading order, an assumption",
+   "reach": null,
+   "seconds": 2083.5,
+   "final_states": [
+    "jet-met"
+   ]
+  },
+  {
+   "id": "zj-vvj-pt500",
+   "process": "p p > Z j, Z > nu nu~, pT > 500 GeV",
+   "generator": "Pythia 8.317",
+   "level": "full events (showers, multiparton interactions, hadronization, decays), stored as truth objects",
+   "objects": {
+    "R": 0.4,
+    "jet_ptmin": 20.0,
+    "jet_eta_max": 4.9,
+    "isolation_cone": 0.3
+   },
+   "settings": [
+    "Beams:eCM = 13000",
+    "Next:numberCount = 0",
+    "Init:showChangedSettings = off",
+    "Init:showProcesses = off",
+    "Init:showChangedParticleData = off",
+    "Next:numberShowEvent = 0",
+    "Next:numberShowProcess = 0",
+    "Next:numberShowInfo = 0",
+    "Random:setSeed = on",
+    "WeakBosonAndParton:qqbar2gmZg = on",
+    "WeakBosonAndParton:qg2gmZq = on",
+    "PhaseSpace:pTHatMin = 500",
+    "23:onMode = off",
+    "23:onIfAny = 12 14 16",
+    "WeakZ0:gmZmode = 2",
+    "Random:seed = 902"
+   ],
+   "cross_section_pb": 0.21372816438261916,
+   "cross_section_error_pb": 0.00037803426948387046,
+   "events": 100000,
+   "file": {
+    "uri": "samples/zj-vvj-pt500.objects.jsonl.gz",
+    "sha256": "1a364a07ba723272f6590c7653a950b7a1e76a09954bc8f5736593d4f6fdab33"
+   },
+   "k_factor": 1.0,
+   "source": "none: leading order, an assumption",
+   "reach": null,
+   "seconds": 2198.4,
+   "final_states": [
+    "jet-met"
+   ]
+  },
+  {
+   "id": "zz-4l",
+   "process": "p p > (gamma*/Z)(gamma*/Z) > l+ l- l+ l-, m_ll > 4 GeV",
+   "generator": "Pythia 8.317",
+   "level": "full events (showers, multiparton interactions, hadronization, decays), stored as truth objects",
+   "objects": {
+    "R": 0.4,
+    "jet_ptmin": 20.0,
+    "jet_eta_max": 4.9,
+    "isolation_cone": 0.3
+   },
+   "settings": [
+    "Beams:eCM = 13000",
+    "Next:numberCount = 0",
+    "Init:showChangedSettings = off",
+    "Init:showProcesses = off",
+    "Init:showChangedParticleData = off",
+    "Next:numberShowEvent = 0",
+    "Next:numberShowProcess = 0",
+    "Next:numberShowInfo = 0",
+    "Random:setSeed = on",
+    "WeakDoubleBoson:ffbar2gmZgmZ = on",
+    "23:onMode = off",
+    "23:onIfAny = 11 13",
+    "23:mMin = 4",
+    "23:mMax = 13000",
+    "Random:seed = 401"
+   ],
+   "cross_section_pb": 0.1549938101606756,
+   "cross_section_error_pb": 0.0002069551852578767,
+   "events": 200000,
+   "file": {
+    "uri": "samples/zz-4l.objects.jsonl.gz",
+    "sha256": "a70b221edaebc4982c76d2b26a0f6ee98feb19fe0380d885a35cd9df3813cde1"
+   },
+   "k_factor": 1.0,
+   "source": "none: leading order, an assumption",
+   "reach": null,
+   "seconds": 4084.3,
+   "final_states": [
+    "2l",
+    "3l",
+    "4l"
+   ]
+  }
+ ],
+ "validation": {
+  "final_state": "2l",
+  "target": "CMS-EXO-19-019, HEPData ins1849964 v2, dimuon background estimates by mass range",
+  "selection": "two opposite-sign muons, pT > 53 GeV, |eta| < 2.4, single-muon-50 trigger, entry prompt response",
+  "luminosity_fb": 140.0,
+  "rows": [
+   {
+    "mass_gev": [
+     120.0,
+     400.0
+    ],
+    "observed": 977714.0,
+    "DY": {
+     "library": 808444.6812023328,
+     "published": 836000.0,
+     "ratio": 0.9670390923472881
+    },
+    "ttbar + other": {
+     "library": 171684.4776900526,
+     "published": 210000.0,
+     "ratio": 0.8175451318573933
+    }
+   },
+   {
+    "mass_gev": [
+     400.0,
+     600.0
+    ],
+    "observed": 24041.0,
+    "DY": {
+     "library": 17140.940645447175,
+     "published": 16700.0,
+     "ratio": 1.0264036314639027
+    },
+    "ttbar + other": {
+     "library": 6489.871343800782,
+     "published": 9120.0,
+     "ratio": 0.7116086999781559
+    }
+   },
+   {
+    "mass_gev": [
+     600.0,
+     900.0
+    ],
+    "observed": 5501.0,
+    "DY": {
+     "library": 4309.016804512976,
+     "published": 4170.0,
+     "ratio": 1.0333373631925602
+    },
+    "ttbar + other": {
+     "library": 1290.489545329847,
+     "published": 1370.0,
+     "ratio": 0.941963171773611
+    }
+   },
+   {
+    "mass_gev": [
+     900.0,
+     1300.0
+    ],
+    "observed": 996.0,
+    "DY": {
+     "library": 940.4332480575121,
+     "published": 863.0,
+     "ratio": 1.089725664029562
+    },
+    "ttbar + other": {
+     "library": 120.90816134382726,
+     "published": 169.0,
+     "ratio": 0.7154329073599246
+    }
+   },
+   {
+    "mass_gev": [
+     1300.0,
+     1800.0
+    ],
+    "observed": 183.0,
+    "DY": {
+     "library": 166.74181370626832,
+     "published": 169.0,
+     "ratio": 0.9866379509246646
+    },
+    "ttbar + other": {
+     "library": 12.112735062957189,
+     "published": 19.9,
+     "ratio": 0.6086801539174467
+    }
+   },
+   {
+    "mass_gev": [
+     1800.0,
+     13000.0
+    ],
+    "observed": 42.0,
+    "DY": {
+     "library": 43.21370252540869,
+     "published": 38.7,
+     "ratio": 1.1166331401914389
+    },
+    "ttbar + other": {
+     "library": 2.150946525730962,
+     "published": 3.3,
+     "ratio": 0.651801977494231
+    }
+   }
+  ],
+  "tolerance": 3.0,
+  "passed": true,
+  "cite": "dimuon-yields",
+  "result": {
+   "uri": "validation.json",
+   "sha256": "cf2dc4f57352b1007ca18b2a3053eb4f2b078c008b97d88e54724c2d4a7f2f34"
+  },
+  "figure": {
+   "uri": "validation.png",
+   "sha256": "de0b0332dc1f4f46962d051658ab1e089fab05b183702ccdde82d64d74e07983"
+  }
+ },
+ "limitations": [
+  "Events are stored as truth objects: jets are anti-$k_t$ $R = 0.4$ above 20 GeV, and isolation is available in a cone of 0.3 only. There is no pileup.",
+  "Missing $p_T$ is the vector sum of the invisible particles; mismeasured jets never fake it.",
+  "The final states' events and histograms count genuine objects only; the screen adds the samples' jets misidentified as photons and electrons, and electrons misidentified as photons, at the description's rates. The jets are particle-level jets above 20 GeV, so misidentified objects below about 16 GeV are not made.",
+  "Mass and $p_T$ slices are generated separately and summed; W and Z plus jet samples are used only where a jet and large missing $p_T$ are required, so they do not overlap the inclusive W samples.",
+  "K-factors are applied to Drell-Yan (also to tau pairs) and $t\\bar{t}$; the other processes are at leading order, an assumption that typically underestimates them by 10-50%.",
+  "The description has no single-electron trigger yet, so final states with one electron are recorded only through the other triggers.",
+  "Not yet included: $tW$, $t\\bar{t}V$, triboson, photon-initiated dileptons, and the backgrounds quoted on demand."
+ ],
+ "luminosity_fb": 138.0
+}

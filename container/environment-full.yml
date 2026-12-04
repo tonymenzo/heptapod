@@ -1,0 +1,21 @@
+# environment-full.yml is a part of the HEPTAPOD package.
+# Copyright (C) 2026 HEPTAPOD authors (see AUTHORS for details).
+# HEPTAPOD is licensed under the GNU GPL v3 or later, see LICENSE for details.
+#
+# What the `full` image adds to environment-core.yml. Installed in the same
+# solve as the core file, so the core pins hold.
+name: base
+channels:
+  - conda-forge
+dependencies:
+  - root=6.40.04
+  - rivet=4.1.5
+  - yoda=2.1.5
+  - sherpa=3.0.0
+  # Delphes, FORM and LoopTools are built from source; MaRTIn's Makefile needs GNU awk.
+  - gmp
+  - mpfr
+  - zlib
+  - zstd
+  - libflint
+  - gawk

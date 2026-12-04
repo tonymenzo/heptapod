@@ -25,12 +25,13 @@ import re
 import signal
 import subprocess
 from pathlib import Path
-from typing import Any, Dict, Optional, Tuple, Union
+from typing import Any, Dict, List, Optional, Tuple, Union
 
 from orchestral.tools.base.tool import BaseTool
 from orchestral.tools.base.field_utils import RuntimeField, StateField
 
 from .lagrangian_checks import (
+    delayed_definitions_check,
     parse_check_verdicts,
     parse_gauge,
     parse_mass_spectrum,
@@ -88,18 +89,17 @@ def _resolved_lagrangian(stdout: str) -> Optional[dict]:
 # Standard Model PDG codes. Classification goes by code rather than by name:
 # a model may call its Higgses h1/h2 where SM.fr calls one H, and antiparticles
 # appear as G__minus__ against a G__plus__ declaration, so name matching
-# misclassifies routinely -- an early version of this call read 89 of the
-# reference's 104 vertices as new physics because it did not recognise h1.
+# misclassifies routinely -- matching by name reads most of a reference
+# model's vertices as new physics when it calls its Higgs h1.
 _SM_PDG = set(range(1, 7)) | set(range(11, 17)) | {21, 22, 23, 24, 25}
 
 
 def _vertex_inventory(ufo_dir: str, mode: str) -> Optional[dict]:
     """What the model actually interacts through.
 
-    A UFO's interactions are its content, and reading them meant parsing
-    vertices.py against particles.py by hand -- an agent reviewing its own
-    model wrote a Lorentz-structure decoder to do it, and called that the most
-    valuable thing it built. The counts go in every result; the new-physics
+    A UFO's interactions are its content, and reading them otherwise means
+    parsing vertices.py against particles.py by hand, with a Lorentz-structure
+    decoder. The counts go in every result; the new-physics
     vertices go in full, because there are few of them beside the Standard
     Model ones and they are the part anyone is actually checking.
 
@@ -147,9 +147,9 @@ def _vertex_inventory(ufo_dir: str, mode: str) -> Optional[dict]:
         # Physics and bookkeeping, counted apart. A Feynman-gauge model's
         # Goldstone and ghost vertices arrive in the same list as its real
         # interactions and look identical: `ghWp ghWp~ Zp` reads exactly like
-        # `u u~ Zp`. One author reviewed 97 undifferentiated entries, could not
-        # see that most were artefacts, and learned the model's gauge only
-        # afterwards. The counts make it one glance.
+        # `u u~ Zp`. In a list of ~100 undifferentiated entries there is no
+        # seeing that most are artefacts, nor which gauge the model is in.
+        # The counts make it one glance.
         "physical": len(verts) - n_art,
         "gauge_artifact": n_art,
         "listed": mode,
@@ -160,6 +160,39 @@ def _vertex_inventory(ufo_dir: str, mode: str) -> Optional[dict]:
         ],
     }
 
+
+def _new_particles_without_vertex(ufo_dir: str) -> List[str]:
+    """New particles that no physical vertex of the UFO contains.
+
+    An interaction term can be lost without a message: left out of the total
+    Lagrangian, or expanded to nothing (a fermion written with too few
+    indices). The UFO then carries only the Standard Model's vertices, and a
+    term left out of the total passes every other check.
+    "New" and "physical" are decided as in _vertex_inventory: a PDG code
+    outside the Standard Model's, and no ghost or Goldstone. A particle counts
+    as interacting when it or its antiparticle is in a physical vertex.
+    """
+    particles = parse_particles(os.path.join(ufo_dir, "particles.py"))
+    artefact = {p["var"] for p in particles if is_goldstone(p) or is_ghost(p)}
+    anti = {p["anti_of"]: p["var"] for p in particles if p.get("anti_of")}
+    used = set()
+    for v in parse_vertices(ufo_dir):
+        if not artefact.intersection(v["particles"]):
+            used.update(v["particles"])
+    return sorted(
+        str(p.get("name") or p["var"]) for p in particles
+        if not p.get("anti_of") and p["var"] not in artefact
+        and (p.get("pdg_code") is None or abs(int(p["pdg_code"])) not in _SM_PDG)
+        and p["var"] not in used and anti.get(p["var"]) not in used
+    )
+
+
+def _no_vertex_message(names: List[str], lagrangian: Optional[str]) -> str:
+    total = f"the Lagrangian {lagrangian!r}" if lagrangian else "the Lagrangian"
+    return (f"new particles {names} are in no physical vertex: {total} gives them no "
+            "interaction (a missing term, a misspelt field, a term not added to the "
+            "total, or a term that expanded to zero, such as a fermion written with too "
+            "few indices)")
 
 
 def _residual_check(stdout_text: Optional[str]) -> Optional[dict]:
@@ -185,6 +218,15 @@ def _residual_check(stdout_text: Optional[str]) -> Optional[dict]:
                     if ok else residual_fields_message(residual)),
     }
 
+
+def _delayed_check(model_path: str) -> Optional[dict]:
+    """The immediate-assignment diagnosis for a .fr file, as a failing check record, or None."""
+    try:
+        text = Path(model_path).read_text(errors="replace")
+    except OSError:
+        return None
+    check = delayed_definitions_check(text)
+    return None if check["passed"] else check
 
 
 # Header stamped into the generated vertices.py. WriteUFO does not record the
@@ -350,8 +392,8 @@ def _kill_process_tree(proc: subprocess.Popen) -> None:
     are collected first and swept afterwards.
 
     Deliberately NOT ``killpg``. That would need the child in its own session,
-    and a child in its own session no longer receives the signals sent to the
-    host's process group -- which is the case that actually leaked here.
+    and a child in its own session does not receive the signals sent to the
+    host's process group -- which is the case that leaks a kernel.
     """
     kids = _descendants(proc.pid)
     try:
@@ -418,11 +460,10 @@ def _invoke_generator(
 
     # Left in the host's own session ON PURPOSE.
     #
-    # A wolframscript started by this tool was found alive after six days at
-    # 3% CPU, reparented to init, still holding the path of a sandbox that no
-    # longer existed. Its parent had died while it ran, so no timeout ever
-    # fired: the thing counting the seconds was the thing that went away.
-    # Keeping the child in the host's session means a signal sent to that
+    # If the parent dies while wolframscript runs, no timeout ever fires: the
+    # thing counting the seconds is the thing that went away, and the kernel
+    # lives on, reparented to init, holding a core and a path that may be
+    # gone. Keeping the child in the host's session means a signal sent to that
     # group reaches it too, which is the only in-process protection against
     # that case. `start_new_session=True` would buy a tidy killpg and lose
     # exactly this, so it is not used.
@@ -449,7 +490,7 @@ def _invoke_generator(
             _kill_process_tree(proc_h)
             out, err = proc_h.communicate()
         except BaseException:
-            # KeyboardInterrupt, SystemExit, a harness tearing the trial down:
+            # KeyboardInterrupt, SystemExit, a harness tearing the run down:
             # the kernel must not outlive the call that started it.
             _kill_process_tree(proc_h)
             raise
@@ -494,12 +535,20 @@ class _FeynRulesToolBase(BaseTool):
             "Load FeynRules' SM.fr alongside the model file (default true). Set "
             "false for a standalone model that does not extend the SM. "
             "ADD-ON SEMANTICS, the central question for any model built on "
-            "SM.fr: the files are read in order and declarations ACCUMULATE. A "
-            "class index or parameter name re-declared by the add-on does not "
-            "replace SM.fr's -- SM.fr was read first and its declaration wins. "
-            "To re-express an SM gauge eigenstate in a BSM basis, go through "
-            "MR$Definitions rather than re-declaring the field; the rules are "
-            "applied lazily by ExpandIndices. REPLACE OR PREPEND that rule -- "
+            "SM.fr: SM.fr is read first and the add-on second. An unphysical "
+            "SM class (Phi, B, Wi, LL, lR, QL, uR, dR) redeclared with SM.fr's key as an entry INSIDE the add-on's "
+            "M$ClassesDescription REPLACES SM.fr's (FeynRules prints 'Doubly "
+            "defined particle classes'), and LSM's terms then use its "
+            "Definitions. The same class written as a statement after that list "
+            "is IGNORED, silently. An SM parameter redeclared in M$Parameters "
+            "replaces SM.fr's in every SM term; redeclared External, it is "
+            "also written twice and MadGraph refuses the UFO ('name lam "
+            "define multiple time'). Use a new name. To put a new state into an SM "
+            "multiplet, redeclare the class (e.g. S[11] Phi with new "
+            "Definitions) and pass a total like 'LSM - LHiggs + LScalar', where "
+            "LScalar has the doublet's kinetic term and the whole potential. "
+            "The other route is MR$Definitions, applied lazily by "
+            "ExpandIndices, and it is the more fragile one. REPLACE OR PREPEND that rule -- "
             "appending does nothing, because ReplaceAll takes the first "
             "matching rule and SM.fr's own rules are already in the list. Match "
             "BOTH stored forms: FeynRules keeps each definition twice, bare "
@@ -552,11 +601,11 @@ class _FeynRulesToolBase(BaseTool):
             "kinetic_diagonal, mass_diagonal, mass_spectrum), 'all' to add "
             "quadratic_diagonal and kinetic_norm, or a comma-separated list. "
             "The two extras fail for the Standard Model itself, so turn on "
-            "baseline_compare if you ask for them. Separately, the caveat "
-            "about mixing angles applies to kinetic_diagonal and mass_diagonal "
-            "ONLY: those two report a symbolic cross term that vanishes at the "
-            "physical value of the angle. mass_spectrum is NOT affected -- it "
-            "compares numbers, so a mixing angle cannot confuse it"))
+            "baseline_compare if you ask for them. Separately, kinetic_diagonal "
+            "and mass_diagonal evaluate each cross term at the declared "
+            "parameter values, so a mixing-angle cross term that fails there is "
+            "real: declare the masses and the angle External and the "
+            "potential's couplings Internal functions of them"))
     baseline_compare: Optional[bool] = RuntimeField(
         default=None,
         description=(
@@ -568,9 +617,9 @@ class _FeynRulesToolBase(BaseTool):
         default=1200,
         description=(
             "Walltime limit for the Mathematica run. On expiry the kernel is "
-            "killed along with the launcher that spawned it. Was 3600, which "
-            "is long enough for a hung kernel to burn an hour of CPU before "
-            "anyone notices; raise it per call for a model that needs longer"))
+            "killed along with the launcher that spawned it. The default is "
+            "short enough that a hung kernel does not burn an hour of CPU "
+            "before anyone notices; raise it per call for a model that needs longer"))
     log_dir: Optional[str] = RuntimeField(
         default=None,
         description=(
@@ -692,16 +741,16 @@ class FeynRulesToUFOTool(_FeynRulesToolBase):
             "Abort before writing the UFO if a consistency check fails that the "
             "SM baseline passes (default false)"))
 
-    toy_spec: Optional[Union[Dict[str, Any], str]] = RuntimeField(
+    lagrangian_spec: Optional[Union[Dict[str, Any], str]] = RuntimeField(
         default=None,
-        description=("Instead of model_path: a WriteToyModel spec (name, gauge, fields, parameters, "
+        description=("Instead of model_path: a LagrangianToFeynRules spec (name, gauge, fields, parameters, "
                      "interactions); the .fr is written and compiled with its lagrangian and load_sm"))
 
     def _run(self) -> str:
         """Compile the model to a UFO and report what was produced."""
-        if self.toy_spec is not None:
-            from .toy_model import apply_toy_spec
-            err = apply_toy_spec(self, self.toy_spec, self._abs_path("."), "ToyModel")
+        if self.lagrangian_spec is not None:
+            from .lagrangian_to_feynrules import apply_lagrangian_spec
+            err = apply_lagrangian_spec(self, self.lagrangian_spec, self._abs_path("."), "ToyModel")
             if err:
                 return self.format_error(error="Invalid Model Spec", reason=err)
         if not self.model_path:
@@ -738,7 +787,7 @@ class FeynRulesToUFOTool(_FeynRulesToolBase):
         # Beside the UFO, never inside it. A UFO directory is a deliverable
         # with a fixed expected file list: MadGraph reads it, graders read it,
         # and a _logs/ subdirectory in the middle of it is something the caller
-        # then has to move out by hand. One did.
+        # then has to move out by hand.
         log_dir = self._abs_path(self.log_dir) if self.log_dir else str(
             Path(abs_out).parent / f"{Path(abs_out).name}_logs")
 
@@ -764,6 +813,9 @@ class FeynRulesToUFOTool(_FeynRulesToolBase):
         _rc = _residual_check(proc.stdout)
         if _rc is not None:
             checks.append(_rc)
+        _dc = _delayed_check(abs_model)
+        if _dc is not None:
+            checks.append(_dc)
         missing = [
             f for f in REQUIRED_UFO_FILES
             if not (Path(abs_out) / f).exists()
@@ -834,6 +886,12 @@ class FeynRulesToUFOTool(_FeynRulesToolBase):
                 f".fr lines {lost[:5]} start with + or - outside any bracket: Mathematica ended the "
                 "statement on the line before, so those terms are NOT in the Lagrangian. Move the "
                 "operator to the end of the previous line")
+        from tools.ufo.evaluate import order_name_warnings
+        for msg in order_name_warnings(abs_out):
+            summary.setdefault("warnings", []).append(msg)
+        inert = _new_particles_without_vertex(abs_out)
+        if inert:
+            summary.setdefault("warnings", []).append(_no_vertex_message(inert, self.lagrangian))
         self._record_finding(abs_model, abs_out, checks)
         return json.dumps(summary, indent=2)
 
@@ -936,6 +994,9 @@ By default it checks hermiticity, diagonal kinetic terms, diagonal mass
         _rc = _residual_check(proc.stdout)
         if _rc is not None:
             checks.append(_rc)
+        _dc = _delayed_check(abs_model)
+        if _dc is not None:
+            checks.append(_dc)
         failures = failed_checks(checks)
 
         summary = {

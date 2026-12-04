@@ -1,0 +1,112 @@
+{
+ "format": "heptapod-hadronic/1",
+ "id": "eta-tff",
+ "version": "1.0.0",
+ "kind": "transition_ff",
+ "process": "eta -> gamma* gamma (singly virtual, timelike)",
+ "variable": {
+  "name": "q2",
+  "unit": "GeV^2",
+  "min": 0.0,
+  "max": 0.300152772,
+  "outside": "refuse",
+  "domain_rationale": "the eta Dalitz region 0 <= q2 <= m_eta^2 (PDG 2026 S014M), where the pole fits were made; the pole at 1/b lies above it"
+ },
+ "parametrisation": {
+  "form": "slope"
+ },
+ "parameters": {
+  "b": {
+   "value": 1.8714,
+   "error": 0.0666,
+   "cite": "pdg-S014LAM",
+   "rationale": "b = Lambda^-2 from the PDG 2026 Lambda = 0.731 +- 0.013 GeV; error propagated linearly, 2 dLambda / Lambda^3"
+  }
+ },
+ "normalisation": {
+  "value": 1.0,
+  "rationale": "single pole F = 1/(1 - q2/Lambda^2), F(0) = 1; rates normalised to pdg-eta-gammagamma@1.0.0",
+  "cite": "pdg-S014LAM"
+ },
+ "alternatives": [
+  {
+   "id": "eta-tff-a2@1.0.0",
+   "why": "A2 2017, e+e- channel"
+  },
+  {
+   "id": "eta-tff-na60@1.0.0",
+   "why": "NA60 2016, mu+mu- channel"
+  },
+  {
+   "id": "eta-tff-besiii-2025@1.0.0",
+   "why": "BESIII 2025 combined with 2024, about 1.9 sigma below A2 and NA60"
+  }
+ ],
+ "validation": [
+  {
+   "quantity": "BR(eta -> gamma e+ e-)",
+   "value": 0.00696,
+   "error": 0.00018,
+   "tolerance": 0.12,
+   "tolerance_rationale": "Leading-order Kroll-Wada reproduces the PDG 2026 rates only to about 6% (e+e- about 5.4% low, about 2 sigma; mu+mu- 3-10% high depending on the slope). The e+e- deficit is unexplained here: radiative corrections are a plausible cause but no source is cited for their size. The 12% tolerance does not test the slope (changing it moves the e+e- rate by under 0.6%); a shape check against the measured |F|^2 is pending.",
+   "cite": "pdg-S014.8",
+   "test": "tools/hadrons/tests/test_meson_records.py::test_validation",
+   "computation": {
+    "kind": "pseudoscalar_dalitz",
+    "parent": "eta",
+    "lepton": "e",
+    "normalised_to": "pdg-eta-gammagamma@1.0.0"
+   }
+  },
+  {
+   "quantity": "BR(eta -> gamma mu+ mu-)",
+   "value": 0.000298,
+   "error": 1.3e-05,
+   "tolerance": 0.12,
+   "tolerance_rationale": "Leading-order Kroll-Wada reproduces the PDG 2026 rates only to about 6% (e+e- about 5.4% low, about 2 sigma; mu+mu- 3-10% high depending on the slope). The e+e- deficit is unexplained here: radiative corrections are a plausible cause but no source is cited for their size. The 12% tolerance does not test the slope (changing it moves the e+e- rate by under 0.6%); a shape check against the measured |F|^2 is pending.",
+   "cite": "pdg-S014.13",
+   "test": "tools/hadrons/tests/test_meson_records.py::test_validation",
+   "computation": {
+    "kind": "pseudoscalar_dalitz",
+    "parent": "eta",
+    "lepton": "mu",
+    "normalised_to": "pdg-eta-gammagamma@1.0.0"
+   }
+  }
+ ],
+ "notes": "PDG 2026 OUR AVERAGE of the pole parameter Lambda in eta -> l+ l- gamma. It averages measurements in tension (BESIII 2025 against A2 2017 and NA60 2016, about 1.9 sigma); carry the alternatives' spread as a systematic. tolerance is relative: |prediction - value| <= tolerance * value.",
+ "citations": [
+  {
+   "id": "pdg-S014LAM",
+   "source": "ParticleDataGroup:2026mpi, PDG API edition 2026 (https://pdgapi.lbl.gov/summaries/S014, data release 2026-05-30, CC BY 4.0), Int. J. Mod. Phys. A 41 (2026) 2630011",
+   "locator": "pdgid S014LAM, 'PARAMETER Lambda IN eta --> lepton+ lepton- gamma DECAY', OUR AVERAGE (value_text read from the summary JSON)",
+   "quote": "\"pdgid\": \"S014LAM\", \"description\": \"PARAMETER Lambda IN eta --> lepton+ lepton- gamma DECAY\", \"pdg_values\": [ { \"value\": 0.7310118428961931, \"error_positive\": 0.01267062271700268, \"error_negative\": 0.01267062271700268, \"value_text\": \"0.731+-0.013\"",
+   "file": "../../sources/pdg/S014.json",
+   "sha256": "1698263775f447a233bc2fae7498866809cb6b0bf1aeb14e9c20ab15dbe2f7fc"
+  },
+  {
+   "id": "pdg-S014.1",
+   "source": "ParticleDataGroup:2026mpi, PDG API edition 2026 (https://pdgapi.lbl.gov/summaries/S014, data release 2026-05-30, CC BY 4.0), Int. J. Mod. Phys. A 41 (2026) 2630011",
+   "locator": "pdgid S014.1, 'eta --> 2gamma', OUR FIT (value_text read from the summary JSON)",
+   "quote": "\"pdgid\": \"S014.1\", \"description\": \"eta --> 2gamma\", \"mode_number\": 2, \"section\": \"Neutral modes\", \"pdg_values\": [ { \"value\": 0.393607244450263, \"error_positive\": 0.001841717711663109, \"error_negative\": 0.001841717711663109, \"value_text\": \"(39.36+-0.18)E-2\"",
+   "file": "../../sources/pdg/S014.json",
+   "sha256": "1698263775f447a233bc2fae7498866809cb6b0bf1aeb14e9c20ab15dbe2f7fc"
+  },
+  {
+   "id": "pdg-S014.8",
+   "source": "ParticleDataGroup:2026mpi, PDG API edition 2026 (https://pdgapi.lbl.gov/summaries/S014, data release 2026-05-30, CC BY 4.0), Int. J. Mod. Phys. A 41 (2026) 2630011",
+   "locator": "pdgid S014.8, 'eta --> e+ e- gamma', OUR FIT (value_text read from the summary JSON)",
+   "quote": "\"pdgid\": \"S014.8\", \"description\": \"eta --> e+ e- gamma\", \"mode_number\": 11, \"section\": \"Charged modes\", \"pdg_values\": [ { \"value\": 0.006956910286367119, \"error_positive\": 1.752334474686874E-4, \"error_negative\": 1.752334474686874E-4, \"value_text\": \"(6.96+-0.18)E-3\"",
+   "file": "../../sources/pdg/S014.json",
+   "sha256": "1698263775f447a233bc2fae7498866809cb6b0bf1aeb14e9c20ab15dbe2f7fc"
+  },
+  {
+   "id": "pdg-S014.13",
+   "source": "ParticleDataGroup:2026mpi, PDG API edition 2026 (https://pdgapi.lbl.gov/summaries/S014, data release 2026-05-30, CC BY 4.0), Int. J. Mod. Phys. A 41 (2026) 2630011",
+   "locator": "pdgid S014.13, 'eta --> mu+ mu- gamma', OUR FIT (value_text read from the summary JSON)",
+   "quote": "\"pdgid\": \"S014.13\", \"description\": \"eta --> mu+ mu- gamma\", \"mode_number\": 12, \"section\": \"Charged modes\", \"pdg_values\": [ { \"value\": 2.984156550875339E-4, \"error_positive\": 1.312344845718723E-5, \"error_negative\": 1.312344845718723E-5, \"value_text\": \"(2.98+-0.13)E-4\"",
+   "file": "../../sources/pdg/S014.json",
+   "sha256": "1698263775f447a233bc2fae7498866809cb6b0bf1aeb14e9c20ab15dbe2f7fc"
+  }
+ ]
+}

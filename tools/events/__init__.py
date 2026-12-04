@@ -4,6 +4,8 @@
 # HEPTAPOD is licensed under the GNU GPL v3 or later, see LICENSE for details.
 # Please respect the MCnet Guidelines, see GUIDELINES for details.
 
-Event dataset tools: conversion between ROOT, HepMC3 and JSONL."""
+Event dataset tools: conversion between ROOT, HepMC3 and JSONL, and the
+summary of an LHE file."""
 
 from .convert import ConvertEventsTool
+from .lhe_tool import SummarizeLHETool

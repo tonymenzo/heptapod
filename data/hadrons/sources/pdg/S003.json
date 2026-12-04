@@ -1,0 +1,168 @@
+{
+  "status_code": 200,
+  "status_message": "OK",
+  "request_timestamp": "2026-11-11 11:40:41 PST",
+  "request_url": "https://pdgapi.lbl.gov/summaries/S003",
+  "edition": "2026",
+  "about": "For further information see https://pdg.lbl.gov/api",
+  "pdgid": "S003",
+  "description": "e",
+  "summaries": {
+    "properties": [
+      {
+        "pdgid": "S003AMU",
+        "description": "e MASS (atomic mass units u)",
+        "pdg_values": [
+          {
+            "value": 5.485799090441E-4,
+            "error_positive": 9.699999999999999E-15,
+            "error_negative": 9.699999999999999E-15,
+            "value_text": "(5.48579909044+-0.00000000010)E-4",
+            "unit": "u",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S003M",
+        "description": "e MASS",
+        "pdg_values": [
+          {
+            "value": 0.51099895069,
+            "error_positive": 1.6E-10,
+            "error_negative": 1.6E-10,
+            "value_text": "0.51099895069+-0.00000000016",
+            "unit": "MeV",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S003DM",
+        "description": "(mass(e+)-mass(e-))/mass(average)",
+        "pdg_values": [
+          {
+            "value": 8.0E-9,
+            "value_text": "<8 E-9",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "BEST LIMIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S003DQ",
+        "description": "|q(e+) + q(e-)|/e",
+        "pdg_values": [
+          {
+            "value": 4.0E-8,
+            "value_text": "<4 E-8",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "type": "BEST LIMIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S003MM",
+        "description": "mu_e/mu_B - 1 = (g-2)/2",
+        "pdg_values": [
+          {
+            "value": 0.001159652180620676,
+            "error_positive": 1.178668607746647E-13,
+            "error_negative": 1.178668607746647E-13,
+            "value_text": "0.00115965218062+-0.00000000000012",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S003MMR",
+        "description": "(electron g-factor(e+)-electron g-factor(e-)) / g(average)",
+        "pdg_values": [
+          {
+            "value": -5.0E-13,
+            "error_positive": 2.1E-12,
+            "error_negative": 2.1E-12,
+            "value_text": "(-0.5+-2.1)E-12",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S003EDM",
+        "description": "e ELECTRIC DIPOLE MOMENT (d)",
+        "pdg_values": [
+          {
+            "value": 4.1E-30,
+            "value_text": "< 4.1 E-30",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "unit": "e cm",
+            "confidence_level": 90.0,
+            "type": "BEST LIMIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S003T",
+        "description": "e --> nu(e) gamma and astrophysical limits",
+        "pdg_values": [
+          {
+            "value": 6.599999999999999E28,
+            "value_text": ">6.6 E28",
+            "is_limit": true,
+            "is_lower_limit": true,
+            "unit": "yr",
+            "confidence_level": 90.0,
+            "type": "BEST LIMIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S003TD",
+        "description": "Disappearance and nuclear-de-excitation experiments",
+        "pdg_values": [
+          {
+            "value": 3.2E25,
+            "value_text": ">3.2 E25",
+            "is_limit": true,
+            "is_lower_limit": true,
+            "unit": "yr",
+            "confidence_level": 90.0,
+            "type": "BEST LIMIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S003RET",
+        "description": "sigma(e+ e- --> e+- tau-+) / sigma(e+ e- --> mu+ mu-)",
+        "pdg_values": [
+          {
+            "value": 8.9E-6,
+            "value_text": "<8.9 E-6",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 95.0,
+            "type": "BEST LIMIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S003RMT",
+        "description": "sigma(e+ e- --> mu+- tau-+) / sigma(e+ e- --> mu+ mu-)",
+        "pdg_values": [
+          {
+            "value": 4.0E-6,
+            "value_text": "<4.0 E-6",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 95.0,
+            "type": "BEST LIMIT"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,731 @@
+{
+ "format": "heptapod-experiment/1",
+ "id": "na62-dump",
+ "version": "0.1.0",
+ "class": "beam_dump",
+ "description": "NA62 at the CERN SPS operated in beam-dump mode (2021, $1.4 \\times 10^{17}$ protons of 400 GeV on the TAX). A crude description for long-lived particles produced in the dump and decaying in the vacuum tank about 80-160 m downstream to pairs of electrons, muons, charged hadrons or photons, from the published dark-photon ($e^+e^-$, $\\mu^+\\mu^-$) and hadronic feebly-interacting-particle searches.",
+ "overview": {
+  "name": "NA62 (beam-dump mode)",
+  "facility": "SPS North Area, CERN",
+  "collaboration": "NA62",
+  "summary": "NA62 is a fixed-target kaon experiment. In beam-dump mode the beryllium target is removed and the 400 GeV SPS proton beam is dumped in the TAX collimators (copper followed by iron, 3.2 m long), 23 m downstream of the target position. Particles produced in the dump that decay in the 117 m long vacuum tank beginning about 80 m further downstream are reconstructed by a straw spectrometer, scintillator hodoscopes, a liquid krypton calorimeter and a muon detector behind an iron wall.",
+  "setup": [
+   {
+    "component": "Dump (TAX)",
+    "description": "800 mm of copper followed by 2400 mm of iron, 19.6 nuclear interaction lengths; mean proton impact point at $Z = 23.07$ m from the target centre",
+    "cite": [
+     "dump",
+     "tax-impact"
+    ]
+   },
+   {
+    "component": "Decay volume",
+    "description": "117 m long evacuated tank starting at $Z = 102.4$ m; vertices are accepted for $105 < Z < 180$ m within a radial contour",
+    "coverage": {
+     "length_m": 75
+    },
+    "cite": [
+     "vacuum-tank",
+     "vtx-z",
+     "fv-shape"
+    ]
+   },
+   {
+    "component": "Straw spectrometer (STRAW)",
+    "description": "four straw chambers in vacuum around a dipole magnet, active area a circle of 2.1 m diameter; momentum resolution $(0.30 + 0.005\\,p[\\mathrm{GeV}])\\%$ in quadrature",
+    "cite": [
+     "straw-acc",
+     "straw-res"
+    ]
+   },
+   {
+    "component": "Hodoscopes (CHOD, NA48-CHOD)",
+    "description": "scintillator tiles and slabs between radii of 145 and 1070 mm, used for the trigger and track times",
+    "cite": [
+     "chod-acc",
+     "trig-lines"
+    ]
+   },
+   {
+    "component": "Liquid krypton calorimeter (LKr)",
+    "description": "quasi-homogeneous electromagnetic calorimeter from $r = 8$ cm to 128 cm, covering 1-8.5 mrad from the decay region; energy resolution $(4.8/\\sqrt{E} + 11/E + 0.9)\\%$ in quadrature",
+    "coverage": {
+     "theta_max": 0.0085
+    },
+    "cite": [
+     "lkr-geom",
+     "lkr-coverage",
+     "lkr-res"
+    ]
+   },
+   {
+    "component": "Muon detector (MUV3)",
+    "description": "scintillator tiles behind 80 cm of iron, $2.64 \\times 2.64$ m$^2$; identification efficiency above 99.5% for muons above 15 GeV",
+    "cite": [
+     "muv3-size",
+     "muv3-eff"
+    ]
+   }
+  ],
+  "runs": [
+   {
+    "period": "2021 beam dump",
+    "years": "2021",
+    "beam": "400 GeV protons on the TAX",
+    "beam_energy_gev": 400,
+    "protons_on_target": 1.4e+17,
+    "cite": [
+     "pot",
+     "beam-400"
+    ],
+    "comment": "Ten days of data taking; the published searches all use this sample."
+   }
+  ],
+  "links": [
+   {
+    "label": "Detector paper (JINST 12 P05025)",
+    "url": "https://doi.org/10.1088/1748-0221/12/05/P05025"
+   },
+   {
+    "label": "Dark photon to $\\mu^+\\mu^-$ (JHEP 09 (2023) 035)",
+    "url": "https://arxiv.org/abs/2303.08666"
+   },
+   {
+    "label": "Dark photon to $e^+e^-$ (PRL 133 (2024) 111802)",
+    "url": "https://doi.org/10.1103/PhysRevLett.133.111802"
+   },
+   {
+    "label": "Hadronic decays of FIPs (EPJC 85 (2025) 571)",
+    "url": "https://doi.org/10.1140/epjc/s10052-025-14133-w"
+   }
+  ]
+ },
+ "exposure": {
+  "beam_energy_gev": 400,
+  "count": 1.4e+17,
+  "count_of": "protons on target",
+  "cite": [
+   "pot",
+   "pot-ee",
+   "pot-unc"
+  ],
+  "comment": "Protons on the TAX in 2021, with a 20% uncertainty. Signal rates are per proton on target, for production in the dump."
+ },
+ "objects": {
+  "mu": {
+   "p_min": 10,
+   "abs_eta_min": 5.46,
+   "abs_eta_max": 7.6,
+   "efficiency": 0.3,
+   "resolution": {
+    "axes": [
+     "p"
+    ],
+    "edges": [
+     [
+      10,
+      20,
+      50,
+      100,
+      200,
+      400
+     ]
+    ],
+    "values": [
+     0.0032,
+     0.0039,
+     0.0058,
+     0.0104,
+     0.0202
+    ]
+   },
+   "mass_resolution": {
+    "axes": [
+     "mass"
+    ],
+    "edges": [
+     [
+      0,
+      0.4,
+      0.7,
+      10
+     ]
+    ],
+    "values": [
+     0.006,
+     0.007,
+     0.008
+    ]
+   },
+   "cite": [
+    "track-p",
+    "track-acc",
+    "lkr-coverage",
+    "lkr-geom",
+    "lkr-z",
+    "mu-pid",
+    "muv3-eff",
+    "mm-eff",
+    "trig-ineff",
+    "straw-res",
+    "mm-sigma"
+   ],
+   "rationale": "Tracks need $p > 10$ GeV and must reach the LKr. The angular window is the LKr's 1-8.5 mrad coverage, $5.46 < |\\eta| < 7.6$: the calorimeter spans radii of 8 to 128 cm at $Z = 241$ m, which seen from the fiducial volume (105-180 m) is about 0.6-1.3 mrad inside and 9-21 mrad outside, so the quoted window holds for decays near the middle of the volume and is applied to the angle to the beam axis rather than from the decay point. The efficiency 0.3 per muon folds in the selection, the trigger and the geometric acceptance of the daughters for decays in the fiducial volume: the published $A' \\to \\mu^+\\mu^-$ efficiency is at most about 0.10 per pair (0.3 squared is 0.09) and 0.03-0.05 away from the best lifetime; MUV3 identification alone is above 99.5%. The momentum and angular cuts apply part of that acceptance again, so the value counts it twice and is not calibrated against the published efficiency. Resolution: the spectrometer's $\\sigma_p/p = 0.30\\% \\oplus 0.005\\%\\,p$ (GeV) at each bin's upper momentum edge. Mass resolution from the published $A' \\to \\mu^+\\mu^-$ resolution."
+  },
+  "e": {
+   "p_min": 10,
+   "abs_eta_min": 5.46,
+   "abs_eta_max": 7.6,
+   "efficiency": 0.22,
+   "resolution": {
+    "axes": [
+     "p"
+    ],
+    "edges": [
+     [
+      10,
+      20,
+      50,
+      100,
+      200,
+      400
+     ]
+    ],
+    "values": [
+     0.0032,
+     0.0039,
+     0.0058,
+     0.0104,
+     0.0202
+    ]
+   },
+   "cite": [
+    "track-p",
+    "track-acc",
+    "e-pid",
+    "lkr-coverage",
+    "lkr-geom",
+    "lkr-z",
+    "ee-eff",
+    "straw-res"
+   ],
+   "rationale": "Thresholds and angular window as for muons. The published $A' \\to e^+e^-$ selection and trigger efficiency is at most about 0.05 per pair (0.22 squared is 0.048) and 0.02-0.03 elsewhere; as for muons, the momentum and angular cuts apply part of the acceptance it folds in again. Resolution: the spectrometer's $\\sigma_p/p = 0.30\\% \\oplus 0.005\\%\\,p$ (GeV) at each bin's upper momentum edge. The pair mass resolution follows from it."
+  },
+  "h": {
+   "p_min": 10,
+   "abs_eta_min": 5.46,
+   "abs_eta_max": 7.6,
+   "efficiency": 0.22,
+   "resolution": {
+    "axes": [
+     "p"
+    ],
+    "edges": [
+     [
+      10,
+      20,
+      50,
+      100,
+      200,
+      400
+     ]
+    ],
+    "values": [
+     0.0032,
+     0.0039,
+     0.0058,
+     0.0104,
+     0.0202
+    ]
+   },
+   "mass_resolution": {
+    "axes": [
+     "mass"
+    ],
+    "edges": [
+     [
+      0,
+      0.5,
+      1,
+      2,
+      3.5
+     ]
+    ],
+    "values": [
+     0.005,
+     0.0065,
+     0.0075,
+     0.0083
+    ]
+   },
+   "cite": [
+    "track-p",
+    "track-acc",
+    "fv-had",
+    "lkr-coverage",
+    "lkr-geom",
+    "lkr-z",
+    "hadron-id",
+    "had-acc",
+    "had-msigma",
+    "straw-res"
+   ],
+   "rationale": "Charged pions and kaons, from the hadronic search, whose good quality tracks are assumed to need $p > 10$ GeV as in the dimuon search, and whose tracks must reach the LKr and the hadron calorimeters (angular window as for muons). Efficiency: the published $A' \\to \\pi^+\\pi^-$ acceptance for decays in the fiducial volume, including the trigger and the 95% identification per hadron, is at most about 0.05 per pair (0.22 squared is 0.048) and 0.01-0.02 at longer lifetimes, so this is optimistic by up to a factor of 3 there. Resolution: the spectrometer's $\\sigma_p/p = 0.30\\% \\oplus 0.005\\%\\,p$ (GeV) at each bin's upper momentum edge. Mass resolution: the published $A' \\to \\pi^+\\pi^-$ resolution, 0.5% to 0.83% of the mass between 0.5 and 3 GeV, at each bin's upper edge."
+  },
+  "gamma": {
+   "e_min": 5,
+   "abs_eta_min": 5.46,
+   "abs_eta_max": 7.6,
+   "efficiency": 0.2,
+   "resolution": {
+    "axes": [
+     "e"
+    ],
+    "edges": [
+     [
+      5,
+      10,
+      20,
+      50,
+      100,
+      1000000000.0
+     ]
+    ],
+    "values": [
+     0.032,
+     0.0208,
+     0.015,
+     0.0115,
+     0.0103
+    ]
+   },
+   "cite": [
+    "gamma-had",
+    "lkr-coverage",
+    "lkr-geom",
+    "lkr-z",
+    "lkr-res",
+    "no-diphoton"
+   ],
+   "rationale": "Photons are LKr clusters above 5 GeV (the hadronic search), in the LKr's angular window. No NA62 beam-dump search with photons only has been published (the di-photon ALP case is explicitly not considered), so the efficiency is assumed: 0.2 per photon, comparable to the leptons, since the geometric acceptance of the daughters dominates and the LKr detection inefficiency itself is below $10^{-3}$ above 1 GeV. Resolution: the LKr's $\\sigma_E/E = 4.8\\%/\\sqrt{E} \\oplus 11\\%/E \\oplus 0.9\\%$ (GeV) at each bin's lower energy edge."
+  }
+ },
+ "triggers": [
+  {
+   "id": "h2-two-track",
+   "objects": [
+    {
+     "type": "track",
+     "n_min": 2
+    }
+   ],
+   "efficiency": 0.98,
+   "cite": [
+    "trig-lines",
+    "trig-h2-used",
+    "trig-ineff"
+   ],
+   "comment": "H2: in-time signals in two different CHOD tiles, the trigger every published search uses. It fires on any two charged particles (electrons, muons or charged hadrons) that pass the track selection. The 2% inefficiency is the quoted dimuon value."
+  },
+  {
+   "id": "lkr-control",
+   "objects": [
+    {
+     "type": "gamma",
+     "e_min": 1
+    }
+   ],
+   "efficiency": 1.0,
+   "cite": "trig-control",
+   "rationale": "The Control trigger: total LKr energy above 1 GeV with at least one cluster, taken as one photon above 1 GeV. Its efficiency is not quoted and is taken as 1. It is the only trigger for final states with photons only."
+  }
+ ],
+ "regions": [
+  {
+   "id": "decay-volume",
+   "regime": "far",
+   "volume": {
+    "r_max_mm": 450,
+    "z_min_mm": 81930,
+    "z_max_mm": 156930,
+    "cite": [
+     "vtx-z",
+     "fv-had",
+     "tax-impact",
+     "origin",
+     "fv-shape"
+    ],
+    "rationale": "Measured from the proton impact point on the TAX front plane ($Z = 23.07$ m from the target centre), so a signal's event record must have its origin at the dump: the published $105 < Z < 180$ m becomes 81.93-156.93 m. The published radial contour is close to a cone about the impact point, $\\rho < 3.9\\ \\mathrm{mrad} \\times (Z - 23\\ \\mathrm{m})$ up to $Z = 157$ m and about 4.9 mrad beyond; a cylinder of 450 mm equals that cone at $Z = 138$ m. A particle at angle $\\theta$ from the dump is accepted over the full length for $\\theta < 2.9$ mrad (cone: 3.9), partly up to 5.5 mrad (cone: 4.9 at the far end), and not beyond. For dump-produced particles with typical angles of 1-5 mrad, the cylinder misplaces tens of percent of the acceptance at the large-angle edge, cutting harder near the upstream end and looser near the downstream end. The 23 mm vertical offset of the impact point is neglected."
+   },
+   "triggers": [
+    "h2-two-track",
+    "lkr-control"
+   ],
+   "background": {
+    "events": 0.032,
+    "rel_unc": 0.66,
+    "cite": [
+     "bkg-mm",
+     "bkg-ee",
+     "bkg-had",
+     "obs-zero",
+     "obs-mm",
+     "obs-had"
+    ],
+    "rationale": "The sum of the published expected backgrounds in the dilepton and $\\pi^+\\pi^-$ signal regions: $0.016 \\pm 0.002$ ($\\mu^+\\mu^-$), $0.0094^{+0.0206}_{-0.0072}$ ($e^+e^-$) and $0.007 \\pm 0.005$ ($\\pi^+\\pi^-$), with the upper $e^+e^-$ uncertainty taken as symmetric and the uncertainties added in quadrature (0.021, 66%). The other hadronic channels (below $10^{-6}$) are negligible. No di-photon background is published; it is assumed to be no larger than this. One $\\mu^+\\mu^-$ event and no $e^+e^-$ or hadronic events were observed."
+   }
+  }
+ ],
+ "notes": [
+  "A fixed-target detector cuts on momentum and energy (tracks $p > 10$ GeV, photons $E > 5$ GeV) and on a small angular window (1-8.5 mrad, $5.46 < |\\eta| < 7.6$). The window depends on where in the volume the particle decays; it is applied to the angle to the beam axis, as for decays near the middle of the volume.",
+  "The efficiencies fold the selection, the trigger and the daughters' geometric acceptance into one number per object, matched to the best published efficiencies; the momentum and angular cuts apply part of that acceptance again. They are optimistic by a factor of 2-3 away from the most favourable lifetime and mass.",
+  "Charged hadrons (h) follow the $A' \\to \\pi^+\\pi^-$ search; kaons are not distinguished from pions, and final states with neutral pions ($\\pi^+\\pi^-\\pi^0$, $\\pi^+\\pi^-\\gamma$) take photons as well.",
+  "Signal rates are per proton on target and must be computed for production in the dump, with the event origin at the TAX impact point."
+ ],
+ "citations": [
+  {
+   "id": "pot",
+   "source": "NA62:2023qyn, arXiv:2303.08666 (TeX source), JHEP 09 (2023) 035",
+   "locator": "Sec. 1, Introduction",
+   "quote": "$1.4\\times10^{17}$ protons were dumped in 10 days in 2021.",
+   "file": "sources/arxiv/2303.08666/mainFinal.tex",
+   "sha256": "ae295e7ae3592fdefdf8d85f2cac43351c722f0206f02a63586d1a3bd5459208"
+  },
+  {
+   "id": "pot-ee",
+   "source": "NA62:2023nhs, arXiv:2312.12055 (TeX source), Phys. Rev. Lett. 133 (2024) 111802",
+   "locator": "Sec. 3, ANALYSIS STRATEGY AND EVENT SELECTION",
+   "quote": "The search is based on the data sample collected in a 10-day period in 2021, corresponding to $1.4 \\times 10^{17}$ protons on TAX (POT).",
+   "file": "sources/arxiv/2312.12055/NA62_ee_accepted.tex",
+   "sha256": "e25803a0e7b6b054c97b32b95f4c58ec0393a5d7c308b71343155efa4ce6d817"
+  },
+  {
+   "id": "pot-unc",
+   "source": "arXiv:2502.04241 (TeX source), Eur. Phys. J. C 85 (2025) 571",
+   "locator": "Sec. 2, Beamline, detector and dataset",
+   "quote": "corresponding to $N_{\\text{POT}} = (1.4 \\pm 0.3) \\times 10^{17}$ protons on TAX (POT)",
+   "file": "sources/arxiv/2502.04241/Search-for-hadronic-decays-of-feebly-interacting-particles-at-NA62.tex",
+   "sha256": "55e9bd914cdf1d13ba239d24217e903b2d7528546cd5ce0fe839d5f25de94fd1"
+  },
+  {
+   "id": "dump",
+   "source": "NA62:2023qyn, arXiv:2303.08666 (TeX source), JHEP 09 (2023) 035",
+   "locator": "Sec. 2, Beam-dump operation of NA62",
+   "quote": "The proton beam is dumped on 800~mm of copper followed by 2400~mm of iron, corresponding to a total of 19.6 nuclear interaction lengths.",
+   "file": "sources/arxiv/2303.08666/mainFinal.tex",
+   "sha256": "ae295e7ae3592fdefdf8d85f2cac43351c722f0206f02a63586d1a3bd5459208"
+  },
+  {
+   "id": "origin",
+   "source": "NA62:2023qyn, arXiv:2303.08666 (TeX source), JHEP 09 (2023) 035",
+   "locator": "Sec. 2, Beam-dump operation of NA62",
+   "quote": "The origin of the coordinate system is at the target centre, the Z axis is directed downstream along the beam line",
+   "file": "sources/arxiv/2303.08666/mainFinal.tex",
+   "sha256": "ae295e7ae3592fdefdf8d85f2cac43351c722f0206f02a63586d1a3bd5459208"
+  },
+  {
+   "id": "tax-impact",
+   "source": "NA62:2023qyn, arXiv:2303.08666 (TeX source), JHEP 09 (2023) 035",
+   "locator": "Sec. 2, Beam-dump operation of NA62",
+   "quote": "P_0 = (0,-22,23070)~\\mathrm{mm},",
+   "file": "sources/arxiv/2303.08666/mainFinal.tex",
+   "sha256": "ae295e7ae3592fdefdf8d85f2cac43351c722f0206f02a63586d1a3bd5459208"
+  },
+  {
+   "id": "beam-400",
+   "source": "NA62:2023qyn, arXiv:2303.08666 (TeX source), JHEP 09 (2023) 035",
+   "locator": "Sec. 2, Beam-dump operation of NA62",
+   "quote": "a 400~GeV proton beam extracted from the CERN SPS is focused onto a 400~mm long, 2~mm diameter beryllium rod",
+   "file": "sources/arxiv/2303.08666/mainFinal.tex",
+   "sha256": "ae295e7ae3592fdefdf8d85f2cac43351c722f0206f02a63586d1a3bd5459208"
+  },
+  {
+   "id": "vacuum-tank",
+   "source": "NA62:2023qyn, arXiv:2303.08666 (TeX source), JHEP 09 (2023) 035",
+   "locator": "Sec. 2, Beam-dump operation of NA62; Sec. 2.1, NA62 beam line and detector",
+   "quote": "The most downstream GTK station at $\\mathrm{Z}= 102.4$~m marks the beginning of a 117~m long vacuum tank",
+   "file": "sources/arxiv/2303.08666/mainFinal.tex",
+   "sha256": "ae295e7ae3592fdefdf8d85f2cac43351c722f0206f02a63586d1a3bd5459208"
+  },
+  {
+   "id": "decay-80m",
+   "source": "arXiv:2502.04241 (TeX source), Eur. Phys. J. C 85 (2025) 571",
+   "locator": "Abstract",
+   "quote": "decay in the instrumented volume beginning approximately 80~m downstream of the dump",
+   "file": "sources/arxiv/2502.04241/Search-for-hadronic-decays-of-feebly-interacting-particles-at-NA62.tex",
+   "sha256": "55e9bd914cdf1d13ba239d24217e903b2d7528546cd5ce0fe839d5f25de94fd1"
+  },
+  {
+   "id": "straw-res",
+   "source": "NA62:2023qyn, arXiv:2303.08666 (TeX source), JHEP 09 (2023) 035",
+   "locator": "Sec. 2, Beam-dump operation of NA62; Sec. 2.1, NA62 beam line and detector",
+   "quote": "The resolution of the momentum $p$ expressed in GeV$/c$ is \n$\\sigma_p / p = (0.30 \\oplus 0.005 \\times p)\\%$.",
+   "file": "sources/arxiv/2303.08666/mainFinal.tex",
+   "sha256": "ae295e7ae3592fdefdf8d85f2cac43351c722f0206f02a63586d1a3bd5459208"
+  },
+  {
+   "id": "lkr-res",
+   "source": "NA62:2023qyn, arXiv:2303.08666 (TeX source), JHEP 09 (2023) 035",
+   "locator": "Sec. 2, Beam-dump operation of NA62; Sec. 2.1, NA62 beam line and detector",
+   "quote": "is $\\sigma_E / E = (4.8/\\sqrt{E}\\oplus11/E\\oplus0.9)\\%$.",
+   "file": "sources/arxiv/2303.08666/mainFinal.tex",
+   "sha256": "ae295e7ae3592fdefdf8d85f2cac43351c722f0206f02a63586d1a3bd5459208"
+  },
+  {
+   "id": "straw-acc",
+   "source": "NA62:2017rwk, arXiv:1703.08501 (TeX source), JINST 12 (2017) P05025",
+   "locator": "Sec. 7, Straw spectrometer (STRAW); subsection Design and construction",
+   "quote": "The chamber active area is a circle of 2.1~m outer diameter centred on the longitudinal Z axis.",
+   "file": "sources/arxiv/1703.08501/Sec7-STRAW_v3.tex",
+   "sha256": "2e4a6acc407434eaf956d26c24a58d24581cfc38a4a0cded9dbe9c0b23015a40"
+  },
+  {
+   "id": "lkr-geom",
+   "source": "NA62:2017rwk, arXiv:1703.08501 (TeX source), JINST 12 (2017) P05025",
+   "locator": "Sec. 8, Photon-Veto system (PV); subsection Liquid Krypton calorimeter (LKr)",
+   "quote": "The calorimeter  extends from the beam pipe ($r\\approx8$~cm) to a radius of 128~cm",
+   "file": "sources/arxiv/1703.08501/Sec8-PV_3.tex",
+   "sha256": "eca65e659d25fbe7e3a42a420871554cf2678cc934f40c84cfdf88cb27cd653f"
+  },
+  {
+   "id": "lkr-coverage",
+   "source": "NA62:2017rwk, arXiv:1703.08501 (TeX source), JINST 12 (2017) P05025",
+   "locator": "Sec. 8, Photon-Veto system (PV); Table 7",
+   "quote": "LKr &  1 -- 8.5 & $10^{-3}$ for $E_\\gamma > 1$~GeV",
+   "file": "sources/arxiv/1703.08501/Sec8-PV_3.tex",
+   "sha256": "eca65e659d25fbe7e3a42a420871554cf2678cc934f40c84cfdf88cb27cd653f"
+  },
+  {
+   "id": "chod-acc",
+   "source": "NA62:2017rwk, arXiv:1703.08501 (TeX source), JINST 12 (2017) P05025",
+   "locator": "Sec. 10, Charged Particle Hodoscopes",
+   "quote": "defined by the LAV12 detector inner radius (1070~mm) and the IRC detector outer radius (145~mm)",
+   "file": "sources/arxiv/1703.08501/Sec10-CHOD_v2.tex",
+   "sha256": "e6f18d41251b51023460ed0dd2e4134c8d560f9779723bf2a683ce8b76763c83"
+  },
+  {
+   "id": "muv3-size",
+   "source": "NA62:2017rwk, arXiv:1703.08501 (TeX source), JINST 12 (2017) P05025",
+   "locator": "Sec. 11, Muon Veto system (MUV); subsection Fast Muon Veto (MUV3)",
+   "quote": "The MUV3 has a transverse size of $2640 \\times 2640$~mm$^2$",
+   "file": "sources/arxiv/1703.08501/Sec11-MUV3_v2.tex",
+   "sha256": "a7183b0fbde9b7b13e880ba4985226313587d056c81516be4a646fad005df925"
+  },
+  {
+   "id": "muv3-eff",
+   "source": "NA62:2017rwk, arXiv:1703.08501 (TeX source), JINST 12 (2017) P05025",
+   "locator": "Sec. 11, Muon Veto system (MUV); subsection Fast Muon Veto (MUV3)",
+   "quote": "It exceeds 99.5\\% for muon momenta above 15~$\\GEVc$",
+   "file": "sources/arxiv/1703.08501/Sec11-MUV3_v2.tex",
+   "sha256": "a7183b0fbde9b7b13e880ba4985226313587d056c81516be4a646fad005df925"
+  },
+  {
+   "id": "track-p",
+   "source": "NA62:2023qyn, arXiv:2303.08666 (TeX source), JHEP 09 (2023) 035",
+   "locator": "Sec. 4, Event selection",
+   "quote": "A good quality track, reconstructed by the STRAW spectrometer, must satisfy the following requirements: momentum in excess of 10~GeV$/c$",
+   "file": "sources/arxiv/2303.08666/mainFinal.tex",
+   "sha256": "ae295e7ae3592fdefdf8d85f2cac43351c722f0206f02a63586d1a3bd5459208"
+  },
+  {
+   "id": "track-acc",
+   "source": "NA62:2023qyn, arXiv:2303.08666 (TeX source), JHEP 09 (2023) 035",
+   "locator": "Sec. 4, Event selection",
+   "quote": "downstream extrapolation within the geometrical acceptance of the NA48-CHOD, CHOD, LKr, MUV1, MUV2, MUV3 detectors, and within the inner aperture of the last LAV station",
+   "file": "sources/arxiv/2303.08666/mainFinal.tex",
+   "sha256": "ae295e7ae3592fdefdf8d85f2cac43351c722f0206f02a63586d1a3bd5459208"
+  },
+  {
+   "id": "mu-pid",
+   "source": "NA62:2023qyn, arXiv:2303.08666 (TeX source), JHEP 09 (2023) 035",
+   "locator": "Sec. 4, Event selection",
+   "quote": "$\\mu$ PID: zero or one associated LKr cluster with $E/p < 0.2$ and exactly one associated MUV3 signal;",
+   "file": "sources/arxiv/2303.08666/mainFinal.tex",
+   "sha256": "ae295e7ae3592fdefdf8d85f2cac43351c722f0206f02a63586d1a3bd5459208"
+  },
+  {
+   "id": "e-pid",
+   "source": "NA62:2023nhs, arXiv:2312.12055 (TeX source), Phys. Rev. Lett. 133 (2024) 111802",
+   "locator": "Sec. 3, ANALYSIS STRATEGY AND EVENT SELECTION",
+   "quote": "Tracks without associated MUV3 signals, with $(E/p)_{\\rm{min}} < E/p < 1.05$ are identified as electrons",
+   "file": "sources/arxiv/2312.12055/NA62_ee_accepted.tex",
+   "sha256": "e25803a0e7b6b054c97b32b95f4c58ec0393a5d7c308b71343155efa4ce6d817"
+  },
+  {
+   "id": "vtx-z",
+   "source": "NA62:2023qyn, arXiv:2303.08666 (TeX source), JHEP 09 (2023) 035",
+   "locator": "Sec. 4, Event selection",
+   "quote": "The vertex Z coordinate must lie in the range 105--180~m.",
+   "file": "sources/arxiv/2303.08666/mainFinal.tex",
+   "sha256": "ae295e7ae3592fdefdf8d85f2cac43351c722f0206f02a63586d1a3bd5459208"
+  },
+  {
+   "id": "fv-had",
+   "source": "arXiv:2502.04241 (TeX source), Eur. Phys. J. C 85 (2025) 571",
+   "locator": "Sec. 3, Search for hadronic final states; Sec. 3.1, Signal selection",
+   "quote": "form a secondary vertex inside a fiducial volume (FV) with longitudinal coordinate $Z_\\text{VTX}$ within $[105\\,\\mathrm{m}, 180\\,\\mathrm{m}]$ and radial transverse shape defined in Ref.~\\cite{NA62:2023nhs}",
+   "file": "sources/arxiv/2502.04241/Search-for-hadronic-decays-of-feebly-interacting-particles-at-NA62.tex",
+   "sha256": "55e9bd914cdf1d13ba239d24217e903b2d7528546cd5ce0fe839d5f25de94fd1"
+  },
+  {
+   "id": "fv-shape",
+   "source": "NA62:2023nhs, arXiv:2312.12055 (TeX source), Phys. Rev. Lett. 133 (2024) 111802",
+   "locator": "Sec. 3, ANALYSIS STRATEGY AND EVENT SELECTION; Fig. 2 caption; boundary read off the figure to about 0.02 m: rho_vtx = 0.32 m at Z_vtx = 105 m rising linearly to 0.52 m at 157 m, then 0.65 m rising to 0.77 m at 180 m",
+   "quote": "The black contour defines the restricted FV.",
+   "file": "sources/arxiv/2312.12055/NA62_ee_accepted.tex",
+   "sha256": "e25803a0e7b6b054c97b32b95f4c58ec0393a5d7c308b71343155efa4ce6d817"
+  },
+  {
+   "id": "gamma-had",
+   "source": "arXiv:2502.04241 (TeX source), Eur. Phys. J. C 85 (2025) 571",
+   "locator": "Sec. 3, Search for hadronic final states; Sec. 3.1, Signal selection",
+   "quote": "a search is performed for LKr clusters with energy exceeding $5\\,\\mathrm{GeV}$ within $4\\,\\mathrm{ns}$ from both track times",
+   "file": "sources/arxiv/2502.04241/Search-for-hadronic-decays-of-feebly-interacting-particles-at-NA62.tex",
+   "sha256": "55e9bd914cdf1d13ba239d24217e903b2d7528546cd5ce0fe839d5f25de94fd1"
+  },
+  {
+   "id": "no-diphoton",
+   "source": "arXiv:2502.04241 (TeX source), Eur. Phys. J. C 85 (2025) 571",
+   "locator": "Sec. 1, Introduction; Table 1",
+   "quote": "BC6–8 (leptonic or semi-leptonic decays) and BC9 (di-photon decay) are not considered.",
+   "file": "sources/arxiv/2502.04241/Search-for-hadronic-decays-of-feebly-interacting-particles-at-NA62.tex",
+   "sha256": "55e9bd914cdf1d13ba239d24217e903b2d7528546cd5ce0fe839d5f25de94fd1"
+  },
+  {
+   "id": "hadron-id",
+   "source": "arXiv:2502.04241 (TeX source), Eur. Phys. J. C 85 (2025) 571",
+   "locator": "Sec. 3, Search for hadronic final states; Sec. 3.1, Signal selection",
+   "quote": "This condition optimises the acceptance for hadronic final states, with a 95\\% efficiency per single hadron track",
+   "file": "sources/arxiv/2502.04241/Search-for-hadronic-decays-of-feebly-interacting-particles-at-NA62.tex",
+   "sha256": "55e9bd914cdf1d13ba239d24217e903b2d7528546cd5ce0fe839d5f25de94fd1"
+  },
+  {
+   "id": "mm-eff",
+   "source": "NA62:2023qyn, arXiv:2303.08666 (TeX source), JHEP 09 (2023) 035",
+   "locator": "Sec. 6, Expected signal yield; Fig. 11 caption; left panel (bremsstrahlung) read off the colour scale to about 0.01: at most about 0.10 near epsilon = 1e-6 and masses of 500-700 MeV, 0.03-0.05 at smaller couplings",
+   "quote": "Selection and trigger efficiency for the $A^\\prime\\to\\mu^+\\mu^-$ signal, as a function of the $A^\\prime$ mass and coupling constant.",
+   "file": "sources/arxiv/2303.08666/mainFinal.tex",
+   "sha256": "ae295e7ae3592fdefdf8d85f2cac43351c722f0206f02a63586d1a3bd5459208"
+  },
+  {
+   "id": "ee-eff",
+   "source": "NA62:2023nhs, arXiv:2312.12055 (TeX source), Phys. Rev. Lett. 133 (2024) 111802",
+   "locator": "App. A, Signal yield and selection efficiency; Fig. 6 caption; top panel (bremsstrahlung) read off the colour scale to about 0.01: at most about 0.05 near epsilon = 1e-6 and masses above 400 MeV, 0.02-0.03 at smaller couplings",
+   "quote": "Selection and trigger efficiency (colour scale) for the $\\darkphoton\\to e^+e^-$ in the plane $(M_{\\darkphoton}, \\varepsilon)$.",
+   "file": "sources/arxiv/2312.12055/NA62_ee_accepted.tex",
+   "sha256": "e25803a0e7b6b054c97b32b95f4c58ec0393a5d7c308b71343155efa4ce6d817"
+  },
+  {
+   "id": "mm-sigma",
+   "source": "NA62:2023qyn, arXiv:2303.08666 (TeX source), JHEP 09 (2023) 035",
+   "locator": "Sec. 6, Expected signal yield; Fig. 12 caption; left panel (bremsstrahlung) read off the colour scale to about 0.5 MeV: about 1-2 MeV at 250-400 MeV and 3-5 MeV at 500-700 MeV, i.e. 0.5-0.8% of the mass",
+   "quote": "Mass resolution as a function of the $A^\\prime$ mass and coupling constant.",
+   "file": "sources/arxiv/2303.08666/mainFinal.tex",
+   "sha256": "ae295e7ae3592fdefdf8d85f2cac43351c722f0206f02a63586d1a3bd5459208"
+  },
+  {
+   "id": "trig-ineff",
+   "source": "NA62:2023qyn, arXiv:2303.08666 (TeX source), JHEP 09 (2023) 035",
+   "locator": "Sec. 6, Expected signal yield",
+   "quote": "The trigger inefficiency is 2\\%.",
+   "file": "sources/arxiv/2303.08666/mainFinal.tex",
+   "sha256": "ae295e7ae3592fdefdf8d85f2cac43351c722f0206f02a63586d1a3bd5459208"
+  },
+  {
+   "id": "trig-lines",
+   "source": "NA62:2023qyn, arXiv:2303.08666 (TeX source), JHEP 09 (2023) 035",
+   "locator": "Sec. 2, Beam-dump operation of NA62; Sec. 2.2, Data sample",
+   "quote": "Q1, triggered by events with at least one signal in the CHOD and downscaled by a factor of 20; H2, triggered by events with at least two in-time signals in different tiles of the CHOD.",
+   "file": "sources/arxiv/2303.08666/mainFinal.tex",
+   "sha256": "ae295e7ae3592fdefdf8d85f2cac43351c722f0206f02a63586d1a3bd5459208"
+  },
+  {
+   "id": "trig-control",
+   "source": "NA62:2023qyn, arXiv:2303.08666 (TeX source), JHEP 09 (2023) 035",
+   "locator": "Sec. 2, Beam-dump operation of NA62; Sec. 2.2, Data sample",
+   "quote": "The Control trigger requires a total energy above 1~GeV in the LKr, with one or more reconstructed clusters.",
+   "file": "sources/arxiv/2303.08666/mainFinal.tex",
+   "sha256": "ae295e7ae3592fdefdf8d85f2cac43351c722f0206f02a63586d1a3bd5459208"
+  },
+  {
+   "id": "trig-h2-used",
+   "source": "NA62:2023qyn, arXiv:2303.08666 (TeX source), JHEP 09 (2023) 035",
+   "locator": "Sec. 4, Event selection",
+   "quote": "Events triggered by the H2 condition are used for the signal search.",
+   "file": "sources/arxiv/2303.08666/mainFinal.tex",
+   "sha256": "ae295e7ae3592fdefdf8d85f2cac43351c722f0206f02a63586d1a3bd5459208"
+  },
+  {
+   "id": "bkg-mm",
+   "source": "NA62:2023qyn, arXiv:2303.08666 (TeX source), JHEP 09 (2023) 035",
+   "locator": "Sec. 5, Background determination; Sec. 5.3, Background summary",
+   "quote": "The total expected number of background events is $0.016\\pm0.002$, dominated by the combinatorial component.",
+   "file": "sources/arxiv/2303.08666/mainFinal.tex",
+   "sha256": "ae295e7ae3592fdefdf8d85f2cac43351c722f0206f02a63586d1a3bd5459208"
+  },
+  {
+   "id": "bkg-ee",
+   "source": "NA62:2023nhs, arXiv:2312.12055 (TeX source), Phys. Rev. Lett. 133 (2024) 111802",
+   "locator": "Sec. 4, BACKGROUNDS",
+   "quote": "N_{\\mathrm{bkg}}^{\\mathrm{SR}} = 9.4^{+20.6}_{-7.2}\\times 10^{-3}",
+   "file": "sources/arxiv/2312.12055/NA62_ee_accepted.tex",
+   "sha256": "e25803a0e7b6b054c97b32b95f4c58ec0393a5d7c308b71343155efa4ce6d817"
+  },
+  {
+   "id": "bkg-had",
+   "source": "arXiv:2502.04241 (TeX source), Eur. Phys. J. C 85 (2025) 571",
+   "locator": "Sec. 3, Search for hadronic final states; Sec. 3.2, Background estimation; Table 2",
+   "quote": "$\\pi^+\\pi^-$ & $0.013 \\pm 0.007$ & $0.007 \\pm 0.005$ & 3 & 4",
+   "file": "sources/arxiv/2502.04241/Search-for-hadronic-decays-of-feebly-interacting-particles-at-NA62.tex",
+   "sha256": "55e9bd914cdf1d13ba239d24217e903b2d7528546cd5ce0fe839d5f25de94fd1"
+  },
+  {
+   "id": "obs-zero",
+   "source": "NA62:2023nhs, arXiv:2312.12055 (TeX source), Phys. Rev. Lett. 133 (2024) 111802",
+   "locator": "Sec. 5, STATISTICAL ANALYSIS AND RESULTS",
+   "quote": "After unmasking the SR, no events are observed",
+   "file": "sources/arxiv/2312.12055/NA62_ee_accepted.tex",
+   "sha256": "e25803a0e7b6b054c97b32b95f4c58ec0393a5d7c308b71343155efa4ce6d817"
+  },
+  {
+   "id": "obs-mm",
+   "source": "NA62:2023qyn, arXiv:2303.08666 (TeX source), JHEP 09 (2023) 035",
+   "locator": "Sec. 7, Results",
+   "quote": "After unmasking, one event was observed in the signal region.",
+   "file": "sources/arxiv/2303.08666/mainFinal.tex",
+   "sha256": "ae295e7ae3592fdefdf8d85f2cac43351c722f0206f02a63586d1a3bd5459208"
+  },
+  {
+   "id": "lkr-z",
+   "source": "NA62:2023qyn, arXiv:2303.08666 (TeX source), JHEP 09 (2023) 035",
+   "locator": "Sec. 5, Background determination; Sec. 5.1, Prompt background",
+   "quote": "$\\mathrm{Z}_\\mathrm{LKr} = 241$~m",
+   "file": "sources/arxiv/2303.08666/mainFinal.tex",
+   "sha256": "ae295e7ae3592fdefdf8d85f2cac43351c722f0206f02a63586d1a3bd5459208"
+  },
+  {
+   "id": "had-acc",
+   "source": "arXiv:2502.04241 (TeX source), Eur. Phys. J. C 85 (2025) 571",
+   "locator": "Sec. 3, Search for hadronic final states; Sec. 3.3, Expected number of signal events; Fig. 6 caption; top right panel read off the colour scale to about a factor of 1.5: at most about 0.05 near m = 0.5-0.7 GeV and the shortest accepted lifetimes, 0.01-0.02 at longer lifetimes below 1.5 GeV",
+   "quote": "Top right: Acceptance of the $A^\\prime \\to \\pi^+ \\pi^-$ decay for particles that reach the FV and decay therein  shown in the plane ($m_{A^\\prime}$, $ \\Gamma_{A^\\prime}$).",
+   "file": "sources/arxiv/2502.04241/Search-for-hadronic-decays-of-feebly-interacting-particles-at-NA62.tex",
+   "sha256": "55e9bd914cdf1d13ba239d24217e903b2d7528546cd5ce0fe839d5f25de94fd1"
+  },
+  {
+   "id": "had-msigma",
+   "source": "arXiv:2502.04241 (TeX source), Eur. Phys. J. C 85 (2025) 571",
+   "locator": "Sec. 3, Search for hadronic final states; Sec. 3.3, Expected number of signal events; Fig. 6 caption; bottom panel read off to about 0.5 MeV: about 2.5 MeV at 0.5 GeV, 6.5 MeV at 1 GeV, 15 MeV at 2 GeV and 25 MeV at 3 GeV, i.e. 0.5-0.8% of the mass",
+   "quote": "Bottom: Mass resolution of the reconstructed NP particle in the decay $A^\\prime \\to \\pi^+ \\pi^-$ as a function of its mass.",
+   "file": "sources/arxiv/2502.04241/Search-for-hadronic-decays-of-feebly-interacting-particles-at-NA62.tex",
+   "sha256": "55e9bd914cdf1d13ba239d24217e903b2d7528546cd5ce0fe839d5f25de94fd1"
+  },
+  {
+   "id": "obs-had",
+   "source": "arXiv:2502.04241 (TeX source), Eur. Phys. J. C 85 (2025) 571",
+   "locator": "Sec. 4, Results",
+   "quote": "After unmasking the CRs and SRs, no events are observed for the hadronic decays studied.",
+   "file": "sources/arxiv/2502.04241/Search-for-hadronic-decays-of-feebly-interacting-particles-at-NA62.tex",
+   "sha256": "55e9bd914cdf1d13ba239d24217e903b2d7528546cd5ce0fe839d5f25de94fd1"
+  }
+ ]
+}

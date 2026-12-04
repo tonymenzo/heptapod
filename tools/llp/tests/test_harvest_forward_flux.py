@@ -278,3 +278,23 @@ def run_all():
 
 if __name__ == "__main__":
     run_all()
+
+
+def test_warns_on_a_species_never_harvested_and_on_one_sided_folding():
+    """A species the generator decayed is silently absent, and folding a
+    one-cone (fixed-target) sample halves it; both are flagged."""
+    _setup()
+    res = json.loads(_tool(manifest_path="manifest.json",
+                           parents={**PARENTS, "111": "pi0"})._run())
+    assert any("pi0" in w and "111:mayDecay = off" in w for w in res.get("warnings", []))
+    assert not any("asymmetric" in w for w in res["warnings"])   # K both ways
+    base = Path(base_directory)
+    with open(base / "events.jsonl", "w") as fh:                  # every parent forward
+        for ev in range(N_GEN):
+            parts = [_particle(321, 100.0, 0.002, 0.3), _particle(211, 60.0, 0.004, 0.7, m=0.1396)]
+            fh.write(json.dumps({"schema": "evtjsonl-1.0", "event_id": ev,
+                                 "data": {"n": len(parts), "particles": parts}}) + "\n")
+    res = json.loads(_tool(manifest_path="manifest.json")._run())
+    assert any("asymmetric" in w for w in res.get("warnings", []))
+    off = json.loads(_tool(manifest_path="manifest.json", fold_hemispheres=False)._run())
+    assert not any("asymmetric" in w for w in off.get("warnings", []))

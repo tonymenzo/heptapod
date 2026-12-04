@@ -1,0 +1,36 @@
+{
+ "format": "heptapod-hadronic/2",
+ "id": "ckm-vud",
+ "version": "1.0.0",
+ "kind": "sm_input",
+ "process": "|V_ud|",
+ "unit": "",
+ "parametrisation": {
+  "form": "constant"
+ },
+ "parameters": {
+  "value": {
+   "value": 0.97431,
+   "error": 0.00016,
+   "cite": "value"
+  }
+ },
+ "alternatives": [
+  {
+   "id": "ckm-vud-beta@1.0.0",
+   "why": "superallowed beta decays alone, Eq. (12.7)"
+  }
+ ],
+ "validation": [],
+ "citations": [
+  {
+   "id": "value",
+   "source": "ParticleDataGroup:2026mpi, Review of Particle Physics 2026, Sec. 12, CKM Quark-Mixing Matrix (https://pdg.lbl.gov/2026/reviews/rpp2026-rev-ckm-matrix.pdf, CC BY 4.0), Int. J. Mod. Phys. A 41 (2026) 2630011; quoted from the text extracted by pdftotext 25.12.0 -layout",
+   "locator": "Eq. (12.27)",
+   "quote": "0.97431 ± 0.00016 0.22517 ± 0.00068 0.003763+0.000088   −0.000083",
+   "file": "../../sources/pdg/rpp2026-rev-ckm-matrix.txt",
+   "sha256": "397ebb54833ac48200b1c75bf0cab744e28fbeafa0ca209c3e6909c9b443efae"
+  }
+ ],
+ "notes": "PDG 2026 CKM unitarity fit, Eq. (12.27); the default for every |V_ij|."
+}

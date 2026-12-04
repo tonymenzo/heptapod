@@ -166,6 +166,9 @@ def get_particle_data(label: str) -> Optional[ParticleData]:
     # Direct lookup
     if label in SM_PARTICLES:
         return SM_PARTICLES[label]
+    # The Higgs is "h" in most UFO models (MadGraph's sm included).
+    if label in ("h", "h0", "H0"):
+        return SM_PARTICLES["H"]
 
     # Normalize: remove spaces, convert to lowercase for matching
     normalized = label.lower().replace(" ", "").replace("-", "").replace("_", "")
@@ -232,12 +235,42 @@ def get_particle_data(label: str) -> Optional[ParticleData]:
     return None
 
 
+def matches_database(particle, data: ParticleData) -> bool:
+    """Whether the spin and mass given on ``particle`` fit the database
+    entry its label found. A label is only a name: 's' with spin 0 and mass
+    30 GeV is a new scalar, not the strange quark.
+
+    The spin must agree. The mass rules a match out only when it is off by
+    more than a factor of 3 and by more than 1 GeV: that is a different
+    particle, while a moved mass (a top at 80 GeV in a scan, a massless b)
+    is still the SM particle with its charges."""
+    if particle.spin is not None and abs(float(particle.spin) - data.spin) > 1e-9:
+        return False
+    if particle.mass is not None and data.mass is not None:
+        given, known = abs(float(particle.mass)), abs(data.mass)
+        if abs(given - known) > 1.0 and (given > 3 * known or known > 3 * given):
+            return False
+    return True
+
+
+def lookup_particle(particle) -> Optional[ParticleData]:
+    """The database entry for ``particle``'s label, or None when there is
+    none or the given spin or mass rules it out (a user-defined particle)."""
+    if particle.label is None:
+        return None
+    data = get_particle_data(particle.label)
+    if data is None or not matches_database(particle, data):
+        return None
+    return data
+
+
 def infer_quantum_numbers(particle):
     """
     Infer missing quantum numbers from particle label.
 
     If particle has a label but missing quantum numbers, look them up
-    in the SM database and populate.
+    in the SM database and populate. A database entry whose spin or mass
+    contradicts the particle's own is not used (see matches_database).
 
     Args:
         particle: Particle object (may have incomplete quantum numbers)
@@ -248,7 +281,7 @@ def infer_quantum_numbers(particle):
     if particle.label is None:
         return particle
 
-    data = get_particle_data(particle.label)
+    data = lookup_particle(particle)
     if data is None:
         return particle
 

@@ -141,6 +141,82 @@ INTERACTION_TYPES = {
     "custom":           _CUSTOM,
 }
 
+# Mass dimension of the coupling of a vertex type whose coupling is not
+# dimensionless: a cubic scalar coupling is a mass, a dimension-5 coupling
+# an inverse mass (g_agg in GeV^-1), G_F an inverse mass squared. A vertex
+# may override it with an explicit "coupling_dimension".
+COUPLING_DIM_MAP = {
+    "scalar-3pt": 1,
+    "dim5-weinberg": -1,
+    "field-strength": -1,
+    "dim5-ff": -1,
+    "dual-field-strength": -1,
+    "dim5-ff-dual": -1,
+    "dim6-4fermion": -2,
+    "dim8-4fermion": -4,
+}
+
+# Vertex types with four legs, for a vertex whose legs are not given.
+FOUR_POINT_TYPES = {"scalar-4pt", "dim6-4fermion", "dim8-4fermion"}
+
+
+def field_content_dimension(spins) -> Optional[int]:
+    """Mass dimension of a coupling from the fields at its vertex,
+    4 - sum of field dimensions - derivatives: a three-boson vertex with an
+    odd number of vectors (S S V, V V V) carries one momentum; the others
+    (S S S, S V V, fermion bilinears, quartics) none. None when a spin is
+    unknown or not 0, 1/2 or 1."""
+    if not spins or any(sp not in (0, 0.5, 1) for sp in spins):
+        return None
+    dimension = 4 - sum(1.5 if sp == 0.5 else 1 for sp in spins)
+    if len(spins) == 3 and 0.5 not in spins and list(spins).count(1) % 2:
+        dimension -= 1
+    return int(round(dimension))
+
+
+def coupling_dimension(vertex, spins=None) -> int:
+    """Mass dimension of a vertex's coupling: its explicit
+    ``coupling_dimension``, else the vertex type's (COUPLING_DIM_MAP), else
+    the fields at the vertex when their spins are known, else 0."""
+    explicit = getattr(vertex, "coupling_dimension", None)
+    if explicit is not None:
+        return int(explicit)
+    vtype = vertex.type.lower().strip()
+    resolved = resolve_nda_interaction_type(vtype)
+    for key in (resolved, vtype):
+        if key in COUPLING_DIM_MAP:
+            return COUPLING_DIM_MAP[key]
+    dimension = field_content_dimension(spins) if spins else None
+    return dimension if dimension is not None else 0
+
+
+def vertex_momenta(vertex, spins, dimension) -> int:
+    """Momenta a vertex's coupling multiplies, from dimensional analysis:
+    4 - (coupling dimension) - (field dimensions). One for S S V and V V V
+    with a dimensionless coupling, two for a dimension-5 phi F F, none for a
+    Yukawa, a gauge current, S S S with a trilinear in GeV or S V V with
+    g m_V. An explicit ``derivatives`` wins. Zero when a spin is unknown."""
+    explicit = getattr(vertex, "derivatives", 0)
+    if explicit:
+        return int(explicit)
+    if not spins or any(sp not in (0, 0.5, 1) for sp in spins):
+        return 0
+    n = 4 - dimension - sum(1.5 if sp == 0.5 else 1 for sp in spins)
+    return int(round(n)) if n > 0 and abs(n - round(n)) < 1e-9 else 0
+
+
+def vertex_leg_count(vertex) -> int:
+    """Lines meeting at a vertex: its explicit legs, else four for a contact
+    type (scalar-4pt, four-fermion), else three."""
+    legs = getattr(vertex, "legs", None)
+    if legs:
+        return len(legs)
+    vtype = vertex.type.lower().strip()
+    if resolve_nda_interaction_type(vtype) in FOUR_POINT_TYPES or vtype in FOUR_POINT_TYPES \
+            or re.search(r"-4pt$", vtype):
+        return 4
+    return 3
+
 
 def resolve_nda_interaction_type(vtype: str) -> str:
     """Resolve a vertex type string to a canonical key in INTERACTION_TYPES.

@@ -1,0 +1,21 @@
+(* scalar_model.fr -- a standalone model with no gauge group: two real
+   scalars, L = -(g3/2) ch ph^2. WriteFeynArtsModel with load_sm=false and
+   lagrangian="LScal". Pinned by
+   tools/oneloop/tests/test_oneloop.py::test_scalar_template (clean lint). *)
+
+M$ModelName = "Scalars";
+
+M$Parameters = {
+  g3 == { ParameterType -> External, Value -> 50., InteractionOrder -> {NP, 1} }
+};
+
+M$ClassesDescription = {
+  S[1] == { ClassName -> ph, SelfConjugate -> True, Mass -> {Mph, 100.}, Width -> 0,
+            ParticleName -> "ph", PDG -> 9000021 },
+  S[2] == { ClassName -> ch, SelfConjugate -> True, Mass -> {Mch, 250.}, Width -> 0,
+            ParticleName -> "ch", PDG -> 9000022 }
+};
+
+LKin  := 1/2 del[ph, mu] del[ph, mu] - 1/2 Mph^2 ph^2 + 1/2 del[ch, mu] del[ch, mu] - 1/2 Mch^2 ch^2;
+LInt  := - g3/2 ch ph^2;
+LScal := LKin + LInt;

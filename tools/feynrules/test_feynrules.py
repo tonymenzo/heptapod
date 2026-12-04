@@ -37,9 +37,6 @@ sys.path.insert(0, str(REPO_ROOT))
 # Tool imports
 from tools.feynrules import FeynRulesToUFOTool
 
-# Future: When orchestral-ai PyPI package is fixed, use these imports instead:
-# from orchestral.tools import FeynRulesToUFOTool
-
 # Try to import config for configuration
 try:
     # Paths come from the resolver, not from config.py directly: config.py is
@@ -381,10 +378,10 @@ def test_check_verdict_parsing():
 def test_lagrangian_is_not_guessed(verbose=False):
     """Test that a model naming its Lagrangian differently fails loudly.
 
-    Regression test for the failure this replaced: the generator hardcoded
-    `LSM + LBSM`, so a model calling its Lagrangian anything else produced a UFO
-    directory of boilerplate -- no particles.py, no vertices.py, no couplings.py
-    -- and still reported success with exit code 0.
+    A generator that hardcodes `LSM + LBSM` turns a model calling its
+    Lagrangian anything else into a UFO directory of boilerplate -- no
+    particles.py, no vertices.py, no couplings.py -- and still reports success
+    with exit code 0.
     """
     print(">> Testing that the Lagrangian name is never guessed...\n")
 

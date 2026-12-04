@@ -37,6 +37,8 @@ class WolframResult:
     script_path: str
     parsed_results: Dict[str, Any] = field(default_factory=dict)
     results_path: Optional[str] = None
+    #: Wolfram messages the run emitted ("Solve::naqs: ..."), in order.
+    messages: list = field(default_factory=list)
 
 
 # Markers the LLM can use in Print[] statements for structured output
@@ -140,6 +142,30 @@ def _parse_structured_output(
             parsed["status"] = m.group(1)
 
     return parsed
+
+
+# A Wolfram message as wolframscript prints it, on stdout or stderr:
+# "Part::partw: Part 1 of {} does not exist." -- Symbol::tag: text.
+_MESSAGE = re.compile(r"^\s*([A-Za-z$][A-Za-z0-9$`]*)::([A-Za-z][A-Za-z0-9]*):\s*(.*\S)?\s*$")
+_MAX_MESSAGES = 20
+
+
+def parse_messages(*streams: str) -> list:
+    """The Wolfram messages printed in ``streams``, as "Symbol::tag: text",
+    first ones first, repeats dropped, at most 20. A message whose text is
+    typeset over several lines (a fraction, say) keeps its first line."""
+    out: list = []
+    for text in streams:
+        for line in (text or "").splitlines():
+            m = _MESSAGE.match(line)
+            if not m:
+                continue
+            msg = f"{m.group(1)}::{m.group(2)}: {(m.group(3) or '').strip()}".rstrip()
+            if msg not in out:
+                out.append(msg)
+            if len(out) >= _MAX_MESSAGES:
+                return out
+    return out
 
 
 def _save_results_sidecar(script_path: str, parsed: Dict[str, Any]) -> Optional[str]:
@@ -382,6 +408,7 @@ class WolframRunner:
             script_path=script_path,
             parsed_results=parsed,
             results_path=results_path,
+            messages=parse_messages(proc.stdout or "", proc.stderr or ""),
         )
 
     def run_code(

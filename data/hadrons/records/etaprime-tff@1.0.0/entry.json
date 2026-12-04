@@ -1,0 +1,165 @@
+{
+ "format": "heptapod-hadronic/1",
+ "id": "etaprime-tff",
+ "version": "1.0.0",
+ "kind": "transition_ff",
+ "process": "eta'(958) -> gamma* gamma (singly virtual, timelike)",
+ "variable": {
+  "name": "q2",
+  "unit": "GeV^2",
+  "min": 0.0,
+  "max": 0.917342529,
+  "outside": "refuse",
+  "domain_rationale": "the eta' Dalitz region 0 <= q2 <= m_eta'^2 (PDG 2026 M002M), where BESIII fitted the multipole form"
+ },
+ "parametrisation": {
+  "form": "vmd"
+ },
+ "parameters": {
+  "c_1": {
+   "value": 1.00987730815986,
+   "error": 0.0,
+   "rationale": "c_1 = sqrt(1 + gamma^2/Lambda^2) so that |F|^2 = c_1^2 Lambda^4 / ((Lambda^2 - q2)^2 + Lambda^2 gamma^2) equals the BESIII form and |F(0)| = 1; fixed by the central Lambda and gamma",
+   "cite": "besiii2024-multipole"
+  },
+  "m_1": {
+   "value": 0.802,
+   "error": 0.0106,
+   "cite": [
+    "besiii2024-result",
+    "besiii2024-multipole"
+   ],
+   "rationale": "m_1 = Lambda_eta'; stat and syst in quadrature"
+  },
+  "Gamma_1": {
+   "value": 0.113,
+   "error": 0.0102,
+   "cite": [
+    "besiii2024-result",
+    "besiii2024-multipole"
+   ],
+   "rationale": "Gamma_1 = gamma_eta'; stat and syst in quadrature"
+  }
+ },
+ "normalisation": {
+  "value": 1.0,
+  "rationale": "|F(0)| = 1 through c_1; rates normalised to pdg-etaprime-gammagamma@1.0.0",
+  "cite": "besiii2024-multipole"
+ },
+ "alternatives": [
+  {
+   "id": "etaprime-tff-pdg-slope@1.0.0",
+   "why": "PDG 2026 slope as a single pole, valid only below 0.36 GeV^2"
+  },
+  {
+   "id": "etaprime-tff-dispersive@1.0.0",
+   "why": "dispersive slope (Holz et al. 2022, arXiv v3), 1.431(23) GeV^-2, about 2 sigma below the PDG slope; single pole, valid only below 0.36 GeV^2"
+  }
+ ],
+ "validation": [
+  {
+   "quantity": "BR(etaprime -> gamma e+ e-)",
+   "value": 0.00048,
+   "error": 1.5e-05,
+   "tolerance": 0.07,
+   "tolerance_rationale": "two standard deviations of the PDG 2026 value (6.2%), rounded up; LO Kroll-Wada",
+   "cite": "pdg-M002.28",
+   "test": "tools/hadrons/tests/test_meson_records.py::test_validation",
+   "computation": {
+    "kind": "pseudoscalar_dalitz",
+    "parent": "etaprime",
+    "lepton": "e",
+    "normalised_to": "pdg-etaprime-gammagamma@1.0.0"
+   }
+  },
+  {
+   "quantity": "BR(etaprime -> gamma mu+ mu-)",
+   "value": 0.000113,
+   "error": 2.8e-05,
+   "tolerance": 0.5,
+   "tolerance_rationale": "two standard deviations of the PDG 2026 value (49.6%), rounded up; LO Kroll-Wada",
+   "cite": "pdg-M002.20",
+   "test": "tools/hadrons/tests/test_meson_records.py::test_validation",
+   "computation": {
+    "kind": "pseudoscalar_dalitz",
+    "parent": "etaprime",
+    "lepton": "mu",
+    "normalised_to": "pdg-etaprime-gammagamma@1.0.0"
+   }
+  },
+  {
+   "quantity": "eta' TFF slope b = dF/dq2 at 0 (GeV^-2)",
+   "value": 1.53,
+   "error": 0.04,
+   "tolerance": 0.06,
+   "tolerance_rationale": "two standard deviations of the PDG 2026 average (5.2%), rounded up",
+   "cite": "pdg-M002FFL",
+   "test": "tools/hadrons/tests/test_meson_records.py::test_validation",
+   "computation": {
+    "kind": "slope",
+    "scale_gev": 1.0
+   },
+   "kind": "consistency",
+   "note": "The PDG average is dominated by the same BESIII 2024 measurement the record is fitted to, so this checks the transcription, not the form factor."
+  }
+ ],
+ "notes": "The vmd form F = c_1 m_1^2 / (m_1^2 - q2 - i m_1 Gamma_1) with m_1 = Lambda, Gamma_1 = gamma reproduces BESIII's |F|^2 exactly; F is complex, only |F|^2 is physical here. Its slope 1/(Lambda^2 + gamma^2) = 1.524 GeV^-2 equals the BESIII 2024 slope that dominates the PDG average 1.53(4). Chosen as the default instead of a PDG single pole because the pole lies inside the Dalitz region. The source gives no Lambda-gamma correlation; treated as uncorrelated, and c_1 is not varied, so |F(0)| departs from 1 by under 0.1% within one sigma. tolerance is relative: |prediction - value| <= tolerance * value.",
+ "citations": [
+  {
+   "id": "besiii2024-multipole",
+   "source": "BESIII:2024pxo, arXiv:2401.09136 (TeX source), Phys. Rev. D 109 (2024) 072001",
+   "locator": "Sec. 1, Introduction, multipole parametrisation",
+   "quote": "\\left|F(q^2)\\right|^{2}=\\frac{\\Lambda^2(\\Lambda^2+\\gamma^2)}{(\\Lambda^2-q^2)^2+\\Lambda^2\\gamma^2},",
+   "file": "../../sources/arxiv/2401.09136/main.tex",
+   "sha256": "3d478c922ba52bbf154d1fa9d25d1460deb612195606327308677c82f98118fa"
+  },
+  {
+   "id": "besiii2024-result",
+   "source": "BESIII:2024pxo, arXiv:2401.09136 (TeX source), Phys. Rev. D 109 (2024) 072001",
+   "locator": "Sec. 8, Summary (stat and syst)",
+   "quote": "The parameters $\\Lambda_{\\eta}$, $\\Lambda_{\\eta'}$, and $\\gamma_{\\eta'}$ are determined to be $(0.749 \\pm 0.027 \\pm 0.008)~ {\\rm GeV}/c^{2}$, $(0.802 \\pm 0.007\\pm 0.008)~ {\\rm GeV}/c^{2}$ and $(0.113\\pm0.010\\pm0.002)~ {\\rm GeV}/c^{2}$, respectively",
+   "file": "../../sources/arxiv/2401.09136/main.tex",
+   "sha256": "3d478c922ba52bbf154d1fa9d25d1460deb612195606327308677c82f98118fa"
+  },
+  {
+   "id": "besiii2024-singlepole",
+   "source": "BESIII:2024pxo, arXiv:2401.09136 (TeX source), Phys. Rev. D 109 (2024) 072001",
+   "locator": "Sec. 5, Form factor measurement",
+   "quote": "For the $\\eta^\\prime$ case, the single-pole model does not describe the data well.",
+   "file": "../../sources/arxiv/2401.09136/main.tex",
+   "sha256": "3d478c922ba52bbf154d1fa9d25d1460deb612195606327308677c82f98118fa"
+  },
+  {
+   "id": "pdg-M002FFL",
+   "source": "ParticleDataGroup:2026mpi, PDG API edition 2026 (https://pdgapi.lbl.gov/summaries/M002, data release 2026-05-30, CC BY 4.0), Int. J. Mod. Phys. A 41 (2026) 2630011",
+   "locator": "pdgid M002FFL, 'eta'(958) --> gamma lepton+ lepton- TRANSITION FORM FACTOR SLOPE', OUR AVERAGE (value_text read from the summary JSON)",
+   "quote": "\"pdgid\": \"M002FFL\", \"description\": \"eta'(958) --> gamma lepton+ lepton- TRANSITION FORM FACTOR SLOPE\", \"pdg_values\": [ { \"value\": 1.525829874877073, \"error_positive\": 0.04078630426406254, \"error_negative\": 0.04078630426406254, \"value_text\": \"1.53+-0.04\"",
+   "file": "../../sources/pdg/M002.json",
+   "sha256": "3b543e6d896c9b99c29a966a48df8e152ee55f9cf7d57a5ce225326c69f929e2"
+  },
+  {
+   "id": "pdg-M002.6",
+   "source": "ParticleDataGroup:2026mpi, PDG API edition 2026 (https://pdgapi.lbl.gov/summaries/M002, data release 2026-05-30, CC BY 4.0), Int. J. Mod. Phys. A 41 (2026) 2630011",
+   "locator": "pdgid M002.6, 'eta^'(958) --> gamma gamma', OUR FIT (value_text read from the summary JSON)",
+   "quote": "\"pdgid\": \"M002.6\", \"description\": \"eta^'(958) --> gamma gamma\", \"mode_number\": 7, \"pdg_values\": [ { \"value\": 0.0230679961820357, \"error_positive\": 3.321191558143324E-4, \"error_negative\": 3.321191558143324E-4, \"value_text\": \"(2.307+-0.033)E-2\"",
+   "file": "../../sources/pdg/M002.json",
+   "sha256": "3b543e6d896c9b99c29a966a48df8e152ee55f9cf7d57a5ce225326c69f929e2"
+  },
+  {
+   "id": "pdg-M002.28",
+   "source": "ParticleDataGroup:2026mpi, PDG API edition 2026 (https://pdgapi.lbl.gov/summaries/M002, data release 2026-05-30, CC BY 4.0), Int. J. Mod. Phys. A 41 (2026) 2630011",
+   "locator": "pdgid M002.28, 'eta^'(958) --> gamma e+ e-', OUR AVERAGE (value_text read from the summary JSON)",
+   "quote": "\"pdgid\": \"M002.28\", \"description\": \"eta^'(958) --> gamma e+ e-\", \"mode_number\": 23, \"pdg_values\": [ { \"value\": 4.803645156343058E-4, \"error_positive\": 1.520104306392819E-5, \"error_negative\": 1.520104306392819E-5, \"value_text\": \"(4.80+-0.15)E-4\"",
+   "file": "../../sources/pdg/M002.json",
+   "sha256": "3b543e6d896c9b99c29a966a48df8e152ee55f9cf7d57a5ce225326c69f929e2"
+  },
+  {
+   "id": "pdg-M002.20",
+   "source": "ParticleDataGroup:2026mpi, PDG API edition 2026 (https://pdgapi.lbl.gov/summaries/M002, data release 2026-05-30, CC BY 4.0), Int. J. Mod. Phys. A 41 (2026) 2630011",
+   "locator": "pdgid M002.20, 'eta^'(958) --> mu+ mu- gamma', OUR AVERAGE (value_text read from the summary JSON)",
+   "quote": "\"pdgid\": \"M002.20\", \"description\": \"eta^'(958) --> mu+ mu- gamma\", \"mode_number\": 9, \"pdg_values\": [ { \"value\": 1.130331812919749E-4, \"error_positive\": 2.772939060184165E-5, \"error_negative\": 2.772939060184165E-5, \"value_text\": \"(1.13+-0.28)E-4\"",
+   "file": "../../sources/pdg/M002.json",
+   "sha256": "3b543e6d896c9b99c29a966a48df8e152ee55f9cf7d57a5ce225326c69f929e2"
+  }
+ ]
+}

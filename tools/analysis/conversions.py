@@ -166,7 +166,7 @@ class LHEToJSONLTool(BaseTool):
     """
     Convert a MadGraph LHE file into the JSONL (evtjsonl-1.0) schema.
 
-    Uses pylhe for parsing. More robust than manual string parsing.
+    Reads the file with pylhe, through tools.events.lhe.
 
     Input (runtime):
       - lhe_path: relative or absolute path to unweighted_events.lhe (.gz ok)
@@ -279,7 +279,7 @@ class LHEToJSONLTool(BaseTool):
         
         # Import pylhe.
         try:
-            import pylhe
+            import pylhe  # noqa: F401
         except Exception as e:
             return self.format_error(
                 error="Dependency Missing",
@@ -288,9 +288,11 @@ class LHEToJSONLTool(BaseTool):
                 context=str(e)
             )
 
-        # Read events with attributes using pylhe (returns an iterator).
+        # Read events through the reader shared with SummarizeLHETool, which uses the
+        # interface pylhe 1.x and 2.x have in common.
+        from tools.events.lhe import iter_events
         try:
-            events_iter = pylhe.read_lhe_with_attributes(src_lhe_abs)
+            events_iter = iter_events(src_lhe_abs)
         except Exception as e:
             return self.format_error(
                 error="Read Error",
@@ -314,13 +316,8 @@ class LHEToJSONLTool(BaseTool):
         try:
             with open(dst_jsonl_abs, "w", encoding="utf-8") as outfp:
                 for ev_id, ev in enumerate(tqdm(events_iter, desc="Converting LHE to JSONL", unit="evt", **TQDM_CONFIG)):
-                    # pylhe event format:
-                    # ev["particles"] is a list.
-                    # Each particle p has:
-                    #   p["id"]          PDG ID (int)
-                    #   p["status"]      status code (int)
-                    #   p["px"],["py"],["pz"],["e"],["m"]
-                    #   p["mother1"],["mother2"],["color1"],["color2"], ...
+                    # ev["particles"]: dicts with id, status, mother1, mother2,
+                    # px, py, pz, e and m (tools.events.lhe.iter_events).
 
                     raw_parts = ev["particles"]
 

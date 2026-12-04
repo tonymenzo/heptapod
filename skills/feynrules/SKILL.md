@@ -112,6 +112,12 @@ before generating.
 4. **What is the chirality structure of the BSM operator?** `ProjP = (1+γ⁵)/2 =
    P_R` and `ProjM = P_L`, so $\bar\psi_L \chi_R = \bar\psi\,P_R\,\chi$ becomes
    `psibar.ProjP.chi`.
+5. **Is every Lagrangian defined with `:=`?** An immediate assignment such as
+   `LBase = LSM /. H -> (cth H - sth S)` is evaluated while the `.fr` file is
+   read, before FeynRules declares the particle classes, so the replacement
+   matches nothing and the model compiles with the Higgs unrotated (only
+   `kinetic_diagonal` and `mass_diagonal` fail). Write `LBase := ...`; the
+   FeynRules tools report the `=` form as `delayed_definitions`.
 
 ## Compiling
 
@@ -122,14 +128,13 @@ $EDITOR models/my_model.fr
 # 2. Check the Lagrangian first — cheap, and no UFO written
 #    Tool:   ValidateLagrangianTool with model_path / lagrangian
 #
-# 3. Compile to UFO — the heptapod tool, or wolframscript directly
+# 3. Compile to UFO — the heptapod tool
 #    Tool:   FeynRulesToUFOTool with model_path / lagrangian / output_dir
 #            `lagrangian` is required and never guessed: pass the full
 #            expression, e.g. "LSM + LBSM" or "LSM + LkinS1 + L1YukRR".
 #            Omit it and the tool reports the symbols your model defines.
-#    Direct: wolframscript -f tools/feynrules/UFO_generator.wl \
-#              ModelPath=... FeynRulesPath=... OutputDir=... \
-#              "Lagrangian=LSM + LBSM"
+#    If the tool fails, report its error; do not run wolframscript
+#    around it, since the tool records the build and its checks.
 
 # 4. Check the UFO itself — ValidateUFOModelTool, before going near MG5
 ```

@@ -136,6 +136,13 @@ The rule is mechanical: a line whose first non-blank character is a **digit**
 goes to `ParticleData`; a line starting with a **letter** goes to `Settings`.
 Everything else is a comment — which is why both `!` and `#` work.
 
+A built-in Higgs state used as a stand-in for a new scalar (`35`, `36`, or
+`25` at another mass) keeps that state's CP in its decay correlations, which
+sets the tau spin correlations in its decays to tau pairs. `HiggsH1:parity`
+(for `25`) and `HiggsH2:parity` (for `35`) default to 1, CP-even, and
+`HiggsA3:parity` (for `36`) defaults to 2, CP-odd. Write the one for the id you
+use, 1 for a CP-even scalar and 2 for a CP-odd one such as an ALP.
+
 ## Before writing a card
 
 1. **Internal process or external LHE?** Internal means a process group

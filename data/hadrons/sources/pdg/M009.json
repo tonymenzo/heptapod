@@ -1,0 +1,508 @@
+{
+  "status_code": 200,
+  "status_message": "OK",
+  "request_timestamp": "2026-11-11 11:34:58 PST",
+  "request_url": "https://pdgapi.lbl.gov/summaries/M009",
+  "edition": "2026",
+  "about": "For further information see https://pdg.lbl.gov/api",
+  "pdgid": "M009",
+  "description": "rho(770)",
+  "summaries": {
+    "properties": [
+      {
+        "pdgid": "M009PP",
+        "description": "rho(770) T-MATRIX POLE sqrt(s)",
+        "pdg_values": [
+          {
+            "value_text": "(761 -- 765) - i (71 -- 74)",
+            "is_limit": true,
+            "unit": "MeV",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M009M0",
+        "description": "NEUTRAL ONLY, e+ e-",
+        "pdg_values": [
+          {
+            "value": 775.2611563582926,
+            "error_positive": 0.2342918748358782,
+            "error_negative": 0.2342918748358782,
+            "value_text": "775.26+-0.23",
+            "unit": "MeV",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M009M5",
+        "description": "CHARGED ONLY, tau DECAYS and e+ e-",
+        "pdg_values": [
+          {
+            "value": 775.1078715868065,
+            "error_positive": 0.3407387799856298,
+            "error_negative": 0.3407387799856298,
+            "value_text": "775.11+-0.34",
+            "unit": "MeV",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M009M7",
+        "description": "MIXED CHARGES, OTHER REACTIONS",
+        "pdg_values": [
+          {
+            "value": 763.0,
+            "error_positive": 1.236931687685298,
+            "error_negative": 1.236931687685298,
+            "value_text": "763.0+-1.2",
+            "unit": "MeV",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M009M2",
+        "description": "CHARGED ONLY, HADROPRODUCED",
+        "pdg_values": [
+          {
+            "value": 766.4986581388566,
+            "error_positive": 1.106853523344296,
+            "error_negative": 1.106853523344296,
+            "value_text": "766.5+-1.1",
+            "unit": "MeV",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M009M0P",
+        "description": "NEUTRAL ONLY, PHOTOPRODUCED",
+        "pdg_values": [
+          {
+            "value": 769.6132270970347,
+            "error_positive": 0.8474626064735931,
+            "error_negative": 0.8280752595648376,
+            "value_text": "769.6+-0.8",
+            "unit": "MeV",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M009M0R",
+        "description": "NEUTRAL ONLY, OTHER REACTIONS",
+        "pdg_values": [
+          {
+            "value": 769.0111562083368,
+            "error_positive": 0.8506199830128581,
+            "error_negative": 0.8506199830128581,
+            "value_text": "769.0+-0.9",
+            "unit": "MeV",
+            "scale_factor": 1.418677,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M009D",
+        "description": "mass(rho(770)0)-mass(rho(770)+-)",
+        "pdg_values": [
+          {
+            "value": -0.6848270455155413,
+            "error_positive": 0.7919421889114554,
+            "error_negative": 0.7919421889114554,
+            "value_text": "-0.7+-0.8",
+            "unit": "MeV",
+            "scale_factor": 1.495882,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M009D1",
+        "description": "mass(rho(770)+)-mass(rho(770)-)"
+      },
+      {
+        "pdgid": "M009R",
+        "description": "rho(770) RANGE PARAMETER",
+        "pdg_values": [
+          {
+            "value": 5.3,
+            "error_positive": 0.9,
+            "error_negative": 0.7,
+            "value_text": "5.3+0.9-0.7",
+            "unit": "GeV**-1",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M009W0",
+        "description": "NEUTRAL ONLY, e+ e-",
+        "pdg_values": [
+          {
+            "value": 147.3913338702872,
+            "error_positive": 0.8209632421126449,
+            "error_negative": 0.8209632421126449,
+            "value_text": "147.4+-0.8",
+            "unit": "MeV",
+            "scale_factor": 1.97016,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M009W5",
+        "description": "CHARGED ONLY, tau DECAYS and e+ e-",
+        "pdg_values": [
+          {
+            "value": 149.1005767546041,
+            "error_positive": 0.849067623137882,
+            "error_negative": 0.849067623137882,
+            "value_text": "149.1+-0.8",
+            "unit": "MeV",
+            "scale_factor": 1.000096,
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "M009W7",
+        "description": "MIXED CHARGES, OTHER REACTIONS",
+        "pdg_values": [
+          {
+            "value": 149.5,
+            "error_positive": 1.3,
+            "error_negative": 1.3,
+            "value_text": "149.5+-1.3",
+            "unit": "MeV",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M009W2",
+        "description": "CHARGED ONLY, HADROPRODUCED",
+        "pdg_values": [
+          {
+            "value": 150.2496080425792,
+            "error_positive": 2.392524192586985,
+            "error_negative": 2.392524192586985,
+            "value_text": "150.2+-2.4",
+            "unit": "MeV",
+            "scale_factor": 1.00713,
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "M009W0P",
+        "description": "NEUTRAL ONLY, PHOTOPRODUCED",
+        "pdg_values": [
+          {
+            "value": 152.2568469859774,
+            "error_positive": 1.614419613843162,
+            "error_negative": 1.747655095089108,
+            "value_text": "152.3+-1.7",
+            "unit": "MeV",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M009W0R",
+        "description": "NEUTRAL ONLY, OTHER REACTIONS",
+        "pdg_values": [
+          {
+            "value": 150.8635954259118,
+            "error_positive": 1.734188032190959,
+            "error_negative": 1.734188032190959,
+            "value_text": "150.9+-1.7",
+            "unit": "MeV",
+            "scale_factor": 1.14051,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M009W6",
+        "description": "width(rho(770)0)-width(rho(770)+-)",
+        "pdg_values": [
+          {
+            "value": 0.3329593267882188,
+            "error_positive": 1.319545314852616,
+            "error_negative": 1.319545314852616,
+            "value_text": "0.3+-1.3",
+            "unit": "MeV",
+            "scale_factor": 1.423111,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M009W16",
+        "description": "width(rho(770)+)-width(rho(770)-)",
+        "pdg_values": [
+          {
+            "value": 1.8,
+            "error_positive": 2.06155281280883,
+            "error_negative": 2.06155281280883,
+            "value_text": "1.8+-2.1",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      }
+    ],
+    "branching_fractions": [
+      {
+        "pdgid": "M009.1",
+        "description": "rho(770) --> pi pi",
+        "mode_number": 1,
+        "pdg_values": [
+          {
+            "value_text": "(~100)E-2",
+            "type": "OUR EVALUATION"
+          }
+        ]
+      },
+      {
+        "pdgid": "M009.11",
+        "description": "rho(770) --> pi+- pi0",
+        "mode_number": 2,
+        "section": "rho(770)+- decays",
+        "pdg_values": [
+          {
+            "value_text": "(~100)E-2",
+            "type": "OUR EVALUATION"
+          }
+        ]
+      },
+      {
+        "pdgid": "M009.3",
+        "description": "rho(770) --> pi+- gamma",
+        "mode_number": 3,
+        "section": "rho(770)+- decays",
+        "pdg_values": [
+          {
+            "value": 4.499551611011196E-4,
+            "error_positive": 4.665702211535498E-5,
+            "error_negative": 4.665702211535498E-5,
+            "value_text": "(4.5+-0.5)E-4",
+            "scale_factor": 2.227724,
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "M009.5",
+        "description": "rho(770) --> pi+- eta",
+        "mode_number": 4,
+        "section": "rho(770)+- decays",
+        "pdg_values": [
+          {
+            "value": 0.006,
+            "value_text": "<6 E-3",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 84.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M009.21",
+        "description": "rho(770) --> pi+- pi+ pi- pi0",
+        "mode_number": 5,
+        "section": "rho(770)+- decays",
+        "pdg_values": [
+          {
+            "value": 0.002,
+            "value_text": "<2.0 E-3",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 84.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M009.12",
+        "description": "rho(770) --> pi+ pi-",
+        "mode_number": 6,
+        "section": "rho(770)0 decays",
+        "pdg_values": [
+          {
+            "value_text": "(~100)E-2",
+            "type": "OUR EVALUATION"
+          }
+        ]
+      },
+      {
+        "pdgid": "M009.60",
+        "description": "rho(770) --> pi+ pi- gamma",
+        "mode_number": 7,
+        "section": "rho(770)0 decays",
+        "pdg_values": [
+          {
+            "value": 0.0099,
+            "error_positive": 0.0016,
+            "error_negative": 0.0016,
+            "value_text": "(9.9+-1.6)E-3",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "M009.40",
+        "description": "rho(770) --> pi0 gamma",
+        "mode_number": 8,
+        "section": "rho(770)0 decays",
+        "pdg_values": [
+          {
+            "value": 4.669341187315393E-4,
+            "error_positive": 7.860815981141085E-5,
+            "error_negative": 7.860815981141085E-5,
+            "value_text": "(4.7+-0.8)E-4",
+            "scale_factor": 1.699396,
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "M009.8",
+        "description": "rho(770) --> eta gamma",
+        "mode_number": 9,
+        "section": "rho(770)0 decays",
+        "pdg_values": [
+          {
+            "value": 2.997017912576066E-4,
+            "error_positive": 2.126021197644848E-5,
+            "error_negative": 2.126021197644848E-5,
+            "value_text": "(3.00+-0.21)E-4",
+            "scale_factor": 1.038358,
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "M009.80",
+        "description": "rho(770) --> pi0 pi0 gamma",
+        "mode_number": 10,
+        "section": "rho(770)0 decays",
+        "pdg_values": [
+          {
+            "value": 4.452138010163798E-5,
+            "error_positive": 8.732512218912612E-6,
+            "error_negative": 7.93794765493383E-6,
+            "value_text": "(4.5+-0.8)E-5",
+            "scale_factor": 1.002175,
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "M009.6",
+        "description": "rho(770) --> mu+ mu-",
+        "mode_number": 11,
+        "section": "rho(770)0 decays",
+        "pdg_values": [
+          {
+            "value": 4.550219312390982E-5,
+            "error_positive": 2.798672098257352E-6,
+            "error_negative": 2.798672098257352E-6,
+            "value_text": "(4.55+-0.28)E-5",
+            "scale_factor": 1.000005,
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "M009.4",
+        "description": "rho(770) --> e+ e-",
+        "mode_number": 12,
+        "section": "rho(770)0 decays",
+        "pdg_values": [
+          {
+            "value": 4.722912744133587E-5,
+            "error_positive": 4.993822627027352E-7,
+            "error_negative": 4.993822627027352E-7,
+            "value_text": "(4.72+-0.05)E-5",
+            "scale_factor": 1.000413,
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "M009.7",
+        "description": "rho(770) --> pi+ pi- pi0",
+        "mode_number": 13,
+        "section": "rho(770)0 decays",
+        "pdg_values": [
+          {
+            "value": 8.800000000000001E-5,
+            "error_positive": 3.78021163428716E-5,
+            "error_negative": 3.78021163428716E-5,
+            "value_text": "(9+-4)E-5",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M009.22",
+        "description": "rho(770) --> pi+ pi- pi+ pi-",
+        "mode_number": 14,
+        "section": "rho(770)0 decays",
+        "pdg_values": [
+          {
+            "value": 1.8E-5,
+            "error_positive": 9.486832980505138E-6,
+            "error_negative": 8.742724091580805E-6,
+            "value_text": "(1.8+-0.9)E-5",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "M009.30",
+        "description": "rho(770) --> pi+ pi- pi0 pi0",
+        "mode_number": 15,
+        "section": "rho(770)0 decays",
+        "pdg_values": [
+          {
+            "value": 1.6E-5,
+            "error_positive": 7.615773105863909E-6,
+            "error_negative": 7.615773105863909E-6,
+            "value_text": "(1.6+-0.8)E-5",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M009.9",
+        "description": "rho(770) --> pi0 e+ e-",
+        "mode_number": 16,
+        "section": "rho(770)0 decays",
+        "pdg_values": [
+          {
+            "value": 1.2E-5,
+            "value_text": "<1.2 E-5",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M009.10",
+        "description": "rho(770) --> eta e+ e-",
+        "mode_number": 17,
+        "section": "rho(770)0 decays",
+        "pdg_values": "no summary value"
+      }
+    ]
+  }
+}

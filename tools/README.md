@@ -156,14 +156,16 @@ result = tool.run(
 
 #### ValidateUFOModelTool
 
-**Purpose**: Compile a `.fr` and check what was produced: the expected UFO files exist, every declared particle reached the UFO with the right spin, colour and charge, and optionally that a partial width matches a closed-form expectation.
+**Purpose**: Compile a `.fr` and check what was produced: the expected UFO files exist, every declared particle reached the UFO with the right spin, colour and charge, every new particle is in at least one physical vertex (`new_particles_interact`), and optionally that a partial width matches a closed-form expectation.
 
 **Input Parameters:**
 - `model_path`, `lagrangian`, `load_sm`: as above.
 - `feynrules_model_json` (str, optional): the same `FeynRulesModel` spec `GenerateFeynRulesModelTool` consumes, used for the particle-property checks.
 - `width_gate` (str, optional): a partial width to compare against an analytic formula.
 
-A failed validation is a normal structured result with `passed: false`, not a tool error, so a repair loop can read it and act. UFO files are parsed with `ast` and never imported, since `particles.py` instantiates objects and imports the model package.
+Two checks predict the most frequent MadGraph import failures before MadGraph runs: `ufo:parameter_names` (a parameter name defined twice, usually a mass declared both in its particle class and in `M$Parameters`) and `ufo:coupling_orders` (a coupling with the placeholder order `{'1': 1}`). Each lists its `locations`: the UFO file, line and object, and the `.fr` lines that declare the object or its parameters. With `madgraph_check`, a failed import adds the same kind of list as `trace`, taken from MadGraph's traceback and error message; it leaves out the objects that a failed `ufo:` check already lists, but keeps the traceback frame. In each list, a `.fr` line has its `text` only the first time it appears.
+
+A failed validation is a normal structured result with `passed: false`, not a tool error, so a repair loop can read it and act. `new_particles_interact` catches an interaction term that FeynRules lost without a message: a term left out of the total Lagrangian, or a term that expands to zero, such as a fermion written with too few indices. The first passes every other check. `FeynRulesToUFOTool` reports the same finding in `warnings`. UFO files are read statically and never imported, since `particles.py` instantiates objects and imports the model package.
 
 ---
 
@@ -1140,6 +1142,35 @@ tool = DecayInVolumeTool(
 )
 # Output: yields/m0p25.json + yields/m0p25.audit.jsonl
 ```
+---
+
+### EFT Wilson Coefficients (`eft` bundle)
+
+**Purpose:** Wilson-coefficient bookkeeping around WCxf objects (arXiv:1712.05298) with the `wilson` library (arXiv:1804.05033): read, write and validate WCxf files, translate between bases, RG-run the SMEFT, match onto the WET, and convert SMEFT sets to and from MadGraph param_cards of `SMEFTsim_U35_MwScheme_UFO` (SMEFTsim 3.0, arXiv:2012.11343). Needs only `pip install "wilson>=2.5"`. Conventions, sources and limits are in [`tools/eft/README.md`](eft/README.md).
+
+| Tool | Does |
+|------|------|
+| `InspectWCxfTool` | validate a WCxf file and summarise it; without a path, list EFTs, bases, translators |
+| `WriteWCxfTool` | write a validated WCxf file from `{name: value}` |
+| `TranslateWCxfTool` | change basis (chained translators); to `SMEFTsim_U35` as a projection with its residual |
+| `RunWCxfTool` | SMEFT running, SMEFT -> WET matching, WET running (`scale_out_gev`, `eft_out`, `basis_out`) |
+| `WCxfToSMEFTsimCardTool` | WCxf -> param_card, `lambda_gev` required |
+| `SMEFTsimCardToWCxfTool` | param_card -> WCxf, `scale_gev` required |
+| `CompareSMEFTsimCardWCxfTool` | does a card agree with a WCxf set, entry by entry |
+
+**Example:**
+```python
+from tools.eft import WriteWCxfTool, RunWCxfTool, WCxfToSMEFTsimCardTool
+
+WriteWCxfTool(eft="SMEFT", basis="SMEFTsim_U35", scale_gev=2000.0,
+              values='{"cHl3": 0.5, "cll1": -0.2}', output_path="eft/lambda.json",
+              base_directory="./workspace")._run()
+RunWCxfTool(wcxf_path="eft/lambda.json", scale_out_gev=91.1876,
+            output_path="eft/mz.json", base_directory="./workspace")._run()
+WCxfToSMEFTsimCardTool(wcxf_path="eft/lambda.json", lambda_gev=1000.0,
+                       output_path="Cards/param_card.dat", base_directory="./workspace")._run()
+```
+
 ---
 
 ### Pipeline Plumbing

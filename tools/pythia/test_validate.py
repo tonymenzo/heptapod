@@ -836,3 +836,252 @@ if __name__ == "__main__":
     import sys as _sys
 
     _sys.exit(0 if run_all_tests() else 1)
+
+
+def test_a_forced_channel_that_removes_the_production_width_is_explained(tmp_path):
+    pytest.importorskip("pythia8mc")
+    card = ("Beams:eCM = 13000.\nHiggsSM:gg2H = on\n25:m0 = 125.\n25:oneChannel = 1 1.0 100 36 36\n"
+            "36:m0 = 30.\n36:oneChannel = 1 1.0 100 22 22\n")
+    out = json.loads(ValidatePythiaRunCardTool(base_directory=str(tmp_path), card_text=card,
+                                               dry_run_init=True)._run())
+    assert out["valid"] is False and out["dry_run"]["init_ok"] is False
+    hint = [f for f in out["findings"] if "25:oneChannel replaces every decay channel" in f["message"]]
+    assert hint and "25:onMode = off" in hint[0]["message"] and "36 36" in hint[0]["message"]
+    assert not any("36:oneChannel replaces" in f["message"] for f in out["findings"])   # a daughter's is harmless
+    assert out["counts"]["error"] >= 1
+    fixed = card.replace("25:oneChannel = 1 1.0 100 36 36", "25:onMode = off\n25:addChannel = 1 0.1 100 36 36")
+    ok = json.loads(ValidatePythiaRunCardTool(base_directory=str(tmp_path), card_text=fixed,
+                                              dry_run_init=True)._run())
+    assert ok["dry_run"]["init_ok"] is True
+    assert not any("oneChannel replaces" in f["message"] for f in ok["findings"])
+
+
+def test_a_mass_set_below_the_particles_mass_floor_is_flagged(tmp_path):
+    pytest.importorskip("pythia8mc")
+    card = ("Beams:eCM = 13000.\nHiggsSM:gg2H = on\n25:onMode = off\n25:addChannel = 1 0.1 100 36 36\n"
+            "36:m0 = 30.\n36:mWidth = 0.001\n")
+    out = json.loads(ValidatePythiaRunCardTool(base_directory=str(tmp_path), card_text=card,
+                                               dry_run_init=True)._run())
+    hit = [f for f in out["findings"] if "particle 36 has m0 = 30 GeV, below its mass floor mMin = 50" in f["message"]]
+    assert hit and hit[0]["severity"] == "warning" and "36:mMin" in hit[0]["message"]
+    fixed = card + "36:mMin = 29.9\n36:mMax = 30.1\n"
+    ok = json.loads(ValidatePythiaRunCardTool(base_directory=str(tmp_path), card_text=fixed,
+                                              dry_run_init=True)._run())
+    assert not any("mass floor" in f["message"] for f in ok["findings"])
+
+
+# --------------------------------------------------------------------- #
+# Dry-run events: a card that initialises and still fails every event
+# --------------------------------------------------------------------- #
+
+# A trial's card: 36 is a resonance, so init() gives it a ResonanceGeneric
+# width object, which gives the meMode-0 gamma gamma channel zero width.
+# init() succeeds; every event fails on "no open decay channel".
+CLOSED_CHANNEL_CARD = (
+    "Beams:eCM = 13000\nHiggsSM:gg2H = on\n25:m0 = 125\n25:onMode = off\n"
+    "25:addChannel = 1 1.0 100 36 36\n36:m0 = 35\n36:mMin = 34.95\n36:mMax = 35.05\n"
+    "36:mWidth = 0.001\n36:mayDecay = on\n36:oneChannel = 1 1.0 0 22 22\n"
+)
+
+
+def _validate(tmp_path, card, **kwargs):
+    tool = ValidatePythiaRunCardTool(base_directory=str(tmp_path))
+    return json.loads(tool.execute(card_text=card, dry_run_init=True, **kwargs))
+
+
+@needs_pythia
+def test_a_card_whose_events_all_fail_is_invalid_with_the_cause(tmp_path):
+    out = _validate(tmp_path, CLOSED_CHANNEL_CARD)
+    assert out["dry_run"]["init_ok"] is True
+    events = out["dry_run"]["events"]
+    assert events["accepted"] == 0 and events["failed"] == events["tried"] > 0
+    assert out["valid"] is False
+    [finding] = [f for f in out["findings"] if "test events failed" in f["message"]]
+    assert finding["severity"] == "error"
+    assert "Error in ResonanceDecays::next: no open decay channel" in finding["message"]
+    hint = finding["suggestion"]
+    assert "particle 36 as a resonance (ResonanceGeneric)" in hint
+    assert "36:isResonance = off" in hint and "<id>:new" in hint and "meMode 100" in hint
+    # The Higgs, whose channels the card also edits, has an open channel.
+    assert [r["id"] for r in out["dry_run"]["closed_resonances"]] == [36]
+
+
+@needs_pythia
+@pytest.mark.parametrize(
+    "fix",
+    [
+        # The trial's fix: a new id with isResonance = off.
+        lambda c: c.replace("25:addChannel = 1 1.0 100 36 36", "25:addChannel = 1 1.0 100 9000006 9000006")
+        .replace("36:m0 = 35\n", "9000006:new = phi void 1 0 0 35 0.001 34.95 35.05 0.0\n9000006:isResonance = off\n")
+        .replace("36:", "9000006:"),
+        lambda c: c + "36:isResonance = off\n",
+        lambda c: c.replace("1 1.0 0 22 22", "1 1.0 100 22 22"),
+    ],
+    ids=["new-id", "isResonance-off", "meMode-100"],
+)
+def test_each_suggested_fix_passes(tmp_path, fix):
+    out = _validate(tmp_path, fix(CLOSED_CHANNEL_CARD))
+    assert out["valid"] is True, out["findings"]
+    events = out["dry_run"]["events"]
+    assert events["failed"] == 0 and events["accepted"] == events["tried"] == 20
+    assert not any("test events failed" in f["message"] for f in out["findings"])
+
+
+@needs_pythia
+def test_the_event_check_can_be_skipped(tmp_path):
+    out = _validate(tmp_path, CLOSED_CHANNEL_CARD, dry_run_events=0)
+    assert "events" not in out["dry_run"]
+    assert out["valid"] is True   # init() alone cannot see the closed channel
+
+
+def test_error_statistics_reads_the_last_table_leading_rows_first():
+    from tools.pythia.runtime import error_statistics, format_error_statistics
+
+    table = """\
+ *-------  PYTHIA Error and Warning Messages Statistics  ----------* 
+ |  times   message                                               | 
+ |      0   no errors or warnings to report                       | 
+ *-------  End PYTHIA Error and Warning Messages Statistics  ------* 
+ *-------  PYTHIA Error and Warning Messages Statistics  ----------* 
+ |                                                                | 
+ |  times   message                                               | 
+ |                                                                | 
+ |      3   Warning in SigmaTotal::init: something                | 
+ |   2000   Abort from Pythia::next: processLevel failed; giving up | 
+ |  10000   Error in ResonanceDecays::next: no open decay channel | 
+ |                                                                | 
+ *-------  End PYTHIA Error and Warning Messages Statistics  ------* 
+"""
+    rows = error_statistics(table)
+    assert [r["count"] for r in rows] == [10000, 2000, 3]
+    assert rows[0]["message"] == "Error in ResonanceDecays::next: no open decay channel"
+    assert format_error_statistics(rows, limit=2) == (
+        "10000 x Error in ResonanceDecays::next: no open decay channel; "
+        "2000 x Abort from Pythia::next: processLevel failed; giving up"
+    )
+    assert error_statistics(table.split(" *-------  PYTHIA Error", 2)[1]) == []
+
+
+# --------------------------------------------------------------------- #
+# Non-resonance decays to partons
+# --------------------------------------------------------------------- #
+
+_XX_CARD = """\
+Beams:eCM = 13000.
+HiggsSM:gg2H = on
+25:onMode = off
+25:addChannel = 1 1.0 100 36 36
+36:m0 = 30
+36:mWidth = 0.001
+36:mMin = 1.0
+36:isResonance = off
+36:oneChannel = 1 1.0 {me} 5 -5
+"""
+
+
+def _parton_warnings(report):
+    return [f for f in report["findings"] if "is not a resonance, and its channels to quarks" in f["message"]]
+
+
+def test_a_non_resonance_decaying_to_quarks_at_me_mode_0_is_a_warning():
+    found = _parton_warnings(lint_card(_XX_CARD.format(me=0), ask_pythia=False))
+    assert len(found) == 1
+    assert found[0]["severity"] == "warning" and found[0]["line"] == 9
+    assert "particle 36" in found[0]["message"] and "meMode 91" in found[0]["message"]
+
+
+def test_me_mode_91_or_a_resonance_is_not_flagged():
+    assert not _parton_warnings(lint_card(_XX_CARD.format(me=91), ask_pythia=False))
+    resonance = _XX_CARD.format(me=100).replace("36:isResonance = off", "36:isResonance = on")
+    assert not _parton_warnings(lint_card(resonance, ask_pythia=False))
+
+
+def test_a_non_resonance_decaying_to_leptons_or_photons_is_not_flagged():
+    card = _XX_CARD.format(me=0).replace("36:oneChannel = 1 1.0 0 5 -5", "36:oneChannel = 1 1.0 0 22 22")
+    assert not _parton_warnings(lint_card(card, ask_pythia=False))
+
+
+def test_a_new_id_is_a_non_resonance_at_or_below_20_gev():
+    light = "9000005:new = X X 1 0 0 15 0.001 1 30 0\n9000005:addChannel = 1 1.0 0 21 21\n"
+    heavy = light.replace(" 15 0.001 1 30 0", " 30 0.001 1 60 0")
+    assert len(_parton_warnings(lint_card(light, ask_pythia=False))) == 1
+    assert not _parton_warnings(lint_card(heavy, ask_pythia=False))
+
+
+def test_the_dry_run_finds_the_non_resonance_decay_from_pythia(tmp_path):
+    pytest.importorskip("pythia8mc")
+    from tools.pythia.pythia_check import parton_decays, _new_pythia
+
+    pythia = _new_pythia()
+    for line in _XX_CARD.format(me=0).splitlines():
+        pythia.readString(line)
+    assert [p["id"] for p in parton_decays(pythia, _XX_CARD)] == [36]
+    tool = ValidatePythiaRunCardTool(base_directory=str(tmp_path))
+    out = json.loads(tool.execute(card_text=_XX_CARD.format(me=0), dry_run_init=True, dry_run_events=0))
+    assert out["dry_run"]["parton_decays"][0]["id"] == 36
+    assert len(_parton_warnings(out)) == 1   # the static and the dry-run finding are one
+
+
+def test_the_closed_resonance_hint_names_me_mode_91():
+    from tools.pythia.pythia_check import closed_resonance_hint
+
+    hint = closed_resonance_hint([{"id": 36, "resonance": "ResonanceGeneric", "open_width_GeV": 0.0,
+                                   "low_me_mode": ["5 -5"]}])
+    assert "isResonance = off" in hint and "meMode 91" in hint
+
+
+# --------------------------------------------------------------------- #
+# CP parity of Higgs-like stand-ins
+# --------------------------------------------------------------------- #
+
+_PROXY_CARD = """\
+Beams:eCM = 13000.
+HiggsSM:gg2H = on
+25:onMode = off
+25:addChannel = 1 1.0 100 36 36
+36:m0 = 30
+36:mMin = 25
+36:mMax = 35
+36:onMode = off
+36:onIfMatch = 15 -15
+"""
+
+
+def _parity_warnings(report):
+    return [f for f in report["findings"] if "decays to tau pairs and the card leaves" in f["message"]]
+
+
+def test_a_higgs_stand_in_decaying_to_taus_at_its_default_parity_is_a_warning():
+    """A CP-even scalar modelled as 36 decays to taus as a CP-odd state (HiggsA3:parity = 2 by default);
+    the linter warns and names HiggsA3:parity = 1."""
+    [found] = _parity_warnings(lint_card(_PROXY_CARD, ask_pythia=False))
+    assert found["severity"] == "warning" and found["line"] == 5
+    msg = found["message"]
+    assert "particle 36" in msg and "HiggsA3:parity" in msg and "default, 2 (pure CP-odd)" in msg
+    assert "HiggsA3:parity = 1 for a CP-even" in msg and "HiggsA3:parity = 2 for a CP-odd" in msg
+
+
+def test_a_written_parity_or_no_tau_channel_is_not_flagged():
+    assert not _parity_warnings(lint_card(_PROXY_CARD + "HiggsA3:parity = 2\n", ask_pythia=False))
+    no_taus = _PROXY_CARD.replace("36:onIfMatch = 15 -15", "36:onIfMatch = 5 -5")
+    assert not _parity_warnings(lint_card(no_taus, ask_pythia=False))
+
+
+def test_h2_and_a_moved_25_are_stand_ins_and_the_sm_higgs_is_not():
+    h2 = _PROXY_CARD.replace("36", "35")
+    [found] = _parity_warnings(lint_card(h2, ask_pythia=False))
+    assert "HiggsH2:parity" in found["message"] and "default, 1 (pure CP-even)" in found["message"]
+    sm = "Beams:eCM = 13000.\nHiggsSM:gg2H = on\n25:onMode = off\n25:onIfMatch = 15 -15\n"
+    assert not _parity_warnings(lint_card(sm, ask_pythia=False))
+    light = sm + "25:m0 = 40\n25:mMin = 35\n25:mMax = 45\n"
+    [found] = _parity_warnings(lint_card(light, ask_pythia=False))
+    assert "particle 25" in found["message"] and "HiggsH1:parity" in found["message"]
+
+
+def test_the_installed_pythia_defaults_are_the_ones_named():
+    pytest.importorskip("pythia8mc")
+    from tools.pythia.pythia_check import HIGGS_PARITY, _new_pythia
+
+    pythia = _new_pythia()
+    for pid, (setting, default) in HIGGS_PARITY.items():
+        assert pythia.settings.mode(setting) == default, setting

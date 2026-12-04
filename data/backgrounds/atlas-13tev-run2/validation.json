@@ -1,0 +1,176 @@
+{
+ "target": "ATLAS jet + missing pT search, arXiv:2102.10874, table tab:srsum: SM prediction per inclusive missing-pT region",
+ "selection": "The search's signal-region selection is applied to the samples' truth objects after the description's prompt response: missing pT above 200 GeV; at most four jets with pT > 30 GeV and |eta| < 2.8, the leading one with pT > 150 GeV and |eta| < 2.4; every such jet at least 0.4 in azimuth from the missing pT (0.6 for missing pT up to 250 GeV); no electron with pT > 7 GeV and |eta| < 2.47, no muon with pT > 7 GeV and |eta| < 2.5, no hadronic tau with visible pT > 20 GeV and |eta| < 2.5 and no photon with pT > 10 GeV and |eta| < 2.37 (Sec. 4 and the table labelled tab:regions); weighted by the description's met-200 trigger efficiency. The library's yield above each threshold is compared with the search's prediction, which is normalised to data in its control regions.",
+ "luminosity_fb": 139.0,
+ "rows": [
+  {
+   "label": "missing pT > 200 GeV",
+   "met_min_gev": 200,
+   "library": 2039821.744823326,
+   "published": 3120000,
+   "published_unc": 40000,
+   "ratio": 0.653789020776707,
+   "by_process": {
+    "Z(nu nu) + jet": 1363109.6063616772,
+    "W(l nu) + jet": 670459.7624055905,
+    "ttbar (dileptonic)": 6252.376056058381
+   }
+  },
+  {
+   "label": "missing pT > 250 GeV",
+   "met_min_gev": 250,
+   "library": 913215.2676831934,
+   "published": 1346000,
+   "published_unc": 16000,
+   "ratio": 0.6784660235387767,
+   "by_process": {
+    "Z(nu nu) + jet": 641012.3452657044,
+    "W(l nu) + jet": 269568.6264982153,
+    "ttbar (dileptonic)": 2634.295919273735
+   }
+  },
+  {
+   "label": "missing pT > 300 GeV",
+   "met_min_gev": 300,
+   "library": 432507.50211982144,
+   "published": 597000,
+   "published_unc": 8000,
+   "ratio": 0.7244681777551448,
+   "by_process": {
+    "Z(nu nu) + jet": 315266.93473242957,
+    "W(l nu) + jet": 116206.92287686445,
+    "ttbar (dileptonic)": 1033.64451052745
+   }
+  },
+  {
+   "label": "missing pT > 350 GeV",
+   "met_min_gev": 350,
+   "library": 216783.188019064,
+   "published": 286000,
+   "published_unc": 4000,
+   "ratio": 0.7579831748918321,
+   "by_process": {
+    "Z(nu nu) + jet": 162573.2171280081,
+    "W(l nu) + jet": 53885.66027924684,
+    "ttbar (dileptonic)": 324.310611809042
+   }
+  },
+  {
+   "label": "missing pT > 400 GeV",
+   "met_min_gev": 400,
+   "library": 113866.24133507874,
+   "published": 146400,
+   "published_unc": 2300,
+   "ratio": 0.7777748725073684,
+   "by_process": {
+    "Z(nu nu) + jet": 88805.61410765946,
+    "W(l nu) + jet": 24907.920747376313,
+    "ttbar (dileptonic)": 152.7064800429596
+   }
+  },
+  {
+   "label": "missing pT > 500 GeV",
+   "met_min_gev": 500,
+   "library": 37226.93760750491,
+   "published": 45550,
+   "published_unc": 1000,
+   "ratio": 0.8172763470363317,
+   "by_process": {
+    "Z(nu nu) + jet": 29541.08490822847,
+    "W(l nu) + jet": 7555.334024367851,
+    "ttbar (dileptonic)": 130.5186749085895
+   }
+  },
+  {
+   "label": "missing pT > 600 GeV",
+   "met_min_gev": 600,
+   "library": 14223.310716323782,
+   "published": 16800,
+   "published_unc": 500,
+   "ratio": 0.8466256378764155,
+   "by_process": {
+    "Z(nu nu) + jet": 11411.408489627718,
+    "W(l nu) + jet": 2743.5019295314482,
+    "ttbar (dileptonic)": 68.40029716461662
+   }
+  },
+  {
+   "label": "missing pT > 700 GeV",
+   "met_min_gev": 700,
+   "library": 6132.473574041391,
+   "published": 7070,
+   "published_unc": 240,
+   "ratio": 0.8673937162717668,
+   "by_process": {
+    "Z(nu nu) + jet": 5064.656467488899,
+    "W(l nu) + jet": 1064.6610112493224,
+    "ttbar (dileptonic)": 3.156095303169387
+   }
+  },
+  {
+   "label": "missing pT > 800 GeV",
+   "met_min_gev": 800,
+   "library": 2818.048548604859,
+   "published": 3180,
+   "published_unc": 130,
+   "ratio": 0.8861787888694526,
+   "by_process": {
+    "Z(nu nu) + jet": 2358.5351768767227,
+    "W(l nu) + jet": 459.50904727303737,
+    "ttbar (dileptonic)": 0.004324455099291225
+   }
+  },
+  {
+   "label": "missing pT > 900 GeV",
+   "met_min_gev": 900,
+   "library": 1391.4983330342216,
+   "published": 1560,
+   "published_unc": 80,
+   "ratio": 0.8919861109193727,
+   "by_process": {
+    "Z(nu nu) + jet": 1164.5620220880153,
+    "W(l nu) + jet": 226.93198649110693,
+    "ttbar (dileptonic)": 0.004324455099291225
+   }
+  },
+  {
+   "label": "missing pT > 1000 GeV",
+   "met_min_gev": 1000,
+   "library": 709.0903685588918,
+   "published": 720,
+   "published_unc": 60,
+   "ratio": 0.9848477341095719,
+   "by_process": {
+    "Z(nu nu) + jet": 595.0555434291567,
+    "W(l nu) + jet": 114.03050067463582,
+    "ttbar (dileptonic)": 0.004324455099291225
+   }
+  },
+  {
+   "label": "missing pT > 1100 GeV",
+   "met_min_gev": 1100,
+   "library": 368.1487169425004,
+   "published": 407,
+   "published_unc": 34,
+   "ratio": 0.9045423020700256,
+   "by_process": {
+    "Z(nu nu) + jet": 318.4720631832531,
+    "W(l nu) + jet": 49.67665375924729,
+    "ttbar (dileptonic)": 0.0
+   }
+  },
+  {
+   "label": "missing pT > 1200 GeV",
+   "met_min_gev": 1200,
+   "library": 194.71000208115382,
+   "published": 223,
+   "published_unc": 19,
+   "ratio": 0.8731390227854431,
+   "by_process": {
+    "Z(nu nu) + jet": 168.74266034336546,
+    "W(l nu) + jet": 25.967341737788352,
+    "ttbar (dileptonic)": 0.0
+   }
+  }
+ ]
+}

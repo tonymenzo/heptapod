@@ -19,11 +19,12 @@ from orchestral.tools.base.field_utils import RuntimeField, StateField
 
 from .simple_diagram import (
     parse_diagram, Diagram, Particle, Vertex, Propagator,
-    spin_to_ufo, infer_color_factor
+    helicity_states, infer_color_factor
 )
 from .phase_space import EstimatePhaseSpaceTool
 from .matrix_element import (
-    EstimateMatrixElementTool, INTERACTION_TYPES, resolve_nda_interaction_type
+    INTERACTION_TYPES, resolve_nda_interaction_type,
+    coupling_dimension, vertex_leg_count, vertex_momenta,
 )
 from .topology import validate_graph_theory_constraint
 from . import kinematics
@@ -95,8 +96,15 @@ class EstimateDecayWidthNDATool(BaseTool):
     diagram: Dict[str, Any] = RuntimeField(
         description=(
             "Single diagram specification dict with keys: 'topology', 'initial', "
-            "'final', 'vertices', and optionally 'propagators', 'couplings'. "
+            "'final', 'vertices', and optionally 'propagators', 'couplings', "
+            "'symmetry_factor'. Identical final-state particles are found from equal "
+            "labels; 'symmetry_factor' overrides that, as the divisor (2 for a pair) "
+            "or the multiplier S (0.5), both meaning Gamma is halved. "
             "Particle labels: nu_X for neutrinos, nu_X_bar for antineutrinos (ν̄). "
+            "A label names an SM particle only when the given spin and mass fit it "
+            "('s' with spin 0 and mass 30 is a new scalar, not the strange quark); "
+            "any other particle is user-defined, a neutral singlet unless its entry "
+            "gives charge, lepton_e, lepton_mu, lepton_tau or baryon_number. "
             "Use this OR diagram_classes OR initial/final, not multiple."
         )
     )
@@ -133,6 +141,34 @@ class EstimateDecayWidthNDATool(BaseTool):
         self.base_directory = os.path.abspath(self.base_directory)
         if not os.path.isdir(self.base_directory):
             raise ValueError(f"Base directory does not exist: {self.base_directory}")
+
+    @staticmethod
+    def _vertex_legs(diagram: Diagram, vertex: Vertex) -> Optional[list]:
+        """The lines at a vertex: its explicit legs, else every external line
+        when the diagram has this one vertex, else None."""
+        if vertex.legs:
+            return list(vertex.legs)
+        if len(diagram.vertices) == 1 and not diagram.propagators:
+            return ["in:0"] + [f"out:{i}" for i in range(len(diagram.final))]
+        return None
+
+    def _vertex_spins(self, diagram: Diagram, vertex: Vertex) -> Optional[list]:
+        """Spins of the lines at a vertex, or None when its legs are unknown."""
+        legs = self._vertex_legs(diagram, vertex)
+        if not legs:
+            return None
+        spins = []
+        for name in legs:
+            kind, _, k = name.partition(":")
+            k = int(k)
+            if kind == "in":
+                spins.append(diagram.initial[0].spin)
+            elif kind == "out":
+                spins.append(diagram.final[k].spin)
+            else:
+                p = diagram.propagators[k]
+                spins.append(p.spin if p.spin is not None else self._infer_propagator_spin(p.label))
+        return None if None in spins else spins
 
     def _infer_propagator_spin(self, label: str) -> float:
         """
@@ -495,8 +531,8 @@ class EstimateDecayWidthNDATool(BaseTool):
             m_i = final_masses[i]
             ext_polarization *= 2.0 if i in unsourced_vectors else polarization_factor(spin_i, E_i, m_i)
 
-        # Mother particle spin averaging (1/N_s where N_s = 2s+1)
-        mother_spin_states = int(2 * mother_spin_val + 1)
+        # Mother particle spin averaging (1/N_s, N_s = 2s+1, or 2 for a massless vector)
+        mother_spin_states = helicity_states(mother_spin_val, diagram.initial[0].mass)
         spin_avg = 1.0 / mother_spin_states
 
         # ========================================================================
@@ -658,12 +694,15 @@ class EstimateDecayWidthNDATool(BaseTool):
 
         is_4fermion_contact = any("4fermion" in vt or "fermi" in vt for vt in vertex_types)
 
-        # A renormalizable vertex is constant except where the coupling
-        # multiplies a momentum: three vectors (the gauge self-coupling) or two
-        # scalars and a vector. Each such vertex gives |M|^2 a factor E_v^2,
-        # E_v the largest energy among its legs (the parent's mass, a final
-        # energy, or an internal line's sqrt of mean virtuality). 4-fermion
-        # contact operators carry their E^4 in the external polarizations.
+        # A vertex is constant except where the coupling multiplies momenta:
+        # 4 - (coupling dimension) - (field dimensions) of them, one for three
+        # vectors (the gauge self-coupling) or two scalars and a vector, two
+        # for a dimension-5 phi F F, or the vertex's explicit derivatives.
+        # Each gives |M|^2 a factor E_v^2, E_v the largest energy among its
+        # legs (the parent's mass, a final energy, or an internal line's sqrt
+        # of mean virtuality). A one-vertex diagram's legs are its external
+        # lines. 4-fermion contact operators carry their E^4 in the external
+        # polarizations.
         vertex_energy_factor = 1.0
         derivative_vertices = []
         if not is_4fermion_contact:
@@ -677,14 +716,19 @@ class EstimateDecayWidthNDATool(BaseTool):
                     return (p.spin if p.spin is not None else 0.5), final_energies[k]
                 return prop_details[k]["spin"], prop_details[k]["energy_estimate"]
             for v in diagram.vertices:
-                if not v.legs or len(v.legs) != 3:
+                names = self._vertex_legs(diagram, v)
+                if not names:
                     continue
-                legs = [leg(x) for x in v.legs]
-                spins = sorted(sp for sp, _ in legs)
-                if spins in ([1, 1, 1], [0, 0, 1]):
+                legs = [leg(x) for x in names]
+                spins = [sp for sp, _ in legs]
+                power = vertex_momenta(v, spins, coupling_dimension(v, spins))
+                if power:
                     energy = max(e for _, e in legs)
-                    derivative_vertices.append({"legs": v.legs, "energy": energy})
-                    vertex_energy_factor *= energy ** 2
+                    entry = {"legs": names, "energy": energy}
+                    if power != 1:
+                        entry["power"] = power
+                    derivative_vertices.append(entry)
+                    vertex_energy_factor *= energy ** (2 * power)
 
         # ====================================================================
         # Back-to-back kinematic correction for 2-body fermionic decays
@@ -998,12 +1042,16 @@ class EstimateDecayWidthNDATool(BaseTool):
         total_coupling = 1.0
         total_coupling_physical = 1.0
         interaction_types = []
+        # Mass dimension of each vertex's coupling (explicit, else the type's:
+        # 1 for scalar-3pt, -1 for dimension-5, -2 for G_F).
+        coupling_dims = [coupling_dimension(v, self._vertex_spins(parsed_diagram, v))
+                         for v in parsed_diagram.vertices]
 
-        for vertex in parsed_diagram.vertices:
+        for vertex, dim in zip(parsed_diagram.vertices, coupling_dims):
             try:
                 coupling_val = self._resolve_coupling_value(vertex, parsed_diagram.couplings)
                 # A dimensionful coupling counts in units of the decaying mass.
-                total_coupling *= coupling_val / mother_mass ** vertex.coupling_dimension
+                total_coupling *= coupling_val / mother_mass ** dim
                 total_coupling_physical *= coupling_val
                 interaction_types.append(resolve_nda_interaction_type(vertex.type))
             except ValueError as e:
@@ -1019,94 +1067,45 @@ class EstimateDecayWidthNDATool(BaseTool):
         n_vertices = len(parsed_diagram.vertices)
         n_propagators = len(parsed_diagram.propagators)
 
-        # Convert spins to UFO codes
-        mother_spin_ufo = spin_to_ufo(mother_spin_value)
-        final_spin_ufos = [spin_to_ufo(s) for s in final_spins]
-
-        # Map float spins to names for matrix element tool
-        spin_map = {0: "scalar", 0.5: "fermion", 1: "vector", 2: "graviton"}
-        mother_spin_name = spin_map.get(mother_spin_value, "scalar")
-        final_spin_names = [spin_map.get(s, "fermion") for s in final_spins]
-
-        # Infer operator dimension from vertex type scaling data
-        interaction_info = INTERACTION_TYPES.get(representative_interaction, {})
-        operator_dim = interaction_info.get("op_dim", 4)
-
-        # Calculate matrix element
-        # For multi-vertex diagrams, we need to account for proper energy scaling
-        if n_vertices == 1:
-            # Single vertex: use matrix element tool as-is
-            me_tool = EstimateMatrixElementTool(
-                interaction_type=representative_interaction,
-                mother_spin=mother_spin_name,
-                final_state_spins=final_spin_names,
-                coupling_value=total_coupling,
-                energy_scale_gev=mother_mass,
-                operator_dimension=operator_dim,
-                cutoff_scale_gev=1000.0,
-                color_factor=parsed_diagram.color_factor,
-                base_directory=self.base_directory
-            )
-
-            me_result_str = me_tool._run()
-            try:
-                me_result = json.loads(me_result_str)
-            except json.JSONDecodeError:
-                return me_result_str  # Return error
-
-            if me_result.get("status") != "ok":
-                return me_result_str  # Propagate error
-
-            me_sq = me_result["matrix_element_sq"]
-            coupling_sym = me_result.get("coupling", "g")
-            # Build coupling counts for single-vertex case
-            _coupling_counts = {coupling_sym: 2}
+        # Raw |M|^2 by dimensional analysis. The couplings are already
+        # dimensionless (divided by M^dim above), so the energy dependence is
+        # that of an amplitude of dimensionless couplings: a vertex with n_v
+        # lines contributes M^(4 - n_v) to the amplitude, M^(2(4 - n_v)) to
+        # |M|^2 (M^2 for a three-point vertex, 1 for a contact). A loop
+        # diagram's amplitude is counted as M (its energy dependence is in the
+        # loop and propagator factors). |M|^2 ~ g^2 M^(2(4 - n - dim)) for one
+        # vertex with n external lines, whatever the coupling's units.
+        # Spin states: a massless vector (photon, gluon) has two.
+        spin_avg_factor = 1.0 / helicity_states(mother_spin_value, parsed_diagram.initial[0].mass)
+        spin_sum_factor = 1.0
+        for s_, p_ in zip(final_spins, parsed_diagram.final):
+            spin_sum_factor *= helicity_states(s_, p_.mass)
+        has_loop_propagators = any(
+            getattr(p, 'is_loop_propagator', False)
+            for p in parsed_diagram.propagators
+        )
+        if has_loop_propagators:
+            energy_power = 2
+        elif n_vertices == 1:
+            energy_power = 2 * (4 - (1 + n_body))
         else:
-            # Multi-vertex: calculate directly with correct energy scaling
-            # We already have total_coupling = product of all couplings
+            energy_power = sum(2 * (4 - vertex_leg_count(v)) for v in parsed_diagram.vertices)
+        me_sq = (
+            spin_avg_factor *
+            spin_sum_factor *
+            parsed_diagram.color_factor *
+            (total_coupling ** 2) *
+            mother_mass ** energy_power
+        )
+        # The same power in the physical couplings, for the scaling formula.
+        me_mass_power = energy_power - 2 * sum(coupling_dims)
 
-            # Spin averaging/summing
-            mother_spin_ufo = spin_to_ufo(mother_spin_value)
-            spin_avg_factor = 1.0 / mother_spin_ufo
-            spin_sum_factor = 1.0
-            for s in final_spins:
-                spin_sum_factor *= spin_to_ufo(s)
-
-            # Check if this is a loop diagram
-            has_loop_propagators = any(
-                getattr(p, 'is_loop_propagator', False)
-                for p in parsed_diagram.propagators
-            )
-
-            # Energy factor depends on diagram type
-            if has_loop_propagators:
-                # For LOOP diagrams:
-                # The amplitude A ~ (couplings) × (loop form factor)
-                # The loop form factor contains energy dependence from the loop integral
-                # This is captured by the 1/(16π²) loop factor and propagator suppression
-                # Matrix element: |M|² ~ (couplings)² × M² (standard dimensional analysis)
-                energy_power = 2
-            elif operator_dim == 4:
-                # For TREE-LEVEL multi-vertex: |M|² ~ g^(2*n) × E^(2*n)
-                energy_power = 2 * n_vertices
-            elif operator_dim == 6:
-                energy_power = 4  # dim-6 effective operator
-            else:
-                energy_power = 2 * operator_dim - 4
-
-            energy_factor = mother_mass ** energy_power
-
-            # Matrix element squared
-            me_sq = (
-                spin_avg_factor *
-                spin_sum_factor *
-                parsed_diagram.color_factor *
-                (total_coupling ** 2) *
-                energy_factor
-            )
-
-            # Collect distinct coupling symbols from all vertices
-            _coupling_counts: dict[str, int] = {}
+        # Collect distinct coupling symbols from all vertices
+        _coupling_counts: dict[str, int] = {}
+        if n_vertices == 1:
+            _sym = INTERACTION_TYPES.get(representative_interaction, {}).get("coupling_symbol", "g")
+            _coupling_counts[_sym] = 2
+        else:
             for _v in parsed_diagram.vertices:
                 _c = _v.coupling
                 if isinstance(_c, str):
@@ -1117,8 +1116,7 @@ class EstimateDecayWidthNDATool(BaseTool):
                     _coupling_counts[_rep] = _coupling_counts.get(_rep, 0) + 2
                 else:
                     _coupling_counts["g"] = _coupling_counts.get("g", 0) + 2
-            # For backward compat: single symbol used by ME formula line
-            coupling_sym = list(_coupling_counts.keys())[0] if _coupling_counts else "g"
+        coupling_sym = list(_coupling_counts.keys())[0] if _coupling_counts else "g"
 
         # ====================================================================
         # STEP 3: Propagator Suppression
@@ -1169,37 +1167,15 @@ class EstimateDecayWidthNDATool(BaseTool):
         # coupling_sym already set above in matrix element calculation
         ps_formula_symbolic = ps_result.get("formula", "")
 
-        # Build symbolic matrix element formula
-        if n_vertices == 1:
-            # For single vertex, get from matrix element tool result
-            me_formula_symbolic = me_result.get("formula", "")
-        else:
-            # For multi-vertex, construct it
-            coupling_power_me = 2 * n_vertices
-            energy_power_me = 2 * n_vertices if operator_dim == 4 else (4 if operator_dim == 6 else 2 * operator_dim - 4)
-            me_formula_symbolic = rf"|M|^2 \sim {coupling_sym}^{coupling_power_me} M^{{{energy_power_me}}}"
+        # Symbolic matrix element formula, in the physical couplings
+        coupling_power_me = 2 * n_vertices
+        me_formula_symbolic = rf"|M|^2 \sim {coupling_sym}^{{{coupling_power_me}}} M^{{{me_mass_power}}}"
 
-        # n_vertices and n_propagators already defined above
-
-        # Build unified NDA scaling formula
-        # Basic structure: Γ ~ (coupling^(2*n_vertices)) * (phase_space) * (propagator_suppression)
+        # Unified NDA scaling formula:
+        # Γ ~ (coupling^(2*n_vertices)) * (phase_space) * (propagator_suppression)
 
         # Phase space scaling
         ps_power = 2*n_body - 4  # M^(2n-4) from phase space
-
-        # Matrix element scaling (depends on operator dimension AND number of vertices)
-        operator_dim = interaction_info.get("op_dim", 4)
-        if operator_dim == 4:
-            # Renormalizable: |M|² ~ g^(2*n_vertices) * M^(2*n_vertices)
-            # Each vertex contributes g² M²
-            me_mass_power = 2 * n_vertices
-        elif operator_dim == 6:
-            # Dimension-6 (e.g., Fermi): |M|² ~ G_F^2 * M^4
-            # This is for a SINGLE effective vertex
-            me_mass_power = 4
-        else:
-            # Generic higher-dimensional
-            me_mass_power = 2 * operator_dim - 4
 
         # Propagator suppression scaling
         # Handle different regimes appropriately:
@@ -1250,15 +1226,13 @@ class EstimateDecayWidthNDATool(BaseTool):
                 _coupling_parts.append(f"{_name}^{{{_power}}}")
         coupling_term = " ".join(_coupling_parts) if _coupling_parts else f"g^{{{coupling_power}}}"
 
-        # Mass term
-        if total_mass_power == 1:
-            mass_term = "M"
-        elif total_mass_power == 0:
-            mass_term = "1"
-        elif total_mass_power < 0:
-            mass_term = f"M^{{{total_mass_power}}}"
-        else:
-            mass_term = f"M^{{{total_mass_power}}}"
+        # Mass term: a negative power goes in the denominator
+        def _power(p):
+            return "M" if p == 1 else f"M^{{{p}}}"
+        mass_term = _power(total_mass_power) if total_mass_power > 0 else ""
+        if total_mass_power < 0:
+            pi_factor = f"{pi_factor} {_power(-total_mass_power)}"
+        numerator = " ".join(x for x in (coupling_term, mass_term) if x)
 
         # Propagator term (goes in denominator as M_prop^4 from |P(E)|²)
         # Combine like factors: e.g., two W propagators -> M_W^8 instead of M_W^4 M_W^4
@@ -1281,9 +1255,9 @@ class EstimateDecayWidthNDATool(BaseTool):
 
         # Construct unified formula
         if prop_term:
-            formula = rf"\Gamma \sim \frac{{{coupling_term} {mass_term}}}{{{pi_factor} {prop_term}}}"
+            formula = rf"\Gamma \sim \frac{{{numerator}}}{{{pi_factor} {prop_term}}}"
         else:
-            formula = rf"\Gamma \sim \frac{{{coupling_term} {mass_term}}}{{{pi_factor}}}"
+            formula = rf"\Gamma \sim \frac{{{numerator}}}{{{pi_factor}}}"
 
         # ====================================================================
         # Build Breakdown (symbolic formulas + numerical values)
@@ -1400,6 +1374,8 @@ class EstimateDecayWidthNDATool(BaseTool):
                 result.pop(key, None)
         if warnings:
             result["warnings"] = warnings
+        if parsed_diagram.notes:
+            result["notes"] = list(parsed_diagram.notes)
 
         # Generate and save summary; append to findings ledger
         if self.include_summary:

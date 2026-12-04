@@ -374,3 +374,113 @@ def test_a_model_particle_number_is_a_subscript():
     from tools.nda.evaluated import tex_name, bare_name
     assert tex_name("N1") == "N_{1}" and tex_name("N1~") == "\\bar{N_{1}}" and bare_name("N1") == "N_{1}"
     assert tex_name("mu-") == "\\mu^-" and bare_name("W+") == "W"
+
+
+def _haa(derivatives, dimension=-1):
+    """h -> a a through (d a)^2 H^dag H, as the census translates it (UFO vertex P(-1,2)*P(-1,3))."""
+    vertex = {"legs": ["in:0", "out:0", "out:1"], "type": "gauge-vector-3pt", "coupling": 2e-05,
+              "coupling_dimension": dimension}
+    if derivatives:
+        vertex["derivatives"] = derivatives
+    return {"initial": [{"label": "H", "spin": 0.0, "mass": 125.0, "charge": 0.0}],
+            "final": [{"label": "a", "spin": 0.0, "mass": 30.0, "charge": 0.0}] * 2,
+            "vertices": [vertex], "propagators": [], "color_factor": 1.0, "check_quantum_numbers": False}
+
+
+def test_a_derivative_coupling_carries_its_momenta(tmp_path):
+    def width(d, dimension=-1):
+        return json.loads(EstimateDecayWidthNDATool(diagram=_haa(d, dimension), include_summary=False,
+                                                    record_finding=False,
+                                                    base_directory=str(tmp_path))._run())["width_gev"]
+    # One E_v = m_h per momentum in the amplitude: E_v^4 in |M|^2, against
+    # the same number as a trilinear in GeV (no momenta).
+    assert width(2) / width(0, dimension=1) == pytest.approx(125.0 ** 4, rel=1e-9)
+    # Without explicit derivatives the momenta follow from the coupling's
+    # dimension: 4 - (-1) - 3 scalar fields = 2.
+    assert width(0) == pytest.approx(width(2), rel=1e-12)
+    # Within NDA's factor of a few of the exact width g^2 (p2.p3)^2 sqrt(1 - 4x) / (32 pi m_h).
+    p23 = (125.0 ** 2 - 2 * 30.0 ** 2) / 2
+    exact = 2e-05 ** 2 * p23 ** 2 * math.sqrt(1 - 4 * 30.0 ** 2 / 125.0 ** 2) / (32 * math.pi * 125.0)
+    assert 0.1 < width(2) / exact < 10
+
+
+def test_a_two_body_decay_to_photons_is_not_infrared_divergent():
+    from tools.nda.census import infrared_sensitive
+
+    class _Model:
+        by_pdg = {22: {"spin": 3, "mass": 0.0}, 11: {"spin": 2, "mass": 0.000511},
+                  -11: {"spin": 2, "mass": 0.000511}}
+
+    assert not infrared_sensitive(_Model, [22, 22])
+    assert infrared_sensitive(_Model, [11, -11, 22])
+
+
+def test_a_chiral_projector_is_not_a_momentum():
+    from tools.nda.census import derivatives
+    # ProjP(2,1) ends in "P(" but carries no momentum; P(-1,2) does.
+    assert derivatives("ProjP(2,1)") == derivatives("ProjM(2,1)") == 0
+    assert derivatives("ProjM(2,1) + ProjP(2,1)") == 0
+    assert derivatives("P(-1,2)*P(-1,3)") == 2
+    assert derivatives("P(3,1)*ProjP(2,1)") == 1
+
+
+def heavy_neutral_lepton(path):
+    """A Majorana N mixing with nu through the Higgs, Yukawa m_N V / v, with the
+    two orientations of the vertex that FeynRules writes for a Majorana
+    fermion: (nu~, N, H) with ProjM and (N, nu, H) with ProjP."""
+    from tests.process_catalogue.test_catalogue import toy_model
+    model = toy_model(path)
+    (model / "particles.py").write_text("""
+from object_library import Particle
+import parameters as Param
+N = Particle(name='N',antiname='N',pdg_code=9900012,spin=2,color=1,mass=Param.MN,width=Param.ZERO,texname='N',antitexname='N',charge=0)
+vm = Particle(name='vm',antiname='vm~',pdg_code=14,spin=2,color=1,mass=Param.ZERO,width=Param.ZERO,texname='vm',antitexname='vm~',charge=0)
+vm__tilde__ = vm.anti()
+H = Particle(name='H',antiname='H',pdg_code=25,spin=1,color=1,mass=Param.MH,width=Param.ZERO,texname='H',antitexname='H',charge=0)
+""")
+    (model / "parameters.py").write_text("""
+from object_library import Parameter
+ZERO=Parameter(name='ZERO',nature='internal',type='real',value='0.0',texname='0')
+MN=Parameter(name='MN',nature='internal',type='real',value='500.0',texname='MN')
+MH=Parameter(name='MH',nature='internal',type='real',value='125.0',texname='MH')
+VMN=Parameter(name='VMN',nature='internal',type='real',value='0.01',texname='V')
+vev=Parameter(name='vev',nature='internal',type='real',value='246.22',texname='v')
+""")
+    (model / "couplings.py").write_text(
+        "from object_library import Coupling\n"
+        "GC_36=Coupling(name='GC_36',value='-((complex(0,1)*MN*VMN)/vev)',order={'NP':1})\n")
+    (model / "lorentz.py").write_text(
+        "from object_library import Lorentz\n"
+        "FFS1=Lorentz(name='FFS1',spins=[2,2,1],structure='ProjM(2,1)')\n"
+        "FFS2=Lorentz(name='FFS2',spins=[2,2,1],structure='ProjP(2,1)')\n")
+    (model / "vertices.py").write_text(
+        "from object_library import Vertex\nimport particles as P\nimport couplings as C\nimport lorentz as L\n"
+        "V_6=Vertex(name='V_6',particles=[P.vm__tilde__,P.N,P.H],color=['1'],lorentz=[L.FFS1],couplings={(0,0):C.GC_36})\n"
+        "V_16=Vertex(name='V_16',particles=[P.N,P.vm,P.H],color=['1'],lorentz=[L.FFS2],couplings={(0,0):C.GC_36})\n")
+    return model
+
+
+def test_conjugate_heavy_lepton_channels_agree(tmp_path):
+    # The ProjP orientation is a chirality projector, not a momentum: read as
+    # one it would give N -> nu H an extra E^2 = m_N^2 (721 GeV against
+    # 0.0029 GeV for N -> nu~ H at m_N = 500 GeV).
+    from tools.feyngraph.catalogue import ProcessModel, enumerate_processes
+    pytest.importorskip("feyngraph")
+    model_dir = heavy_neutral_lepton(tmp_path / "hnl")
+    census = tmp_path / "census"
+    census.mkdir()
+    enumerate_processes(ProcessModel(str(model_dir)), census, parents=["N"], final_multiplicity=2, render=False)
+    estimate_catalogue(census, model_dir, None, tmp_path / "nda", tmp_path)
+    rows = json.loads((tmp_path / "nda" / "nda.json").read_text())["processes"]
+    widths = {tuple(sorted(r["final"])): r["width_gev"] for r in rows}
+    assert set(widths) == {("H", "vm"), ("H", "vm~")}
+    assert widths[("H", "vm")] == pytest.approx(widths[("H", "vm~")], rel=1e-9)
+    # Exact: Gamma(N -> nu H) = |y|^2 m_N (1 - x)^2 / (32 pi), y = m_N V / v, x = m_H^2 / m_N^2;
+    # G_F m_N^3 |V|^2 scaling, within NDA's factor of a few.
+    mN, mH, V, v = 500.0, 125.0, 0.01, 246.22
+    exact = (mN * V / v) ** 2 * mN * (1 - mH**2 / mN**2) ** 2 / (32 * math.pi)
+    assert 0.3 < widths[("H", "vm")] / exact < 3
+    for r in rows:
+        estimate = json.loads((tmp_path / "nda" / r["estimate"]).read_text())
+        vertex = estimate["diagrams"][0]["request"]["vertices"][0]
+        assert "coupling_dimension" not in vertex and "derivatives" not in vertex

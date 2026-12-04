@@ -9,21 +9,20 @@ coupling constants evaluated against them.
 
 WHY THIS EXISTS. A compiled UFO answers "which fields interact" by inspection
 -- parse_vertices does that -- but "with what strength" only by evaluating
-parameters.py and couplings.py. Three independent agents building the same
-model each wrote their own evaluator for exactly this, and each one hit a
-failure that looked like physics:
+parameters.py and couplings.py. A hand-written evaluator for this easily
+hits a failure that looks like physics:
 
   * a regex assuming ``Parameter(`` blocks close with ``)`` on its own line
-    returned None for every parameter, silently, because the generated file
+    returns None for every parameter, silently, because the generated file
     closes on its last argument;
-  * a walker that guessed the coupling dict was keyed ``(lorentz, colour)``
-    made every right-handed coupling evaluate to exactly zero, which reads as
+  * a walker that guesses the coupling dict is keyed ``(lorentz, colour)``
+    makes every right-handed coupling evaluate to exactly zero, which reads as
     a broken chirality structure rather than a transposed index;
-  * a third rebuilt the whole namespace to re-evaluate a model at parameter
-    points other than the card defaults.
+  * re-evaluating a model at parameter points other than the card defaults
+    means rebuilding the whole namespace.
 
 The UFO is Python 2 and executes arbitrary code on import, so "just import it"
-is not available and everyone reimplements the same ast walk. That is what
+is not available and the same ast walk is needed every time. That is what
 this module is for.
 
 Nothing here imports the UFO. Expressions are whitelist-verified and evaluated
@@ -307,6 +306,59 @@ def parse_coupling_orders(ufo_dir: str) -> Dict[str, Dict[str, int]]:
     return out
 
 
+def declared_order_names(ufo_dir: str) -> Optional[set]:
+    """The ``name`` of every ``CouplingOrder`` in ``coupling_orders.py``, or
+    None when the file is missing or unreadable."""
+    path = os.path.join(ufo_dir, "coupling_orders.py")
+    try:
+        with open(path, "r", encoding="utf-8", errors="replace") as fh:
+            tree = ast.parse(fh.read())
+    except (OSError, SyntaxError):
+        return None
+    names = set()
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Call) and (
+                getattr(node.func, "id", None) or getattr(node.func, "attr", None)) == "CouplingOrder":
+            for k in node.keywords:
+                if k.arg == "name" and isinstance(k.value, ast.Constant):
+                    names.add(str(k.value.value))
+    return names
+
+
+def order_name_warnings(ufo_dir: str) -> List[str]:
+    """Couplings whose order dict uses a name ``coupling_orders.py`` does not
+    declare, one message per such name.
+
+    FeynRules writes an order named ``'1'`` for a coupling built only from
+    parameters declared ``InteractionOrder -> {X, 0}``: X^0 evaluates to 1 and
+    the 1 is written as the order's name. MG5 and FeynGraph accept the name as
+    an extra order of their own, so the model loads, but the coupling carries a
+    meaningless order and is not counted by a constraint such as ``X=2``.
+    """
+    declared = declared_order_names(ufo_dir)
+    if declared is None:
+        return []
+    stray: Dict[str, List[str]] = {}
+    for coupling, orders in sorted(parse_coupling_orders(ufo_dir).items()):
+        for name in orders:
+            if name not in declared:
+                stray.setdefault(name, []).append(coupling)
+    out = []
+    for name, couplings in sorted(stray.items()):
+        msg = (f"couplings {couplings} carry coupling order '{name}', which coupling_orders.py "
+               f"does not declare (declared: {sorted(declared)}). MG5 and FeynGraph treat it as an "
+               "extra order, so these couplings escape any constraint on the declared orders.")
+        if name.lstrip("-").isdigit():
+            msg += (" FeynRules writes a numeric order name when every parameter in the coupling "
+                    "has InteractionOrder -> {X, 0}; drop InteractionOrder from those parameters "
+                    "(a parameter that carries no order needs none) and regenerate the UFO.")
+        else:
+            msg += (f" Declare '{name}' in M$InteractionOrderHierarchy or correct the "
+                    "InteractionOrder that names it.")
+        out.append(msg)
+    return out
+
+
 def evaluate_couplings(
     ufo_dir: str,
     overrides: Optional[Dict[str, float]] = None,
@@ -340,7 +392,7 @@ def vertex_couplings(ufo_dir: str) -> List[Dict[str, Any]]:
     with one colour structure and two Lorentz structures -- a fermion current
     with left- and right-handed pieces -- a transposed lookup silently returns
     the wrong chiral coupling, or nothing at all, and the model reads as though
-    its chirality structure were broken. Reported here so nobody has to guess.
+    its chirality structure were broken. Stated here so nobody has to guess.
 
     Args:
         ufo_dir: The UFO directory.
@@ -406,17 +458,16 @@ def ufo_gauge(ufo_dir: str) -> Dict[str, Any]:
     """Which gauge the UFO was written in, from its VERTICES.
 
     FeynmanGauge is a global set inside SM.fr. An add-on inherits it silently,
-    it changes the vertex count by tens of entries, and no tool input or output
-    used to mention it -- so a model can acquire a Goldstone and ghost sector
-    its author never decided on.
+    it changes the vertex count by tens of entries, and nothing else in a
+    tool's input or output mentions it -- so a model can acquire a Goldstone
+    and ghost sector its author never decided on.
 
-    READ FROM VERTICES, NOT DECLARATIONS. An earlier version of this decided
-    from particles.py, which is wrong and said so confidently: SM.fr declares
-    G0, G+, G- and the ghosts unconditionally, in every gauge. Unitary gauge
-    removes them from the INTERACTIONS, not from the particle list. That
-    version reported "feynman" for a model built with feynman_gauge=false while
-    FeynRulesToUFO reported the caller's `false` for the same directory -- two
-    tools contradicting each other about one UFO, with the inferring one wrong.
+    READ FROM VERTICES, NOT DECLARATIONS. Deciding from particles.py is wrong,
+    and confidently so: SM.fr declares G0, G+, G- and the ghosts
+    unconditionally, in every gauge. Unitary gauge removes them from the
+    INTERACTIONS, not from the particle list. Reading the declarations reports
+    "feynman" for a model built with feynman_gauge=false, contradicting the
+    `false` FeynRulesToUFO reports for the same directory.
 
     Goldstone participation is the discriminator, and ghosts are not. QCD
     ghosts survive unitary gauge (SM.fr's LGhost keeps its LGhs term either
@@ -470,8 +521,10 @@ def ufo_gauge(ufo_dir: str) -> Dict[str, Any]:
 def is_goldstone(particle: Dict[str, Any]) -> bool:
     """Whether a parsed particle record is a Goldstone boson.
 
-    Reads the UFO's own flag first. The name test is only a fallback, and on
-    its own it is wrong: a hidden-sector Goldstone is not called G0 or G+. One
+    Reads the UFO's own flag first, in each spelling MadGraph reads: FeynRules
+    writes ``goldstone``, MadGraph's own models ``goldstoneboson``. The name
+    test is only a fallback, and on its own it is wrong: a hidden-sector
+    Goldstone is not called G0 or G+. One
     model declared ``Gd = Particle(..., mass = Param.MZp, goldstone = True)``
     for the state eaten by its Z', which a name test classifies as a physical
     new scalar -- and every V-Hd-Gd vertex then reads as new physics.
@@ -482,7 +535,7 @@ def is_goldstone(particle: Dict[str, Any]) -> bool:
     Returns:
         True for a Goldstone.
     """
-    if particle.get("goldstone") is True or particle.get("GoldstoneBoson") is True:
+    if any(particle.get(k) is True for k in ("goldstone", "goldstoneboson", "GoldstoneBoson")):
         return True
     name = str(particle.get("var") or particle.get("name") or "")
     return name.startswith(("G0", "G__plus__", "G__minus__", "G+", "G-"))

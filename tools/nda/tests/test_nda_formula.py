@@ -325,6 +325,76 @@ def test_explicit_regime_light():
         shutil.rmtree(base_dir)
 
 
+def _formula(diagram):
+    base_dir = tempfile.mkdtemp()
+    try:
+        return json.loads(EstimateDecayWidthFormulaNDATool(diagram=diagram, base_directory=base_dir)._run())
+    finally:
+        shutil.rmtree(base_dir)
+
+
+def test_scalar_to_massive_vectors_grows_longitudinally():
+    """h' -> A' A' through 2 g_D m_A h' A'A'. The exact width g_D^2 m_h^3 / (32 pi m_A^2) grows as
+    (m_h/m_A)^4 over (2 g_D m_A)^2 m_h; the polarisation sum -g + k k/m^2
+    gives each longitudinal vector M^2/m_V^2. The coupling keeps its
+    parentheses when squared."""
+    result = _formula({"topology": "decay_1to2",
+                       "initial": [{"label": "hd", "spin": 0, "mass": "Mhd"}],
+                       "final": [{"label": "vd", "spin": 1, "mass": "Mvd"}, {"label": "vd", "spin": 1, "mass": "Mvd"}],
+                       "vertices": [{"type": "svv", "coupling": "2*gD*Mvd"}]})
+    assert result["status"] == "ok"
+    assert result["formula"] == r"\Gamma \sim \frac{(2*gD*Mvd)^2 M^{3}}{16\pi Mvd^4}"
+    assert result["scaling"]["coupling_dimensions"] == [1]
+    assert result["scaling"]["longitudinal_vectors"] == 2
+    assert result["scaling"]["total_mass_power"] == 3
+
+
+def test_sm_higgs_and_top_to_massive_vectors():
+    """The same growth for h -> WW, ZZ (any vertex type name: the coupling's
+    dimension follows from the fields S V V) and t -> b W (Gamma ~ g^2 m_t^3 / m_W^2);
+    none for a gauge self-coupling, where it cancels between diagrams."""
+    for vtype in ("scalar-3pt", "gauge-vector", "custom"):
+        for v in ("W", "Z"):
+            final = [{"label": "W+"}, {"label": "W-"}] if v == "W" else [{"label": "Z"}, {"label": "Z"}]
+            r = _formula({"initial": [{"label": "H"}], "final": final,
+                          "vertices": [{"type": vtype, "coupling": "g_{hVV}"}]})
+            assert r["scaling"]["longitudinal_vectors"] == 2 and r["scaling"]["total_mass_power"] == 3
+            assert r["scaling"]["coupling_dimensions"] == [1]
+    r = _formula({"initial": [{"label": "t"}], "final": [{"label": "b"}, {"label": "W+"}],
+                  "vertices": [{"type": "left-handed", "coupling": "g"}]})
+    assert r["formula"] == r"\Gamma \sim \frac{g^2 M^{3}}{16\pi M_{W+}^2}"
+    r = _formula({"initial": [{"label": "Zp", "spin": 1, "mass": "MZp"}], "final": [{"label": "W+"}, {"label": "W-"}],
+                  "vertices": [{"type": "gauge-vector", "coupling": "g"}]})
+    assert r["scaling"]["longitudinal_vectors"] == 0 and r["formula"] == r"\Gamma \sim \frac{g^2 M}{16\pi}"
+    # A photon pair is massless: no growth.
+    r = _formula({"initial": [{"label": "H"}], "final": [{"label": "gamma"}, {"label": "gamma"}],
+                  "vertices": [{"type": "field-strength", "coupling": "g_{h\\gamma\\gamma}"}]})
+    assert r["scaling"]["longitudinal_vectors"] == 0 and r["scaling"]["total_mass_power"] == 3
+
+
+def test_formula_is_dimensionally_consistent():
+    """Couplings' mass dimensions plus the powers of M, propagator and vector
+    masses make Gamma a mass, whatever the coupling's dimension."""
+    cases = [
+        ({"initial": [{"label": "H"}], "final": [{"label": "b"}, {"label": "bbar"}],
+          "vertices": [{"type": "yukawa", "coupling": "y_b"}]}, 0),
+        ({"initial": [{"label": "mu-"}], "final": [{"label": "e-"}, {"label": "nu_ebar"}, {"label": "nu_mu"}],
+          "vertices": [{"type": "dim6-4fermion", "coupling": "G_F"}]}, 0),
+        ({"initial": [{"label": "S", "spin": 0}], "final": [{"label": "x", "spin": 0}] * 3,
+          "vertices": [{"type": "scalar-4pt", "coupling": "lambda"}]}, 0),
+        ({"topology": "tree_3body", "initial": [{"label": "mu-"}],
+          "final": [{"label": "e-"}, {"label": "nu_ebar"}, {"label": "nu_mu"}],
+          "vertices": [{"type": "gauge-vector", "coupling": "g_W"}, {"type": "gauge-vector", "coupling": "g_W"}],
+          "propagators": [{"label": "W-"}]}, 1),
+    ]
+    for diagram, heavy_props in cases:
+        r = _formula(diagram)
+        s = r["scaling"]
+        dimension = sum(2 * d for d in s["coupling_dimensions"]) + s["total_mass_power"] \
+            - 4 * heavy_props - 2 * s["longitudinal_vectors"]
+        assert dimension == 1, (diagram, s)
+
+
 def run_all_tests():
     """Run all tests."""
     print("\n" + "=" * 60)

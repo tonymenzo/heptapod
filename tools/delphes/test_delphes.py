@@ -63,7 +63,8 @@ def _fake_delphes_install(root: Path) -> Path:
     stub = root / "DelphesHepMC3"
     stub.write_text(
         "#!/bin/sh\n"
-        '[ -f "$3" ] || { echo "no input" >&2; exit 1; }\n'
+        'if [ "$3" = "-" ]; then grep -q "^HepMC::Version" || { echo "no events" >&2; exit 1; }\n'
+        'else [ -f "$3" ] || { echo "no input" >&2; exit 1; }; fi\n'
         'echo "** 50 events processed"\n'
         'echo "** 123 events processed"\n'
         'touch "$2"\n'
@@ -144,6 +145,15 @@ class TestRunContract(_Tmp):
         self.assertIn("Output Exists", out)
         ok = json.loads(self._tool(self.install, overwrite=True)._run())
         self.assertEqual(ok["status"], "ok")
+
+    def test_gzipped_input_is_streamed(self):
+        import gzip
+        with gzip.open(self.base / "in.hepmc.gz", "wt") as f:
+            f.write("HepMC::Version 3.02.00\nE 0 1 1\n")
+        out = json.loads(self._tool(self.install, hepmc_path="in.hepmc.gz")._run())
+        self.assertEqual(out["status"], "ok")
+        self.assertEqual(out["n_events"], 123)
+        self.assertFalse((self.base / "in.hepmc").stat().st_size > 30)   # nothing unzipped beside it
 
     def test_missing_input(self):
         out = self._tool(self.install, hepmc_path="nope.hepmc")._run()

@@ -1,0 +1,746 @@
+{
+  "status_code": 200,
+  "status_message": "OK",
+  "request_timestamp": "2026-11-11 11:34:55 PST",
+  "request_url": "https://pdgapi.lbl.gov/summaries/M002",
+  "edition": "2026",
+  "about": "For further information see https://pdg.lbl.gov/api",
+  "pdgid": "M002",
+  "description": "eta^'(958)",
+  "summaries": {
+    "properties": [
+      {
+        "pdgid": "M002M",
+        "description": "eta'(958) MASS",
+        "pdg_values": [
+          {
+            "value": 957.7837638923,
+            "error_positive": 0.06263150681310402,
+            "error_negative": 0.06263150681310402,
+            "value_text": "957.78+-0.06",
+            "unit": "MeV",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M002W",
+        "description": "eta'(958) WIDTH",
+        "pdg_values": [
+          {
+            "value": 0.1880871745486892,
+            "error_positive": 0.006444221226534003,
+            "error_negative": 0.006444221226534003,
+            "value_text": "0.188+-0.006",
+            "unit": "MeV",
+            "scale_factor": 1.033559,
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "M002A0",
+        "description": "Re(alpha) decay parameter"
+      },
+      {
+        "pdgid": "M002IA0",
+        "description": "Im(alpha) decay parameter"
+      },
+      {
+        "pdgid": "M002C0",
+        "description": "C decay parameter"
+      },
+      {
+        "pdgid": "M002D0",
+        "description": "D decay parameter"
+      },
+      {
+        "pdgid": "M002DPA",
+        "description": "a decay parameter"
+      },
+      {
+        "pdgid": "M002DPB",
+        "description": "b decay parameter"
+      },
+      {
+        "pdgid": "M002DPC",
+        "description": "c decay parameter"
+      },
+      {
+        "pdgid": "M002DPD",
+        "description": "d decay parameter"
+      },
+      {
+        "pdgid": "M002B0",
+        "description": "beta decay parameter",
+        "pdg_values": [
+          {
+            "value": -0.6123883287184577,
+            "error_positive": 0.075431931186221,
+            "error_negative": 0.075431931186221,
+            "value_text": "-0.61+-0.08",
+            "scale_factor": 1.246772,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M002A",
+        "description": "DECAY ASYMMETRY PARAMETER FOR pi+ pi- gamma",
+        "pdg_values": [
+          {
+            "value": -0.0298330084814242,
+            "error_positive": 0.04140713623057242,
+            "error_negative": 0.04140713623057242,
+            "value_text": "-0.03+-0.04",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M002FFL",
+        "description": "eta'(958) --> gamma lepton+ lepton- TRANSITION FORM FACTOR SLOPE",
+        "pdg_values": [
+          {
+            "value": 1.525829874877073,
+            "error_positive": 0.04078630426406254,
+            "error_negative": 0.04078630426406254,
+            "value_text": "1.53+-0.04",
+            "unit": "GeV**-2",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      }
+    ],
+    "branching_fractions": [
+      {
+        "pdgid": "M002.1",
+        "description": "eta^'(958) --> pi+ pi- eta",
+        "mode_number": 1,
+        "pdg_values": [
+          {
+            "value": 0.4246857970504709,
+            "error_positive": 0.004960013587911372,
+            "error_negative": 0.004960013587911372,
+            "value_text": "(42.5+-0.5)E-2",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "M002.9",
+        "description": "eta^'(958) --> rho0 gamma (including non-resonant pi+ pi- gamma)",
+        "mode_number": 2,
+        "pdg_values": [
+          {
+            "value": 0.294809833490138,
+            "error_positive": 0.003473021125075066,
+            "error_negative": 0.003473021125075066,
+            "value_text": "(29.48+-0.35)E-2",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "M002.213",
+        "description": "eta^'(958) --> rho0 gamma",
+        "mode_number": 3,
+        "pdg_values": "no summary value"
+      },
+      {
+        "pdgid": "M002.2",
+        "description": "eta^'(958) --> pi0 pi0 eta",
+        "mode_number": 4,
+        "pdg_values": [
+          {
+            "value": 0.223713068935356,
+            "error_positive": 0.00522443590181289,
+            "error_negative": 0.00522443590181289,
+            "value_text": "(22.4+-0.5)E-2",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "M002.7",
+        "description": "eta^'(958) --> omega gamma",
+        "mode_number": 5,
+        "pdg_values": [
+          {
+            "value": 0.02518995840772384,
+            "error_positive": 6.583970726502516E-4,
+            "error_negative": 6.583970726502516E-4,
+            "value_text": "(2.52+-0.07)E-2",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "M002.205",
+        "description": "eta^'(958) --> omega e+ e-",
+        "mode_number": 6,
+        "pdg_values": [
+          {
+            "value": 1.97E-4,
+            "error_positive": 3.801315561749643E-5,
+            "error_negative": 3.801315561749643E-5,
+            "value_text": "(2.0+-0.4)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M002.6",
+        "description": "eta^'(958) --> gamma gamma",
+        "mode_number": 7,
+        "pdg_values": [
+          {
+            "value": 0.0230679961820357,
+            "error_positive": 3.321191558143324E-4,
+            "error_negative": 3.321191558143324E-4,
+            "value_text": "(2.307+-0.033)E-2",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "M002.8",
+        "description": "eta^'(958) --> 3pi0",
+        "mode_number": 8,
+        "pdg_values": [
+          {
+            "value": 0.002499431000027051,
+            "error_positive": 1.716040844369567E-4,
+            "error_negative": 1.716040844369567E-4,
+            "value_text": "(2.50+-0.17)E-3",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "M002.20",
+        "description": "eta^'(958) --> mu+ mu- gamma",
+        "mode_number": 9,
+        "pdg_values": [
+          {
+            "value": 1.130331812919749E-4,
+            "error_positive": 2.772939060184165E-5,
+            "error_negative": 2.772939060184165E-5,
+            "value_text": "(1.13+-0.28)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M002.201",
+        "description": "eta^'(958) --> pi+ pi- mu+ mu-",
+        "mode_number": 10,
+        "pdg_values": [
+          {
+            "value": 2.125757820975643E-5,
+            "error_positive": 1.252834495356803E-6,
+            "error_negative": 1.252834495356803E-6,
+            "value_text": "(2.13+-0.13)E-5",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M002.121",
+        "description": "eta^'(958) --> pi+ pi- pi0",
+        "mode_number": 11,
+        "pdg_values": [
+          {
+            "value": 0.003605768978744075,
+            "error_positive": 1.747457341600071E-4,
+            "error_negative": 1.747457341600071E-4,
+            "value_text": "(3.61+-0.17)E-3",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "M002.211",
+        "description": "eta^'(958) --> (pi+ pi- pi0 ) S-wave",
+        "mode_number": 12,
+        "pdg_values": [
+          {
+            "value": 0.003763,
+            "error_positive": 5.058942577258612E-4,
+            "error_negative": 5.058942577258612E-4,
+            "value_text": "(3.8+-0.5)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M002.210",
+        "description": "eta^'(958) --> pi-+ rho+-",
+        "mode_number": 13,
+        "pdg_values": [
+          {
+            "value": 7.440000000000001E-4,
+            "error_positive": 2.309307255433975E-4,
+            "error_negative": 2.309307255433975E-4,
+            "value_text": "(7.4+-2.3)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M002.131",
+        "description": "eta^'(958) --> 2(pi+ pi-)",
+        "mode_number": 14,
+        "pdg_values": [
+          {
+            "value": 8.51329245099308E-5,
+            "error_positive": 3.325760565382466E-6,
+            "error_negative": 3.325760565382466E-6,
+            "value_text": "(8.51+-0.33)E-5",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M002.202",
+        "description": "eta^'(958) --> pi+ pi- 2pi0",
+        "mode_number": 15,
+        "pdg_values": [
+          {
+            "value": 2.108432242535669E-4,
+            "error_positive": 1.546527884583032E-5,
+            "error_negative": 1.546527884583032E-5,
+            "value_text": "(2.11+-0.15)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M002.132",
+        "description": "eta^'(958) --> 2(pi+ pi-) neutrals",
+        "mode_number": 16,
+        "pdg_values": [
+          {
+            "value": 0.01,
+            "value_text": "<1 E-2",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 95.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M002.141",
+        "description": "eta^'(958) --> 2(pi+ pi-) pi0",
+        "mode_number": 17,
+        "pdg_values": [
+          {
+            "value": 0.0018,
+            "value_text": "<1.8 E-3",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M002.15",
+        "description": "eta^'(958) --> 2(pi+ pi-) 2pi0",
+        "mode_number": 18,
+        "pdg_values": [
+          {
+            "value": 0.01,
+            "value_text": "<1 E-2",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 95.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M002.203",
+        "description": "eta^'(958) --> 3(pi+ pi-)",
+        "mode_number": 19,
+        "pdg_values": [
+          {
+            "value": 3.1E-5,
+            "value_text": "<3.1 E-5",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M002.207",
+        "description": "eta^'(958) --> K+- pi-+",
+        "mode_number": 20,
+        "pdg_values": [
+          {
+            "value": 4.0E-5,
+            "value_text": "<4 E-5",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M002.10",
+        "description": "eta^'(958) --> pi+ pi- e+ e-",
+        "mode_number": 21,
+        "pdg_values": [
+          {
+            "value": 0.002428145955504282,
+            "error_positive": 6.170111041875137E-5,
+            "error_negative": 6.170111041875137E-5,
+            "value_text": "(2.43+-0.06)E-3",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "M002.204",
+        "description": "eta^'(958) --> pi+ e- nu_e + c.c.",
+        "mode_number": 22,
+        "pdg_values": [
+          {
+            "value": 2.1E-4,
+            "value_text": "<2.1 E-4",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M002.28",
+        "description": "eta^'(958) --> gamma e+ e-",
+        "mode_number": 23,
+        "pdg_values": [
+          {
+            "value": 4.803645156343058E-4,
+            "error_positive": 1.520104306392819E-5,
+            "error_negative": 1.520104306392819E-5,
+            "value_text": "(4.80+-0.15)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M002.24",
+        "description": "eta^'(958) --> pi0 gamma gamma",
+        "mode_number": 24,
+        "pdg_values": [
+          {
+            "value": 0.0032,
+            "error_positive": 2.404163056034262E-4,
+            "error_negative": 2.404163056034262E-4,
+            "value_text": "(3.20+-0.24)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M002.212",
+        "description": "eta^'(958) --> pi0 gamma gamma (non resonant)",
+        "mode_number": 25,
+        "pdg_values": [
+          {
+            "value": 6.16E-4,
+            "error_positive": 9.265527507918802E-5,
+            "error_negative": 9.265527507918802E-5,
+            "value_text": "(6.2+-0.9)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M002.214",
+        "description": "eta^'(958) --> eta gamma gamma",
+        "mode_number": 26,
+        "pdg_values": [
+          {
+            "value": 1.33E-4,
+            "value_text": "<1.33 E-4",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M002.26",
+        "description": "eta^'(958) --> 4pi0",
+        "mode_number": 27,
+        "pdg_values": [
+          {
+            "value": 1.2E-5,
+            "value_text": "<1.2 E-5",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M002.150",
+        "description": "eta^'(958) --> e+ e-",
+        "mode_number": 28,
+        "pdg_values": [
+          {
+            "value": 5.6E-9,
+            "value_text": "<5.6 E-9",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M002.215",
+        "description": "eta^'(958) --> e+ e- e+ e-",
+        "mode_number": 29,
+        "pdg_values": [
+          {
+            "value": 4.475445797835147E-6,
+            "error_positive": 1.111493785414099E-6,
+            "error_negative": 1.111493785414099E-6,
+            "value_text": "(4.5+-1.1)E-6",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M002.219",
+        "description": "eta^'(958) --> e+ e- mu+ mu-",
+        "mode_number": 30,
+        "pdg_values": [
+          {
+            "value": 1.8E-6,
+            "value_text": "<1.8 E-6",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M002.220",
+        "description": "eta^'(958) --> mu+ mu- mu+ mu-",
+        "mode_number": 31,
+        "pdg_values": [
+          {
+            "value": 5.0E-7,
+            "value_text": "<5 E-7",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M002.200",
+        "description": "eta^'(958) --> invisible",
+        "mode_number": 32,
+        "pdg_values": [
+          {
+            "value": 2.1E-4,
+            "value_text": "<2.1 E-4",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M002.217",
+        "description": "eta^'(958) --> gamma Dark Photon",
+        "mode_number": 33,
+        "pdg_values": [
+          {
+            "value": 2.0E-6,
+            "error_positive": 1.5E-6,
+            "error_negative": 1.5E-6,
+            "value_text": "5E-7 to 3.5E-6",
+            "is_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M002.111",
+        "description": "eta^'(958) --> pi+ pi-",
+        "mode_number": 34,
+        "section": "Charge conjugation (C), Parity (P), Lepton family number (LF)  violating modes",
+        "pdg_values": [
+          {
+            "value": 1.8E-5,
+            "value_text": "<1.8 E-5",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M002.25",
+        "description": "eta^'(958) --> pi0 pi0",
+        "mode_number": 35,
+        "section": "Charge conjugation (C), Parity (P), Lepton family number (LF)  violating modes",
+        "pdg_values": [
+          {
+            "value": 4.0E-4,
+            "value_text": "<4 E-4",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M002.16",
+        "description": "eta^'(958) --> pi0 e+ e-",
+        "mode_number": 36,
+        "section": "Charge conjugation (C), Parity (P), Lepton family number (LF)  violating modes",
+        "pdg_values": [
+          {
+            "value": 0.0014,
+            "value_text": "<1.4 E-3",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M002.18",
+        "description": "eta^'(958) --> pi0 rho0",
+        "mode_number": 37,
+        "section": "Charge conjugation (C), Parity (P), Lepton family number (LF)  violating modes",
+        "pdg_values": [
+          {
+            "value": 0.04,
+            "value_text": "<4 E-2",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M002.17",
+        "description": "eta^'(958) --> eta e+ e-",
+        "mode_number": 38,
+        "section": "Charge conjugation (C), Parity (P), Lepton family number (LF)  violating modes",
+        "pdg_values": [
+          {
+            "value": 0.0024,
+            "value_text": "<2.4 E-3",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M002.23",
+        "description": "eta^'(958) --> 3gamma",
+        "mode_number": 39,
+        "section": "Charge conjugation (C), Parity (P), Lepton family number (LF)  violating modes",
+        "pdg_values": [
+          {
+            "value": 1.0E-4,
+            "value_text": "<1.0 E-4",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M002.22",
+        "description": "eta^'(958) --> mu+ mu- pi0",
+        "mode_number": 40,
+        "section": "Charge conjugation (C), Parity (P), Lepton family number (LF)  violating modes",
+        "pdg_values": [
+          {
+            "value": 6.000000000000001E-5,
+            "value_text": "<6.0 E-5",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M002.21",
+        "description": "eta^'(958) --> mu+ mu- eta",
+        "mode_number": 41,
+        "section": "Charge conjugation (C), Parity (P), Lepton family number (LF)  violating modes",
+        "pdg_values": [
+          {
+            "value": 1.5E-5,
+            "value_text": "<1.5 E-5",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M002.27",
+        "description": "eta^'(958) --> e mu",
+        "mode_number": 42,
+        "section": "Charge conjugation (C), Parity (P), Lepton family number (LF)  violating modes",
+        "pdg_values": [
+          {
+            "value": 4.7E-4,
+            "value_text": "<4.7 E-4",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M002.218",
+        "description": "eta^'(958) --> pi+ pi- ALP --> pi+ pi- e+ e-",
+        "mode_number": 43,
+        "section": "Charge conjugation (C), Parity (P), Lepton family number (LF)  violating modes",
+        "pdg_values": [
+          {
+            "value": 1.9E-5,
+            "value_text": "<1.9 E-5",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      }
+    ]
+  }
+}

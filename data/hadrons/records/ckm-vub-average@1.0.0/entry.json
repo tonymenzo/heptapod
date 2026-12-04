@@ -1,0 +1,36 @@
+{
+ "format": "heptapod-hadronic/2",
+ "id": "ckm-vub-average",
+ "version": "1.0.0",
+ "kind": "sm_input",
+ "process": "|V_ub|",
+ "unit": "",
+ "parametrisation": {
+  "form": "constant"
+ },
+ "parameters": {
+  "value": {
+   "value": 0.00389,
+   "error": 0.00016,
+   "cite": "value"
+  }
+ },
+ "alternatives": [
+  {
+   "id": "ckm-vub@1.0.0",
+   "why": "the unitarity fit, the default"
+  }
+ ],
+ "validation": [],
+ "citations": [
+  {
+   "id": "value",
+   "source": "ParticleDataGroup:2026mpi, Review of Particle Physics 2026, Sec. 12, CKM Quark-Mixing Matrix (https://pdg.lbl.gov/2026/reviews/rpp2026-rev-ckm-matrix.pdf, CC BY 4.0), Int. J. Mod. Phys. A 41 (2026) 2630011; quoted from the text extracted by pdftotext 25.12.0 -layout",
+   "locator": "Eq. (12.12)",
+   "quote": "|Vub | = (3.89 ± 0.16) × 10−3 .",
+   "file": "../../sources/pdg/rpp2026-rev-ckm-matrix.txt",
+   "sha256": "397ebb54833ac48200b1c75bf0cab744e28fbeafa0ca209c3e6909c9b443efae"
+  }
+ ],
+ "notes": "The review's average of inclusive and exclusive, Eq. (12.12)."
+}

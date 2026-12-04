@@ -1,0 +1,30 @@
+{
+ "format": "heptapod-hadronic/1",
+ "id": "pdg-psi2s-ee",
+ "version": "1.0.0",
+ "kind": "branching_fraction",
+ "process": "psi(2S) -> e+ e-",
+ "parametrisation": {
+  "form": "constant"
+ },
+ "parameters": {
+  "value": {
+   "value": 0.00795,
+   "error": 0.00022,
+   "cite": "pdg-M071.1"
+  }
+ },
+ "alternatives": [],
+ "validation": [],
+ "notes": "PDG 2026 value as quoted (value_text, rounded as the PDG quotes it); the unrounded fit value in the saved summary is 0.007951318634673224. The total width that converts it to a partial width is in data/hadrons/pdg_masses.json.",
+ "citations": [
+  {
+   "id": "pdg-M071.1",
+   "source": "ParticleDataGroup:2026mpi, PDG API edition 2026 (https://pdgapi.lbl.gov/summaries/M071, data release 2026-05-30, CC BY 4.0), Int. J. Mod. Phys. A 41 (2026) 2630011",
+   "locator": "pdgid M071.1, 'psi(2S) --> e+ e-', OUR FIT (value_text read from the summary JSON)",
+   "quote": "\"pdgid\": \"M071.1\", \"description\": \"psi(2S) --> e+ e-\", \"mode_number\": 7, \"pdg_values\": [ { \"value\": 0.007951318634673224, \"error_positive\": 2.222227756426704E-4, \"error_negative\": 2.222227756426704E-4, \"value_text\": \"(7.95+-0.22)E-3\"",
+   "file": "../../sources/pdg/M071.json",
+   "sha256": "1c2f4741c31e996a167550ea0d0406854f3f09e5d7c56ca99f325dfcc34f4715"
+  }
+ ]
+}

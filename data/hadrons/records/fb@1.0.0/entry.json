@@ -1,0 +1,70 @@
+{
+ "format": "heptapod-hadronic/2",
+ "id": "fb",
+ "version": "1.0.0",
+ "kind": "decay_constant",
+ "process": "B+ -> vacuum (axial current)",
+ "unit": "GeV",
+ "definition": {
+  "tex": "\\langle 0|\\bar b\\gamma^\\mu\\gamma_5 u|B^-(p)\\rangle = i p^\\mu f_{B}",
+  "conventions": "The normalisation in which f_pi+ is about 130 MeV (Gamma(P -> l nu) is proportional to f_P^2/(8 pi)); a source in the f_pi ~ 92 MeV normalisation must be multiplied by sqrt(2). The value is for the isospin-symmetric or charged meson as stated in the notes, in GeV.",
+  "cite": "definition"
+ },
+ "parametrisation": {
+  "form": "constant"
+ },
+ "parameters": {
+  "value": {
+   "value": 0.19,
+   "error": 0.0013,
+   "cite": "value",
+   "note": "190.0(1.3) MeV as quoted; FLAG 2024, Nf = 2+1+1"
+  }
+ },
+ "alternatives": [
+  {
+   "id": "fb-nf21@1.0.0",
+   "why": "FLAG 2024 Nf = 2+1 average"
+  }
+ ],
+ "validation": [
+  {
+   "quantity": "BR(B+ -> tau+ nu_tau)",
+   "value": 0.0001119248756662411,
+   "error": null,
+   "tolerance": 0.45,
+   "cite": "check-br-b-tau-nu-tau",
+   "test": "tools/hadrons/tests/test_weak_records.py::test_validation",
+   "kind": "independent",
+   "inputs": "f_B, |V_ub| (CKM unitarity fit), tau_B, S_EW; the measured branching fraction has an uncertainty of about 20%",
+   "error_note": "asymmetric in the PDG summary; see the quote"
+  }
+ ],
+ "citations": [
+  {
+   "id": "value",
+   "source": "FlavourLatticeAveragingGroupFLAG:2024oxs, arXiv:2411.04268v3 (TeX source), Phys.Rev.D 113 (2026) 014508",
+   "locator": "Eq. (168), Sec. 8.1",
+   "quote": "&\\label{eq:fB211}\n\\Nf=2+1+1:&\\FLAGAVBEGIN f_{B} &= 190.0(1.3) \\FLAGAVEND\\;{\\rm MeV}\n&&\\Refs~\\mbox{\\cite{Dowdall:2013tga,Bussone:2016iua,Hughes:2017spc,Bazavov:2017lyh}},\\\\",
+   "file": "../../sources/arxiv/2411.04268/HQ/HQSubsections/BL.tex",
+   "sha256": "87131c06e5bd48a0adfa3ff7d0dfe508c5963ed641633a536c8ad40c984b1086"
+  },
+  {
+   "id": "definition",
+   "source": "FlavourLatticeAveragingGroupFLAG:2024oxs, arXiv:2411.04268v3 (TeX source), Phys.Rev.D 113 (2026) 014508",
+   "locator": "Eq. (160), Sec. 8.1",
+   "quote": "The decay constants $f_{B_q}$ (with $q=u,d,s$) parameterize the matrix\nelements of the corresponding axial-vector currents $A^{\\mu}_{bq}\n= \\bar{b}\\gamma^{\\mu}\\gamma^5q$ analogously to the definition of\n$f_{D_q}$ in Sec.~\\ref{sec:fD}:\n\\be\n\\langle 0| A^{\\mu} | B_q(p) \\rangle = i p_{B_q}^{\\mu} f_{B_q} \\;.\n\\label{eq:fB_from_ME}",
+   "file": "../../sources/arxiv/2411.04268/HQ/HQSubsections/BL.tex",
+   "sha256": "87131c06e5bd48a0adfa3ff7d0dfe508c5963ed641633a536c8ad40c984b1086"
+  },
+  {
+   "id": "check-br-b-tau-nu-tau",
+   "source": "ParticleDataGroup:2026mpi, PDG API edition 2026 (https://pdgapi.lbl.gov/summaries/S041, data release 2026-05-30, CC BY 4.0), Int. J. Mod. Phys. A 41 (2026) 2630011",
+   "locator": "PDG 2026 summary, pdgid S041.184",
+   "quote": "\"pdgid\": \"S041.184\", \"description\": \"B+ --> tau+ nu_tau\", \"mode_number\": 43, \"section\": \"Semileptonic and leptonic modes\", \"pdg_values\": [ { \"value\": 1.119248756662411E-4, \"error_positive\": 1.959237674275514E-5, \"error_negative\": 1.890679509076534E-5, \"value_text\": \"(1.12+-0.19)E-4\", \"scale_factor\": 1.031089, \"type\": \"OUR AVERAGE\"",
+   "file": "../../sources/pdg/S041.json",
+   "sha256": "03f856882bc44361153d0da1aff952b28cedddf3885fb2b2a01a49243a88011a"
+  }
+ ],
+ "notes": "Isospin-averaged: FLAG gives no separate f_B+ and f_B0 averages and estimates f_B+ - f_B ~ 0.5 MeV."
+}

@@ -93,12 +93,32 @@ class _SandboxedTool(BaseTool):
         return None
 
 
+def _root_entries(path: str):
+    """Events in a Delphes ROOT file's tree, when uproot can read it (Delphes
+    prints no progress count when it reads standard input); else None."""
+    try:
+        import uproot
+        with uproot.open(path) as f:
+            return int(f["Delphes"].num_entries)
+    except Exception:
+        return None
+
+
+def _is_gzip(path: str) -> bool:
+    """Whether ``path`` starts with gzip's magic bytes, whatever its name."""
+    try:
+        with open(path, "rb") as f:
+            return f.read(2) == b"\x1f\x8b"
+    except OSError:
+        return False
+
+
 class DelphesFromHepMCTool(_SandboxedTool):
     """
     Run Delphes fast detector simulation on a HepMC3 event file.
 
     Input (runtime):
-      - hepmc_path: input .hepmc file, from PythiaFromRunCardTool with
+      - hepmc_path: input .hepmc file (plain or gzipped), from PythiaFromRunCardTool with
         output_format="hepmc3" or from ConvertEventsTool. HepMC only — feeding Delphes
         parton-level LHE would silently skip showering/hadronization,
         so that path is deliberately not offered.
@@ -116,7 +136,7 @@ class DelphesFromHepMCTool(_SandboxedTool):
                     "n_events": <int|null>, "runtime_s": <float>}
     """
 
-    hepmc_path: str = RuntimeField(description="Path to the input HepMC3 ASCII file")
+    hepmc_path: str = RuntimeField(description="Path to the input HepMC3 ASCII file, plain or gzipped")
     output_root: str = RuntimeField(default="delphes/delphes.root",
                                     description="Output ROOT file path")
     card: str = RuntimeField(default="delphes_card_CMS.tcl",
@@ -188,12 +208,25 @@ class DelphesFromHepMCTool(_SandboxedTool):
 
         binary = os.path.join(delphes_dir, "DelphesHepMC3")
         t0 = time.time()
+        # A gzipped HepMC file (as Pythia and MadGraph often leave it) is
+        # streamed through ``gzip -dc`` into Delphes' standard input ("-"),
+        # so it is read without writing the decompressed file to disk.
+        gz = None
         try:
-            proc = subprocess.run(
-                [binary, card, dst, src],
-                cwd=self.base_directory, capture_output=True, text=True,
-                timeout=int(self.timeout_s),
-            )
+            if _is_gzip(src):
+                gz = subprocess.Popen(["gzip", "-dc", src], stdout=subprocess.PIPE,
+                                      stderr=subprocess.DEVNULL)
+                proc = subprocess.run(
+                    [binary, card, dst, "-"], stdin=gz.stdout,
+                    cwd=self.base_directory, capture_output=True, text=True,
+                    timeout=int(self.timeout_s),
+                )
+            else:
+                proc = subprocess.run(
+                    [binary, card, dst, src],
+                    cwd=self.base_directory, capture_output=True, text=True,
+                    timeout=int(self.timeout_s),
+                )
         except subprocess.TimeoutExpired:
             return self.format_error(error="Timeout",
                                      reason=f"Delphes exceeded {self.timeout_s}s",
@@ -206,6 +239,12 @@ class DelphesFromHepMCTool(_SandboxedTool):
                 reason=str(e),
                 context=f"binary={binary}",
                 suggestion="Verify DelphesHepMC3 is built and executable at delphes_path")
+        finally:
+            if gz is not None:
+                gz.stdout.close()
+                if gz.poll() is None:
+                    gz.kill()
+                gz.wait()
         if proc.returncode != 0 or not os.path.exists(dst):
             # Surface Delphes' own diagnostic: prefer error-looking lines over
             # progress chatter ("** N events processed"), across both streams.
@@ -248,7 +287,7 @@ class DelphesFromHepMCTool(_SandboxedTool):
                            f"Command: {cmd}.")
 
         matches = _PROGRESS_RE.findall(proc.stdout or "")
-        n_events = int(matches[-1]) if matches else None
+        n_events = int(matches[-1]) if matches else _root_entries(dst)
         return json.dumps({
             "status": "ok",
             "output_root": os.path.relpath(dst, self.base_directory),

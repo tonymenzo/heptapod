@@ -10,6 +10,7 @@ Maps common particle names and variations to the official PDG names
 used by the pdg Python package.
 """
 
+import re
 from typing import Optional, List, Tuple
 
 # Maps natural/common names to PDG package names
@@ -239,8 +240,19 @@ def resolve_alias(name: str) -> str:
         if alias.lower() == name_lower:
             return pdg_name
 
+    # '<flavour> quark' ('c quark', 'charm-quark', 'anti-strange quark'): resolve the flavour
+    m = re.fullmatch(r"(.+?)[\s_-]+quarks?", name_lower)
+    if m and m.group(1):
+        flavour = m.group(1).strip()
+        for alias, pdg_name in PARTICLE_ALIASES.items():
+            if alias.lower() == flavour and pdg_name in _QUARKS:
+                return pdg_name
+
     # No alias found, return original
     return name
+
+
+_QUARKS = {"u", "d", "s", "c", "b", "t", "ubar", "dbar", "sbar", "cbar", "bbar", "tbar"}
 
 
 def get_all_aliases_for(pdg_name: str) -> List[str]:

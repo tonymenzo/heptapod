@@ -90,6 +90,10 @@ class SymbolicVertex:
     coupling: Union[str, Dict[str, str]]
     structures: Optional[List[str]] = None
     pairing: Optional[List[List[int]]] = None
+    # The external and internal lines meeting here ("in:0", "out:1",
+    # "prop:0"), and the coupling's mass dimension; both optional.
+    legs: Optional[List[str]] = None
+    coupling_dimension: Optional[int] = None
 
     def to_dict(self) -> Dict[str, Any]:
         out: Dict[str, Any] = {"type": self.type, "coupling": self.coupling}
@@ -97,6 +101,10 @@ class SymbolicVertex:
             out["structures"] = self.structures
         if self.pairing:
             out["pairing"] = self.pairing
+        if self.legs:
+            out["legs"] = self.legs
+        if self.coupling_dimension is not None:
+            out["coupling_dimension"] = self.coupling_dimension
         return out
 
 
@@ -243,9 +251,12 @@ def _parse_symbolic_vertex(d: Dict[str, Any]) -> SymbolicVertex:
             f'Examples: "y_b" or {{"gL": "gL", "gR": "gR"}}.'
         )
 
+    dimension = d.get("coupling_dimension")
     return SymbolicVertex(type=vtype, coupling=coupling,
                           structures=d.get("structures"),
-                          pairing=d.get("pairing"))
+                          pairing=d.get("pairing"),
+                          legs=list(d["legs"]) if d.get("legs") else None,
+                          coupling_dimension=int(dimension) if dimension is not None else None)
 
 
 def _parse_symbolic_propagator(d: Dict[str, Any]) -> SymbolicPropagator:
@@ -470,6 +481,7 @@ def build_diagram_from_symbolic(sym: SymbolicDiagram) -> Diagram:
             mass=_mass_sentinel(_is_massive_propagator(prop)),
             spin=prop.spin,
             regime=prop.regime,
+            mass_name=prop.mass if isinstance(prop.mass, str) and _is_massive_propagator(prop) else None,
         )
         for prop in sym.propagators
     ]

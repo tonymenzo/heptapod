@@ -34,7 +34,7 @@ This is a known shape of the issue — search the `mg5amcnlo` Launchpad for "dec
 
 ## Reliable workaround: explicit n-body ME with order constraint
 
-Count the BSM vertices on the cascade you want. For our example:
+Count the BSM vertices on the cascade you want. For the cascade above:
 - 1 LFV vertex (`tau-mu-phid`)
 - 1 `phid-Ap-Ap` vertex
 - 2 `Ap-mu-mu` vertices (kinetic mixing carries `NP=1` per vertex via `eps`)

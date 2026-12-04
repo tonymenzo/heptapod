@@ -1,0 +1,37 @@
+(* SgamgamToy.fr -- test fixture of the HEPTAPOD oneloop bundle.
+   A real scalar S coupled to a Dirac fermion F (charge 2/3, three colours)
+   and a charged scalar phi (charge 1), with QED only:
+     L = -yF S Fbar F - muS S phi^dag phi. *)
+
+M$ModelName = "SgamgamToy";
+
+M$Information = { Authors -> {"HEPTAPOD authors"}, Version -> "1.0", Date -> "2026-10-09" };
+
+M$GaugeGroups = {
+  U1QED == { Abelian -> True, CouplingConstant -> ee, GaugeBoson -> A, Charge -> Q }
+};
+
+IndexRange[Index[Colour]] = NoUnfold[Range[3]];
+IndexStyle[Colour, c];
+
+M$Parameters = {
+  ee  == { ParameterType -> External, Value -> 0.30282212, InteractionOrder -> {QED, 1}, TeX -> e },
+  yF  == { ParameterType -> External, Value -> 0.8, InteractionOrder -> {NP, 1} },
+  muS == { ParameterType -> External, Value -> 300., InteractionOrder -> {NP, 1} }
+};
+
+M$ClassesDescription = {
+  V[1] == { ClassName -> A, SelfConjugate -> True, Mass -> 0, Width -> 0, ParticleName -> "a", PDG -> 22, FullName -> "Photon" },
+  S[1] == { ClassName -> SS, SelfConjugate -> True, Mass -> {MSS, 250.}, Width -> 0, ParticleName -> "S0", PDG -> 9000005, FullName -> "S" },
+  S[2] == { ClassName -> phi, SelfConjugate -> False, Mass -> {Mphi, 200.}, Width -> 0, QuantumNumbers -> {Q -> 1},
+            ParticleName -> "phi+", AntiParticleName -> "phi-", PDG -> 9000006, FullName -> "phi" },
+  F[1] == { ClassName -> FF, SelfConjugate -> False, Indices -> {Index[Colour]}, Mass -> {MFF, 150.}, Width -> 0,
+            QuantumNumbers -> {Q -> 2/3}, ParticleName -> "FF", AntiParticleName -> "FF~", PDG -> 9000007, FullName -> "F" }
+};
+
+LGauge := -1/4 FS[A, mu, nu] FS[A, mu, nu];
+LFermion := I FFbar.Ga[mu].DC[FF, mu] - MFF FFbar.FF;
+LScalar := DC[phibar, mu] DC[phi, mu] - Mphi^2 phibar phi;
+LSS := 1/2 del[SS, mu] del[SS, mu] - 1/2 MSS^2 SS^2;
+LInt := - yF SS FFbar.FF - muS SS phibar phi;
+LToy := LGauge + LFermion + LScalar + LSS + LInt;

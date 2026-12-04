@@ -1,0 +1,176 @@
+{
+  "status_code": 200,
+  "status_message": "OK",
+  "request_timestamp": "2026-11-13 10:51:05 PST",
+  "request_url": "https://pdgapi.lbl.gov/summaries/S011",
+  "edition": "2026",
+  "about": "For further information see https://pdg.lbl.gov/api",
+  "pdgid": "S011",
+  "description": "K0",
+  "summaries": {
+    "properties": [
+      {
+        "pdgid": "S011M",
+        "description": "K0 MASS",
+        "pdg_values": [
+          {
+            "value": 497.6107675312575,
+            "error_positive": 0.0129901997564242,
+            "error_negative": 0.0129901997564242,
+            "value_text": "497.611+-0.013",
+            "unit": "MeV",
+            "scale_factor": 1.169028,
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S011DM",
+        "description": "mass(K0)-mass(K+-)",
+        "pdg_values": [
+          {
+            "value": 3.934168073216938,
+            "error_positive": 0.02015142205328429,
+            "error_negative": 0.02015142205328429,
+            "value_text": "3.934+-0.020",
+            "unit": "MeV",
+            "scale_factor": 1.626601,
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S011SCR",
+        "description": "K0 MEAN SQUARE CHARGE RADIUS",
+        "pdg_values": [
+          {
+            "value": -0.07652797711503546,
+            "error_positive": 0.01019071186886172,
+            "error_negative": 0.01019071186886172,
+            "value_text": "-0.077+-0.010",
+            "unit": "fm**2",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S011AT",
+        "description": "ASYMMETRY A(T) IN K0-Kbar0 MIXING",
+        "pdg_values": [
+          {
+            "value": 0.0066,
+            "error_positive": 0.001640121946685673,
+            "error_negative": 0.001640121946685673,
+            "value_text": "0.0066+-0.0016",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S011REP",
+        "description": "Re(epsilon)",
+        "pdg_values": [
+          {
+            "value": 0.001596,
+            "error_positive": 1.3E-5,
+            "error_negative": 1.3E-5,
+            "value_text": "0.001596+-0.000013",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S011DRE",
+        "description": "REAL PART OF delta",
+        "pdg_values": [
+          {
+            "value": 2.51E-4,
+            "error_positive": 2.25E-4,
+            "error_negative": 2.25E-4,
+            "value_text": "(2.5+-2.3)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S011DIM",
+        "description": "IMAGINARY PART OF delta",
+        "pdg_values": [
+          {
+            "value": -1.5E-5,
+            "error_positive": 1.6E-5,
+            "error_negative": 1.6E-5,
+            "value_text": "(-1.5+-1.6)E-5",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S011YRE",
+        "description": "Re(y)",
+        "pdg_values": [
+          {
+            "value": 4.0E-4,
+            "error_positive": 0.0025,
+            "error_negative": 0.0025,
+            "value_text": "0.0004+-0.0025",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S011XRM",
+        "description": "Re(x(-))",
+        "pdg_values": [
+          {
+            "value": -0.0029,
+            "error_positive": 0.002,
+            "error_negative": 0.002,
+            "value_text": "-0.0029+-0.0020",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S011DMM",
+        "description": "ABS(mass(K0)-mass(Kbar0))/mass(average)",
+        "pdg_values": [
+          {
+            "value": 6.0E-19,
+            "value_text": "<6 E-19",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "BEST LIMIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S011DGM",
+        "description": "(width(K0)-width(Kbar0))/mass(average)",
+        "pdg_values": [
+          {
+            "value": 7.8E-18,
+            "error_positive": 8.400000000000002E-18,
+            "error_negative": 8.400000000000002E-18,
+            "value_text": "(8+-8)E-18",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S011XRP",
+        "description": "Re(x(+))",
+        "pdg_values": [
+          {
+            "value": -9.37908092635901E-4,
+            "error_positive": 0.002961289970460309,
+            "error_negative": 0.002961289970460309,
+            "value_text": "-0.0009+-0.0030",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      }
+    ]
+  }
+}

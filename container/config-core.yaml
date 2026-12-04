@@ -1,0 +1,5 @@
+# The heptapod configuration this image provides. toolbase reads it from
+# /etc/toolbase/config.yaml at install; any value set with `tb config set`
+# overrides it.
+mg5_path: /opt/MG5_aMC
+pythia_path: /opt/pythia8

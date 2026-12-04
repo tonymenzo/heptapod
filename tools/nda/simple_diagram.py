@@ -92,6 +92,15 @@ def spin_to_ufo(spin: float) -> int:
     return int(2 * spin + 1)
 
 
+def helicity_states(spin: float, mass: Optional[float]) -> int:
+    """Physical spin states of a particle: 2s+1, except that a massless
+    particle of spin 1 or more (photon, gluon, graviton) has only its two
+    helicities. A missing mass counts as massless."""
+    if spin >= 1 and not mass:
+        return 2
+    return spin_to_ufo(spin)
+
+
 @dataclass
 class Particle:
     """Represents a particle in the diagram."""
@@ -157,8 +166,12 @@ class Vertex:
     legs: Optional[List[str]] = None
     #: Mass dimension of the coupling (1 for a trilinear scalar or a
     #: scalar-vector-vector vertex); it is made dimensionless with the
-    #: decaying particle's mass.
-    coupling_dimension: int = 0
+    #: decaying particle's mass. None takes the vertex type's
+    #: (matrix_element.COUPLING_DIM_MAP), else 0.
+    coupling_dimension: Optional[int] = None
+    #: Momenta the vertex carries beyond a renormalizable one (two for
+    #: (d phi)^2 H^dag H): each gives |M|^2 a factor E_v^2.
+    derivatives: int = 0
 
     def to_dict(self) -> Dict[str, Any]:
         """Convert to dictionary."""
@@ -167,8 +180,10 @@ class Vertex:
             result["fields"] = self.fields
         if self.legs:
             result["legs"] = self.legs
-        if self.coupling_dimension:
+        if self.coupling_dimension is not None:
             result["coupling_dimension"] = self.coupling_dimension
+        if self.derivatives:
+            result["derivatives"] = self.derivatives
         return result
 
 
@@ -187,6 +202,9 @@ class Propagator:
     #: Optional: colour factor of this line's decay into final_legs, used to
     #: split the diagram's colour factor in the narrow-width approximation.
     decay_color_factor: Optional[float] = None
+    #: Optional: the symbol a symbolic diagram named this line's mass (MA),
+    #: which the generated code binds its propagator mass to.
+    mass_name: Optional[str] = None
 
     def to_dict(self) -> Dict[str, Any]:
         """Convert to dictionary."""
@@ -223,10 +241,13 @@ class Diagram:
     propagators: List[Propagator] = field(default_factory=list)
     color_factor: float = 1.0
     energy_scale: Optional[float] = None  # Override scale (default: mother mass)
-    symmetry_factor: Optional[int] = None  # Override identical-particle factor
+    symmetry_factor: Optional[float] = None  # Override identical-particle factor (n! or 1/n!)
     #: False when conservation was established upstream (e.g. a census built
     #: from the model's own vertices), where label-based lookups do not apply.
     check_quantum_numbers: bool = True
+    #: What validate() assumed, e.g. a user-defined particle taken as a
+    #: neutral singlet; tools return these as the result's "notes".
+    notes: List[str] = field(default_factory=list)
 
     def to_dict(self, compact: bool = False) -> Dict[str, Any]:
         """Convert to dictionary format.
@@ -357,7 +378,9 @@ def parse_vertex(vertex_dict: Dict[str, Any]) -> Vertex:
         coupling=vertex_dict.get("coupling", 1.0),
         fields=vertex_dict.get("fields"),
         legs=vertex_dict.get("legs"),
-        coupling_dimension=int(vertex_dict.get("coupling_dimension", 0)),
+        coupling_dimension=(int(vertex_dict["coupling_dimension"])
+                            if vertex_dict.get("coupling_dimension") is not None else None),
+        derivatives=int(vertex_dict.get("derivatives", 0)),
     )
 
 
@@ -389,18 +412,30 @@ def parse_propagator(prop_dict: Dict[str, Any]) -> Propagator:
     )
 
 
-def compute_symmetry_factor(diagram: Diagram) -> int:
+def compute_symmetry_factor(diagram: Diagram) -> float:
     """Compute identical-particle symmetry factor for final state.
 
-    If ``diagram.symmetry_factor`` is set explicitly, return it.
+    The factor is returned as the DIVISOR of the rate (n! for n identical
+    particles), the way every caller applies it. An explicit
+    ``diagram.symmetry_factor`` is accepted in either convention, as the
+    divisor (2 for a pair) or as the multiplier S (0.5 for a pair, as in
+    Gamma = S |M|^2 beta / (16 pi M)); a value below 1 is the multiplier and
+    is inverted. Taking 0.5 as a divisor doubled the width instead of halving
+    it, a factor 4 against the exact two-body width for identical scalars.
     Otherwise count identical labels in the final state and return n!
     for each group of n identical particles.
 
     Returns:
-        Product of factorials of identical-particle multiplicities.
+        Product of factorials of identical-particle multiplicities (>= 1).
     """
     if diagram.symmetry_factor is not None:
-        return diagram.symmetry_factor
+        value = float(diagram.symmetry_factor)
+        if not value > 0:
+            raise ValueError(
+                f"symmetry_factor must be positive (n! or 1/n!), got {diagram.symmetry_factor!r}")
+        if value < 1:
+            value = 1.0 / value
+        return int(round(value)) if abs(value - round(value)) < 1e-9 else value
     from collections import Counter
     counts = Counter(p.label for p in diagram.final if p.label)
     factor = 1

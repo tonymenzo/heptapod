@@ -15,14 +15,18 @@ are needed.
 import json
 import math
 import os
+import re
 from collections import Counter
 from typing import Optional, Dict, Any
 
 from orchestral.tools.base.tool import BaseTool
 from orchestral.tools.base.field_utils import RuntimeField, StateField
 
-from .symbolic_diagram import parse_symbolic_diagram, SymbolicDiagram
+from .symbolic_diagram import parse_symbolic_diagram, SymbolicDiagram, _is_massive_particle
 from .particle_database import get_particle_data
+from .matrix_element import (  # noqa: F401
+    resolve_nda_interaction_type, COUPLING_DIM_MAP, field_content_dimension,
+)
 
 SCHEMA_VERSION = "nda-formula-2.0"
 
@@ -38,6 +42,27 @@ OPERATOR_DIM_MAP = {
     "dim8-4fermion": 8,
     "custom": 4,
 }
+
+# COUPLING_DIM_MAP (from matrix_element): the mass dimension of the coupling
+# of a vertex type whose coupling is not dimensionless. Other types take it
+# from the request ("coupling_dimension") or from the fields at the vertex
+# (field_content_dimension, also from matrix_element).
+
+
+def power_tex(base: str, power: int) -> str:
+    r"""base^power, the base in parentheses unless it is a single symbol
+    (g, y_b, g_{W\mu}, \lambda), so that 2*g*m squares as (2*g*m)^2."""
+    bare = base
+    while True:
+        stripped = re.sub(r"\{[^{}]*\}", "", bare)
+        if stripped == bare:
+            break
+        bare = stripped
+    simple = (re.fullmatch(r"\\?[A-Za-z][A-Za-z0-9]*([_^][A-Za-z0-9]?)?'*", bare.strip())
+              and not re.match(r"\\[A-Za-z]+\{", base))
+    if not simple:
+        base = f"({base})"
+    return f"{base}^{power}" if 0 <= power < 10 else f"{base}^{{{power}}}"
 
 
 class EstimateDecayWidthFormulaNDATool(BaseTool):
@@ -103,6 +128,88 @@ class EstimateDecayWidthFormulaNDATool(BaseTool):
         if data is not None:
             return data.spin
         return None
+
+    def _spin(self, p) -> Optional[float]:
+        return p.spin if p.spin is not None else self._infer_spin(p.label)
+
+    @staticmethod
+    def _massive(p, is_initial: bool = False) -> bool:
+        if p.massive is None and p.mass is None:
+            data = get_particle_data(p.label)
+            if data is not None and data.mass is not None:
+                return data.mass > 0
+        return _is_massive_particle(p, is_initial=is_initial)
+
+    @staticmethod
+    def _mass_symbol(p) -> str:
+        return p.mass if isinstance(p.mass, str) and p.mass else f"M_{{{p.label}}}"
+
+    def _vertex_legs(self, sym: SymbolicDiagram, v) -> Optional[list]:
+        if v.legs:
+            return list(v.legs)
+        if len(sym.vertices) == 1 and not sym.propagators:
+            return ["in:0"] + [f"out:{i}" for i in range(len(sym.final))]
+        return None
+
+    def _leg(self, sym: SymbolicDiagram, name: str):
+        """(spin, massive, numeric mass or None) of a leg name."""
+        kind, _, k = name.partition(":")
+        k = int(k or 0)
+        if kind == "in":
+            p = sym.initial[k]
+            massive = True
+        elif kind == "out":
+            p = sym.final[k]
+            massive = self._massive(p)
+        else:
+            p = sym.propagators[k]
+            massive = p.massive if p.massive is not None else (p.mass is None or isinstance(p.mass, str) or p.mass > 0)
+        mass = p.mass if isinstance(p.mass, (int, float)) else None
+        return kind, self._spin(p), massive, mass
+
+    def _coupling_dimension(self, sym: SymbolicDiagram, v) -> int:
+        """Explicit coupling_dimension, else the vertex type's, else the
+        fields at the vertex when its legs are known, else 0."""
+        if v.coupling_dimension is not None:
+            return v.coupling_dimension
+        vtype = resolve_nda_interaction_type(v.type)
+        if vtype in COUPLING_DIM_MAP:
+            return COUPLING_DIM_MAP[vtype]
+        legs = self._vertex_legs(sym, v)
+        if legs:
+            dimension = field_content_dimension([self._leg(sym, x)[1] for x in legs])
+            if dimension is not None:
+                return dimension
+        return 0
+
+    def _longitudinal_vectors(self, sym: SymbolicDiagram) -> list:
+        """Final massive vectors whose longitudinal polarisation grows as
+        E/m_V. The polarisation sum -g + k k/m_V^2 gives |M|^2 a factor
+        E^2/m_V^2 ~ M^2/m_V^2 when, by the equivalence theorem, a scalar or
+        fermion at least as heavy as the vector meets it at the vertex that
+        emits it (the decaying particle always is). Otherwise (a gauge
+        self-coupling, light fermions) the growth cancels between diagrams.
+        The same rule as the numerical EstimateDecayWidthNDA."""
+        out = []
+        for i, p in enumerate(sym.final):
+            if self._spin(p) != 1 or not self._massive(p):
+                continue
+            emitting = [legs for legs in (self._vertex_legs(sym, v) for v in sym.vertices)
+                        if legs and f"out:{i}" in legs]
+            if len(emitting) != 1:
+                continue
+            m_v = p.mass if isinstance(p.mass, (int, float)) else None
+            for leg in emitting[0]:
+                if leg == f"out:{i}":
+                    continue
+                kind, spin, massive, mass = self._leg(sym, leg)
+                if spin not in (0, 0.5) or not massive:
+                    continue
+                heavy = (mass >= m_v) if (mass is not None and m_v is not None) else kind != "out"
+                if heavy:
+                    out.append(i)
+                    break
+        return out
 
     def _run(self) -> str:
         try:
@@ -175,14 +282,20 @@ class EstimateDecayWidthFormulaNDATool(BaseTool):
         # ================================================================
         # Matrix element scaling
         # ================================================================
+        # |M|^2 of a 1 -> n decay has mass dimension 2(3 - n); the couplings
+        # take 2 d_c of it, each propagator 1/M_X^4 (heavy, shown) or 1/M^4
+        # (light, removed below) takes -4, and the rest is powers of M.
+        coupling_dims = [self._coupling_dimension(sym, v) for v in sym.vertices]
         if has_loops:
-            me_mass_power = 2
-        elif operator_dim == 4:
-            me_mass_power = 2 * n_vertices
-        elif operator_dim == 6:
-            me_mass_power = 4
+            me_mass_power = 2 - 2 * sum(coupling_dims)
         else:
-            me_mass_power = 2 * operator_dim - 4
+            me_mass_power = 2 * (3 - n_body) - 2 * sum(coupling_dims) + 4 * n_propagators
+
+        # Longitudinal growth of massive final vectors: M^2/m_V^2 each.
+        longitudinal = self._longitudinal_vectors(sym)
+        me_mass_power += 2 * len(longitudinal)
+        vector_counts = Counter(self._mass_symbol(sym.final[i]) for i in longitudinal)
+        vector_term = " ".join(power_tex(name, 2 * n) for name, n in vector_counts.items()) or None
 
         # Coupling term: preserve distinct coupling labels from each vertex
         # In |M|^2 each coupling appears squared (from M * M†)
@@ -197,16 +310,12 @@ class EstimateDecayWidthFormulaNDATool(BaseTool):
         coupling_power = 2 * n_vertices
 
         # Build coupling term string
-        coupling_parts = []
-        for name, power in coupling_counts.items():
-            if power == 2:
-                coupling_parts.append(f"{name}^2")
-            else:
-                coupling_parts.append(f"{name}^{{{power}}}")
-        coupling_term = " ".join(coupling_parts)
+        coupling_term = " ".join(power_tex(name, power) for name, power in coupling_counts.items())
 
         # Matrix element formula
         me_formula = rf"|M|^2 \sim {coupling_term} M^{{{me_mass_power}}}"
+        if vector_term:
+            me_formula += rf" / {vector_term}"
 
         # ================================================================
         # Propagator suppression
@@ -289,6 +398,8 @@ class EstimateDecayWidthFormulaNDATool(BaseTool):
         denom_parts = [pi_factor]
         if prop_term:
             denom_parts.append(prop_term)
+        if vector_term:
+            denom_parts.append(vector_term)
         if has_loops:
             denom_parts.append(r"(16\pi^2)")
 
@@ -341,6 +452,10 @@ class EstimateDecayWidthFormulaNDATool(BaseTool):
             components["propagator_suppression"] = prop_formula
         if loop_formula:
             components["loop_factor"] = loop_formula
+        if vector_term:
+            components["longitudinal_vectors"] = (
+                rf"\sum_\lambda \epsilon\epsilon^* = -g + \frac{{k k}}{{m_V^2}}: "
+                rf"\frac{{M^2}}{{m_V^2}} \text{{ per longitudinal vector}}, {vector_term}")
 
         result: Dict[str, Any] = {
             "status": "ok",
@@ -358,6 +473,8 @@ class EstimateDecayWidthFormulaNDATool(BaseTool):
                 "me_mass_power": me_mass_power,
                 "total_mass_power": total_mass_power,
                 "coupling_power": coupling_power,
+                "coupling_dimensions": coupling_dims,
+                "longitudinal_vectors": len(longitudinal),
             },
             "components": components,
             "diagram": {

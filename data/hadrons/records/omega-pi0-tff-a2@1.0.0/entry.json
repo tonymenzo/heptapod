@@ -1,0 +1,96 @@
+{
+ "format": "heptapod-hadronic/1",
+ "id": "omega-pi0-tff-a2",
+ "version": "1.0.0",
+ "kind": "transition_ff",
+ "process": "omega(782) -> pi0 gamma* (timelike)",
+ "variable": {
+  "name": "q2",
+  "unit": "GeV^2",
+  "min": 0.0,
+  "max": 0.419493528,
+  "outside": "refuse",
+  "domain_rationale": "the omega -> pi0 l+ l- region 0 <= q2 <= (m_omega - m_pi0)^2 (PDG 2026 M001M, S009M); the pole at 1/b lies above it"
+ },
+ "parametrisation": {
+  "form": "slope"
+ },
+ "parameters": {
+  "b": {
+   "value": 1.99,
+   "error": 0.21,
+   "cite": [
+    "a2-omega-slope",
+    "a2-pole-form"
+   ]
+  }
+ },
+ "normalisation": {
+  "value": 1.0,
+  "rationale": "single pole, F(0) = 1; rates normalised to pdg-omega-pi0gamma@1.0.0",
+  "cite": "a2-pole-form"
+ },
+ "alternatives": [
+  {
+   "id": "omega-pi0-tff@1.0.0",
+   "why": "NA60 2016 pole (mu+mu-), the most precise measurement; the default"
+  },
+  {
+   "id": "omega-pi0-tff-vmd@1.0.0",
+   "why": "VMD expectation (rho pole, Landsberg via A2); far below the mu+mu- data near the endpoint (the omega TFF puzzle)"
+  }
+ ],
+ "validation": [
+  {
+   "quantity": "BR(omega -> pi0 e+ e-)",
+   "value": 0.00077,
+   "error": 6e-05,
+   "tolerance": 0.16,
+   "tolerance_rationale": "two standard deviations of the PDG 2026 value (15.6%); LO Landsberg formula",
+   "cite": "pdg-M001.14",
+   "test": "tools/hadrons/tests/test_meson_records.py::test_validation",
+   "computation": {
+    "kind": "vector_dalitz",
+    "parent": "omega",
+    "daughter": "pi0",
+    "lepton": "e",
+    "normalised_to": "pdg-omega-pi0gamma@1.0.0"
+   }
+  }
+ ],
+ "notes": "A2 2017, omega -> pi0 e+ e-. Not validated against BR(omega -> pi0 mu+ mu-): integrated it gives 0.88e-4 against the PDG 1.34(18)e-4 (computed here), the omega TFF puzzle. tolerance is relative: |prediction - value| <= tolerance * value.",
+ "citations": [
+  {
+   "id": "a2-omega-slope",
+   "source": "Adlarson:2016hpp, arXiv:1609.04503 (TeX source), Phys. Rev. C 95 (2017) 035208",
+   "locator": "Abstract",
+   "quote": "$\\Lambda^{-2}_{\\omega\\pi^0}=(1.99\\pm 0.21_{\\mathrm{tot}})$~GeV$^{-2}$,",
+   "file": "../../sources/arxiv/1609.04503/omega_eta_tff_a2_v8.tex",
+   "sha256": "4b9c2986d2624af7ef0d5c6a7b919995a72b559b321dcd04db52174a6c4037cd"
+  },
+  {
+   "id": "a2-pole-form",
+   "source": "Adlarson:2016hpp, arXiv:1609.04503 (TeX source), Phys. Rev. C 95 (2017) 035208",
+   "locator": "Sec. 1.1, Amplitudes for Dalitz decays, Eq. (Fm)",
+   "quote": "F(m_{\\ell\\ell}) = (1-\\frac{m^2_{\\ell\\ell}}{\\Lambda^2})^{-1},",
+   "file": "../../sources/arxiv/1609.04503/omega_eta_tff_a2_v8.tex",
+   "sha256": "4b9c2986d2624af7ef0d5c6a7b919995a72b559b321dcd04db52174a6c4037cd"
+  },
+  {
+   "id": "pdg-M001.3",
+   "source": "ParticleDataGroup:2026mpi, PDG API edition 2026 (https://pdgapi.lbl.gov/summaries/M001, data release 2026-05-30, CC BY 4.0), Int. J. Mod. Phys. A 41 (2026) 2630011",
+   "locator": "pdgid M001.3, 'omega(782) --> pi0 gamma', OUR FIT (value_text read from the summary JSON)",
+   "quote": "\"pdgid\": \"M001.3\", \"description\": \"omega(782) --> pi0 gamma\", \"mode_number\": 2, \"pdg_values\": [ { \"value\": 0.08326416400103642, \"error_positive\": 0.002549409016666771, \"error_negative\": 0.002549409016666771, \"value_text\": \"(8.33+-0.25)E-2\"",
+   "file": "../../sources/pdg/M001.json",
+   "sha256": "6c2b5772a8732b488cedd30e87fbae4782061139aa4c789434e4a156fcdfc938"
+  },
+  {
+   "id": "pdg-M001.14",
+   "source": "ParticleDataGroup:2026mpi, PDG API edition 2026 (https://pdgapi.lbl.gov/summaries/M001, data release 2026-05-30, CC BY 4.0), Int. J. Mod. Phys. A 41 (2026) 2630011",
+   "locator": "pdgid M001.14, 'omega(782) --> pi0 e+ e-', OUR FIT (value_text read from the summary JSON)",
+   "quote": "\"pdgid\": \"M001.14\", \"description\": \"omega(782) --> pi0 e+ e-\", \"mode_number\": 6, \"pdg_values\": [ { \"value\": 7.673140632183966E-4, \"error_positive\": 5.922733177295537E-5, \"error_negative\": 5.922733177295537E-5, \"value_text\": \"(7.7+-0.6)E-4\"",
+   "file": "../../sources/pdg/M001.json",
+   "sha256": "6c2b5772a8732b488cedd30e87fbae4782061139aa4c789434e4a156fcdfc938"
+  }
+ ]
+}

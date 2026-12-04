@@ -39,6 +39,12 @@ from .scattering import (  # noqa: F401
 # Data types
 # ---------------------------------------------------------------------------
 
+def _mass_name(prop):
+    """The symbol a propagator's mass was named (MA), when it is a plain identifier; else None."""
+    name = getattr(prop, "mass_name", None) or (prop.mass if isinstance(prop.mass, str) else None)
+    return name if name and re.fullmatch(r"[A-Za-z][A-Za-z0-9]*", name) else None
+
+
 class UnknownVertexType(ValueError):
     """A vertex type string that no dispatch branch recognizes.
 
@@ -938,6 +944,8 @@ class FeynCalcCodeGenerator:
             f'(* Process: {labels_init} -> {labels_final} *)\n'
             f'(* Process type: {proc.name} *)\n\n'
             f'<< FeynCalc`\n'
+            f'(* eps^{{0123}} = +1: Tr[g^a g^b g^c g^d g5] = -4 I eps^{{abcd}} *)\n'
+            f'$LeviCivitaSign = -1;\n'
         )
 
     def _mass_definitions(self, diagram: Diagram) -> str:
@@ -961,9 +969,12 @@ class FeynCalcCodeGenerator:
                 val = p.mass if p.mass is not None else 0
                 lines.append(f"{sym} = {_fmt_mma(val)};")
 
-        # Propagator masses
+        # Propagator masses; a named one is its name (values bind it by that name)
         for i, prop in enumerate(diagram.propagators):
             sym = f"mProp{i}"
+            if _mass_name(prop):
+                lines.append(f"{sym} = {_mass_name(prop)};")
+                continue
             val = prop.mass if prop.mass is not None else 0
             lines.append(f"{sym} = {_fmt_mma(val)};")
 
@@ -1856,13 +1867,22 @@ class SymbolicFeynCalcCodeGenerator(FeynCalcCodeGenerator):
                 symbols.append(sym)
                 seen.add(sym)
 
+        named = []
         for i, prop in enumerate(diagram.propagators):
-            symbols.append(f"mProp{i}")
+            name = _mass_name(prop)
+            if name:
+                # A named propagator mass is that symbol, so `values` keyed to the name binds it.
+                named.append(f"mProp{i} = {name};")
+                if name not in seen:
+                    symbols.append(name)
+                    seen.add(name)
+            else:
+                symbols.append(f"mProp{i}")
 
         lines = [
             "(* Mass definitions — symbolic (no numerical values assigned) *)",
             f"(* Masses: {', '.join(symbols)} *)",
-        ]
+        ] + named
         return "\n".join(lines) + "\n"
 
     def _numerical_eval(self, diagram: Diagram, proc: ProcessType,

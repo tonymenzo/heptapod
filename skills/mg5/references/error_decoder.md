@@ -51,7 +51,7 @@ When the heptapod `MadGraphFromRunCard` tool returns `Could not locate unweighte
 
 ### "FeynRulesPath must be a directory. Got: /path/to/FeynRules_v..."
 - **Cause:** The MCP server's `FR_PATH` env is unset or set to a placeholder.
-- **Fix:** Either configure MCP server env, or run wolframscript directly. See pitfall **P9**.
+- **Fix:** Configure the MCP server's environment, or report the step as blocked. See pitfall **P9**.
 
 ### "LoadModel::nofile" / "Cannot open SM.fr"
 - **Cause:** Working directory or `$FeynRulesPath` not set before `LoadModel`.

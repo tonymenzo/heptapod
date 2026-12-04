@@ -21,7 +21,7 @@ DiracSigma[GAD[mu], GAD[nu]]
 
 `DiracSigma[GAD[mu], GAD[nu]]` is automatically antisymmetric: `DiracSigma[GAD[nu], GAD[mu]]` = `-DiracSigma[GAD[mu], GAD[nu]]`.
 
-Note: Do not write `I/2 (GAD[mu].GAD[nu] - GAD[nu].GAD[mu])` manually. Use `DiracSigma` so that FeynCalc can apply simplification rules.
+Note: prefer `DiracSigma` to writing `I/2 (GAD[mu].GAD[nu] - GAD[nu].GAD[mu])` out. Both give the same traces, but `DiracSigma` keeps $\sigma^{\mu\nu}$ as one antisymmetric object; `DiracSigmaExplicit` expands it when needed.
 
 ---
 
@@ -37,8 +37,10 @@ $$\mathcal{L}_T = g_T\, \bar\psi\, \sigma^{\mu\nu}\, \psi\, T_{\mu\nu}$$
 
 ```mathematica
 (* Tensor bilinear vertex: T(mu,nu) -> F(p1) Fbar(p2) *)
-amp = SpinorUBar[p1, m1] . (I gT DiracSigma[GAD[mu], GAD[nu]]) . SpinorV[p2, m2];
+amp = SpinorUBar[p1, m1] . (I gT DiracSigma[GA[mu], GA[nu]]) . SpinorV[p2, m2];
 ```
+
+`SpinorUBar` and `SpinorV` are four-dimensional, so the matrices between them are too (`GA`, not `GAD`): FeynCalc refuses a chain that mixes dimensions in its default (NDR) scheme.
 
 ---
 
@@ -71,7 +73,7 @@ $$\mathcal{L}_{\text{EDM}} = \frac{i}{2}\, d_f\, \bar\psi\, \sigma^{\mu\nu}\gamm
 
 ```mathematica
 (* Electric dipole moment operator *)
-amp = SpinorUBar[p1, m1] . (I df/2 DiracSigma[GAD[mu], GAD[nu]].GA[5]) . SpinorV[p2, m2];
+amp = SpinorUBar[p1, m1] . (I df/2 DiracSigma[GA[mu], GA[nu]].GA[5]) . SpinorV[p2, m2];
 ```
 
 This operator violates CP symmetry and is tightly constrained experimentally.
@@ -92,12 +94,12 @@ DiracTrace[DiracSigma[GAD[mu], GAD[nu]]] // DiracSimplify
 
 ### Trace with two gamma matrices
 
-$$\mathrm{Tr}[\sigma^{\mu\nu}\gamma^\rho\gamma^\sigma] = 4i(g^{\mu\rho}g^{\nu\sigma} - g^{\mu\sigma}g^{\nu\rho})$$
+$$\mathrm{Tr}[\sigma^{\mu\nu}\gamma^\rho\gamma^\sigma] = 4i(g^{\mu\sigma}g^{\nu\rho} - g^{\mu\rho}g^{\nu\sigma})$$
 
 ```mathematica
 (* Verify: *)
 DiracTrace[DiracSigma[GAD[mu], GAD[nu]].GAD[rho].GAD[sigma]] // DiracSimplify
-(* Result: 4I (MTD[mu,rho] MTD[nu,sigma] - MTD[mu,sigma] MTD[nu,rho]) *)
+(* Result: 4I (MTD[mu,sigma] MTD[nu,rho] - MTD[mu,rho] MTD[nu,sigma]) *)
 ```
 
 ### Trace of two sigma matrices
@@ -114,12 +116,16 @@ DiracTrace[DiracSigma[GAD[mu], GAD[nu]].DiracSigma[GAD[rho], GAD[sigma]]] // Dir
 
 $$\mathrm{Tr}[\sigma^{\mu\nu}\gamma^5] = 0$$
 
-$$\mathrm{Tr}[\sigma^{\mu\nu}\sigma^{\rho\sigma}\gamma^5] = -4i\,\epsilon^{\mu\nu\rho\sigma}$$
+$$\mathrm{Tr}[\sigma^{\mu\nu}\sigma^{\rho\sigma}\gamma^5] = 4i\,\epsilon^{\mu\nu\rho\sigma}$$
+
+with $\epsilon^{0123} = +1$, the convention in which $\mathrm{Tr}[\gamma^\mu\gamma^\nu\gamma^\rho\gamma^\sigma\gamma^5] = -4i\,\epsilon^{\mu\nu\rho\sigma}$ (FeynCalc's `$LeviCivitaSign = -1`, its default, which heptapod's scripts set explicitly). With $\epsilon^{0123} = -1$ (FeynRules, UFO, MadGraph) the right-hand side is $-4i\,\epsilon^{\mu\nu\rho\sigma}$.
 
 ```mathematica
-(* Verify: *)
-DiracTrace[DiracSigma[GAD[mu], GAD[nu]].DiracSigma[GAD[rho], GAD[sigma]].GA[5]] // DiracSimplify
-(* Result: -4I Eps[LorentzIndex[mu], LorentzIndex[nu], LorentzIndex[rho], LorentzIndex[sigma]] *)
+(* Verify, in four dimensions: in the default NDR scheme a trace of gamma^5 *)
+(* with D-dimensional matrices (GAD) is left unevaluated *)
+$LeviCivitaSign = -1;
+DiracTrace[DiracSigma[GA[mu], GA[nu]].DiracSigma[GA[rho], GA[sigma]].GA[5]] // DiracSimplify
+(* Result: 4I Eps[LorentzIndex[mu], LorentzIndex[nu], LorentzIndex[rho], LorentzIndex[sigma]] *)
 ```
 
 ---
@@ -130,13 +136,13 @@ For the tensor vertex $T \to F\bar{F}$:
 
 ```mathematica
 (* Spin-sum for tensor vertex *)
-amp = SpinorUBar[p1, m1] . (I gT DiracSigma[GAD[mu], GAD[nu]]) . SpinorV[p2, m2];
+amp = SpinorUBar[p1, m1] . (I gT DiracSigma[GA[mu], GA[nu]]) . SpinorV[p2, m2];
 ampSq = amp ComplexConjugate[amp];
 ampSqSummed = FermionSpinSum[ampSq] // DiracSimplify;
 
-(* Result involves: *)
-(* Tr[DiracSigma[mu,nu].(GSD[p1]+m1).DiracSigma[rho,sigma].(GSD[p2]-m2)] *)
-(* which produces terms with metric tensors and momenta *)
+(* The spin sum is gT^2 Tr[(GS[p1]+m1).DiracSigma[mu,nu].(GS[p2]-m2).DiracSigma[mu,nu]]: *)
+(* mu and nu appear in amp and in its conjugate, so they are summed. Result: *)
+(* -48 gT^2 m1 m2 *)
 ```
 
 The contracted result (summing over tensor polarizations if applicable) depends on the specific tensor field. For the dipole operator contracted with $F_{\mu\nu}$, the result simplifies considerably using the on-shell photon conditions.
@@ -175,13 +181,13 @@ This allows rewriting magnetic moment interactions in terms of form factors:
 
 ## Pitfalls
 
-1. **Use `DiracSigma`, not manual construction.** Writing `I/2 (GAD[mu].GAD[nu] - GAD[nu].GAD[mu])` will not be recognized by FeynCalc's simplification routines. Always use `DiracSigma[GAD[mu], GAD[nu]]`.
+1. **Use `DiracSigma`, not manual construction.** `I/2 (GAD[mu].GAD[nu] - GAD[nu].GAD[mu])` gives the same traces, but `DiracSigma[GAD[mu], GAD[nu]]` keeps $\sigma^{\mu\nu}$ as one antisymmetric object, which is shorter to read and to simplify.
 
 2. **Antisymmetry.** $\sigma^{\mu\nu} = -\sigma^{\nu\mu}$, so the tensor field it couples to must also be antisymmetric. Contracting $\sigma^{\mu\nu}$ with a symmetric tensor gives zero.
 
 3. **Non-renormalizability.** Tensor interactions require a mass scale $\Lambda$ in the denominator of the coupling. When computing loop corrections, new counterterms at each order are needed; the theory is predictive only as an EFT below $\Lambda$.
 
-4. **gamma^5 scheme dependence.** The pseudotensor $\sigma^{\mu\nu}\gamma^5$ involves $\gamma^5$ and is sensitive to the dimensional regularization scheme. In the BMHV scheme (FeynCalc default), be careful with D-dimensional vs 4-dimensional components when $\gamma^5$ appears with $\sigma^{\mu\nu}$.
+4. **gamma^5 scheme dependence.** The pseudotensor $\sigma^{\mu\nu}\gamma^5$ involves $\gamma^5$ and is sensitive to the dimensional regularization scheme. FeynCalc's default scheme is NDR (`FCGetDiracGammaScheme[]`), in which a trace of $\gamma^5$ with D-dimensional matrices is left unevaluated; write such traces with four-dimensional matrices (`GA`, `GS`), or choose a scheme with `FCSetDiracGammaScheme` (e.g. `"BMHV"`).
 
 5. **Relation to $[\gamma^\mu, \gamma^\nu]$.** Some references define $\sigma^{\mu\nu} = (i/2)[\gamma^\mu, \gamma^\nu]$ while others use $\sigma^{\mu\nu} = -(i/2)[\gamma^\mu, \gamma^\nu]$. FeynCalc uses $\sigma^{\mu\nu} = (i/2)(\gamma^\mu\gamma^\nu - \gamma^\nu\gamma^\mu)$. Check sign conventions when comparing with literature.
 

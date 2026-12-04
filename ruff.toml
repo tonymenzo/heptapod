@@ -15,6 +15,8 @@ include = [
   "tools/sherpa/**/*.py",
   "tools/cpp/**/*.py",
   "tools/events/**/*.py",
+  "tools/truth/**/*.py",
+  "tools/selection/**/*.py",
   "tools/event_io.py",
   "tools/tests/**/*.py",
   "skills/pythia/references/*.py",

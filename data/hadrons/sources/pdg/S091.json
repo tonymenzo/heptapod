@@ -1,0 +1,818 @@
+{
+  "status_code": 200,
+  "status_message": "OK",
+  "request_timestamp": "2026-11-13 10:51:49 PST",
+  "request_url": "https://pdgapi.lbl.gov/summaries/S091",
+  "edition": "2026",
+  "about": "For further information see https://pdg.lbl.gov/api",
+  "pdgid": "S091",
+  "description": "B_c()+",
+  "summaries": {
+    "properties": [
+      {
+        "pdgid": "S091M",
+        "description": "B_c+ MASS",
+        "pdg_values": [
+          {
+            "value": 6274.47,
+            "error_positive": 0.3190611226708764,
+            "error_negative": 0.3190611226708764,
+            "value_text": "6274.47+-0.32",
+            "unit": "MeV",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S091A01",
+        "description": "mass(B_c^+)-mass(B_s^0)",
+        "pdg_values": [
+          {
+            "value": 907.75,
+            "error_positive": 0.4580392996239515,
+            "error_negative": 0.4580392996239515,
+            "value_text": "907.8+-0.5",
+            "unit": "MeV",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S091T",
+        "description": "B_c+ MEAN LIFE",
+        "pdg_values": [
+          {
+            "value": 5.1E-13,
+            "error_positive": 9.0E-15,
+            "error_negative": 9.0E-15,
+            "value_text": "0.510+-0.009E-12",
+            "unit": "s",
+            "comment": "(Produced by HFLAV)",
+            "type": "OUR EVALUATION"
+          }
+        ]
+      },
+      {
+        "pdgid": "S091FL1",
+        "description": "Gamma(L)/Gamma in B_c+ --> J/psi D_s*+",
+        "pdg_values": [
+          {
+            "value": 0.3404651162790698,
+            "error_positive": 0.09482746470308855,
+            "error_negative": 0.09482746470308855,
+            "value_text": "0.34+-0.09",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S091A00",
+        "description": "A(P)(B_c+)",
+        "pdg_values": [
+          {
+            "value": -0.009543946932006633,
+            "error_positive": 0.01028950744767477,
+            "error_negative": 0.01028950744767477,
+            "value_text": "-0.010+-0.010",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      }
+    ],
+    "branching_fractions": [
+      {
+        "pdgid": "S091.1",
+        "description": "B_c()+ --> J/psi(1S) lepton+ nu_lepton anything",
+        "mode_number": 1,
+        "section": "",
+        "pdg_values": [
+          {
+            "value_text": "seen",
+            "type": "OUR EVALUATION"
+          }
+        ]
+      },
+      {
+        "pdgid": "S091.19",
+        "description": "B_c()+ --> J/psi(1S) mu+ nu_mu",
+        "mode_number": 2,
+        "section": "",
+        "pdg_values": [
+          {
+            "value_text": "seen",
+            "type": "OUR EVALUATION"
+          }
+        ]
+      },
+      {
+        "pdgid": "S091.32",
+        "description": "B_c()+ --> J/psi(1S) tau+ nu_tau",
+        "mode_number": 3,
+        "section": "",
+        "pdg_values": [
+          {
+            "value_text": "seen",
+            "type": "OUR EVALUATION"
+          }
+        ]
+      },
+      {
+        "pdgid": "S091.2",
+        "description": "B_c()+ --> J/psi(1S) pi+",
+        "mode_number": 4,
+        "section": "",
+        "pdg_values": [
+          {
+            "value_text": "seen",
+            "type": "OUR EVALUATION"
+          }
+        ]
+      },
+      {
+        "pdgid": "S091.14",
+        "description": "B_c()+ --> J/psi(1S) K+",
+        "mode_number": 5,
+        "section": "",
+        "pdg_values": [
+          {
+            "value_text": "seen",
+            "type": "OUR EVALUATION"
+          }
+        ]
+      },
+      {
+        "pdgid": "S091.56",
+        "description": "B_c()+ --> J/psi(1S) pi+ pi0",
+        "mode_number": 6,
+        "section": "",
+        "pdg_values": "no summary value"
+      },
+      {
+        "pdgid": "S091.3",
+        "description": "B_c()+ --> J/psi(1S) pi+ pi+ pi-",
+        "mode_number": 7,
+        "section": "",
+        "pdg_values": [
+          {
+            "value_text": "seen",
+            "type": "OUR EVALUATION"
+          }
+        ]
+      },
+      {
+        "pdgid": "S091.51",
+        "description": "B_c()+ --> J/psi(1S) K+ pi- pi+",
+        "mode_number": 8,
+        "section": "",
+        "pdg_values": "no summary value"
+      },
+      {
+        "pdgid": "S091.52",
+        "description": "B_c()+ --> J/psi(1S) K+ K- K+",
+        "mode_number": 9,
+        "section": "",
+        "pdg_values": "no summary value"
+      },
+      {
+        "pdgid": "S091.4",
+        "description": "B_c()+ --> J/psi(1S) a_1(1260)",
+        "mode_number": 10,
+        "section": "",
+        "pdg_values": [
+          {
+            "value_text": "not seen",
+            "type": "OUR EVALUATION"
+          }
+        ]
+      },
+      {
+        "pdgid": "S091.17",
+        "description": "B_c()+ --> J/psi(1S) K+ K- pi+",
+        "mode_number": 11,
+        "section": "",
+        "pdg_values": [
+          {
+            "value_text": "seen",
+            "type": "OUR EVALUATION"
+          }
+        ]
+      },
+      {
+        "pdgid": "S091.18",
+        "description": "B_c()+ --> J/psi(1S) pi+ pi+ pi+ pi- pi-",
+        "mode_number": 12,
+        "section": "",
+        "pdg_values": [
+          {
+            "value_text": "seen",
+            "type": "OUR EVALUATION"
+          }
+        ]
+      },
+      {
+        "pdgid": "S091.11",
+        "description": "B_c()+ --> psi(2S) pi+",
+        "mode_number": 13,
+        "section": "",
+        "pdg_values": [
+          {
+            "value_text": "seen",
+            "type": "OUR EVALUATION"
+          }
+        ]
+      },
+      {
+        "pdgid": "S091.62",
+        "description": "B_c()+ --> psi(2S) pi+ , psi(2S) --> J/psi pi+ pi-",
+        "mode_number": 14,
+        "section": "",
+        "pdg_values": "no summary value"
+      },
+      {
+        "pdgid": "S091.53",
+        "description": "B_c()+ --> psi(2S) pi+ pi- pi+",
+        "mode_number": 15,
+        "section": "",
+        "pdg_values": "no summary value"
+      },
+      {
+        "pdgid": "S091.54",
+        "description": "B_c()+ --> psi(2S) K+ K- pi+",
+        "mode_number": 16,
+        "section": "",
+        "pdg_values": "no summary value"
+      },
+      {
+        "pdgid": "S091.22",
+        "description": "B_c()+ --> J/psi(1S) D0 K+",
+        "mode_number": 17,
+        "section": "",
+        "pdg_values": [
+          {
+            "value_text": "seen",
+            "type": "OUR EVALUATION"
+          }
+        ]
+      },
+      {
+        "pdgid": "S091.23",
+        "description": "B_c()+ --> J/psi(1S) D^*(2007)0 K+",
+        "mode_number": 18,
+        "section": "",
+        "pdg_values": [
+          {
+            "value_text": "seen",
+            "type": "OUR EVALUATION"
+          }
+        ]
+      },
+      {
+        "pdgid": "S091.24",
+        "description": "B_c()+ --> J/psi(1S) D^*(2010)+ K^*()0",
+        "mode_number": 19,
+        "section": "",
+        "pdg_values": [
+          {
+            "value_text": "seen",
+            "type": "OUR EVALUATION"
+          }
+        ]
+      },
+      {
+        "pdgid": "S091.25",
+        "description": "B_c()+ --> J/psi(1S) D+ K^*()0",
+        "mode_number": 20,
+        "section": "",
+        "pdg_values": [
+          {
+            "value_text": "seen",
+            "type": "OUR EVALUATION"
+          }
+        ]
+      },
+      {
+        "pdgid": "S091.12",
+        "description": "B_c()+ --> J/psi(1S) D_s()+",
+        "mode_number": 21,
+        "section": "",
+        "pdg_values": [
+          {
+            "value_text": "seen",
+            "type": "OUR EVALUATION"
+          }
+        ]
+      },
+      {
+        "pdgid": "S091.13",
+        "description": "B_c()+ --> J/psi(1S) D_s^*()+",
+        "mode_number": 22,
+        "section": "",
+        "pdg_values": [
+          {
+            "value_text": "seen",
+            "type": "OUR EVALUATION"
+          }
+        ]
+      },
+      {
+        "pdgid": "S091.20",
+        "description": "B_c()+ --> J/psi(1S) p pbar pi+",
+        "mode_number": 23,
+        "section": "",
+        "pdg_values": [
+          {
+            "value_text": "seen",
+            "type": "OUR EVALUATION"
+          }
+        ]
+      },
+      {
+        "pdgid": "S091.26",
+        "description": "B_c()+ --> chi_c0() pi+",
+        "mode_number": 24,
+        "section": "",
+        "pdg_values": "no summary value"
+      },
+      {
+        "pdgid": "S091.58",
+        "description": "B_c()+ --> chi_c1 pi+",
+        "mode_number": 25,
+        "section": "",
+        "pdg_values": "no summary value"
+      },
+      {
+        "pdgid": "S091.57",
+        "description": "B_c()+ --> chi_c2 pi+",
+        "mode_number": 26,
+        "section": "",
+        "pdg_values": "no summary value"
+      },
+      {
+        "pdgid": "S091.61",
+        "description": "B_c()+ --> chi_c1(3872) pi+ , chi_c1(3872) --> J/psi pi+ pi-",
+        "mode_number": 27,
+        "section": "",
+        "pdg_values": "no summary value"
+      },
+      {
+        "pdgid": "S091.21",
+        "description": "B_c()+ --> p pbar pi+",
+        "mode_number": 28,
+        "section": "",
+        "pdg_values": [
+          {
+            "value_text": "not seen",
+            "type": "OUR EVALUATION"
+          }
+        ]
+      },
+      {
+        "pdgid": "S091.27",
+        "description": "B_c()+ --> D0 K+",
+        "mode_number": 29,
+        "section": "",
+        "pdg_values": [
+          {
+            "value_text": "seen",
+            "type": "OUR EVALUATION"
+          }
+        ]
+      },
+      {
+        "pdgid": "S091.28",
+        "description": "B_c()+ --> D0 pi+",
+        "mode_number": 30,
+        "section": "",
+        "pdg_values": [
+          {
+            "value_text": "not seen",
+            "type": "OUR EVALUATION"
+          }
+        ]
+      },
+      {
+        "pdgid": "S091.29",
+        "description": "B_c()+ --> D^*()0 pi+",
+        "mode_number": 31,
+        "section": "",
+        "pdg_values": [
+          {
+            "value_text": "not seen",
+            "type": "OUR EVALUATION"
+          }
+        ]
+      },
+      {
+        "pdgid": "S091.31",
+        "description": "B_c()+ --> D^*()0 K+",
+        "mode_number": 32,
+        "section": "",
+        "pdg_values": [
+          {
+            "value_text": "not seen",
+            "type": "OUR EVALUATION"
+          }
+        ]
+      },
+      {
+        "pdgid": "S091.33",
+        "description": "B_c()+ --> D_s()+ Dbar0",
+        "mode_number": 33,
+        "section": "",
+        "pdg_values": [
+          {
+            "value": 7.2E-4,
+            "value_text": "<7.2 E-4",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S091.35",
+        "description": "B_c()+ --> D_s()+ D0",
+        "mode_number": 34,
+        "section": "",
+        "pdg_values": [
+          {
+            "value": 3.0E-4,
+            "value_text": "<3.0 E-4",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S091.36",
+        "description": "B_c()+ --> D+ Dbar0",
+        "mode_number": 35,
+        "section": "",
+        "pdg_values": [
+          {
+            "value": 1.9E-4,
+            "value_text": "<1.9 E-4",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S091.37",
+        "description": "B_c()+ --> D+ D0",
+        "mode_number": 36,
+        "section": "",
+        "pdg_values": [
+          {
+            "value": 1.4E-4,
+            "value_text": "<1.4 E-4",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S091.38",
+        "description": "B_c()+ --> D_s^*()+ Dbar0",
+        "mode_number": 37,
+        "section": "",
+        "pdg_values": [
+          {
+            "value": 5.3E-4,
+            "value_text": "<5.3 E-4",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S091.39",
+        "description": "B_c()+ --> D_s()+ Dbar^*(2007)0",
+        "mode_number": 38,
+        "section": "",
+        "pdg_values": [
+          {
+            "value": 4.600000000000001E-4,
+            "value_text": "<4.6 E-4",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S091.40",
+        "description": "B_c()+ --> D_s^*()+ D0",
+        "mode_number": 39,
+        "section": "",
+        "pdg_values": [
+          {
+            "value": 9.0E-4,
+            "value_text": "<9 E-4",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S091.41",
+        "description": "B_c()+ --> D_s()+ D^*(2007)0",
+        "mode_number": 40,
+        "section": "",
+        "pdg_values": [
+          {
+            "value": 6.6E-4,
+            "value_text": "<6.6 E-4",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S091.5",
+        "description": "B_c()+ --> D^*(2010)+ Dbar0",
+        "mode_number": 41,
+        "section": "",
+        "pdg_values": [
+          {
+            "value": 3.8E-4,
+            "value_text": "<3.8 E-4",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S091.49",
+        "description": "B_c()+ --> D^*(2010)+ Dbar0 , D^*()+ --> D+ pi0 / gamma",
+        "mode_number": 42,
+        "section": "",
+        "pdg_values": [
+          {
+            "value_text": "not seen",
+            "type": "OUR EVALUATION"
+          }
+        ]
+      },
+      {
+        "pdgid": "S091.42",
+        "description": "B_c()+ --> D+ Dbar^*(2007)0",
+        "mode_number": 43,
+        "section": "",
+        "pdg_values": [
+          {
+            "value": 6.500000000000001E-4,
+            "value_text": "<6.5 E-4",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S091.50",
+        "description": "B_c()+ --> D^*(2007)+ D0",
+        "mode_number": 44,
+        "section": "",
+        "pdg_values": [
+          {
+            "value": 2.0E-4,
+            "value_text": "<2.0 E-4",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S091.43",
+        "description": "B_c()+ --> D^*(2010)+ D0 , D^*()+ --> D+ pi0 / gamma",
+        "mode_number": 45,
+        "section": "",
+        "pdg_values": [
+          {
+            "value_text": "not seen",
+            "type": "OUR EVALUATION"
+          }
+        ]
+      },
+      {
+        "pdgid": "S091.44",
+        "description": "B_c()+ --> D+ D^*(2007)0",
+        "mode_number": 46,
+        "section": "",
+        "pdg_values": [
+          {
+            "value": 3.7E-4,
+            "value_text": "<3.7 E-4",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S091.45",
+        "description": "B_c()+ --> D_s^*()+ Dbar^*(2007)0",
+        "mode_number": 47,
+        "section": "",
+        "pdg_values": [
+          {
+            "value": 0.0013,
+            "value_text": "<1.3 E-3",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S091.46",
+        "description": "B_c()+ --> D_s^*()+ D^*(2007)0",
+        "mode_number": 48,
+        "section": "",
+        "pdg_values": [
+          {
+            "value": 0.0013,
+            "value_text": "<1.3 E-3",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S091.47",
+        "description": "B_c()+ --> D^*(2010)+ Dbar^*(2007)0",
+        "mode_number": 49,
+        "section": "",
+        "pdg_values": [
+          {
+            "value": 0.001,
+            "value_text": "<1.0 E-3",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S091.48",
+        "description": "B_c()+ --> D^*(2010)+ D^*(2007)0",
+        "mode_number": 50,
+        "section": "",
+        "pdg_values": [
+          {
+            "value": 7.700000000000001E-4,
+            "value_text": "<7.7 E-4",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S091.6",
+        "description": "B_c()+ --> D+ K^*()0",
+        "mode_number": 51,
+        "section": "",
+        "pdg_values": [
+          {
+            "value_text": "not seen",
+            "type": "OUR EVALUATION"
+          }
+        ]
+      },
+      {
+        "pdgid": "S091.7",
+        "description": "B_c()+ --> D+ Kbar^*()0",
+        "mode_number": 52,
+        "section": "",
+        "pdg_values": [
+          {
+            "value_text": "not seen",
+            "type": "OUR EVALUATION"
+          }
+        ]
+      },
+      {
+        "pdgid": "S091.8",
+        "description": "B_c()+ --> D_s()+ K^*()0",
+        "mode_number": 53,
+        "section": "",
+        "pdg_values": [
+          {
+            "value_text": "not seen",
+            "type": "OUR EVALUATION"
+          }
+        ]
+      },
+      {
+        "pdgid": "S091.9",
+        "description": "B_c()+ --> D_s()+ Kbar^*()0",
+        "mode_number": 54,
+        "section": "",
+        "pdg_values": [
+          {
+            "value_text": "not seen",
+            "type": "OUR EVALUATION"
+          }
+        ]
+      },
+      {
+        "pdgid": "S091.10",
+        "description": "B_c()+ --> D_s()+ phi",
+        "mode_number": 55,
+        "section": "",
+        "pdg_values": [
+          {
+            "value_text": "not seen",
+            "type": "OUR EVALUATION"
+          }
+        ]
+      },
+      {
+        "pdgid": "S091.15",
+        "description": "B_c()+ --> K+ K0",
+        "mode_number": 56,
+        "section": "",
+        "pdg_values": [
+          {
+            "value_text": "not seen",
+            "type": "OUR EVALUATION"
+          }
+        ]
+      },
+      {
+        "pdgid": "S091.66",
+        "description": "B_c()+ --> pi+ B^*()0 , B^*()0 --> mu+ mu-",
+        "mode_number": 57,
+        "section": "",
+        "pdg_values": "no summary value"
+      },
+      {
+        "pdgid": "S091.65",
+        "description": "B_c()+ --> pi+ B_s^*()0 , B_s^*()0 --> mu+ mu-",
+        "mode_number": 58,
+        "section": "",
+        "pdg_values": "no summary value"
+      },
+      {
+        "pdgid": "S091.16",
+        "description": "B_c()+ --> B_s()0 pi+ / B(bbar --> B_s)",
+        "mode_number": 59,
+        "section": "",
+        "pdg_values": [
+          {
+            "value_text": "seen",
+            "type": "OUR EVALUATION"
+          }
+        ]
+      },
+      {
+        "pdgid": "S091.55",
+        "description": "B_c()+ --> B_s()0 pi+",
+        "mode_number": 60,
+        "section": "",
+        "pdg_values": "no summary value"
+      },
+      {
+        "pdgid": "S091.59",
+        "description": "B_c()+ --> pi+ mu+ mu-",
+        "mode_number": 61,
+        "section": "",
+        "pdg_values": "no summary value"
+      },
+      {
+        "pdgid": "S091.60",
+        "description": "B_c()+ --> D_s()+ mu+ mu-",
+        "mode_number": 62,
+        "section": "",
+        "pdg_values": "no summary value"
+      }
+    ]
+  }
+}

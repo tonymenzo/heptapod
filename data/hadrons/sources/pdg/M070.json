@@ -1,0 +1,6165 @@
+{
+  "status_code": 200,
+  "status_message": "OK",
+  "request_timestamp": "2026-11-11 11:35:05 PST",
+  "request_url": "https://pdgapi.lbl.gov/summaries/M070",
+  "edition": "2026",
+  "about": "For further information see https://pdg.lbl.gov/api",
+  "pdgid": "M070",
+  "description": "J/psi(1S)",
+  "summaries": {
+    "properties": [
+      {
+        "pdgid": "M070M",
+        "description": "J/psi(1S) MASS",
+        "pdg_values": [
+          {
+            "value": 3096.900354542921,
+            "error_positive": 0.006185881129937449,
+            "error_negative": 0.006185881129937449,
+            "value_text": "3096.900+-0.006",
+            "unit": "MeV",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070W",
+        "description": "J/psi(1S) WIDTH",
+        "pdg_values": [
+          {
+            "value": 92.6029482296019,
+            "error_positive": 1.718251160572071,
+            "error_negative": 1.71191328371001,
+            "value_text": "92.6+-1.7",
+            "unit": "keV",
+            "scale_factor": 1.065406,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      }
+    ],
+    "branching_fractions": [
+      {
+        "pdgid": "M070.3",
+        "description": "J/psi(1S) --> hadrons",
+        "mode_number": 1,
+        "pdg_values": [
+          {
+            "value": 0.8769411764705882,
+            "error_positive": 0.00485071250072666,
+            "error_negative": 0.00485071250072666,
+            "value_text": "(87.7+-0.5)E-2",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.4",
+        "description": "J/psi(1S) --> virtual gamma --> hadrons",
+        "mode_number": 2,
+        "pdg_values": [
+          {
+            "value": 0.1346,
+            "error_positive": 7.0E-4,
+            "error_negative": 7.0E-4,
+            "value_text": "(13.46+-0.07)E-2",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.249",
+        "description": "J/psi(1S) --> g g g",
+        "mode_number": 3,
+        "pdg_values": [
+          {
+            "value": 0.6409999999999999,
+            "error_positive": 0.01,
+            "error_negative": 0.01,
+            "value_text": "(64.1+-1.0)E-2",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.250",
+        "description": "J/psi(1S) --> gamma g g",
+        "mode_number": 4,
+        "pdg_values": [
+          {
+            "value": 0.08789999999999999,
+            "error_positive": 0.0105,
+            "error_negative": 0.0105,
+            "value_text": "(8.8+-1.1)E-2",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.1",
+        "description": "J/psi(1S) --> e+ e-",
+        "mode_number": 5,
+        "pdg_values": [
+          {
+            "value": 0.0597104969174883,
+            "error_positive": 3.20822910836268E-4,
+            "error_negative": 3.20822910836268E-4,
+            "value_text": "(5.971+-0.032)E-2",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.5",
+        "description": "J/psi(1S) --> e+ e- gamma",
+        "mode_number": 6,
+        "pdg_values": [
+          {
+            "value": 0.0088,
+            "error_positive": 0.001360147050873544,
+            "error_negative": 0.001360147050873544,
+            "value_text": "(8.8+-1.4)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.2",
+        "description": "J/psi(1S) --> mu+ mu-",
+        "mode_number": 7,
+        "pdg_values": [
+          {
+            "value": 0.05961220553898916,
+            "error_positive": 3.297793587680668E-4,
+            "error_negative": 3.297793587680668E-4,
+            "value_text": "(5.961+-0.033)E-2",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.472",
+        "description": "J/psi(1S) --> e+ e- e+ e-",
+        "mode_number": 8,
+        "pdg_values": [
+          {
+            "value": 5.480000000000001E-5,
+            "error_positive": 5.464430436925701E-6,
+            "error_negative": 5.464430436925701E-6,
+            "value_text": "(5.5+-0.5)E-5",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.473",
+        "description": "J/psi(1S) --> e+ e- mu+ mu-",
+        "mode_number": 9,
+        "pdg_values": [
+          {
+            "value": 3.53E-5,
+            "error_positive": 2.555386467836128E-6,
+            "error_negative": 2.555386467836128E-6,
+            "value_text": "(3.53+-0.26)E-5",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.471",
+        "description": "J/psi(1S) --> mu+ mu- mu+ mu-",
+        "mode_number": 10,
+        "pdg_values": [
+          {
+            "value": 1.112320156830492E-6,
+            "error_positive": 1.084818695160285E-7,
+            "error_negative": 1.061002167253378E-7,
+            "value_text": "(1.11+-0.11)E-6",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.20",
+        "description": "J/psi(1S) --> rho pi",
+        "mode_number": 11,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 0.01877780202545249,
+            "error_positive": 0.001173233837012903,
+            "error_negative": 0.001173233837012903,
+            "value_text": "(1.88+-0.12)E-2",
+            "scale_factor": 2.610604,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.21",
+        "description": "J/psi(1S) --> rho0 pi0",
+        "mode_number": 12,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 0.006159119064348417,
+            "error_positive": 6.43390845521551E-4,
+            "error_negative": 6.43390845521551E-4,
+            "value_text": "(6.2+-0.6)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.442",
+        "description": "J/psi(1S) --> a_2(1320)0 pi+ pi- --> 2 (pi+ pi- ) pi0",
+        "mode_number": 13,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 0.00284,
+            "error_positive": 6.053098380168622E-4,
+            "error_negative": 6.053098380168622E-4,
+            "value_text": "(2.8+-0.6)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.443",
+        "description": "J/psi(1S) --> a_2(1320)+ pi- pi0 + c.c --> 2 (pi+ pi- ) pi0",
+        "mode_number": 14,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 0.00367,
+            "error_positive": 7.355270219373317E-4,
+            "error_negative": 7.355270219373317E-4,
+            "value_text": "(3.7+-0.7)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.43",
+        "description": "J/psi(1S) --> a_2(1320) rho",
+        "mode_number": 15,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 0.01087591700629863,
+            "error_positive": 0.002248749189192689,
+            "error_negative": 0.002248749189192689,
+            "value_text": "(1.09+-0.22)E-2",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.239",
+        "description": "J/psi(1S) --> eta pi+ pi-",
+        "mode_number": 16,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 3.78E-4,
+            "error_positive": 6.800000000000001E-5,
+            "error_negative": 6.800000000000001E-5,
+            "value_text": "(3.8+-0.7)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.22",
+        "description": "J/psi(1S) --> eta rho",
+        "mode_number": 17,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 1.934719626168224E-4,
+            "error_positive": 2.309367352781592E-5,
+            "error_negative": 2.309367352781592E-5,
+            "value_text": "(1.93+-0.23)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.420",
+        "description": "J/psi(1S) --> eta pi+ pi- pi0",
+        "mode_number": 18,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 0.01171845772457131,
+            "error_positive": 0.002026426369843975,
+            "error_negative": 0.002026512267239801,
+            "value_text": "(1.17+-0.20)E-2",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.422",
+        "description": "J/psi(1S) --> eta pi+ pi- 3 pi0",
+        "mode_number": 19,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 0.004870429743763252,
+            "error_positive": 0.001044140336887167,
+            "error_negative": 0.001044169133991413,
+            "value_text": "(4.9+-1.0)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.287",
+        "description": "J/psi(1S) --> eta phi(2170) --> eta phi f_0(980) --> eta phi pi+ pi-",
+        "mode_number": 20,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 1.2E-4,
+            "error_positive": 3.956008088970496E-5,
+            "error_negative": 3.956008088970496E-5,
+            "value_text": "(1.2+-0.4)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.253",
+        "description": "J/psi(1S) --> eta phi(2170) --> eta K^*(892)0 Kbar^*(892)0",
+        "mode_number": 21,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 2.52E-4,
+            "value_text": "<2.52 E-4",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.455",
+        "description": "J/psi(1S) --> eta K+ K-",
+        "mode_number": 22,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 8.608345721841485E-4,
+            "error_positive": 2.97367581272791E-4,
+            "error_negative": 2.973707400761333E-4,
+            "value_text": "(8.6+-3.0)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.230",
+        "description": "J/psi(1S) --> eta K+- K0S pi-+",
+        "mode_number": 23,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 0.00218,
+            "error_positive": 4.049691346263318E-4,
+            "error_negative": 4.049691346263318E-4,
+            "value_text": "(2.2+-0.4)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.252",
+        "description": "J/psi(1S) --> eta K^*(892)0 Kbar^*(892)0",
+        "mode_number": 24,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 0.00115,
+            "error_positive": 2.555386467836128E-4,
+            "error_negative": 2.555386467836128E-4,
+            "value_text": "(1.15+-0.26)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.23",
+        "description": "J/psi(1S) --> rho eta^'(958)",
+        "mode_number": 25,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 8.106382743573205E-5,
+            "error_positive": 8.054003250082931E-6,
+            "error_negative": 8.054003250082931E-6,
+            "value_text": "(8.1+-0.8)E-5",
+            "scale_factor": 1.598185,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.415",
+        "description": "J/psi(1S) --> rho+- pi-+ pi+ pi- 2pi0",
+        "mode_number": 26,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 0.02803213648710797,
+            "error_positive": 0.008049265256041039,
+            "error_negative": 0.008049389002259233,
+            "value_text": "(2.8+-0.8)E-2",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.416",
+        "description": "J/psi(1S) --> rho+ rho- pi+ pi- pi0",
+        "mode_number": 27,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 0.005787279790886806,
+            "error_positive": 0.003591548014949631,
+            "error_negative": 0.003591559835717307,
+            "value_text": "(6+-4)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.444",
+        "description": "J/psi(1S) --> rho+ K+ K- pi- + c.c --> K+ K- pi+ pi- pi0",
+        "mode_number": 28,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 0.00353,
+            "error_positive": 8.256512580987206E-4,
+            "error_negative": 8.256512580987206E-4,
+            "value_text": "(3.5+-0.8)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.342",
+        "description": "J/psi(1S) --> rho-+ K+- K0S",
+        "mode_number": 29,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 0.001880865932038212,
+            "error_positive": 3.899913917306644E-4,
+            "error_negative": 3.900028900236907E-4,
+            "value_text": "(1.9+-0.4)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.435",
+        "description": "J/psi(1S) --> h_1(1415) eta^' --> gamma eta eta^'",
+        "mode_number": 30,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": "no summary value"
+      },
+      {
+        "pdgid": "M070.437",
+        "description": "J/psi(1S) --> h_1(1595) eta^' --> gamma eta eta^'",
+        "mode_number": 31,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": "no summary value"
+      },
+      {
+        "pdgid": "M070.310",
+        "description": "J/psi(1S) --> rho(1450) pi",
+        "mode_number": 32,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value_text": "seen",
+            "type": "OUR ESTIMATE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.328",
+        "description": "J/psi(1S) --> rho(1450) pi --> pi+ pi- pi0",
+        "mode_number": 33,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 2.2E-4,
+            "error_positive": 1.118033988749895E-4,
+            "error_negative": 1.118033988749895E-4,
+            "value_text": "(2.2+-1.1)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.329",
+        "description": "J/psi(1S) --> rho(1450)+- pi-+ --> K0S K+- pi-+",
+        "mode_number": 34,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 3.332773972882615E-4,
+            "error_positive": 6.070039533229945E-5,
+            "error_negative": 6.067494581094309E-5,
+            "value_text": "(3.3+-0.6)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.312",
+        "description": "J/psi(1S) --> rho(1450)0 pi0 --> K+ K- pi0",
+        "mode_number": 35,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 2.6784E-4,
+            "error_positive": 6.117000000000001E-5,
+            "error_negative": 6.117000000000001E-5,
+            "value_text": "(2.7+-0.6)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.345",
+        "description": "J/psi(1S) --> rho(1450) eta^'(958) --> pi+ pi- eta^'(958)",
+        "mode_number": 36,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 3.28E-6,
+            "error_positive": 7.043436661176134E-7,
+            "error_negative": 7.043436661176134E-7,
+            "value_text": "(3.3+-0.7)E-6",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.325",
+        "description": "J/psi(1S) --> rho(1700) pi",
+        "mode_number": 37,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value_text": "seen",
+            "type": "OUR ESTIMATE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.313",
+        "description": "J/psi(1S) --> rho(1700) pi --> pi+ pi- pi0",
+        "mode_number": 38,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 1.597016578799696E-4,
+            "error_positive": 1.076614127725686E-4,
+            "error_negative": 1.076581186952905E-4,
+            "value_text": "(1.6+-1.1)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.326",
+        "description": "J/psi(1S) --> rho(2150) pi",
+        "mode_number": 39,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value_text": "seen",
+            "type": "OUR ESTIMATE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.314",
+        "description": "J/psi(1S) --> rho(2150) pi --> pi+ pi- pi0",
+        "mode_number": 40,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 7.98508289399848E-6,
+            "error_positive": 3.997635945270349E-5,
+            "error_negative": 3.997633727461553E-5,
+            "value_text": "(10+-40)E-6",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.316",
+        "description": "J/psi(1S) --> rho_3(1690) pi --> pi+ pi- pi0",
+        "mode_number": 41,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": "no summary value"
+      },
+      {
+        "pdgid": "M070.32",
+        "description": "J/psi(1S) --> omega pi0",
+        "mode_number": 42,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 4.541426561381107E-4,
+            "error_positive": 5.373979310073857E-5,
+            "error_negative": 5.373979310073857E-5,
+            "value_text": "(4.5+-0.5)E-4",
+            "scale_factor": 1.445512,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.327",
+        "description": "J/psi(1S) --> omega pi0 --> pi+ pi- pi0",
+        "mode_number": 43,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 1.597016578799696E-5,
+            "error_positive": 7.221374465974381E-6,
+            "error_negative": 7.220883352199057E-6,
+            "value_text": "(1.6+-0.7)E-5",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.24",
+        "description": "J/psi(1S) --> omega pi+ pi-",
+        "mode_number": 44,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 0.008539002517641798,
+            "error_positive": 9.637112868028183E-4,
+            "error_negative": 9.637294363528224E-4,
+            "value_text": "(8.5+-1.0)E-3",
+            "scale_factor": 1.265301,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.140",
+        "description": "J/psi(1S) --> omega pi0 pi0",
+        "mode_number": 45,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 0.0034,
+            "error_positive": 7.615773105863909E-4,
+            "error_negative": 7.615773105863909E-4,
+            "value_text": "(3.4+-0.8)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.421",
+        "description": "J/psi(1S) --> omega 3 pi0",
+        "mode_number": 46,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 0.001904867537964916,
+            "error_positive": 5.578230878662721E-4,
+            "error_negative": 5.578355762330169E-4,
+            "value_text": "(1.9+-0.6)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.28",
+        "description": "J/psi(1S) --> omega f_2(1270)",
+        "mode_number": 47,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 0.004259459459459459,
+            "error_positive": 5.881716976750461E-4,
+            "error_negative": 5.881716976750461E-4,
+            "value_text": "(4.3+-0.6)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.30",
+        "description": "J/psi(1S) --> omega eta",
+        "mode_number": 48,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 0.001742787269292155,
+            "error_positive": 2.033504703577518E-4,
+            "error_negative": 2.033504703577518E-4,
+            "value_text": "(1.74+-0.20)E-3",
+            "scale_factor": 1.56225,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.211",
+        "description": "J/psi(1S) --> omega pi+ pi- pi0",
+        "mode_number": 49,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 0.003978754856234679,
+            "error_positive": 6.565563662039724E-4,
+            "error_negative": 6.565869288782904E-4,
+            "value_text": "(4.0+-0.7)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.360",
+        "description": "J/psi(1S) --> omega pi0 eta",
+        "mode_number": 50,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 3.444973206957827E-4,
+            "error_positive": 1.73285305325309E-4,
+            "error_negative": 1.732866202041685E-4,
+            "value_text": "(3.4+-1.7)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.26",
+        "description": "J/psi(1S) --> omega pi+ pi+ pi- pi-",
+        "mode_number": 51,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 0.0085,
+            "error_positive": 0.0034,
+            "error_negative": 0.0034,
+            "value_text": "(8.5+-3.4)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.412",
+        "description": "J/psi(1S) --> omega pi+ pi- 2pi0",
+        "mode_number": 52,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 0.03343650465576713,
+            "error_positive": 0.005428167017974932,
+            "error_negative": 0.005428562430254798,
+            "value_text": "(3.3+-0.5)E-2",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.385",
+        "description": "J/psi(1S) --> omega eta^' pi+ pi-",
+        "mode_number": 53,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 0.00112,
+            "error_positive": 1.315294643796591E-4,
+            "error_negative": 1.315294643796591E-4,
+            "value_text": "(1.12+-0.13)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.31",
+        "description": "J/psi(1S) --> omega eta^'(958)",
+        "mode_number": 54,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 1.893102797740126E-4,
+            "error_positive": 1.80086768606469E-5,
+            "error_negative": 1.787799324884392E-5,
+            "value_text": "(1.89+-0.18)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.150",
+        "description": "J/psi(1S) --> omega f_0(980)",
+        "mode_number": 55,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 1.41E-4,
+            "error_positive": 5.420332093147061E-5,
+            "error_negative": 5.420332093147061E-5,
+            "value_text": "(1.4+-0.5)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.130",
+        "description": "J/psi(1S) --> omega f_0(1710) --> omega K Kbar",
+        "mode_number": 56,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 4.8E-4,
+            "error_positive": 1.140175425099138E-4,
+            "error_negative": 1.140175425099138E-4,
+            "value_text": "(4.8+-1.1)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.105",
+        "description": "J/psi(1S) --> omega f_1(1420)",
+        "mode_number": 57,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 6.8E-4,
+            "error_positive": 2.549509756796392E-4,
+            "error_negative": 2.334523505985751E-4,
+            "value_text": "(6.8+-2.4)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.29",
+        "description": "J/psi(1S) --> omega f_2^'(1525)",
+        "mode_number": 58,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 2.2E-4,
+            "value_text": "<2.2 E-4",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.263",
+        "description": "J/psi(1S) --> omega X(1835) --> omega p pbar",
+        "mode_number": 59,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 3.9E-6,
+            "value_text": "<3.9 E-6",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 95.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.478",
+        "description": "J/psi(1S) --> omega K+ K- eta",
+        "mode_number": 60,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 3.33E-4,
+            "error_positive": 1.216552506059644E-5,
+            "error_negative": 1.216552506059644E-5,
+            "value_text": "(3.33+-0.12)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.386",
+        "description": "J/psi(1S) --> omega X(1835) , X --> eta^' pi+ pi-",
+        "mode_number": 61,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 6.2E-5,
+            "value_text": "<6.2 E-5",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.441",
+        "description": "J/psi(1S) --> omega K+ K-",
+        "mode_number": 62,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 0.001523881984019413,
+            "error_positive": 3.050090019548984E-4,
+            "error_negative": 3.050139682947853E-4,
+            "value_text": "(1.52+-0.31)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.101",
+        "description": "J/psi(1S) --> omega K+- K0S pi-+",
+        "mode_number": 63,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 0.003440229938995777,
+            "error_positive": 4.527030242397276E-4,
+            "error_negative": 4.527030242397276E-4,
+            "value_text": "(3.4+-0.5)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.27",
+        "description": "J/psi(1S) --> omega K Kbar",
+        "mode_number": 64,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 0.001917672629994984,
+            "error_positive": 4.049930798792021E-4,
+            "error_negative": 4.049930798792021E-4,
+            "value_text": "(1.9+-0.4)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.102",
+        "description": "J/psi(1S) --> omega K^*(892) Kbar + c.c.",
+        "mode_number": 65,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 0.006107423523358523,
+            "error_positive": 8.998734242799535E-4,
+            "error_negative": 8.998734242799535E-4,
+            "value_text": "(6.1+-0.9)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.355",
+        "description": "J/psi(1S) --> eta^' K^*()+- K-+",
+        "mode_number": 66,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 0.001483484162895928,
+            "error_positive": 1.280848606330139E-4,
+            "error_negative": 1.280848606330139E-4,
+            "value_text": "(1.48+-0.13)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.357",
+        "description": "J/psi(1S) --> eta^' K^*()0 Kbar0 + c.c.",
+        "mode_number": 67,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 0.00166,
+            "error_positive": 2.121320343559643E-4,
+            "error_negative": 2.121320343559643E-4,
+            "value_text": "(1.66+-0.21)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.353",
+        "description": "J/psi(1S) --> eta^' h_1(1415) --> eta^' K^* Kbar + c.c.",
+        "mode_number": 68,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 2.16E-4,
+            "error_positive": 3.138470965295043E-5,
+            "error_negative": 3.138470965295043E-5,
+            "value_text": "(2.16+-0.31)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.354",
+        "description": "J/psi(1S) --> eta^' h_1(1415) --> eta^' K^*()+- K-+",
+        "mode_number": 69,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 1.51E-4,
+            "error_positive": 2.284731931759172E-5,
+            "error_negative": 2.284731931759172E-5,
+            "value_text": "(1.51+-0.23)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.430",
+        "description": "J/psi(1S) --> eta^' h_1(1415) --> gamma eta^' eta^'",
+        "mode_number": 70,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 4.69E-7,
+            "error_positive": 1.089770618066022E-7,
+            "error_negative": 1.988064385275286E-7,
+            "value_text": "(4.7+1.1-2.0)E-7",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.331",
+        "description": "J/psi(1S) --> Kbar K^*(892) +c.c.",
+        "mode_number": 71,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value_text": "seen",
+            "type": "OUR ESTIMATE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.332",
+        "description": "J/psi(1S) --> Kbar K^*(892) +c.c. --> K0S K+- pi-+",
+        "mode_number": 72,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 0.004787556262632963,
+            "error_positive": 4.748783016953187E-4,
+            "error_negative": 4.742066856888802E-4,
+            "value_text": "(4.8+-0.5)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.121",
+        "description": "J/psi(1S) --> K+ K^*(892)- + c.c.",
+        "mode_number": 73,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 0.006037492987230462,
+            "error_positive": 8.427060996783589E-4,
+            "error_negative": 0.001040400270001198,
+            "value_text": "(6.0+0.8-1.0)E-3",
+            "scale_factor": 2.935525,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.231",
+        "description": "J/psi(1S) --> K+ K^*(892)- + c.c. --> K+ K- pi0",
+        "mode_number": 74,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 0.00269,
+            "error_positive": 1.30384048104053E-4,
+            "error_negative": 2.002498439450079E-4,
+            "value_text": "(2.69+0.13-0.20)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.232",
+        "description": "J/psi(1S) --> K+ K^*(892)- + c.c. --> K0 K+- pi-+ + c.c.",
+        "mode_number": 75,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 0.003031087790476965,
+            "error_positive": 3.614384537255843E-4,
+            "error_negative": 3.614706734953644E-4,
+            "value_text": "(3.0+-0.4)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.122",
+        "description": "J/psi(1S) --> K0 Kbar^*(892)0 + c.c.",
+        "mode_number": 76,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 0.004196111111111111,
+            "error_positive": 3.720378504428846E-4,
+            "error_negative": 3.720378504428846E-4,
+            "value_text": "(4.2+-0.4)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.233",
+        "description": "J/psi(1S) --> K0 Kbar^*(892)0 + c.c. --> K0 K+- pi-+ + c.c.",
+        "mode_number": 77,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 0.003201089134334265,
+            "error_positive": 3.619812467372742E-4,
+            "error_negative": 3.620171279451098E-4,
+            "value_text": "(3.2+-0.4)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.214",
+        "description": "J/psi(1S) --> Kbar^*(892)0 K+ pi- + c.c.",
+        "mode_number": 78,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 0.00573,
+            "error_positive": 8.31865373723417E-4,
+            "error_negative": 8.31865373723417E-4,
+            "value_text": "(5.7+-0.8)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.343",
+        "description": "J/psi(1S) --> K^*(892)+- K-+ pi0",
+        "mode_number": 79,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 0.004123436851006849,
+            "error_positive": 0.001332340021055326,
+            "error_negative": 0.001332356197389153,
+            "value_text": "(4.1+-1.3)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.299",
+        "description": "J/psi(1S) --> K^*(892)+ K0S pi- + c.c.",
+        "mode_number": 80,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 0.001990977892661279,
+            "error_positive": 5.099967914730755E-4,
+            "error_negative": 5.100066438348755E-4,
+            "value_text": "(2.0+-0.5)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.300",
+        "description": "J/psi(1S) --> K^*(892)+ K0S pi- + c.c. --> K0S K0S pi+ pi-",
+        "mode_number": 81,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 6.69154225821287E-4,
+            "error_positive": 2.240727967457567E-4,
+            "error_negative": 2.240753297736682E-4,
+            "value_text": "(6.7+-2.2)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.445",
+        "description": "J/psi(1S) --> K^*(892)0 K- pi+ + c.c. --> K+ K- pi+ pi-",
+        "mode_number": 82,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 0.00381,
+            "error_positive": 5.491812087098393E-4,
+            "error_negative": 5.491812087098393E-4,
+            "value_text": "(3.8+-0.5)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.376",
+        "description": "J/psi(1S) --> K^*(892)0 K0S --> gamma K0S K0S",
+        "mode_number": 83,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 6.28E-6,
+            "error_positive": 6.11310068623117E-7,
+            "error_negative": 5.470831746635972E-7,
+            "value_text": "(6.3+0.6-0.5)E-6",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.344",
+        "description": "J/psi(1S) --> K^*(892)0 K0S pi0",
+        "mode_number": 84,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 6.510689764747657E-4,
+            "error_positive": 4.291124455465608E-4,
+            "error_negative": 4.291136977110236E-4,
+            "value_text": "(7+-4)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.257",
+        "description": "J/psi(1S) --> K^*(892)+- K^*(700)-+",
+        "mode_number": 85,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 0.00109,
+            "error_positive": 9.570788891204319E-4,
+            "error_negative": 5.692099788303082E-4,
+            "value_text": "(1.1+1.0-0.6)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.46",
+        "description": "J/psi(1S) --> K^*(892)0 Kbar^*(892)0",
+        "mode_number": 86,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 2.314911916354722E-4,
+            "error_positive": 6.293750671994263E-5,
+            "error_negative": 6.293858600160455E-5,
+            "value_text": "(2.3+-0.6)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.256",
+        "description": "J/psi(1S) --> K^*(892)+- K^*(892)-+",
+        "mode_number": 87,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 0.001,
+            "error_positive": 2.195449840010015E-4,
+            "error_negative": 3.721558813185679E-4,
+            "value_text": "(1.00+0.22-0.40)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.132",
+        "description": "J/psi(1S) --> K_1(1400)+- K-+",
+        "mode_number": 88,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 0.0038,
+            "error_positive": 0.001442220510185596,
+            "error_negative": 0.001442220510185596,
+            "value_text": "(3.8+-1.4)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.317",
+        "description": "J/psi(1S) --> K^*(1410) Kbar +c.c.",
+        "mode_number": 89,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value_text": "seen",
+            "type": "OUR ESTIMATE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.330",
+        "description": "J/psi(1S) --> K^*(1410) Kbar +c.c --> K+- K-+ pi0",
+        "mode_number": 90,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 6.624E-5,
+            "error_positive": 3.765260283167687E-5,
+            "error_negative": 3.765260283167687E-5,
+            "value_text": "(7+-4)E-5",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.318",
+        "description": "J/psi(1S) --> K^*(1410) Kbar + c.c. --> K0S K+- pi-+",
+        "mode_number": 91,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 7.935176125910989E-5,
+            "error_positive": 5.492425013935632E-5,
+            "error_negative": 5.492265600958699E-5,
+            "value_text": "(8+-5)E-5",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.319",
+        "description": "J/psi(1S) --> K_2^*(1430) Kbar +c.c.",
+        "mode_number": 92,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value_text": "seen",
+            "type": "OUR ESTIMATE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.321",
+        "description": "J/psi(1S) --> K_2^*(1430) Kbar +c.c. --> K+- K-+ pi0",
+        "mode_number": 93,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 1.008E-4,
+            "error_positive": 4.573141699094837E-5,
+            "error_negative": 4.573141699094837E-5,
+            "value_text": "(1.0+-0.5)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.320",
+        "description": "J/psi(1S) --> K_2^*(1430) Kbar + c.c. --> K0S K+- pi-+",
+        "mode_number": 94,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 3.755983366264534E-4,
+            "error_positive": 9.942192672079087E-5,
+            "error_negative": 9.940219447078542E-5,
+            "value_text": "(3.8+-1.0)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.45",
+        "description": "J/psi(1S) --> Kbar_2^*(1430) K + c.c.",
+        "mode_number": 95,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 0.004,
+            "value_text": "<4.0 E-3",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.381",
+        "description": "J/psi(1S) --> K_2^*(1430)+ K- + c.c. --> K+ K- pi0",
+        "mode_number": 96,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 2.69E-4,
+            "error_positive": 2.531797780234433E-5,
+            "error_negative": 1.94164878389476E-5,
+            "value_text": "(2.69+0.25-0.19)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.446",
+        "description": "J/psi(1S) --> K_2^*(1430)0 K- pi+ + c.c. --> K+ K- pi+ pi-",
+        "mode_number": 97,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 0.00265,
+            "error_positive": 9.130169768410662E-4,
+            "error_negative": 9.130169768410662E-4,
+            "value_text": "(2.6+-0.9)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.301",
+        "description": "J/psi(1S) --> K_2^*(1430)+ K0S pi- + c.c.",
+        "mode_number": 98,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 0.003626637065220841,
+            "error_positive": 0.001768349525122234,
+            "error_negative": 0.00176835895308891,
+            "value_text": "(3.6+-1.8)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.48",
+        "description": "J/psi(1S) --> Kbar_2^*(1430)0 K^*(892)0 + c.c.",
+        "mode_number": 99,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 0.004674735177069666,
+            "error_positive": 2.851530785662561E-4,
+            "error_negative": 2.852502058222789E-4,
+            "value_text": "(4.67+-0.29)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.303",
+        "description": "J/psi(1S) --> K_2^*(1430)- K^*(892)+ + c.c.",
+        "mode_number": 100,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 0.003365519196524941,
+            "error_positive": 0.002905490106945342,
+            "error_negative": 0.002905495048498695,
+            "value_text": "(3.4+-2.9)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.304",
+        "description": "J/psi(1S) --> K_2^*(1430)- K^*(892)+ + c.c. --> K^*(892)+ K0S pi- + c.c.",
+        "mode_number": 101,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 4.195777848392934E-4,
+            "error_positive": 3.620843450038081E-4,
+            "error_negative": 3.620849613063639E-4,
+            "value_text": "(4+-4)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.47",
+        "description": "J/psi(1S) --> K_2^*(1430)0 Kbar_2^*(1430)0",
+        "mode_number": 102,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 0.0029,
+            "value_text": "<2.9 E-3",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.235",
+        "description": "J/psi(1S) --> Kbar_2(1770)0 K^*(892)0 + c.c. --> K^*(892)0 K- pi+ + c.c.",
+        "mode_number": 103,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 6.872394751678081E-4,
+            "error_positive": 9.138900737567207E-5,
+            "error_negative": 9.139555804662771E-5,
+            "value_text": "(6.9+-0.9)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.382",
+        "description": "J/psi(1S) --> K_2^*(1980)+ K- + c.c. --> K+ K- pi0",
+        "mode_number": 104,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 1.1E-5,
+            "error_positive": 6.08276253029822E-6,
+            "error_negative": 1.414213562373095E-6,
+            "value_text": "(1.10+0.60-0.14)E-5",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.383",
+        "description": "J/psi(1S) --> K_4^*(2045)+ K- + c.c. --> K+ K- pi0",
+        "mode_number": 105,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 6.2E-6,
+            "error_positive": 2.886173937932362E-6,
+            "error_negative": 1.565247584249853E-6,
+            "value_text": "(6.2+2.9-1.6)E-6",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.131",
+        "description": "J/psi(1S) --> K_1(1270)+- K-+",
+        "mode_number": 106,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 0.003,
+            "value_text": "<3.0 E-3",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.377",
+        "description": "J/psi(1S) --> K_1(1270) K0S --> gamma K0S K0S",
+        "mode_number": 107,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 8.539999999999999E-7,
+            "error_positive": 2.582130902955929E-7,
+            "error_negative": 2.44476992782552E-7,
+            "value_text": "(8.5+-2.5)E-7",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.42",
+        "description": "J/psi(1S) --> a_2(1320)+- pi-+",
+        "mode_number": 108,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 0.0043,
+            "value_text": "<4.3 E-3",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.33",
+        "description": "J/psi(1S) --> phi pi0",
+        "mode_number": 109,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value_text": "3 or 1",
+            "is_limit": true,
+            "type": "OUR EVALUATION"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.34",
+        "description": "J/psi(1S) --> phi pi+ pi-",
+        "mode_number": 110,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 9.371470704357481E-4,
+            "error_positive": 1.543747421185196E-4,
+            "error_negative": 1.543747421185196E-4,
+            "value_text": "(9.4+-1.5)E-4",
+            "scale_factor": 1.721798,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.76",
+        "description": "J/psi(1S) --> phi pi0 pi0",
+        "mode_number": 111,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 4.908012854049623E-4,
+            "error_positive": 1.012476114284532E-4,
+            "error_negative": 1.012506272055841E-4,
+            "value_text": "(4.9+-1.0)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.35",
+        "description": "J/psi(1S) --> phi 2(pi+ pi-)",
+        "mode_number": 112,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 0.0016,
+            "error_positive": 3.162277660168379E-4,
+            "error_negative": 3.162277660168379E-4,
+            "value_text": "(1.60+-0.32)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.37",
+        "description": "J/psi(1S) --> phi eta",
+        "mode_number": 113,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 7.378509357740556E-4,
+            "error_positive": 6.175460206120283E-5,
+            "error_negative": 6.175460206120283E-5,
+            "value_text": "(7.4+-0.6)E-4",
+            "scale_factor": 1.225796,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.38",
+        "description": "J/psi(1S) --> phi eta^'(958)",
+        "mode_number": 114,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 4.603154055705327E-4,
+            "error_positive": 5.151940098851807E-5,
+            "error_negative": 5.151940098851807E-5,
+            "value_text": "(4.6+-0.5)E-4",
+            "scale_factor": 2.159488,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.387",
+        "description": "J/psi(1S) --> phi eta eta^'",
+        "mode_number": 115,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 2.32E-4,
+            "error_positive": 1.708800749063507E-5,
+            "error_negative": 1.708800749063507E-5,
+            "value_text": "(2.32+-0.17)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.41",
+        "description": "J/psi(1S) --> phi f_0(980)",
+        "mode_number": 116,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 3.220689655172414E-4,
+            "error_positive": 9.252695082904747E-5,
+            "error_negative": 9.252695082904747E-5,
+            "value_text": "(3.2+-0.9)E-4",
+            "scale_factor": 1.856953,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.236",
+        "description": "J/psi(1S) --> phi f_0(980) --> phi pi+ pi-",
+        "mode_number": 117,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 2.568209740463667E-4,
+            "error_positive": 3.367450687085575E-5,
+            "error_negative": 3.367698956282124E-5,
+            "value_text": "(2.57+-0.34)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.237",
+        "description": "J/psi(1S) --> phi f_0(980) --> phi pi0 pi0",
+        "mode_number": 118,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 1.732239830841043E-4,
+            "error_positive": 4.707209624885178E-5,
+            "error_negative": 4.707290427960362E-5,
+            "value_text": "(1.7+-0.5)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.278",
+        "description": "J/psi(1S) --> phi pi0 f_0(980) --> phi pi0 pi+ pi-",
+        "mode_number": 119,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 4.5E-6,
+            "error_positive": 1.006031808642252E-6,
+            "error_negative": 1.006031808642252E-6,
+            "value_text": "(4.5+-1.0)E-6",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.279",
+        "description": "J/psi(1S) --> phi pi0 f_0(980) --> phi pi0 p0 pi0",
+        "mode_number": 120,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 1.67E-6,
+            "error_positive": 5.546169849544819E-7,
+            "error_negative": 5.546169849544819E-7,
+            "value_text": "(1.7+-0.6)E-6",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.229",
+        "description": "J/psi(1S) --> phi f_0(980) eta --> eta phi pi+ pi-",
+        "mode_number": 121,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 3.23E-4,
+            "error_positive": 1.046613586764475E-4,
+            "error_negative": 1.046613586764475E-4,
+            "value_text": "(3.2+-1.0)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.258",
+        "description": "J/psi(1S) --> phi a_0(980)0 --> phi eta pi0",
+        "mode_number": 122,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": "no summary value"
+      },
+      {
+        "pdgid": "M070.480",
+        "description": "J/psi(1S) --> phi(1680)0 pi0 --> phi eta pi0",
+        "mode_number": 123,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 6.66E-6,
+            "error_positive": 1.130309692075583E-6,
+            "error_negative": 1.033247308247159E-6,
+            "value_text": "(6.7+-1.1)E-6",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.481",
+        "description": "J/psi(1S) --> X(2000)0 pi0 --> phi eta pi0",
+        "mode_number": 124,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 1.7E-6,
+            "error_positive": 5.162363799656122E-7,
+            "error_negative": 2.302172886644267E-7,
+            "value_text": "(1.70+0.50-0.23)E-6",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.482",
+        "description": "J/psi(1S) --> h_1(1900)0 pi0 --> phi eta pi0",
+        "mode_number": 125,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 8.439999999999999E-6,
+            "error_positive": 1.443086968966181E-6,
+            "error_negative": 1.25E-6,
+            "value_text": "(8.4+1.4-1.3)E-6",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.39",
+        "description": "J/psi(1S) --> phi f_2(1270)",
+        "mode_number": 126,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 3.24088112727094E-4,
+            "error_positive": 5.914778362899849E-5,
+            "error_negative": 5.824522201766847E-5,
+            "value_text": "(3.2+-0.6)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.106",
+        "description": "J/psi(1S) --> phi f_1(1285)",
+        "mode_number": 127,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 2.620482216660892E-4,
+            "error_positive": 4.687427952603896E-5,
+            "error_negative": 4.687427952603896E-5,
+            "value_text": "(2.6+-0.5)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.280",
+        "description": "J/psi(1S) --> phi f_1(1285) --> phi pi0 f_0(980) --> phi pi0 pi+ pi-",
+        "mode_number": 128,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 9.359999999999999E-7,
+            "error_positive": 2.776274482107272E-7,
+            "error_negative": 2.776274482107272E-7,
+            "value_text": "(9.4+-2.8)E-7",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.281",
+        "description": "J/psi(1S) --> phi f_1(1285) --> phi pi0 f_0(980) --> phi 3pi0",
+        "mode_number": 129,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 2.08E-7,
+            "error_positive": 2.194948746554233E-7,
+            "error_negative": 2.194948746554233E-7,
+            "value_text": "(2.1+-2.2)E-7",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.128",
+        "description": "J/psi(1S) --> phi eta(1405) --> phi eta pi+ pi-",
+        "mode_number": 130,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 2.01E-5,
+            "error_positive": 1.004390362359178E-5,
+            "error_negative": 1.004390362359178E-5,
+            "value_text": "(2.0+-1.0)E-5",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.40",
+        "description": "J/psi(1S) --> phi f_2^'(1525)",
+        "mode_number": 131,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 7.997368421052632E-4,
+            "error_positive": 3.709056335633657E-4,
+            "error_negative": 3.709056335633657E-4,
+            "value_text": "(8+-4)E-4",
+            "scale_factor": 2.720536,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.291",
+        "description": "J/psi(1S) --> phi X(1835) --> phi p pbar",
+        "mode_number": 132,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 2.1E-7,
+            "value_text": "<2.1 E-7",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.288",
+        "description": "J/psi(1S) --> phi X(1835) --> phi eta pi+ pi-",
+        "mode_number": 133,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 2.8E-4,
+            "value_text": "<2.8 E-4",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.289",
+        "description": "J/psi(1S) --> phi X(1870) --> phi eta pi+ pi-",
+        "mode_number": 134,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 6.13E-5,
+            "value_text": "<6.13 E-5",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.36",
+        "description": "J/psi(1S) --> phi K Kbar",
+        "mode_number": 135,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 0.001772726670098269,
+            "error_positive": 1.628917679112968E-4,
+            "error_negative": 1.627419292307701E-4,
+            "value_text": "(1.77+-0.16)E-3",
+            "scale_factor": 1.276346,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.129",
+        "description": "J/psi(1S) --> phi f_0(1710) --> phi K Kbar",
+        "mode_number": 136,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 3.6E-4,
+            "error_positive": 6.324555320336759E-5,
+            "error_negative": 6.324555320336759E-5,
+            "value_text": "(3.6+-0.6)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.295",
+        "description": "J/psi(1S) --> phi K+ K-",
+        "mode_number": 137,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 8.155962536876578E-4,
+            "error_positive": 1.116500724281277E-4,
+            "error_negative": 1.116576243217359E-4,
+            "value_text": "(8.2+-1.1)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.305",
+        "description": "J/psi(1S) --> phi K0S K0S",
+        "mode_number": 138,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 5.774132769470145E-4,
+            "error_positive": 1.493468534621665E-4,
+            "error_negative": 1.493496832407474E-4,
+            "value_text": "(5.8+-1.5)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.103",
+        "description": "J/psi(1S) --> phi K+- K0S pi-+",
+        "mode_number": 139,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 7.222967663946812E-4,
+            "error_positive": 7.758285523109085E-5,
+            "error_negative": 7.758285523109085E-5,
+            "value_text": "(7.2+-0.8)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.104",
+        "description": "J/psi(1S) --> phi K^*(892) Kbar + c.c.",
+        "mode_number": 140,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 0.002179503673297515,
+            "error_positive": 2.260504713822845E-4,
+            "error_negative": 2.260504713822845E-4,
+            "value_text": "(2.18+-0.23)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.49",
+        "description": "J/psi(1S) --> b_1(1235)+- pi-+",
+        "mode_number": 141,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 0.003015294117647059,
+            "error_positive": 4.55553961419178E-4,
+            "error_negative": 4.55553961419178E-4,
+            "value_text": "(3.0+-0.5)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.160",
+        "description": "J/psi(1S) --> b_1(1235)0 pi0",
+        "mode_number": 142,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 0.0023,
+            "error_positive": 5.830951894845301E-4,
+            "error_negative": 5.830951894845301E-4,
+            "value_text": "(2.3+-0.6)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.308",
+        "description": "J/psi(1S) --> f_2^'(1525) K+ K-",
+        "mode_number": 143,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 0.001042184929841586,
+            "error_positive": 3.459513017148132E-4,
+            "error_negative": 3.459552814229749E-4,
+            "value_text": "(1.04+-0.35)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.112",
+        "description": "J/psi(1S) --> Delta(1232)+ pbar",
+        "mode_number": 144,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 1.0E-4,
+            "value_text": "<1 E-4",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.70",
+        "description": "J/psi(1S) --> Delta(1232)++ pbar pi-",
+        "mode_number": 145,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 0.00158,
+            "error_positive": 4.614108798023731E-4,
+            "error_negative": 4.614108798023731E-4,
+            "value_text": "(1.6+-0.5)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.66",
+        "description": "J/psi(1S) --> Delta(1232)++ Deltabar(1232)--",
+        "mode_number": 146,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 0.0011,
+            "error_positive": 2.941088233970549E-4,
+            "error_negative": 2.941088233970549E-4,
+            "value_text": "(1.10+-0.29)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.74",
+        "description": "J/psi(1S) --> Sigmabar(1385)0 p K-",
+        "mode_number": 147,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 5.1E-4,
+            "error_positive": 3.162277660168379E-4,
+            "error_negative": 3.162277660168379E-4,
+            "value_text": "(5.1+-3.2)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.111",
+        "description": "J/psi(1S) --> Sigma(1385)0 Lambdabar + c.c.",
+        "mode_number": 148,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 8.2E-6,
+            "value_text": "<8.2 E-6",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.68",
+        "description": "J/psi(1S) --> Sigma(1385)- Sigmabar+ + c.c.",
+        "mode_number": 149,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 2.975170068027211E-4,
+            "error_positive": 7.407708799613007E-5,
+            "error_negative": 7.407708799613007E-5,
+            "value_text": "(3.0+-0.7)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.450",
+        "description": "J/psi(1S) --> Sigma(1385)+ Sigmabar- + c.c.",
+        "mode_number": 150,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 3.325465838509317E-4,
+            "error_positive": 7.753981145352656E-5,
+            "error_negative": 7.753981145352656E-5,
+            "value_text": "(3.3+-0.8)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.67",
+        "description": "J/psi(1S) --> Sigma(1385)- Sigmabar(1385)+ + c.c.",
+        "mode_number": 151,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 0.001080812575674614,
+            "error_positive": 6.48667885637395E-5,
+            "error_negative": 6.48667885637395E-5,
+            "value_text": "(1.08+-0.06)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.451",
+        "description": "J/psi(1S) --> Sigma(1385)+ Sigmabar(1385)- + c.c.",
+        "mode_number": 152,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 0.001250863388863177,
+            "error_positive": 7.258698791325532E-5,
+            "error_negative": 7.258698791325532E-5,
+            "value_text": "(1.25+-0.07)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.309",
+        "description": "J/psi(1S) --> Sigma(1385)0 Sigmabar(1385)0",
+        "mode_number": 153,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 0.001071,
+            "error_positive": 8.249242389456137E-5,
+            "error_negative": 8.249242389456137E-5,
+            "value_text": "(1.07+-0.08)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.260",
+        "description": "J/psi(1S) --> Lambda(1520) Lambdabar + c.c. --> gamma Lambda Lambdabar",
+        "mode_number": 154,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 4.1E-6,
+            "value_text": "<4.1 E-6",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.364",
+        "description": "J/psi(1S) --> Lambdabar(1520) Lambda + c.c.",
+        "mode_number": 155,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 0.0018,
+            "value_text": "<1.80 E-3",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.248",
+        "description": "J/psi(1S) --> Xi0 Xibar0",
+        "mode_number": 156,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 0.001166081338523979,
+            "error_positive": 4.251329326651974E-5,
+            "error_negative": 4.251329326651974E-5,
+            "value_text": "(1.17+-0.04)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.107",
+        "description": "J/psi(1S) --> Xi(1530)- Xibar+ + c.c.",
+        "mode_number": 157,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 3.178225806451613E-4,
+            "error_positive": 8.233778483642171E-6,
+            "error_negative": 8.233778483642171E-6,
+            "value_text": "(3.18+-0.08)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.108",
+        "description": "J/psi(1S) --> Xi(1530)0 Xibar0",
+        "mode_number": 158,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 3.2E-4,
+            "error_positive": 1.38924439894498E-4,
+            "error_negative": 1.38924439894498E-4,
+            "value_text": "(3.2+-1.4)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.205",
+        "description": "J/psi(1S) --> Theta(1540) Thetabar(1540) --> K0S p K- nbar + c.c.",
+        "mode_number": 159,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 1.1E-5,
+            "value_text": "<1.1 E-5",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.206",
+        "description": "J/psi(1S) --> Theta(1540) K- nbar --> K0S p K- nbar",
+        "mode_number": 160,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 2.1E-5,
+            "value_text": "<2.1 E-5",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.207",
+        "description": "J/psi(1S) --> Theta(1540) K0S pbar --> K0S pbar K+ n",
+        "mode_number": 161,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 1.6E-5,
+            "value_text": "<1.6 E-5",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.208",
+        "description": "J/psi(1S) --> Thetabar(1540) K+ n --> K0S pbar K+ n",
+        "mode_number": 162,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 5.6E-5,
+            "value_text": "<5.6 E-5",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.209",
+        "description": "J/psi(1S) --> Thetabar(1540) K0S p --> K0S p K- nbar",
+        "mode_number": 163,
+        "section": "Decays involving hadronic resonances",
+        "pdg_values": [
+          {
+            "value": 1.1E-5,
+            "value_text": "<1.1 E-5",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.9",
+        "description": "J/psi(1S) --> 2(pi+ pi-) pi0",
+        "mode_number": 164,
+        "section": "Decays into stable hadrons",
+        "pdg_values": [
+          {
+            "value": 0.04215373226936308,
+            "error_positive": 0.003852203303237668,
+            "error_negative": 0.003852203303237668,
+            "value_text": "(4.2+-0.4)E-2",
+            "scale_factor": 2.110532,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.11",
+        "description": "J/psi(1S) --> 3(pi+ pi-) pi0",
+        "mode_number": 165,
+        "section": "Decays into stable hadrons",
+        "pdg_values": [
+          {
+            "value": 0.02862307692307692,
+            "error_positive": 0.005525465521634284,
+            "error_negative": 0.005525465521634284,
+            "value_text": "(2.9+-0.6)E-2",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.358",
+        "description": "J/psi(1S) --> pi+ pi- 3pi0",
+        "mode_number": 166,
+        "section": "Decays into stable hadrons",
+        "pdg_values": [
+          {
+            "value": 0.01875365717477269,
+            "error_positive": 0.008577035643966292,
+            "error_negative": 0.008577087621124283,
+            "value_text": "(1.9+-0.9)E-2",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.362",
+        "description": "J/psi(1S) --> rho+- pi-+ pi0 pi0",
+        "mode_number": 167,
+        "section": "Decays into stable hadrons",
+        "pdg_values": [
+          {
+            "value": 0.01410649449028659,
+            "error_positive": 0.002194620013344863,
+            "error_negative": 0.002194734946840254,
+            "value_text": "(1.41+-0.22)E-2",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.363",
+        "description": "J/psi(1S) --> rho+ rho- pi0",
+        "mode_number": 168,
+        "section": "Decays into stable hadrons",
+        "pdg_values": [
+          {
+            "value": 0.005968132284352018,
+            "error_positive": 0.001089530961227552,
+            "error_negative": 0.001089572400122116,
+            "value_text": "(6.0+-1.1)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.419",
+        "description": "J/psi(1S) --> pi+ pi- 4 pi0",
+        "mode_number": 169,
+        "section": "Decays into stable hadrons",
+        "pdg_values": [
+          {
+            "value": 0.006474519266054614,
+            "error_positive": 0.001265902931586513,
+            "error_negative": 0.001265944906186333,
+            "value_text": "(6.5+-1.3)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.7",
+        "description": "J/psi(1S) --> pi+ pi- pi0",
+        "mode_number": 170,
+        "section": "Decays into stable hadrons",
+        "pdg_values": [
+          {
+            "value": 0.0199627072349962,
+            "error_positive": 7.309996989405383E-4,
+            "error_negative": 7.233796186817527E-4,
+            "value_text": "(2.00+-0.07)E-2",
+            "scale_factor": 2.001451,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.210",
+        "description": "J/psi(1S) --> 2(pi+ pi- pi0)",
+        "mode_number": 171,
+        "section": "Decays into stable hadrons",
+        "pdg_values": [
+          {
+            "value": 0.01609587191840393,
+            "error_positive": 0.002045598444685377,
+            "error_negative": 0.002045758980044592,
+            "value_text": "(1.61+-0.20)E-2",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.18",
+        "description": "J/psi(1S) --> pi+ pi- pi0 K+ K-",
+        "mode_number": 172,
+        "section": "Decays into stable hadrons",
+        "pdg_values": [
+          {
+            "value": 0.01515584415584416,
+            "error_positive": 0.002661241374248478,
+            "error_negative": 0.002661241374248478,
+            "value_text": "(1.52+-0.27)E-2",
+            "scale_factor": 1.376047,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.6",
+        "description": "J/psi(1S) --> pi+ pi-",
+        "mode_number": 173,
+        "section": "Decays into stable hadrons",
+        "pdg_values": [
+          {
+            "value": 1.468614971926482E-4,
+            "error_positive": 1.414547097913742E-5,
+            "error_negative": 1.414547097913742E-5,
+            "value_text": "(1.47+-0.14)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.8",
+        "description": "J/psi(1S) --> 2(pi+ pi-)",
+        "mode_number": 174,
+        "section": "Decays into stable hadrons",
+        "pdg_values": [
+          {
+            "value": 0.00320021472503085,
+            "error_positive": 2.524275122428663E-4,
+            "error_negative": 2.524275122428663E-4,
+            "value_text": "(3.20+-0.25)E-3",
+            "scale_factor": 1.239356,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.10",
+        "description": "J/psi(1S) --> 3(pi+ pi-)",
+        "mode_number": 175,
+        "section": "Decays into stable hadrons",
+        "pdg_values": [
+          {
+            "value": 0.00428620409512554,
+            "error_positive": 3.932523119929428E-4,
+            "error_negative": 3.933115255061013E-4,
+            "value_text": "(4.3+-0.4)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.411",
+        "description": "J/psi(1S) --> 2(pi+ pi-) 3pi0",
+        "mode_number": 176,
+        "section": "Decays into stable hadrons",
+        "pdg_values": [
+          {
+            "value": 0.06239411024549837,
+            "error_positive": 0.009299605814235116,
+            "error_negative": 0.009300136441274183,
+            "value_text": "(6.2+-0.9)E-2",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.12",
+        "description": "J/psi(1S) --> 4(pi+ pi-) pi0",
+        "mode_number": 177,
+        "section": "Decays into stable hadrons",
+        "pdg_values": [
+          {
+            "value": 0.009000000000000001,
+            "error_positive": 0.003,
+            "error_negative": 0.003,
+            "value_text": "(9.0+-3.0)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.201",
+        "description": "J/psi(1S) --> 2 ( pi+ pi- ) eta",
+        "mode_number": 178,
+        "section": "Decays into stable hadrons",
+        "pdg_values": [
+          {
+            "value": 0.00228851702285201,
+            "error_positive": 2.768445670133365E-4,
+            "error_negative": 2.768446195951537E-4,
+            "value_text": "(2.29+-0.28)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.202",
+        "description": "J/psi(1S) --> 3 ( pi+ pi- ) eta",
+        "mode_number": 179,
+        "section": "Decays into stable hadrons",
+        "pdg_values": [
+          {
+            "value": 7.24E-4,
+            "error_positive": 1.467548977036201E-4,
+            "error_negative": 1.467548977036201E-4,
+            "value_text": "(7.2+-1.5)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.418",
+        "description": "J/psi(1S) --> 2(pi+ pi- pi0) eta",
+        "mode_number": 180,
+        "section": "Decays into stable hadrons",
+        "pdg_values": [
+          {
+            "value": 0.001645757690533435,
+            "error_positive": 5.349900224325121E-4,
+            "error_negative": 5.349964398842917E-4,
+            "value_text": "(1.6+-0.5)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.359",
+        "description": "J/psi(1S) --> pi+ pi- pi0 pi0 eta",
+        "mode_number": 181,
+        "section": "Decays into stable hadrons",
+        "pdg_values": [
+          {
+            "value": 0.002367842498969964,
+            "error_positive": 4.833800765613545E-4,
+            "error_negative": 4.833947790003642E-4,
+            "value_text": "(2.4+-0.5)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.361",
+        "description": "J/psi(1S) --> rho+- pi-+ pi0 eta",
+        "mode_number": 182,
+        "section": "Decays into stable hadrons",
+        "pdg_values": [
+          {
+            "value": 0.001898951181384733,
+            "error_positive": 7.96795555369758E-4,
+            "error_negative": 7.968012920183678E-4,
+            "value_text": "(1.9+-0.8)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.13",
+        "description": "J/psi(1S) --> K+ K-",
+        "mode_number": 183,
+        "section": "Decays into stable hadrons",
+        "pdg_values": [
+          {
+            "value": 3.058403523259015E-4,
+            "error_positive": 5.324224950025082E-6,
+            "error_negative": 5.324224950025082E-6,
+            "value_text": "(3.06+-0.05)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.75",
+        "description": "J/psi(1S) --> K0S K0L",
+        "mode_number": 184,
+        "section": "Decays into stable hadrons",
+        "pdg_values": [
+          {
+            "value": 1.952584551638705E-4,
+            "error_positive": 1.126052445585405E-5,
+            "error_negative": 1.126052445585405E-5,
+            "value_text": "(1.95+-0.11)E-4",
+            "scale_factor": 2.421464,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.14",
+        "description": "J/psi(1S) --> K0S K0S",
+        "mode_number": 185,
+        "section": "Decays into stable hadrons",
+        "pdg_values": [
+          {
+            "value": 4.700000000000001E-9,
+            "value_text": "<4.7 E-9",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.15",
+        "description": "J/psi(1S) --> K Kbar pi",
+        "mode_number": 186,
+        "section": "Decays into stable hadrons",
+        "pdg_values": [
+          {
+            "value": 0.00608123076923077,
+            "error_positive": 0.001041891770549351,
+            "error_negative": 0.001041891770549351,
+            "value_text": "(6.1+-1.0)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.334",
+        "description": "J/psi(1S) --> K+ K- pi0",
+        "mode_number": 187,
+        "section": "Decays into stable hadrons",
+        "pdg_values": [
+          {
+            "value": 0.00288,
+            "error_positive": 1.20415945787923E-4,
+            "error_negative": 1.20415945787923E-4,
+            "value_text": "(2.88+-0.12)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.335",
+        "description": "J/psi(1S) --> K0S K+- pi-+",
+        "mode_number": 188,
+        "section": "Decays into stable hadrons",
+        "pdg_values": [
+          {
+            "value": 0.005290117417273993,
+            "error_positive": 4.72473259841789E-4,
+            "error_negative": 4.716489304631498E-4,
+            "value_text": "(5.3+-0.5)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.336",
+        "description": "J/psi(1S) --> K0S K0L pi0",
+        "mode_number": 189,
+        "section": "Decays into stable hadrons",
+        "pdg_values": [
+          {
+            "value": 0.002061718425503425,
+            "error_positive": 2.61965706044663E-4,
+            "error_negative": 2.619862732995251E-4,
+            "value_text": "(2.06+-0.26)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.339",
+        "description": "J/psi(1S) --> K^*(892)0 Kbar0 + c.c. --> K0S K0L pi0",
+        "mode_number": 190,
+        "section": "Decays into stable hadrons",
+        "pdg_values": [
+          {
+            "value": 0.001211711706216925,
+            "error_positive": 1.796400880316609E-4,
+            "error_negative": 1.79650448083773E-4,
+            "value_text": "(1.21+-0.18)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.338",
+        "description": "J/psi(1S) --> K_2^*(1430)0 Kbar0 + c.c. --> K0S K0L pi0",
+        "mode_number": 191,
+        "section": "Decays into stable hadrons",
+        "pdg_values": [
+          {
+            "value": 4.340459843165104E-4,
+            "error_positive": 1.281547348695119E-4,
+            "error_negative": 1.281565982982384E-4,
+            "value_text": "(4.3+-1.3)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.16",
+        "description": "J/psi(1S) --> K+ K- pi+ pi-",
+        "mode_number": 192,
+        "section": "Decays into stable hadrons",
+        "pdg_values": [
+          {
+            "value": 0.007039999999999999,
+            "error_positive": 9.560334722173696E-4,
+            "error_negative": 9.560334722173696E-4,
+            "value_text": "(7.0+-1.0)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.234",
+        "description": "J/psi(1S) --> K+ K- pi0 pi0",
+        "mode_number": 193,
+        "section": "Decays into stable hadrons",
+        "pdg_values": [
+          {
+            "value": 0.002125016798216249,
+            "error_positive": 2.227695432230626E-4,
+            "error_negative": 2.227952367066665E-4,
+            "value_text": "(2.13+-0.22)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.452",
+        "description": "J/psi(1S) --> K+ K- pi0 pi0 pi0",
+        "mode_number": 194,
+        "section": "Decays into stable hadrons",
+        "pdg_values": [
+          {
+            "value": 0.001609587191840393,
+            "error_positive": 2.876269466856736E-4,
+            "error_negative": 2.876383641572555E-4,
+            "value_text": "(1.61+-0.29)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.453",
+        "description": "J/psi(1S) --> K0S K+- pi-+ pi0 pi0",
+        "mode_number": 195,
+        "section": "Decays into stable hadrons",
+        "pdg_values": [
+          {
+            "value": 0.005298978058530733,
+            "error_positive": 7.117453545262898E-4,
+            "error_negative": 7.117953606809817E-4,
+            "value_text": "(5.3+-0.7)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.454",
+        "description": "J/psi(1S) --> K0S K+- pi-+ pi+ pi-",
+        "mode_number": 196,
+        "section": "Decays into stable hadrons",
+        "pdg_values": [
+          {
+            "value": 0.00625749627389636,
+            "error_positive": 4.296415483158148E-4,
+            "error_negative": 4.297570572735915E-4,
+            "value_text": "(6.3+-0.4)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.463",
+        "description": "J/psi(1S) --> K0S K+- rho(770)+- pi0",
+        "mode_number": 197,
+        "section": "Decays into stable hadrons",
+        "pdg_values": [
+          {
+            "value": 0.002893639895443403,
+            "error_positive": 7.979034827201361E-4,
+            "error_negative": 7.979167846330818E-4,
+            "value_text": "(2.9+-0.8)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.296",
+        "description": "J/psi(1S) --> K0S K0L pi+ pi-",
+        "mode_number": 198,
+        "section": "Decays into stable hadrons",
+        "pdg_values": [
+          {
+            "value": 0.003761731864076424,
+            "error_positive": 5.67898323034054E-4,
+            "error_negative": 5.679299073971475E-4,
+            "value_text": "(3.8+-0.6)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.337",
+        "description": "J/psi(1S) --> K0S K0L pi0 pi0",
+        "mode_number": 199,
+        "section": "Decays into stable hadrons",
+        "pdg_values": [
+          {
+            "value": 0.001862780682691691,
+            "error_positive": 4.271841328451929E-4,
+            "error_negative": 4.271944291696424E-4,
+            "value_text": "(1.9+-0.4)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.340",
+        "description": "J/psi(1S) --> K0S K0L eta",
+        "mode_number": 200,
+        "section": "Decays into stable hadrons",
+        "pdg_values": [
+          {
+            "value": 0.001446819947721701,
+            "error_positive": 3.346367340085771E-4,
+            "error_negative": 3.346446632078502E-4,
+            "value_text": "(1.45+-0.33)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.297",
+        "description": "J/psi(1S) --> K0S K0S pi+ pi-",
+        "mode_number": 201,
+        "section": "Decays into stable hadrons",
+        "pdg_values": [
+          {
+            "value": 0.001681928189226478,
+            "error_positive": 1.889934680138331E-4,
+            "error_negative": 1.890124405513899E-4,
+            "value_text": "(1.68+-0.19)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.341",
+        "description": "J/psi(1S) --> K-+ K0S pi+- pi0",
+        "mode_number": 202,
+        "section": "Decays into stable hadrons",
+        "pdg_values": [
+          {
+            "value": 0.005733024042847242,
+            "error_positive": 4.860336458039747E-4,
+            "error_negative": 4.861193578800436E-4,
+            "value_text": "(5.7+-0.5)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.456",
+        "description": "J/psi(1S) --> K0S K+- pi-+ rho(770)0",
+        "mode_number": 203,
+        "section": "Decays into stable hadrons",
+        "pdg_values": [
+          {
+            "value": 0.00312874813694818,
+            "error_positive": 4.923349585041788E-4,
+            "error_negative": 4.923601612890944E-4,
+            "value_text": "(3.1+-0.5)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.17",
+        "description": "J/psi(1S) --> K+ K- 2(pi+ pi-)",
+        "mode_number": 204,
+        "section": "Decays into stable hadrons",
+        "pdg_values": [
+          {
+            "value": 0.0031,
+            "error_positive": 0.0013,
+            "error_negative": 0.0013,
+            "value_text": "(3.1+-1.3)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.238",
+        "description": "J/psi(1S) --> K+ K- pi+ pi- eta",
+        "mode_number": 205,
+        "section": "Decays into stable hadrons",
+        "pdg_values": [
+          {
+            "value": 0.004686639942111809,
+            "error_positive": 7.074769698398846E-4,
+            "error_negative": 7.075163228455781E-4,
+            "value_text": "(4.7+-0.7)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.19",
+        "description": "J/psi(1S) --> 2(K+ K-)",
+        "mode_number": 206,
+        "section": "Decays into stable hadrons",
+        "pdg_values": [
+          {
+            "value": 7.234099738608507E-4,
+            "error_positive": 8.066304427092724E-5,
+            "error_negative": 8.067126766975741E-5,
+            "value_text": "(7.2+-0.8)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.298",
+        "description": "J/psi(1S) --> K+ K- K0S K0S",
+        "mode_number": 207,
+        "section": "Decays into stable hadrons",
+        "pdg_values": [
+          {
+            "value": 4.159607349699891E-4,
+            "error_positive": 7.499615047337711E-5,
+            "error_negative": 7.499907487051126E-5,
+            "value_text": "(4.2+-0.7)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.457",
+        "description": "J/psi(1S) --> K0S K^*(892)0 pi+ pi-",
+        "mode_number": 208,
+        "section": "Decays into stable hadrons",
+        "pdg_values": [
+          {
+            "value": 0.00170905606324626,
+            "error_positive": 5.933945749476056E-4,
+            "error_negative": 5.9340081439143E-4,
+            "value_text": "(1.7+-0.6)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.462",
+        "description": "J/psi(1S) --> K0S K^*(892)0 pi0 pi0",
+        "mode_number": 209,
+        "section": "Decays into stable hadrons",
+        "pdg_values": [
+          {
+            "value": 0.001010965438470539,
+            "error_positive": 1.751732870228909E-4,
+            "error_negative": 1.75180682644548E-4,
+            "value_text": "(1.01+-0.18)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.458",
+        "description": "J/psi(1S) --> K-+ K^*(892)+- pi+ pi-",
+        "mode_number": 210,
+        "section": "Decays into stable hadrons",
+        "pdg_values": [
+          {
+            "value": 0.003363856378452956,
+            "error_positive": 0.001186731693162649,
+            "error_negative": 0.001186743779626368,
+            "value_text": "(3.4+-1.2)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.459",
+        "description": "J/psi(1S) --> K^*(892)+- K^*(892)0 pi-+",
+        "mode_number": 211,
+        "section": "Decays into stable hadrons",
+        "pdg_values": [
+          {
+            "value": 0.004810676326174657,
+            "error_positive": 9.535959100945448E-4,
+            "error_negative": 9.536266724796931E-4,
+            "value_text": "(4.8+-1.0)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.461",
+        "description": "J/psi(1S) --> K-+ K^*(892)+- pi0 pi0",
+        "mode_number": 212,
+        "section": "Decays into stable hadrons",
+        "pdg_values": [
+          {
+            "value": 0.001567991118343394,
+            "error_positive": 3.218493233614356E-4,
+            "error_negative": 3.218590063000439E-4,
+            "value_text": "(1.57+-0.32)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.460",
+        "description": "J/psi(1S) --> K^*(892)+ K^*(892)- pi0",
+        "mode_number": 213,
+        "section": "Decays into stable hadrons",
+        "pdg_values": [
+          {
+            "value": 0.01123093984418971,
+            "error_positive": 0.002271548171487119,
+            "error_negative": 0.002271618556895958,
+            "value_text": "(1.12+-0.23)E-2",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.50",
+        "description": "J/psi(1S) --> p pbar",
+        "mode_number": 214,
+        "section": "Decays into stable hadrons",
+        "pdg_values": [
+          {
+            "value": 0.00212053360667748,
+            "error_positive": 2.8701568346521E-5,
+            "error_negative": 2.8701568346521E-5,
+            "value_text": "(2.121+-0.029)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.52",
+        "description": "J/psi(1S) --> p pbar pi0",
+        "mode_number": 215,
+        "section": "Decays into stable hadrons",
+        "pdg_values": [
+          {
+            "value": 0.001191893495869757,
+            "error_positive": 7.972977231360274E-5,
+            "error_negative": 7.972977231360274E-5,
+            "value_text": "(1.19+-0.08)E-3",
+            "scale_factor": 1.105984,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.54",
+        "description": "J/psi(1S) --> p pbar pi+ pi-",
+        "mode_number": 216,
+        "section": "Decays into stable hadrons",
+        "pdg_values": [
+          {
+            "value": 0.005987672133183603,
+            "error_positive": 4.772238455871924E-4,
+            "error_negative": 4.772238455871924E-4,
+            "value_text": "(6.0+-0.5)E-3",
+            "scale_factor": 1.33671,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.55",
+        "description": "J/psi(1S) --> p pbar pi+ pi- pi0",
+        "mode_number": 217,
+        "section": "Decays into stable hadrons",
+        "pdg_values": [
+          {
+            "value": 0.002335973980717853,
+            "error_positive": 8.681339265486133E-4,
+            "error_negative": 8.681339265486133E-4,
+            "value_text": "(2.3+-0.9)E-3",
+            "scale_factor": 1.896865,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.56",
+        "description": "J/psi(1S) --> p pbar eta",
+        "mode_number": 218,
+        "section": "Decays into stable hadrons",
+        "pdg_values": [
+          {
+            "value": 0.001513102398930361,
+            "error_positive": 2.262670858952072E-5,
+            "error_negative": 2.262670858952072E-5,
+            "value_text": "(1.513+-0.023)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.57",
+        "description": "J/psi(1S) --> p pbar rho",
+        "mode_number": 219,
+        "section": "Decays into stable hadrons",
+        "pdg_values": [
+          {
+            "value": 3.1E-4,
+            "value_text": "<3.1 E-4",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.58",
+        "description": "J/psi(1S) --> p pbar omega",
+        "mode_number": 220,
+        "section": "Decays into stable hadrons",
+        "pdg_values": [
+          {
+            "value": 9.770839065498067E-4,
+            "error_positive": 9.507938202437206E-5,
+            "error_negative": 9.507938202437206E-5,
+            "value_text": "(9.8+-1.0)E-4",
+            "scale_factor": 1.323797,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.59",
+        "description": "J/psi(1S) --> p pbar eta^'(958)",
+        "mode_number": 221,
+        "section": "Decays into stable hadrons",
+        "pdg_values": [
+          {
+            "value": 1.294504290654669E-4,
+            "error_positive": 1.429690157929823E-5,
+            "error_negative": 1.429690157929823E-5,
+            "value_text": "(1.29+-0.14)E-4",
+            "scale_factor": 2.003839,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.276",
+        "description": "J/psi(1S) --> p pbar a_0(980) --> p pbar pi0 eta",
+        "mode_number": 222,
+        "section": "Decays into stable hadrons",
+        "pdg_values": [
+          {
+            "value": 6.8E-5,
+            "error_positive": 1.769180601295413E-5,
+            "error_negative": 1.769180601295413E-5,
+            "value_text": "(6.8+-1.8)E-5",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.127",
+        "description": "J/psi(1S) --> p pbar phi",
+        "mode_number": 223,
+        "section": "Decays into stable hadrons",
+        "pdg_values": [
+          {
+            "value": 5.194176663031626E-5,
+            "error_positive": 3.270768720984764E-6,
+            "error_negative": 3.270768720984764E-6,
+            "value_text": "(5.19+-0.33)E-5",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.53",
+        "description": "J/psi(1S) --> p nbar pi-",
+        "mode_number": 224,
+        "section": "Decays into stable hadrons",
+        "pdg_values": [
+          {
+            "value": 0.002120595082359097,
+            "error_positive": 8.65062428162128E-5,
+            "error_negative": 8.65062428162128E-5,
+            "value_text": "(2.12+-0.09)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.64",
+        "description": "J/psi(1S) --> n nbar",
+        "mode_number": 225,
+        "section": "Decays into stable hadrons",
+        "pdg_values": [
+          {
+            "value": 0.002086705427683422,
+            "error_positive": 1.583471064688093E-4,
+            "error_negative": 1.583471064688093E-4,
+            "value_text": "(2.09+-0.16)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.65",
+        "description": "J/psi(1S) --> n nbar pi+ pi-",
+        "mode_number": 226,
+        "section": "Decays into stable hadrons",
+        "pdg_values": [
+          {
+            "value": 0.0038,
+            "error_positive": 0.0036,
+            "error_negative": 0.0036,
+            "value_text": "(4+-4)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.215",
+        "description": "J/psi(1S) --> n N(1440)",
+        "mode_number": 227,
+        "section": "Decays into stable hadrons",
+        "pdg_values": [
+          {
+            "value_text": "seen",
+            "type": "OUR ESTIMATE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.216",
+        "description": "J/psi(1S) --> n N(1520)",
+        "mode_number": 228,
+        "section": "Decays into stable hadrons",
+        "pdg_values": [
+          {
+            "value_text": "seen",
+            "type": "OUR ESTIMATE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.217",
+        "description": "J/psi(1S) --> n N(1535)",
+        "mode_number": 229,
+        "section": "Decays into stable hadrons",
+        "pdg_values": [
+          {
+            "value_text": "seen",
+            "type": "OUR ESTIMATE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.60",
+        "description": "J/psi(1S) --> Lambda Lambdabar",
+        "mode_number": 230,
+        "section": "Decays into stable hadrons",
+        "pdg_values": [
+          {
+            "value": 0.001882206644033437,
+            "error_positive": 7.894309429942683E-5,
+            "error_negative": 7.891781070989047E-5,
+            "value_text": "(1.88+-0.08)E-3",
+            "scale_factor": 2.607728,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.109",
+        "description": "J/psi(1S) --> Lambda Lambdabar pi0",
+        "mode_number": 231,
+        "section": "Decays into stable hadrons",
+        "pdg_values": [
+          {
+            "value": 3.78E-5,
+            "error_positive": 4.036087214122113E-6,
+            "error_negative": 4.036087214122113E-6,
+            "value_text": "(3.8+-0.4)E-5",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.261",
+        "description": "J/psi(1S) --> Lambda Lambdabar pi+ pi-",
+        "mode_number": 232,
+        "section": "Decays into stable hadrons",
+        "pdg_values": [
+          {
+            "value": 0.0043,
+            "error_positive": 9.984988733093294E-4,
+            "error_negative": 9.984988733093294E-4,
+            "value_text": "(4.3+-1.0)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.228",
+        "description": "J/psi(1S) --> Lambda Lambdabar eta",
+        "mode_number": 233,
+        "section": "Decays into stable hadrons",
+        "pdg_values": [
+          {
+            "value": 1.624173262339905E-4,
+            "error_positive": 1.690035728880463E-5,
+            "error_negative": 1.690035728880463E-5,
+            "value_text": "(1.62+-0.17)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.71",
+        "description": "J/psi(1S) --> Lambda Sigmabar- pi+ + c.c.",
+        "mode_number": 234,
+        "section": "Decays into stable hadrons",
+        "pdg_values": [
+          {
+            "value": 0.001255514377390219,
+            "error_positive": 4.974445150249866E-5,
+            "error_negative": 4.974445150249866E-5,
+            "value_text": "(1.26+-0.05)E-3",
+            "scale_factor": 1.169832,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.449",
+        "description": "J/psi(1S) --> Lambda Sigmabar+ pi- + c.c.",
+        "mode_number": 235,
+        "section": "Decays into stable hadrons",
+        "pdg_values": [
+          {
+            "value": 0.001208394190056,
+            "error_positive": 6.788337708179245E-5,
+            "error_negative": 6.788337708179245E-5,
+            "value_text": "(1.21+-0.07)E-3",
+            "scale_factor": 1.834892,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.72",
+        "description": "J/psi(1S) --> p K- Lambdabar +c.c.",
+        "mode_number": 236,
+        "section": "Decays into stable hadrons",
+        "pdg_values": [
+          {
+            "value": 8.648139473738622E-4,
+            "error_positive": 1.152152669195161E-4,
+            "error_negative": 1.093445695397575E-4,
+            "value_text": "(8.6+-1.1)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.73",
+        "description": "J/psi(1S) --> p K- Sigmabar0",
+        "mode_number": 237,
+        "section": "Decays into stable hadrons",
+        "pdg_values": [
+          {
+            "value": 2.9E-4,
+            "error_positive": 7.810249675906654E-5,
+            "error_negative": 7.810249675906654E-5,
+            "value_text": "(2.9+-0.8)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.474",
+        "description": "J/psi(1S) --> p K0S Sigmabar- +c.c.",
+        "mode_number": 238,
+        "section": "Decays into stable hadrons",
+        "pdg_values": [
+          {
+            "value": 2.725E-4,
+            "error_positive": 5.080354318352215E-6,
+            "error_negative": 5.080354318352215E-6,
+            "value_text": "(2.73+-0.05)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.225",
+        "description": "J/psi(1S) --> Lambdabar n K0S + c.c.",
+        "mode_number": 239,
+        "section": "Decays into stable hadrons",
+        "pdg_values": [
+          {
+            "value": 6.46E-4,
+            "error_positive": 1.088531120363584E-4,
+            "error_negative": 1.088531120363584E-4,
+            "value_text": "(6.5+-1.1)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.61",
+        "description": "J/psi(1S) --> Lambda Sigmabar + c.c.",
+        "mode_number": 240,
+        "section": "Decays into stable hadrons",
+        "pdg_values": [
+          {
+            "value": 2.83E-5,
+            "error_positive": 2.302172886644268E-6,
+            "error_negative": 2.302172886644268E-6,
+            "value_text": "(2.83+-0.23)E-5",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.247",
+        "description": "J/psi(1S) --> Sigma+ Sigmabar-",
+        "mode_number": 241,
+        "section": "Decays into stable hadrons",
+        "pdg_values": [
+          {
+            "value": 0.001070645766345123,
+            "error_positive": 3.582139809707535E-5,
+            "error_negative": 3.582139809707535E-5,
+            "value_text": "(1.07+-0.04)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.63",
+        "description": "J/psi(1S) --> Sigma0 Sigmabar0",
+        "mode_number": 242,
+        "section": "Decays into stable hadrons",
+        "pdg_values": [
+          {
+            "value": 0.001172118326091412,
+            "error_positive": 3.159500855910018E-5,
+            "error_negative": 3.159500855910018E-5,
+            "value_text": "(1.172+-0.032)E-3",
+            "scale_factor": 1.39298,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.448",
+        "description": "J/psi(1S) --> Sigma+ Sigmabar- eta",
+        "mode_number": 243,
+        "section": "Decays into stable hadrons",
+        "pdg_values": [
+          {
+            "value": 6.340000000000001E-5,
+            "error_positive": 4.25440947723653E-6,
+            "error_negative": 4.25440947723653E-6,
+            "value_text": "(6.3+-0.4)E-5",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.62",
+        "description": "J/psi(1S) --> Xi- Xibar+",
+        "mode_number": 244,
+        "section": "Decays into stable hadrons",
+        "pdg_values": [
+          {
+            "value": 9.733540358383408E-4,
+            "error_positive": 8.070909231431524E-5,
+            "error_negative": 8.070909231431524E-5,
+            "value_text": "(9.7+-0.8)E-4",
+            "scale_factor": 1.380479,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.501",
+        "description": "J/psi(1S) --> Xi0 Sigmabar- K+ + c.c",
+        "mode_number": 245,
+        "section": "Decays into stable hadrons",
+        "pdg_values": [
+          {
+            "value": 5.64E-5,
+            "error_positive": 3.275667870831841E-6,
+            "error_negative": 3.275667870831841E-6,
+            "value_text": "(5.64+-0.33)E-5",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.500",
+        "description": "J/psi(1S) --> Xi0 Sigmabar0 K0S + c.c",
+        "mode_number": 246,
+        "section": "Decays into stable hadrons",
+        "pdg_values": [
+          {
+            "value": 2.24E-5,
+            "error_positive": 4.455333881989093E-6,
+            "error_negative": 4.455333881989093E-6,
+            "value_text": "(2.2+-0.4)E-5",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.499",
+        "description": "J/psi(1S) --> Xi0 Lambdabar K0S + c.c",
+        "mode_number": 247,
+        "section": "Decays into stable hadrons",
+        "pdg_values": [
+          {
+            "value": 3.76E-5,
+            "error_positive": 2.692582403567253E-6,
+            "error_negative": 2.692582403567253E-6,
+            "value_text": "(3.76+-0.27)E-5",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.85",
+        "description": "J/psi(1S) --> gamma eta_c(1S)",
+        "mode_number": 248,
+        "section": "Radiative decays",
+        "pdg_values": [
+          {
+            "value": 0.0181860156122057,
+            "error_positive": 0.001474618474546363,
+            "error_negative": 0.001474618474546363,
+            "value_text": "(1.82+-0.15)E-2",
+            "scale_factor": 1.631022,
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.246",
+        "description": "J/psi(1S) --> gamma eta_c(1S) --> 3gamma",
+        "mode_number": 249,
+        "section": "Radiative decays",
+        "pdg_values": [
+          {
+            "value_text": "seen",
+            "type": "OUR ESTIMATE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.391",
+        "description": "J/psi(1S) --> gamma eta_c(1S) --> gamma eta eta eta^'",
+        "mode_number": 250,
+        "section": "Radiative decays",
+        "pdg_values": [
+          {
+            "value_text": "seen",
+            "type": "OUR ESTIMATE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.81",
+        "description": "J/psi(1S) --> 3gamma",
+        "mode_number": 251,
+        "section": "Radiative decays",
+        "pdg_values": [
+          {
+            "value": 1.1550395256917E-5,
+            "error_positive": 2.156431688799461E-6,
+            "error_negative": 2.156431688799461E-6,
+            "value_text": "(1.16+-0.22)E-5",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.244",
+        "description": "J/psi(1S) --> 4gamma",
+        "mode_number": 252,
+        "section": "Radiative decays",
+        "pdg_values": [
+          {
+            "value": 9.0E-6,
+            "value_text": "<9 E-6",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.245",
+        "description": "J/psi(1S) --> 5gamma",
+        "mode_number": 253,
+        "section": "Radiative decays",
+        "pdg_values": [
+          {
+            "value": 1.5E-5,
+            "value_text": "<1.5 E-5",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.82",
+        "description": "J/psi(1S) --> gamma pi0",
+        "mode_number": 254,
+        "section": "Radiative decays",
+        "pdg_values": [
+          {
+            "value": 3.388419625257061E-5,
+            "error_positive": 8.123332706995026E-7,
+            "error_negative": 8.066049402618151E-7,
+            "value_text": "(3.39+-0.08)E-5",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.283",
+        "description": "J/psi(1S) --> gamma pi0 pi0",
+        "mode_number": 255,
+        "section": "Radiative decays",
+        "pdg_values": [
+          {
+            "value": 0.00115,
+            "error_positive": 5.0E-5,
+            "error_negative": 5.0E-5,
+            "value_text": "(1.15+-0.05)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.95",
+        "description": "J/psi(1S) --> gamma 2pi+ 2pi-",
+        "mode_number": 256,
+        "section": "Radiative decays",
+        "pdg_values": [
+          {
+            "value": 0.002802154522499164,
+            "error_positive": 4.993902271926026E-4,
+            "error_negative": 4.993902271926026E-4,
+            "value_text": "(2.8+-0.5)E-3",
+            "scale_factor": 1.893694,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.203",
+        "description": "J/psi(1S) --> gamma f_2(1270) f_2(1270)",
+        "mode_number": 257,
+        "section": "Radiative decays",
+        "pdg_values": [
+          {
+            "value": 9.5E-4,
+            "error_positive": 1.746424919657298E-4,
+            "error_negative": 1.746424919657298E-4,
+            "value_text": "(9.5+-1.7)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.204",
+        "description": "J/psi(1S) --> gamma f_2(1270) f_2(1270) (non resonant)",
+        "mode_number": 258,
+        "section": "Radiative decays",
+        "pdg_values": [
+          {
+            "value": 8.2E-4,
+            "error_positive": 1.878829422805594E-4,
+            "error_negative": 1.878829422805594E-4,
+            "value_text": "(8.2+-1.9)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.99",
+        "description": "J/psi(1S) --> gamma pi+ pi- 2pi0",
+        "mode_number": 259,
+        "section": "Radiative decays",
+        "pdg_values": [
+          {
+            "value": 0.0083,
+            "error_positive": 0.003106444913401814,
+            "error_negative": 0.003106444913401814,
+            "value_text": "(8.3+-3.1)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.378",
+        "description": "J/psi(1S) --> gamma K0S K0S",
+        "mode_number": 260,
+        "section": "Radiative decays",
+        "pdg_values": [
+          {
+            "value": 8.1E-4,
+            "error_positive": 4.0E-5,
+            "error_negative": 4.0E-5,
+            "value_text": "(8.1+-0.4)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.176",
+        "description": "J/psi(1S) --> gamma (K Kbar pi) [J**PC = 0-+]",
+        "mode_number": 261,
+        "section": "Radiative decays",
+        "pdg_values": [
+          {
+            "value": 6.949343686448512E-4,
+            "error_positive": 4.018585995935793E-4,
+            "error_negative": 4.018585995935793E-4,
+            "value_text": "(7+-4)E-4",
+            "scale_factor": 2.066736,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.143",
+        "description": "J/psi(1S) --> gamma K+ K- pi+ pi-",
+        "mode_number": 262,
+        "section": "Radiative decays",
+        "pdg_values": [
+          {
+            "value": 0.0021,
+            "error_positive": 6.08276253029822E-4,
+            "error_negative": 6.08276253029822E-4,
+            "value_text": "(2.1+-0.6)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.145",
+        "description": "J/psi(1S) --> gamma K^*(892) Kbar^*(892)",
+        "mode_number": 263,
+        "section": "Radiative decays",
+        "pdg_values": [
+          {
+            "value": 0.004,
+            "error_positive": 0.001334166406412633,
+            "error_negative": 0.001334166406412633,
+            "value_text": "(4.0+-1.3)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.83",
+        "description": "J/psi(1S) --> gamma eta",
+        "mode_number": 264,
+        "section": "Radiative decays",
+        "pdg_values": [
+          {
+            "value": 0.001089704517179729,
+            "error_positive": 1.301666287212413E-5,
+            "error_negative": 1.301666287212413E-5,
+            "value_text": "(1.090+-0.013)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.292",
+        "description": "J/psi(1S) --> gamma eta pi0",
+        "mode_number": 265,
+        "section": "Radiative decays",
+        "pdg_values": [
+          {
+            "value": 2.14E-5,
+            "error_positive": 3.080584360149873E-6,
+            "error_negative": 3.080584360149873E-6,
+            "value_text": "(2.14+-0.31)E-5",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.398",
+        "description": "J/psi(1S) --> gamma f_0(500) --> gamma pi pi",
+        "mode_number": 266,
+        "section": "Radiative decays",
+        "pdg_values": "no summary value"
+      },
+      {
+        "pdgid": "M070.399",
+        "description": "J/psi(1S) --> gamma f_0(500) --> gamma K Kbar",
+        "mode_number": 267,
+        "section": "Radiative decays",
+        "pdg_values": "no summary value"
+      },
+      {
+        "pdgid": "M070.400",
+        "description": "J/psi(1S) --> gamma f_0(500) --> gamma eta eta",
+        "mode_number": 268,
+        "section": "Radiative decays",
+        "pdg_values": "no summary value"
+      },
+      {
+        "pdgid": "M070.293",
+        "description": "J/psi(1S) --> gamma a_0(980)0 --> gamma eta pi0",
+        "mode_number": 269,
+        "section": "Radiative decays",
+        "pdg_values": [
+          {
+            "value": 2.5E-6,
+            "value_text": "<2.5 E-6",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 95.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.294",
+        "description": "J/psi(1S) --> gamma a_2(1320)0 --> gamma eta pi0",
+        "mode_number": 270,
+        "section": "Radiative decays",
+        "pdg_values": [
+          {
+            "value": 6.599999999999999E-6,
+            "value_text": "<6.6 E-6",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 95.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.96",
+        "description": "J/psi(1S) --> gamma eta pi pi",
+        "mode_number": 271,
+        "section": "Radiative decays",
+        "pdg_values": [
+          {
+            "value": 0.006127077747989276,
+            "error_positive": 0.001011462456183173,
+            "error_negative": 0.001011462456183173,
+            "value_text": "(6.1+-1.0)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.142",
+        "description": "J/psi(1S) --> gamma eta_2(1870) --> gamma eta pi+ pi-",
+        "mode_number": 272,
+        "section": "Radiative decays",
+        "pdg_values": [
+          {
+            "value": 6.2E-4,
+            "error_positive": 2.376972864800943E-4,
+            "error_negative": 2.376972864800943E-4,
+            "value_text": "(6.2+-2.4)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.84",
+        "description": "J/psi(1S) --> gamma eta^'(958)",
+        "mode_number": 273,
+        "section": "Radiative decays",
+        "pdg_values": [
+          {
+            "value": 0.005278803736474216,
+            "error_positive": 5.994921035449835E-5,
+            "error_negative": 5.994921035449835E-5,
+            "value_text": "(5.28+-0.06)E-3",
+            "scale_factor": 1.277674,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.393",
+        "description": "J/psi(1S) --> gamma f_0(980) --> gamma pi pi",
+        "mode_number": 274,
+        "section": "Radiative decays",
+        "pdg_values": "no summary value"
+      },
+      {
+        "pdgid": "M070.394",
+        "description": "J/psi(1S) --> gamma f_0(980) --> gamma K Kbar",
+        "mode_number": 275,
+        "section": "Radiative decays",
+        "pdg_values": "no summary value"
+      },
+      {
+        "pdgid": "M070.94",
+        "description": "J/psi(1S) --> gamma rho rho",
+        "mode_number": 276,
+        "section": "Radiative decays",
+        "pdg_values": [
+          {
+            "value": 0.004451633986928104,
+            "error_positive": 8.152949664709952E-4,
+            "error_negative": 8.152949664709952E-4,
+            "value_text": "(4.5+-0.8)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.226",
+        "description": "J/psi(1S) --> gamma rho omega",
+        "mode_number": 277,
+        "section": "Radiative decays",
+        "pdg_values": [
+          {
+            "value": 5.400000000000001E-4,
+            "value_text": "<5.4 E-4",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.227",
+        "description": "J/psi(1S) --> gamma rho phi",
+        "mode_number": 278,
+        "section": "Radiative decays",
+        "pdg_values": [
+          {
+            "value": 8.800000000000001E-5,
+            "value_text": "<8.8 E-5",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.97",
+        "description": "J/psi(1S) --> gamma omega omega",
+        "mode_number": 279,
+        "section": "Radiative decays",
+        "pdg_values": [
+          {
+            "value": 0.001605225436817923,
+            "error_positive": 3.260346555612584E-4,
+            "error_negative": 3.260346555612584E-4,
+            "value_text": "(1.61+-0.33)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.98",
+        "description": "J/psi(1S) --> gamma phi phi",
+        "mode_number": 280,
+        "section": "Radiative decays",
+        "pdg_values": [
+          {
+            "value": 3.987016574585636E-4,
+            "error_positive": 1.165875910099936E-4,
+            "error_negative": 1.165875910099936E-4,
+            "value_text": "(4.0+-1.2)E-4",
+            "scale_factor": 2.050755,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.89",
+        "description": "J/psi(1S) --> gamma eta(1405/1475) --> gamma K Kbar pi",
+        "mode_number": 281,
+        "section": "Radiative decays",
+        "pdg_values": [
+          {
+            "value": 0.002841727104489855,
+            "error_positive": 6.476222170483107E-4,
+            "error_negative": 6.476222170483107E-4,
+            "value_text": "(2.8+-0.6)E-3",
+            "scale_factor": 1.602943,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.171",
+        "description": "J/psi(1S) --> gamma eta(1405/1475) --> gamma gamma rho0",
+        "mode_number": 282,
+        "section": "Radiative decays",
+        "pdg_values": [
+          {
+            "value": 7.776285240464346E-5,
+            "error_positive": 2.00595754639524E-5,
+            "error_negative": 2.00595754639524E-5,
+            "value_text": "(7.8+-2.0)E-5",
+            "scale_factor": 1.751095,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.170",
+        "description": "J/psi(1S) --> gamma eta(1405/1475) --> gamma eta pi+ pi-",
+        "mode_number": 283,
+        "section": "Radiative decays",
+        "pdg_values": [
+          {
+            "value": 3.033889602053916E-4,
+            "error_positive": 5.370524477383353E-5,
+            "error_negative": 5.370524477383353E-5,
+            "value_text": "(3.0+-0.5)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.124",
+        "description": "J/psi(1S) --> gamma eta(1405/1475) --> gamma rho0 rho0",
+        "mode_number": 284,
+        "section": "Radiative decays",
+        "pdg_values": [
+          {
+            "value": 0.001711038107752957,
+            "error_positive": 3.695138078159398E-4,
+            "error_negative": 3.695138078159398E-4,
+            "value_text": "(1.7+-0.4)E-3",
+            "scale_factor": 1.341249,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.212",
+        "description": "J/psi(1S) --> gamma eta(1405/1475) --> gamma gamma phi",
+        "mode_number": 285,
+        "section": "Radiative decays",
+        "pdg_values": [
+          {
+            "value": 3.57E-6,
+            "error_positive": 6.168468205316454E-7,
+            "error_negative": 6.360031446463138E-7,
+            "value_text": "(3.6+-0.6)E-6",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.476",
+        "description": "J/psi(1S) --> gamma eta(1405) --> gamma f_0(980) pi0 --> gamma pi+ pi- pi0",
+        "mode_number": 286,
+        "section": "Radiative decays",
+        "pdg_values": [
+          {
+            "value": 1.5E-5,
+            "error_positive": 1.555634918610405E-6,
+            "error_negative": 1.555634918610405E-6,
+            "value_text": "(1.50+-0.16)E-5",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.477",
+        "description": "J/psi(1S) --> gamma eta(1405) --> gamma f_0(980) pi0 --> gamma pi0 pi0 pi0",
+        "mode_number": 287,
+        "section": "Radiative decays",
+        "pdg_values": [
+          {
+            "value": 6.640719474508571E-6,
+            "error_positive": 1.066920616017799E-6,
+            "error_negative": 2.290861602382731E-7,
+            "value_text": "(6.64+1.10-0.23)E-6",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.348",
+        "description": "J/psi(1S) --> gamma eta(1405) --> gamma gamma gamma",
+        "mode_number": 288,
+        "section": "Radiative decays",
+        "pdg_values": [
+          {
+            "value": 2.63E-6,
+            "value_text": "<2.63 E-6",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.349",
+        "description": "J/psi(1S) --> gamma eta(1475) --> gamma gamma gamma",
+        "mode_number": 289,
+        "section": "Radiative decays",
+        "pdg_values": [
+          {
+            "value": 1.86E-6,
+            "value_text": "<1.86 E-6",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.125",
+        "description": "J/psi(1S) --> gamma eta(1760) --> gamma rho0 rho0",
+        "mode_number": 290,
+        "section": "Radiative decays",
+        "pdg_values": [
+          {
+            "value": 1.3E-4,
+            "error_positive": 8.999999999999999E-5,
+            "error_negative": 8.999999999999999E-5,
+            "value_text": "(1.3+-0.9)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.224",
+        "description": "J/psi(1S) --> gamma eta(1760) --> gamma omega omega",
+        "mode_number": 291,
+        "section": "Radiative decays",
+        "pdg_values": [
+          {
+            "value": 0.00198,
+            "error_positive": 3.298484500494129E-4,
+            "error_negative": 3.298484500494129E-4,
+            "value_text": "(1.98+-0.33)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.347",
+        "description": "J/psi(1S) --> gamma eta(1760) --> gamma gamma gamma",
+        "mode_number": 292,
+        "section": "Radiative decays",
+        "pdg_values": [
+          {
+            "value": 4.8E-6,
+            "value_text": "<4.80 E-6",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.126",
+        "description": "J/psi(1S) --> gamma eta(2225)",
+        "mode_number": 293,
+        "section": "Radiative decays",
+        "pdg_values": [
+          {
+            "value": 3.140727705812236E-4,
+            "error_positive": 4.783336317530654E-5,
+            "error_negative": 1.878207023383902E-5,
+            "value_text": "(3.14+0.50-0.19)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.86",
+        "description": "J/psi(1S) --> gamma f_2(1270)",
+        "mode_number": 294,
+        "section": "Radiative decays",
+        "pdg_values": [
+          {
+            "value": 0.001634431283410062,
+            "error_positive": 1.268333048909487E-4,
+            "error_negative": 1.191654794081437E-4,
+            "value_text": "(1.63+-0.12)E-3",
+            "scale_factor": 1.340314,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.373",
+        "description": "J/psi(1S) --> gamma f_2(1270) --> gamma K0S K0S",
+        "mode_number": 295,
+        "section": "Radiative decays",
+        "pdg_values": [
+          {
+            "value": 2.58E-5,
+            "error_positive": 5.953990258641678E-6,
+            "error_negative": 2.193171219946131E-6,
+            "value_text": "(2.58+0.60-0.22)E-5",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.88",
+        "description": "J/psi(1S) --> gamma f_1(1285)",
+        "mode_number": 296,
+        "section": "Radiative decays",
+        "pdg_values": [
+          {
+            "value": 6.144917001312927E-4,
+            "error_positive": 7.808705167957306E-5,
+            "error_negative": 7.808705167957306E-5,
+            "value_text": "(6.1+-0.8)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.486",
+        "description": "J/psi(1S) --> gamma f_1(1285) --> gamma gamma phi",
+        "mode_number": 297,
+        "section": "Radiative decays",
+        "pdg_values": [
+          {
+            "value": 2.9E-7,
+            "error_positive": 1.140175425099138E-7,
+            "error_negative": 9.486832980505138E-8,
+            "value_text": "(2.9+1.1-0.9)E-7",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.494",
+        "description": "J/psi(1S) --> gamma f_1(1285) --> gamma pi0 f_0(980) --> gamma pi0 pi0 pi0",
+        "mode_number": 298,
+        "section": "Radiative decays",
+        "pdg_values": [
+          {
+            "value": 5.639999999999999E-7,
+            "error_positive": 8.66083136886985E-8,
+            "error_negative": 3.083018001893599E-7,
+            "value_text": "(5.6+0.9-3.1)E-7",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.509",
+        "description": "J/psi(1S) --> gamma f_1(1285) --> gamma a_0(980)0 pi0 --> gamma K0S K0S pi0",
+        "mode_number": 299,
+        "section": "Radiative decays",
+        "pdg_values": [
+          {
+            "value": 8.550000000000001E-6,
+            "error_positive": 3.444488350974641E-6,
+            "error_negative": 1.117899816620434E-6,
+            "value_text": "(8.6+3.4-1.1)E-6",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.395",
+        "description": "J/psi(1S) --> gamma f_0(1370) --> gamma pi pi",
+        "mode_number": 300,
+        "section": "Radiative decays",
+        "pdg_values": "no summary value"
+      },
+      {
+        "pdgid": "M070.284",
+        "description": "J/psi(1S) --> gamma f_0(1370) --> gamma K Kbar",
+        "mode_number": 301,
+        "section": "Radiative decays",
+        "pdg_values": [
+          {
+            "value": 4.19E-4,
+            "error_positive": 1.525942331806809E-4,
+            "error_negative": 1.525942331806809E-4,
+            "value_text": "(4.2+-1.5)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.368",
+        "description": "J/psi(1S) --> gamma f_0(1370) --> gamma K0S K0S",
+        "mode_number": 302,
+        "section": "Radiative decays",
+        "pdg_values": [
+          {
+            "value": 1.07E-5,
+            "error_positive": 3.687817782917155E-6,
+            "error_negative": 3.471310991541957E-6,
+            "value_text": "(1.1+-0.4)E-5",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.396",
+        "description": "J/psi(1S) --> gamma f_0(1370) --> gamma eta eta",
+        "mode_number": 303,
+        "section": "Radiative decays",
+        "pdg_values": "no summary value"
+      },
+      {
+        "pdgid": "M070.397",
+        "description": "J/psi(1S) --> gamma f_0(1370) --> gamma eta eta^'",
+        "mode_number": 304,
+        "section": "Radiative decays",
+        "pdg_values": "no summary value"
+      },
+      {
+        "pdgid": "M070.175",
+        "description": "J/psi(1S) --> gamma f_1(1420) --> gamma K Kbar pi",
+        "mode_number": 305,
+        "section": "Radiative decays",
+        "pdg_values": [
+          {
+            "value": 7.912098361897076E-4,
+            "error_positive": 1.31971250432157E-4,
+            "error_negative": 1.25537976411554E-4,
+            "value_text": "(7.9+-1.3)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.510",
+        "description": "J/psi(1S) --> gamma f_1(1420) --> gamma K^*(892)0 K0S --> gamma K0S K0S pi0",
+        "mode_number": 306,
+        "section": "Radiative decays",
+        "pdg_values": [
+          {
+            "value": 7.25E-5,
+            "error_positive": 7.397972695272672E-6,
+            "error_negative": 1.255746789762968E-5,
+            "value_text": "(7.2+0.7-1.3)E-5",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.511",
+        "description": "J/psi(1S) --> gamma f_1(1420) --> gamma a_0(980)0 pi0 --> gamma K0S K0S pi0",
+        "mode_number": 307,
+        "section": "Radiative decays",
+        "pdg_values": [
+          {
+            "value": 4.62E-6,
+            "error_positive": 2.387299729820284E-6,
+            "error_negative": 1.973119357768303E-6,
+            "value_text": "(4.6+2.4-2.0)E-6",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.487",
+        "description": "J/psi(1S) --> gamma f_1(1420) --> gamma gamma phi",
+        "mode_number": 308,
+        "section": "Radiative decays",
+        "pdg_values": [
+          {
+            "value": 5.5E-7,
+            "error_positive": 1.931320791582797E-7,
+            "error_negative": 1.838477631085024E-7,
+            "value_text": "(5.5+-1.9)E-7",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.496",
+        "description": "J/psi(1S) --> gamma f_1(1420) --> gamma pi0 f_0(980) --> gamma pi0 pi0 pi0",
+        "mode_number": 309,
+        "section": "Radiative decays",
+        "pdg_values": [
+          {
+            "value": 2.23E-6,
+            "error_positive": 2.561249694973139E-7,
+            "error_negative": 1.210619676033725E-6,
+            "value_text": "(2.23+0.26-1.20)E-6",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.172",
+        "description": "J/psi(1S) --> gamma f_0(1500) --> gamma pi pi",
+        "mode_number": 310,
+        "section": "Radiative decays",
+        "pdg_values": [
+          {
+            "value": 1.094305606787163E-4,
+            "error_positive": 2.445439393819737E-5,
+            "error_negative": 2.445439393819737E-5,
+            "value_text": "(1.09+-0.24)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.265",
+        "description": "J/psi(1S) --> gamma f_0(1500) --> gamma eta eta",
+        "mode_number": 311,
+        "section": "Radiative decays",
+        "pdg_values": [
+          {
+            "value": 1.65E-5,
+            "error_positive": 5.724508712544685E-6,
+            "error_negative": 1.433910736412835E-5,
+            "value_text": "(1.7+0.6-1.4)E-5",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.369",
+        "description": "J/psi(1S) --> gamma f_0(1500) --> gamma K0S K0S",
+        "mode_number": 312,
+        "section": "Radiative decays",
+        "pdg_values": [
+          {
+            "value": 1.59E-5,
+            "error_positive": 2.408318915758459E-6,
+            "error_negative": 5.824087911424415E-6,
+            "value_text": "(1.59+0.24-0.60)E-5",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.401",
+        "description": "J/psi(1S) --> gamma f_0(1500) --> gamma eta eta^'",
+        "mode_number": 313,
+        "section": "Radiative decays",
+        "pdg_values": "no summary value"
+      },
+      {
+        "pdgid": "M070.141",
+        "description": "J/psi(1S) --> gamma f_1(1510) --> gamma eta pi+ pi-",
+        "mode_number": 314,
+        "section": "Radiative decays",
+        "pdg_values": [
+          {
+            "value": 4.5E-4,
+            "error_positive": 1.22065556157337E-4,
+            "error_negative": 1.22065556157337E-4,
+            "value_text": "(4.5+-1.2)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.488",
+        "description": "J/psi(1S) --> gamma f_1(1510) --> gamma gamma phi",
+        "mode_number": 315,
+        "section": "Radiative decays",
+        "pdg_values": [
+          {
+            "value": 7.799999999999999E-7,
+            "error_positive": 3.517101079013795E-7,
+            "error_negative": 3.132091952673165E-7,
+            "value_text": "(7.8+3.5-3.1)E-7",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.498",
+        "description": "J/psi(1S) --> gamma f_1(1510) --> gamma pi0 f_0(980) --> gamma pi0 pi0 pi0",
+        "mode_number": 316,
+        "section": "Radiative decays",
+        "pdg_values": "no summary value"
+      },
+      {
+        "pdgid": "M070.87",
+        "description": "J/psi(1S) --> gamma f_2^'(1525)",
+        "mode_number": 317,
+        "section": "Radiative decays",
+        "pdg_values": [
+          {
+            "value": 5.718755701631878E-4,
+            "error_positive": 7.828010025588904E-5,
+            "error_negative": 5.289943237140708E-5,
+            "value_text": "(5.7+0.8-0.5)E-4",
+            "scale_factor": 1.463977,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.374",
+        "description": "J/psi(1S) --> gamma f_2^'(1525) --> gamma K0S K0S",
+        "mode_number": 318,
+        "section": "Radiative decays",
+        "pdg_values": [
+          {
+            "value": 7.99E-5,
+            "error_positive": 6.906518659932803E-6,
+            "error_negative": 5.015974481593781E-6,
+            "value_text": "(8.0+0.7-0.5)E-5",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.512",
+        "description": "J/psi(1S) --> gamma f_2^'(1525) --> gamma K^*(892)0 K0S --> gamma K0S K0S pi0",
+        "mode_number": 319,
+        "section": "Radiative decays",
+        "pdg_values": [
+          {
+            "value": 9.47E-6,
+            "error_positive": 1.570031846810758E-6,
+            "error_negative": 7.877182237323192E-7,
+            "value_text": "(9.5+1.6-0.8)E-6",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.268",
+        "description": "J/psi(1S) --> gamma f_2^'(1525) --> gamma eta eta",
+        "mode_number": 320,
+        "section": "Radiative decays",
+        "pdg_values": [
+          {
+            "value": 3.42E-5,
+            "error_positive": 1.435896932234344E-5,
+            "error_negative": 1.39645980966156E-5,
+            "value_text": "(3.4+-1.4)E-5",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.432",
+        "description": "J/psi(1S) --> gamma f_2(1565) --> gamma eta eta^'",
+        "mode_number": 321,
+        "section": "Radiative decays",
+        "pdg_values": "no summary value"
+      },
+      {
+        "pdgid": "M070.489",
+        "description": "J/psi(1S) --> gamma f_2^'(1525) --> gamma gamma phi",
+        "mode_number": 322,
+        "section": "Radiative decays",
+        "pdg_values": [
+          {
+            "value": 2.76E-6,
+            "error_positive": 9.178235124467012E-7,
+            "error_negative": 6.360031446463138E-7,
+            "value_text": "(2.8+0.9-0.6)E-6",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.222",
+        "description": "J/psi(1S) --> gamma f_2(1640) --> gamma omega omega",
+        "mode_number": 323,
+        "section": "Radiative decays",
+        "pdg_values": [
+          {
+            "value": 2.8E-4,
+            "error_positive": 1.772004514666935E-4,
+            "error_negative": 1.772004514666935E-4,
+            "value_text": "(2.8+-1.8)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.135",
+        "description": "J/psi(1S) --> gamma f_0(1710) --> gamma pi pi",
+        "mode_number": 324,
+        "section": "Radiative decays",
+        "pdg_values": [
+          {
+            "value": 3.77013400281861E-4,
+            "error_positive": 4.674930318117119E-5,
+            "error_negative": 4.674930318117119E-5,
+            "value_text": "(3.8+-0.5)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.91",
+        "description": "J/psi(1S) --> gamma f_0(1710) --> gamma K Kbar",
+        "mode_number": 325,
+        "section": "Radiative decays",
+        "pdg_values": [
+          {
+            "value": 9.495153123813742E-4,
+            "error_positive": 8.569020619908582E-5,
+            "error_negative": 4.535325999641243E-5,
+            "value_text": "(9.5+0.9-0.5)E-4",
+            "scale_factor": 1.369,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.221",
+        "description": "J/psi(1S) --> gamma f_0(1710) --> gamma omega omega",
+        "mode_number": 326,
+        "section": "Radiative decays",
+        "pdg_values": [
+          {
+            "value": 3.1E-4,
+            "error_positive": 1.0E-4,
+            "error_negative": 1.0E-4,
+            "value_text": "(3.1+-1.0)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.266",
+        "description": "J/psi(1S) --> gamma f_0(1710) --> gamma eta eta",
+        "mode_number": 327,
+        "section": "Radiative decays",
+        "pdg_values": [
+          {
+            "value": 2.35E-4,
+            "error_positive": 1.246795893480565E-4,
+            "error_negative": 7.481310045707235E-5,
+            "value_text": "(2.4+1.2-0.7)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.402",
+        "description": "J/psi(1S) --> gamma f_0(1710) --> gamma eta eta^'",
+        "mode_number": 328,
+        "section": "Radiative decays",
+        "pdg_values": "no summary value"
+      },
+      {
+        "pdgid": "M070.262",
+        "description": "J/psi(1S) --> gamma f_0(1710) --> gamma omega phi",
+        "mode_number": 329,
+        "section": "Radiative decays",
+        "pdg_values": [
+          {
+            "value": 2.494717669623433E-4,
+            "error_positive": 6.272197950207698E-5,
+            "error_negative": 6.469151541313071E-5,
+            "value_text": "(2.5+-0.6)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.502",
+        "description": "J/psi(1S) --> gamma f_0(1810) --> gamma pi pi",
+        "mode_number": 330,
+        "section": "Radiative decays",
+        "pdg_values": "no summary value"
+      },
+      {
+        "pdgid": "M070.370",
+        "description": "J/psi(1S) --> gamma f_0(1810) --> gamma K0S K0S",
+        "mode_number": 331,
+        "section": "Radiative decays",
+        "pdg_values": [
+          {
+            "value": 1.11E-5,
+            "error_positive": 1.992485884517128E-6,
+            "error_negative": 3.255764119219942E-6,
+            "value_text": "(1.11+0.20-0.33)E-5",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.503",
+        "description": "J/psi(1S) --> gamma f_0(1810) --> gamma K Kbar",
+        "mode_number": 332,
+        "section": "Radiative decays",
+        "pdg_values": "no summary value"
+      },
+      {
+        "pdgid": "M070.504",
+        "description": "J/psi(1S) --> gamma f_0(1810) --> gamma eta eta",
+        "mode_number": 333,
+        "section": "Radiative decays",
+        "pdg_values": "no summary value"
+      },
+      {
+        "pdgid": "M070.431",
+        "description": "J/psi(1S) --> gamma f_0(1810) --> gamma eta eta^'",
+        "mode_number": 334,
+        "section": "Radiative decays",
+        "pdg_values": "no summary value"
+      },
+      {
+        "pdgid": "M070.505",
+        "description": "J/psi(1S) --> gamma f_0(1810) --> gamma omega phi",
+        "mode_number": 335,
+        "section": "Radiative decays",
+        "pdg_values": "no summary value"
+      },
+      {
+        "pdgid": "M070.269",
+        "description": "J/psi(1S) --> gamma f_2(1810) --> gamma eta eta",
+        "mode_number": 336,
+        "section": "Radiative decays",
+        "pdg_values": [
+          {
+            "value": 5.4E-5,
+            "error_positive": 3.47223271109527E-5,
+            "error_negative": 2.443644818708316E-5,
+            "value_text": "(5.4+3.5-2.4)E-5",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.447",
+        "description": "J/psi(1S) --> gamma eta_1(1855) --> gamma eta eta^'",
+        "mode_number": 337,
+        "section": "Radiative decays",
+        "pdg_values": [
+          {
+            "value": 2.7E-6,
+            "error_positive": 4.401136216933077E-7,
+            "error_negative": 5.390732788777421E-7,
+            "value_text": "(2.7+0.4-0.5)E-6",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.223",
+        "description": "J/psi(1S) --> gamma f_2(1910) --> gamma omega omega",
+        "mode_number": 338,
+        "section": "Radiative decays",
+        "pdg_values": [
+          {
+            "value": 2.0E-4,
+            "error_positive": 1.360147050873544E-4,
+            "error_negative": 1.360147050873544E-4,
+            "value_text": "(2.0+-1.4)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.144",
+        "description": "J/psi(1S) --> gamma f_2(1950) --> gamma K^*(892) Kbar^*(892)",
+        "mode_number": 339,
+        "section": "Radiative decays",
+        "pdg_values": [
+          {
+            "value": 7.0E-4,
+            "error_positive": 2.23606797749979E-4,
+            "error_negative": 2.23606797749979E-4,
+            "value_text": "(7.0+-2.2)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.490",
+        "description": "J/psi(1S) --> gamma f_2(1950) --> gamma gamma phi",
+        "mode_number": 340,
+        "section": "Radiative decays",
+        "pdg_values": [
+          {
+            "value": 9.960000000000001E-6,
+            "error_positive": 3.491933561796386E-6,
+            "error_negative": 2.212894032709203E-6,
+            "value_text": "(10.0+3.5-2.2)E-6",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.440",
+        "description": "J/psi(1S) --> gamma f_2(2010) --> gamma eta eta^'",
+        "mode_number": 341,
+        "section": "Radiative decays",
+        "pdg_values": "no summary value"
+      },
+      {
+        "pdgid": "M070.491",
+        "description": "J/psi(1S) --> gamma f_2(2010) --> gamma gamma phi",
+        "mode_number": 342,
+        "section": "Radiative decays",
+        "pdg_values": [
+          {
+            "value": 4.63E-6,
+            "error_positive": 1.483677862610344E-6,
+            "error_negative": 1.522005256232711E-6,
+            "value_text": "(4.6+-1.5)E-6",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.403",
+        "description": "J/psi(1S) --> gamma f_0(2020) --> gamma pi pi",
+        "mode_number": 343,
+        "section": "Radiative decays",
+        "pdg_values": "no summary value"
+      },
+      {
+        "pdgid": "M070.404",
+        "description": "J/psi(1S) --> gamma f_0(2020) --> gamma K Kbar",
+        "mode_number": 344,
+        "section": "Radiative decays",
+        "pdg_values": "no summary value"
+      },
+      {
+        "pdgid": "M070.405",
+        "description": "J/psi(1S) --> gamma f_0(2020) --> gamma eta eta",
+        "mode_number": 345,
+        "section": "Radiative decays",
+        "pdg_values": "no summary value"
+      },
+      {
+        "pdgid": "M070.426",
+        "description": "J/psi(1S) --> gamma f_0(2020) --> gamma eta^' eta^'",
+        "mode_number": 346,
+        "section": "Radiative decays",
+        "pdg_values": [
+          {
+            "value": 2.63E-4,
+            "error_positive": 3.157530680769389E-5,
+            "error_negative": 4.638965401897281E-5,
+            "value_text": "(2.63+0.32-0.50)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.438",
+        "description": "J/psi(1S) --> gamma f_0(2020) --> gamma eta eta^'",
+        "mode_number": 347,
+        "section": "Radiative decays",
+        "pdg_values": "no summary value"
+      },
+      {
+        "pdgid": "M070.100",
+        "description": "J/psi(1S) --> gamma f_4(2050)",
+        "mode_number": 348,
+        "section": "Radiative decays",
+        "pdg_values": [
+          {
+            "value": 0.0027,
+            "error_positive": 7.071067811865475E-4,
+            "error_negative": 7.071067811865475E-4,
+            "value_text": "(2.7+-0.7)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.433",
+        "description": "J/psi(1S) --> gamma f_4(2050) --> gamma eta eta^'",
+        "mode_number": 349,
+        "section": "Radiative decays",
+        "pdg_values": "no summary value"
+      },
+      {
+        "pdgid": "M070.267",
+        "description": "J/psi(1S) --> gamma f_0(2100) --> gamma eta eta",
+        "mode_number": 350,
+        "section": "Radiative decays",
+        "pdg_values": [
+          {
+            "value": 1.13E-4,
+            "error_positive": 6.462971452822612E-5,
+            "error_negative": 2.973213749463701E-5,
+            "value_text": "(1.13+0.60-0.30)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.406",
+        "description": "J/psi(1S) --> gamma f_0(2100) --> gamma K Kbar",
+        "mode_number": 351,
+        "section": "Radiative decays",
+        "pdg_values": "no summary value"
+      },
+      {
+        "pdgid": "M070.286",
+        "description": "J/psi(1S) --> gamma f_0(2100) --> gamma pi pi",
+        "mode_number": 352,
+        "section": "Radiative decays",
+        "pdg_values": [
+          {
+            "value": 6.240000000000001E-4,
+            "error_positive": 9.936297097007516E-5,
+            "error_negative": 9.936297097007516E-5,
+            "value_text": "(6.2+-1.0)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.123",
+        "description": "J/psi(1S) --> gamma f_0(2200)",
+        "mode_number": 353,
+        "section": "Radiative decays",
+        "pdg_values": [
+          {
+            "value_text": "seen",
+            "type": "OUR ESTIMATE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.285",
+        "description": "J/psi(1S) --> gamma f_0(2200) --> gamma K Kbar",
+        "mode_number": 354,
+        "section": "Radiative decays",
+        "pdg_values": [
+          {
+            "value": 5.86E-4,
+            "error_positive": 1.296186714945034E-4,
+            "error_negative": 1.296186714945034E-4,
+            "value_text": "(5.9+-1.3)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.371",
+        "description": "J/psi(1S) --> gamma f_0(2200) --> gamma K0S K0S",
+        "mode_number": 355,
+        "section": "Radiative decays",
+        "pdg_values": [
+          {
+            "value": 2.720000000000001E-4,
+            "error_positive": 1.878829422805594E-5,
+            "error_negative": 4.738143096192853E-5,
+            "value_text": "(2.72+0.19-0.50)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.407",
+        "description": "J/psi(1S) --> gamma f_0(2200) --> gamma pi pi",
+        "mode_number": 356,
+        "section": "Radiative decays",
+        "pdg_values": "no summary value"
+      },
+      {
+        "pdgid": "M070.408",
+        "description": "J/psi(1S) --> gamma f_0(2200) --> gamma eta eta",
+        "mode_number": 357,
+        "section": "Radiative decays",
+        "pdg_values": "no summary value"
+      },
+      {
+        "pdgid": "M070.492",
+        "description": "J/psi(1S) --> gamma f_0(2200) --> gamma gamma phi",
+        "mode_number": 358,
+        "section": "Radiative decays",
+        "pdg_values": [
+          {
+            "value": 2.0E-7,
+            "error_positive": 6.403124237432848E-8,
+            "error_negative": 8.06225774829855E-8,
+            "value_text": "(2.0+0.6-0.8)E-7",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.92",
+        "description": "J/psi(1S) --> gamma f_J(2220)",
+        "mode_number": 359,
+        "section": "Radiative decays",
+        "pdg_values": [
+          {
+            "value_text": "seen",
+            "type": "OUR ESTIMATE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.136",
+        "description": "J/psi(1S) --> gamma f_J(2220) --> gamma pi pi",
+        "mode_number": 360,
+        "section": "Radiative decays",
+        "pdg_values": [
+          {
+            "value": 3.9E-5,
+            "value_text": "<3.9 E-5",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.137",
+        "description": "J/psi(1S) --> gamma f_J(2220) --> gamma K Kbar",
+        "mode_number": 361,
+        "section": "Radiative decays",
+        "pdg_values": [
+          {
+            "value": 4.099999999999999E-5,
+            "value_text": "<4.1 E-5",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.138",
+        "description": "J/psi(1S) --> gamma f_J(2220) --> gamma p pbar",
+        "mode_number": 362,
+        "section": "Radiative decays",
+        "pdg_values": [
+          {
+            "value": 1.5E-5,
+            "error_positive": 7.810249675906655E-6,
+            "error_negative": 7.810249675906655E-6,
+            "value_text": "(1.5+-0.8)E-5",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.372",
+        "description": "J/psi(1S) --> gamma f_0(2330) --> gamma K0S K0S",
+        "mode_number": 363,
+        "section": "Radiative decays",
+        "pdg_values": [
+          {
+            "value": 4.95E-5,
+            "error_positive": 6.926037828369119E-6,
+            "error_negative": 7.5E-6,
+            "value_text": "(4.9+-0.7)E-5",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.409",
+        "description": "J/psi(1S) --> gamma f_0(2330) --> gamma pi pi",
+        "mode_number": 364,
+        "section": "Radiative decays",
+        "pdg_values": "no summary value"
+      },
+      {
+        "pdgid": "M070.410",
+        "description": "J/psi(1S) --> gamma f_0(2330) --> gamma eta eta",
+        "mode_number": 365,
+        "section": "Radiative decays",
+        "pdg_values": "no summary value"
+      },
+      {
+        "pdgid": "M070.427",
+        "description": "J/psi(1S) --> gamma f_0(2330) --> gamma eta^' eta^'",
+        "mode_number": 366,
+        "section": "Radiative decays",
+        "pdg_values": [
+          {
+            "value": 6.089999999999999E-6,
+            "error_positive": 4.050876448375092E-6,
+            "error_negative": 1.797776404339538E-6,
+            "value_text": "(6.1+4.0-1.8)E-6",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.439",
+        "description": "J/psi(1S) --> gamma f_0(2330) --> gamma eta eta^'",
+        "mode_number": 367,
+        "section": "Radiative decays",
+        "pdg_values": "no summary value"
+      },
+      {
+        "pdgid": "M070.270",
+        "description": "J/psi(1S) --> gamma f_2(2340) --> gamma eta eta",
+        "mode_number": 368,
+        "section": "Radiative decays",
+        "pdg_values": [
+          {
+            "value": 5.6E-5,
+            "error_positive": 2.449755089799795E-5,
+            "error_negative": 2.169654350351687E-5,
+            "value_text": "(5.6+2.4-2.2)E-5",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.375",
+        "description": "J/psi(1S) --> gamma f_2(2340) --> gamma K0S K0S",
+        "mode_number": 369,
+        "section": "Radiative decays",
+        "pdg_values": [
+          {
+            "value": 5.54E-5,
+            "error_positive": 3.835101041693686E-5,
+            "error_negative": 1.542757271899893E-5,
+            "value_text": "(5.5+4.0-1.5)E-5",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.428",
+        "description": "J/psi(1S) --> gamma f_2(2340) --> gamma eta^' eta^'",
+        "mode_number": 370,
+        "section": "Radiative decays",
+        "pdg_values": [
+          {
+            "value": 8.67E-6,
+            "error_positive": 9.284934033152847E-7,
+            "error_negative": 1.81077331546497E-6,
+            "value_text": "(8.7+0.9-1.8)E-6",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.429",
+        "description": "J/psi(1S) --> gamma f_0(2470) --> gamma eta^' eta^'",
+        "mode_number": 371,
+        "section": "Radiative decays",
+        "pdg_values": [
+          {
+            "value": 8.179999999999999E-7,
+            "error_positive": 4.128655955634957E-7,
+            "error_negative": 2.847068667946033E-7,
+            "value_text": "(8.2+4.0-2.8)E-7",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.213",
+        "description": "J/psi(1S) --> gamma X(1835) --> gamma pi+ pi- eta^'",
+        "mode_number": 372,
+        "section": "Radiative decays",
+        "pdg_values": [
+          {
+            "value": 2.673162393162394E-4,
+            "error_positive": 5.926494801631467E-5,
+            "error_negative": 7.711603786270207E-5,
+            "value_text": "(2.7+0.6-0.8)E-4",
+            "scale_factor": 1.599386,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.254",
+        "description": "J/psi(1S) --> gamma X(1835) --> gamma p pbar",
+        "mode_number": 373,
+        "section": "Radiative decays",
+        "pdg_values": [
+          {
+            "value": 7.665693278943484E-5,
+            "error_positive": 1.530050355209173E-5,
+            "error_negative": 8.621848928162761E-6,
+            "value_text": "(7.7+1.5-0.9)E-5",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.282",
+        "description": "J/psi(1S) --> gamma X(1835) --> gamma K0S K0S eta",
+        "mode_number": 374,
+        "section": "Radiative decays",
+        "pdg_values": [
+          {
+            "value": 3.31E-5,
+            "error_positive": 1.987586476106134E-5,
+            "error_negative": 1.324424403278647E-5,
+            "value_text": "(3.3+2.0-1.3)E-5",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.346",
+        "description": "J/psi(1S) --> gamma X(1835) --> gamma gamma phi(1020)",
+        "mode_number": 375,
+        "section": "Radiative decays",
+        "pdg_values": [
+          {
+            "value": 3.37E-6,
+            "error_positive": 8.02807573457052E-7,
+            "error_negative": 1.116288493177279E-6,
+            "value_text": "(3.4+0.8-1.1)E-6",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.350",
+        "description": "J/psi(1S) --> gamma X(1835) --> gamma gamma gamma",
+        "mode_number": 376,
+        "section": "Radiative decays",
+        "pdg_values": [
+          {
+            "value": 3.56E-6,
+            "value_text": "<3.56 E-6",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.264",
+        "description": "J/psi(1S) --> gamma X(1835) --> gamma 3 ( pi+ pi- )",
+        "mode_number": 377,
+        "section": "Radiative decays",
+        "pdg_values": [
+          {
+            "value": 2.44E-5,
+            "error_positive": 6.997142273814361E-6,
+            "error_negative": 8.229216244576394E-6,
+            "value_text": "(2.4+0.7-0.8)E-5",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.388",
+        "description": "J/psi(1S) --> gamma eta(2370) --> gamma K+ K- eta^'",
+        "mode_number": 378,
+        "section": "Radiative decays",
+        "pdg_values": [
+          {
+            "value": 1.79E-5,
+            "error_positive": 6.89492567037528E-6,
+            "error_negative": 6.89492567037528E-6,
+            "value_text": "(1.8+-0.7)E-5",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.389",
+        "description": "J/psi(1S) --> gamma eta(2370) --> gamma K0S K0S eta^'",
+        "mode_number": 379,
+        "section": "Radiative decays",
+        "pdg_values": [
+          {
+            "value": 1.18E-5,
+            "error_positive": 5.044799302251776E-6,
+            "error_negative": 5.044799302251776E-6,
+            "value_text": "(1.2+-0.5)E-5",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.390",
+        "description": "J/psi(1S) --> gamma eta(2370) --> gamma eta eta eta^'",
+        "mode_number": 380,
+        "section": "Radiative decays",
+        "pdg_values": [
+          {
+            "value": 9.199999999999998E-6,
+            "value_text": "<9.2 E-6",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.479",
+        "description": "J/psi(1S) --> gamma D0 +c.c.",
+        "mode_number": 381,
+        "section": "Radiative decays",
+        "pdg_values": [
+          {
+            "value": 9.1E-8,
+            "value_text": "<9.1 E-8",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.90",
+        "description": "J/psi(1S) --> gamma p pbar",
+        "mode_number": 382,
+        "section": "Radiative decays",
+        "pdg_values": [
+          {
+            "value": 3.8E-4,
+            "error_positive": 9.899494936611667E-5,
+            "error_negative": 9.899494936611667E-5,
+            "value_text": "(3.8+-1.0)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.93",
+        "description": "J/psi(1S) --> gamma p pbar pi+ pi-",
+        "mode_number": 383,
+        "section": "Radiative decays",
+        "pdg_values": [
+          {
+            "value": 7.9E-4,
+            "value_text": "<7.9 E-4",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.200",
+        "description": "J/psi(1S) --> gamma Lambda Lambdabar",
+        "mode_number": 384,
+        "section": "Radiative decays",
+        "pdg_values": [
+          {
+            "value": 1.3E-4,
+            "value_text": "<1.3 E-4",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.251",
+        "description": "J/psi(1S) --> gamma A0 --> gamma invisible",
+        "mode_number": 385,
+        "section": "Radiative decays",
+        "pdg_values": [
+          {
+            "value": 1.7E-6,
+            "value_text": "<1.7 E-6",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.469",
+        "description": "J/psi(1S) --> gamma A0 --> gamma gamma gamma",
+        "mode_number": 386,
+        "section": "Radiative decays",
+        "pdg_values": [
+          {
+            "value": 4.9E-7,
+            "value_text": "<4.9 E-7",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 95.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.259",
+        "description": "J/psi(1S) --> gamma A0 --> gamma mu+ mu-",
+        "mode_number": 387,
+        "section": "Radiative decays",
+        "pdg_values": [
+          {
+            "value": 7.799999999999999E-7,
+            "value_text": "<7.8 E-7",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.271",
+        "description": "J/psi(1S) --> pi0 e+ e-",
+        "mode_number": 388,
+        "section": "Dalitz decays",
+        "pdg_values": [
+          {
+            "value": 8.06E-7,
+            "error_positive": 4.904079934095691E-8,
+            "error_negative": 4.904079934095691E-8,
+            "value_text": "(8.1+-0.5)E-7",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.272",
+        "description": "J/psi(1S) --> eta e+ e-",
+        "mode_number": 389,
+        "section": "Dalitz decays",
+        "pdg_values": [
+          {
+            "value": 1.42E-5,
+            "error_positive": 8.06225774829855E-7,
+            "error_negative": 8.06225774829855E-7,
+            "value_text": "(1.42+-0.08)E-5",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.273",
+        "description": "J/psi(1S) --> eta^'(958) e+ e-",
+        "mode_number": 390,
+        "section": "Dalitz decays",
+        "pdg_values": [
+          {
+            "value": 6.59E-5,
+            "error_positive": 1.838477631085024E-6,
+            "error_negative": 1.838477631085024E-6,
+            "value_text": "(6.59+-0.18)E-5",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.475",
+        "description": "J/psi(1S) --> eta(1405) e+ e- --> f_0(980) pi0 e+ e- --> pi+ pi- pi0 e+ e-",
+        "mode_number": 391,
+        "section": "Dalitz decays",
+        "pdg_values": [
+          {
+            "value": 2.04E-7,
+            "error_positive": 2.154065922853802E-8,
+            "error_negative": 2.154065922853802E-8,
+            "value_text": "(2.04+-0.22)E-7",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.423",
+        "description": "J/psi(1S) --> X(1835) e+ e- , X --> pi+ pi- eta^'",
+        "mode_number": 392,
+        "section": "Dalitz decays",
+        "pdg_values": [
+          {
+            "value": 3.58E-6,
+            "error_positive": 2.483948469674844E-7,
+            "error_negative": 2.483948469674844E-7,
+            "value_text": "(3.58+-0.25)E-6",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.425",
+        "description": "J/psi(1S) --> X(2120) e+ e- , X --> pi+ pi- eta^'",
+        "mode_number": 393,
+        "section": "Dalitz decays",
+        "pdg_values": [
+          {
+            "value": 8.199999999999999E-7,
+            "error_positive": 1.341640786499874E-7,
+            "error_negative": 1.341640786499874E-7,
+            "value_text": "(8.2+-1.3)E-7",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.424",
+        "description": "J/psi(1S) --> eta(2370) e+ e- , eta --> pi+ pi- eta^'",
+        "mode_number": 394,
+        "section": "Dalitz decays",
+        "pdg_values": [
+          {
+            "value": 1.08E-6,
+            "error_positive": 1.720465053408526E-7,
+            "error_negative": 1.720465053408526E-7,
+            "value_text": "(1.08+-0.17)E-6",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.352",
+        "description": "J/psi(1S) --> eta U --> eta e+ e-",
+        "mode_number": 395,
+        "section": "Dalitz decays",
+        "pdg_values": [
+          {
+            "value": 9.109999999999999E-7,
+            "value_text": "<9.11 E-7",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.366",
+        "description": "J/psi(1S) --> eta^'(958) U --> eta^'(958) e+ e-",
+        "mode_number": 396,
+        "section": "Dalitz decays",
+        "pdg_values": [
+          {
+            "value": 2.0E-7,
+            "value_text": "<2.0 E-7",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.384",
+        "description": "J/psi(1S) --> phi e+ e-",
+        "mode_number": 397,
+        "section": "Dalitz decays",
+        "pdg_values": [
+          {
+            "value": 1.2E-7,
+            "value_text": "<1.2 E-7",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.218",
+        "description": "J/psi(1S) --> D- e+ nu_e + c.c.",
+        "mode_number": 398,
+        "section": "Weak decays",
+        "pdg_values": [
+          {
+            "value": 7.1E-8,
+            "value_text": "<7.1 E-8",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.468",
+        "description": "J/psi(1S) --> D- mu+ nu_mu + c.c.",
+        "mode_number": 399,
+        "section": "Weak decays",
+        "pdg_values": [
+          {
+            "value": 5.599999999999999E-7,
+            "value_text": "<5.6 E-7",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.219",
+        "description": "J/psi(1S) --> Dbar0 e+ e- + c.c.",
+        "mode_number": 400,
+        "section": "Weak decays",
+        "pdg_values": [
+          {
+            "value": 8.5E-8,
+            "value_text": "<8.5 E-8",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.485",
+        "description": "J/psi(1S) --> D0 mu+ mu- + c.c.",
+        "mode_number": 401,
+        "section": "Weak decays",
+        "pdg_values": [
+          {
+            "value": 1.1E-7,
+            "value_text": "<1.1 E-7",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.220",
+        "description": "J/psi(1S) --> D_s()- e+ nu_e + c.c.",
+        "mode_number": 402,
+        "section": "Weak decays",
+        "pdg_values": [
+          {
+            "value": 1.3E-6,
+            "value_text": "<1.3 E-6",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.290",
+        "description": "J/psi(1S) --> D_s^*()- e+ nu_e + c.c.",
+        "mode_number": 403,
+        "section": "Weak decays",
+        "pdg_values": [
+          {
+            "value": 1.8E-6,
+            "value_text": "<1.8 E-6",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.241",
+        "description": "J/psi(1S) --> D- pi+ + c.c.",
+        "mode_number": 404,
+        "section": "Weak decays",
+        "pdg_values": [
+          {
+            "value": 7.0E-8,
+            "value_text": "<7.0 E-8",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.464",
+        "description": "J/psi(1S) --> D- rho+ + c.c",
+        "mode_number": 405,
+        "section": "Weak decays",
+        "pdg_values": [
+          {
+            "value": 6.0E-7,
+            "value_text": "<6.0 E-7",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.465",
+        "description": "J/psi(1S) --> Dbar0 pi0 + c.c",
+        "mode_number": 406,
+        "section": "Weak decays",
+        "pdg_values": [
+          {
+            "value": 4.7E-7,
+            "value_text": "<4.7 E-7",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.242",
+        "description": "J/psi(1S) --> Dbar0 Kbar0 + c.c.",
+        "mode_number": 407,
+        "section": "Weak decays",
+        "pdg_values": [
+          {
+            "value": 1.7E-4,
+            "value_text": "<1.7 E-4",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.275",
+        "description": "J/psi(1S) --> Dbar0 Kbar^*()0 + c.c.",
+        "mode_number": 408,
+        "section": "Weak decays",
+        "pdg_values": [
+          {
+            "value": 2.5E-6,
+            "value_text": "<2.5 E-6",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.466",
+        "description": "J/psi(1S) --> Dbar0 eta + c.c",
+        "mode_number": 409,
+        "section": "Weak decays",
+        "pdg_values": [
+          {
+            "value": 6.8E-7,
+            "value_text": "<6.8 E-7",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.467",
+        "description": "J/psi(1S) --> Dbar0 rho0 + c.c",
+        "mode_number": 410,
+        "section": "Weak decays",
+        "pdg_values": [
+          {
+            "value": 5.2E-7,
+            "value_text": "<5.2 E-7",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.243",
+        "description": "J/psi(1S) --> D_s()- pi+ + c.c.",
+        "mode_number": 411,
+        "section": "Weak decays",
+        "pdg_values": [
+          {
+            "value": 4.099999999999999E-7,
+            "value_text": "<4.1 E-7",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.274",
+        "description": "J/psi(1S) --> D_s()- rho+ + c.c.",
+        "mode_number": 412,
+        "section": "Weak decays",
+        "pdg_values": [
+          {
+            "value": 8.0E-7,
+            "value_text": "<8.0 E-7",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.80",
+        "description": "J/psi(1S) --> gamma gamma",
+        "mode_number": 413,
+        "section": "Charge conjugation (C), Parity (P), Lepton Family number (LF) violating modes",
+        "pdg_values": [
+          {
+            "value": 2.7E-7,
+            "value_text": "<2.7 E-7",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.277",
+        "description": "J/psi(1S) --> gamma phi",
+        "mode_number": 414,
+        "section": "Charge conjugation (C), Parity (P), Lepton Family number (LF) violating modes",
+        "pdg_values": [
+          {
+            "value": 1.4E-6,
+            "value_text": "<1.4 E-6",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.177",
+        "description": "J/psi(1S) --> e+- mu-+",
+        "mode_number": 415,
+        "section": "Charge conjugation (C), Parity (P), Lepton Family number (LF) violating modes",
+        "pdg_values": [
+          {
+            "value": 1.6E-7,
+            "value_text": "<1.6 E-7",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.178",
+        "description": "J/psi(1S) --> e+- tau-+",
+        "mode_number": 416,
+        "section": "Charge conjugation (C), Parity (P), Lepton Family number (LF) violating modes",
+        "pdg_values": [
+          {
+            "value": 7.5E-8,
+            "value_text": "<7.5 E-8",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.179",
+        "description": "J/psi(1S) --> mu+- tau-+",
+        "mode_number": 417,
+        "section": "Charge conjugation (C), Parity (P), Lepton Family number (LF) violating modes",
+        "pdg_values": [
+          {
+            "value": 2.0E-6,
+            "value_text": "<2.0 E-6",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.507",
+        "description": "J/psi(1S) --> K+ K+ e- e- + c.c.",
+        "mode_number": 418,
+        "section": "Charge conjugation (C), Parity (P), Lepton Family number (LF) violating modes",
+        "pdg_values": [
+          {
+            "value": 2.1E-9,
+            "value_text": "<2.1 E-9",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.484",
+        "description": "J/psi(1S) --> p e- + c.c.",
+        "mode_number": 419,
+        "section": "Charge conjugation (C), Parity (P), Lepton Family number (LF) violating modes",
+        "pdg_values": [
+          {
+            "value": 3.1E-8,
+            "value_text": "<3.1 E-8",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.379",
+        "description": "J/psi(1S) --> Lambda_c()+ e- +c.c.",
+        "mode_number": 420,
+        "section": "Charge conjugation (C), Parity (P), Lepton Family number (LF) violating modes",
+        "pdg_values": [
+          {
+            "value": 6.900000000000001E-8,
+            "value_text": "<6.9 E-8",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.240",
+        "description": "J/psi(1S) --> invisible",
+        "mode_number": 421,
+        "section": "Other decays",
+        "pdg_values": [
+          {
+            "value": 7.0E-4,
+            "value_text": "<7 E-4",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M070.470",
+        "description": "J/psi(1S) --> mu+ mu- X0 --> mu+ mu- + invisible",
+        "mode_number": 422,
+        "section": "Other decays",
+        "pdg_values": "no summary value"
+      },
+      {
+        "pdgid": "M070.506",
+        "description": "J/psi(1S) --> phi + invisible X",
+        "mode_number": 423,
+        "section": "Other decays",
+        "pdg_values": "no summary value"
+      }
+    ]
+  }
+}

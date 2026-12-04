@@ -1,0 +1,20 @@
+{
+  "status_code": 200,
+  "status_message": "OK",
+  "request_timestamp": "2026-11-13 10:56:57 PST",
+  "request_url": "https://pdgapi.lbl.gov/summaries/M004W8",
+  "edition": "2026",
+  "about": "For further information see https://pdg.lbl.gov/api",
+  "pdgid": "M004W8",
+  "description": "G(phi(1020) --> e+ e-)",
+  "pdg_values": [
+    {
+      "value": 1.27,
+      "error_positive": 0.04,
+      "error_negative": 0.04,
+      "value_text": "1.27+-0.04",
+      "unit": "keV",
+      "type": "OUR EVALUATION"
+    }
+  ]
+}

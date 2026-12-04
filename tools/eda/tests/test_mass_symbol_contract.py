@@ -414,3 +414,38 @@ def test_the_S_to_VV_failure_now_produces_a_number(tmp_path):
     assert out["status"] == "ok", out
     assert isinstance(out.get("width_GeV"), float), out
     assert out["width_GeV"] > 0
+
+
+# ---------------------------------------------------------------------------
+# A named propagator mass, and the numbers written into the script.
+# ---------------------------------------------------------------------------
+
+def _dark_higgsstrahlung():
+    # e+ e- -> A' h' through an s-channel A'
+    return {"topology": "scattering_2to2",
+            "initial": [{"label": "e", "spin": 0.5, "mass": "me"}, {"label": "e~", "spin": 0.5, "mass": "me"}],
+            "final": [{"label": "Ap", "spin": 1, "mass": "MA"}, {"label": "hp", "spin": 0, "mass": "Mh"}],
+            "propagators": [{"label": "Apstar", "spin": 1, "mass": "MA"}],
+            "vertices": [{"type": "vector", "coupling": "gee"}, {"type": "SVV", "coupling": "2*gD*MA"}]}
+
+
+def test_a_named_propagator_mass_binds_the_propagator_symbol():
+    """A propagator declared with mass "MA" binds its symbol mProp0 to MA, so `values` {"MA": 0.3} fixes it and
+    ComputeCrossSection returns a number."""
+    script = _gen(_dark_higgsstrahlung(), values={"MA": 0.3, "Mh": 2, "me": 0, "gee": 3e-4, "gD": 0.01}).code
+    assert "mProp0 = MA;" in script
+    assert script.index("mProp0 = MA;") < script.index("amp =")
+    # an unnamed (numeric) propagator mass keeps its mProp symbol
+    spec = _dark_higgsstrahlung()
+    spec["propagators"][0]["mass"] = 300
+    assert "mProp0 = " not in _gen(spec).code
+
+
+def test_a_float_in_exponent_form_is_written_as_mathematica_reads_it():
+    """A float in exponent form is written as 1.*^-9: Mathematica reads 1e-09 as 1*e - 9 with e a free symbol,
+    which would leave the result without a number."""
+    from tools.eda.fc_symbols import _fmt_mma
+    assert _fmt_mma(1e-09) == "1.*^-9" and _fmt_mma(3.13451e-05) == "3.13451*^-5" and _fmt_mma(-2.5e-07) == "-2.5*^-7"
+    assert _fmt_mma(2.0) == "2" and _fmt_mma(0.3) == "0.3" and _fmt_mma(7) == "7"
+    script = _gen(_dark_higgsstrahlung(), values={"MA": 0.3, "Mh": 2, "me": 1e-9, "gee": 3e-4, "gD": 0.01}).code
+    assert "me -> 1.*^-9" in script and "1e-09" not in script

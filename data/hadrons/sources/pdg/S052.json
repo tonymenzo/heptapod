@@ -1,0 +1,55 @@
+{
+  "status_code": 200,
+  "status_message": "OK",
+  "request_timestamp": "2026-11-13 10:57:00 PST",
+  "request_url": "https://pdgapi.lbl.gov/summaries/S052",
+  "edition": "2026",
+  "about": "For further information see https://pdg.lbl.gov/api",
+  "pdgid": "S052",
+  "description": "V(cb) and V(ub) CKM Matrix Elements",
+  "summaries": {
+    "properties": [
+      {
+        "pdgid": "S052CB1",
+        "description": "|V_(cb)| * F(1) (from B0 --> D*- lepton+ nu)",
+        "pdg_values": [
+          {
+            "value": 0.03522,
+            "error_positive": 3.7E-4,
+            "error_negative": 3.7E-4,
+            "value_text": "35.22+-0.37E-3",
+            "comment": "(Produced by HFLAV) with rho^2=1.139+-0.020 and a correlation 0.268. The fitted chi^2 is 63.2 for 27 degrees of freedom.",
+            "type": "OUR EVALUATION"
+          }
+        ]
+      },
+      {
+        "pdgid": "S052CB2",
+        "description": "|V_(cb)| * G(1) (from B --> D- lepton+ nu)",
+        "pdg_values": [
+          {
+            "value": 0.04121,
+            "error_positive": 0.001,
+            "error_negative": 0.001,
+            "value_text": "0.04121+-0.00100",
+            "comment": "(Produced by HFLAV) with rho^2=1.128+-0.033 and a correlation 0.747. The fitted chi^2 is 4.8 for 8 degrees of freedom.",
+            "type": "OUR EVALUATION"
+          }
+        ]
+      },
+      {
+        "pdgid": "S052A00",
+        "description": "|V(cb)| (from D_s*- mu+ nu_mu)",
+        "pdg_values": [
+          {
+            "value": 0.0414,
+            "error_positive": 0.001615549442140351,
+            "error_negative": 0.001615549442140351,
+            "value_text": "0.0414+-0.0016",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      }
+    ]
+  }
+}

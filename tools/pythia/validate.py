@@ -527,6 +527,8 @@ def lint_card(
     findings.extend(
         _lint_card_semantics(resolved, statements, lhe_mode, data, has_process)
     )
+    findings.extend(_parton_decay_findings(statements))
+    findings.extend(_parity_findings(statements))
 
     counts = {"error": 0, "warning": 0, "note": 0}
     for finding in findings:
@@ -874,6 +876,144 @@ def _lint_card_semantics(
     return findings
 
 
+def _mass_window_findings(particles, statements) -> list:
+    """A particle whose mass the card sets outside the window Pythia samples it in: Pythia keeps a particle's
+    mMin and mMax when m0 changes (35 and 36 have mMin = 50 GeV), so a light state set by m0 alone is generated
+    at the window's edge."""
+    out = []
+    for pid, p in particles.items():
+        m0, lo, hi = p.get("m0", 0.0), p.get("mMin", 0.0), p.get("mMax", 0.0)
+        below, above = lo > 0 and m0 < lo, hi > 0 and m0 > hi
+        if not (below or above):
+            continue
+        line = next((s.line_no for s in statements
+                     if s.kind == "particle" and s.key.split(":")[0].lstrip("-") == str(pid)), 0)
+        edge = f"below its mass floor mMin = {lo:g} GeV" if below else f"above its ceiling mMax = {hi:g} GeV"
+        out.append(make_finding(
+            "warning", line,
+            f"particle {pid} has m0 = {m0:g} GeV, {edge}. Pythia keeps a particle's mass window when m0 "
+            f"changes, so with a width it generates the particle at the window's edge, not at m0. Set "
+            f"{pid}:mMin and {pid}:mMax around m0 (a few widths either side), or use a new particle id."))
+    return out
+
+
+_OFF = {"off", "false", "0", "no"}
+_ON = {"on", "true", "1", "yes"}
+
+
+def _parton_decay_findings(statements) -> list:
+    """A particle the card makes a non-resonance (isResonance = off, or a new id at or below 20 GeV, which
+    Pythia does not treat as a resonance) and gives a channel to quarks or gluons with a meMode outside 91-93.
+    Static, from the card's own lines; the dry run asks the initialised Pythia instead."""
+    from .pythia_check import PARTON_ME_MODES, PARTONS, parton_decay_message
+
+    resonance: Dict[int, bool] = {}
+    channels: Dict[int, list] = {}
+    for s in statements:
+        if s.kind != "particle" or ":" not in s.key:
+            continue
+        head, prop = s.key.split(":", 1)
+        if not head.lstrip("-").isdigit():
+            continue
+        pid, tokens = abs(int(head)), s.tokens[1:]
+        if prop == "isresonance" and tokens:
+            if tokens[0].lower() in _OFF:
+                resonance[pid] = False
+            elif tokens[0].lower() in _ON:
+                resonance[pid] = True
+        elif prop in ("new", "all") and len(tokens) > 5:
+            try:
+                resonance.setdefault(pid, float(tokens[5]) > 20.0)
+            except ValueError:
+                pass
+        elif prop == "onechannel":
+            channels[pid] = [(s.line_no, tokens)]
+        elif prop == "addchannel":
+            channels.setdefault(pid, []).append((s.line_no, tokens))
+    out = []
+    for pid, lines in channels.items():
+        if resonance.get(pid, True):
+            continue
+        bad, first = [], 0
+        for line_no, tokens in lines:
+            try:
+                on, br, me = int(tokens[0]), float(tokens[1]), int(tokens[2])
+                products = [int(x) for x in tokens[3:]]
+            except (ValueError, IndexError):
+                continue
+            if on > 0 and br > 0 and me not in PARTON_ME_MODES and any(abs(x) in PARTONS for x in products):
+                bad.append(f"meMode {me}: " + " ".join(map(str, products)))
+                first = first or line_no
+        if bad:
+            out.append(make_finding("warning", first, parton_decay_message(pid, bad)))
+    return out
+
+
+def _parity_findings(statements) -> list:
+    """A built-in Higgs-like state (25 moved off 125 GeV, 35, 36) used as a stand-in, decaying to taus,
+    with HiggsH1/H2/A3:parity left at its default (see pythia_check.parity_proxies)."""
+    from .pythia_check import parity_message, parity_proxies
+
+    return [make_finding("warning", p["line"], parity_message(p["id"], p["setting"], p["default"]))
+            for p in parity_proxies([(s.line_no, s.text) for s in statements])]
+
+
+_ONE_CHANNEL = re.compile(r"^\s*(-?\d+)\s*:\s*oneChannel\s*=\s*(.*)$", re.I)
+
+
+def _forced_channel_findings(text: str) -> list:
+    """Why a card whose processes all vanish may do so: a particle whose decay
+    table `oneChannel` replaced, when a process produces it through a width it
+    no longer has (gg -> H through Gamma(H -> g g), q qbar -> Z' through
+    Gamma(Z' -> q qbar))."""
+    forced = []
+    for n, line in enumerate(text.splitlines(), 1):
+        m = _ONE_CHANNEL.match(line.split("!")[0].split("#")[0])
+        if m:
+            forced.append((n, m.group(1), m.group(2).split()))
+    # A particle that another forced channel produces is a daughter; forcing its own decay is harmless.
+    daughters = {abs(int(x)) for _, _, rest in forced for x in rest[3:] if x.lstrip("-").isdigit()}
+    out = []
+    for n, pid, rest in forced:
+        if abs(int(pid)) in daughters:
+            continue
+        products = " ".join(rest[3:]) if len(rest) > 3 else "the products"
+        out.append(make_finding(
+            "error", n,
+            f"{pid}:oneChannel replaces every decay channel of particle {pid}, including the one a process "
+            f"may produce it through: gg -> H takes its cross section from Gamma(H -> g g), and q qbar -> Z' "
+            f"from Gamma(Z' -> q qbar). With those channels gone the cross section is zero, which is why "
+            f"Pythia reports that all processes vanish. Keep the channels and choose the decay instead: "
+            f"{pid}:onMode = off, then {pid}:addChannel = 1 <BR> 100 {products} for a channel the particle does "
+            f"not have, or {pid}:onIfMatch = {products} for one it has."))
+    return out
+
+
+def _failed_event_findings(outcome: Dict[str, Any]) -> list:
+    """The dry run's events: an error when every one failed, a warning when
+    most did, with Pythia's leading messages and, for a decay that could not
+    be made, what to change about the resonance whose channels are closed."""
+    from .pythia_check import closed_resonance_hint
+    from .runtime import format_error_statistics
+
+    events = outcome.get("events")
+    if not events or not events.get("tried"):
+        return []
+    tried, accepted, failed = events["tried"], events["accepted"], events["failed"]
+    if accepted and accepted >= 0.5 * tried:
+        return []
+    leading = format_error_statistics(outcome.get("error_statistics") or [])
+    severity = "error" if accepted == 0 else "warning"
+    message = (
+        f"{failed} of {tried} test events failed"
+        + (" -- every one, so a run of this card produces no events" if severity == "error" else "")
+        + (f". Pythia reports: {leading}" if leading else "")
+        + "."
+    )
+    hint = closed_resonance_hint(outcome.get("closed_resonances") or [])
+    return [make_finding(severity, 0, message, suggestion=hint or "")]
+
+
 class ValidatePythiaRunCardTool(BaseTool):
     """
     Validate a Pythia 8 `.cmnd` run card before generating events with it.
@@ -899,6 +1039,9 @@ class ValidatePythiaRunCardTool(BaseTool):
       - `include` files that Pythia will not find
       - a card with no hard process switched on, or no beam energy
       - settings assigned twice, and how the card meets PythiaFromRunCardTool
+      - a non-resonance decaying to quarks or gluons with a meMode outside
+        91-93, which Pythia hadronises directly, so no partons from the decay
+        reach the record and parton-based jet flavour is lost
 
     Inputs (runtime):
       - cmnd_path: relative path to the card to validate
@@ -907,14 +1050,22 @@ class ValidatePythiaRunCardTool(BaseTool):
       - lhe_mode: True when the card will be run with shower_lhe=True; a card
         with Beams:frameType = 4 is treated as one either way
       - dry_run_init: if True, additionally run a real Pythia init() on the
-        card. Generates no events. Returns:
+        card, then generate dry_run_events events. Returns:
           * Pythia's own messages when initialisation fails
+          * "events": requested/tried/accepted/failed and the seconds taken,
+            with "error_statistics" (Pythia's message counts). A card whose
+            events all fail is invalid -- init() alone cannot show that a
+            forced decay channel is closed -- with a hint when the failing
+            decay belongs to a resonance whose width Pythia recomputes
           * "changed_settings": the EFFECTIVE configuration -- every setting
             whose value after init differs from its default
           * "overridden_settings": settings whose value after init is not what
             the card asked for. A `Tune:` line resets the parameters it owns
             when it is read, so a value set above it is silently discarded;
             this is the only way to detect that.
+      - dry_run_events: events to generate after the dry-run init (default
+        20, stopping after dry_run_seconds); 0 skips generation
+      - dry_run_seconds: time budget for those events (default 10 s)
       - base_directory: sandbox root for all file operations
 
     Output (JSON):
@@ -955,7 +1106,18 @@ class ValidatePythiaRunCardTool(BaseTool):
     dry_run_init: bool = RuntimeField(
         default=False,
         description="Also run a real Pythia init() to surface Pythia's own "
-        "error text (generates no events)",
+        "error text, then generate dry_run_events events to catch a card "
+        "whose events all fail",
+    )
+    dry_run_events: int = RuntimeField(
+        default=20,
+        description="Events generated after the dry-run init (0 skips); a "
+        "card whose events all fail is invalid",
+    )
+    dry_run_seconds: float = RuntimeField(
+        default=10.0,
+        description="Time budget for the dry-run events; generation stops "
+        "after it with the events made so far",
     )
 
     base_directory: str = StateField(
@@ -1035,7 +1197,11 @@ class ValidatePythiaRunCardTool(BaseTool):
         if self.dry_run_init:
             from .pythia_check import dry_run
 
-            outcome = dry_run(text)
+            outcome = dry_run(
+                text,
+                n_events=max(0, int(self.dry_run_events)),
+                max_seconds=max(0.0, float(self.dry_run_seconds)),
+            )
             effective = outcome.pop("effective", None)
             statements, _ = read_statements(text, card_dir=card_dir)
             if outcome.get("ran"):
@@ -1052,8 +1218,32 @@ class ValidatePythiaRunCardTool(BaseTool):
                     s.kind == "particle" for s in statements
                 )
             result["dry_run"] = outcome
+            from .pythia_check import parton_decay_message
+
+            static = {f["message"].split()[1] for f in result["findings"]
+                      if "is not a resonance, and its channels to quarks" in f["message"]}
+            partons = [make_finding("warning", 0, parton_decay_message(p["id"], p["channels"]))
+                       for p in outcome.get("parton_decays") or [] if str(p["id"]) not in static]
+            if partons:
+                result["findings"] += partons
+                result["counts"]["warning"] = result["counts"].get("warning", 0) + len(partons)
+            floors = _mass_window_findings(outcome.get("particles") or {}, statements)
+            if floors:
+                result["findings"] += floors
+                result["counts"]["warning"] = result["counts"].get("warning", 0) + len(floors)
+            failing = _failed_event_findings(outcome)
+            for finding in failing:
+                result["findings"].append(finding)
+                severity = finding["severity"]
+                result["counts"][severity] = result["counts"].get(severity, 0) + 1
+                if severity == "error":
+                    result["valid"] = False
             if outcome.get("init_ok") is False:
                 result["valid"] = False
+                if any("vanishing cross sections" in str(m) for m in outcome.get("messages") or []):
+                    extra = _forced_channel_findings(text)
+                    result["findings"] += extra
+                    result["counts"]["error"] = result["counts"].get("error", 0) + len(extra)
 
             # A value the card set that Pythia does not hold after init was
             # silently replaced. This cannot be found statically -- it needs

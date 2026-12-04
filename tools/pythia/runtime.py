@@ -245,6 +245,57 @@ def log_tail(path: str, n_lines: int = 15) -> str:
     return "\n".join((flagged or lines)[-n_lines:])
 
 
+_STATS_BEGIN = "PYTHIA Error and Warning Messages Statistics"
+_STATS_END = "End PYTHIA Error and Warning Messages Statistics"
+_STATS_ROW = re.compile(r"^\s*\|\s*(\d+)\s+(\S.*?)\s*\|\s*$")
+
+
+def error_statistics(text: str) -> List[Dict[str, Any]]:
+    """
+    The rows of the last "PYTHIA Error and Warning Messages Statistics" table
+    in a log, most frequent first, errors and aborts ahead of warnings.
+
+    stat() prints this table whenever it is called, Print:quiet or not, so it
+    is the one place every message of a run is counted. A log can hold several
+    tables (stat() after a failed init, the C++ driver appending); the last is
+    the run's total.
+
+    Returns:
+        [{"count": int, "message": str}], empty when the log has no table
+    """
+    rows: List[Dict[str, Any]] = []
+    inside = False
+    for line in text.splitlines():
+        if _STATS_END in line:
+            inside = False
+            continue
+        if _STATS_BEGIN in line:
+            inside, rows = True, []
+            continue
+        if inside:
+            match = _STATS_ROW.match(line)
+            if match and int(match.group(1)) > 0:  # not "0 no errors or warnings"
+                rows.append(
+                    {"count": int(match.group(1)), "message": match.group(2)}
+                )
+    rows.sort(key=lambda r: (r["message"].startswith("Warning"), -r["count"]))
+    return rows
+
+
+def error_statistics_from_log(path: str) -> List[Dict[str, Any]]:
+    """error_statistics of the log at `path`; empty if it cannot be read."""
+    try:
+        with open(path, "r", encoding="utf-8", errors="replace") as fh:
+            return error_statistics(fh.read())
+    except OSError:
+        return []
+
+
+def format_error_statistics(rows: List[Dict[str, Any]], limit: int = 4) -> str:
+    """The leading rows on one line, "10000 x Error in ...; 2000 x Abort from ..."."""
+    return "; ".join(f"{r['count']} x {r['message']}" for r in rows[:limit])
+
+
 def flush_std_buffers():
     """Flush Python- and C-level stdout/stderr buffers.
 

@@ -14,8 +14,10 @@ working in between — the same workflow as a coding harness waiting on a
 background task.
 
 Layout (all under ``<base_directory>/.jobs/<job_id>/``):
-    spec.json    what to run (tool, args, state config)     [written once]
+    spec.json    what to run (tool, args, state config, and the
+                 submitting call's trace context when traced) [written once]
     status.json  queued -> running -> done | failed | cancelled   [atomic]
+                 (queued with a pid: the runner is waiting for a job slot)
     log.txt      runner stdout/stderr (tool prints, tracebacks)
     result.json  the tool's verbatim output string, once finished
 
@@ -68,6 +70,9 @@ WHITELIST: Dict[str, Tuple[str, str]] = {
     "reverselagrangian": ("tools.reverse.reverse_tool", "ReverseLagrangianTool"),
     "pythiafromruncard": ("tools.pythia", "PythiaFromRunCardTool"),
     "delphesfromhepmc": ("tools.delphes.delphes", "DelphesFromHepMCTool"),
+    "computeufosquaredamplitude": ("tools.ufoform.amplitude_tools", "ComputeUFOSquaredAmplitude"),
+    "computeuforate": ("tools.ufoform.amplitude_tools", "ComputeUFORate"),
+    "computeufodecaytable": ("tools.ufoform.amplitude_tools", "ComputeUFODecayTable"),
     "enumerateprocesses": ("tools.feyngraph.catalogue_tools", "EnumerateProcessesTool"),
     "validateprocesscatalogue": ("tools.feyngraph.catalogue_tools", "ValidateProcessCatalogueTool"),
     # Fast and dependency-free — used by the offline test suite to exercise
@@ -84,6 +89,45 @@ TERMINAL_STATES = ("done", "failed", "cancelled")
 QUEUED_GRACE_SECONDS = 60
 
 _REPO_ROOT = Path(__file__).resolve().parents[2]
+
+# Jobs that may run at once on this machine, across every server and
+# base_directory. Each runner holds an flock on one slot file while its tool
+# runs; the kernel drops the lock when the runner dies, however it dies, so a
+# crashed job never leaks a slot. Without a cap, a burst of submissions starts
+# every job at once and can exhaust the machine's memory.
+DEFAULT_MAX_JOBS = 4
+SLOT_POLL_SECONDS = 2.0
+
+
+def max_jobs() -> int:
+    try:
+        return max(1, int(os.environ.get("HEPTAPOD_MAX_JOBS", DEFAULT_MAX_JOBS)))
+    except ValueError:
+        return DEFAULT_MAX_JOBS
+
+
+def slots_dir() -> str:
+    return os.environ.get("HEPTAPOD_JOB_SLOTS_DIR") or os.path.join(
+        os.path.expanduser("~"), ".cache", "heptapod", "job-slots")
+
+
+def try_acquire_slot() -> Optional[Any]:
+    """An open, flocked slot file, or None when all slots are taken.
+
+    Keep the returned file object alive for as long as the job runs.
+    """
+    import fcntl
+
+    d = slots_dir()
+    os.makedirs(d, exist_ok=True)
+    for i in range(max_jobs()):
+        fh = open(os.path.join(d, f"slot-{i}.lock"), "a")
+        try:
+            fcntl.flock(fh, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            return fh
+        except OSError:
+            fh.close()
+    return None
 
 
 def _utcnow_iso() -> str:
@@ -159,8 +203,14 @@ def submit(
     state: Dict[str, Any],
     ledger_name: Optional[str] = None,
     max_seconds: Optional[int] = None,
+    trace_ctx: Optional[Dict[str, Any]] = None,
 ) -> Dict[str, Any]:
     """Validate, persist the spec, and detach a runner. Returns submit info.
+
+    ``trace_ctx`` is the submitting call's ``toolbase.trace.current()``
+    (tools/jobs/trace_link.py). When given it is stored in the spec as
+    "trace" and the runner records the tool's call under it; when None the
+    spec is as before.
 
     Raises ValueError on validation problems (caller formats the error).
     """
@@ -188,6 +238,8 @@ def submit(
         "max_seconds": max_seconds,
         "submitted": _utcnow_iso(),
     }
+    if trace_ctx:
+        spec["trace"] = dict(trace_ctx)
     write_json_atomic(os.path.join(jdir, "spec.json"), spec)
     write_json_atomic(
         os.path.join(jdir, "status.json"),
@@ -255,6 +307,9 @@ def effective_status(jdir: str) -> Dict[str, Any]:
     if state == "running" and not pid_alive(st.get("pid")):
         st["state"] = "failed"
         st["error"] = "runner process died before finishing (stale job)"
+    elif state == "queued" and st.get("pid") and not pid_alive(st.get("pid")):
+        st["state"] = "failed"
+        st["error"] = "runner died while waiting for a job slot (stale job)"
     elif state == "queued" and not st.get("pid"):
         age = _age_seconds(st.get("submitted"))
         if age is not None and age > QUEUED_GRACE_SECONDS:

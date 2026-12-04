@@ -12,6 +12,7 @@ turn).  ``feyncalc_codegen`` re-exports every name defined here, so its
 own module-level API is unchanged.
 """
 
+import math
 import re
 from typing import Dict
 
@@ -53,9 +54,16 @@ def _fmt_mma(val) -> str:
     Mathematica treats ``3.0`` as machine-precision, which spoils symbolic
     results.
     """
-    if isinstance(val, float) and val == int(val):
+    if isinstance(val, float) and math.isfinite(val) and val == int(val) and abs(val) < 1e15:
         return str(int(val))
-    return str(val)
+    text = str(val)
+    # Python writes 1e-09 for a small or large float; Mathematica reads that as 1*e - 9, with e a free
+    # symbol, so the exponent goes in its own notation, 1.*^-9.
+    m = re.fullmatch(r"([+-]?\d+(?:\.\d*)?)[eE]([+-]?\d+)", text)
+    if m:
+        mant = m.group(1) if "." in m.group(1) else m.group(1) + "."
+        return f"{mant}*^{int(m.group(2))}"
+    return text
 
 
 def _is_antiparticle(label: str) -> bool:

@@ -28,6 +28,7 @@
      HEPTAPOD-LAGRANGIAN|expression=...|symbols=...|terms=N
      HEPTAPOD-FACLASS|field=F[2]|class=l|names=e-,mu-,ta-|antinames=e+,mu+,ta+|
                      pdg=11,13,15|ghost=|goldstone=|indices=Generation|selfconjugate=False
+     HEPTAPOD-EPS|lorentz=N|feynarts=negated
      HEPTAPOD-FAOUT|dir=...|mod=...|gen=...
      HEPTAPOD-UFOOUT|dir=...
 
@@ -122,7 +123,16 @@ Print["HEPTAPOD-STAGE|feynarts"];
 If[!DirectoryQ[$OutputDir], CreateDirectory[$OutputDir, CreateIntermediateDirectories -> True]];
 $Here = Directory[];
 SetDirectory[$OutputDir];
-WriteFeynArtsOutput[$LTot, Output -> $ModelName, CouplingRename -> $RenameCouplings];
+(* The Levi-Civita tensor: FeynRules' Eps, like the UFO's Epsilon, has
+   eps^{0123} = -1; FeynCalc's, with $LeviCivitaSign = -1 as heptapod runs it,
+   has eps^{0123} = +1, and FeynArts passes Eps to it unconverted. The same
+   operator is therefore -Eps in the FeynArts model. Only the four-index Eps
+   is Lorentz; SM.fr's two-index Eps[ii, jj] is SU(2)'s. The patterns are
+   held: FeynRules' Eps vanishes on repeated arguments, Eps[_, _, _, _] too. *)
+$EpsCount = Count[{$LTot}, HoldPattern[Eps[_, _, _, _]], Infinity];
+$LTotFA = $LTot /. HoldPattern[Eps[a_, b_, c_, d_]] :> -Eps[a, b, c, d];
+Print["HEPTAPOD-EPS|lorentz=", ToString[$EpsCount], "|feynarts=negated"];
+WriteFeynArtsOutput[$LTotFA, Output -> $ModelName, CouplingRename -> $RenameCouplings];
 SetDirectory[$OutputDir];
 $ModDir = FileNameJoin[{$OutputDir, $ModelName}];
 $Mod = FileNameJoin[{$ModDir, $ModelName <> ".mod"}];
@@ -161,7 +171,7 @@ Do[
 (* A Lagrangian written with class members (one flavour of a leptoquark
    coupling, say) makes WriteFeynArtsOutput redefine the classes, one particle
    each, and record the new ones in FR$ClassesTranslation in the .mod
-   (e -> F[4], ...). The class lines above then no longer describe the file,
+   (e -> F[4], ...). The class lines above then do not describe the file,
    so every member is printed by name too. *)
 heptapodAsList[x_List] := x;
 heptapodAsList[x_] := {x};
