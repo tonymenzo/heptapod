@@ -1,0 +1,430 @@
+{
+ "format": "heptapod-hadronic/2",
+ "id": "bdstar-ff",
+ "version": "1.0.0",
+ "kind": "meson_meson_ff",
+ "process": "B -> D* (b -> c vector and axial currents)",
+ "variable": {
+  "name": "q2",
+  "unit": "GeV^2",
+  "min": 0.0,
+  "max": 10.689303302500003,
+  "outside": "refuse",
+  "domain_rationale": "the physical region of B0 -> D*- l+ nu, 0 <= q^2 <= (m_B - m_D*)^2"
+ },
+ "definition": {
+  "tex": "\\langle V(k,\\eta)|\\bar c\\gamma^\\mu b|B(p)\\rangle = \\epsilon^{\\mu\\nu\\rho\\sigma}\\eta^*_\\nu p_\\rho k_\\sigma\\frac{2V(q^2)}{m_B+m_V};\\ \\text{the axial current with } A_0, A_1, A_2 \\text{ as in GKvD 2018, and } A_{12} = \\frac{(m_B+m_V)^2(m_B^2-m_V^2-q^2)A_1 - \\lambda A_2}{16 m_B m_V^2 (m_B+m_V)}",
+  "conventions": "Gubernari, Kokulu, van Dyk 2018, Eqs. (BtoV:vector)-(BtoV:axial), with epsilon_0123 = +1; for B -> D* l nu. The tensor form factors T1, T2, T23 of the file are not included: a b -> c charged current does not use them.",
+  "cite": "definition"
+ },
+ "components": {
+  "V": {
+   "parametrisation": {
+    "form": "bsz",
+    "t_cut": 53.14395420009999,
+    "t0": 5.644396066541658,
+    "pole_mass": 6.33
+   },
+   "parameters": {
+    "a_0": {
+     "value": 0.6851323923652662,
+     "error": 0.09128750428028615,
+     "cite": [
+      "central-V",
+      "uncertainty-V"
+     ]
+    },
+    "a_1": {
+     "value": -1.16783793558669,
+     "error": 2.928481770033401,
+     "cite": [
+      "central-V",
+      "uncertainty-V"
+     ]
+    },
+    "a_2": {
+     "value": -4.016847943717434,
+     "error": 44.476176497678225,
+     "cite": [
+      "central-V",
+      "uncertainty-V"
+     ]
+    }
+   }
+  },
+  "A0": {
+   "parametrisation": {
+    "form": "bsz",
+    "t_cut": 53.14395420009999,
+    "t0": 5.644396066541658,
+    "pole_mass": 6.275
+   },
+   "parameters": {
+    "a_0": {
+     "value": 0.6759274184148141,
+     "error": 0.0808876366190005,
+     "cite": [
+      "central-A0",
+      "uncertainty-A0"
+     ]
+    },
+    "a_1": {
+     "value": -2.663700079984666,
+     "error": 3.2589476757157074,
+     "cite": [
+      "central-A0",
+      "uncertainty-A0"
+     ]
+    },
+    "a_2": {
+     "value": 9.24495323738047,
+     "error": 45.87705696547663,
+     "cite": [
+      "central-A0",
+      "uncertainty-A0"
+     ]
+    }
+   }
+  },
+  "A1": {
+   "parametrisation": {
+    "form": "bsz",
+    "t_cut": 53.14395420009999,
+    "t0": 5.644396066541658,
+    "pole_mass": 6.767
+   },
+   "parameters": {
+    "a_0": {
+     "value": 0.601315572767782,
+     "error": 0.0643210782158057,
+     "cite": [
+      "central-A1",
+      "uncertainty-A1"
+     ]
+    },
+    "a_1": {
+     "value": 0.2689438444495897,
+     "error": 0.6983843781876006,
+     "cite": [
+      "central-A1",
+      "uncertainty-A1"
+     ]
+    },
+    "a_2": {
+     "value": 10.48603248711299,
+     "error": 12.193879608902861,
+     "cite": [
+      "central-A1",
+      "uncertainty-A1"
+     ]
+    }
+   }
+  },
+  "A12": {
+   "parametrisation": {
+    "form": "bsz",
+    "t_cut": 53.14395420009999,
+    "t0": 5.644396066541658,
+    "pole_mass": 6.767
+   },
+   "parameters": {
+    "a_0": {
+     "derived": {
+      "equal_at": {
+       "component": "A0",
+       "x": 0.0,
+       "factor": 0.2807025532
+      }
+     },
+     "cite": "identities",
+     "rationale": "A12(0) = (m_B^2 - m_V^2)/(8 m_B m_V) A0(0) = 0.2807025532 A0(0) with the PDG 2026 masses m_B0 = 5.27972 GeV and m_D*+ = 2.01027 GeV"
+    },
+    "a_1": {
+     "value": -0.1487638329486358,
+     "error": 0.9161383680028049,
+     "cite": [
+      "central-A12",
+      "uncertainty-A12"
+     ]
+    },
+    "a_2": {
+     "value": 5.724359813703122,
+     "error": 18.84881920776686,
+     "cite": [
+      "central-A12",
+      "uncertainty-A12"
+     ]
+    }
+   }
+  }
+ },
+ "correlations": {
+  "names": [
+   "V.a_0",
+   "V.a_1",
+   "V.a_2",
+   "A0.a_0",
+   "A0.a_1",
+   "A0.a_2",
+   "A1.a_0",
+   "A1.a_1",
+   "A1.a_2",
+   "A12.a_1",
+   "A12.a_2"
+  ],
+  "matrix": [
+   [
+    1.0,
+    -0.363350262714859,
+    0.228115038920913,
+    0.624597454544285,
+    0.048720773944551,
+    -0.06346208590028,
+    0.783864425257568,
+    0.789440638983895,
+    -0.507500043790964,
+    0.299823440690083,
+    -0.202599578350813
+   ],
+   [
+    -0.363350262714859,
+    1.0,
+    -0.957353788648326,
+    -0.051012465342146,
+    0.000735928067537,
+    0.00169713158457,
+    -0.063403949443133,
+    -0.061114220964488,
+    0.043942153192797,
+    -0.026364143656539,
+    0.019403248806896
+   ],
+   [
+    0.228115038920913,
+    -0.957353788648326,
+    1.0,
+    0.006934522865131,
+    -0.005358522109757,
+    0.004068801147343,
+    0.007751318847282,
+    0.003976930274638,
+    -0.009172497767623,
+    0.003774000862138,
+    -0.00454558813648
+   ],
+   [
+    0.624597454544285,
+    -0.051012465342146,
+    0.006934522865131,
+    1.0,
+    -0.434585081476918,
+    0.335758235574773,
+    0.919190598786591,
+    0.677856794030175,
+    -0.845582289222991,
+    0.285574355821858,
+    -0.344201490327389
+   ],
+   [
+    0.048720773944551,
+    0.000735928067537,
+    -0.005358522109757,
+    -0.434585081476918,
+    1.0,
+    -0.959364135794069,
+    -0.206906844527433,
+    0.107372143693569,
+    0.451637841028235,
+    0.049368008929074,
+    0.205257233591664
+   ],
+   [
+    -0.06346208590028,
+    0.00169713158457,
+    0.004068801147343,
+    0.335758235574773,
+    -0.959364135794069,
+    1.0,
+    0.145637186973635,
+    -0.102662875683411,
+    -0.345152652129276,
+    -0.042113952047115,
+    -0.157663404739684
+   ],
+   [
+    0.783864425257568,
+    -0.063403949443133,
+    0.007751318847282,
+    0.919190598786591,
+    -0.206906844527433,
+    0.145637186973635,
+    1.0,
+    0.831303034643759,
+    -0.825345638048354,
+    0.419327553103212,
+    -0.386649713199148
+   ],
+   [
+    0.789440638983895,
+    -0.061114220964488,
+    0.003976930274638,
+    0.677856794030175,
+    0.107372143693569,
+    -0.102662875683411,
+    0.831303034643759,
+    1.0,
+    -0.392514061794679,
+    0.372550011483288,
+    -0.089170242301625
+   ],
+   [
+    -0.507500043790964,
+    0.043942153192797,
+    -0.009172497767623,
+    -0.845582289222991,
+    0.451637841028235,
+    -0.345152652129276,
+    -0.825345638048354,
+    -0.392514061794679,
+    1.0,
+    -0.332728104143315,
+    0.565399879243548
+   ],
+   [
+    0.299823440690083,
+    -0.026364143656539,
+    0.003774000862138,
+    0.285574355821858,
+    0.049368008929074,
+    -0.042113952047115,
+    0.419327553103212,
+    0.372550011483288,
+    -0.332728104143315,
+    1.0,
+    -0.829656745890782
+   ],
+   [
+    -0.202599578350813,
+    0.019403248806896,
+    -0.00454558813648,
+    -0.344201490327389,
+    0.205257233591664,
+    -0.157663404739684,
+    -0.386649713199148,
+    -0.089170242301625,
+    0.565399879243548,
+    -0.829656745890782,
+    1.0
+   ]
+  ]
+ },
+ "alternatives": [],
+ "validation": [],
+ "citations": [
+  {
+   "id": "central-V",
+   "source": "Gubernari:2018wyi, arXiv:1811.00983v2 (ancillary file), JHEP 01 (2019) 150",
+   "locator": "anc/BDstar_LCSR-Lattice.json, central.V",
+   "quote": "\"V\": {\n            \"a1\": -1.16783793558669,\n            \"a2\": -4.016847943717434,\n            \"a0\": 0.6851323923652662\n        }",
+   "file": "../../sources/arxiv/1811.00983/anc/BDstar_LCSR-Lattice.json",
+   "sha256": "4f9591c1f2273848d5d2add996b600e91d4c541088ddcb95f71f884329d418d8"
+  },
+  {
+   "id": "uncertainty-V",
+   "source": "Gubernari:2018wyi, arXiv:1811.00983v2 (ancillary file), JHEP 01 (2019) 150",
+   "locator": "anc/BDstar_LCSR-Lattice.json, uncertainty.V",
+   "quote": "\"V\": {\n            \"a1\": 2.928481770033401,\n            \"a2\": 44.476176497678225,\n            \"a0\": 0.09128750428028615\n        }",
+   "file": "../../sources/arxiv/1811.00983/anc/BDstar_LCSR-Lattice.json",
+   "sha256": "4f9591c1f2273848d5d2add996b600e91d4c541088ddcb95f71f884329d418d8"
+  },
+  {
+   "id": "central-A0",
+   "source": "Gubernari:2018wyi, arXiv:1811.00983v2 (ancillary file), JHEP 01 (2019) 150",
+   "locator": "anc/BDstar_LCSR-Lattice.json, central.A0",
+   "quote": "\"A0\": {\n            \"a1\": -2.663700079984666,\n            \"a2\": 9.24495323738047,\n            \"a0\": 0.6759274184148141\n        }",
+   "file": "../../sources/arxiv/1811.00983/anc/BDstar_LCSR-Lattice.json",
+   "sha256": "4f9591c1f2273848d5d2add996b600e91d4c541088ddcb95f71f884329d418d8"
+  },
+  {
+   "id": "uncertainty-A0",
+   "source": "Gubernari:2018wyi, arXiv:1811.00983v2 (ancillary file), JHEP 01 (2019) 150",
+   "locator": "anc/BDstar_LCSR-Lattice.json, uncertainty.A0",
+   "quote": "\"A0\": {\n            \"a1\": 3.2589476757157074,\n            \"a2\": 45.87705696547663,\n            \"a0\": 0.0808876366190005\n        }",
+   "file": "../../sources/arxiv/1811.00983/anc/BDstar_LCSR-Lattice.json",
+   "sha256": "4f9591c1f2273848d5d2add996b600e91d4c541088ddcb95f71f884329d418d8"
+  },
+  {
+   "id": "central-A1",
+   "source": "Gubernari:2018wyi, arXiv:1811.00983v2 (ancillary file), JHEP 01 (2019) 150",
+   "locator": "anc/BDstar_LCSR-Lattice.json, central.A1",
+   "quote": "\"A1\": {\n            \"a1\": 0.2689438444495897,\n            \"a2\": 10.48603248711299,\n            \"a0\": 0.601315572767782\n        }",
+   "file": "../../sources/arxiv/1811.00983/anc/BDstar_LCSR-Lattice.json",
+   "sha256": "4f9591c1f2273848d5d2add996b600e91d4c541088ddcb95f71f884329d418d8"
+  },
+  {
+   "id": "uncertainty-A1",
+   "source": "Gubernari:2018wyi, arXiv:1811.00983v2 (ancillary file), JHEP 01 (2019) 150",
+   "locator": "anc/BDstar_LCSR-Lattice.json, uncertainty.A1",
+   "quote": "\"A1\": {\n            \"a1\": 0.6983843781876006,\n            \"a2\": 12.193879608902861,\n            \"a0\": 0.0643210782158057\n        }",
+   "file": "../../sources/arxiv/1811.00983/anc/BDstar_LCSR-Lattice.json",
+   "sha256": "4f9591c1f2273848d5d2add996b600e91d4c541088ddcb95f71f884329d418d8"
+  },
+  {
+   "id": "central-A12",
+   "source": "Gubernari:2018wyi, arXiv:1811.00983v2 (ancillary file), JHEP 01 (2019) 150",
+   "locator": "anc/BDstar_LCSR-Lattice.json, central.A12",
+   "quote": "\"A12\": {\n            \"a1\": -0.1487638329486358,\n            \"a2\": 5.724359813703122\n        }",
+   "file": "../../sources/arxiv/1811.00983/anc/BDstar_LCSR-Lattice.json",
+   "sha256": "4f9591c1f2273848d5d2add996b600e91d4c541088ddcb95f71f884329d418d8"
+  },
+  {
+   "id": "uncertainty-A12",
+   "source": "Gubernari:2018wyi, arXiv:1811.00983v2 (ancillary file), JHEP 01 (2019) 150",
+   "locator": "anc/BDstar_LCSR-Lattice.json, uncertainty.A12",
+   "quote": "\"A12\": {\n            \"a1\": 0.9161383680028049,\n            \"a2\": 18.84881920776686\n        }",
+   "file": "../../sources/arxiv/1811.00983/anc/BDstar_LCSR-Lattice.json",
+   "sha256": "4f9591c1f2273848d5d2add996b600e91d4c541088ddcb95f71f884329d418d8"
+  },
+  {
+   "id": "correlations",
+   "source": "Gubernari:2018wyi, arXiv:1811.00983v2 (ancillary file), JHEP 01 (2019) 150",
+   "locator": "anc/BDstar_LCSR-Lattice.json, correlation",
+   "quote": "\"correlation\": {",
+   "file": "../../sources/arxiv/1811.00983/anc/BDstar_LCSR-Lattice.json",
+   "sha256": "4f9591c1f2273848d5d2add996b600e91d4c541088ddcb95f71f884329d418d8"
+  },
+  {
+   "id": "definition",
+   "source": "Gubernari:2018wyi, arXiv:1811.00983v2 (TeX source), JHEP 01 (2019) 150",
+   "locator": "Eqs. (BtoV:vector)-(BtoV:tensor5)",
+   "quote": "\\bra{V(k, \\eta)} \\bar{q}_1 \\gamma^\\mu b \\ket{B(p)}\n        & = \\epsilon^{\\mu\\nu\\rho\\sigma} \\eta^*_\\nu p_\\rho k_\\sigma \\frac{2 \\V{V}}{m_B + m_V}\\,,\\\\\n    \\label{eq:BtoV:axial}\n    \\bra{V(k, \\eta)} \\bar{q}_1 \\gamma^\\mu \\gamma_5 b \\ket{B(p)}\n        & = i \\eta^*_\\nu\\ \\bigg[g^{\\mu\\nu} (m_B + m_V) \\Aone{V} - \\frac{(p + k)^\\mu q^\\nu}{m_B + m_V}\\, \\Atwo{V}\\\\\n    \\nonumber\n        & \\qquad\\qquad  - q^\\mu q^\\nu \\frac{2 m_V}{q^2} \\left(A_3 - A_0\\right)\\bigg]\\,,\\\\\n    \\label{eq:BtoV:tensor}\n    \\bra{V(k, \\eta)} \\bar{q}_1  i \\sigma^{\\mu\\nu}\\, q_\\nu b \\ket{B(p)}\n        & = \\epsilon^{\\mu\\nu\\rho\\sigma} \\eta^*_\\nu p_\\rho k_\\sigma 2 \\Tone{V}\\,,\\\\\n    \\label{eq:BtoV:tensor5}\n    \\bra{V(k, \\eta)} \\bar{q}_1 i \\sigma^{\\mu\\nu}\\, q_\\nu \\gamma_5 b \\ket{B(p)}\n        & = i \\eta^*_\\nu \\bigg[\\left( g^{\\mu\\nu} (m_B^2 - m_V^2) - (p + k)^\\mu q^\\nu\\right) \\Ttwo{V}\\\\\n    \\nonumber\n        & \\qquad\\qquad +  q^\\nu \\left(q^\\mu - \\frac{q^2}{m_B^2 - m_V^2} (p + k)^\\mu\\right) \\Tthree{V}\\bigg]\\,,\n\\end{align}\nwith $\\eta$ representing the polarization of the vector meson, and we use the Bjorken-Drell convention with $\\epsilon_{0123} = +1$.\nIf the final state is either a $\\pi^0$ or a $\\rho^0$, the l.h.s. of \\refeqs{BtoP:vector}{BtoV:tensor5}\nhave to be multiplied with a factor of $\\sqrt{2}$.",
+   "file": "../../sources/arxiv/1811.00983/draft.tex",
+   "sha256": "c77d54299a90c1fd46d64228fdca11a04365cd892928a10e86f978835caa727c"
+  },
+  {
+   "id": "identities",
+   "source": "Gubernari:2018wyi, arXiv:1811.00983v2 (TeX source), JHEP 01 (2019) 150",
+   "locator": "Sec. 2, eqs. after (BtoV:tensor5)",
+   "quote": "These are removed by the identities\n\\begin{align}\n    \\fp{P}(q^2 = 0)\n        & = \\fz{P}(q^2 = 0)\\,, &\n    \\Azero{V}(q^2 = 0)\n        & = \\Athree{V}(q^2 = 0)\\,.\n\\end{align}\nIn addition, the algebraic relations between $\\sigma^{\\mu\\nu}$ and $\\sigma^{\\mu\\nu}\\gamma_5$ give rise to the\nidentity\n\\begin{equation}\n    \\Tone{V}(q^2 = 0)\n        = \\Ttwo{V}(q^2 = 0)\\,.\n\\end{equation}\nIt is common to replace the form factors $\\Atwo{V}$ and $\\Tthree{V}$ with the linear combinations\n\\begin{align}\n    \\Aonetwo{V}   & \\equiv \\frac{(m_B+m_V)^2(m_B^2 - m_V^2 - q^2)A_1 - \\lambda (q^2) A_2}{16 m_B m_V^2 (m_B + m_V)}, \\\\\n    \\Ttwothree{V} & \\equiv \\frac{(m_B^2-m_V^2)(m_B^2 + 3m_V^2 - q^2)T_2 - \\lambda (q^2) T_3}{8 m_B m_V^2 (m_B - m_V)};\n\\end{align}\nwhere $\\lambda(q^2) \\equiv [(m_B+m_V)^2-q^2][(m_B-m_V)^2-q^2)]$ is the K\\\"all\\'en function.",
+   "file": "../../sources/arxiv/1811.00983/draft.tex",
+   "sha256": "c77d54299a90c1fd46d64228fdca11a04365cd892928a10e86f978835caa727c"
+  },
+  {
+   "id": "form",
+   "source": "Gubernari:2018wyi, arXiv:1811.00983v2 (TeX source), JHEP 01 (2019) 150",
+   "locator": "Eq. (BSZ-param) and following",
+   "quote": "F(q^2) \\equiv \\frac{1}{1 - q^2 / m_{R,F}^2}\\, \\sum_{k=0}^{2} \\alpha_k^{(F)} \\left[z(q^2) - z(0)\\right]^k\\,.\n\\end{equation}\nHere $m_{R,F}$ denotes the mass of sub-threshold resonances compatible with the quantum numbers of the\nform factor $F$, as listed in \\reftab{resonances}. We also apply the conformal map from $q^2$ to $z$:\n\\begin{equation}\n    z(t) \\equiv \\frac{\\sqrt{t_+ - t} - \\sqrt{t_+ - t_0}}{\\sqrt{t_+ - t} + \\sqrt{t_+ - t_0}}\\,,\n\\end{equation}\nwhere $t_\\pm = (m_B \\pm m_{P,V})^2$ and $t_0$ is a free parameter that governs the size of $z$ in\nthe semileptonic phase space. As in ref.~\\cite{Straub:2015ica} we use\n$t_0 \\equiv t_+ \\left(1 - \\sqrt{1 - t_- / t_+}\\right)$.",
+   "file": "../../sources/arxiv/1811.00983/draft.tex",
+   "sha256": "c77d54299a90c1fd46d64228fdca11a04365cd892928a10e86f978835caa727c"
+  },
+  {
+   "id": "poles",
+   "source": "Gubernari:2018wyi, arXiv:1811.00983v2 (TeX source), JHEP 01 (2019) 150",
+   "locator": "Table (tab:resonances)",
+   "quote": "$0^-$ & $\\Azero{V}$                                            & 5.279          & 5.336        & 6.275 \\\\\\hline\n        $0^+$ & $\\fz{P}$                                               & 5.540          & 5.630        & 6.420 \\\\\\hline\n        $1^-$ & $\\fp{P}$, $\\fT{P}$, $\\V{V}$, $\\Tone{V}$                & 5.325          & 5.412        & 6.330 \\\\\\hline\n        $1^+$ & $\\Aone{V}$, $\\Aonetwo{V}$, $\\Ttwo{V}$, $\\Ttwothree{V}$ & 5.724          & 5.829        & 6.767 \\\\\\hline",
+   "file": "../../sources/arxiv/1811.00983/draft.tex",
+   "sha256": "c77d54299a90c1fd46d64228fdca11a04365cd892928a10e86f978835caa727c"
+  }
+ ],
+ "notes": "GKvD 2018, fit to light-cone sum rules and lattice QCD (anc/BDstar_LCSR-Lattice.json; the LCSR-only fit is anc/BDstar_LCSR.json). BSZ form, F = (1 - q^2/m_R^2)^-1 sum_k a_k (z - z(0))^k, with t_+- = (m_B +- m_D*)^2 and t_0 = t_+ (1 - sqrt(1 - t_-/t_+)) = 5.6444 GeV^2. The paper does not state the B and D* masses in t_+-; the record uses the PDG 2026 masses of B0 and D*(2010)+, which differ from any recent choice by less than 1 MeV. Poles (B_c column of the paper's table): V 6.330, A0 6.275, A1 and A12 6.767 GeV. The correlation matrix is the file's, restricted to these form factors and symmetrised at the 1e-15 level. The record is validated against B -> D* l nu once the P -> V rate is in the bundle."
+}

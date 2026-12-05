@@ -20,6 +20,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from tools.mg5.mg5 import (  # noqa: E402
     MadGraphFromRunCardTool,
+    _decay_chain_warnings,
     _parse_run_summary,
     _parse_width_from_log,
 )
@@ -64,8 +65,9 @@ FAKE_MG5 = textwrap.dedent('''\
     proc = proc if os.path.isabs(proc) else os.path.join(os.getcwd(), proc)
     ev = os.path.join(proc, "Events", "run_01")
     os.makedirs(ev, exist_ok=True)
-    with gzip.open(os.path.join(ev, "unweighted_events.lhe.gz"), "wt") as f:
-        f.write("<LesHouchesEvents version=\\"3.0\\">\\n</LesHouchesEvents>\\n")
+    if not os.environ.get("FAKE_MG5_NO_EVENTS"):
+        with gzip.open(os.path.join(ev, "unweighted_events.lhe.gz"), "wt") as f:
+            f.write("<LesHouchesEvents version=\\"3.0\\">\\n</LesHouchesEvents>\\n")
     sys.stdout.write(open(os.environ["FAKE_MG5_LOG"]).read().replace("{{procdir}}", proc))
 ''')
 
@@ -144,3 +146,114 @@ def test_tool_relative_output_inside_data_dir_still_works(tmp_path):
     out = json.loads(tool.execute(data_dir="run", command_card="cards/c.mg5"))
     assert out["lhe_file"] == "run/proc/Events/run_01/unweighted_events.lhe.gz"
     assert out["nevents"] == 20000
+
+
+# A final summary with 1 event of the 1500 asked for, which the tool must
+# not report as status ok.
+SHORT_LOG = """\
+  === Results Summary for run: run_01 tag: tag_1 ===
+
+     Cross-section :   8.446e+04 +- 6.999e+10 pb
+     Nb of events :  {n}
+
+INFO: Done
+more information in {{procdir}}/index.html
+quit
+"""
+
+
+def _short_run(tmp_path, n, card_nevents="set nevents 1500\n", **kwargs):
+    base = tmp_path / "workspace"
+    (base / "cards").mkdir(parents=True)
+    (base / "cards" / "c.mg5").write_text(
+        "generate e+ e- > mu+ mu-\noutput proc\nlaunch proc\n" + card_nevents + "done\n"
+    )
+    root = _fake_mg5(tmp_path)
+    (tmp_path / "replay.log").write_text(SHORT_LOG.format(n=n))
+    tool = MadGraphFromRunCardTool(mg5_path=str(root), base_directory=str(base))
+    return base, tool.execute(data_dir="run", command_card="cards/c.mg5", **kwargs)
+
+
+def test_tool_fails_a_run_that_stored_one_event_of_1500(tmp_path):
+    base, out = _short_run(tmp_path, 1)
+    assert out.startswith("Error: Too Few Events")
+    assert "1 of the 1500 events" in out
+    assert "run/proc/Events/run_01/unweighted_events.lhe.gz" in out
+    manifest = json.loads((base / "run" / "manifest.json").read_text())
+    assert manifest["status"] == "failed"
+    assert manifest["results"]["nevents"] == 1
+    assert manifest["results"]["nevents_requested"] == 1500
+
+
+def test_the_tools_nevents_is_the_request(tmp_path):
+    # the tool's nevents replaces the card's 'set nevents'
+    _, out = _short_run(tmp_path, 3, nevents=1500, card_nevents="set nevents 2\n")
+    assert out.startswith("Error: Too Few Events")
+
+
+def test_tool_warns_on_a_small_shortfall(tmp_path):
+    _, out = _short_run(tmp_path, 1300)
+    out = json.loads(out)
+    assert out["status"] == "warning"
+    assert out["nevents"] == 1300 and out["nevents_requested"] == 1500
+    assert "1300 of the 1500" in out["warnings"][0]
+
+
+def test_tool_accepts_a_full_run_and_one_without_a_request(tmp_path):
+    _, out = _short_run(tmp_path, 1500)
+    out = json.loads(out)
+    assert out["status"] == "ok" and "warnings" not in out
+    assert out["nevents_requested"] == 1500
+    _, out = _short_run(tmp_path / "b", 1, card_nevents="")
+    assert json.loads(out)["status"] == "ok"
+
+
+# The survey of e+ e- > Ap hp with lpp1 = 3: the positron beam given the
+# electron's ISR PDF (mg5_run.log).
+ZERO_LOG = """\
+\x1b[1;31mSurvey return zero cross section.
+   Typical reasons are the following:
+   1) A massive s-channel particle has a width set to zero.
+   2) The pdf are zero for at least one of the initial state particles
+\x1b[0m
+quit
+"""
+
+
+def _zero_run(tmp_path, lpp1, lpp2):
+    base = tmp_path / "workspace"
+    (base / "cards").mkdir(parents=True)
+    (base / "cards" / "c.mg5").write_text(
+        "generate e+ e- > mu+ mu-\noutput proc\nlaunch proc\nset lpp1 %d\nset lpp2 %d\n"
+        "set pdlabel isronlyll\ndone\n" % (lpp1, lpp2))
+    root = _fake_mg5(tmp_path)
+    (tmp_path / "replay.log").write_text(ZERO_LOG)
+    os.environ["FAKE_MG5_NO_EVENTS"] = "1"
+    try:
+        return MadGraphFromRunCardTool(mg5_path=str(root), base_directory=str(base)).execute(
+            data_dir="run", command_card="cards/c.mg5")
+    finally:
+        os.environ.pop("FAKE_MG5_NO_EVENTS")
+
+
+def test_a_zero_cross_section_names_a_lepton_beam_of_the_wrong_sign(tmp_path):
+    """A run that writes no events because of a zero cross section names the
+    cause: here lpp1 = 3 (e-) on the e+ beam of 'generate e+ e- > ...'."""
+    out = _zero_run(tmp_path, 3, -3)
+    assert out.startswith("Error: Zero Cross Section")
+    assert "beam 1 is e+" in out and "lpp1 = 3 selects the e- ISR PDF" in out and "lpp1 = -3, lpp2 = 3" in out
+
+
+def test_a_zero_cross_section_with_matching_beams_names_madgraphs_causes(tmp_path):
+    out = _zero_run(tmp_path, -3, 3)
+    assert out.startswith("Error: Zero Cross Section") and "beam 1" not in out and "zero width" in out
+
+
+def test_a_top_level_decay_of_a_particle_another_decay_makes_is_flagged():
+    """'e+ e- > Ap hp, hp > Ap Ap, Ap > e+ e-' decays only the Ap made with the hp, and the two from the hp stay
+    undecayed; the card is flagged with the nested form that decays all three."""
+    (w,) = _decay_chain_warnings("generate e+ e- > Ap hp, hp > Ap Ap, Ap > e+ e-\noutput x\n")
+    assert "'Ap > e+ e-' applies to the Ap of the core process only" in w
+    assert "(hp > Ap Ap, Ap > e+ e-)" in w
+    assert _decay_chain_warnings("generate e+ e- > Ap hp, Ap > e+ e-, (hp > Ap Ap, Ap > e+ e-)") == []
+    assert _decay_chain_warnings("generate p p > z h, z > l+ l-, h > b b~ @1") == []

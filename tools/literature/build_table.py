@@ -1,7 +1,8 @@
 """Derive a (font-family, glyph-sequence) -> TeX-macro table by compiling a
 probe document under several math-font packages and reading back what each
 macro actually rendered to. Regenerable; no hand-written encoding tables."""
-import ctypes, json, subprocess, os, sys, re
+import ctypes, json, subprocess, re, tempfile
+from pathlib import Path
 import pypdfium2 as pdfium, pypdfium2.raw as pc
 
 GREEK_L = "alpha beta gamma delta epsilon varepsilon zeta eta theta vartheta iota kappa lambda mu nu xi pi varpi rho varrho sigma varsigma tau upsilon phi varphi chi psi omega".split()
@@ -66,39 +67,6 @@ def is_tag(seq, i):
     return (i+5 < len(seq) and seq[i][0]=="Q" and seq[i+5][0]=="Q"
             and all(seq[i+k][0].isdigit() for k in range(1,5)))
 
-table = {}   # "FAMILY\x00glyphs" -> macro
-radicals = {}
-stats = {}
-for fam, pre in FAMILIES.items():
-    open("p.tex","w").write(make_tex(pre))
-    r = subprocess.run(["pdflatex","-interaction=nonstopmode","p.tex"],
-                       capture_output=True, text=True)
-    if not os.path.exists("p.pdf"):
-        print(f"  {fam}: FAILED to compile"); continue
-    seq = read_glyphs("p.pdf"); i = 0; n = 0
-    while i < len(seq):
-        if is_tag(seq, i):
-            idx = int("".join(seq[i+k][0] for k in range(1,5))); j = i+6; g = []
-            while j < len(seq) and not is_tag(seq, j): g.append(seq[j]); j += 1
-            if idx < len(ALL) and g:
-                macro = ALL[idx]
-                if macro.startswith("displaystyle\\"):
-                    macro = macro.split("\\", 1)[1]
-                fonts = {f for _, f in g}
-                if len(fonts) == 1:                      # single-font glyph run
-                    key = f"{g[0][1]}\x00" + "".join(c for c, _ in g)
-                    table.setdefault(key, macro); n += 1
-                elif macro.startswith("sqrt{"):
-                    # radical: leading run in the extension font is the surd
-                    lead = [x for x in g if x[1] == g[0][1]]
-                    key = f"{g[0][1]}\x00" + "".join(c for c, _ in lead)
-                    radicals.setdefault(key, "sqrt"); n += 1
-            i = j
-        else: i += 1
-    stats[fam] = n
-    os.remove("p.pdf")
-    print(f"  {fam:<6} {n:>3}/{len(ALL)} macros")
-
 
 # --------------------------------------------------------------------------
 # delimiters
@@ -148,42 +116,85 @@ def make_delim_tex(preamble):
 # here would make every paren in running prose look like a matrix fence.
 EXTENSION_FONT = re.compile(r"CMEX|txex|MathExtension", re.I)
 
-delims = {}   # "FAMILY\x00glyph" -> {"kind": <index>, "side": "left"|"right"}
-for fam, pre in FAMILIES.items():
-    tex, spec = make_delim_tex(pre)
-    open("p.tex", "w").write(tex)
-    subprocess.run(["pdflatex", "-interaction=nonstopmode", "p.tex"],
-                   capture_output=True, text=True)
-    if not os.path.exists("p.pdf"):
-        print(f"  {fam}: delimiter probe FAILED"); continue
-    seq = read_glyphs("p.pdf"); i = 0
-    while i < len(seq):
-        if is_tag(seq, i):
-            idx = int("".join(seq[i+k][0] for k in range(1, 5))); j = i + 6; g = []
-            while j < len(seq) and not is_tag(seq, j): g.append(seq[j]); j += 1
-            if idx < len(spec):
-                kind, side = spec[idx]
-                for c, f in g:
-                    if not EXTENSION_FONT.search(f):
-                        continue
-                    key = f"{f}\x00{c}"
-                    prev = delims.get(key)
-                    if prev is None:
-                        delims[key] = {"kind": kind, "side": side}
-                    elif prev["kind"] == kind and prev["side"] != side:
-                        prev["side"] = "both"      # symmetric fence, e.g. |
-            i = j
-        else: i += 1
-    os.remove("p.pdf")
 
-for _tmp in ("p.tex", "p.aux", "p.log", "p.pdf"):
-    if os.path.exists(_tmp):
-        os.remove(_tmp)
+def main() -> None:
+    table = {}   # "FAMILY\x00glyphs" -> macro
+    radicals = {}
+    stats = {}
+    delims = {}   # "FAMILY\x00glyph" -> {"kind": <index>, "side": "left"|"right"}
 
-json.dump({"symbols": table, "radicals": radicals, "delims": delims,
-           "delim_kinds": [l for l, _ in DELIMS]},
-          open("tex_table.json", "w"), indent=0, ensure_ascii=False, sort_keys=True)
-print(f"  radicals: {len(radicals)} -> {sorted(radicals)[:4]}")
-print(f"  delimiters: {len(delims)} glyph pieces")
-fams = sorted({k.split("\x00")[0] for k in table})
-print(f"\n{len(table)} entries across {len(fams)} font families:\n  {', '.join(fams)}")
+    with tempfile.TemporaryDirectory(prefix="heptapod-tex-table-") as tmpdir:
+        tmp = Path(tmpdir)
+        tex_path = tmp / "p.tex"
+        pdf_path = tmp / "p.pdf"
+
+        for fam, pre in FAMILIES.items():
+            tex_path.write_text(make_tex(pre), encoding="utf-8")
+            pdf_path.unlink(missing_ok=True)
+            subprocess.run(["pdflatex", "-interaction=nonstopmode", "p.tex"],
+                           cwd=tmpdir, capture_output=True, text=True)
+            if not pdf_path.exists():
+                print(f"  {fam}: FAILED to compile"); continue
+            seq = read_glyphs(str(pdf_path)); i = 0; n = 0
+            while i < len(seq):
+                if is_tag(seq, i):
+                    idx = int("".join(seq[i+k][0] for k in range(1,5))); j = i+6; g = []
+                    while j < len(seq) and not is_tag(seq, j): g.append(seq[j]); j += 1
+                    if idx < len(ALL) and g:
+                        macro = ALL[idx]
+                        if macro.startswith("displaystyle\\"):
+                            macro = macro.split("\\", 1)[1]
+                        fonts = {f for _, f in g}
+                        if len(fonts) == 1:                      # single-font glyph run
+                            key = f"{g[0][1]}\x00" + "".join(c for c, _ in g)
+                            table.setdefault(key, macro); n += 1
+                        elif macro.startswith("sqrt{"):
+                            # radical: leading run in the extension font is the surd
+                            lead = [x for x in g if x[1] == g[0][1]]
+                            key = f"{g[0][1]}\x00" + "".join(c for c, _ in lead)
+                            radicals.setdefault(key, "sqrt"); n += 1
+                    i = j
+                else: i += 1
+            stats[fam] = n
+            print(f"  {fam:<6} {n:>3}/{len(ALL)} macros")
+
+        for fam, pre in FAMILIES.items():
+            tex, spec = make_delim_tex(pre)
+            tex_path.write_text(tex, encoding="utf-8")
+            pdf_path.unlink(missing_ok=True)
+            subprocess.run(["pdflatex", "-interaction=nonstopmode", "p.tex"],
+                           cwd=tmpdir, capture_output=True, text=True)
+            if not pdf_path.exists():
+                print(f"  {fam}: delimiter probe FAILED"); continue
+            seq = read_glyphs(str(pdf_path)); i = 0
+            while i < len(seq):
+                if is_tag(seq, i):
+                    idx = int("".join(seq[i+k][0] for k in range(1, 5))); j = i + 6; g = []
+                    while j < len(seq) and not is_tag(seq, j): g.append(seq[j]); j += 1
+                    if idx < len(spec):
+                        kind, side = spec[idx]
+                        for c, f in g:
+                            if not EXTENSION_FONT.search(f):
+                                continue
+                            key = f"{f}\x00{c}"
+                            prev = delims.get(key)
+                            if prev is None:
+                                delims[key] = {"kind": kind, "side": side}
+                            elif prev["kind"] == kind and prev["side"] != side:
+                                prev["side"] = "both"      # symmetric fence, e.g. |
+                    i = j
+                else: i += 1
+
+    out_path = Path(__file__).with_name("tex_table.json")
+    with open(out_path, "w", encoding="utf-8") as fh:
+        json.dump({"symbols": table, "radicals": radicals, "delims": delims,
+                   "delim_kinds": [l for l, _ in DELIMS]},
+                  fh, indent=0, ensure_ascii=False, sort_keys=True)
+    print(f"  radicals: {len(radicals)} -> {sorted(radicals)[:4]}")
+    print(f"  delimiters: {len(delims)} glyph pieces")
+    fams = sorted({k.split("\x00")[0] for k in table})
+    print(f"\n{len(table)} entries across {len(fams)} font families:\n  {', '.join(fams)}")
+
+
+if __name__ == "__main__":
+    main()

@@ -25,7 +25,7 @@ generate ta- > mu- phid, (phid > Ap Ap, Ap > mu+ mu-)
 
 Even with parens, verify by inspecting the first event's particle count.
 
-**Always verify:** After `launch`, look at `head -1 events.jsonl | python -c "import json,sys; print(len(json.loads(sys.stdin.read())['data']['particles']))"` — count must equal incoming + intermediates + finals.
+**Always verify:** After `launch`, run `SummarizeLHE` on the events: every event's final state and every intermediate (status 2) must be the chain you asked for.
 
 ## P4. Widths left at placeholder cause numerical artifacts
 
@@ -61,22 +61,22 @@ The next-actual-error message ("name MX define multiple time" or "Some couplings
 | Explicit n-body ME with `NP=N` | Deep cascades, want exact correlations | Slower (n! diagrams) | Best |
 | MadSpin | Decoupling production from decay; want easy reweighting | Adds post-processing step | Loses some spin correlations |
 
-For our $\tau\to 5\mu$ via 3-level cascade, the explicit ME with `NP=4` gave the cleanest result. For $H\to ZZ\to 4\ell$, the parenthesized chain is fine.
+For a cascade of three or more levels, the explicit ME with its `NP` order fixed keeps every correlation and the full final state. For a single level of identical decays such as $H\to ZZ\to 4\ell$, the parenthesized chain is fine.
 
 ## P11. Verify the LHE before histogramming 5000 events
 
-A 5-second sanity check that catches almost everything:
+A few seconds' check that catches almost everything:
 
-```python
-import json
-e = json.loads(open('events.jsonl').readline())
-parts = e['data']['particles']
-print(len(parts), [(p['id'], p.get('status')) for p in parts])
-# Expect for tau- > 5mu cascade:
-# 9 [(15,-1), (13,1), (9000006,2), (9000022,2), (9000022,2), (13,1), (-13,1), (13,1), (-13,1)]
+```
+SummarizeLHE(lhe_path="mg5/run/Events/run_01/unweighted_events.lhe.gz")
 ```
 
-If status flags are wrong or particle count is short, fix the MG5 card before generating bulk.
+Read `final_states` and `intermediates_per_event`. For the tau- > 5 mu cascade
+the one composition should be `{"13": 5}` in every event, with 9000006 once and
+9000022 twice per event among the intermediates. An intermediate in the final
+state, a composition short of particles or a fraction below one means the chain
+was not unfolded: fix the MG5 card before generating bulk. The cross section
+per subprocess and the negative-weight fraction are in the same output.
 
 ## P12. `compute_widths` after `output`/`launch` discards the generated process
 

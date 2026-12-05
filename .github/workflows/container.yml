@@ -1,0 +1,127 @@
+# container.yml is a part of the HEPTAPOD package.
+# Copyright (C) 2026 HEPTAPOD authors (see AUTHORS for details).
+# HEPTAPOD is licensed under the GNU GPL v3 or later, see LICENSE for details.
+#
+# Build the heptapod images (container/Dockerfile) for linux/amd64 and
+# linux/arm64 on native runners, check each as an unprivileged user (how
+# toolbase runs it), and publish multi-arch tags:
+#
+#   ghcr.io/tonymenzo/heptapod:<version>        full    (and :latest)
+#   ghcr.io/tonymenzo/heptapod:<version>-core   core    (and :core)
+#
+# A release tag v<version> publishes those. A manual run publishes
+# sha-<commit> and sha-<commit>-core only, for testing a branch.
+name: container
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+env:
+  IMAGE: ghcr.io/tonymenzo/heptapod
+
+jobs:
+  build:
+    if: github.repository == 'tonymenzo/heptapod'
+    strategy:
+      fail-fast: false
+      matrix:
+        flavor: [core, full]
+        arch: [amd64, arm64]
+        include:
+          - arch: amd64
+            runner: ubuntu-24.04
+          - arch: arm64
+            runner: ubuntu-24.04-arm
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: docker/setup-buildx-action@v3
+
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and push by digest
+        id: build
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: container/Dockerfile
+          build-args: FLAVOR=${{ matrix.flavor }}
+          platforms: linux/${{ matrix.arch }}
+          outputs: type=image,name=${{ env.IMAGE }},push-by-digest=true,name-canonical=true,push=true
+          cache-from: type=gha,scope=${{ matrix.flavor }}-${{ matrix.arch }}
+          cache-to: type=gha,mode=max,scope=${{ matrix.flavor }}-${{ matrix.arch }}
+
+      - name: Check as an unprivileged user
+        run: >
+          docker run --rm --user 1000:1000 -e HOME=/tmp
+          "${IMAGE}@${{ steps.build.outputs.digest }}"
+          heptapod-check ${{ matrix.flavor }}
+
+      - name: Record the digest
+        run: |
+          mkdir -p /tmp/digests
+          digest="${{ steps.build.outputs.digest }}"
+          touch "/tmp/digests/${digest#sha256:}"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: digests-${{ matrix.flavor }}-${{ matrix.arch }}
+          path: /tmp/digests/*
+          if-no-files-found: error
+          retention-days: 1
+
+  publish:
+    needs: build
+    runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        flavor: [core, full]
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: /tmp/digests
+          pattern: digests-${{ matrix.flavor }}-*
+          merge-multiple: true
+
+      - uses: docker/setup-buildx-action@v3
+
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Choose tags
+        id: tags
+        env:
+          FLAVOR: ${{ matrix.flavor }}
+        run: |
+          if [[ "${GITHUB_REF_TYPE}" == tag && "${GITHUB_REF_NAME}" == v* ]]; then
+            version="${GITHUB_REF_NAME#v}"
+            floating="$([[ "${FLAVOR}" == full ]] && echo latest || echo core)"
+          else
+            version="sha-${GITHUB_SHA::7}"
+            floating=""
+          fi
+          suffix="$([[ "${FLAVOR}" == full ]] || echo -core)"
+          tags="-t ${IMAGE}:${version}${suffix}"
+          [[ -n "${floating}" ]] && tags+=" -t ${IMAGE}:${floating}"
+          echo "args=${tags}" >> "${GITHUB_OUTPUT}"
+
+      - name: Publish the multi-arch tags
+        working-directory: /tmp/digests
+        run: |
+          # shellcheck disable=SC2046
+          docker buildx imagetools create ${{ steps.tags.outputs.args }} \
+            $(printf "${IMAGE}@sha256:%s " *)

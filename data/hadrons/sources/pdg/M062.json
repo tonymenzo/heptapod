@@ -1,0 +1,151 @@
+{
+  "status_code": 200,
+  "status_message": "OK",
+  "request_timestamp": "2026-11-13 10:56:45 PST",
+  "request_url": "https://pdgapi.lbl.gov/summaries/M062",
+  "edition": "2026",
+  "about": "For further information see https://pdg.lbl.gov/api",
+  "pdgid": "M062",
+  "description": "D^*(2010)+-",
+  "summaries": {
+    "properties": [
+      {
+        "pdgid": "M062M",
+        "description": "D*(2010)+- MASS",
+        "pdg_values": [
+          {
+            "value": 2010.268190860256,
+            "error_positive": 0.04449124559318879,
+            "error_negative": 0.04449124559318879,
+            "value_text": "2010.27+-0.04",
+            "unit": "MeV",
+            "scale_factor": 1.026086,
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "M062MD",
+        "description": "mass(D*(2010)+)-mass(D+)",
+        "pdg_values": [
+          {
+            "value": 140.6034472893582,
+            "error_positive": 0.01458022777852851,
+            "error_negative": 0.01458022777852851,
+            "value_text": "140.603+-0.015",
+            "unit": "MeV",
+            "scale_factor": 1.017737,
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "M062DM",
+        "description": "mass(D*(2010)+)-mass(D0)",
+        "pdg_values": [
+          {
+            "value": 145.4257487093848,
+            "error_positive": 0.00172226602001563,
+            "error_negative": 0.00172226602001563,
+            "value_text": "145.4257+-0.0017",
+            "unit": "MeV",
+            "scale_factor": 1.002601,
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "M062EM",
+        "description": "mass(D*(2010)+)-mass(D*(2007)0)"
+      },
+      {
+        "pdgid": "M062W",
+        "description": "D*(2010)+- WIDTH",
+        "pdg_values": [
+          {
+            "value": 83.38577671831546,
+            "error_positive": 1.837671394496787,
+            "error_negative": 1.837671394496787,
+            "value_text": "83.4+-1.8",
+            "unit": "keV",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      }
+    ],
+    "branching_fractions": [
+      {
+        "pdgid": "M062.1",
+        "description": "D^*(2010)+ --> D0 pi+",
+        "mode_number": 1,
+        "pdg_values": [
+          {
+            "value": 0.6768834283486522,
+            "error_positive": 0.004953379834766848,
+            "error_negative": 0.004953379834766848,
+            "value_text": "(67.7+-0.5)E-2",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "M062.3",
+        "description": "D^*(2010)+ --> D+ pi0",
+        "mode_number": 2,
+        "pdg_values": [
+          {
+            "value": 0.3068864499290112,
+            "error_positive": 0.004968324851583977,
+            "error_negative": 0.004968324851583977,
+            "value_text": "(30.7+-0.5)E-2",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "M062.2",
+        "description": "D^*(2010)+ --> D+ gamma",
+        "mode_number": 3,
+        "pdg_values": [
+          {
+            "value": 0.01623012172233648,
+            "error_positive": 0.004337269574105126,
+            "error_negative": 0.004337269574105126,
+            "value_text": "(1.6+-0.4)E-2",
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "M062.5",
+        "description": "D^*(2010)+ --> e+ nu_e",
+        "mode_number": 4,
+        "pdg_values": [
+          {
+            "value": 1.1E-5,
+            "value_text": "<1.1 E-5",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M062.6",
+        "description": "D^*(2010)+ --> mu+ nu_mu",
+        "mode_number": 5,
+        "pdg_values": [
+          {
+            "value": 4.299999999999999E-6,
+            "value_text": "<4.3 E-6",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,69 @@
+{
+ "format": "heptapod-hadronic/2",
+ "id": "fd",
+ "version": "1.0.0",
+ "kind": "decay_constant",
+ "process": "D+ -> vacuum (axial current)",
+ "unit": "GeV",
+ "definition": {
+  "tex": "\\langle 0|\\bar c\\gamma^\\mu\\gamma_5 d|D^+(p)\\rangle = i p^\\mu f_{D}",
+  "conventions": "The normalisation in which f_pi+ is about 130 MeV (Gamma(P -> l nu) is proportional to f_P^2/(8 pi)); a source in the f_pi ~ 92 MeV normalisation must be multiplied by sqrt(2). The value is for the isospin-symmetric or charged meson as stated in the notes, in GeV.",
+  "cite": "definition"
+ },
+ "parametrisation": {
+  "form": "constant"
+ },
+ "parameters": {
+  "value": {
+   "value": 0.212,
+   "error": 0.0007,
+   "cite": "value",
+   "note": "212.0(0.7) MeV as quoted; FLAG 2024, Nf = 2+1+1"
+  }
+ },
+ "alternatives": [
+  {
+   "id": "fd-nf21@1.0.0",
+   "why": "FLAG 2024 Nf = 2+1 average"
+  }
+ ],
+ "validation": [
+  {
+   "quantity": "BR(D+ -> mu+ nu_mu)",
+   "value": 0.0004019552742616033,
+   "error": 8.637080300549686e-06,
+   "tolerance": 0.08,
+   "cite": "check-br-d-mu-nu-mu",
+   "test": "tools/hadrons/tests/test_weak_records.py::test_validation",
+   "kind": "independent",
+   "inputs": "f_D, |V_cd| (CKM unitarity fit), tau_D, S_EW; the rate is evaluated at tree level times S_EW; the long-distance electromagnetic corrections are not included and the tolerance allows 2% for them"
+  }
+ ],
+ "citations": [
+  {
+   "id": "value",
+   "source": "FlavourLatticeAveragingGroupFLAG:2024oxs, arXiv:2411.04268v3 (TeX source), Phys.Rev.D 113 (2026) 014508",
+   "locator": "Eq. (129), Sec. 7.1",
+   "quote": "&\\label{eq:fD2+1+1}\n\\Nf=2+1+1:&\\FLAGAVBEGIN f_D &= 212.0(0.7) \\FLAGAVEND\\;{\\rm MeV}\n&&\\Refs~\\mbox{\\cite{Bazavov:2017lyh,Carrasco:2014poa}},\\\\\n&\\label{eq:fDs2+1+1}\n\\Nf=2+1+1: &\\FLAGAVBEGIN f_{D_s} &= 249.9(0.5) \\FLAGAVEND\\; {\\rm MeV} \n&&\\Refs~\\mbox{\\cite{Bazavov:2017lyh,Carrasco:2014poa}}, \\\\\n&\\label{eq:fDratio2+1+1}\n\\Nf=2+1+1: &\\FLAGAVBEGIN f_{D_s}\\over{f_D} &= 1.1783(0.0016)\\FLAGAVEND\n&&\\Refs~\\mbox{\\cite{Bazavov:2017lyh,Carrasco:2014poa}},\n\\end{align}\n%FLAGRESULTFORMULA END\nwhere the error on the average of $f_{D}$ has been rescaled by the factor $\\sqrt{\\chi^2/\\mbox{dof}}=1.22$.",
+   "file": "../../sources/arxiv/2411.04268/HQ/HQSubsections/DL.tex",
+   "sha256": "ec71363477e1692f6cd04ad25216996fb05aa1e9539278e8c688da29e187561e"
+  },
+  {
+   "id": "definition",
+   "source": "FlavourLatticeAveragingGroupFLAG:2024oxs, arXiv:2411.04268v3 (TeX source), Phys.Rev.D 113 (2026) 014508",
+   "locator": "Eq. (125), Sec. 7.1",
+   "quote": "\\be\n\\langle 0| A^{\\mu}_{cq} | D_q(p) \\rangle = if_{D_q}\\;p_{D_q}^\\mu  \\;,\n\\label{eq:dkconst}\n\\ee\n% \nwith $q=d,s$ and $A^{\\mu}_{cq} =\\bar{c}\\gamma^\\mu \\gamma_5 q$.\nSuch matrix elements can be extracted from Euclidean two-point\nfunctions computed on the lattice.\n\nResults for $\\Nf=2+1$ and $2+1+1$ dynamical flavours are\nsummarized in Tab.~\\ref{tab_FDsummary} and Fig.~\\ref{fig:fD}.\nSince the publication of FLAG 21, a handful of results\nfor  $f_D$ and $f_{D_s}$ have appeared, as described below.\nWe consider isospin-averaged quantities, although, in a few cases, results for $f_{D^+}$ \nare quoted\n(see, for example, the FNAL/MILC~11,14A and 17 computations, where\nthe strong-isospin-breaking effect given by the difference \nbetween $f_D$ and $f_{D^+}$ has been estimated to be around 0.5 MeV).",
+   "file": "../../sources/arxiv/2411.04268/HQ/HQSubsections/DL.tex",
+   "sha256": "ec71363477e1692f6cd04ad25216996fb05aa1e9539278e8c688da29e187561e"
+  },
+  {
+   "id": "check-br-d-mu-nu-mu",
+   "source": "ParticleDataGroup:2026mpi, PDG API edition 2026 (https://pdgapi.lbl.gov/summaries/S031, data release 2026-05-30, CC BY 4.0), Int. J. Mod. Phys. A 41 (2026) 2630011",
+   "locator": "PDG 2026 summary, pdgid S031.20",
+   "quote": "\"pdgid\": \"S031.20\", \"description\": \"D+ --> mu+ nu_mu\", \"mode_number\": 15, \"section\": \"Leptonic and semileptonic modes\", \"pdg_values\": [ { \"value\": 4.019552742616033E-4, \"error_positive\": 8.637080300549686E-6, \"error_negative\": 8.637080300549686E-6, \"value_text\": \"(4.02+-0.09)E-4\", \"type\": \"OUR AVERAGE\"",
+   "file": "../../sources/pdg/S031.json",
+   "sha256": "cc410fda4719cbb44f1a03e81813f9bb2f69b721977c27c355f966130c877ba1"
+  }
+ ],
+ "notes": "FLAG rescaled the error of the Nf = 2+1+1 average by 1.22 (Sec. 7.1)."
+}

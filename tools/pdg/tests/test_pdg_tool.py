@@ -65,6 +65,16 @@ def test_alias_resolution():
     return all_passed
 
 
+def test_flavour_quark_names_resolve():
+    """'<flavour> quark' resolves for every flavour; a squark or other 'quark' name does not."""
+    for name, expected in [("c quark", "c"), ("u quark", "u"), ("d quark", "d"), ("s quark", "s"),
+                           ("b quark", "b"), ("t quark", "t"), ("Charm-quark", "c"),
+                           ("anti-strange quark", "sbar")]:
+        assert resolve_alias(name) == expected, name
+    for name in ("squark", "sbottom quark", "dark quark", "quark"):
+        assert resolve_alias(name) == name, name
+
+
 def test_get_particle():
     """Test getting particle information."""
     print("=" * 60)

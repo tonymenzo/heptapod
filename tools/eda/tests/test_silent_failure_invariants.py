@@ -278,12 +278,10 @@ def test_an_unbound_key_is_warned_about_but_still_succeeds(tmp_path):
 # silent class (a TypeError is loud), but an opaque crash where the particle
 # path has a documented default.
 #
-# NOTE the asymmetry that remains, deliberately out of scope here: a declared
-# propagator mass makes the propagator MASSIVE but does not yet NAME its
-# symbol, which stays mProp<i>. So `values` keyed to the declared name binds
-# nothing -- and is now a loud error via invariant 1, with mProp<i> listed in
-# `symbols`, rather than a silent one. Naming propagator masses is a separate
-# change against the 2->2 benchmarks.
+# A declared propagator mass now also NAMES its symbol: the script binds
+# mProp<i> to it (mProp0 = MA;), so `values` keyed to the declared name binds
+# the propagator too (test_mass_symbol_contract,
+# test_a_named_propagator_mass_binds_the_propagator_symbol).
 # ===========================================================================
 
 SCATTER_2TO2 = {

@@ -1,0 +1,169 @@
+{
+ "format": "heptapod-hadronic/1",
+ "id": "proton-ge-spacelike",
+ "version": "1.0.0",
+ "kind": "elastic_ff",
+ "process": "p -> p gamma* (spacelike), Sachs electric form factor G_E^p(q2), q2 = -Q2 <= 0",
+ "variable": {
+  "name": "q2",
+  "unit": "GeV^2",
+  "min": -30.0,
+  "max": 0.0,
+  "outside": "refuse"
+ },
+ "parametrisation": {
+  "form": "z_expansion",
+  "t_cut": 0.0779191396,
+  "t0": -0.7
+ },
+ "parameters": {
+  "a_0": {
+   "value": 0.239163298067,
+   "cite": "ye-coefs-gep"
+  },
+  "a_1": {
+   "value": -1.10985857441,
+   "cite": "ye-coefs-gep"
+  },
+  "a_2": {
+   "value": 1.44438081306,
+   "cite": "ye-coefs-gep"
+  },
+  "a_3": {
+   "value": 0.479569465603,
+   "cite": "ye-coefs-gep"
+  },
+  "a_4": {
+   "value": -2.28689474187,
+   "cite": "ye-coefs-gep"
+  },
+  "a_5": {
+   "value": 1.12663298498,
+   "cite": "ye-coefs-gep"
+  },
+  "a_6": {
+   "value": 1.25061984354,
+   "cite": "ye-coefs-gep"
+  },
+  "a_7": {
+   "value": -3.63102047159,
+   "cite": "ye-coefs-gep"
+  },
+  "a_8": {
+   "value": 4.08221702379,
+   "cite": "ye-coefs-gep"
+  },
+  "a_9": {
+   "value": 0.504097346499,
+   "cite": "ye-coefs-gep"
+  },
+  "a_10": {
+   "value": -5.08512046051,
+   "cite": "ye-coefs-gep"
+  },
+  "a_11": {
+   "value": 3.96774254395,
+   "cite": "ye-coefs-gep"
+  },
+  "a_12": {
+   "value": -0.981529071103,
+   "cite": "ye-coefs-gep"
+  }
+ },
+ "normalisation": {
+  "value": 1.0,
+  "cite": "ye-normalisation"
+ },
+ "alternatives": [
+  {
+   "id": "proton-ge-spacelike-borah2020@1.0.0",
+   "why": "low-Q2 fit (Q2 <= 1 GeV^2) with the muonic-hydrogen radius 0.84087(39) fm and dispersive TPE; Ye 2018 forces the CODATA ep radius 0.879 fm"
+  }
+ ],
+ "validation": [
+  {
+   "quantity": "r_E^p = sqrt(-6 dG_E/dQ2 at 0) in fm",
+   "value": 0.879,
+   "error": 0.0,
+   "tolerance": 0.001,
+   "tolerance_rationale": "the fit is forced to the 0.879 fm central value; 0.001 fm allows for rounding of the derivative",
+   "cite": [
+    "ye-radius-e",
+    "ye-radius-forced"
+   ],
+   "test": "tools/hadrons/tests/test_bremsstrahlung.py::test_spacelike_records_reproduce_validation",
+   "kind": "consistency",
+   "note": "Forced in the fit (normalisation, or the radius the fit was constrained to), so this checks the transcription; a comparison with data the fit did not force is pending."
+  },
+  {
+   "quantity": "G_E^p(0)",
+   "value": 1.0,
+   "error": 0.0,
+   "tolerance": 1e-09,
+   "tolerance_rationale": "normalisation enforced by a sum rule in the fit",
+   "cite": "ye-normalisation",
+   "test": "tools/hadrons/tests/test_bremsstrahlung.py::test_spacelike_records_reproduce_validation",
+   "kind": "consistency",
+   "note": "Forced in the fit (normalisation, or the radius the fit was constrained to), so this checks the transcription; a comparison with data the fit did not force is pending."
+  }
+ ],
+ "notes": "Global fit (Ye, Arrington, Hill, Lee 2018) with TPE corrections; G = sum_k a_k z^k, z = (sqrt(t_cut + Q2) - sqrt(t_cut - t0))/(sqrt(t_cut + Q2) + sqrt(t_cut - t0)) [ye-zexp, ye-t0], which is the z_expansion form at x = q2 = -Q2 without a pole. t_cut = 0.0779191396 GeV^2 is the value in the supplement's GetFF.py [ye-tcut-value] (4 m_pi^2 with the charged-pion mass). Data up to Q2 ~ 30 GeV^2; the record refuses Q2 > 30 GeV^2. Uncertainties: the source gives no coefficient covariance, only a parametrised total band log10(dG/G_D) (GetFF.py, parL/parM/parH) that is not a FORM of heptapod-hadronic/1, so parameter errors are omitted and evaluate() returns zero uncertainty; use the band in the saved GetFF.py, or the Borah 2020 alternative, for an uncertainty. The fit forces r_E^p = 0.879 fm (not the muonic-hydrogen radius). Licence: Elsevier supplementary material (terms not checked); coefficients transcribed, file kept as the citation source.",
+ "citations": [
+  {
+   "id": "ye-zexp",
+   "source": "Ye:2017gyb, arXiv:1707.09063, DOI 10.1016/j.physletb.2017.11.023",
+   "locator": "arXiv:1707.09063v2 source, Sec. 'Global fit procedure', Eq. (zexp) and text below it",
+   "quote": "where $G$ stands for $G_E^p$, $G_E^n$, $G_M^p/\\mu_p$ or $G_M^n/\\mu_n$, and $t_{\\rm cut}=4 m_\\pi^2$.",
+   "file": "../../sources/arxiv/1707.09063/paper_v2.tex",
+   "sha256": "dedea0e4ca3fc43d381ccf2cb2fd9f97a8670df050310218f2d220c342d33f09"
+  },
+  {
+   "id": "ye-t0",
+   "source": "Ye:2017gyb, arXiv:1707.09063, DOI 10.1016/j.physletb.2017.11.023",
+   "locator": "arXiv:1707.09063v2 source, Sec. 'Global fit procedure'",
+   "quote": "We choose a fixed value of $t_0=-0.7$~GeV$^2$ for all four",
+   "file": "../../sources/arxiv/1707.09063/paper_v2.tex",
+   "sha256": "dedea0e4ca3fc43d381ccf2cb2fd9f97a8670df050310218f2d220c342d33f09"
+  },
+  {
+   "id": "ye-tcut-value",
+   "source": "Ye:2017gyb, arXiv:1707.09063, DOI 10.1016/j.physletb.2017.11.023",
+   "locator": "PLB 777 (2018) 8, Supplemental Material, GetFF.py (z-expansion evaluation)",
+   "quote": "tcut = 0.0779191396",
+   "file": "../../sources/journal/PLB777-8-supplement/GetFF.py",
+   "sha256": "84819f6971ea1a0369473110499000bdb2d9c4265075730ee927b402f42e5bce"
+  },
+  {
+   "id": "ye-normalisation",
+   "source": "Ye:2017gyb, arXiv:1707.09063, DOI 10.1016/j.physletb.2017.11.023",
+   "locator": "PLB 777 (2018) 8, Supplemental Material, GetFF.py header comment",
+   "quote": "GEp(0) = 1, GMp(0) = 2.79284356",
+   "file": "../../sources/journal/PLB777-8-supplement/GetFF.py",
+   "sha256": "84819f6971ea1a0369473110499000bdb2d9c4265075730ee927b402f42e5bce"
+  },
+  {
+   "id": "ye-coefs-gep",
+   "source": "Ye:2017gyb, arXiv:1707.09063, DOI 10.1016/j.physletb.2017.11.023",
+   "locator": "PLB 777 (2018) 8, Supplemental Material, GetFF.py, array GN_Coef_Fit[0] (GEp), a_0..a_12",
+   "quote": "GN_Coef_Fit[0] = np.array([0.239163298067,  -1.10985857441,  1.44438081306,  0.479569465603,  -2.28689474187,  1.12663298498,  1.25061984354,  -3.63102047159,  4.08221702379,  0.504097346499,  -5.08512046051,  3.96774254395,  -0.981529071103]) #GEp",
+   "file": "../../sources/journal/PLB777-8-supplement/GetFF.py",
+   "sha256": "84819f6971ea1a0369473110499000bdb2d9c4265075730ee927b402f42e5bce"
+  },
+  {
+   "id": "ye-radius-e",
+   "source": "Ye:2017gyb, arXiv:1707.09063, DOI 10.1016/j.physletb.2017.11.023",
+   "locator": "arXiv:1707.09063v2 source, Sec. 'Global fit procedure' (radius constraint)",
+   "quote": "We take instead the CODATA consensus central value $r_E^p=0.879$~fm",
+   "file": "../../sources/arxiv/1707.09063/paper_v2.tex",
+   "sha256": "dedea0e4ca3fc43d381ccf2cb2fd9f97a8670df050310218f2d220c342d33f09"
+  },
+  {
+   "id": "ye-radius-forced",
+   "source": "Ye:2017gyb, arXiv:1707.09063, DOI 10.1016/j.physletb.2017.11.023",
+   "locator": "arXiv:1707.09063v2 source, Sec. 'Global fit procedure'",
+   "quote": "For $r_E^p$, $r_M^p$ and $r_M^n$, we force the fit to reproduce the consensus central value",
+   "file": "../../sources/arxiv/1707.09063/paper_v2.tex",
+   "sha256": "dedea0e4ca3fc43d381ccf2cb2fd9f97a8670df050310218f2d220c342d33f09"
+  }
+ ]
+}

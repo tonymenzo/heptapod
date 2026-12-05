@@ -1,0 +1,12 @@
+Four-fermion test models, compiled with FeynRules 2.3.49 (Mathematica,
+through tools/feynrules' FeynRulesToUFOTool) on top of FeynRules' SM.fr,
+Feynman gauge:
+
+  CC4F_UFO  from CC4F.fr: the current-current operators of s-bar c u-bar d,
+            O1 = (sbar_i gamma^mu PL c_j)(ubar_j gamma_mu PL d_i),
+            O2 = (sbar_i gamma^mu PL c_i)(ubar_j gamma_mu PL d_j),
+            L = C1 O1 + C2 O2 + h.c.
+  DS2_UFO   from DS2.fr: the Delta S = 2 operator
+            Q = (sbar gamma^mu PL d)(sbar gamma_mu PL d), L = C3 Q + h.c.
+
+FeynRules' SM leaves the light quarks massive and has no restriction card.

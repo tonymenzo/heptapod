@@ -75,6 +75,11 @@ tools/*/test_files/findings.md
 # bakes in the absolute path the model was loaded from. A pickle is also the
 # wrong thing to hand a consumer: loading one executes whatever it contains.
 tools/*/test_files/**/py3_model.pkl
+# Scratch directories the frgen and feynrules suites write their models,
+# UFO directories and decay cross-check scripts into. They hold no fixtures;
+# each suite empties its directory before and after it runs.
+tools/frgen/test_files/
+tools/feynrules/test_output_validate/
 
 # Agent wiring, the resolved loadout, and per-toolkit config written by
 # `tb connect` / `tb config set` -- per-clone, and they name paths in YOUR
@@ -98,3 +103,18 @@ examples/lagrangian_extraction/sandbox/
 /audit.md
 /*_audit.json
 /*_audit.md
+
+# Package-X closed forms EvaluateOneLoop keeps next to the pvexpr files it reads.
+.packagex_cache/
+
+# Saved papers the data cite: arXiv, journal and preprint material HEPTAPOD may
+# not redistribute. Each citation keeps its quote, locator and SHA-256;
+# `python scripts/citations.py fetch` gets the arXiv files back. PDG (CC BY 4.0),
+# HEPData (CC0) and derived files are kept.
+data/experiments/*/sources/arxiv/
+data/experiments/*/sources/journal/
+data/experiments/*/sources/preprint/
+data/backgrounds/*/sources/
+data/hadrons/sources/arxiv/
+data/hadrons/sources/journal/
+data/hadrons/sources/preprint/

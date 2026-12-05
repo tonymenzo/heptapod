@@ -1,0 +1,10 @@
+# Only what container/Dockerfile copies is needed in the build context.
+.git
+**/__pycache__
+**/*.pyc
+examples
+tests
+docs
+logo
+llm
+_legacy_mcp

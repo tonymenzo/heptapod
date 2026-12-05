@@ -92,13 +92,32 @@ def mg_inventory(model, scope, mg5_path):
 
     logging.disable(logging.CRITICAL)
     lookup = defaultdict(list)
+    # MG5 merges Lorentz structures that share a coupling into a new one
+    # (FFS2 + FFS3 with GC_83 becomes FFS4), so its interaction may not match
+    # the UFO's exactly; the particles and the set of couplings still do.
+    loose = defaultdict(list)
     for v in model.raw_vertices:
+        pdgs = tuple(model.vertex_data[v["name"]]["particle_pdgs"])
         key = (
-            tuple(model.vertex_data[v["name"]]["particle_pdgs"]),
+            pdgs,
             tuple(v["lorentz"]),
             tuple(sorted(((t["color_index"], t["lorentz_index"]), t["coupling"]) for t in v["couplings"])),
         )
         lookup[key].append(v["name"])
+        loose[(tuple(sorted(pdgs)), frozenset(t["coupling"] for t in v["couplings"]))].append(v["name"])
+
+    def ufo_vertex(i):
+        """The UFO vertex an MG5 interaction came from, or a ValueError naming why not."""
+        pdgs = tuple(p.get_pdg_code() for p in i.get("particles"))
+        names = lookup.get((pdgs, tuple(i.get("lorentz")), tuple(sorted(i.get("couplings").items()))), [])
+        if len(names) != 1:
+            names = loose.get((tuple(sorted(pdgs)), frozenset(i.get("couplings").values())), [])
+        if len(names) != 1:
+            raise ValueError(
+                "MG5 interaction %s (particles %s, couplings %s) matches %s UFO vertices%s"
+                % (i.get("id"), list(pdgs), sorted(set(i.get("couplings").values())),
+                   len(names), ": " + ", ".join(names) if names else ""))
+        return names[0]
     # Upper bounds only: a tree has at most n-1 vertices. Exact scope orders
     # are applied to the rebuilt graphs, not left to MG5's syntax.
     bounds = {}
@@ -150,13 +169,11 @@ def mg_inventory(model, scope, mg5_path):
                     chain = d.get("vertices")
                     for index, v in enumerate(chain):
                         i = cmd._curr_model.get_interaction(v.get("id"))
-                        names = lookup.get((
-                            tuple(p.get_pdg_code() for p in i.get("particles")),
-                            tuple(i.get("lorentz")),
-                            tuple(sorted(i.get("couplings").items())),
-                        ), [])
-                        if len(names) != 1:
-                            raise ValueError("Ambiguous MG/UFO interaction mapping: " + id)
+                        try:
+                            name = ufo_vertex(i)
+                        except ValueError as exc:
+                            raise ValueError(f"In {id}: {exc}") from None
+                        names = [name]
                         vid = "v" + str(index)
                         terms = model.vertex(names[0], None)["terms"]
                         if not terms:

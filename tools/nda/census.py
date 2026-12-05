@@ -29,8 +29,10 @@ unitarity cancels as in GIM), and incoherently otherwise; also per coupling
 class. Each diagram carries its evaluated expression (evaluated.py) with the
 model's coupling names.
 
-Channels with an external massless vector boson are infrared sensitive at
-tree level: with lower-multiplicity estimates they get the soft-collinear
+Channels of three or more particles with an external massless vector boson
+are infrared sensitive at tree level (a two-body decay to photons or gluons
+is finite and estimated as any other): with lower-multiplicity estimates they
+get the soft-collinear
 estimate at the pair-mass regulator, otherwise none. Channels where a
 zero-width particle can go on shell inside the decay (a lower-multiplicity
 decay followed by that particle's) get the sequential narrow-width estimate
@@ -59,7 +61,7 @@ PRESCRIPTION = (
     "vertices; exact SU(3) colour factor; connectivity for propagator virtualities and the "
     "narrow-width split). Channel: coherent among diagrams differing only in internal-line "
     "flavour (coupling phases), incoherent otherwise; "
-    "channels with an external massless vector boson get no estimate."
+    "channels of three or more particles with an external massless vector boson get no estimate."
 )
 REGULATOR_FRACTION = 1e-6
 PAIR_MASS_Y = 0.05 ** 2
@@ -207,26 +209,30 @@ def _numeric(term: str) -> complex:
     value = 1.0 + 0j
     sign = -1 if term.startswith("-") else 1
     for factor in _split_top(term.lstrip("+-"), "*"):
-        if not re.match(r"[A-Za-z]+\(", factor) or factor.startswith("complex("):
+        if not re.match(r"[A-Za-z][A-Za-z0-9]*\(", factor) or factor.startswith("complex("):
             value *= complex(eval(factor, {"__builtins__": {}}, {"complex": complex, "cmath": None}))
     return sign * value
 
 
 def chiral_parts(structure: str):
     """(coefficient of P_L, coefficient of P_R) of a fermion Lorentz structure;
-    a term with no projector counts in both."""
+    a term with no projector counts in both, and gamma5 = P_R - P_L counts with
+    a minus sign on the left (gamma5 P_L = -P_L, gamma5 P_R = P_R)."""
     left = right = 0j
     for term in _monomials(structure):
         c = _numeric(term)
         has_m, has_p = "ProjM(" in term, "ProjP(" in term
-        left += c if has_m or not has_p else 0
+        sign_left = -1 if "Gamma5(" in term else 1
+        left += sign_left * c if has_m or not has_p else 0
         right += c if has_p or not has_m else 0
     return left, right
 
 
 def derivatives(structure: str) -> int:
+    """Momenta P(mu, n) in the first monomial; the chiral projector ProjP(...)
+    also ends in "P(" and is not a derivative."""
     first = _monomials(structure)[0] if structure.strip() else ""
-    return first.count("P(")
+    return len(re.findall(r"(?<![A-Za-z0-9_])P\(", first))
 
 
 # ── translation ─────────────────────────────────────────────────────────────
@@ -306,6 +312,10 @@ def _vertex_entry(model: CensusModel, vertex: Dict[str, Any], legs: List[str]) -
         entry.update(type=f"{base}-{n}pt", coupling=magnitude)
     if dimension:
         entry["coupling_dimension"] = dimension
+    if dimension < 0 and fermions != 4:
+        # A non-renormalizable derivative coupling ((d a)^2 H^dag H): its
+        # momenta, not the coupling's units, carry the energy dependence.
+        entry["derivatives"] = derivatives(terms[0]["structure"])
     return entry
 
 
@@ -424,7 +434,11 @@ def symbolic_diagram(model: CensusModel, graph: Dict[str, Any], request: Dict[st
         # not its chiral decomposition (the numeric request keeps that).
         vtype = re.sub(r"-\d+pt$", "", numeric["type"])
         vtype = {"vector-chiral": "gauge-vector", "yukawa-chiral": "yukawa"}.get(vtype, vtype)
-        vertices.append({"type": vtype, "coupling": coupling_name(v)})
+        # Legs and the coupling's mass dimension let the scaling formula
+        # count the coupling's units and the longitudinal growth of massive
+        # vectors the way the numeric estimate does.
+        vertices.append({"type": vtype, "coupling": coupling_name(v), "legs": numeric["legs"],
+                         "coupling_dimension": numeric.get("coupling_dimension", 0)})
     return {
         "initial": [particle(x) for x in request["initial"]],
         "final": [particle(x) for x in request["final"]],
@@ -466,7 +480,7 @@ def coupling_phase(model: CensusModel, graph: Dict[str, Any]) -> complex:
         gl = gr = 0j
         for t in v["terms"]:
             c = complex(model.couplings[t["coupling"]])
-            if "ProjM(" in t["structure"] or "ProjP(" in t["structure"] or "Gamma(" in t["structure"]:
+            if any(k in t["structure"] for k in ("ProjM(", "ProjP(", "Gamma(", "Gamma5(")):
                 left, right = chiral_parts(t["structure"])
                 gl += c * left
                 gr += c * right
@@ -555,7 +569,11 @@ def combine(diagrams: List[Dict[str, Any]]) -> float:
 
 
 def infrared_sensitive(model: CensusModel, final_pdgs: List[int]) -> bool:
-    return any(abs(model.by_pdg[p]["spin"]) == 3 and model.by_pdg[p]["mass"] == 0 for p in final_pdgs)
+    """A massless external vector makes the uncut tree-level width divergent only when it can be soft or
+    collinear to another final particle, which needs three or more of them: a two-body decay to photons or
+    gluons (a -> gamma gamma, h -> g g) is finite."""
+    return len(final_pdgs) >= 3 and any(
+        abs(model.by_pdg[p]["spin"]) == 3 and model.by_pdg[p]["mass"] == 0 for p in final_pdgs)
 
 
 def far_side_mass(model: CensusModel, graph: Dict[str, Any], edge: Dict[str, Any]) -> float:
@@ -769,6 +787,18 @@ def splitting(model: CensusModel, process: Dict[str, Any], diagrams: List[Dict[s
             "formula": r"\Gamma\sim" + "+".join(t["tex"] for t in terms), "definitions": definitions}
 
 
+def _cascade(terms, parent) -> List[Dict[str, Any]]:
+    """The lower-multiplicity channels an on-shell channel goes through:
+    [{"via": R, "parent": P, "final": [X..., R]}], one per distinct pair."""
+    out, seen = [], set()
+    for via, final in terms:
+        key = (via, tuple(sorted(final)))
+        if key not in seen:
+            seen.add(key)
+            out.append({"via": via, "parent": parent, "final": list(final)})
+    return out
+
+
 def sequential(model: CensusModel, process: Dict[str, Any], stable_ids: List[str], lower) -> Optional[Dict[str, Any]]:
     """On-shell part of a channel where a zero-width particle Y goes on shell:
     sum over distinct (Y, S) of Gamma(P -> X Y) Gamma(Y -> S) / Gamma_Y, with
@@ -921,7 +951,9 @@ def estimate_catalogue(catalogue_path, ufo_dir, param_card, output_dir, base_dir
             if chain and chain["width_gev"] > 0:
                 row.update(status="estimated", width_gev=chain["width_gev"], formula=chain["formula"],
                            definitions=chain["definitions"], methods=["sequential narrow width"],
-                           sequential=chain["terms"])
+                           sequential=chain["terms"],
+                           cascade=_cascade([(t["Y"], t["X"] + [t["Y"]]) for t in chain["terms"]],
+                                            process["initial"][0]))
                 row.pop("reason")
             elif chain:
                 row.update(status="unphysical", sequential=chain["terms"],
@@ -981,6 +1013,16 @@ def estimate_catalogue(catalogue_path, ufo_dir, param_card, output_dir, base_dir
                             for c in classes],
                    methods=(["collinear splitting"] if split else []) + sorted({d["response"]["method"] for d in kept}),
                    combination=COMBINATION)
+        if kept and not split and all(d["response"].get("narrow_width") for d in kept):
+            # Every diagram is the on-shell part through a resonance R: the
+            # channel is the decay to X R followed by R's decay, and the width
+            # of X R already holds it.
+            row["cascade"] = _cascade(
+                [(t["resonance"]["label"],
+                  [x["label"] for i, x in enumerate(d["request"]["final"]) if i not in t["resonance"]["final_legs"]]
+                  + [t["resonance"]["label"]])
+                 for d in kept for t in d["response"]["narrow_width"]["resonances"]],
+                process["initial"][0])
         if failures:
             row["failures"] = failures
         (output / "estimates" / (process["id"] + ".json")).write_text(json.dumps(

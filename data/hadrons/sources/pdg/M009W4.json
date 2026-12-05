@@ -1,0 +1,21 @@
+{
+  "status_code": 200,
+  "status_message": "OK",
+  "request_timestamp": "2026-11-13 10:56:51 PST",
+  "request_url": "https://pdgapi.lbl.gov/summaries/M009W4",
+  "edition": "2026",
+  "about": "For further information see https://pdg.lbl.gov/api",
+  "pdgid": "M009W4",
+  "description": "G(rho(770) --> e+ e-)",
+  "pdg_values": [
+    {
+      "value": 7.041890141119879,
+      "error_positive": 0.0628242019661269,
+      "error_negative": 0.0628242019661269,
+      "value_text": "7.04+-0.06",
+      "unit": "keV",
+      "scale_factor": 1.000237,
+      "type": "OUR FIT"
+    }
+  ]
+}

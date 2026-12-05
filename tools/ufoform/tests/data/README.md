@@ -1,0 +1,1 @@
+`alp_photons_UFO`: a FeynRules UFO holding a light scalar mixing with the Higgs, a CP-odd singlet and a photon-only axion-like particle `Xalp` with the coupling `-(gphot/4) a F F-dual`. Used to test Levi-Civita vertices: Gamma(a -> gamma gamma) = gphot^2 m^3 / (64 pi).

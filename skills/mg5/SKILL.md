@@ -44,8 +44,8 @@ spin correlations and Breit–Wigner shapes and writes the full final state.
 
 When multiplicity makes the n-body ME blow up and a chain is unavoidable: group
 with parentheses per decaying particle, run `compute_widths` *before*
-`generate` (rule 2), and check the LHE has the expected particle count per
-event before going further.
+`generate` (rule 2), and check with `SummarizeLHE` that the LHE has the
+expected final state before going further.
 
 ### 2. Set widths deliberately
 
@@ -143,13 +143,35 @@ parameters — check the UFO first; see the `feynrules` skill.
 #    launches or a scan, start it with `set automatic_html_opening False`:
 #    MG5 otherwise opens a browser page per launch. A handful of interactive
 #    runs can leave it on.
-# 2. Run MG5 — the heptapod MadGraphFromRunCard tool, or mg5_aMC directly.
+# 2. Run MG5 with the heptapod MadGraphFromRunCard tool, which records the
+#    card, the run and its results; a tool failure is reported, not worked
+#    around by running mg5_aMC directly.
 #    For another run of a compiled process (more events, another seed, changed
 #    cuts) pass process_dir=<existing process dir> instead of rebuilding it.
-# 3. Verify the LHE before histogramming: check particle count per event (P11)
-# 4. Convert LHE → JSONL → numpy via heptapod LHEToJSONL / EventJSONLToNumpy
-# 5. Truth-level cross-check on a single event before processing the bulk
+# 3. Verify the LHE before showering or histogramming: SummarizeLHE gives the
+#    final-state compositions and the intermediates left undecayed (P11), the
+#    cross section per subprocess and the weights.
+# 4. Truth-level cross-check on a single event before processing the bulk
 ```
+
+## Scans
+
+A grid of parameter values is one card. After `launch`, set the parameter
+with a list of values; MG5 runs once per point and writes the summary
+`Events/scan_run_NN.txt`, which MadGraphFromRunCard returns per point.
+
+```
+launch my_proc
+set param_card mass 9000005 scan:[100, 200, 300, 500]   # one run per value
+set param_card mass 9000005 scan1:[100, 200, 300]       # scan1: parameters move together
+set param_card decay 9000005 scan1:[0.1, 0.4, 1.2]      #   (same length), one run per index
+set param_card mixing 1 scan:[1e-3, 1e-2]               # a second bare scan: is a grid (every combination)
+```
+
+Give explicit lists: `scan:range(...)` also works in MG5, but the tool can
+then not count the points for its progress report. Set `compute_widths` or
+`set param_card decay <id> auto` so widths follow each point; a fixed width
+carried across a mass scan is wrong at every point but one.
 
 ## Reference files
 

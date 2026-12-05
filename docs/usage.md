@@ -35,9 +35,17 @@ tb config set heptapod base_directory /path/to/workspace --project
 
 For external-software paths and configuration checks, see [Configuration](../README.md#configuration).
 
+### Withholding references in an evaluation
+
+An evaluation that scores an agent against a published result can keep that result away from HEPTAPOD's literature tools. Point `HEPTAPOD_BLOCKED_REFERENCES` at a file with one reference per line (an arXiv id such as `2308.05587` or `hep-ph/0604064`, or an INSPIRE record such as `ins2687000`). The arXiv, INSPIRE and HEPData tools then refuse to fetch those papers and records and drop them from search results. Other lines in the file are ignored. This covers HEPTAPOD's tools only; an agent with a shell can still reach the papers, so confine it or check its record.
+
+HEPTAPOD does not hold the papers its experiment entries, background libraries and hadronic records quote, since arXiv, journal and preprint material may not be redistributed. Each citation keeps its source, locator, quote and the SHA-256 of the file the quote is in, and `CITATIONS.md` lists every reference with its BibTeX and links. In a checkout, `python scripts/citations.py fetch` downloads the cited arXiv files and checks their hashes, so the quotes can be verified; `python scripts/citations.py check` fails if such a file is tracked. PDG data (CC BY 4.0), HEPData records (CC0) and HEPTAPOD's own derived files are kept.
+
 ## External Dependencies
 
-Most bundles (`units`, `inspire`, `hepdata`, `pdg`, `arxiv`, `literature`, `nda`, `analysis`, `bsm`, `jobs`, `logging`) work out of the box; toolbase installs their pip dependencies automatically. The following bundles expect additional software on the system:
+Most bundles (`units`, `inspire`, `hepdata`, `pdg`, `arxiv`, `literature`, `nda`, `hadrons`, `analysis`, `truth`, `selection`, `bsm`, `jobs`, `logging`, `martin`) work out of the box; toolbase installs their pip dependencies automatically. The following bundles expect additional software on the system. The [setup skill](../skills/setup/SKILL.md) walks a coding agent through choosing, locating or installing it and registering the paths:
+
+To skip installing it, use the heptapod image instead: `tb install heptapod --container` runs the tools in a container that carries MG5_aMC, Pythia 8, Sherpa, ROOT, Rivet, Delphes, FORM, LoopTools, MaRTIn and TeX, already configured. Everything except Mathematica, QGRAF and Package-X is included; [container/README.md](../container/README.md) describes the image and how to add those. To install the software yourself instead, the sections below cover each program:
 
 #### Mathematica and WolframScript (`eda`, `feynrules`)
 
@@ -46,6 +54,43 @@ Most bundles (`units`, `inspire`, `hepdata`, `pdg`, `arxiv`, `literature`, `nda`
 3. Authenticate: `wolframscript -authenticate`
 4. Optionally install [FeynRules](https://feynrules.irmp.ucl.ac.be/) (for UFO model generation)
 5. Register the installed software using the [configuration commands](../README.md#configuration).
+
+#### FORM (`form`, `algebra`, `ufoform`, `martin_run`)
+
+[FORM](https://github.com/form-dev/form) is free and open source, and needs no license. Version 5.0 or later is expected.
+
+```bash
+brew install form                     # macOS; installs form and tform
+tb config set heptapod form_path "$(which form)"
+```
+
+On Linux, download the `form-<version>-x86_64-linux` (or `arm64-linux`) tarball from the [FORM releases](https://github.com/form-dev/form/releases), keep `form` and `tform` side by side, and point `form_path` at `form`. `tform`, the multithreaded build, is found beside it.
+
+#### MaRTIn and QGRAF (`martin_run`, `oneloop_martin`)
+
+[MaRTIn](https://gitlab.com/manstam/martin) drives [QGRAF](http://cefema-gt.tecnico.ulisboa.pt/~paulo/qgraf.html) and FORM. Build both, make sure GNU awk is on `PATH`, and register `martin_path` (the MaRTIn checkout) and `qgraf_path` (the `qgraf` binary) with the [configuration commands](../README.md#configuration).
+
+#### LoopTools (`looptools`)
+
+[LoopTools](https://www.feynarts.de/looptools/) (LGPL) evaluates one-loop integrals. Build it position-independent and install it into a prefix of its own:
+
+```bash
+tar -xzf LoopTools-<version>.tar.gz && cd LoopTools-<version>
+FFLAGS="-O3 -fPIC" ./configure --prefix=/path/to/LoopTools-install
+make && make install
+tb config set heptapod looptools_path /path/to/LoopTools-install
+```
+
+The bundle talks to LoopTools through a small C driver, `tools/oneloop/looptools_driver.c`, which it builds into `<looptools_path>/bin/` on first use (`scripts/build_looptools_driver.sh` does the same by hand; it needs `cc` and `gfortran`).
+
+#### Package-X (`packagex`)
+
+[Package-X](https://packagex.hepforge.org) is no longer developed or distributed. Its library of analytic one-loop results, `OneLoop.m`, ships with [FeynHelpers](https://github.com/FeynCalc/feynhelpers) by its author's permission, in `ExternalTools/OneLoopFromPackageX`. Point `packagex_path` at that directory; FeynCalc must be installed in Mathematica, since its `TID` does the tensor reduction Package-X's `LoopIntegrate` used to.
+
+```bash
+git clone --branch Release-2_0_0 https://github.com/FeynCalc/feynhelpers.git
+tb config set heptapod packagex_path "$(pwd)/feynhelpers/ExternalTools/OneLoopFromPackageX"
+```
 
 #### MadGraph5_aMC@NLO (`mg5`, `event_gen`)
 
@@ -95,13 +140,17 @@ Some bundles ship a skill, a written guide to using their tools well that covers
 
 | Skill | Covers | Bundle |
 |-------|--------|--------|
+| `setup` | Setting up the external software behind the gated bundles: asking which the user wants, locating or installing each with consent, registering paths with `tb config set`, verifying | none |
 | `feynrules` | Declaring mass and width once, tagging BSM couplings with an interaction order, checking the UFO before MG5 sees it | `feynrules` |
 | `mg5` | Shallow comma decay chains and the `NP=N` alternative, `compute_widths` ordering, reading past MG5's auto-conversion error mask | `mg5` |
+| `martin` | Loop amplitudes with MaRTIn: generated vs hand-written models and dropped vertices, `uv` vs `expansion`, γ5 schemes, colour projection, four-fermion operator insertions, counterterms, β functions and anomalous dimensions, and checks that can fail | `martin` |
+| `oneloop` | Which tool for which one-loop question (with MaRTIn), the model → amplitude → form factor → evaluate workflow, the always-run checks; conventions between pvexpr, FeynCalc, Package-X, LoopTools and MaRTIn; pitfalls (γ5, boxes, IR, Gram determinants, colour sums) | `oneloop` |
 | `pythia` | Writing `.cmnd` run cards and standalone C++/Python main programs: silent boolean typos, the `Beams:LHEF` injection contract, seed precedence, and recovering the init error Pythia prints but the tool must discard | `event_gen` |
 | `sherpa` | Writing Sherpa 3 YAML cards: the keys Sherpa ignores silently, beam energy per beam, cross sections and weights in pb, variations that need the driver, the integration Sherpa does at initialisation and reuses | `sherpa` |
 | `rivet` | Comparing a generator with published measurements: choosing the analysis, matching its beams and energy (which Rivet itself does not check), streaming events into Rivet, reading χ² and p-values with the right scepticism, and the C++ route for a local Pythia | `rivet` |
+| `selection` | Writing a selection as a declared, justified file and applying it to truth-level events: the format, how each cut is justified, reading the cut flow, weighted samples, taus, and why truth level is optimistic | `selection` |
 
-Each skill names a bundle, and `tb connect` surfaces it only when that bundle's tools are being served, so the `mg5` guide stays hidden until `mg5_path` is set. `tb deactivate heptapod__mg5` turns one off; `tb activate` turns it back on.
+A skill that names a bundle is surfaced by `tb connect` only when that bundle's tools are being served, so the `mg5` guide stays hidden until `mg5_path` is set; `setup` names none and is always surfaced. `tb deactivate heptapod__mg5` turns one off; `tb activate` turns it back on.
 
 How a skill reaches the agent depends on the harness:
 

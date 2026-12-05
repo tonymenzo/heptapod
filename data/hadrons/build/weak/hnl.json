@@ -1,0 +1,2016 @@
+{
+ "area": "hnl",
+ "collected": "2026-11-13",
+ "references": [
+  {
+   "key": "BBGR2018",
+   "texkey": "Bondarenko:2018ptm",
+   "inspire_recid": 1674321,
+   "arxiv": "1805.08567",
+   "arxiv_version": 3,
+   "doi": "10.1007/JHEP11(2018)032",
+   "journal": "JHEP 11 (2018) 032",
+   "year": 2018,
+   "title": "Phenomenology of GeV-scale Heavy Neutral Leptons",
+   "first_author": "Bondarenko, Kyrylo",
+   "collaboration": null,
+   "arxiv_license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/ (journal version CC-BY-4.0, Springer, per INSPIRE)",
+   "erratum": null,
+   "arxiv_comments": "v3: journal version",
+   "quantity": "HNL production (P -> lN, P -> P'lN, P -> V'lN) and decay (N -> Pl, Vl, Pnu, Vnu, 3-body leptonic, quark-level with QCD correction) rates, all masses kept; decay constants and form-factor inputs",
+   "use": "formula: default rate formulas for MesonDecaysToHeavyLepton and HeavyLeptonHadronicWidths, except the omega/phi neutral-vector couplings (open item); its constants and form-factor tables are cross-checks only",
+   "values": [
+    {
+     "quantity": "HNL interaction Lagrangian (W and Z couplings via mixing U_alpha)",
+     "kind": "convention",
+     "value": null,
+     "error": null,
+     "unit": "",
+     "locator": {
+      "kind": "equation",
+      "value": "Eqs. (1.3)-(1.4)"
+     },
+     "quote": "\\mathcal{L}_{int} = \\frac{g}{2\\sqrt 2} W^+_\\mu \\overline{N^c} \\sum_\\alpha U_{\\alpha}^* \\gamma^\\mu (1-\\gamma_5) \\ell^-_\\alpha + \\frac{g}{4 \\cos\\theta_W}Z_\\mu \\overline{N^c} \\sum_\\alpha U_{\\alpha}^* \\gamma^\\mu (1-\\gamma_5) \\nu_\\alpha + \\text{h.c.}\\;,\n\\end{equation}\nexcept the coupling is strongly suppressed by the small \\emph{mixing angles}\n\\begin{equation}\n  \\label{eq:3}\n  U_{\\alpha} = M^D_{\\alpha} M^{-1}_{N}",
+     "file": "sources/arxiv/1805.08567/HNLatSHiP_intro.tex",
+     "sha256": "b93eab2d034f1278f7b60f3bba4c063191026c30d34c705dff81470ceacf6739",
+     "label": "V"
+    },
+    {
+     "quantity": "Effective 4-fermion charged-current Lagrangian and current normalisation, gamma^mu(1-gamma^5)",
+     "kind": "convention",
+     "value": null,
+     "error": null,
+     "unit": "",
+     "locator": {
+      "kind": "equation",
+      "value": "Eqs. (A.2)-(A.4)"
+     },
+     "quote": "\\mathcal{L}_{\\text{cc}} = \\frac{G_F}{\\sqrt 2} \\left|\\sum_{U,D} V_{UD} J^{\\mu,+}_{UD} + \\sum_\\ell J^{\\mu,+}_\\ell \\right|^2,\n\\end{equation}\nwhere \n\\begin{align}\n\tJ^{\\mu,+}_{UD} = \\bar{D}\\gamma^{\\mu} (1-\\gamma^5) U, \\\\\n\tJ^{\\mu,+}_{\\ell} = \\bar{\\ell}\\gamma^{\\mu} (1-\\gamma^5) \\nu_{\\ell},",
+     "file": "sources/arxiv/1805.08567/HNLatSHiP_appendices.tex",
+     "sha256": "eec8678f2e7e1c894d84ae4e247e87d80ceb20d8991b4e4da10e2ddde691e17f",
+     "label": "V"
+    },
+    {
+     "quantity": "Neutral-current Lagrangian and couplings v_f, a_f",
+     "kind": "convention",
+     "value": null,
+     "error": null,
+     "unit": "",
+     "locator": {
+      "kind": "equation",
+      "value": "Eqs. (A.5)-(A.7)"
+     },
+     "quote": "\\mathcal{L}_{\\text{nc}} = \\frac{G_F}{\\sqrt 2} \\left( \\sum_f J^{\\mu,0}_f\\right)^2,\n\\end{equation}\nwhere summation goes over all fermions,\n\\begin{align}\n\tJ^{\\mu,0}_f = \\bar{f} \\gamma^\\mu (v_f - a_f &\\gamma^5) f, \\\\\n\tv_f = I_{3f} - 2 Q_f \\sin^2\\theta_W, &\\quad a_f = I_{3f}\n\\end{align}\nand $I_{3f}$ is the fermion isospin projection and $Q_f$ is its electric charge ($Q_e = -1$).",
+     "file": "sources/arxiv/1805.08567/HNLatSHiP_appendices.tex",
+     "sha256": "eec8678f2e7e1c894d84ae4e247e87d80ceb20d8991b4e4da10e2ddde691e17f",
+     "label": "V"
+    },
+    {
+     "quantity": "Majorana vs Dirac: widths given without charge-conjugated channels; multiply all decay widths by 2 for a Majorana HNL; branching ratios unchanged",
+     "kind": "convention",
+     "value": null,
+     "error": null,
+     "unit": "",
+     "locator": {
+      "kind": "section",
+      "value": "Section 3 (introduction)"
+     },
+     "quote": "All the results presented below \\emph{do not take into account charge\n  conjugated channels} which are possible for the Majorana HNL; to account\nfor the Majorana nature one should multiply by 2 all the decay widths. The\nbranching ratios are the same for Majorana case and for the case considered here.",
+     "file": "sources/arxiv/1805.08567/HNLatSHiP_decay.tex",
+     "sha256": "3313b5ccdd8486047f4bb031e3309aee2ebdc93049e1c6e73208a331cc5a5fe3",
+     "label": "V"
+    },
+    {
+     "quantity": "Kallen function lambda(a,b,c)",
+     "kind": "convention",
+     "value": null,
+     "error": null,
+     "unit": "",
+     "locator": {
+      "kind": "equation",
+      "value": "Eq. (2.10)"
+     },
+     "quote": "\\lambda(a,b,c) = a^2 + b^2 + c^2 - 2 ab - 2 ac - 2 bc",
+     "file": "sources/arxiv/1805.08567/HNLatSHiP_production.tex",
+     "sha256": "1360e365d488fdd8a7f3f225a423d17676f097e00f6eaa5d5a0e2a9b722f6b0b",
+     "label": "V"
+    },
+    {
+     "quantity": "Charged pseudoscalar decay constant f_h definition (charged current, f_pi ~ 130 MeV normalisation)",
+     "kind": "convention",
+     "value": null,
+     "error": null,
+     "unit": "",
+     "locator": {
+      "kind": "equation",
+      "value": "Eq. (A.10)"
+     },
+     "quote": "In order to fix the notations we remind that the charged meson coupling\nconstant, $f_h$, for a pseudoscalar meson constructed from up ($U$) and down\n($D$) type quarks is defined as\n\\begin{equation}\n  \\label{eq:15}\n  \\bra{0}J^\\mu_{UD}\\ket{h} = \n  \\bra{0} \\bar U \\gamma^\\mu \\gamma_5 D \\ket{h}\n  \\equiv  i f_h p^\\mu",
+     "file": "sources/arxiv/1805.08567/HNLatSHiP_appendices.tex",
+     "sha256": "eec8678f2e7e1c894d84ae4e247e87d80ceb20d8991b4e4da10e2ddde691e17f",
+     "label": "V"
+    },
+    {
+     "quantity": "Gamma(h -> l_alpha N), two-body leptonic, all masses kept",
+     "kind": "formula",
+     "value": null,
+     "error": null,
+     "unit": "",
+     "locator": {
+      "kind": "equation",
+      "value": "Eq. (A.11)"
+     },
+     "quote": "\\Gamma(h\\to \\ell_{\\alpha} N) = \\frac{G_F^2 f_h^2 m_h^3}{8\\pi} \n\t|V_{UD}|^2 |U_{\\alpha}|^2 \\left[ y_N^2 + y_\\ell^2 - \n\t\\left( y_N^2 - y_\\ell^2 \\right)^2 \\right] \n\t\\sqrt{\\lambda(1, y_N^2, y_\\ell^2)},\n\\end{equation}\nwhere \\mbox{$y_\\ell = m_\\ell / m_h$}, \\mbox{$y_N = M_N / m_h$} and $\\lambda$ is given by~\\eqref{eq:37}.",
+     "file": "sources/arxiv/1805.08567/HNLatSHiP_appendices.tex",
+     "sha256": "eec8678f2e7e1c894d84ae4e247e87d80ceb20d8991b4e4da10e2ddde691e17f",
+     "label": "V"
+    },
+    {
+     "quantity": "P -> P' hadronic matrix element, f_+, f_-, f_0 (vector current only)",
+     "kind": "convention",
+     "value": null,
+     "error": null,
+     "unit": "",
+     "locator": {
+      "kind": "equation",
+      "value": "Eqs. (A.13)-(A.14)"
+     },
+     "quote": "\\bra{h'_P(p')}V_\\mu\\ket{h(p)} &= \n  f_+(q^2) (p+p')_\\mu + f_-(q^2) q_\\mu = \\nonumber\\\\\n  & = f_+(q^2) \\left(p_\\mu + p'_\\mu - \\frac{m_h^2 - m_{h'}^2}{q^2} q_\\mu\\right) + f_0(q^2) \\frac{m_h^2 - m_{h'}^2}{q^2} q_\\mu\n  \\label{eq:22}\n\\end{align}\nwhere $q_\\mu = (p - p')_\\mu$ is a transferred momentum and\n\\begin{equation}\n f_0(q^2) \\equiv f_+(q^2) + \\frac{q^2}{m_h^2 - m_{h'}^2} f_-(q^2).\n \\label{eq:f0def}",
+     "file": "sources/arxiv/1805.08567/HNLatSHiP_appendices.tex",
+     "sha256": "eec8678f2e7e1c894d84ae4e247e87d80ceb20d8991b4e4da10e2ddde691e17f",
+     "label": "V"
+    },
+    {
+     "quantity": "P -> V' hadronic matrix elements, form factors g, f, a_+, a_- (vector and axial current)",
+     "kind": "convention",
+     "value": null,
+     "error": null,
+     "unit": "",
+     "locator": {
+      "kind": "equation",
+      "value": "Eqs. (A.15)-(A.16)"
+     },
+     "quote": "\\bra{h'_V(\\epsilon,p'_\\nu)}  V^\\mu \\ket{h(p_\\nu)} = i g(q^2) \\varepsilon^{\\mu\\nu\\sigma\\rho} \n  \\epsilon^{*}_{\\nu} (p+p')_{\\sigma} (p-p')_{\\rho},\n\\end{equation} \n\\begin{equation}\n  \\label{eq:23}\n  \\bra{h'_V(\\epsilon,p'_\\nu)}  A_\\mu \\ket{h(p_\\nu)} = \n  f(q^2) \\epsilon_\\mu^* + \n  a_+(q^2) (\\epsilon^*\\cdot p) (p+p')_\\mu + \n  a_-(q^2) (\\epsilon^*\\cdot p) (p-p')_\\mu,\n\\end{equation}\nwhere $\\epsilon_\\mu$ is a polarization vector of the vector meson $h'_V$.",
+     "file": "sources/arxiv/1805.08567/HNLatSHiP_appendices.tex",
+     "sha256": "eec8678f2e7e1c894d84ae4e247e87d80ceb20d8991b4e4da10e2ddde691e17f",
+     "label": "V"
+    },
+    {
+     "quantity": "Gamma(h -> h'_P l_alpha N), integrated, decomposition into I_P,i (I_P,4 = 0)",
+     "kind": "formula",
+     "value": null,
+     "error": null,
+     "unit": "",
+     "locator": {
+      "kind": "equation",
+      "value": "Eq. (A.17)"
+     },
+     "quote": "\\Gamma(h\\to h'_P \\ell_{\\alpha} N) = \\frac{G_F^2 m_h^5}{64 \\pi^3} C_K^2\n\t|V_{UD}|^2 |U_\\alpha|^2 \\left(I_{P,1} + I_{P,2} + I_{P,3} + I_{P,4}\\right),\n\\end{equation}\nwhere $I_{P,1},I_{P,2}$ depend on $|f_+(q^2)|^2$, $I_{P,3}$ on $|f_0(q^2)|^2$ and $I_{P,4}$ on $\\text{Re}\\left(f_0(q^2)f_+^*(q^2)\\right)$. It turns out that $I_{P,4} = 0$, the explicit expressions for others are",
+     "file": "sources/arxiv/1805.08567/HNLatSHiP_appendices.tex",
+     "sha256": "eec8678f2e7e1c894d84ae4e247e87d80ceb20d8991b4e4da10e2ddde691e17f",
+     "label": "V"
+    },
+    {
+     "quantity": "I_P,1, I_P,2, I_P,3: q^2 integrands of P -> P' l N (differential rate in xi = q^2/m_h^2)",
+     "kind": "formula",
+     "value": null,
+     "error": null,
+     "unit": "",
+     "locator": {
+      "kind": "equation",
+      "value": "Eqs. (A.18)-(A.20)"
+     },
+     "quote": "I_{P,1} &=\n\t\\int\\limits_{(y_{\\ell}+y_N)^2}^{(1-y_{h'})^2}\n\t\\frac{d\\xi}{3\\xi^3} |f_+(q^2)|^2 \n\t\\Lambda^3(\\xi),\n\t\\label{eq:GP1} \\\\\n\tI_{P,2} &=\n\t\\int\\limits_{(y_{\\ell}+y_N)^2}^{(1-y_{h'})^2}\n\t\\frac{d\\xi}{2\\xi^3} |f_+(q^2)|^2\n\t\\Lambda(\\xi) G_-(\\xi)\n\t\\lambda(1,y_{h'}^2,\\xi),\n\t\\label{eq:GP2} \\\\\n\tI_{P,3} &= \n\t\\int\\limits_{(y_{\\ell}+y_N)^2}^{(1-y_{h'})^2}\n\t\\frac{d\\xi}{2\\xi^3} |f_0(q^2)|^2 \n\t\\Lambda(\\xi) G_-(\\xi) (1 - y_{h'}^2)^2,\n\t\\label{eq:GP3}",
+     "file": "sources/arxiv/1805.08567/HNLatSHiP_appendices.tex",
+     "sha256": "eec8678f2e7e1c894d84ae4e247e87d80ceb20d8991b4e4da10e2ddde691e17f",
+     "label": "V"
+    },
+    {
+     "quantity": "Lambda(xi), G_-(xi), y_i, xi definitions and Clebsch-Gordan C_K (1/sqrt2 for pi0)",
+     "kind": "convention",
+     "value": null,
+     "error": null,
+     "unit": "",
+     "locator": {
+      "kind": "equation",
+      "value": "Eqs. (A.21)-(A.22)"
+     },
+     "quote": "\\Lambda(\\xi) &= \\lambda^{1/2}(1,y_{h'}^2,\\xi) \\lambda^{1/2}(\\xi,y_{N}^2,y_{\\ell}^2),\n \\\\\n G_-(\\xi) &= \\xi \\left(y_{N}^2+y_{\\ell}^2\\right) \n -\\left(y_{N}^2-y_{\\ell}^2\\right)^2,\n\\end{align}\n$y_i = \\dfrac{m_i}{m_h}$, $\\xi = \\dfrac{q^2}{m_h^2}$ and function $\\lambda(a,b,c)$ is given by~(\\ref{eq:37}). $C_K$ is a Clebsh-Gordan coefficient, see for example~\\cite[(14)]{Blucher:2005dc} and~\\cite[(2.1)]{Antonelli:2008jg}, $C_K = 1/\\sqrt{2}$ for decays into $\\pi^0$ and $C_K = 1$ for all other cases.",
+     "file": "sources/arxiv/1805.08567/HNLatSHiP_appendices.tex",
+     "sha256": "eec8678f2e7e1c894d84ae4e247e87d80ceb20d8991b4e4da10e2ddde691e17f",
+     "label": "V"
+    },
+    {
+     "quantity": "Gamma(h -> h'_V l_alpha N), integrated, decomposition into I_V terms (C_K = 1/sqrt2 for rho0; interference with g vanishes; real form factors)",
+     "kind": "formula",
+     "value": null,
+     "error": null,
+     "unit": "",
+     "locator": {
+      "kind": "equation",
+      "value": "Eq. (A.23)"
+     },
+     "quote": "\\Gamma(h\\to h'_V \\ell_{\\alpha} N) &= \\frac{G_F^2 m_h^7}{64 \\pi^3 m_{h'}^2}\n\tC_K^2 |V_{UD}|^2 |U_\\alpha|^2 \\Big(I_{V,g^2} + I_{V,f^2} + I_{V,a_+^2} + I_{V,a_-^2} \n\t+ \\nonumber \\\\ &+ \n\tI_{V,gf} + I_{V,g a_+} + I_{V,g a_-} + I_{V,f a_+} + I_{V,f a_-} + I_{V,a_+ a_-}\\Big),\n\\end{align}\nwhere $I_{V, F G}$ are parts of the decay width that depend on the $F\nG$ form factors combination\\footnote{In this computation we take all\n  form factors as real-valued functions.} and $C_K$ is a Clebsh-Gordan coefficient, $C_K = 1/\\sqrt{2}$ for decays into $\\rho^0$ and $C_K = 1$ for all other cases in this paper. It turns out that $I_{V, g f} = I_{V, g a_+}= I_{V, g a_-} = 0$, the other terms are given by",
+     "file": "sources/arxiv/1805.08567/HNLatSHiP_appendices.tex",
+     "sha256": "eec8678f2e7e1c894d84ae4e247e87d80ceb20d8991b4e4da10e2ddde691e17f",
+     "label": "V"
+    },
+    {
+     "quantity": "I_V terms (g^2, f^2, a_+^2, a_-^2, f a_+, f a_-, a_+ a_-): q^2 integrands of P -> V' l N",
+     "kind": "formula",
+     "value": null,
+     "error": null,
+     "unit": "",
+     "locator": {
+      "kind": "equation",
+      "value": "Eqs. (A.24)-(A.30)"
+     },
+     "quote": "I_{V,g^2} &= \n\t\\frac{m_h^2 y_{h'}^2}{3}\n\t\\!\\!\\!\\!\n\t\\int\\limits_{(y_{\\ell}+y_N)^2}^{(1-y_{h'})^2}\n\t\\frac{d\\xi}{\\xi^2} g^2(q^2) \n\t\\Lambda(\\xi) F(\\xi) \n\t\\left(\n\t2 \\xi^2 - G_+(\\xi)\n\t\\right),\n\\end{align}\n\\begin{align}\nI_{V,f^2} &= \n\t\\frac{1}{24 m_h^2}\n\t\\int\\limits_{(y_{\\ell}+y_N)^2}^{(1-y_{h'})^2}\n\t\\frac{d\\xi}{\\xi^3} f^2(q^2) \n\t\\Lambda(\\xi) \n\t\\times \\nonumber \\\\ & \\times\n\t\\left(3 F(\\xi)\n   \\left[\\xi^2 - \\left(y_{\\ell}^2-y_N^2\\right)^2\\right] -\\Lambda^2(\\xi)\n   +12 y_{h'}^2 \\xi \\left[2 \\xi^2 - G_+(\\xi)\\right]\n   \\right),\n\\end{align}\n\\begin{align}\n I_{V,a_+^2} &= \n\t\\frac{m_h^2}{24}\n\t\\int\\limits_{(y_{\\ell}+y_N)^2}^{(1-y_{h'})^2}\n\t\\frac{d\\xi}{\\xi^3} a_+^2(q^2) \n\t\\Lambda(\\xi) F(\\xi)\n   \\left( F(\\xi) \\left[\n   2\\xi^2 - G_+(\\xi)\n   \\right]\n   + 3 G_-(\\xi) \\left[1-y_{h'}^2\\right]^2 \n   \\right),\n\\end{align}\n\\begin{align}\nI_{V,a_-^2} &= \n\t\\frac{m_h^2}{8}\n\t\\int\\limits_{(y_{\\ell}+y_N)^2}^{(1-y_{h'})^2}\n\t\\frac{d\\xi}{\\xi} a_-^2(q^2) \n\t\\Lambda(\\xi) F(\\xi) G_-(\\xi),\n    \\\\\n\tI_{V,f a_+} &= \n\t\\frac{1}{12}\n\t\\int\\limits_{(y_{\\ell}+y_N)^2}^{(1-y_{h'})^2}\n\t\\frac{d\\xi}{\\xi^3} f(q^2)a_+(q^2) \n\t\\Lambda(\\xi)\n\t\\times \\nonumber \\\\ & \\times\n\t\\left(\n\t3 \\xi F(\\xi) G_-(\\xi) +\\left(1-\\xi-y_{h'}^2\\right) \\left[3 F(\\xi)\n   \\left(\\xi^2 - \\left(y_l^2-y_N^2\\right)^2\\right)-\\Lambda^2(\\xi)\n   \\right]\n   \\right),\n    \\\\\n\tI_{V,f a_-} &= \n\t\\frac{1}{4}\n\t\\int\\limits_{(y_{\\ell}+y_N)^2}^{(1-y_{h'})^2}\n\t\\frac{d\\xi}{\\xi^2} f(q^2)a_-(q^2) \n\t\\Lambda(\\xi) F(\\xi) G_-(\\xi),\n    \\\\\n\tI_{V,a_+ a_-} &= \n\t\\frac{m_h^2}{4}\n\t\\int\\limits_{(y_{\\ell}+y_N)^2}^{(1-y_{h'})^2}\n\t\\frac{d\\xi}{\\xi^2} a_+(q^2)a_-(q^2) \n\t\\Lambda(\\xi) F(\\xi) G_-(\\xi) \\left(1 - y_{h'}^2\\right),",
+     "file": "sources/arxiv/1805.08567/HNLatSHiP_appendices.tex",
+     "sha256": "eec8678f2e7e1c894d84ae4e247e87d80ceb20d8991b4e4da10e2ddde691e17f",
+     "label": "V"
+    },
+    {
+     "quantity": "F(xi) and G_+(xi) for P -> V' l N",
+     "kind": "formula",
+     "value": null,
+     "error": null,
+     "unit": "",
+     "locator": {
+      "kind": "equation",
+      "value": "Eqs. (A.31)-(A.32)"
+     },
+     "quote": " F(\\xi) &= (1-\\xi)^2 - 2 y_{h'}^2(1+\\xi) \n + y_{h'}^4,\n \\\\\n G_+(\\xi) &= \\xi \\left(y_{N}^2+y_{\\ell}^2\\right) \n + \\left(y_{N}^2-y_{\\ell}^2\\right)^2.",
+     "file": "sources/arxiv/1805.08567/HNLatSHiP_appendices.tex",
+     "sha256": "eec8678f2e7e1c894d84ae4e247e87d80ceb20d8991b4e4da10e2ddde691e17f",
+     "label": "V"
+    },
+    {
+     "quantity": "Map from (g, f, a_+, a_-) to dimensionless V, A0, A1, A2",
+     "kind": "convention",
+     "value": null,
+     "error": null,
+     "unit": "",
+     "locator": {
+      "kind": "equation",
+      "value": "Eqs. (C.24)-(C.27)"
+     },
+     "quote": "The dimensionless linear combinations are introduced as\n\\begin{align}\n V^{h h'}(q^2) &= \\left(m_h + m_{h'}\\right) g^{h h'}(q^2), \n \\\\\n A_0^{h h'}(q^2) &= \\frac{1}{2 m_{h'}} \n \\left(\n f^{h h'}(q^2) + q^2 a_-^{h h'}(q^2) + \\left(m_h^2 - m_{h'}^2 \\right) a_+^{h h'}(q^2)\n \\right),\n \\\\\n A_1^{h h'}(q^2) &= \\frac{f^{h h'}(q^2)}{m_h + m_{h'}},\n \\\\\n A_2^{h h'}(q^2) &= - \\left(m_h + m_{h'}\\right) a_+^{h h'}(q^2).",
+     "file": "sources/arxiv/1805.08567/HNLatSHiP_appendices.tex",
+     "sha256": "eec8678f2e7e1c894d84ae4e247e87d80ceb20d8991b4e4da10e2ddde691e17f",
+     "label": "V"
+    },
+    {
+     "quantity": "Pole ansatz for V, A0, A1, A2 (f, sigma, xi, M_P, M_V)",
+     "kind": "convention",
+     "value": null,
+     "error": null,
+     "unit": "",
+     "locator": {
+      "kind": "equation",
+      "value": "Eqs. (C.28)-(C.30)"
+     },
+     "quote": "For these linear combinations the following ansatz is used\n\\begin{align}\n V^{h h'}(q^{2}) &= \\frac{f^{h h'}_{V}}{\\left(1-q^{2}/(M^{h}_{V})^{2}\\right)\\left[ 1-\\sigma_{V}^{h h'} q^{2} / (M^{h}_{V})^{2} - \\xi_{V}^{h h'} q^{4} / (M^{h}_{V})^{4}\\right]},\n \\label{eq:Vhh}\n\\\\\n A_{0}^{h h'}(q^{2}) &= \\frac{f^{h h'}_{A_{0}}}{\\left(1-q^{2}/(M^{h}_{P})^{2}\\right)\\left[ 1-\\sigma_{A_{0}}^{h h'} q^{2} / (M^{h}_{V})^{2} - \\xi_{A_{0}}^{h h'} q^{4} / (M^{h}_{V})^{4} \\right]},\n \\label{eq:A0hh}\n\\\\\n A_{1/2}^{h h'}(q^{2}) &= \\frac{f^{h h'}_{A_{1/2}}}{1-\\sigma_{A_{1/2}}^{h h'} q^{2} / (M^{h}_{V})^2 - \\xi_{A_{1/2}}^{h h'} q^{4} / (M^{h}_{V})^{4}}.\n \\label{eq:A12hh}",
+     "file": "sources/arxiv/1805.08567/HNLatSHiP_appendices.tex",
+     "sha256": "eec8678f2e7e1c894d84ae4e247e87d80ceb20d8991b4e4da10e2ddde691e17f",
+     "label": "V"
+    },
+    {
+     "quantity": "BCL parametrisation, z(q^2), t_+, t_0 (FLAG choice)",
+     "kind": "convention",
+     "value": null,
+     "error": null,
+     "unit": "",
+     "locator": {
+      "kind": "equation",
+      "value": "Eqs. (C.16)-(C.19)"
+     },
+     "quote": "f(q^2) = \\frac{1}{1-q^2/{M_{\\rm pole}^2}} \\sum_{n=0}^{N-1} a_n\\biggl[\\bigl(z(q^2)\\bigr)^n - (-1)^{n-N} \\frac nN \\bigl(z(q^2)\\bigr)^N\\biggr]\n\\end{equation}\nwhere \n%current fits to lattice results use $N=3$, \nthe function $z(q^2)$ is defined via\n\\begin{equation}\n  \\label{eq:28}\n  z(q^2) \\equiv\\frac{\\sqrt{t_+ - q^2} - \\sqrt{t_+ - t_0}}{\\sqrt{t_+ - q^2} + \\sqrt{t_+ - t_0}}\n\\end{equation}\nwith\n\\begin{equation}\n  \\label{eq:16}\n  t_+  = \\bigl(m_h + m_{h'}\\bigr)^2. \n\\end{equation}\nThe choice of $t_0$ and of the pole mass $M_{\\text{pole}}$ varies from\ngroup to group that performs the analysis. In this work we follow FLAG collaboration~\\cite{Aoki:2016frl} and take\n\\begin{equation}\n t_0 = \\bigl(m_h + m_{h'}\\bigr) \\bigl(\\sqrt {m_h} - \\sqrt{m_{h'}}\\bigr)^2.\n \\label{eq:t0FLAG}",
+     "file": "sources/arxiv/1805.08567/HNLatSHiP_appendices.tex",
+     "sha256": "eec8678f2e7e1c894d84ae4e247e87d80ceb20d8991b4e4da10e2ddde691e17f",
+     "label": "V"
+    },
+    {
+     "quantity": "K -> pi linear form factors",
+     "kind": "convention",
+     "value": null,
+     "error": null,
+     "unit": "",
+     "locator": {
+      "kind": "equation",
+      "value": "Eq. (C.20)"
+     },
+     "quote": " f^{K\\pi}_{+,0}(q^2) = f^{K\\pi}_{+,0}(0)\n \\left(\n 1 + \\lambda_{+,0}\\frac{q^2}{m_{\\pi^+}^2}\n \\right).\n \\label{eq:fKpi}",
+     "file": "sources/arxiv/1805.08567/HNLatSHiP_appendices.tex",
+     "sha256": "eec8678f2e7e1c894d84ae4e247e87d80ceb20d8991b4e4da10e2ddde691e17f",
+     "label": "V"
+    },
+    {
+     "quantity": "D -> K, D -> pi form-factor parametrisation (Lubicz et al. 2017)",
+     "kind": "convention",
+     "value": null,
+     "error": null,
+     "unit": "",
+     "locator": {
+      "kind": "equation",
+      "value": "Eq. (C.21)"
+     },
+     "quote": " f(q^2) = \\frac{f(0) - c(z(q^2)-z_0)\\left(1+\\frac{z(q^2)+z_0}{2}\\right)}{1 - P q^2},\n \\label{eq:fLubicz}\n\\end{equation}\nwhere $z_0=z(0)$.",
+     "file": "sources/arxiv/1805.08567/HNLatSHiP_appendices.tex",
+     "sha256": "eec8678f2e7e1c894d84ae4e247e87d80ceb20d8991b4e4da10e2ddde691e17f",
+     "label": "V"
+    },
+    {
+     "quantity": "D_s -> eta form factors (f_0 set equal to f_+ by assumption)",
+     "kind": "convention",
+     "value": null,
+     "error": null,
+     "unit": "",
+     "locator": {
+      "kind": "equation",
+      "value": "Eqs. (C.22)-(C.23)"
+     },
+     "quote": " f_+^{D_s\\eta}(q^2) &= \n \\frac{f_+^{D_s\\eta}(0)}{\\left(1 - q^2/m_{D_s^*}^2\\right)\\left(1 - \\alpha_+^{D_s\\eta} q^2/m_{D_s^*}^2\\right)},\n \\\\\n f_0^{D_s\\eta}(q^2) &= \n \\frac{f_0^{D_s\\eta}(0)}{1 - \\alpha_0^{D_s\\eta} q^2/m_{D_s^*}^2},\n\\end{align}\nwhere $f_+^{D_s\\eta}(0) = 0.495$, $\\alpha_+^{D_s\\eta} = 0.198$~\\cite{Duplancic:2015zna}, $m_{D_s^*} = \\unit[2.112]{GeV}$~\\cite{Olive:2016xmw}. Scalar form factor $f_0^{D_s\\eta}(q^2)$ is not well constrained by experimental data, so we take $f_0^{D_s\\eta}(q^2) = f_+^{D_s\\eta}(q^2)$ by Eq.~\\eqref{eq:f0def} and $\\alpha_0^{D_s\\eta} = 0$.",
+     "file": "sources/arxiv/1805.08567/HNLatSHiP_appendices.tex",
+     "sha256": "eec8678f2e7e1c894d84ae4e247e87d80ceb20d8991b4e4da10e2ddde691e17f",
+     "label": "V"
+    },
+    {
+     "quantity": "Gamma(tau -> N h_P)",
+     "kind": "formula",
+     "value": null,
+     "error": null,
+     "unit": "",
+     "locator": {
+      "kind": "equation",
+      "value": "Eq. (2.6)"
+     },
+     "quote": "\\Gamma(\\tau\\to N h_P) = \\frac{G_F^2 f_h^2 m_\\tau^3}{16\\pi} \n\t|V_{UD}|^2 |U_{\\tau}|^2 \n\t\\left[\n\t\\left( 1 - y_N^2 \\right)^2 - y_h^2(1 + y_N^2) \n\t \\right] \n\t\\sqrt{\\lambda(1, y_N^2, y_h^2)}",
+     "file": "sources/arxiv/1805.08567/HNLatSHiP_production.tex",
+     "sha256": "1360e365d488fdd8a7f3f225a423d17676f097e00f6eaa5d5a0e2a9b722f6b0b",
+     "label": "V"
+    },
+    {
+     "quantity": "Gamma(tau -> N h_V) (sign of y_h^2 term corrected from - in v2 to + in v3)",
+     "kind": "formula",
+     "value": null,
+     "error": null,
+     "unit": "",
+     "locator": {
+      "kind": "equation",
+      "value": "Eq. (2.7)"
+     },
+     "quote": "\\Gamma(\\tau\\to N h_V) = \\frac{G_F^2 g_h^2 m_\\tau^3}{16\\pi m_h^2} \n\t|V_{UD}|^2 |U_{\\tau}|^2 \n\t\\left[\n\t\\left( 1 - y_N^2 \\right)^2 + y_h^2(1 + y_N^2 - 2 y_h^2) \n\t \\right] \n\t\\sqrt{\\lambda(1, y_N^2, y_h^2)}",
+     "file": "sources/arxiv/1805.08567/HNLatSHiP_production.tex",
+     "sha256": "1360e365d488fdd8a7f3f225a423d17676f097e00f6eaa5d5a0e2a9b722f6b0b",
+     "label": "V"
+    },
+    {
+     "quantity": "Gamma(N -> l_alpha U Dbar), charged current (leptons or quarks), N_W = 1 or N_c|V_ij|^2",
+     "kind": "formula",
+     "value": null,
+     "error": null,
+     "unit": "",
+     "locator": {
+      "kind": "equation",
+      "value": "Eq. (3.1)"
+     },
+     "quote": "\\Gamma (N \\to \\ell^-_{\\alpha} U \\bar{D}) = N_W \\frac{G_F^2 M_N^5}{192 \\pi^3}\n  |U_{\\alpha}|^2  I(x_u,x_d,x_l)\n  \\label{eq:Glud}\n\\end{equation}\nwhere $x_l = \\dfrac{m_{\\ell_{\\alpha}}}{M_N}$,\n$x_u = \\dfrac{m_{U}}{M_N}$, $x_d = \\dfrac{m_{D}}{M_N}$. The factor $N_W = 1$ for the case of the final leptons and\n$N_W=N_c |V_{ij}|^2$ in the case of the final quarks, where $N_c = 3$ is the number of colors, and $V_{i j}$ is the corresponding matrix element of the CKM matrix.",
+     "file": "sources/arxiv/1805.08567/HNLatSHiP_decay.tex",
+     "sha256": "3313b5ccdd8486047f4bb031e3309aee2ebdc93049e1c6e73208a331cc5a5fe3",
+     "label": "V"
+    },
+    {
+     "quantity": "I(x_u,x_d,x_l) phase-space function",
+     "kind": "formula",
+     "value": null,
+     "error": null,
+     "unit": "",
+     "locator": {
+      "kind": "equation",
+      "value": "Eq. (3.2)"
+     },
+     "quote": "I(x_u,x_d,x_l) \\equiv 12\\int\\limits_{(x_d +\n    x_l)^2}^{(1-x_u)^2}\n  \\frac{dx}{x} \\left( x - x^2_{l} - x^2_d \\right)\\left( 1 + x_u^2 - x \\right) \n  \\sqrt{\\lambda(x, x_l^2, x_d^2) \\lambda(1, x, x_u^2)},",
+     "file": "sources/arxiv/1805.08567/HNLatSHiP_decay.tex",
+     "sha256": "3313b5ccdd8486047f4bb031e3309aee2ebdc93049e1c6e73208a331cc5a5fe3",
+     "label": "V"
+    },
+    {
+     "quantity": "I(x,0,0) closed form (one massive final fermion)",
+     "kind": "formula",
+     "value": null,
+     "error": null,
+     "unit": "",
+     "locator": {
+      "kind": "equation",
+      "value": "Eq. (3.3)"
+     },
+     "quote": "I(x,0,0) = (1 - 8 x^2 + 8 x^6 - x^8 - 12 x^4 \\text{log} x^2 )\n\\end{equation}\nwhere $x = \\dfrac{m_c}{M_N}$",
+     "file": "sources/arxiv/1805.08567/HNLatSHiP_decay.tex",
+     "sha256": "3313b5ccdd8486047f4bb031e3309aee2ebdc93049e1c6e73208a331cc5a5fe3",
+     "label": "V"
+    },
+    {
+     "quantity": "Gamma(N -> nu_alpha f fbar), neutral current incl. interference for f = l_alpha",
+     "kind": "formula",
+     "value": null,
+     "error": null,
+     "unit": "",
+     "locator": {
+      "kind": "equation",
+      "value": "Eq. (3.4)"
+     },
+     "quote": "\\Gamma (N \\to \\nu_{\\alpha} f \\bar{f}) &= N_Z \\frac{G_F^2 M_N^5}{192 \\pi^3} \n  \\cdot |U_{\\alpha}|^2 \\cdot \\bigg[ C_1^{f} \\bigg((1 - 14 x^2 - 2 x^4 - 12 x^6) \n  \\sqrt{1 - 4 x^2} + \\\\\n  \\nonumber\n  & + 12 x^4 (x^4 - 1)L(x) \\bigg) + 4 C_2^{f} \\bigg(x^2 (2 + 10 x^2 - 12 x^4) \n  \\sqrt{1 - 4 x^2} + \\\\ \n  & + 6 x^4 (1 - 2 x^2 + 2 x^4) L(x) \\bigg) \\bigg], \n  \\label{eq:Gvff}\n\\end{align}\nwhere $x = \\dfrac{m_f}{M_N}$,\n$L(x) = \\log \\bigg[ \\dfrac{1 - 3 x^2 - (1 - x^2) \\sqrt{1 - 4 x^2}}{x^2\n(1 + \\sqrt{1 - 4 x^2})} \\bigg]$ and $N_Z = 1$ for the case of leptons in the final state or $N_Z = N_c$ for the case of quarks.",
+     "file": "sources/arxiv/1805.08567/HNLatSHiP_decay.tex",
+     "sha256": "3313b5ccdd8486047f4bb031e3309aee2ebdc93049e1c6e73208a331cc5a5fe3",
+     "label": "V"
+    },
+    {
+     "quantity": "C_1^f, C_2^f coefficients for N -> nu f fbar",
+     "kind": "convention",
+     "value": null,
+     "error": null,
+     "unit": "",
+     "locator": {
+      "kind": "table",
+      "value": "Table 3"
+     },
+     "quote": "$u$, $c$, $t$                            & \n$\\frac{1}{4} \\Big(1 - \\frac{8}{3}\\sin^2 \\theta_W +\\frac{32}{9}\\sin^4\\theta_W \\Big)$       &\n$\\frac{1}{3} \\sin^2 \\theta_W\\Big(\\frac{4}{3} \\sin^2 \\theta_W - 1\\Big)$\n\\\\ \\hline\n$d$, $s$, $b$                            &\n$\\frac{1}{4} \\Big(1 - \\frac{4}{3}\\sin^2 \\theta_W +\\frac{8}{9}\\sin^4\\theta_W \\Big)$       &\n$\\frac{1}{6} \\sin^2 \\theta_W\\Big(\\frac{2}{3} \\sin^2 \\theta_W - 1\\Big)$\n\\\\ \\hline\n$\\ell_\\beta$, $\\beta\\ne\\alpha$ &\n$\\frac{1}{4}\\Big(1 - 4\\sin^2 \\theta_W + 8\\sin^4\\theta_W \\Big)$  &\n$\\frac{1}{2} \\sin^2 \\theta_W \\Big(2 \\sin^2 \\theta_W - 1 \\Big)$\n\\\\ \\hline\n$\\ell_\\beta$, $\\beta=\\alpha$   &\n$\\frac{1}{4}\\Big(1 + 4\\sin^2 \\theta_W + 8\\sin^4\\theta_W \\Big)$  &\n$\\frac{1}{2} \\sin^2 \\theta_W \\Big(2 \\sin^2 \\theta_W + 1 \\Big)$      \n\\\\ \\hline\n\\end{tabular}\n\\caption{Coefficients $C_1$ and $C_2$ for the neutral current-mediated decay width.}\n\\label{tab:C12f}",
+     "file": "sources/arxiv/1805.08567/HNLatSHiP_decay.tex",
+     "sha256": "3313b5ccdd8486047f4bb031e3309aee2ebdc93049e1c6e73208a331cc5a5fe3",
+     "label": "V"
+    },
+    {
+     "quantity": "Gamma(N -> nu_alpha nu_beta nubar_beta)",
+     "kind": "formula",
+     "value": null,
+     "error": null,
+     "unit": "",
+     "locator": {
+      "kind": "equation",
+      "value": "Eq. (3.5)"
+     },
+     "quote": "\\Gamma (N \\to \\nu_{\\alpha} \\nu_{\\beta} \\bar{\\nu}_{\\beta}) =\n\t(1 + \\delta_{\\alpha\\beta}) \\frac{G_F^2 M_N^5}{768 \\pi^3} |U_{\\alpha}|^2.\n\t\\label{eq:Gvvv}",
+     "file": "sources/arxiv/1805.08567/HNLatSHiP_decay.tex",
+     "sha256": "3313b5ccdd8486047f4bb031e3309aee2ebdc93049e1c6e73208a331cc5a5fe3",
+     "label": "V"
+    },
+    {
+     "quantity": "Gamma(N -> l_alpha^- h_P^+), charged pseudoscalar",
+     "kind": "formula",
+     "value": null,
+     "error": null,
+     "unit": "",
+     "locator": {
+      "kind": "equation",
+      "value": "Eq. (3.6)"
+     },
+     "quote": "\\Gamma(N\\to \\ell_{\\alpha}^- h_{P}^+) &= \n\t\\frac{G_F^2 f_h^2 |V_{UD}|^2 |U_{\\alpha}|^2 M_N^3}{16\\pi} \n\t\\left[ \\left( 1 - x_\\ell^2 \\right)^2 - \n\tx_h^2(1 + x_\\ell^2) \\right] \n\t\\sqrt{\\lambda(1, x_h^2, x_\\ell^2)},\\label{eq:17}",
+     "file": "sources/arxiv/1805.08567/HNLatSHiP_decay.tex",
+     "sha256": "3313b5ccdd8486047f4bb031e3309aee2ebdc93049e1c6e73208a331cc5a5fe3",
+     "label": "V"
+    },
+    {
+     "quantity": "Gamma(N -> nu_alpha h_P^0), neutral pseudoscalar (pi0, eta, eta', eta_c); factor 2 larger than Atre et al. / Helo et al.",
+     "kind": "formula",
+     "value": null,
+     "error": null,
+     "unit": "",
+     "locator": {
+      "kind": "equation",
+      "value": "Eq. (3.7)"
+     },
+     "quote": "\\Gamma(N\\to \\nu_{\\alpha} h_{P}^0) &=\n  \\frac{G_F^2 f_h^2 M_N^3}{32\\pi} |U_{\\alpha}|^2 \n  \\left( 1 - x_h^2 \\right)^2\n    \\label{eq:29}\n\\end{align}\nOur answer agrees with~\\cite{Gorbunov:2007ak}, but\nis twice larger than \\cite{Atre:2009rg,Helo:2010cw}.",
+     "file": "sources/arxiv/1805.08567/HNLatSHiP_decay.tex",
+     "sha256": "3313b5ccdd8486047f4bb031e3309aee2ebdc93049e1c6e73208a331cc5a5fe3",
+     "label": "V"
+    },
+    {
+     "quantity": "Gamma(N -> l_alpha^- h_V^+), charged vector",
+     "kind": "formula",
+     "value": null,
+     "error": null,
+     "unit": "",
+     "locator": {
+      "kind": "equation",
+      "value": "Eq. (3.8)"
+     },
+     "quote": "\\Gamma(N\\to \\ell_{\\alpha}^- h_{V}^+) &= \\frac{G_F^2 g_h^2 |V_{UD}|^2 |U_{\\alpha}|^2 M_N^3}{16\\pi m_h^2}  \n\t\\left(\n\t\\left(1 - x_\\ell^2\\right)^2 + x_h^2 \\left(1 + x_\\ell^2\\right) - 2 x_h^4\n\t\\right)\n\t\\sqrt{\\lambda(1, x_h^2, x_\\ell^2)}\n\t\\label{eq:40}",
+     "file": "sources/arxiv/1805.08567/HNLatSHiP_decay.tex",
+     "sha256": "3313b5ccdd8486047f4bb031e3309aee2ebdc93049e1c6e73208a331cc5a5fe3",
+     "label": "V"
+    },
+    {
+     "quantity": "Gamma(N -> nu_alpha h_V^0), neutral vector with kappa_h; disagreement with GS and Atre for rho0",
+     "kind": "formula",
+     "value": null,
+     "error": null,
+     "unit": "",
+     "locator": {
+      "kind": "equation",
+      "value": "Eq. (3.9)"
+     },
+     "quote": " \\Gamma(N\\to \\nu_{\\alpha} h_V^0) = \\frac{G_F^2 \\kappa_h^2 g_h^2 |U_{\\alpha}|^2  M_N^3}{32\\pi m_h^2}\n \\left(1 + 2 x_h^2\\right) \\left(1 - x_h^2\\right)^2.\n \\label{eq:41}\n\\end{equation}\nOur result for $\\rho^0$ and results in~\\cite{Gorbunov:2007ak} and~\\cite{Atre:2009rg} are all different.\nThe source of the difference is unknown.",
+     "file": "sources/arxiv/1805.08567/HNLatSHiP_decay.tex",
+     "sha256": "3313b5ccdd8486047f4bb031e3309aee2ebdc93049e1c6e73208a331cc5a5fe3",
+     "label": "V"
+    },
+    {
+     "quantity": "Gamma(N -> nu_alpha h_V) appendix version: writes g_rho where Eq. (3.9) has g_h (typo; the v2 main text had the same typo, fixed in v3 main text only)",
+     "kind": "formula",
+     "value": null,
+     "error": null,
+     "unit": "",
+     "locator": {
+      "kind": "equation",
+      "value": "Eq. (B.37)"
+     },
+     "quote": "\\Gamma(N\\to \\nu_{\\alpha} h_V) = \\frac{G_F^2 \\kappa_h^2 g_\\rho^2 |U_{\\alpha}|^2  M_N^3}{32\\pi m_h^2}\n \\left(1 + 2 x_h^2\\right) \\left(1 - x_h^2\\right)^2.",
+     "file": "sources/arxiv/1805.08567/HNLatSHiP_appendices.tex",
+     "sha256": "eec8678f2e7e1c894d84ae4e247e87d80ceb20d8991b4e4da10e2ddde691e17f",
+     "label": "V"
+    },
+    {
+     "quantity": "Gamma(N -> l_alpha pi0 pi+) and Gamma(N -> nu_alpha pi+ pi-) with |F_pi|^2",
+     "kind": "formula",
+     "value": null,
+     "error": null,
+     "unit": "",
+     "locator": {
+      "kind": "equation",
+      "value": "Eqs. (B.42)-(B.43)"
+     },
+     "quote": "\\Gamma(N \\to \\ell_\\alpha \\pi^0 \\pi^+) &= \n    \\frac{G_F^2 M_N^3}{384\\pi^3} \n    |V_{ud}|^2 |U_{\\alpha}|^2\n    \\!\\!\\!\\!\n    \\int\\limits_{4 m_\\pi^2}^{(M_N - m_\\ell)^2}\n    \\left(\n    (1-x_\\ell^2)^2 + \\frac{q^2}{M_N^2}(1 + x_\\ell^2) - 2\\frac{q^4}{M_N^4}\n    \\right)\n    \\times \\nonumber \\\\ &\\qquad\\qquad\\qquad\\times\n    \\lambda^{1/2}\\left(1, \\frac{q^2}{M_N^2}, x_\\ell^2 \\right)\n    \\beta_{\\pi}^3(q^2) |F_\\pi(q^2)|^2 dq^2,\n    \\label{eq:N2lpipi}\n    \\\\\n    \\Gamma(N \\to \\nu_\\alpha \\pi^+ \\pi^-) &=\n    \\frac{G_F^2 M_N^3}{768\\pi^3} \n    |U_{\\alpha}|^2 (1 - 2 \\sin^2\\theta_W)^2\n    \\times \\nonumber \\\\ &\\qquad\\times\n    \\int\\limits_{4 m_\\pi^2}^{M_N^2}\n    \\left(1-\\frac{q^2}{M_N^2}\\right)^2\n    \\left(1+\\frac{2q^2}{M_N^2}\\right)\n    \\beta_{\\pi}^3(q^2) |F_\\pi(q^2)|^2 dq^2,\n    \\label{eq:N2vpipi}",
+     "file": "sources/arxiv/1805.08567/HNLatSHiP_appendices.tex",
+     "sha256": "eec8678f2e7e1c894d84ae4e247e87d80ceb20d8991b4e4da10e2ddde691e17f",
+     "label": "V"
+    },
+    {
+     "quantity": "QCD correction to quark-level widths: Delta_QCD definition and 3-loop formula, used with alpha_s(M_N) for CC and NC",
+     "kind": "formula",
+     "value": null,
+     "error": null,
+     "unit": "",
+     "locator": {
+      "kind": "equation",
+      "value": "Eqs. (3.10)-(3.11)"
+     },
+     "quote": "1 + \\Delta_{\\rm QCD} \\equiv \\frac{\\Gamma(\\tau\\to \\nu_{\\tau}+\\text{hadrons})}{\\Gamma_{\\text{tree}}(\\tau\\to \\nu_{\\tau}\\bar{u}q)}\n\\end{equation}\nhave been computed up to three loops~\\cite{Gorishnii:1990vf} and is given by:\n\\begin{equation}\n  \\label{eq:tau-qcd}\n  \\Delta_{\\rm QCD} = \\frac{\\alpha_s}{\\pi} + 5.2 \\frac{\\alpha_s^2}{\\pi^2} + 26.4 \\frac{\\alpha_s^3}{\\pi^3},\n\\end{equation}\nwhere $\\alpha_s = \\alpha_s(m_{\\tau})$.\\footnote{Numerically this gives\n  for $\\tau$-lepton $\\Delta_{\\text{QCD}}\\approx 0.18$, which is within\n  a few \\emph{per cent} of the experimental value\n  $\\Delta_{\\text{Exp}}=0.21$. The extra difference comes from the QED\n  corrections.} We use \\eqref{eq:tau-qcd} with $\\alpha_s =\n\\alpha_s(M_N)$ as an estimation for the QCD correction for the HNL\ndecay, for both charged and neutral current processes.",
+     "file": "sources/arxiv/1805.08567/HNLatSHiP_decay.tex",
+     "sha256": "3313b5ccdd8486047f4bb031e3309aee2ebdc93049e1c6e73208a331cc5a5fe3",
+     "label": "V"
+    },
+    {
+     "quantity": "Where the exclusive (single-meson) description stops: enough below 1 GeV; quark width larger above ~2 GeV",
+     "kind": "convention",
+     "value": null,
+     "error": null,
+     "unit": "",
+     "locator": {
+      "kind": "section",
+      "value": "Section 3.2.3"
+     },
+     "quote": "Figs.~\\ref{fig:BR1} and~\\ref{fig:GmGq} demonstrate that one-meson channels are definitely enough for all the\nhadronic modes if sterile neutrino mass does not exceed 1 GeV. \nThe ratio between the combined decay width into single-meson final\nstates ($\\pi^\\pm$, $\\pi^0$, $\\eta$, $\\eta'$, $\\rho^\\pm$, $\\rho^0$,\n$\\omega$+$\\phi$, $D_s$) and\ninto quarks is shown in Fig.~\\ref{fig:GmGq}.\\footnote{We ignore\n  CKM-suppressed decays into kaons as well as decays to heavy flavour\n  meson ($D$,$B$).} One sees that the decay width into quarks is\nlarger for $M_N \\gtrsim 2$~GeV, which means that multi-meson final\nstates are important in this region.",
+     "file": "sources/arxiv/1805.08567/HNLatSHiP_decay.tex",
+     "sha256": "3313b5ccdd8486047f4bb031e3309aee2ebdc93049e1c6e73208a331cc5a5fe3",
+     "label": "V"
+    },
+    {
+     "quantity": "Single-meson final states saturate the hadronic width until about 1.5 GeV; 50-80% multimeson at 2-5 GeV",
+     "kind": "convention",
+     "value": null,
+     "error": null,
+     "unit": "",
+     "locator": {
+      "kind": "section",
+      "value": "Section 4 (Summary)"
+     },
+     "quote": "Single-meson final states (including decay into on-shell $\\rho$ mesons) saturate hadronic decay width till about $1.5$~GeV (Fig.~\\ref{fig:GmGq}).\nIn the HNL mass region $2-5$~GeV from 50\\% to 80\\% of the semileptonic decay width is saturated by multimeson states.",
+     "file": "sources/arxiv/1805.08567/HNLatSHiP_summary.tex",
+     "sha256": "bd3e6a8cfff51e811748d9155f18a8568066af576bf66b0d13151fd5cb813aa6",
+     "label": "V"
+    },
+    {
+     "quantity": "rho -> 2 pi dominates two-pion decays; replace N -> 2 pi by N -> rho",
+     "kind": "convention",
+     "value": null,
+     "error": null,
+     "unit": "",
+     "locator": {
+      "kind": "section",
+      "value": "Section 3.2.3"
+     },
+     "quote": "When discussing ``single-meson channels'' above, we have also included\nthere decays with the $\\rho$-meson. By doing so, we have essentially\nincorporated all the two-pion decays $N \\to \\pi^+\\pi^0 \\ell^-$ for\n$M_N > m_\\rho$.  Indeed, we have verified by direct computation of $N\n\\to \\pi^+\\pi^0 \\ell^-$ that they coincide with $N \\to \\rho^+ \\ell^-$\nfor all relevant masses (Fig.~\\ref{fig:Grho_vs_G2pi}).  Of course the\ndecay channel to two pions is also open for $2m_\\pi < M_N < m_\\rho$,\nbut its contribution there is completely negligible and we ignore this",
+     "file": "sources/arxiv/1805.08567/HNLatSHiP_decay.tex",
+     "sha256": "3313b5ccdd8486047f4bb031e3309aee2ebdc93049e1c6e73208a331cc5a5fe3",
+     "label": "V"
+    },
+    {
+     "quantity": "Neutral pseudoscalar decay constant definition via J^Z with -1/sqrt2 (f_pi0 = f_pi+)",
+     "kind": "convention",
+     "value": null,
+     "error": null,
+     "unit": "",
+     "locator": {
+      "kind": "equation",
+      "value": "Eq. (B.32)"
+     },
+     "quote": "In case of the neutral current-mediated decay $N \\to \\nu_{\\alpha} +\nh_P$ the hadronic matrix element reads (see Section \\ref{sec:etaetaprime} for details) \n\\begin{equation}\n  \\bra{0}J_\\mu^{Z}\\ket{h_P^0} \\equiv - i \\frac{f_h}{\\sqrt{2}} p_\\mu,\n  \\label{eq:fhneutralscalar}",
+     "file": "sources/arxiv/1805.08567/HNLatSHiP_appendices.tex",
+     "sha256": "eec8678f2e7e1c894d84ae4e247e87d80ceb20d8991b4e4da10e2ddde691e17f",
+     "label": "V"
+    },
+    {
+     "quantity": "Z current of light quarks and v_u, a_u, v_d, a_d",
+     "kind": "convention",
+     "value": null,
+     "error": null,
+     "unit": "",
+     "locator": {
+      "kind": "equation",
+      "value": "Eqs. (B.15)-(B.17)"
+     },
+     "quote": "J^Z_\\mu &= \\bar{u}\\gamma_\\mu (v_u - a_u \\gamma_5) u + \\bar{d}\\gamma_\\mu (v_d - a_d \\gamma_5) d,\n\t\\label{eq:JZ}\n\\end{align}\nwhere \n\\begin{align}\n\tv_u &= \\frac{1}{2} - \\frac{4}{3} \\sin^2\\theta_W, \n\t\\qquad a_u = \\frac{1}{2}, \\\\\n\tv_d &= -\\frac{1}{2} + \\frac{2}{3} \\sin^2\\theta_W, \n\t\\qquad a_d = -\\frac{1}{2}.",
+     "file": "sources/arxiv/1805.08567/HNLatSHiP_appendices.tex",
+     "sha256": "eec8678f2e7e1c894d84ae4e247e87d80ceb20d8991b4e4da10e2ddde691e17f",
+     "label": "V"
+    },
+    {
+     "quantity": "Charged vector decay constant g_h definition (dimension GeV^2)",
+     "kind": "convention",
+     "value": null,
+     "error": null,
+     "unit": "",
+     "locator": {
+      "kind": "equation",
+      "value": "Eq. (B.34)"
+     },
+     "quote": "\\bra{0}J^\\mu_{UD}\\ket{h_V} \\equiv  i g_h \\varepsilon^\\mu(p),\n  \\label{eq:vectorgh}",
+     "file": "sources/arxiv/1805.08567/HNLatSHiP_appendices.tex",
+     "sha256": "eec8678f2e7e1c894d84ae4e247e87d80ceb20d8991b4e4da10e2ddde691e17f",
+     "label": "V"
+    },
+    {
+     "quantity": "Neutral vector decay constant and kappa_h definition via J^Z",
+     "kind": "convention",
+     "value": null,
+     "error": null,
+     "unit": "",
+     "locator": {
+      "kind": "equation",
+      "value": "Eq. (B.36)"
+     },
+     "quote": "\\bra{0}J_\\mu^{Z}\\ket{h_V^0} \\equiv  i \\frac{\\kappa_h g_h}{\\sqrt{2}} \\varepsilon^\\mu(p),\n  \\label{eq:vectorgh0}",
+     "file": "sources/arxiv/1805.08567/HNLatSHiP_appendices.tex",
+     "sha256": "eec8678f2e7e1c894d84ae4e247e87d80ceb20d8991b4e4da10e2ddde691e17f",
+     "label": "V"
+    },
+    {
+     "quantity": "g_h = f_h m_h relation to the f_h (MeV) convention used elsewhere",
+     "kind": "convention",
+     "value": null,
+     "error": null,
+     "unit": "",
+     "locator": {
+      "kind": "section",
+      "value": "Appendix C.1"
+     },
+     "quote": "For vector charged mesons the decay constants $g_h$ are defined by\nEq.~\\eqref{eq:vectorgh}. In the literature they often appear as $f_h$,\nconnected to our prescription by mass of the meson $g_h = f_h\nm_h$. Their values are presented in Table~\\ref{tab:g_meson}. \nFor vector neutral mesons the decay constants $g_h$ and dimensionless\nfactors $\\kappa_h$ are defined by Eq.~\\eqref{eq:vectorgh0}. Their\nvalues are presented in Table~\\ref{tab:g_meson} as well.",
+     "file": "sources/arxiv/1805.08567/HNLatSHiP_appendices.tex",
+     "sha256": "eec8678f2e7e1c894d84ae4e247e87d80ceb20d8991b4e4da10e2ddde691e17f",
+     "label": "V"
+    },
+    {
+     "quantity": "Isospin relations between EM, W and Z matrix elements for even (rho) and odd (pi, a1) G-parity states",
+     "kind": "convention",
+     "value": null,
+     "error": null,
+     "unit": "",
+     "locator": {
+      "kind": "equation",
+      "value": "Eq. (B.27)"
+     },
+     "quote": "\\bra{0} J_\\mu^{\\text{EM}} \\ket{2n \\pi/\\rho} \\approx \n\t\\frac{1}{\\sqrt{2}} \\bra{0} J_\\mu^{W} \\ket{2n \\pi/\\rho} \\approx \n\t\\frac{1}{1-2\\sin^2\\theta_W} \\bra{0} J_\\mu^{Z} \\ket{2n \\pi/\\rho}.\n\t\\label{eq:relation4even}",
+     "file": "sources/arxiv/1805.08567/HNLatSHiP_appendices.tex",
+     "sha256": "eec8678f2e7e1c894d84ae4e247e87d80ceb20d8991b4e4da10e2ddde691e17f",
+     "label": "V"
+    },
+    {
+     "quantity": "eta/eta' neutral-current constant f_h = f^3 + f^8/sqrt3 - f^0/sqrt6",
+     "kind": "convention",
+     "value": null,
+     "error": null,
+     "unit": "",
+     "locator": {
+      "kind": "equation",
+      "value": "Eq. (C.8)"
+     },
+     "quote": " f_h = f_h^3 + \\frac{f_h^8}{\\sqrt{3}} -\n  \\frac{f_h^0}{\\sqrt{6}}.\n  \\label{eq:fh0ChPT}",
+     "file": "sources/arxiv/1805.08567/HNLatSHiP_appendices.tex",
+     "sha256": "eec8678f2e7e1c894d84ae4e247e87d80ceb20d8991b4e4da10e2ddde691e17f",
+     "label": "V"
+    },
+    {
+     "quantity": "eta_c decay constant convention: f_eta_c = f^exp/sqrt2",
+     "kind": "convention",
+     "value": null,
+     "error": null,
+     "unit": "",
+     "locator": {
+      "kind": "equation",
+      "value": "Eq. (C.13)"
+     },
+     "quote": "The decay constant of $\\eta_c$ meson is defined as~\\cite{Deshpande:1994mk}\n\\begin{equation}\n  \\bra{0}\\bar{c}\\gamma^\\mu\\gamma^5 c\\ket{\\eta_c} \\equiv i f_{\\eta_c}^{\\text{exp}} p^\\mu,\n%   \\label{eq:fhneutralscalar}\n\\end{equation}\nwhere $f_{\\eta_c}^{\\text{exp}} = \\unit[335]{MeV}$, as measured by CLEO collaboration~\\cite{Edwards:2000bb}. Our definition~\\eqref{eq:fhneutralscalar} differs by factor $\\sqrt{2}$, so $f_{\\eta_c} = f_{\\eta_c}^{\\text{exp}}/\\sqrt{2} \\approx \\unit[237]{MeV}$.",
+     "file": "sources/arxiv/1805.08567/HNLatSHiP_appendices.tex",
+     "sha256": "eec8678f2e7e1c894d84ae4e247e87d80ceb20d8991b4e4da10e2ddde691e17f",
+     "label": "V"
+    },
+    {
+     "quantity": "rho decay constant: Gamma(tau -> nu rho), Gamma(rho -> e+e-) and the choice g_rho,tau",
+     "kind": "convention",
+     "value": null,
+     "error": null,
+     "unit": "",
+     "locator": {
+      "kind": "equation",
+      "value": "Eqs. (C.14)-(C.15)"
+     },
+     "quote": "\\Gamma(\\tau\\to \\nu\\rho) &= \n\t\\frac{G_F^2 g_{\\rho}^2 m_{\\tau}^3}{16\\pi m_{\\rho}^2} |V_{ud}|^2\n\t\\left( 1 + 2 \\frac{m_{\\rho}^2}{m_\\tau^2} \\right)\n\t\\left( 1 - \\frac{m_{\\rho}^2}{m_\\tau^2} \\right)^2,\n\t\\\\\n\t\\Gamma(\\rho\\to e^+ e^-) &= \\frac{e^4 g_\\rho^2}{24 \\pi m_{\\rho}^3},\n\\end{align}\nand get $g_{\\rho,\\tau} = \\unit[0.162]{GeV}^{2}$ and $g_{\\rho,ee} = \\unit[0.171]{GeV}^{2}$, which corresponds to \n$f_{\\rho,\\tau} = \\unit[209]{MeV}$ and $f_{\\rho,ee} = \\unit[221]{MeV}$ in full\nagreement with~\\cite{Ebert:2006hj}. The difference between these results can\nbe explained by the approximaty of the relation~(\\ref{eq:relation4even}). So\nwe use $g_{\\rho,\\tau}$ value as more directly measured one. The results of our\nanalysis agrees with $f_{\\rho}$ value in~\\cite{Atre:2009rg} (within about\n$10\\%$), but differ from the value adopted in~\\cite{Gorbunov:2007ak} by $\\sim 25\\%$.",
+     "file": "sources/arxiv/1805.08567/HNLatSHiP_appendices.tex",
+     "sha256": "eec8678f2e7e1c894d84ae4e247e87d80ceb20d8991b4e4da10e2ddde691e17f",
+     "label": "V"
+    },
+    {
+     "quantity": "f_pi+ (charged, Eq. (A.10) convention)",
+     "value": 130.2,
+     "error": null,
+     "unit": "MeV",
+     "locator": {
+      "kind": "table",
+      "value": "Table 8"
+     },
+     "quote": "f_{\\pi^+} & \\unit[130.2]{MeV}~\\text{\\cite{Rosner:2015wva}}",
+     "file": "sources/arxiv/1805.08567/HNLatSHiP_appendices.tex",
+     "sha256": "eec8678f2e7e1c894d84ae4e247e87d80ceb20d8991b4e4da10e2ddde691e17f",
+     "label": "V"
+    },
+    {
+     "quantity": "f_K+",
+     "value": 155.6,
+     "error": null,
+     "unit": "MeV",
+     "locator": {
+      "kind": "table",
+      "value": "Table 8"
+     },
+     "quote": "f_{K^+} & \\unit[155.6]{MeV}~\\text{\\cite{Rosner:2015wva}}",
+     "file": "sources/arxiv/1805.08567/HNLatSHiP_appendices.tex",
+     "sha256": "eec8678f2e7e1c894d84ae4e247e87d80ceb20d8991b4e4da10e2ddde691e17f",
+     "label": "V"
+    },
+    {
+     "quantity": "f_D+",
+     "value": 212,
+     "error": null,
+     "unit": "MeV",
+     "locator": {
+      "kind": "table",
+      "value": "Table 8"
+     },
+     "quote": "f_{D^+} & \\unit[212]{MeV}~\\text{\\cite{Rosner:2015wva}}",
+     "file": "sources/arxiv/1805.08567/HNLatSHiP_appendices.tex",
+     "sha256": "eec8678f2e7e1c894d84ae4e247e87d80ceb20d8991b4e4da10e2ddde691e17f",
+     "label": "V"
+    },
+    {
+     "quantity": "f_Ds",
+     "value": 249,
+     "error": null,
+     "unit": "MeV",
+     "locator": {
+      "kind": "table",
+      "value": "Table 8"
+     },
+     "quote": "f_{D_s} & \\unit[249]{MeV}~\\text{\\cite{Rosner:2015wva}}",
+     "file": "sources/arxiv/1805.08567/HNLatSHiP_appendices.tex",
+     "sha256": "eec8678f2e7e1c894d84ae4e247e87d80ceb20d8991b4e4da10e2ddde691e17f",
+     "label": "V"
+    },
+    {
+     "quantity": "f_B+",
+     "value": 187,
+     "error": null,
+     "unit": "MeV",
+     "locator": {
+      "kind": "table",
+      "value": "Table 8"
+     },
+     "quote": "f_{B^+} & \\unit[187]{MeV}~\\text{\\cite{Rosner:2015wva}}",
+     "file": "sources/arxiv/1805.08567/HNLatSHiP_appendices.tex",
+     "sha256": "eec8678f2e7e1c894d84ae4e247e87d80ceb20d8991b4e4da10e2ddde691e17f",
+     "label": "V"
+    },
+    {
+     "quantity": "f_Bc",
+     "value": 434,
+     "error": null,
+     "unit": "MeV",
+     "locator": {
+      "kind": "table",
+      "value": "Table 8"
+     },
+     "quote": "f_{B_c} & \\unit[434]{MeV}~\\text{\\cite{Colquhoun:2015oha}}",
+     "file": "sources/arxiv/1805.08567/HNLatSHiP_appendices.tex",
+     "sha256": "eec8678f2e7e1c894d84ae4e247e87d80ceb20d8991b4e4da10e2ddde691e17f",
+     "label": "V"
+    },
+    {
+     "quantity": "f_pi0 (neutral, Eq. (B.32) convention)",
+     "value": 130.2,
+     "error": null,
+     "unit": "MeV",
+     "locator": {
+      "kind": "table",
+      "value": "Table 8"
+     },
+     "quote": "f_{\\pi^0} & $\\unit[130.2]{MeV}$\\,\\footnote{It should be equal to $f_{\\pi^+}$, according to Eq.~\\eqref{eq:relationpia1}.}",
+     "file": "sources/arxiv/1805.08567/HNLatSHiP_appendices.tex",
+     "sha256": "eec8678f2e7e1c894d84ae4e247e87d80ceb20d8991b4e4da10e2ddde691e17f",
+     "label": "V"
+    },
+    {
+     "quantity": "f_eta (neutral current, Eq. (B.32) convention)",
+     "value": 81.7,
+     "error": null,
+     "unit": "MeV",
+     "locator": {
+      "kind": "table",
+      "value": "Table 8"
+     },
+     "quote": "f_{\\eta} & $\\unit[81.7]{MeV}$\\,\\footnote{See discussion in Section~\\ref{sec:etaetaprime}.\\label{foot:eta}}",
+     "file": "sources/arxiv/1805.08567/HNLatSHiP_appendices.tex",
+     "sha256": "eec8678f2e7e1c894d84ae4e247e87d80ceb20d8991b4e4da10e2ddde691e17f",
+     "label": "V"
+    },
+    {
+     "quantity": "f_eta' (neutral current, Eq. (B.32) convention)",
+     "value": -94.7,
+     "error": null,
+     "unit": "MeV",
+     "locator": {
+      "kind": "table",
+      "value": "Table 8"
+     },
+     "quote": "f_{\\eta'} & $-\\unit[94.7]{MeV}^{\\,\\text{\\ref{foot:eta}}}$",
+     "file": "sources/arxiv/1805.08567/HNLatSHiP_appendices.tex",
+     "sha256": "eec8678f2e7e1c894d84ae4e247e87d80ceb20d8991b4e4da10e2ddde691e17f",
+     "label": "V"
+    },
+    {
+     "quantity": "f_eta_c (neutral current, Eq. (B.32) convention)",
+     "value": 237,
+     "error": null,
+     "unit": "MeV",
+     "locator": {
+      "kind": "table",
+      "value": "Table 8"
+     },
+     "quote": "f_{\\eta_c} & $\\unit[237]{MeV}$\\,\\footnote{See discussion in Section~\\ref{sec:fhetac}.}",
+     "file": "sources/arxiv/1805.08567/HNLatSHiP_appendices.tex",
+     "sha256": "eec8678f2e7e1c894d84ae4e247e87d80ceb20d8991b4e4da10e2ddde691e17f",
+     "label": "V"
+    },
+    {
+     "quantity": "f_eta from two-angle mixing (Escribano et al. 2015 inputs)",
+     "value": 81.7,
+     "error": 3.1,
+     "unit": "MeV",
+     "locator": {
+      "kind": "equation",
+      "value": "Eqs. (C.10)-(C.11)"
+     },
+     "quote": " f_8 = 1.27(2) f_{\\pi},\\quad \n f_0 = 1.14(5) f_{\\pi},\\quad\n \\theta_8 = -21.2(1.9)^{\\circ},\\quad\n \\theta_0 = -6.9(2.4)^{\\circ},\n\\end{equation}\nwe find\n\\begin{align}\n f_{\\eta} &= 0.63(2) f_{\\pi} \\approx 81.7(3.1)\\text{ MeV},\n \\\\\n f_{\\eta'} &= -0.73(3) f_{\\pi} \\approx -94.7(4.0)\\text{ MeV}.",
+     "file": "sources/arxiv/1805.08567/HNLatSHiP_appendices.tex",
+     "sha256": "eec8678f2e7e1c894d84ae4e247e87d80ceb20d8991b4e4da10e2ddde691e17f",
+     "label": "V"
+    },
+    {
+     "quantity": "f_eta' from two-angle mixing",
+     "value": -94.7,
+     "error": 4.0,
+     "unit": "MeV",
+     "locator": {
+      "kind": "equation",
+      "value": "Eq. (C.12)"
+     },
+     "quote": "f_{\\eta} &= 0.63(2) f_{\\pi} \\approx 81.7(3.1)\\text{ MeV},\n \\\\\n f_{\\eta'} &= -0.73(3) f_{\\pi} \\approx -94.7(4.0)\\text{ MeV}.",
+     "file": "sources/arxiv/1805.08567/HNLatSHiP_appendices.tex",
+     "sha256": "eec8678f2e7e1c894d84ae4e247e87d80ceb20d8991b4e4da10e2ddde691e17f",
+     "label": "V"
+    },
+    {
+     "quantity": "g_rho+ (Eq. (B.34) convention; from tau -> nu rho)",
+     "value": 0.162,
+     "error": null,
+     "unit": "GeV^2",
+     "locator": {
+      "kind": "table",
+      "value": "Table 9"
+     },
+     "quote": "g_{\\rho^+} & $\\unit[0.162]{GeV^2}$~\\cite{Ebert:2006hj}\\footnote{See discussion in the section~\\ref{sec:rho-decay-constant}.} \\\\",
+     "file": "sources/arxiv/1805.08567/HNLatSHiP_appendices.tex",
+     "sha256": "eec8678f2e7e1c894d84ae4e247e87d80ceb20d8991b4e4da10e2ddde691e17f",
+     "label": "V"
+    },
+    {
+     "quantity": "g_D*+ (central value only; large theory uncertainty per caption)",
+     "value": 0.535,
+     "error": null,
+     "unit": "GeV^2",
+     "locator": {
+      "kind": "table",
+      "value": "Table 9"
+     },
+     "quote": "g_{D^{+*}} & $\\unit[0.535]{GeV^2}$~\\cite{Dhiman:2017urn}",
+     "file": "sources/arxiv/1805.08567/HNLatSHiP_appendices.tex",
+     "sha256": "eec8678f2e7e1c894d84ae4e247e87d80ceb20d8991b4e4da10e2ddde691e17f",
+     "label": "V"
+    },
+    {
+     "quantity": "g_Ds*+ (central value only)",
+     "value": 0.65,
+     "error": null,
+     "unit": "GeV^2",
+     "locator": {
+      "kind": "table",
+      "value": "Table 9"
+     },
+     "quote": "g_{D_s^{+*}} & $\\unit[0.650]{GeV^2}$~\\cite{Dhiman:2017urn}",
+     "file": "sources/arxiv/1805.08567/HNLatSHiP_appendices.tex",
+     "sha256": "eec8678f2e7e1c894d84ae4e247e87d80ceb20d8991b4e4da10e2ddde691e17f",
+     "label": "V"
+    },
+    {
+     "quantity": "g_rho0, with kappa_rho0 = 1 - 2 sin^2 theta_W",
+     "value": 0.162,
+     "error": null,
+     "unit": "GeV^2",
+     "locator": {
+      "kind": "table",
+      "value": "Table 9"
+     },
+     "quote": "h & $g_h~[\\unit{GeV^2}]$ & $\\kappa_h$ \\\\\n    \\hline\n    \\rho^0 & $0.162$ & $1-2\\sin^2\\theta_W$\\footnote{See Eq.~\\eqref{eq:relation4even}.}",
+     "file": "sources/arxiv/1805.08567/HNLatSHiP_appendices.tex",
+     "sha256": "eec8678f2e7e1c894d84ae4e247e87d80ceb20d8991b4e4da10e2ddde691e17f",
+     "label": "V"
+    },
+    {
+     "quantity": "g_omega, with kappa_omega = (4/3) sin^2 theta_W (disputed by Coloma et al. 2021, who find -2 s_w^2/3)",
+     "value": 0.153,
+     "error": null,
+     "unit": "GeV^2",
+     "locator": {
+      "kind": "table",
+      "value": "Table 9"
+     },
+     "quote": "h & $g_h~[\\unit{GeV^2}]$ & $\\kappa_h$ \\\\\n    \\hline\n    \\rho^0 & $0.162$ & $1-2\\sin^2\\theta_W$\\footnote{See Eq.~\\eqref{eq:relation4even}.} \\\\\n%     a_1^0 & $?$ & 1 \\\\\n    \\omega & $0.153$~\\cite{Atre:2009rg} & $\\frac{4}{3}\\sin^2\\theta_W$",
+     "file": "sources/arxiv/1805.08567/HNLatSHiP_appendices.tex",
+     "sha256": "eec8678f2e7e1c894d84ae4e247e87d80ceb20d8991b4e4da10e2ddde691e17f",
+     "label": "V"
+    },
+    {
+     "quantity": "g_phi, with kappa_phi = (4/3) sin^2 theta_W - 1 (disputed by Coloma et al. 2021)",
+     "value": 0.234,
+     "error": null,
+     "unit": "GeV^2",
+     "locator": {
+      "kind": "table",
+      "value": "Table 9"
+     },
+     "quote": "h & $g_h~[\\unit{GeV^2}]$ & $\\kappa_h$ \\\\\n    \\hline\n    \\rho^0 & $0.162$ & $1-2\\sin^2\\theta_W$\\footnote{See Eq.~\\eqref{eq:relation4even}.} \\\\\n%     a_1^0 & $?$ & 1 \\\\\n    \\omega & $0.153$~\\cite{Atre:2009rg} & $\\frac{4}{3}\\sin^2\\theta_W$ \\\\\n    \\phi & $0.234$~\\cite{Ebert:2006hj} & \n    $\\frac{4}{3}\\sin^2\\theta_W - 1$",
+     "file": "sources/arxiv/1805.08567/HNLatSHiP_appendices.tex",
+     "sha256": "eec8678f2e7e1c894d84ae4e247e87d80ceb20d8991b4e4da10e2ddde691e17f",
+     "label": "V"
+    },
+    {
+     "quantity": "g_J/psi, with kappa_J/psi = 1 - (8/3) sin^2 theta_W",
+     "value": 1.29,
+     "error": null,
+     "unit": "GeV^2",
+     "locator": {
+      "kind": "table",
+      "value": "Table 9"
+     },
+     "quote": "h & $g_h~[\\unit{GeV^2}]$ & $\\kappa_h$ \\\\\n    \\hline\n    \\rho^0 & $0.162$ & $1-2\\sin^2\\theta_W$\\footnote{See Eq.~\\eqref{eq:relation4even}.} \\\\\n%     a_1^0 & $?$ & 1 \\\\\n    \\omega & $0.153$~\\cite{Atre:2009rg} & $\\frac{4}{3}\\sin^2\\theta_W$ \\\\\n    \\phi & $0.234$~\\cite{Ebert:2006hj} & \n    $\\frac{4}{3}\\sin^2\\theta_W - 1$\\\\\n    J/\\psi & $1.29$~\\cite{Becirevic:2013bsa} & \n    $1 - \\frac{8}{3}\\sin^2\\theta_W$",
+     "file": "sources/arxiv/1805.08567/HNLatSHiP_appendices.tex",
+     "sha256": "eec8678f2e7e1c894d84ae4e247e87d80ceb20d8991b4e4da10e2ddde691e17f",
+     "label": "V"
+    },
+    {
+     "quantity": "g_rho from rho -> e+e- (not adopted)",
+     "value": 0.171,
+     "error": null,
+     "unit": "GeV^2",
+     "locator": {
+      "kind": "section",
+      "value": "Appendix C.1.3"
+     },
+     "quote": "and get $g_{\\rho,\\tau} = \\unit[0.162]{GeV}^{2}$ and $g_{\\rho,ee} = \\unit[0.171]{GeV}^{2}$, which corresponds to \n$f_{\\rho,\\tau} = \\unit[209]{MeV}$ and $f_{\\rho,ee} = \\unit[221]{MeV}$",
+     "file": "sources/arxiv/1805.08567/HNLatSHiP_appendices.tex",
+     "sha256": "eec8678f2e7e1c894d84ae4e247e87d80ceb20d8991b4e4da10e2ddde691e17f",
+     "label": "V"
+    },
+    {
+     "quantity": "|V_ud| adopted (PDG 2016)",
+     "value": 0.974,
+     "error": null,
+     "unit": "",
+     "locator": {
+      "kind": "table",
+      "value": "Table 7"
+     },
+     "quote": "V_{ud}  & V_{us} & V_{ub} & V_{cd} & V_{cs} & V_{cb}\n    \\\\ \\hline\n    0.974 & 0.225 & 0.00409 & 0.220 & 0.995 & 0.0405",
+     "file": "sources/arxiv/1805.08567/HNLatSHiP_appendices.tex",
+     "sha256": "eec8678f2e7e1c894d84ae4e247e87d80ceb20d8991b4e4da10e2ddde691e17f",
+     "label": "V"
+    },
+    {
+     "quantity": "|V_us| adopted (PDG 2016)",
+     "value": 0.225,
+     "error": null,
+     "unit": "",
+     "locator": {
+      "kind": "table",
+      "value": "Table 7"
+     },
+     "quote": "V_{ud}  & V_{us} & V_{ub} & V_{cd} & V_{cs} & V_{cb}\n    \\\\ \\hline\n    0.974 & 0.225 & 0.00409 & 0.220 & 0.995 & 0.0405",
+     "file": "sources/arxiv/1805.08567/HNLatSHiP_appendices.tex",
+     "sha256": "eec8678f2e7e1c894d84ae4e247e87d80ceb20d8991b4e4da10e2ddde691e17f",
+     "label": "V"
+    },
+    {
+     "quantity": "|V_ub| adopted (PDG 2016)",
+     "value": 0.00409,
+     "error": null,
+     "unit": "",
+     "locator": {
+      "kind": "table",
+      "value": "Table 7"
+     },
+     "quote": "V_{ud}  & V_{us} & V_{ub} & V_{cd} & V_{cs} & V_{cb}\n    \\\\ \\hline\n    0.974 & 0.225 & 0.00409 & 0.220 & 0.995 & 0.0405",
+     "file": "sources/arxiv/1805.08567/HNLatSHiP_appendices.tex",
+     "sha256": "eec8678f2e7e1c894d84ae4e247e87d80ceb20d8991b4e4da10e2ddde691e17f",
+     "label": "V"
+    },
+    {
+     "quantity": "|V_cd| adopted (PDG 2016)",
+     "value": 0.22,
+     "error": null,
+     "unit": "",
+     "locator": {
+      "kind": "table",
+      "value": "Table 7"
+     },
+     "quote": "V_{ud}  & V_{us} & V_{ub} & V_{cd} & V_{cs} & V_{cb}\n    \\\\ \\hline\n    0.974 & 0.225 & 0.00409 & 0.220 & 0.995 & 0.0405",
+     "file": "sources/arxiv/1805.08567/HNLatSHiP_appendices.tex",
+     "sha256": "eec8678f2e7e1c894d84ae4e247e87d80ceb20d8991b4e4da10e2ddde691e17f",
+     "label": "V"
+    },
+    {
+     "quantity": "|V_cs| adopted (PDG 2016)",
+     "value": 0.995,
+     "error": null,
+     "unit": "",
+     "locator": {
+      "kind": "table",
+      "value": "Table 7"
+     },
+     "quote": "V_{ud}  & V_{us} & V_{ub} & V_{cd} & V_{cs} & V_{cb}\n    \\\\ \\hline\n    0.974 & 0.225 & 0.00409 & 0.220 & 0.995 & 0.0405",
+     "file": "sources/arxiv/1805.08567/HNLatSHiP_appendices.tex",
+     "sha256": "eec8678f2e7e1c894d84ae4e247e87d80ceb20d8991b4e4da10e2ddde691e17f",
+     "label": "V"
+    },
+    {
+     "quantity": "|V_cb| adopted (PDG 2016)",
+     "value": 0.0405,
+     "error": null,
+     "unit": "",
+     "locator": {
+      "kind": "table",
+      "value": "Table 7"
+     },
+     "quote": "V_{ud}  & V_{us} & V_{ub} & V_{cd} & V_{cs} & V_{cb}\n    \\\\ \\hline\n    0.974 & 0.225 & 0.00409 & 0.220 & 0.995 & 0.0405",
+     "file": "sources/arxiv/1805.08567/HNLatSHiP_appendices.tex",
+     "sha256": "eec8678f2e7e1c894d84ae4e247e87d80ceb20d8991b4e4da10e2ddde691e17f",
+     "label": "V"
+    },
+    {
+     "quantity": "K -> pi linear form-factor parameters (caption mislabels them as D -> pi, D -> K)",
+     "matrix": [
+      [
+       0.97,
+       0.0267,
+       0.0117
+      ],
+      [
+       0.97,
+       0.0277,
+       0.0183
+      ]
+     ],
+     "names": {
+      "rows": [
+       "K0->pi+",
+       "K+->pi0"
+      ],
+      "cols": [
+       "f_+,0(0)",
+       "lambda_+",
+       "lambda_0"
+      ]
+     },
+     "locator": {
+      "kind": "table",
+      "value": "Table 10"
+     },
+     "quote": "$h,h'$ & $f_{+,0}(0)$ & $\\lambda_{+}$ & $\\lambda_{0}$  \n\\\\ \\hline\n$K^0,\\pi^+$ & $0.970$ & $0.0267$ & $0.0117 $ \\\\ \\hline\n$K^+,\\pi^0$ & $0.970$ & $0.0277$ & $0.0183$ \\\\ \n\\hline\n\\end{tabular}\n\\caption{Best fit parameters for the form factors~\\eqref{eq:fKpi} of $D\\to \\pi$ and $D\\to K$ transitions~\\cite{Yushchenko:2003xz,Lai:2007dx,Aoki:2016frl}.}\n\\label{tab:Kscalarformfactors}",
+     "file": "sources/arxiv/1805.08567/HNLatSHiP_appendices.tex",
+     "sha256": "eec8678f2e7e1c894d84ae4e247e87d80ceb20d8991b4e4da10e2ddde691e17f",
+     "label": "V"
+    },
+    {
+     "quantity": "D -> K, D -> pi parameters of Eq. (C.21)",
+     "matrix": [
+      [
+       0.7647,
+       0.066,
+       0.224
+      ],
+      [
+       0.7647,
+       2.084,
+       0
+      ],
+      [
+       0.6117,
+       1.985,
+       0.1314
+      ],
+      [
+       0.6117,
+       1.188,
+       0.0342
+      ]
+     ],
+     "names": {
+      "rows": [
+       "f_+^DK",
+       "f_0^DK",
+       "f_+^Dpi",
+       "f_0^Dpi"
+      ],
+      "cols": [
+       "f(0)",
+       "c",
+       "P (GeV^-2)"
+      ]
+     },
+     "locator": {
+      "kind": "table",
+      "value": "Table 11"
+     },
+     "quote": "$f$ & $f(0)$ & $c$ & $P~(\\text{GeV}^{-2})$  \\\\ \\hline\n$f_+^{DK}$ & $0.7647$ & $0.066$ & $0.224 $ \\\\ \\hline\n$f_0^{DK}$ & $0.7647$ & $2.084$ & $0$ \\\\ \n\\hline\n$f_+^{D\\pi}$ & $0.6117$ & $1.985$ & $0.1314$ \\\\ \\hline\n$f_0^{D\\pi}$ & $0.6117$ & $1.188$ & $0.0342$ \\\\ \\hline\n\\end{tabular}\n\\caption{Best fit parameters for the form factors~\\eqref{eq:fLubicz} of $D\\to \\pi$ and $D\\to K$ transitions~\\cite{Lubicz:2017syv}.}\n\\label{tab:Dscalarformfactors}",
+     "file": "sources/arxiv/1805.08567/HNLatSHiP_appendices.tex",
+     "sha256": "eec8678f2e7e1c894d84ae4e247e87d80ceb20d8991b4e4da10e2ddde691e17f",
+     "label": "V"
+    },
+    {
+     "quantity": "B -> pi, B(s) -> D(s), Bs -> K BCL parameters (FLAG 2016)",
+     "matrix": [
+      [
+       null,
+       0.909,
+       -7.11,
+       66
+      ],
+      [
+       null,
+       0.794,
+       -2.45,
+       33
+      ],
+      [
+       5.325,
+       0.36,
+       -0.828,
+       1.1
+      ],
+      [
+       5.65,
+       0.233,
+       0.197,
+       0.18
+      ],
+      [
+       5.325,
+       0.404,
+       -0.68,
+       -0.86
+      ],
+      [
+       5.65,
+       0.49,
+       -1.61,
+       0.93
+      ]
+     ],
+     "names": {
+      "rows": [
+       "f_+^B(s)D(s)",
+       "f_0^B(s)D(s)",
+       "f_+^BsK",
+       "f_0^BsK",
+       "f_+^Bpi",
+       "f_0^Bpi"
+      ],
+      "cols": [
+       "M_pole (GeV; null = infinity)",
+       "a_0",
+       "a_1",
+       "a_2"
+      ]
+     },
+     "locator": {
+      "kind": "table",
+      "value": "Table 12"
+     },
+     "quote": "$f$ & $M_{\\text{pole}}$~(GeV) & $a_0$ & $a_1$ & $a_2$ \\\\ \\hline\n$f_+^{B_{(s)}D_{(s)}}$ & $\\infty$ & $0.909$ & $-7.11$ & $66$ \\\\ \\hline\n$f_0^{B_{(s)}D_{(s)}}$ & $\\infty$ & $0.794$ & $-2.45$ & $33$ \\\\ \\hline\n$f_+^{B_s K}$ & $m_{B^*} = 5.325$ & $0.360$ & $-0.828$ & $1.1$ \\\\ \\hline\n$f_0^{B_s K}$ & $m_{B^*(0^+)} = 5.65$ & $0.233$ & $0.197$ & $0.18$ \\\\ \\hline\n$f_+^{B\\pi}$ & $m_{B^*} = 5.325$ & $0.404$ & $-0.68$ & $-0.86$ \\\\ \\hline\n$f_0^{B\\pi}$ & $m_{B^*(0^+)} = 5.65$ & $0.490$ & $-1.61$ & $0.93$ \\\\ \\hline\n\\end{tabular}\n\\caption{Best fit parameters for the form factors~\\eqref{eq:27} of $B\\to \\pi$, $B_{(s)}\\to D_{(s)}$ and $B_s\\to K$ transitions~\\cite{Aoki:2016frl}.}\n\\label{tab:Bscalarformfactors}",
+     "file": "sources/arxiv/1805.08567/HNLatSHiP_appendices.tex",
+     "sha256": "eec8678f2e7e1c894d84ae4e247e87d80ceb20d8991b4e4da10e2ddde691e17f",
+     "label": "V"
+    },
+    {
+     "quantity": "P -> V form factors: f and sigma parameters of Eqs. (C.28)-(C.30)",
+     "matrix": [
+      [
+       1.03,
+       0.76,
+       0.66,
+       0.49,
+       0.27,
+       0.17,
+       0.3,
+       0.67
+      ],
+      [
+       0.76,
+       0.69,
+       0.66,
+       0.62,
+       0.57,
+       0.59,
+       0.78,
+       1.4
+      ],
+      [
+       0.295,
+       0.231,
+       0.269,
+       0.282,
+       0.875,
+       0.796,
+       0.54,
+       1.34
+      ],
+      [
+       0.95,
+       0.67,
+       0.7,
+       0.75,
+       0.372,
+       0.35,
+       0.463,
+       1.04
+      ],
+      [
+       0.291,
+       0.289,
+       0.287,
+       0.286,
+       -0.516,
+       -0.383,
+       0,
+       1.05
+      ]
+     ],
+     "names": {
+      "rows": [
+       "D->K*",
+       "B->D*",
+       "B->rho",
+       "Bs->Ds*",
+       "Bs->K*"
+      ],
+      "cols": [
+       "f_V",
+       "f_A0",
+       "f_A1",
+       "f_A2",
+       "sigma_V",
+       "sigma_A0",
+       "sigma_A1",
+       "sigma_A2"
+      ]
+     },
+     "locator": {
+      "kind": "table",
+      "value": "Table 13"
+     },
+     "quote": "$h,h'$ & $f_{V}^{hh'}$& $f_{A_{0}}^{hh'}$& $f_{A_{1}}^{hh'}$& $f_{A_{2}}^{hh'}$ & $\\sigma_{V}^{hh'}$ & $\\sigma_{A_{0}}^{hh'}$ & $\\sigma_{A_{1}}^{hh'}$ & $\\sigma_{A_{2}}^{hh'}$\n\t    \\\\\n\t\t\\hline\n\t\t$D, K^{*}$ & 1.03 & 0.76 & 0.66 & 0.49 & 0.27 & 0.17 & 0.30 & 0.67 \n\t\t\\\\\n\t\t\\hline\n\t\t$B, D^{*}$ & 0.76 & 0.69 & 0.66 & 0.62 & 0.57 & 0.59 & 0.78 & 1.40 \n\t\t\\\\\n\t\t\\hline\n\t\t$B, \\rho$ & 0.295 & 0.231 & 0.269 & 0.282 & 0.875 & 0.796 & 0.54 & 1.34 \n\t\t\\\\\n\t\t\\hline\n\t\t$B_s, D_s^*$ & 0.95 & 0.67 & 0.70 & 0.75 & 0.372 & 0.350 & 0.463 & 1.04\n\t\t\\\\\n\t\t\\hline\n\t\t$B_s, K^*$ & 0.291 & 0.289 & 0.287 & 0.286 & $-0.516$ & $-0.383$ & 0 & 1.05\n\t\t\\\\\n\t\t\\hline\n\t\\end{tabular}\n\t\\caption{First part of the table with parameters of meson form\n          factors~(\\ref{eq:Vhh}-\\ref{eq:A12hh}) of decay into vector meson~\\cite{Melikhov:2000yu,Ebert:2006nz,Faustov:2014dxa}.}\n\t\\label{tab:vector-form factors-constants}",
+     "file": "sources/arxiv/1805.08567/HNLatSHiP_appendices.tex",
+     "sha256": "eec8678f2e7e1c894d84ae4e247e87d80ceb20d8991b4e4da10e2ddde691e17f",
+     "label": "V"
+    },
+    {
+     "quantity": "P -> V form factors: xi parameters and pole masses",
+     "matrix": [
+      [
+       0,
+       0,
+       0.2,
+       0.16,
+       1.969,
+       2.112
+      ],
+      [
+       0,
+       0,
+       0,
+       0.41,
+       6.275,
+       6.331
+      ],
+      [
+       0,
+       0.055,
+       0,
+       -0.21,
+       5.279,
+       5.325
+      ],
+      [
+       0.561,
+       0.6,
+       0.51,
+       0.07,
+       6.275,
+       6.331
+      ],
+      [
+       2.1,
+       1.58,
+       1.06,
+       -0.074,
+       5.367,
+       5.415
+      ]
+     ],
+     "names": {
+      "rows": [
+       "D->K*",
+       "B->D*",
+       "B->rho",
+       "Bs->Ds*",
+       "Bs->K*"
+      ],
+      "cols": [
+       "xi_V",
+       "xi_A0",
+       "xi_A1",
+       "xi_A2",
+       "M_P (GeV)",
+       "M_V (GeV)"
+      ]
+     },
+     "locator": {
+      "kind": "table",
+      "value": "Table 14"
+     },
+     "quote": "$h,h'$ & $\\xi_{V}^{hh'}$ &  $\\xi_{A_{0}}^{hh'}$ & $\\xi_{A_{1}}^{hh'}$ & $\\xi_{A_{2}}^{hh'}$ & $M_{P}^{h}$ (GeV) & $M_{V}^{h}$ (GeV) \\\\\n\t\t\\hline\n\t\t$D, K^{*}$ & 0 & 0 & 0.20 & 0.16 & $m_{D_{s}} = 1.969$ &$m_{D_s^{*}} = 2.112$ \\\\\n\t\t\\hline\n\t\t$B, D^{*}$ & 0 & 0 & 0 & 0.41 & $m_{B_{c}} = 6.275$& $m_{B_{c}^{*}}= 6.331$\\\\\n\t\t\\hline\n\t\t$B, \\rho$ & 0 & 0.055 & 0 & $-0.21$ & $m_{B} = 5.279$& $m_{B^{*}}= 5.325$\\\\\n\t\t\\hline\n\t\t$B_s, D_s^*$ & 0.561 & 0.600 & 0.510 & 0.070 & $m_{B_{c}} = 6.275$& $m_{B_{c}^{*}}= 6.331$\\\\\n\t\t\\hline\n\t\t$B_s, K^*$ & 2.10 & 1.58 & 1.06 & $-0.074$ & $m_{B_{s}} = 5.367$ & $m_{B_{s}^{*}}= 5.415$\\\\\n\t\t\\hline\n\t\\end{tabular}\n\t\\caption{Second part of the table with parameters of meson\n          form factors~(\\ref{eq:Vhh}-\\ref{eq:A12hh}) of decay into vector meson~\\cite{Melikhov:2000yu,Ebert:2006nz,Faustov:2014dxa}. Masses of $B_c$,  $D_s$ and $D_s^*$ are taken from~\\cite{Olive:2016xmw}, while for $B_c^*$ theoretical prediction~\\cite{Mathur:2016hsm} is used.}\n\t\\label{tab:pole-masses}",
+     "file": "sources/arxiv/1805.08567/HNLatSHiP_appendices.tex",
+     "sha256": "eec8678f2e7e1c894d84ae4e247e87d80ceb20d8991b4e4da10e2ddde691e17f",
+     "label": "V"
+    },
+    {
+     "quantity": "f_+^{Ds eta}(0)",
+     "value": 0.495,
+     "error": null,
+     "unit": "",
+     "locator": {
+      "kind": "section",
+      "value": "Appendix C.2.2, below Eq. (C.23)"
+     },
+     "quote": "where $f_+^{D_s\\eta}(0) = 0.495$, $\\alpha_+^{D_s\\eta} = 0.198$~\\cite{Duplancic:2015zna}, $m_{D_s^*} = \\unit[2.112]{GeV}$",
+     "file": "sources/arxiv/1805.08567/HNLatSHiP_appendices.tex",
+     "sha256": "eec8678f2e7e1c894d84ae4e247e87d80ceb20d8991b4e4da10e2ddde691e17f",
+     "label": "V"
+    },
+    {
+     "quantity": "alpha_+^{Ds eta}",
+     "value": 0.198,
+     "error": null,
+     "unit": "",
+     "locator": {
+      "kind": "section",
+      "value": "Appendix C.2.2, below Eq. (C.23)"
+     },
+     "quote": "where $f_+^{D_s\\eta}(0) = 0.495$, $\\alpha_+^{D_s\\eta} = 0.198$",
+     "file": "sources/arxiv/1805.08567/HNLatSHiP_appendices.tex",
+     "sha256": "eec8678f2e7e1c894d84ae4e247e87d80ceb20d8991b4e4da10e2ddde691e17f",
+     "label": "V"
+    }
+   ]
+  },
+  {
+   "key": "GS2007",
+   "texkey": "Gorbunov:2007ak",
+   "inspire_recid": 750433,
+   "arxiv": "0705.1729",
+   "arxiv_version": 2,
+   "doi": "10.1088/1126-6708/2007/10/015",
+   "journal": "JHEP 10 (2007) 015; Erratum JHEP 11 (2013) 101",
+   "year": 2007,
+   "title": "How to find neutral leptons of the nuMSM?",
+   "first_author": "Gorbunov, Dmitry",
+   "collaboration": null,
+   "arxiv_license": "http://arxiv.org/licenses/assumed-1991-2003/",
+   "erratum": "JHEP 11 (2013) 101, doi:10.1007/JHEP11(2013)101 (Erratum and Addendum; not read, label U)",
+   "arxiv_comments": "45 pages, 17 figures; v2: references added, journal version",
+   "quantity": "Earlier HNL production (differential in E_N) and decay formulas",
+   "use": "cross-check: agrees with BBGR for P -> lN, N -> Pl, N -> P0 nu (formula), 3-body leptonic; disagrees for vector-meson rates and for f_eta, f_eta', g_rho",
+   "values": [
+    {
+     "quantity": "Majorana vs Dirac (GS): fixed-final-state rates identical; total Majorana rate = 2 x sum",
+     "kind": "convention",
+     "value": null,
+     "error": null,
+     "unit": "",
+     "locator": {
+      "kind": "section",
+      "value": "Appendix A"
+     },
+     "quote": "Formulae for decay rates into fixed final states are\nidentical in Dirac and Majorana cases.  Decays $N\\to\\pi^0\\nu$ and\n$N\\to\\rho\\nu$ have not been considered there. Our result for decay\n$N\\to\\pi^0\\nu$ differs from the estimate used in\nRef.\\cite{Dolgov:2000jw} by an additional phase volume factor and by a\nfactor $1/2$.",
+     "file": "sources/arxiv/0705.1729/rev-lepton_1.tex",
+     "sha256": "bfb4dea305e6ef73ed48c87e8c56abc74aa3d8c659394201edfe83f6ced54051",
+     "label": "V"
+    },
+    {
+     "quantity": "Majorana total rate factor 2 (GS)",
+     "kind": "convention",
+     "value": null,
+     "error": null,
+     "unit": "",
+     "locator": {
+      "kind": "section",
+      "value": "Appendix A"
+     },
+     "quote": "The Majorana neutrino total decay rate is a sum of all rates presented\nabove multiplied by a factor of 2, which accounts for charge-conjugated\ndecay modes.",
+     "file": "sources/arxiv/0705.1729/rev-lepton_1.tex",
+     "sha256": "bfb4dea305e6ef73ed48c87e8c56abc74aa3d8c659394201edfe83f6ced54051",
+     "label": "V"
+    },
+    {
+     "quantity": "Gamma(N -> pi0 nu_alpha) (GS)",
+     "kind": "formula",
+     "value": null,
+     "error": null,
+     "unit": "",
+     "locator": {
+      "kind": "equation",
+      "value": "Appendix A, unnumbered"
+     },
+     "quote": "\\Gamma\\l N\\to \\pi^0\\nu_\\alpha \\r&=\\frac{|U_\\alpha|^2}{32\\pi}G_F^2f_\\pi^2\nM_N^3\\cdot \\l 1-\\frac{M_\\pi^2}{M_N^2}\\r^2\\;,",
+     "file": "sources/arxiv/0705.1729/rev-lepton_1.tex",
+     "sha256": "bfb4dea305e6ef73ed48c87e8c56abc74aa3d8c659394201edfe83f6ced54051",
+     "label": "V"
+    },
+    {
+     "quantity": "Gamma(N -> H+ l_alpha^-) (GS)",
+     "kind": "formula",
+     "value": null,
+     "error": null,
+     "unit": "",
+     "locator": {
+      "kind": "equation",
+      "value": "Appendix A, unnumbered"
+     },
+     "quote": "\\Gamma\\l N\\to H^+ l_\\alpha^- \\r&=\\frac{|U_\\alpha|^2}{16\\pi}G_F^2|V_{H}|^2f_H^2\nM_N^3\\cdot\\l \\l 1-\\frac{M_l^2}{M_N^2}\\r^2-\\frac{M_H^2}{M_N^2}\n\\l 1+ \\frac{M_l^2}{M_N^2}\\r \\r\\\\&\\times \n\\sqrt{\\l 1-\\frac{\\l M_H -M_l\\r^2}{M_N^2} \n\\r \\l 1-\\frac{\\l M_H +M_l\\r^2}{M_N^2} \\r}\\;,",
+     "file": "sources/arxiv/0705.1729/rev-lepton_1.tex",
+     "sha256": "bfb4dea305e6ef73ed48c87e8c56abc74aa3d8c659394201edfe83f6ced54051",
+     "label": "V"
+    },
+    {
+     "quantity": "Gamma(N -> eta nu), Gamma(N -> eta' nu) (GS)",
+     "kind": "formula",
+     "value": null,
+     "error": null,
+     "unit": "",
+     "locator": {
+      "kind": "equation",
+      "value": "Appendix A, unnumbered"
+     },
+     "quote": "\\Gamma\\l N\\to \\eta\\nu_\\alpha \\r&=\\frac{|U_\\alpha|^2}{32\\pi}G_F^2f_\\eta^2\nM_N^3\\cdot \\l 1-\\frac{M_\\eta^2}{M_N^2}\\r^2\\;,\\\\\n\\Gamma\\l N\\to \\eta'\\nu_\\alpha \\r&=\\frac{|U_\\alpha|^2}{32\\pi}G_F^2f_{\\eta'}^2\nM_N^3\\cdot \\l 1-\\frac{M_{\\eta'}^2}{M_N^2}\\r^2\\;,",
+     "file": "sources/arxiv/0705.1729/rev-lepton_1.tex",
+     "sha256": "bfb4dea305e6ef73ed48c87e8c56abc74aa3d8c659394201edfe83f6ced54051",
+     "label": "V"
+    },
+    {
+     "quantity": "Gamma(N -> rho+ l_alpha^-) (GS): prefactor 1/(8 pi), twice BBGR Eq. (3.8)",
+     "kind": "formula",
+     "value": null,
+     "error": null,
+     "unit": "",
+     "locator": {
+      "kind": "equation",
+      "value": "Appendix A, unnumbered"
+     },
+     "quote": "\\Gamma\\l N\\to \\rho^+ l_\\alpha^- \\r&=\n\\frac{|U_\\alpha|^2}{8\\pi}\\frac{g^2_\\rho}{M^2_\\rho}G_F^2|V_{ud}|^2\nM_N^3\\cdot\\l \\l 1-\\frac{M_l^2}{M_N^2}\\r^2+\\frac{M_\\rho^2}{M_N^2}\n\\l 1+ \\frac{M_l^2-2M_\\rho^2}{M_N^2}\\r \\r\\\\&\\times \n\\sqrt{\\l 1-\\frac{\\l M_\\rho -M_l\\r^2}{M_N^2} \\r \n\\l 1-\\frac{\\l M_\\rho +M_l\\r^2}{M_N^2} \\r}\\;,",
+     "file": "sources/arxiv/0705.1729/rev-lepton_1.tex",
+     "sha256": "bfb4dea305e6ef73ed48c87e8c56abc74aa3d8c659394201edfe83f6ced54051",
+     "label": "V"
+    },
+    {
+     "quantity": "Gamma(N -> rho0 nu_alpha) (GS): prefactor 1/(16 pi), no kappa",
+     "kind": "formula",
+     "value": null,
+     "error": null,
+     "unit": "",
+     "locator": {
+      "kind": "equation",
+      "value": "Appendix A, unnumbered"
+     },
+     "quote": "\\Gamma\\l N\\to \\rho^0 \\nu_\\alpha \\r&=\n\\frac{|U_\\alpha|^2}{16\\pi}\\frac{g^2_\\rho}{M^2_\\rho}G_F^2\nM_N^3\\cdot\\l 1+ 2\\frac{M_\\rho^2}{M_N^2}\\r \n\\cdot\\l 1-\\frac{M_\\rho^2}{M_N^2}\\r^2\\;,",
+     "file": "sources/arxiv/0705.1729/rev-lepton_1.tex",
+     "sha256": "bfb4dea305e6ef73ed48c87e8c56abc74aa3d8c659394201edfe83f6ced54051",
+     "label": "V"
+    },
+    {
+     "quantity": "f_eta (GS), in units of f_pi",
+     "value": 1.2,
+     "error": null,
+     "unit": "f_pi",
+     "locator": {
+      "kind": "section",
+      "value": "Appendix A"
+     },
+     "quote": "where $G_F$ is Fermi coupling constant, $f_\\eta=1.2f_\\pi$,\n$f_{\\eta'}=-0.45f_\\pi$, $g_\\rho=0.102$~GeV$^2$~\\cite{PDG}",
+     "file": "sources/arxiv/0705.1729/rev-lepton_1.tex",
+     "sha256": "bfb4dea305e6ef73ed48c87e8c56abc74aa3d8c659394201edfe83f6ced54051",
+     "label": "V"
+    },
+    {
+     "quantity": "f_eta' (GS), in units of f_pi",
+     "value": -0.45,
+     "error": null,
+     "unit": "f_pi",
+     "locator": {
+      "kind": "section",
+      "value": "Appendix A"
+     },
+     "quote": "where $G_F$ is Fermi coupling constant, $f_\\eta=1.2f_\\pi$,\n$f_{\\eta'}=-0.45f_\\pi$",
+     "file": "sources/arxiv/0705.1729/rev-lepton_1.tex",
+     "sha256": "bfb4dea305e6ef73ed48c87e8c56abc74aa3d8c659394201edfe83f6ced54051",
+     "label": "V"
+    },
+    {
+     "quantity": "g_rho (GS)",
+     "value": 0.102,
+     "error": null,
+     "unit": "GeV^2",
+     "locator": {
+      "kind": "section",
+      "value": "Appendix A"
+     },
+     "quote": "where $G_F$ is Fermi coupling constant, $f_\\eta=1.2f_\\pi$,\n$f_{\\eta'}=-0.45f_\\pi$, $g_\\rho=0.102$~GeV$^2$~\\cite{PDG}",
+     "file": "sources/arxiv/0705.1729/rev-lepton_1.tex",
+     "sha256": "bfb4dea305e6ef73ed48c87e8c56abc74aa3d8c659394201edfe83f6ced54051",
+     "label": "V"
+    },
+    {
+     "quantity": "f_pi+ (GS)",
+     "value": 130,
+     "error": null,
+     "unit": "MeV",
+     "locator": {
+      "kind": "table",
+      "value": "Appendix A, unnumbered table"
+     },
+     "quote": "$H$ & $\\pi^+$ & $K^+$ & $D^+$ & $D_s$ & $B^+$ & $B_s$ & $B_c$ \\\\ \n\\hline\n$f_H$, MeV & 130 & 159.8 & 222.6 & 280.1 & 190 & 230 & 480 \\\\ \n\\hline\n$V_H$ & $V_{ud}$ & $V_{us}$ & $V_{cd}$ & $V_{cs}$ \n& $V_{ub}$ & $V_{us}$ & $V_{cb}$\\\\",
+     "file": "sources/arxiv/0705.1729/rev-lepton_1.tex",
+     "sha256": "bfb4dea305e6ef73ed48c87e8c56abc74aa3d8c659394201edfe83f6ced54051",
+     "label": "V"
+    },
+    {
+     "quantity": "f_K+ (GS)",
+     "value": 159.8,
+     "error": null,
+     "unit": "MeV",
+     "locator": {
+      "kind": "table",
+      "value": "Appendix A, unnumbered table"
+     },
+     "quote": "$H$ & $\\pi^+$ & $K^+$ & $D^+$ & $D_s$ & $B^+$ & $B_s$ & $B_c$ \\\\ \n\\hline\n$f_H$, MeV & 130 & 159.8 & 222.6 & 280.1 & 190 & 230 & 480 \\\\ \n\\hline\n$V_H$ & $V_{ud}$ & $V_{us}$ & $V_{cd}$ & $V_{cs}$ \n& $V_{ub}$ & $V_{us}$ & $V_{cb}$\\\\",
+     "file": "sources/arxiv/0705.1729/rev-lepton_1.tex",
+     "sha256": "bfb4dea305e6ef73ed48c87e8c56abc74aa3d8c659394201edfe83f6ced54051",
+     "label": "V"
+    },
+    {
+     "quantity": "f_D+ (GS)",
+     "value": 222.6,
+     "error": null,
+     "unit": "MeV",
+     "locator": {
+      "kind": "table",
+      "value": "Appendix A, unnumbered table"
+     },
+     "quote": "$H$ & $\\pi^+$ & $K^+$ & $D^+$ & $D_s$ & $B^+$ & $B_s$ & $B_c$ \\\\ \n\\hline\n$f_H$, MeV & 130 & 159.8 & 222.6 & 280.1 & 190 & 230 & 480 \\\\ \n\\hline\n$V_H$ & $V_{ud}$ & $V_{us}$ & $V_{cd}$ & $V_{cs}$ \n& $V_{ub}$ & $V_{us}$ & $V_{cb}$\\\\",
+     "file": "sources/arxiv/0705.1729/rev-lepton_1.tex",
+     "sha256": "bfb4dea305e6ef73ed48c87e8c56abc74aa3d8c659394201edfe83f6ced54051",
+     "label": "V"
+    },
+    {
+     "quantity": "f_Ds (GS)",
+     "value": 280.1,
+     "error": null,
+     "unit": "MeV",
+     "locator": {
+      "kind": "table",
+      "value": "Appendix A, unnumbered table"
+     },
+     "quote": "$H$ & $\\pi^+$ & $K^+$ & $D^+$ & $D_s$ & $B^+$ & $B_s$ & $B_c$ \\\\ \n\\hline\n$f_H$, MeV & 130 & 159.8 & 222.6 & 280.1 & 190 & 230 & 480 \\\\ \n\\hline\n$V_H$ & $V_{ud}$ & $V_{us}$ & $V_{cd}$ & $V_{cs}$ \n& $V_{ub}$ & $V_{us}$ & $V_{cb}$\\\\",
+     "file": "sources/arxiv/0705.1729/rev-lepton_1.tex",
+     "sha256": "bfb4dea305e6ef73ed48c87e8c56abc74aa3d8c659394201edfe83f6ced54051",
+     "label": "V"
+    },
+    {
+     "quantity": "f_B+ (GS)",
+     "value": 190,
+     "error": null,
+     "unit": "MeV",
+     "locator": {
+      "kind": "table",
+      "value": "Appendix A, unnumbered table"
+     },
+     "quote": "$H$ & $\\pi^+$ & $K^+$ & $D^+$ & $D_s$ & $B^+$ & $B_s$ & $B_c$ \\\\ \n\\hline\n$f_H$, MeV & 130 & 159.8 & 222.6 & 280.1 & 190 & 230 & 480 \\\\ \n\\hline\n$V_H$ & $V_{ud}$ & $V_{us}$ & $V_{cd}$ & $V_{cs}$ \n& $V_{ub}$ & $V_{us}$ & $V_{cb}$\\\\",
+     "file": "sources/arxiv/0705.1729/rev-lepton_1.tex",
+     "sha256": "bfb4dea305e6ef73ed48c87e8c56abc74aa3d8c659394201edfe83f6ced54051",
+     "label": "V"
+    },
+    {
+     "quantity": "f_Bs (GS)",
+     "value": 230,
+     "error": null,
+     "unit": "MeV",
+     "locator": {
+      "kind": "table",
+      "value": "Appendix A, unnumbered table"
+     },
+     "quote": "$H$ & $\\pi^+$ & $K^+$ & $D^+$ & $D_s$ & $B^+$ & $B_s$ & $B_c$ \\\\ \n\\hline\n$f_H$, MeV & 130 & 159.8 & 222.6 & 280.1 & 190 & 230 & 480 \\\\ \n\\hline\n$V_H$ & $V_{ud}$ & $V_{us}$ & $V_{cd}$ & $V_{cs}$ \n& $V_{ub}$ & $V_{us}$ & $V_{cb}$\\\\",
+     "file": "sources/arxiv/0705.1729/rev-lepton_1.tex",
+     "sha256": "bfb4dea305e6ef73ed48c87e8c56abc74aa3d8c659394201edfe83f6ced54051",
+     "label": "V"
+    },
+    {
+     "quantity": "f_Bc (GS)",
+     "value": 480,
+     "error": null,
+     "unit": "MeV",
+     "locator": {
+      "kind": "table",
+      "value": "Appendix A, unnumbered table"
+     },
+     "quote": "$H$ & $\\pi^+$ & $K^+$ & $D^+$ & $D_s$ & $B^+$ & $B_s$ & $B_c$ \\\\ \n\\hline\n$f_H$, MeV & 130 & 159.8 & 222.6 & 280.1 & 190 & 230 & 480 \\\\ \n\\hline\n$V_H$ & $V_{ud}$ & $V_{us}$ & $V_{cd}$ & $V_{cs}$ \n& $V_{ub}$ & $V_{us}$ & $V_{cb}$\\\\",
+     "file": "sources/arxiv/0705.1729/rev-lepton_1.tex",
+     "sha256": "bfb4dea305e6ef73ed48c87e8c56abc74aa3d8c659394201edfe83f6ced54051",
+     "label": "V"
+    },
+    {
+     "quantity": "Gamma(N -> 3 nu) summed over flavours (GS)",
+     "kind": "formula",
+     "value": null,
+     "error": null,
+     "unit": "",
+     "locator": {
+      "kind": "equation",
+      "value": "Appendix A, unnumbered"
+     },
+     "quote": "\\Gamma\\l N\\to \\sum_{\\alpha,\\beta}\\nu_\\alpha\\bar\\nu_\\beta \\nu_\\beta \\r&=\n\\frac{G_F^2M_N^5}{192\\pi^3}\\cdot\\sum_\\alpha |U_\\alpha|^2\\;,",
+     "file": "sources/arxiv/0705.1729/rev-lepton_1.tex",
+     "sha256": "bfb4dea305e6ef73ed48c87e8c56abc74aa3d8c659394201edfe83f6ced54051",
+     "label": "V"
+    },
+    {
+     "quantity": "Gamma(N -> l_alpha^- l_beta^+ nu_beta), alpha != beta (GS; one massive lepton approximation)",
+     "kind": "formula",
+     "value": null,
+     "error": null,
+     "unit": "",
+     "locator": {
+      "kind": "equation",
+      "value": "Appendix A, unnumbered"
+     },
+     "quote": "\\Gamma\\l N\\to l^-_{\\alpha\\neq\\beta}l^+_\\beta  \\nu_\\beta \\r&=\n\\frac{G_F^2M_N^5}{192\\pi^3}\\cdot |U_\\alpha|^2 \\l\n1-8x_l^2+8x_l^6-x_l^8-12x_l^4 \\log x_l^2 \\r\\;,~~~x_l=\\frac{{\\rm max }\\left[\n  M_{l_\\alpha},\\;M_{l_\\beta}\\right]}{M_N}\\;,",
+     "file": "sources/arxiv/0705.1729/rev-lepton_1.tex",
+     "sha256": "bfb4dea305e6ef73ed48c87e8c56abc74aa3d8c659394201edfe83f6ced54051",
+     "label": "V"
+    },
+    {
+     "quantity": "Gamma(N -> nu_alpha l_beta^+ l_beta^-) with C_1..C_4 (GS)",
+     "kind": "formula",
+     "value": null,
+     "error": null,
+     "unit": "",
+     "locator": {
+      "kind": "equation",
+      "value": "Appendix A, unnumbered"
+     },
+     "quote": "\\Gamma\\l N\\to \\nu_\\alpha l_\\beta^+l_\\beta^- \\r&=\n\\frac{G_F^2M_N^5}{192\\pi^3}\\cdot |U_\\alpha|^2 \\cdot \n\\Biggl[\\l\n  C_1\\cdot(1-\\delta_{\\alpha\\beta})+C_3\\cdot\\delta_{\\alpha\\beta}\\r  \n\\biggl(\n\\l 1-14x_l^2-2x_l^4-12x_l^6\\r\\sqrt{1-4x_l^2}\\\\&\n+12 x_l^4 \\l x_l^4-1\\r L \\biggr) \n+ 4 \n\\l C_2\\cdot(1-\\delta_{\\alpha\\beta}) +C_4\\cdot\\delta_{\\alpha\\beta}  \\r \n\\biggl( x_l^2 \\l 2+10 x_l^2-12 x_l^4\\r \\sqrt{1-4x_l^2} \\\\\\nonumber\n&+6x_l^4\\l 1-2 x_l^2+2x_l^4\\r L\\biggl)\\Biggr]\\;,\n\\end{align*}\n}\nwith \n{\\footnotesize\n\\[\nL=\\log\\left[\n\\frac{1-3x_l^2-\\l 1-x_l^2 \\r\\sqrt{1-4x_l^2}}\n{x_l^2\\l 1+\\sqrt{1-4 x_l^2}\\r}\\right]\\;,~~~~x_l\\equiv\\frac{M_l}{M_N}\\;,\n\\]\n}\nand\n{\\footnotesize\n\\begin{align*}\nC_1&=\\frac{1}{4}\\l 1-4\\sin^2\\theta_w+8\\sin^4\\theta_w\\r\\;,\n&C_2=\\frac{1}{2}\\sin^2\\theta_w\\l 2\\sin^2\\theta_w-1\\r\\;,\\\\\nC_3&=\\frac{1}{4}\\l 1+4\\sin^2\\theta_w+8\\sin^4\\theta_w\\r\\;,\n&C_4=\\frac{1}{2}\\sin^2\\theta_w\\l 2\\sin^2\\theta_w+1\\r\\;.",
+     "file": "sources/arxiv/0705.1729/rev-lepton_1.tex",
+     "sha256": "bfb4dea305e6ef73ed48c87e8c56abc74aa3d8c659394201edfe83f6ced54051",
+     "label": "V"
+    },
+    {
+     "quantity": "dBr(H+ -> l+ N)/dE_N (GS)",
+     "kind": "formula",
+     "value": null,
+     "error": null,
+     "unit": "",
+     "locator": {
+      "kind": "equation",
+      "value": "Eq. (B1)"
+     },
+     "quote": "\\frac{d\\Br\\l H^+\\to l_\\alpha^+ N\\r}{dE_N}\n&=\\tau_H\\cdot \n\\frac{G_F^2f_H^2M_HM_N^2}{8\\pi}\n|V_H|^2 |U_\\alpha|^2 \\cdot \n\\l \n1 - \\frac{M_N^2}{M_H^2} + 2 \\frac{M_l^2}{M_H^2} + \n\\frac{M_l^2}{M_N^2} \\l 1 - \\frac{M_l^2}{M_H^2} \\r\n\\r\\\\\\label{Sec3:5++}\n&\\times\n\\sqrt{\\l 1 + \\frac{M_{N}^2}{M_H^2} - \\frac{M_l^2}{M_H^2} \\r^2 - \n4\\frac{M_{N}^2}{M_H^2}}\\cdot \\delta\\l E_N-\\frac{M_H^2-M_l^2+M_N^2}{2M_H}\\r\n\\;,\n\\end{align}\n}\nwhere $\\tau_H$ is the meson life-time~\\cite{PDG}.",
+     "file": "sources/arxiv/0705.1729/rev-lepton_1.tex",
+     "sha256": "bfb4dea305e6ef73ed48c87e8c56abc74aa3d8c659394201edfe83f6ced54051",
+     "label": "V"
+    },
+    {
+     "quantity": "dBr(H -> H' l+ N)/dE_N in f_+, f_- (GS; contains typos: M_K, M_pi for M_H, M_H', and a missing + before the f_+^2 term)",
+     "kind": "formula",
+     "value": null,
+     "error": null,
+     "unit": "",
+     "locator": {
+      "kind": "equation",
+      "value": "Eq. (B2)"
+     },
+     "quote": "\\frac{d\\Br\\l H\\to H' l_\\alpha^+ N\\r}{dE_N} =\\tau_{H}\\cdot\n|U_\\alpha|^2\\cdot\\frac{|V_{HH'}|^2G_F^2}{64\\pi^3M_H^2}\n\\times \\int dq^2 \\Biggl( f^2_-(q^2)\\cdot \\l q^2\\l M_N^2+M_l^2 \\r -\\l\nM_N^2-M_l^2\\r^2 \\r \\\\ \n&\n+2f_+(q^2)f_-(q^2) \\l M_N^2\\l\n2M_H^2-2M_{H'}^2-4E_N M_H- M_l^2+M_N^2+q^2 \\r + M_l^2 \\l 4E_N M_H +\nM_l^2-M_N^2-q^2 \\r \\r\\\\ \n& \nf_+^2(q^2) \\biggl( \\l 4E_N M_K +\nM_l^2-M_N^2-q^2\\r \\l 2M_K^2-2M_\\pi^2-4E_N M_K- M_l^2+M_N^2+q^2 \\r \\\\ \n&\n- \\l 2M_K^2+2 M_\\pi^2 -q^2\\r\\l q^2-M_N^2-M_l^2\\r \\biggr) \\Biggr)\\;,\n\\end{split}\n\\end{equation}\n}\nwhere $q^2=(p_l+p_N)^2$ is momentum of leptonic pair, $V_{HH'}$ is\ncorresponding entry of CKM matrix  and $f_+(q^2)$, $f_-(q^2)$\nare dimensionless hadronic form factors~\\cite{PDG} can be found in literature.",
+     "file": "sources/arxiv/0705.1729/rev-lepton_1.tex",
+     "sha256": "bfb4dea305e6ef73ed48c87e8c56abc74aa3d8c659394201edfe83f6ced54051",
+     "label": "V"
+    },
+    {
+     "quantity": "dBr(H -> V l N)/dE_N with f_1..f_5 in terms of V, A0, A1, A2 (GS)",
+     "kind": "formula",
+     "value": null,
+     "error": null,
+     "unit": "",
+     "locator": {
+      "kind": "equation",
+      "value": "Eq. (B3)"
+     },
+     "quote": "\\frac{d\\Br \\l H\\to V l_\\alpha N\\r}{dE_N}\n=\\tau_{H}\\cdot |U_\\alpha|^2\\cdot\n\\frac{|V_{HV}|^2G_F^2}{32\\pi^3M_{H}} \\times\\int dq^2 \\biggl(\n\\frac{f_2^2}{2}\\l q^2-M_N^2 -M_l^2 +\\omega^2\\frac{\\Omega^2-\\omega^2}{M_V^2}\\r\n\\\\ \n+ \\frac{f_5^2}{2} \\l M_N^2+M_l^2\\r \\l q^2-M_N^2+M_l^2\\r\\l \\frac{\\Omega^4}{4M_V^2}-q^2\\r\n+ 2f_3^2 M_V^2 \\l \\frac{\\Omega^4}{4M_V^2}-q^2\\r \\l\nM_N^2+M_l^2-q^2+\\omega^2\\frac{\\Omega^2-\\omega^2}{M_V^2}\\r \\\\\n+2 f_3 f_5  \\l M_N^2 \\omega^2 + \\l \\Omega^2-\\omega^2\\r M_l^2\\r \\l \\frac{\\Omega^4}{4M_V^2}-q^2\\r \n+2 f_1 f_2 \\l q^2\\l2\\omega^2-\\Omega^2\\r+\\Omega^2\\l M_N^2-M_l^2\\r \\r \\\\\n+\\frac{f_2f_5}{2} \\l \\omega^2 \n\\frac{\\Omega^2}{M_V^2}\\l M_N^2-M_l^2\\r +\\frac{\\Omega^4}{M_V^2}M_l^2 +2\n\\l M_N^2-M_l^2\\r^2 - 2 q^2\\l M_N^2+M_l^2\\r \n\\r\n\\\\+ f_2f_3 \n\\l \n\\Omega^2\\omega^2\\frac{\\Omega^2-\\omega^2}{M_V^2}\n+2\\omega^2 \\l M_l^2-M_N^2\\r +\\Omega^2\\l M_N^2-M_l^2-q^2\\r\\r\n\\\\\n+f_1^2\n\\l\n\\Omega^4\\l q^2 -M_N^2+M_l^2\\r-2M_V^2\\l q^4-\\l M_N^2-M_l^2\\r^2\\r \n+2 \\omega^2\\Omega^2\\l M_N^2-q^2-M_l^2 \\r \n+2 \\omega^4  q^2\n\\r\\biggr)\\;,\n\\end{split}\n\\end{equation}\n}\nwhere \n$\\omega^2=M_{H}^2-M_V^2+M_N^2-M_l^2-2M_{H}E_N$ and \n$\\Omega^2=M_{H}^2-M_V^2-q^2$; form factors $f_i(q^2)$ can be  \nexpressed via standard \naxial form factors $A_0(q^2),A_1(q^2),A_2(q^2)$ and vector form\nfactor $V(q^2)$ as  \n{\\footnotesize\n\\begin{align*}\n&f_1=\\frac{V}{M_{H}+M_V}\\;,~~~f_2=\\l M_{H}+M_V\\r \\cdot\n    A_1\\;,~~~\nf_3=-\\frac{A_2}{M_{H}+M_V}\\;,\\\\\n&f_4=\\l M_V \\l 2A_0-A_1-A_2\\r+M_{H}\\l A_2-A_1\\r\n    \\r\\cdot\\frac{1}{q^2}\\;,~~~\nf_5=f_3+f_4\\;,\n\\end{align*}\n}\nwhich can be found in literature.",
+     "file": "sources/arxiv/0705.1729/rev-lepton_1.tex",
+     "sha256": "bfb4dea305e6ef73ed48c87e8c56abc74aa3d8c659394201edfe83f6ced54051",
+     "label": "V"
+    },
+    {
+     "quantity": "dBr(tau -> H N)/dE_N and dBr(tau -> rho N)/dE_N (GS)",
+     "kind": "formula",
+     "value": null,
+     "error": null,
+     "unit": "",
+     "locator": {
+      "kind": "equation",
+      "value": "Appendix B, unnumbered"
+     },
+     "quote": "\\frac{d\\Br \\l \\tau\\to H N\\r}{dE_N}&=\\tau_\\tau\\cdot \n\\frac{|U_\\tau|^2}{16\\pi}G_F^2|V_{H}|^2f_H^2\nM_\\tau^3\\cdot\\l \\l 1-\\frac{M_N^2}{M_\\tau^2}\\r^2-\\frac{M_H^2}{M_\\tau^2}\n\\l 1+ \\frac{M_N^2}{M_\\tau^2}\\r \\r\\\\&\\times \n\\sqrt{\\l 1-\\frac{\\l M_H -M_N\\r^2}{M_\\tau^2} \n\\r \\l 1-\\frac{\\l M_H +M_N\\r^2}{M_\\tau^2} \\r}\\cdot \\delta\\l\nE_N-\\frac{M_\\tau^2-M_H^2+M_N^2}{2M_\\tau}\\r  \\;,\\\\\n\\frac{d\\Br \\l \\tau\\to \\rho N\\r}{dE_N}&=\\tau_\\tau\\cdot \n\\frac{|U_\\tau|^2}{8\\pi}\\frac{g^2_\\rho}{M^2_\\rho}G_F^2|V_{ud}|^2\nM_\\tau^3\\cdot\\l \\l 1-\\frac{M_N^2}{M_\\tau^2}\\r^2+\\frac{M_\\rho^2}{M_\\tau^2}\n\\l 1+ \\frac{M_N^2-2M_\\rho^2}{M_\\tau^2}\\r \\r\\\\&\\times \n\\sqrt{\\l 1-\\frac{\\l M_\\rho -M_N\\r^2}{M_\\tau^2} \\r \n\\l 1-\\frac{\\l M_\\rho +M_N\\r^2}{M_\\tau^2} \\r}\\cdot \\delta\\l\nE_N-\\frac{M_\\tau^2-M_\\rho^2+M_N^2}{2M_\\tau}\\r",
+     "file": "sources/arxiv/0705.1729/rev-lepton_1.tex",
+     "sha256": "bfb4dea305e6ef73ed48c87e8c56abc74aa3d8c659394201edfe83f6ced54051",
+     "label": "V"
+    },
+    {
+     "quantity": "Content of the GS Erratum and Addendum, JHEP 11 (2013) 101 (which formulas or constants it corrects)",
+     "kind": "formula",
+     "value": null,
+     "error": null,
+     "unit": "",
+     "locator": {
+      "kind": "page",
+      "value": "JHEP 11 (2013) 101, doi:10.1007/JHEP11(2013)101"
+     },
+     "quote": "",
+     "file": null,
+     "sha256": null,
+     "label": "U",
+     "note": "Not on arXiv (0705.1729 has only v1, v2 of 2007); Springer page blocked automated access and returned a paywalled preview. Must be read from the journal before any GS formula is used."
+    }
+   ]
+  },
+  {
+   "key": "Coloma2021",
+   "texkey": "Coloma:2020lgy",
+   "inspire_recid": 1805773,
+   "arxiv": "2007.03701",
+   "arxiv_version": 5,
+   "doi": "10.1140/epjc/s10052-021-08861-y",
+   "journal": "Eur. Phys. J. C 81 (2021) 78",
+   "year": 2021,
+   "title": "GeV-scale neutrinos: interactions with mesons and DUNE sensitivity",
+   "first_author": "Coloma, Pilar",
+   "collaboration": null,
+   "arxiv_license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+   "erratum": null,
+   "arxiv_comments": "v5: Minor modifications. Published in EPJC. FeynRules models in ancillary files",
+   "quantity": "Independent rederivation of HNL-meson rates; corrected neutral-vector (omega, phi) couplings relative to BBGR",
+   "use": "alternative / cross-check: candidate default for the omega and phi neutral-current couplings, pending an independent check",
+   "values": [
+    {
+     "quantity": "Gamma(N -> V nu), neutral vector (Coloma et al.)",
+     "kind": "formula",
+     "value": null,
+     "error": null,
+     "unit": "",
+     "locator": {
+      "kind": "equation",
+      "value": "Eq. (5.5)"
+     },
+     "quote": "\\Gamma(N_4\\rightarrow V \\nu)&=& \\displaystyle\\sum_{j} \\dfrac{G_F^2 M_4^3}{32\\pi m_V^2}f_V^2 g_V^2 \\vert C_{4j}\\vert^2\\left(1+ 2 x_V^2\\right)\\left(1-x_V^2\\right)^2 \\,,\n\\label{eq:width_N_V_nu}",
+     "file": "sources/arxiv/2007.03701/CFMGLHGP.tex",
+     "sha256": "362fa9f683cf28afdf66254fe4225145b5d1875b703d9f04575fc671b2f7b4c1",
+     "label": "V"
+    },
+    {
+     "quantity": "g_V factors for rho0, omega, phi (Coloma et al.), cf. kappa_h in BBGR Table 9",
+     "kind": "convention",
+     "value": null,
+     "error": null,
+     "unit": "",
+     "locator": {
+      "kind": "table",
+      "value": "Table 4"
+     },
+     "quote": "$N_4\\rightarrow \\rho^0 \\nu$ & $N_4\\rightarrow \\omega \\nu$ &$N_4\\rightarrow \\phi \\nu$\\\\  \\hline \\hline \n$1-2 s_w^2$  & $-\\dfrac{2 s_w^2}{3}$ & $-\\sqrt{2}\\left(\\dfrac{1}{2}-\\dfrac{2 s_w^2}{3}\\right)$  \\\\[2mm]\n\\hline\n\\end{tabular}\n\\end{center}\n\\caption{Expressions $g_V$ entering the heavy neutrino decay widths into neutral vector mesons, Eq.~(\\ref{eq:width_N_V_nu}).}\n\\label{tab:gV}",
+     "file": "sources/arxiv/2007.03701/CFMGLHGP.tex",
+     "sha256": "362fa9f683cf28afdf66254fe4225145b5d1875b703d9f04575fc671b2f7b4c1",
+     "label": "V"
+    },
+    {
+     "quantity": "Gamma(N -> P nu), neutral pseudoscalar (Coloma et al.): same 1/(32 pi) as BBGR Eq. (3.7)",
+     "kind": "formula",
+     "value": null,
+     "error": null,
+     "unit": "",
+     "locator": {
+      "kind": "equation",
+      "value": "Eq. (5.1)"
+     },
+     "quote": "\\Gamma(N_4\\rightarrow P \\nu)&=& \\displaystyle\\sum_{j} \\dfrac{G_F^2 M_4^3}{32\\pi}f_P^2\\vert C_{4j}\\vert^2\\left(1-x_P^2\\right)^2 \\,,\n\\label{eq:width_N_P_nu}",
+     "file": "sources/arxiv/2007.03701/CFMGLHGP.tex",
+     "sha256": "362fa9f683cf28afdf66254fe4225145b5d1875b703d9f04575fc671b2f7b4c1",
+     "label": "V"
+    },
+    {
+     "quantity": "Vector decay constants from V -> e+e- (normalisation of f_V)",
+     "kind": "convention",
+     "value": null,
+     "error": null,
+     "unit": "",
+     "locator": {
+      "kind": "equation",
+      "value": "Eqs. (C.1)-(C.4)"
+     },
+     "quote": "j_{\\mathrm{EM}, \\mu}^{V} = i e\\left[ j_{\\rho, \\mu}^{V}  + \\frac{1}{3} j_{\\omega, \\mu}^{V} -\\frac{\\sqrt{2}}{3}  j_{\\phi, \\mu}^{V}  \\right] \\, .\n\\end{equation}\nThis allows to compute the width for the vector meson decays into $e^- e^+$ pairs mediated by a photon, as\n\\begin{eqnarray}\n\\label{eq:rho-ee}\n\\Gamma(\\rho \\to e^+ e^-) & = & \\frac{2\\pi}{3}\\frac{\\alpha^2 f_\\rho^2}{m_\\rho^3} \\, , \\\\\n\\label{eq:omega-ee}\n\\Gamma(\\omega \\to e^+ e^-) & = & \\frac{2\\pi}{27}\\frac{\\alpha^2 f_\\omega^2}{m_\\omega^3} \\, , \\\\\n\\label{eq:phi-ee}",
+     "file": "sources/arxiv/2007.03701/CFMGLHGP.tex",
+     "sha256": "362fa9f683cf28afdf66254fe4225145b5d1875b703d9f04575fc671b2f7b4c1",
+     "label": "V"
+    },
+    {
+     "quantity": "Stated discrepancies with BBGR (omega, phi couplings) and with GS (factor 2 in vector rates, no sin^2 dependence, f_eta, f_eta')",
+     "kind": "convention",
+     "value": null,
+     "error": null,
+     "unit": "",
+     "locator": {
+      "kind": "section",
+      "value": "Section 5.4"
+     },
+     "quote": "\\item Overall, we find a relatively good agreement with Ref.~\\cite{Bondarenko:2018ptm} for the meson decay constants and for most vertices involving heavy neutrinos, with the exception of the couplings to $\\omega$ and $\\phi$ mesons, for which we find different expressions in terms of $\\sin^2\\theta_w$ (see our Tab.~\\ref{tab:gV}, in comparison with Tab.~9 in Ref.~\\cite{Bondarenko:2018ptm}). \n\\item We find that the expressions in Ref.~\\cite{Gorbunov:2007ak} for the HNL decay into vector mesons have an extra factor 2 with respect to our results, both for the neutral and the charged channels. Also, their expressions for the decay into neutral vector mesons seem not to include a dependence on $\\sin^2\\theta_w$ (see our definitions for $g_V$ in Tab.~\\ref{tab:gV}). Finally, there are significant differences in the values reported  in Ref.~\\cite{Gorbunov:2007ak} for the neutral pseudoscalar meson decay constants $f_\\eta$ and $f_{\\eta'}$.",
+     "file": "sources/arxiv/2007.03701/CFMGLHGP.tex",
+     "sha256": "362fa9f683cf28afdf66254fe4225145b5d1875b703d9f04575fc671b2f7b4c1",
+     "label": "V"
+    },
+    {
+     "quantity": "f_rho (Coloma et al., from rho -> ee)",
+     "value": 0.171,
+     "error": null,
+     "unit": "GeV^2",
+     "locator": {
+      "kind": "table",
+      "value": "Table 1"
+     },
+     "quote": "$f_{\\pi}$ & 0.130 GeV & $f_{\\rho}$ & 0.171 GeV$^2$\\\\\n$f_{K}$ &  0.156 GeV     & $f_{\\omega}$ & 0.155 GeV$^2$\\\\\n$f_{D}$ &   0.212 GeV   & $f_{\\phi}$ &0.232 GeV$^2$\\\\\n$f_{D_s}$ &  0.249 GeV & $f_{K^*}$ & 0.178 GeV$^2$",
+     "file": "sources/arxiv/2007.03701/CFMGLHGP.tex",
+     "sha256": "362fa9f683cf28afdf66254fe4225145b5d1875b703d9f04575fc671b2f7b4c1",
+     "label": "V"
+    },
+    {
+     "quantity": "f_omega (Coloma et al.)",
+     "value": 0.155,
+     "error": null,
+     "unit": "GeV^2",
+     "locator": {
+      "kind": "table",
+      "value": "Table 1"
+     },
+     "quote": "$f_{\\pi}$ & 0.130 GeV & $f_{\\rho}$ & 0.171 GeV$^2$\\\\\n$f_{K}$ &  0.156 GeV     & $f_{\\omega}$ & 0.155 GeV$^2$\\\\\n$f_{D}$ &   0.212 GeV   & $f_{\\phi}$ &0.232 GeV$^2$\\\\\n$f_{D_s}$ &  0.249 GeV & $f_{K^*}$ & 0.178 GeV$^2$",
+     "file": "sources/arxiv/2007.03701/CFMGLHGP.tex",
+     "sha256": "362fa9f683cf28afdf66254fe4225145b5d1875b703d9f04575fc671b2f7b4c1",
+     "label": "V"
+    },
+    {
+     "quantity": "f_phi (Coloma et al.)",
+     "value": 0.232,
+     "error": null,
+     "unit": "GeV^2",
+     "locator": {
+      "kind": "table",
+      "value": "Table 1"
+     },
+     "quote": "$f_{\\pi}$ & 0.130 GeV & $f_{\\rho}$ & 0.171 GeV$^2$\\\\\n$f_{K}$ &  0.156 GeV     & $f_{\\omega}$ & 0.155 GeV$^2$\\\\\n$f_{D}$ &   0.212 GeV   & $f_{\\phi}$ &0.232 GeV$^2$\\\\\n$f_{D_s}$ &  0.249 GeV & $f_{K^*}$ & 0.178 GeV$^2$",
+     "file": "sources/arxiv/2007.03701/CFMGLHGP.tex",
+     "sha256": "362fa9f683cf28afdf66254fe4225145b5d1875b703d9f04575fc671b2f7b4c1",
+     "label": "V"
+    },
+    {
+     "quantity": "f_K* (Coloma et al.)",
+     "value": 0.178,
+     "error": null,
+     "unit": "GeV^2",
+     "locator": {
+      "kind": "table",
+      "value": "Table 1"
+     },
+     "quote": "$f_{\\pi}$ & 0.130 GeV & $f_{\\rho}$ & 0.171 GeV$^2$\\\\\n$f_{K}$ &  0.156 GeV     & $f_{\\omega}$ & 0.155 GeV$^2$\\\\\n$f_{D}$ &   0.212 GeV   & $f_{\\phi}$ &0.232 GeV$^2$\\\\\n$f_{D_s}$ &  0.249 GeV & $f_{K^*}$ & 0.178 GeV$^2$",
+     "file": "sources/arxiv/2007.03701/CFMGLHGP.tex",
+     "sha256": "362fa9f683cf28afdf66254fe4225145b5d1875b703d9f04575fc671b2f7b4c1",
+     "label": "V"
+    },
+    {
+     "quantity": "f_eta effective (Coloma et al.)",
+     "value": 81.6,
+     "error": null,
+     "unit": "MeV",
+     "locator": {
+      "kind": "section",
+      "value": "Section 5.1.1, after Eq. (5.2)"
+     },
+     "quote": "this leads to the ``effective decay constants'' $f_\\eta \\simeq 81.6~\\mathrm{MeV}$ and $f_{\\eta'} \\simeq - 94.6~\\mathrm{MeV}$",
+     "file": "sources/arxiv/2007.03701/CFMGLHGP.tex",
+     "sha256": "362fa9f683cf28afdf66254fe4225145b5d1875b703d9f04575fc671b2f7b4c1",
+     "label": "V"
+    },
+    {
+     "quantity": "f_eta' effective (Coloma et al.)",
+     "value": -94.6,
+     "error": null,
+     "unit": "MeV",
+     "locator": {
+      "kind": "section",
+      "value": "Section 5.1.1, after Eq. (5.2)"
+     },
+     "quote": "this leads to the ``effective decay constants'' $f_\\eta \\simeq 81.6~\\mathrm{MeV}$ and $f_{\\eta'} \\simeq - 94.6~\\mathrm{MeV}$",
+     "file": "sources/arxiv/2007.03701/CFMGLHGP.tex",
+     "sha256": "362fa9f683cf28afdf66254fe4225145b5d1875b703d9f04575fc671b2f7b4c1",
+     "label": "V"
+    }
+   ]
+  }
+ ],
+ "open_items": [
+  "GS erratum not read (label U). Gorbunov and Shaposhnikov, Erratum and Addendum, JHEP 11 (2013) 101, doi:10.1007/JHEP11(2013)101 (INSPIRE recid 750433 lists it). It is not on arXiv (0705.1729 has v1 and v2, both 2007), and Springer refused automated access. Read it before using any GS formula or constant, even as a cross-check.",
+  "BBGR has no erratum. INSPIRE recid 1674321 lists none, and the arXiv v3 comment is only 'journal version'. A diff of the v2 and v3 TeX shows two formula fixes in v3: Eq. (2.7), Gamma(tau -> N h_V), changes the sign of the y_h^2 term from - to +, and Eq. (3.9) changes g_rho to g_h. The appendices file is identical in v2 and v3, so Eq. (B.37) still has the g_rho typo. Use Eq. (3.9).",
+  "Neutral-vector couplings, BBGR Table 9 against Coloma et al. 2021 (arXiv:2007.03701v5, Table 4 and Sec. 5.4). Coloma et al. state that they agree with BBGR except for the omega and phi couplings. For rho0 both papers give kappa = 1 - 2 s_w^2. For omega, BBGR has kappa = (4/3) s_w^2 and Coloma has g_V = -2 s_w^2/3. For phi, BBGR has (4/3) s_w^2 - 1 and Coloma has -sqrt2 (1/2 - 2 s_w^2/3). With their own decay constants (BBGR 0.153 and 0.234 GeV^2; Coloma 0.155 and 0.232 GeV^2) and s_w^2 = 0.23, BBGR's Gamma(N -> omega nu) is about 3.9 times Coloma's and Gamma(N -> phi nu) about 2.0 times. These ratios are my arithmetic, not quoted. A quick check from BBGR's own Z couplings, Eqs. (B.15)-(B.17), gives (v_u + v_d) = -2 s_w^2/3 for the u ubar + d dbar component, which supports Coloma's omega factor if g_omega is normalised through Gamma(omega -> ee) as in Coloma Eq. (C.3). That check is not a derivation. An independent derivation, stating the g_V normalisation, is needed before the omega and phi records ship.",
+  "BBGR does not say how g_omega = 0.153 GeV^2 (taken from Atre et al. 2009) or g_phi = 0.234 GeV^2 (from Ebert et al. 2006) is normalised relative to its Eq. (B.36). The omega and phi rates cannot be fixed until this is settled. Extract g_V from the PDG V -> e+e- widths with an explicit EM-current normalisation, as Coloma et al. do in App. C.",
+  "N -> P0 nu: BBGR Eq. (3.7), GS App. A and Coloma Eq. (5.1) all have G_F^2 f^2 M^3/(32 pi). BBGR and Coloma both say Atre et al. 2009 and Helo et al. 2010 are a factor 2 lower, so Atre/Helo should not be used for this channel.",
+  "f_eta and f_eta' (neutral-current constants, BBGR Eq. (B.32) convention). BBGR gives 81.7(3.1) MeV and -94.7(4.0) MeV, and Coloma 81.6 and -94.6 MeV, both from the Escribano et al. 2015 mixing parameters. GS give 1.2 f_pi and -0.45 f_pi, which changes Gamma(N -> eta nu) by about (1.2/0.63)^2 = 3.6 and Gamma(N -> eta' nu) by about (0.45/0.73)^2 = 0.38 (my arithmetic). The record should derive these from the eta/eta' mixing source directly and not copy either paper.",
+  "N -> rho+ l: BBGR Eq. (3.8) has prefactor 1/(16 pi) with g_rho = 0.162 GeV^2. GS App. A has 1/(8 pi) with g_rho = 0.102 GeV^2. The kinematic factors are algebraically identical. Coloma et al. Sec. 5.4 says GS have an extra factor 2 in both the charged and the neutral vector channels. The net GS/BBGR ratio is 2 (0.102/0.162)^2 = 0.79 (my arithmetic), which is the '~25%' difference BBGR attribute to g_rho alone. tau -> rho N shows the same pattern (GS 1/(8 pi), BBGR Eq. (2.7) 1/(16 pi)), although BBGR write that their tau results 'fully agree' with GS.",
+  "N -> rho0 nu: GS have g_rho^2/(16 pi m^2) with no kappa. BBGR Eq. (3.9) has kappa^2 g^2/(32 pi m^2) with kappa = 1 - 2 s_w^2. The ratio GS/BBGR is about 2.7 (my arithmetic, s_w^2 = 0.23). BBGR note that their rho0 result differs from both GS and Atre and that the source is unknown. Coloma et al. agree with BBGR's rho0 factor.",
+  "GS Eq. (B2), the semileptonic P -> P' l N rate, has visible typos: M_K and M_pi appear where M_H and M_H' are meant, and the '+' before the f_+^2 term is missing. GS Eq. (B3) uses an f_1...f_5 basis. Neither was checked algebraically against BBGR Eqs. (A.17)-(A.32), and BBGR only say that they reproduce GS. The P -> P' l N and P -> V' l N formulas need an independent check, for example the SM limit with massless N and the tool's own phase-space integration, as the design doc already requires.",
+  "Minor BBGR inconsistencies. (i) Eq. (A.10) defines f_h with Ubar gamma gamma5 D, but the current in Eq. (A.3) is Dbar gamma(1-gamma5) U. Only |f_h|^2 enters, so the rates are unaffected. (ii) The Table 10 caption says D -> pi, D -> K, but the table holds K -> pi parameters. (iii) Eq. (C.29) puts the M_P pole in A0 but scales sigma and xi with M_V. Transcribe it as printed. (iv) f_0^{Ds eta} = f_+^{Ds eta} is an assumption, and Bs -> Ds reuses the B -> D parameters. (v) The C_K = 1/sqrt2 factors for pi0 and rho0 in Eqs. (A.17) and (A.23) must not be double-counted with a form-factor normalisation that already contains the isospin factor.",
+  "The form-factor and decay-constant inputs in BBGR Tables 7-14 are dated (PDG 2016, FLAG 2016, Rosner-Stone 2015, Melikhov-Stech 2000, Ebert et al. 2006, Faustov 2014). They are recorded as cross-checks only. The records should use the collection's FLAG 2024 / BSZ / PDG 2026 inputs.",
+  "Exclusive to inclusive switch. BBGR give no sharp mass. They say single-meson channels are enough below 1 GeV (Sec. 3.2.3), that single-meson states saturate the hadronic width until about 1.5 GeV (Sec. 4), and that the quark-level width with Delta_QCD (Eqs. (3.10)-(3.11), alpha_s(M_N), 3-loop tau formula) is larger above about 2 GeV. Coloma et al. (Sec. 5.3) and the HNL FORESEE paper (arXiv:2405.07330) switch at 1.0 GeV and add a sqrt(1 - 4 m_K^2/M^2) factor to nu s sbar. The tool must state its choice. Delta_QCD is an estimate whose accuracy BBGR do not give beyond 'smaller than 30%' for M_N >~ 1 GeV.",
+  "Majorana versus Dirac. BBGR (Sec. 3) and GS (App. A) quote decay widths without the charge-conjugated channels and say to multiply by 2 for a Majorana N. Branching ratios are unchanged. Production rates are per channel. Each tool output must state which convention it uses. arXiv:2405.07330 notes that factor-2 discrepancies in the literature come from such conventions.",
+  "GS f_H table lists B_s with V_us. B_s has no two-body leptonic decay to N through a charged current, so this looks like an error in GS. Cross-check use only."
+ ]
+}

@@ -16,9 +16,11 @@ arbitrary code on import -- they instantiate objects and import the model
 package -- so both modules parse them with ``ast`` instead, which executes
 nothing and tolerates the formatting UFO writers actually emit.
 
-Mostly library, plus one tool. InspectUFOTool exposes the reading side,
+Mostly library, plus two tools. InspectUFOTool exposes the reading side,
 because the agent that most needs it is the one holding a UFO it just compiled
-and no way to look inside; everything else here is called by other tools.
+and no way to look inside; CheckUFOCouplingsTool compares its couplings with
+the Feynman rules they should implement. Everything else here is called by
+other tools.
 
     fold_number               — a numeric literal or BinOp, as an exact Fraction
     parse_particles           — particle declarations, statically
@@ -43,6 +45,12 @@ and no way to look inside; everything else here is called by other tools.
     parse_lorentz             — Lorentz structures: spins and tensor string
     read_slha                 — an SLHA card as {(block, codes): value}
     card_overrides            — a card as external-parameter overrides
+    couplings_by_particles    — couplings summed per particle set and structure
+    check_couplings           — those against expected expressions
+    ufo_objects / object_at   — a file's objects with their line spans, read
+                                as text so a file that does not parse still maps
+    duplicate_parameters      — names parameters.py defines twice
+    unordered_couplings       — couplings with the placeholder order {'1': n}
 """
 
 from .parser import (
@@ -63,6 +71,12 @@ from .evaluate import (
     ufo_gauge,
     vertex_couplings,
 )
+from .import_checks import (
+    duplicate_parameters,
+    object_at,
+    ufo_objects,
+    unordered_couplings,
+)
 from .lorentz import parse_lorentz
 from .cards import card_overrides, read_slha
 from .width_gate import (
@@ -73,6 +87,8 @@ from .width_gate import (
     parse_external_params,
     safe_eval_width,
 )
+
+from .check_couplings import check_couplings, couplings_by_particles
 
 __all__ = [
     "card_overrides",
@@ -98,4 +114,10 @@ __all__ = [
     "parse_decays",
     "parse_external_params",
     "safe_eval_width",
+    "check_couplings",
+    "couplings_by_particles",
+    "duplicate_parameters",
+    "object_at",
+    "ufo_objects",
+    "unordered_couplings",
 ]

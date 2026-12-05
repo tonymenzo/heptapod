@@ -24,6 +24,9 @@ where each object is
      "masked": [i, ...],
      "total": {"sumw": s, "entries": n}}           histograms and counters
 
+An object binned in a discrete axis (Rivet 4's BinnedHisto<s> and
+BinnedEstimate<s>, for a jet multiplicity or a list of channels) carries
+"labels", one per bin, in place of "edges" and "bins", and "discrete": true.
 Two-dimensional objects carry "edges_y" and row-major "values"; anything
 else is listed with its type only. Errors are the total of every error
 source, positive, so a symmetric error appears in both columns. It handles
@@ -36,7 +39,12 @@ Usage: yoda_dump.py [--patterns P1,P2] FILE [FILE ...]
 import argparse
 import json
 import math
+import re
 import sys
+
+# A one-axis binned object whose axis is not continuous: "BinnedHisto<s>",
+# "BinnedEstimate<i>". A continuous axis is written as Histo1D or Estimate1D.
+_DISCRETE_1D = re.compile(r"^Binned(Estimate|Histo|Profile)<[^,>]+>$")
 
 
 def _call(obj, *names, default=None):
@@ -152,6 +160,31 @@ def _histo_1d(obj, record):
         pass
 
 
+def _discrete_1d(obj, record, estimate):
+    bins = obj.bins()
+    record["labels"] = [str(e) for e in obj.xEdges()]
+    record["discrete"] = True
+    record["masked"] = [
+        i for i, b in enumerate(bins) if _call(b, "isMasked", default=False)
+    ]
+    if estimate:
+        record["values"] = [
+            _float(_call(b, "val", default=float("nan"))) for b in bins
+        ]
+        errors = [_bin_errors(b) for b in bins]
+        record["err_down"] = [_float(d) for d, _ in errors]
+        record["err_up"] = [_float(u) for _, u in errors]
+        return
+    record["sumw"] = [_float(b.sumW()) for b in bins]
+    record["sumw2"] = [_float(b.sumW2()) for b in bins]
+    record["entries"] = [_float(b.numEntries()) for b in bins]
+    record["total"] = {
+        "sumw": _float(_call(obj, "sumW", default=0.0)),
+        "sumw2": _float(_call(obj, "sumW2", default=0.0)),
+        "entries": _float(_call(obj, "numEntries", default=0.0)),
+    }
+
+
 def _estimate_0d(obj, record):
     record["values"] = [_float(_call(obj, "val", default=float("nan")))]
     down, up = _bin_errors(obj)
@@ -231,6 +264,10 @@ def dump_object(path, obj):
             "BinnedProfile2D",
         ):
             _binned_2d(obj, record, estimate=False)
+        elif _DISCRETE_1D.match(kind):
+            _discrete_1d(
+                obj, record, estimate=kind.startswith("BinnedEstimate")
+            )
         else:
             record["unsupported"] = True
     except Exception as e:  # one odd object must not sink the whole dump

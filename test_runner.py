@@ -323,7 +323,7 @@ def main():
     )
     parser.add_argument(
         "--only",
-        choices=["prereqs", "conversions", "kinematics", "reconstruction", "delta_r_filter", "feynrules", "frgen", "validate", "jobs", "reverse", "mg5", "event_io", "events", "delphes", "rivet", "pythia", "sherpa", "cpp", "generators", "llm", "pdg", "inspire", "hepdata", "arxiv", "units", "nda", "wolfram", "eda", "feyngraph", "llp", "logging"],
+        choices=["prereqs", "conversions", "kinematics", "reconstruction", "delta_r_filter", "feynrules", "frgen", "validate", "jobs", "reverse", "mg5", "event_io", "events", "lhe", "ufo", "delphes", "rivet", "truth", "selection", "pythia", "sherpa", "cpp", "generators", "llm", "pdg", "inspire", "hepdata", "arxiv", "figures", "units", "nda", "wolfram", "form", "algebra", "ufoform", "ufoform_mg", "martin", "eda", "eft", "feyngraph", "llp", "logging"],
         help="Run only tests for specified component (prereqs = prerequisites check only)"
     )
     parser.add_argument(
@@ -401,6 +401,14 @@ def main():
             "script": REPO_ROOT / "tools" / "events" / "test_convert.py",
             "description": "Event dataset conversion (ROOT, HepMC3, JSONL; HepMC3 from generation)"
         },
+        "lhe": {
+            "script": REPO_ROOT / "tools" / "events" / "test_lhe.py",
+            "description": "LHE reading and summary (cross section, compositions, intermediates, weights)"
+        },
+        "ufo": {
+            "script": REPO_ROOT / "tools" / "ufo" / "test_check_couplings.py",
+            "description": "UFO couplings against expected Feynman rules"
+        },
         "delphes": {
             "script": REPO_ROOT / "tools" / "delphes" / "test_delphes.py",
             "description": "Delphes fast simulation (the real-binary chain runs when DELPHES_DIR is set)"
@@ -408,6 +416,14 @@ def main():
         "rivet": {
             "script": REPO_ROOT / "tools" / "rivet" / "test_rivet.py",
             "description": "Rivet tools (analysis catalogue, run checks, comparison statistics, plots; the real chain runs when RIVET_PATH is set)"
+        },
+        "truth": {
+            "script": REPO_ROOT / "tools" / "truth" / "test_truth.py",
+            "description": "Truth-level objects (Rivet definitions, readers, anti-kt, response)"
+        },
+        "selection": {
+            "script": REPO_ROOT / "tools" / "selection" / "test_selection.py",
+            "description": "Declared selections (format checks, cuts, categories, weights, tool)"
         },
         "event_io": {
             "script": REPO_ROOT / "tools" / "tests" / "test_event_io.py",
@@ -435,6 +451,11 @@ def main():
         "cpp": {
             "script": REPO_ROOT / "tools" / "cpp" / "test_cpp.py",
             "description": "Local Pythia 8 / Sherpa installs (wheel markers, C++ drivers, program tools)"
+        },
+        "eft": {
+            "script": REPO_ROOT / "tools" / "eft" / "tests" / "test_eft.py",
+            "description": "EFT tools (WCxf read/write/translate, wilson running and matching, SMEFTsim U35 cards)",
+            "use_pytest": True,
         },
         "pdg": {
             "script": REPO_ROOT / "tools" / "pdg" / "tests" / "test_pdg_tool.py",
@@ -464,6 +485,11 @@ def main():
             ],
             "description": "arXiv tools (search, PDF retrieval, LaTeX e-print source)"
         },
+        "figures": {
+            "script": REPO_ROOT / "tools" / "figures" / "test_digitize_figure.py",
+            "description": "DigitizeFigure (vector figure calibration and curve extraction; needs poppler and ghostscript, and matplotlib for the synthetic figures)",
+            "use_pytest": True,
+        },
         "units": {
             "script": REPO_ROOT / "tools" / "units" / "tests" / "test_units.py",
             "description": "Unit conversion tools (natural units, metric prefix conversions)"
@@ -472,6 +498,8 @@ def main():
             "scripts": [
                 REPO_ROOT / "tools" / "nda" / "tests" / "test_branching_ratio.py",
                 REPO_ROOT / "tools" / "nda" / "tests" / "test_nda_dict_coupling.py",
+                REPO_ROOT / "tools" / "nda" / "tests" / "test_nda_coupling_dimension.py",
+                REPO_ROOT / "tools" / "nda" / "tests" / "test_nda_massless_vectors.py",
                 REPO_ROOT / "tools" / "nda" / "tests" / "test_nda_formula.py",
                 REPO_ROOT / "tools" / "nda" / "tests" / "test_symbolic_diagram.py",
             ],
@@ -500,6 +528,72 @@ def main():
                 REPO_ROOT / "tools" / "wolfram" / "tests" / "test_independence.py",
             ],
             "description": "Wolfram tools (generic wolframscript execution, structured-result parsing)"
+        },
+        # The generic FORM runner. Parsing tests need nothing; execution
+        # tests skip when no form binary is found.
+        "form": {
+            "use_pytest": True,
+            "scripts": [
+                REPO_ROOT / "tools" / "form" / "tests" / "test_form_runner.py",
+                REPO_ROOT / "tools" / "form" / "tests" / "test_run_form_tool.py",
+                REPO_ROOT / "tools" / "form" / "tests" / "test_independence.py",
+            ],
+            "description": "FORM tools (generic form/tform execution, structured-result parsing)"
+        },
+        # Structured FORM tools: textbook color sums and Dirac traces.
+        "algebra": {
+            "use_pytest": True,
+            "scripts": [
+                REPO_ROOT / "tools" / "algebra" / "tests" / "test_color_factor.py",
+                REPO_ROOT / "tools" / "algebra" / "tests" / "test_dirac_trace.py",
+            ],
+            "description": "Algebra tools (SU(N) color factors and Dirac traces via FORM)"
+        },
+        # UFO -> FORM squared amplitudes: textbook QED/QCD, closed-form
+        # rates, diagram counts. Needs FORM and MadGraph's sm UFO (mg5_path).
+        "ufoform": {
+            "use_pytest": True,
+            "scripts": [
+                REPO_ROOT / "tools" / "ufoform" / "tests" / "test_tensor.py",
+                REPO_ROOT / "tools" / "ufoform" / "tests" / "test_model_and_diagrams.py",
+                REPO_ROOT / "tools" / "ufoform" / "tests" / "test_textbook.py",
+                REPO_ROOT / "tools" / "ufoform" / "tests" / "test_color_matrix.py",
+                REPO_ROOT / "tools" / "ufoform" / "tests" / "test_numeric.py",
+                REPO_ROOT / "tools" / "ufoform" / "tests" / "test_rates.py",
+                REPO_ROOT / "tools" / "ufoform" / "tests" / "test_decays.py",
+                REPO_ROOT / "tools" / "ufoform" / "tests" / "test_gauge.py",
+                REPO_ROOT / "tools" / "ufoform" / "tests" / "test_fermion_flow.py",
+                REPO_ROOT / "tools" / "ufoform" / "tests" / "test_tools.py",
+            ],
+            "description": "UFO-to-FORM amplitudes (model, diagrams, textbook |M|^2, rates)"
+        },
+        # Against MadGraph's standalone matrix elements and the EDA tools:
+        # generates and compiles MadGraph code per process, so slow.
+        "ufoform_mg": {
+            "use_pytest": True,
+            "scripts": [
+                REPO_ROOT / "tools" / "ufoform" / "tests" / "test_madgraph.py",
+                REPO_ROOT / "tools" / "ufoform" / "tests" / "test_eda_crosscheck.py",
+            ],
+            "description": "UFO-to-FORM amplitudes against MadGraph and FeynCalc (slow)"
+        },
+        # MaRTIn tools. The linter needs nothing installed; writing a
+        # model from MadGraph's sm needs mg5_path; comparing results, FORM;
+        # running MaRTIn, martin_path, qgraf_path, FORM and gawk. Each
+        # skips without them.
+        "martin": {
+            "use_pytest": True,
+            "scripts": [
+                REPO_ROOT / "tools" / "martin" / "tests" / "test_lint.py",
+                REPO_ROOT / "tools" / "martin" / "tests" / "test_from_ufo.py",
+                REPO_ROOT / "tools" / "martin" / "tests" / "test_run.py",
+                REPO_ROOT / "tools" / "martin" / "tests" / "test_compare.py",
+                REPO_ROOT / "tools" / "martin" / "tests" / "test_regeneration.py",
+                REPO_ROOT / "tools" / "martin" / "tests" / "test_bsm.py",
+                REPO_ROOT / "tools" / "martin" / "tests" / "test_four_fermion.py",
+                REPO_ROOT / "tools" / "martin" / "tests" / "test_renormalise.py",
+            ],
+            "description": "MaRTIn tools (linter, UFO -> MaRTIn model, four-fermion operators, running, comparing, renormalisation)"
         },
         "llp": {
             "use_pytest": True,
@@ -533,7 +627,7 @@ def main():
         if args.only and args.only != component:
             continue
         # Skip slow tests if requested (utils is fast, so don't skip it)
-        if args.skip_slow and component in ["feynrules", "frgen", "validate", "mg5", "pythia", "sherpa"]:
+        if args.skip_slow and component in ["feynrules", "frgen", "validate", "mg5", "pythia", "sherpa", "ufoform_mg"]:
             print(f"⊘ Skipping {component} tests (--skip-slow)\n")
             continue
 

@@ -802,6 +802,88 @@ def test_output_summary_counts_histograms_events_and_variations():
     assert "_BEAMPZ" not in str(summary)
 
 
+def test_summary_counts_objects_computed_in_finalize():
+    """A bar chart made from a hidden histogram in finalize() has an empty
+    /RAW copy; it is filled, and the hidden histogram's entries count."""
+    objects = {
+        "/A/d08-x01-y01": _estimate(
+            "/A/d08-x01-y01", _REF_VALUES, _REF_ERRORS
+        ),
+        "/RAW/A/d08-x01-y01": {
+            "path": "/RAW/A/d08-x01-y01",
+            "type": "Estimate1D",
+            "edges": _EDGES,
+            "values": [None] * 5,
+        },
+        "/RAW/A/_pTZ": {
+            "path": "/RAW/A/_pTZ",
+            "type": "Histo1D",
+            "edges": _EDGES,
+            "entries": [4.0] * 5,
+            "sumw": [4.0] * 5,
+            "sumw2": [4.0] * 5,
+            "total": {"entries": 20.0, "sumw": 20.0},
+        },
+        "/A/d20-x01-y01": {
+            "path": "/A/d20-x01-y01",
+            "type": "BinnedEstimate<s>",
+            "labels": ["0", "1"],
+            "discrete": True,
+            "values": [3.0, 1.0],
+        },
+        "/RAW/A/d20-x01-y01": {
+            "path": "/RAW/A/d20-x01-y01",
+            "type": "BinnedHisto<s>",
+            "labels": ["0", "1"],
+            "discrete": True,
+            "entries": [6.0, 2.0],
+            "total": {"entries": 8.0, "sumw": 8.0},
+        },
+    }
+    summary = summarise_output(objects)
+    assert summary["analyses"]["A"] == {
+        "histograms": 2,
+        "filled": 2,
+        "empty": [],
+        "raw_entries": 28,
+    }
+    assert not yoda_io.binned_1d(objects["/A/d20-x01-y01"])
+
+
+@pytest.mark.skipif(
+    not HAVE_REAL_RIVET, reason="RIVET_PATH not set to a Rivet installation"
+)
+def test_dump_reads_discrete_axes(tmp_path):
+    """BinnedHisto<s> and BinnedEstimate<s> (Rivet 4's jet-multiplicity and
+    channel histograms) are dumped with their labels and contents."""
+    path = tmp_path / "discrete.yoda"
+    path.write_text(
+        "BEGIN YODA_BINNEDHISTO<S>_V3 /RAW/A/d20-x01-y01\n"
+        "Path: /RAW/A/d20-x01-y01\nTitle: \nType: BinnedHisto<s>\n---\n"
+        'Edges(A1): ["0", "1", "2"]\n'
+        "# sumW\tsumW2\tsumW(A1)\tsumW2(A1)\tnumEntries\n"
+        "0 0 0 0 0\n3 3 3 3 3\n2 2 2 2 2\n1 1 1 1 1\n"
+        "END YODA_BINNEDHISTO<S>_V3\n\n"
+        "BEGIN YODA_BINNEDESTIMATE<S>_V3 /A/d20-x01-y01\n"
+        "Path: /A/d20-x01-y01\nTitle: \nType: BinnedEstimate<s>\n---\n"
+        'Edges(A1): ["0", "1", "2"]\nErrorLabels: ["stats"]\n'
+        "# value\terrDn(1)\terrUp(1)\n"
+        "nan --- ---\n3.0 -0.5 0.5\n2.0 -0.4 0.4\n1.0 -0.3 0.3\n"
+        "END YODA_BINNEDESTIMATE<S>_V3\n"
+    )
+    install = inst.resolve_rivet(_REAL_RIVET)
+    objects = yoda_io.read_yoda(install, str(path))
+    est, raw = objects["/A/d20-x01-y01"], objects["/RAW/A/d20-x01-y01"]
+    assert est["labels"] == ["0", "1", "2"] and est["discrete"]
+    assert est["values"] == [3.0, 2.0, 1.0] and est["err_up"] == [
+        0.5,
+        0.4,
+        0.3,
+    ]
+    assert raw["entries"] == [3.0, 2.0, 1.0] and raw["total"]["entries"] == 6.0
+    assert summarise_output(objects)["analyses"]["A"]["filled"] == 1
+
+
 def test_yoda_path_conventions():
     assert yoda_io.split_path("/ATLAS_2012_I1204784/d01-x01-y01") == (
         "ATLAS_2012_I1204784",

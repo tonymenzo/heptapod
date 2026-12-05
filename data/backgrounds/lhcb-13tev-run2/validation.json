@@ -1,0 +1,22 @@
+{
+ "target": "LHCb Z -> mu mu fiducial cross section at 13 TeV, arXiv:1607.06495",
+ "unit": "pb",
+ "selection": "The fiducial selection is applied to the Drell-Yan samples' truth muons (prompt, dressed with photons within 0.1), with no detector response, since the measurement is corrected for it. The library's cross section, with its K-factor, is compared with the measured one.",
+ "rows": [
+  {
+   "label": "Z -> mu mu, 2.0 < eta < 4.5, pT > 20 GeV, 60 < m < 120 GeV",
+   "library": 199.79495946044753,
+   "published": 198.0,
+   "published_unc": 9.065870063044143,
+   "ratio": 1.009065451820442,
+   "by_sample": {
+    "dy-mumu-m1-12": 0.0,
+    "dy-mumu-m12-120": 199.79495946044753
+   },
+   "selected_mc": {
+    "dy-mumu-m1-12": null,
+    "dy-mumu-m12-120": null
+   }
+  }
+ ]
+}

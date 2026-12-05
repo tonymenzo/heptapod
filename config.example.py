@@ -67,6 +67,27 @@ feynrules_path = "/path/to/FeynRules"
 # Example (Linux): "/usr/local/bin/wolframscript"
 wolframscript_path = "/path/to/wolframscript"
 
+# FORM executable PATH (or the directory holding form and tform).
+# Example (macOS, Homebrew): "/opt/homebrew/bin/form"
+# Example (Linux): "/usr/local/bin/form"
+form_path = "/path/to/form"
+
+# MaRTIn checkout (the directory holding martin.py), and the QGRAF
+# executable it drives. Used to run MaRTIn on generated models.
+# Example: "/opt/martin", "/opt/qgraf/qgraf"
+martin_path = "/path/to/martin"
+qgraf_path = "/path/to/qgraf"
+
+# LoopTools install prefix (the directory `make install` filled, with
+# include/clooptools.h and lib/libooptools.a). Used by the looptools bundle.
+# Build LoopTools with FFLAGS=-fPIC. Example: "/opt/LoopTools"
+looptools_path = "/path/to/LoopTools"
+
+# The directory holding Package-X's OneLoop.m (Package-X is no longer
+# distributed; FeynHelpers ships OneLoop.m in ExternalTools/OneLoopFromPackageX).
+# Used by the packagex bundle, with FeynCalc installed in Mathematica.
+packagex_path = "/path/to/OneLoopFromPackageX"
+
 # Local Pythia 8 / Sherpa install prefixes (optional). When set, the Pythia
 # and Sherpa run-card tools drive these installs through a C++ driver
 # compiled against them instead of the pythia8mc / sherpa-mc wheels.

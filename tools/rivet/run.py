@@ -312,18 +312,28 @@ def summarise_output(objects: Dict[str, Dict[str, Any]]) -> Dict[str, Any]:
             {"histograms": 0, "filled": 0, "empty": [], "raw_entries": 0.0},
         )
         entry["histograms"] += 1
+        # A histogram is filled when either copy holds something: an object an
+        # analysis computes in finalize() (a bar chart from a hidden histogram,
+        # a ratio) has an empty /RAW copy and a filled final one.
         raw = objects.get("/RAW" + path)
-        filled = (
-            yoda_io.has_content(raw)
-            if raw is not None
-            else yoda_io.has_content(obj)
+        filled = yoda_io.has_content(obj) or (
+            raw is not None and yoda_io.has_content(raw)
         )
         if filled:
             entry["filled"] += 1
         else:
             entry["empty"].append(histogram)
-        if raw is not None and raw.get("total"):
-            entry["raw_entries"] += float(raw["total"].get("entries") or 0.0)
+    # Entries are counted over every unscaled histogram of the analysis,
+    # hidden ones (_name) included, since those are what such objects are
+    # computed from.
+    for path, raw in objects.items():
+        if not yoda_io.is_raw(path) or yoda_io.is_variation(path):
+            continue
+        analysis, histogram = yoda_io.split_path(path)
+        if analysis in per_analysis and histogram and raw.get("total"):
+            per_analysis[analysis]["raw_entries"] += float(
+                raw["total"].get("entries") or 0.0
+            )
     for entry in per_analysis.values():
         entry["raw_entries"] = int(entry["raw_entries"])
         if len(entry["empty"]) > 10:

@@ -23,6 +23,7 @@ from orchestral.tools.base.tool import BaseTool
 from orchestral.tools.base.field_utils import RuntimeField, StateField
 
 from tools.jobs import job_manager as jm
+from tools.jobs import trace_link
 from tools.logging.audit import append_event
 
 _WHITELIST_DOC = ", ".join(sorted(jm.WHITELIST))
@@ -84,6 +85,9 @@ class SubmitJobTool(BaseTool):
     delphes_path: Optional[str] = StateField(
         default="", description="Delphes install dir (forwarded to the job)"
     )
+    form_path: Optional[str] = StateField(
+        default="", description="FORM executable (forwarded to the job)"
+    )
     # ================================================================ #
 
     def _run(self) -> str:
@@ -102,6 +106,7 @@ class SubmitJobTool(BaseTool):
             "wolframscript_path": self.wolframscript_path or "",
             "mg5_path": self.mg5_path or "",
             "delphes_path": self.delphes_path or "",
+            "form_path": self.form_path or "",
             "blank_agent_cmd": self.blank_agent_cmd or "",
         }
         try:
@@ -112,6 +117,9 @@ class SubmitJobTool(BaseTool):
                 state,
                 ledger_name=self.ledger_name,
                 max_seconds=self.max_seconds,
+                # Provenance trace: the job's tool call is recorded as a
+                # child of this SubmitJob call. None when not traced.
+                trace_ctx=trace_link.capture(),
             )
         except ValueError as e:
             return self.format_error(error="Invalid Input", reason=str(e))

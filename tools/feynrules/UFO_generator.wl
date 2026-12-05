@@ -66,8 +66,7 @@ If[!ValueQ[$OutputDir], $OutputDir = Lookup[heptapodParams, "OutputDir", "UFO_Ou
 
 $LagrangianSpec = Lookup[heptapodParams, "Lagrangian", None];
 $LoadSM         = heptapodBoolParam["LoadSM", True];
-(* Tri-state. Unset leaves whatever the model files set, which is what every
-   caller before this parameter existed got. *)
+(* Tri-state. Unset leaves whatever the model files set. *)
 $FeynmanGaugeArg = Lookup[heptapodParams, "FeynmanGauge", None];
 $ExpandIndices  = heptapodBoolParam["ExpandIndices", True];
 (* Which consistency checks to run.  Two of the six are excluded by default:
@@ -99,7 +98,7 @@ $ChecksOnly     = heptapodBoolParam["ChecksOnly", False];
 $StrictChecks   = heptapodBoolParam["StrictChecks", False];
 (* Comparing against an SM-only run is only meaningful if the SM is loaded, and
    only worth its cost -- a second pass of every check -- when running checks
-   the SM itself fails.  Off by default now that those are opt-in. *)
+   the SM itself fails.  Off by default, since such checks are opt-in. *)
 $BaselineCompare = heptapodBoolParam["BaselineCompare", False] && $LoadSM;
 
 (* ---- Wolfram version gate. ---- *)
@@ -108,7 +107,7 @@ $BaselineCompare = heptapodBoolParam["BaselineCompare", False] && $LoadSM;
    unpatched install under >=14 WriteUFO throws SetDelayed::write and then
    cascades into malformed output rather than failing outright.  Upstream fix:
    FeynRules PR #6.  Under >=15 the 1->2 partial-width routine is broken as
-   well (IndexRange[Index[Spin]] no longer iterates), so decays default off
+   well (IndexRange[Index[Spin]] does not iterate), so decays default off
    there and MadGraph computes widths from the UFO instead. *)
 $LegacyKernel = $VersionNumber < 14;
 $AddDecays    = heptapodBoolParam["AddDecays", $LegacyKernel];
@@ -236,10 +235,10 @@ Print["[INFO] Lagrangian: ", $LagrangianSpec];
 (* Which gauge the model is being built in. FeynmanGauge is a global set inside
    SM.fr -- True by default there since FeynRules v1.4.2 -- so an add-on
    inherits Feynman gauge without deciding to, and picks up a Goldstone and
-   ghost sector that shows up as tens of extra vertices. One model built this
-   way carried 138 gauge-artefact vertices against 122 physical ones and its
-   author only discovered the gauge afterwards. Nothing in FeynRules announces
-   it, so announce it here. *)
+   ghost sector that shows up as tens of extra vertices -- an SM add-on can
+   carry more gauge-artefact vertices than physical ones (138 against 122).
+   Nothing in
+   FeynRules announces it, so announce it here. *)
 Print["HEPTAPOD-GAUGE|feynman=",
       ToString[TrueQ[FeynmanGauge]],
       "|source=", Which[
@@ -249,9 +248,9 @@ Print["HEPTAPOD-GAUGE|feynman=",
 
 (* Report what the expression actually resolved to. A caller who writes the
    wrong symbol, or omits one, otherwise ships a model missing a whole sector
-   with nothing in any output to show it -- an agent noted that passing a
-   total that excluded the Higgs potential would have looked identical to
-   passing the right one. Term count is after expansion, so "LSM + LBSM"
+   with nothing in any output to show it -- a total that excludes the Higgs
+   potential looks identical to the right one. Term count is after
+   expansion, so "LSM + LBSM"
    resolving to a handful of terms is visible as wrong. *)
 Print["HEPTAPOD-LAGRANGIAN|expression=", $LagrangianSpec,
       "|symbols=", StringRiffle[$LagSymbols, ","],
@@ -265,16 +264,16 @@ Print["HEPTAPOD-LAGRANGIAN|expression=", $LagrangianSpec,
    kept twice, bare (Phi[2]) and index-wrapped (Phi[Index[SU2D,2]]) -- the rule
    is simply never applied. The unphysical field stays in the expanded
    Lagrangian, vertex extraction drops every term containing it, and nothing
-   anywhere says so. One model lost its entire |D Phi_SM|^2 term this way,
+   anywhere says so. A model can lose its entire |D Phi_SM|^2 term this way,
    along with the W and Z masses and every SM Higgs coupling, and still
-   compiled and passed hermiticity. The author spent forty minutes finding it.
+   compile and pass hermiticity.
 
    The class list is read through MR$ClassesList / MR$ClassesRules, which is
-   the API FeynRules 2.3.49 actually exposes. An earlier version used
-   MR$ClassNameList -- a symbol that appears in Core/Loop.m but is never
-   defined at top level, so it stayed an inert symbol, Select returned
-   unevaluated, ListQ was False, and the whole diagnostic emitted NOTHING while
-   looking like it had run. Verified against a live kernel: for the SM the
+   the API FeynRules 2.3.49 actually exposes. Not MR$ClassNameList: that
+   symbol appears in Core/Loop.m but is never defined at top level, so it
+   stays inert, Select returns unevaluated, ListQ is False, and the whole
+   diagnostic would emit NOTHING while looking like it had run. Against a
+   live kernel, for the SM the
    unphysical classes are {B, Wi, ghB, ghWi, LL, lR, QL, uR, dR, Phi, theta,
    eps0..eps9}, LSM leaves none of them behind, and LSM + Phibar[1] Phi[1]
    reports {Phi}.
@@ -360,7 +359,7 @@ heptapodVNormalisation[v_] := If[v === True, "pass", "inconclusive"];
    or by how much; "125.0 declared against 164.2 derived" does.
 
    InputForm, not the default. ToString on a machine real renders six
-   significant figures, which rounded a true residual of 1.8*10^-8 to a
+   significant figures, which rounds a true residual of 1.8*10^-8 to a
    reported relative difference of exactly 0.0 -- a check whose whole job is
    numerical comparison discarding the comparison. FeynRules' own tolerance is
    0.1% (ToolBox.m: agreement is model value * 0.999 to * 1.001), so six

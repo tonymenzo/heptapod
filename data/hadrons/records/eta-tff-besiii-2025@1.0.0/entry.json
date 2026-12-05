@@ -1,0 +1,131 @@
+{
+ "format": "heptapod-hadronic/1",
+ "id": "eta-tff-besiii-2025",
+ "version": "1.0.0",
+ "kind": "transition_ff",
+ "process": "eta -> gamma* gamma (singly virtual, timelike)",
+ "variable": {
+  "name": "q2",
+  "unit": "GeV^2",
+  "min": 0.0,
+  "max": 0.300152772,
+  "outside": "refuse",
+  "domain_rationale": "the eta Dalitz region 0 <= q2 <= m_eta^2 (PDG 2026 S014M), where the pole fits were made; the pole at 1/b lies above it"
+ },
+ "parametrisation": {
+  "form": "slope"
+ },
+ "parameters": {
+  "b": {
+   "value": 1.707,
+   "error": 0.0813,
+   "cite": [
+    "besiii2025-macros",
+    "besiii2025-combined",
+    "besiii2025-form"
+   ]
+  }
+ },
+ "normalisation": {
+  "value": 1.0,
+  "rationale": "single pole, F(0) = 1; rates normalised to pdg-eta-gammagamma@1.0.0",
+  "cite": "besiii2025-form"
+ },
+ "alternatives": [
+  {
+   "id": "eta-tff@1.0.0",
+   "why": "PDG 2026 average of Lambda (includes A2, NA60 and BESIII), the default"
+  },
+  {
+   "id": "eta-tff-a2@1.0.0",
+   "why": "A2 2017, e+e- channel"
+  },
+  {
+   "id": "eta-tff-na60@1.0.0",
+   "why": "NA60 2016, mu+mu- channel"
+  }
+ ],
+ "validation": [
+  {
+   "quantity": "BR(eta -> gamma e+ e-)",
+   "value": 0.00696,
+   "error": 0.00018,
+   "tolerance": 0.12,
+   "tolerance_rationale": "Leading-order Kroll-Wada reproduces the PDG 2026 rates only to about 6% (e+e- about 5.4% low, about 2 sigma; mu+mu- 3-10% high depending on the slope). The e+e- deficit is unexplained here: radiative corrections are a plausible cause but no source is cited for their size. The 12% tolerance does not test the slope (changing it moves the e+e- rate by under 0.6%); a shape check against the measured |F|^2 is pending.",
+   "cite": "pdg-S014.8",
+   "test": "tools/hadrons/tests/test_meson_records.py::test_validation",
+   "computation": {
+    "kind": "pseudoscalar_dalitz",
+    "parent": "eta",
+    "lepton": "e",
+    "normalised_to": "pdg-eta-gammagamma@1.0.0"
+   }
+  },
+  {
+   "quantity": "BR(eta -> gamma mu+ mu-)",
+   "value": 0.000298,
+   "error": 1.3e-05,
+   "tolerance": 0.12,
+   "tolerance_rationale": "Leading-order Kroll-Wada reproduces the PDG 2026 rates only to about 6% (e+e- about 5.4% low, about 2 sigma; mu+mu- 3-10% high depending on the slope). The e+e- deficit is unexplained here: radiative corrections are a plausible cause but no source is cited for their size. The 12% tolerance does not test the slope (changing it moves the e+e- rate by under 0.6%); a shape check against the measured |F|^2 is pending.",
+   "cite": "pdg-S014.13",
+   "test": "tools/hadrons/tests/test_meson_records.py::test_validation",
+   "computation": {
+    "kind": "pseudoscalar_dalitz",
+    "parent": "eta",
+    "lepton": "mu",
+    "normalised_to": "pdg-eta-gammagamma@1.0.0"
+   }
+  }
+ ],
+ "notes": "BESIII 2025, eta' -> pi+ pi- eta, eta -> gamma e+ e-, combined with the BESIII 2024 J/psi -> gamma eta sample; stat and syst combined in quadrature. No HEPData record at the time of writing. tolerance is relative: |prediction - value| <= tolerance * value.",
+ "citations": [
+  {
+   "id": "besiii2025-macros",
+   "source": "BESIII:2025ivm, arXiv:2506.08576 (TeX source), Phys. Rev. D 112 (2025) 052007",
+   "locator": "Preamble, macro definitions of the combined result",
+   "quote": "\\newcommand{\\ffEEComb}{1.707} \\newcommand{\\ffEEErrStaComb}{0.076_{\\rm stat.}} \\newcommand{\\ffEEErrSysComb}{0.029_{\\rm sys.}}",
+   "file": "../../sources/arxiv/2506.08576/main.tex",
+   "sha256": "37415db4609fbbf0f3010c5dd3d8e8f88968a8995efcfe5137bd7c230fccf52e"
+  },
+  {
+   "id": "besiii2025-combined",
+   "source": "BESIII:2025ivm, arXiv:2506.08576 (TeX source), Phys. Rev. D 112 (2025) 052007",
+   "locator": "Abstract (macros defined in the preamble)",
+   "quote": "we determine $\\Lambda^{-2}=\\ffEEComb\\pm\\ffEEErrStaComb\\pm\\ffEEErrSysComb$ (GeV/$c^2$)$^{-2}$",
+   "file": "../../sources/arxiv/2506.08576/main.tex",
+   "sha256": "37415db4609fbbf0f3010c5dd3d8e8f88968a8995efcfe5137bd7c230fccf52e"
+  },
+  {
+   "id": "besiii2025-form",
+   "source": "BESIII:2025ivm, arXiv:2506.08576 (TeX source), Phys. Rev. D 112 (2025) 052007",
+   "locator": "Sec. 1, Introduction, Eq. (eq_TFF)",
+   "quote": "F(q^2)=\\frac{1}{1-q^2/\\Lambda^2}.",
+   "file": "../../sources/arxiv/2506.08576/main.tex",
+   "sha256": "37415db4609fbbf0f3010c5dd3d8e8f88968a8995efcfe5137bd7c230fccf52e"
+  },
+  {
+   "id": "pdg-S014.1",
+   "source": "ParticleDataGroup:2026mpi, PDG API edition 2026 (https://pdgapi.lbl.gov/summaries/S014, data release 2026-05-30, CC BY 4.0), Int. J. Mod. Phys. A 41 (2026) 2630011",
+   "locator": "pdgid S014.1, 'eta --> 2gamma', OUR FIT (value_text read from the summary JSON)",
+   "quote": "\"pdgid\": \"S014.1\", \"description\": \"eta --> 2gamma\", \"mode_number\": 2, \"section\": \"Neutral modes\", \"pdg_values\": [ { \"value\": 0.393607244450263, \"error_positive\": 0.001841717711663109, \"error_negative\": 0.001841717711663109, \"value_text\": \"(39.36+-0.18)E-2\"",
+   "file": "../../sources/pdg/S014.json",
+   "sha256": "1698263775f447a233bc2fae7498866809cb6b0bf1aeb14e9c20ab15dbe2f7fc"
+  },
+  {
+   "id": "pdg-S014.8",
+   "source": "ParticleDataGroup:2026mpi, PDG API edition 2026 (https://pdgapi.lbl.gov/summaries/S014, data release 2026-05-30, CC BY 4.0), Int. J. Mod. Phys. A 41 (2026) 2630011",
+   "locator": "pdgid S014.8, 'eta --> e+ e- gamma', OUR FIT (value_text read from the summary JSON)",
+   "quote": "\"pdgid\": \"S014.8\", \"description\": \"eta --> e+ e- gamma\", \"mode_number\": 11, \"section\": \"Charged modes\", \"pdg_values\": [ { \"value\": 0.006956910286367119, \"error_positive\": 1.752334474686874E-4, \"error_negative\": 1.752334474686874E-4, \"value_text\": \"(6.96+-0.18)E-3\"",
+   "file": "../../sources/pdg/S014.json",
+   "sha256": "1698263775f447a233bc2fae7498866809cb6b0bf1aeb14e9c20ab15dbe2f7fc"
+  },
+  {
+   "id": "pdg-S014.13",
+   "source": "ParticleDataGroup:2026mpi, PDG API edition 2026 (https://pdgapi.lbl.gov/summaries/S014, data release 2026-05-30, CC BY 4.0), Int. J. Mod. Phys. A 41 (2026) 2630011",
+   "locator": "pdgid S014.13, 'eta --> mu+ mu- gamma', OUR FIT (value_text read from the summary JSON)",
+   "quote": "\"pdgid\": \"S014.13\", \"description\": \"eta --> mu+ mu- gamma\", \"mode_number\": 12, \"section\": \"Charged modes\", \"pdg_values\": [ { \"value\": 2.984156550875339E-4, \"error_positive\": 1.312344845718723E-5, \"error_negative\": 1.312344845718723E-5, \"value_text\": \"(2.98+-0.13)E-4\"",
+   "file": "../../sources/pdg/S014.json",
+   "sha256": "1698263775f447a233bc2fae7498866809cb6b0bf1aeb14e9c20ab15dbe2f7fc"
+  }
+ ]
+}

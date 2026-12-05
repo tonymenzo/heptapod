@@ -162,41 +162,24 @@ def parse_gauge(stdout_text: Optional[str]) -> Optional[Dict[str, object]]:
     }
 
 # Appended to the diagonality remedies. See pitfalls.md P13.
-# The discriminator, not reassurance. An earlier version of this note said a
-# cross term with a mixing-angle coefficient was "usually a false positive",
-# named the published HAHM implementation as the example, and advised
-# confirming numerically at your parameter point. An agent hit a cross term
-# matching that description on every axis -- HAHM, coefficient `ch sh` -- and
-# it was a real defect: a replacement rule had failed to match, so the entire
-# |D Phi_SM|^2 term was absent, taking the W and Z masses and every SM Higgs
-# coupling with it. The model compiled and passed hermiticity. It was caught
-# only because that agent had independently derived that the term must cancel
-# SYMBOLICALLY, so "vanishes at the physical angle" could not explain a
-# residue. The "confirm numerically" advice was also wrong: that residue was
-# non-zero at every parameter point, and the phrasing invites substituting the
-# default angle and eyeballing one number.
-#
-# So: state the test, not the verdict. A benign cross term vanishes IDENTICALLY
-# once the angle's defining relation is substituted. A residue that survives
-# symbolically is a real defect, and so is a missing term that should have
-# cancelled it.
+# FeynRules evaluates each cross term at the declared parameter values
+# (CheckDiagonalMassTerms / CheckDiagonalKineticTerms call NumericalValue), so
+# an External angle beside External potential couplings fails, and a default
+# angle tuned to that one point passes while every other parameter card is
+# wrong. The remedy is the parametrisation, not a verdict about the check.
 MIXING_ANGLE_NOTE = (
-    " DIAGNOSING THIS: eigenstates defined through an angle are diagonal only"
-    " at the value that diagonalises the mass matrix, and that relation is not"
-    " declared anywhere FeynRules can see -- so a cross term whose coefficient"
-    " is a product of mixing parameters (ch sh, ca sa) MAY be benign. The test"
-    " is symbolic, not numerical: substitute the angle's defining relation and"
-    " check the term vanishes IDENTICALLY. If a residue survives symbolically,"
-    " or if the term that should have cancelled it is absent altogether, this"
-    " is a real defect -- most commonly a replacement rule that silently failed"
-    " to match, which drops whole Lagrangian terms while leaving the model"
-    " compilable and hermitian. Do not conclude 'false positive' from the"
-    " coefficient's shape alone, and do not test by plugging in the default"
-    " parameter point: a genuine defect is non-zero at every point, which one"
-    " numerical spot-check does not distinguish from round-off. This applies to"
-    " the diagonality checks only -- mass_spectrum compares numbers and a"
-    " mixing angle cannot confuse it, so do not switch the whole check family"
-    " off over this one."
+    " IF THE CROSS TERM'S COEFFICIENT HAS MIXING PARAMETERS (ch sh, ca sa):"
+    " FeynRules evaluates it at the declared parameter values and does not know"
+    " how the angle is related to the potential, so with the angle and the"
+    " potential's couplings all External it is non-zero at almost every point"
+    " and the model is wrong. Write the inverted parametrisation: the physical"
+    " masses and the angle External, the potential's couplings Internal"
+    " functions of them. The term is then zero at every point and the check"
+    " passes. A cross term that survives that is a real defect -- most commonly"
+    " a replacement rule that silently failed to match, or a field with two"
+    " kinetic terms. Do not tune the default angle until the check passes: it"
+    " passes at that point only. This applies to the diagonality checks only"
+    " -- keep mass_spectrum on, it is the check that catches a wrong mass."
 )
 
 # Human-facing label and remedy for each check. The remedy is what an agent
@@ -555,3 +538,113 @@ def residual_fields_message(residual: Optional[Dict[str, object]]) -> Optional[s
         f"than appending it -- ReplaceAll takes the first matching rule and "
         f"SM.fr's own rules are already in the list."
     )
+
+
+# A model file is read statement by statement before FeynRules declares its
+# particle classes. An immediate assignment (`L = ...`) evaluates its right-hand
+# side at that moment, when LSM is not yet written in terms of fields and
+# ExpandIndices, DC and FS have no classes to act on; a replacement rule such as
+# `/. H -> c H - s S` then matches nothing and the Lagrangian keeps the
+# unrotated terms, with no error. A delayed assignment (`L := ...`) evaluates
+# when the rules are derived. A Codex trial's complex singlet failed its
+# diagonality checks for this reason alone; changing `=` to `:=` made it pass.
+# An immediate assignment without a replacement (FeynRules' own S1_LQ_RR example
+# writes `LkinS1 = Block[..., ExpandIndices[...]]`) stays unevaluated and works.
+_LOAD_TIME_SYMBOLS = re.compile(
+    r"(?<![\w$])(LSM|LGauge|LFermions|LHiggs|LYukawa|LGhost|ExpandIndices|"
+    r"MR\$Definitions|DC|FS|FeynmanRules)(?![\w$])")
+_IMMEDIATE_SET = re.compile(r"\s*([A-Za-z][\w$]*)\s*=(?![=.!])")
+
+
+def _blank_comments(text: str) -> str:
+    """Replace each (* ... *) comment, nested or not, by spaces, keeping newlines and offsets."""
+    out, depth, i = list(text), 0, 0
+    while i < len(text):
+        two = text[i:i + 2]
+        if two == "(*":
+            depth += 1
+            width = 2
+        elif two == "*)" and depth:
+            depth -= 1
+            width = 2
+            for j in (i, i + 1):
+                out[j] = " "
+            i += width
+            continue
+        else:
+            width = 1
+        if depth:
+            for j in range(i, min(i + width, len(text))):
+                if out[j] != "\n":
+                    out[j] = " "
+        i += width
+    return "".join(out)
+
+
+def _statements(text: str):
+    """Yield (offset, statement) for each top-level `;`-terminated statement."""
+    depth, start, in_str = 0, 0, False
+    for i, ch in enumerate(text):
+        if ch == '"' and (i == 0 or text[i - 1] != "\\"):
+            in_str = not in_str
+        if in_str:
+            continue
+        if ch in "([{":
+            depth += 1
+        elif ch in ")]}":
+            depth -= 1
+        elif ch == ";" and depth == 0:
+            yield start, text[start:i]
+            start = i + 1
+    if text[start:].strip():
+        yield start, text[start:]
+
+
+def immediate_definitions(fr_text: str) -> List[Dict[str, object]]:
+    """Top-level `name = ...` assignments that apply a replacement to an expression needing the loaded model.
+
+    Returns one ``{line, name, uses}`` record per offending statement, where
+    ``uses`` lists the symbols (LSM, ExpandIndices, DC, ...) that make the
+    immediate evaluation wrong.
+    """
+    text = _blank_comments(fr_text)
+    found = []
+    for offset, stmt in _statements(text):
+        m = _IMMEDIATE_SET.match(stmt)
+        if not m or m.group(1).startswith("M$"):
+            continue
+        rhs = stmt[m.end():]
+        uses = sorted(set(_LOAD_TIME_SYMBOLS.findall(rhs)))
+        # Evaluating such an expression early is harmless by itself (it stays
+        # unevaluated until the rules are derived); a replacement applied to it
+        # at load time is what silently matches nothing.
+        if uses and "/." in rhs:
+            line = text.count("\n", 0, offset + len(stmt) - len(stmt.lstrip())) + 1
+            found.append({"line": line, "name": m.group(1), "uses": uses})
+    return found
+
+
+def delayed_definitions_check(fr_text: str) -> Dict[str, object]:
+    """`immediate_definitions` as a check record, in the shape of the FeynRules verdicts."""
+    found = immediate_definitions(fr_text)
+    if not found:
+        return {
+            "name": "delayed_definitions", "label": "Lagrangians defined with :=",
+            "verdict": PASS, "passed": True, "pre_existing": False, "detail": "",
+            "message": "Lagrangians defined with :=: passed.",
+        }
+    where = "; ".join(
+        f"line {f['line']}: {f['name']} = ... uses {', '.join(f['uses'])}" for f in found)
+    names = ", ".join(sorted({f["name"] for f in found}))
+    return {
+        "name": "delayed_definitions", "label": "Lagrangians defined with :=",
+        "verdict": FAIL, "passed": False, "pre_existing": False, "detail": where,
+        "message": (
+            f"{where}, with a replacement rule. An immediate assignment (=) is evaluated while the .fr file is "
+            "read, before FeynRules declares the particle classes, so LSM is not yet "
+            "written in fields and ExpandIndices, DC and FS have nothing to act on; a "
+            "replacement such as `/. H -> c H - s S` then matches nothing and the terms "
+            "it should change are kept unchanged, with no error. This alone makes "
+            "kinetic_diagonal and mass_diagonal fail for a field rotated this way. "
+            f"Define {names} with := (SetDelayed), and every expression built from them."),
+    }

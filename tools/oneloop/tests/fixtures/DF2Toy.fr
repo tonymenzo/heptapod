@@ -1,0 +1,33 @@
+(* DF2Toy.fr -- test fixture of the HEPTAPOD oneloop bundle.
+   Two massless quarks dq, sq (colour triplets) coupled to a heavy Dirac
+   fermion FF (colour triplet) and a heavy complex scalar SS (colour singlet):
+     L = -lamd FFbar P_L dq SS^dag - lams FFbar P_L sq SS^dag + h.c.
+   No gauge interactions. *)
+
+M$ModelName = "DF2Toy";
+
+M$Information = { Authors -> {"HEPTAPOD authors"}, Version -> "1.0", Date -> "2026-10-09" };
+
+IndexRange[Index[Colour]] = NoUnfold[Range[3]];
+IndexStyle[Colour, c];
+
+M$Parameters = {
+  lamd == { ParameterType -> External, Value -> 0.4, InteractionOrder -> {NP, 1} },
+  lams == { ParameterType -> External, Value -> 0.3, InteractionOrder -> {NP, 1} }
+};
+
+M$ClassesDescription = {
+  F[1] == { ClassName -> dq, SelfConjugate -> False, Indices -> {Index[Colour]}, Mass -> 0, Width -> 0,
+            ParticleName -> "dq", AntiParticleName -> "dq~", PDG -> 9000011, FullName -> "d" },
+  F[2] == { ClassName -> sq, SelfConjugate -> False, Indices -> {Index[Colour]}, Mass -> 0, Width -> 0,
+            ParticleName -> "sq", AntiParticleName -> "sq~", PDG -> 9000012, FullName -> "s" },
+  F[3] == { ClassName -> FF, SelfConjugate -> False, Indices -> {Index[Colour]}, Mass -> {MFF, 800.}, Width -> 0,
+            ParticleName -> "FF", AntiParticleName -> "FF~", PDG -> 9000013, FullName -> "F" },
+  S[1] == { ClassName -> SS, SelfConjugate -> False, Mass -> {MSS, 1200.}, Width -> 0,
+            ParticleName -> "SS", AntiParticleName -> "SS~", PDG -> 9000014, FullName -> "S" }
+};
+
+LKin := I dqbar.Ga[mu].del[dq, mu] + I sqbar.Ga[mu].del[sq, mu] + I FFbar.Ga[mu].del[FF, mu] - MFF FFbar.FF +
+        del[SSbar, mu] del[SS, mu] - MSS^2 SSbar SS;
+LYukNoHC := - lamd FFbar.ProjM.dq SSbar - lams FFbar.ProjM.sq SSbar;
+LDF2 := LKin + LYukNoHC + HC[LYukNoHC];

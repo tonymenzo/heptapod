@@ -6,7 +6,7 @@
 """
 import os, json, datetime, subprocess
 import ast, re
-from typing import Optional
+from typing import List, Optional
 
 from orchestral.tools.base.tool import BaseTool
 from orchestral.tools.base.field_utils import RuntimeField, StateField
@@ -20,6 +20,42 @@ SCHEMA_VERSION = "evtjsonl-1.0"
 # ====================================================================== #
 # ========================= Helper functions =========================== #
 # ====================================================================== #
+
+# A run that stores fewer than this fraction of the events it asked for has
+# failed: MG5's unweighting delivers the requested count (to within a few
+# percent when refine stops at its iteration limit), so a large shortfall
+# means the integration did not converge and the cross section that comes
+# with it is suspect (1 event of 1500, cross section 8.4e4 +- 7e10 pb, in a
+# trial). Below the warning fraction the run succeeds with a warning.
+_MIN_EVENT_FRACTION = 0.5
+_WARN_EVENT_FRACTION = 0.95
+
+_SET_NEVENTS_RE = re.compile(r"^\s*set\s+(?:run_card\s+)?nevents\s*=?\s*([0-9.eE+]+)\s*$")
+
+
+def _requested_nevents(card_text: str) -> Optional[int]:
+    """The event count the card asks MG5 for: its last 'set nevents'."""
+    found = None
+    for line in card_text.splitlines():
+        m = _SET_NEVENTS_RE.match(line.split("#", 1)[0])
+        if m:
+            try:
+                found = int(float(m.group(1)))
+            except ValueError:
+                pass
+    return found
+
+
+def _event_shortfall(produced: Optional[int], requested: Optional[int]) -> Optional[str]:
+    """'fail' or 'warn' when the run stored too few of the requested events."""
+    if not requested or requested <= 0 or produced is None:
+        return None
+    if produced < _MIN_EVENT_FRACTION * requested:
+        return "fail"
+    if produced < _WARN_EVENT_FRACTION * requested:
+        return "warn"
+    return None
+
 
 def _resolve_mg5_exec(mg5_root: str) -> str:
     """
@@ -601,6 +637,26 @@ def _relaunch_card(card_text: str, process_dir: str, *, nevents: Optional[int] =
     return f"launch {process_dir}\n" + text
 
 
+def _default_nb_core() -> int:
+    """Cores an MG5 run may use unless its card says otherwise.
+
+    MG5 defaults to every core, so a few runs at once oversubscribe the
+    machine many times over. HEPTAPOD_MG5_NB_CORE overrides the default of 4.
+    """
+    try:
+        return max(1, int(os.environ.get("HEPTAPOD_MG5_NB_CORE", "4")))
+    except ValueError:
+        return 4
+
+
+def _cap_cores(card_text: str) -> str:
+    """Prepend 'set nb_core N' to a card that sets neither nb_core nor run_mode."""
+    stripped = [l.strip() for l in card_text.splitlines()]
+    if any(l.startswith(("set nb_core", "set run_mode")) for l in stripped):
+        return card_text
+    return f"set nb_core {_default_nb_core()}\n" + card_text
+
+
 # ====================================================================== #
 # ========================= MG5_aMC@NLO tool =========================== #
 # ====================================================================== #
@@ -628,12 +684,24 @@ class MadGraphFromRunCardTool(BaseTool):
       2. Apply runtime substitutions (UFO path, output name, nevents, seed) if provided.
       3. Write the modified card to data_dir.
       4. Launch mg5_aMC to create process directory and generate events.
-      5. Return summary with pointer to produced LHE path.
+      5. Return summary with pointer to produced LHE path, the stored event count
+         (nevents) and the count asked for (nevents_requested). A run that stored
+         fewer than half the requested events fails (Too Few Events: the
+         integration did not converge); one below 95% returns status "warning"
+         with "warnings".
+
+    MG5 runs with data_dir as its working directory, so a relative path in the
+    card ('output', 'launch', 'import model') resolves against data_dir, not
+    base_directory: 'output work/proc' with data_dir 'work/run' writes
+    'work/run/work/proc'. Give 'output' a bare name (or use output_name) and the
+    process directory sits in data_dir; use ufo_path for the model.
     """
     # --------------------------- Runtime fields --------------------------- #
 
     data_dir: str = RuntimeField(description="Relative output directory for dataset, e.g. 'data/mg_run001'")
-    command_card: str = RuntimeField(description="Relative path (inside base_directory) to MG5 command card template")
+    command_card: str = RuntimeField(description=(
+        "Relative path (inside base_directory) to MG5 command card template. MG5 runs in data_dir, so relative "
+        "paths inside the card resolve against data_dir: give 'output' a bare name"))
     ufo_path: Optional[str] = RuntimeField(default=None, description="Path to UFO model directory (replaces 'import model' line)")
     output_name: Optional[str] = RuntimeField(default=None, description="Process output directory name (replaces 'output' command)")
     nevents: Optional[int] = RuntimeField(default=None, description="Number of events to generate (replaces 'set nevents')")
@@ -748,6 +816,8 @@ class MadGraphFromRunCardTool(BaseTool):
                 suggestion="Check template card format"
             )
 
+        card_text = _cap_cores(card_text)
+
         # Write modified card
         try:
             with open(cmd_local_path, "w", encoding="utf-8") as f:
@@ -852,6 +922,10 @@ class MadGraphFromRunCardTool(BaseTool):
                     suggestion="This tool reports a launched run: for a partial width, "
                                "generate the channel (e.g. 'generate n1 > ve z z'), output and launch it"
                 )
+            missing = _missing_output_error(card_text, log_local_path)
+            if missing:
+                return self.format_error(**missing,
+                                         context=f"log={os.path.relpath(log_local_path, self.base_directory)}")
             return self.format_error(
                 error="Output Missing",
                 reason="Could not locate unweighted_events.lhe",
@@ -905,8 +979,15 @@ class MadGraphFromRunCardTool(BaseTool):
             "tool": "MadGraphFromCardTool",
             "scan_detected": scan_detected,
         }
+        requested = _requested_nevents(card_text) or self.nevents
+        shortfall = None if scan_detected else _event_shortfall(summary.get("nevents"), requested)
         if summary and not scan_detected:
             manifest["results"] = dict(summary)
+            if requested:
+                manifest["results"]["nevents_requested"] = int(requested)
+            if shortfall == "fail":
+                manifest["status"] = "failed"
+                manifest["failure"] = "too_few_events"
 
         if scan_detected:
             manifest["outputs"]["scan_runs"] = scan_runs
@@ -916,6 +997,33 @@ class MadGraphFromRunCardTool(BaseTool):
         manifest_path = os.path.join(outdir, "manifest.json")
         with open(manifest_path, "w", encoding="utf-8") as mf:
             json.dump(manifest, mf, indent=2)
+
+        if shortfall == "fail":
+            xs = (
+                f"width {summary['width_gev']:.4g} +- {summary.get('width_gev_error', 0):.3g} GeV"
+                if "width_gev" in summary
+                else f"cross section {summary.get('cross_section_pb', float('nan')):.4g} "
+                f"+- {summary.get('cross_section_pb_error', float('nan')):.3g} pb"
+            )
+            return self.format_error(
+                error="Too Few Events",
+                reason=(
+                    f"MG5 stored {summary['nevents']} of the {requested} events requested "
+                    f"(below {_MIN_EVENT_FRACTION:.0%}): the integration did not converge, so "
+                    f"the sample is unusable and its {xs} is not to be trusted"
+                ),
+                context=(
+                    f"lhe={_rel_if_inside(self.base_directory, lhe_candidate)}, "
+                    f"log={os.path.relpath(log_local_path, self.base_directory)}, "
+                    f"manifest={os.path.relpath(manifest_path, self.base_directory)}"
+                ),
+                suggestion=(
+                    "Read the survey/refine lines of mg5_run.log. Common causes: a width set "
+                    "with 'set' that the param card did not take (an 'invalid set command' "
+                    "warning), a narrow resonance or decay chain that needs a larger bwcutoff "
+                    "or the width set in the param card, or cuts that leave almost no phase space"
+                ),
+            )
 
         # Build result
         result = {
@@ -930,6 +1038,20 @@ class MadGraphFromRunCardTool(BaseTool):
         # For a scan the per-point values are in runs[] instead.
         if not scan_detected:
             result.update(summary)
+            if requested:
+                result["nevents_requested"] = int(requested)
+        if shortfall == "warn":
+            result["status"] = "warning"
+            result["warnings"] = [
+                f"MG5 stored {summary['nevents']} of the {requested} events requested; the "
+                "sample is smaller than asked and the integration may not have converged. "
+                "Check the cross-section error and mg5_run.log before using it."
+            ]
+
+        chain = _decay_chain_warnings(card_text)
+        if chain:
+            result["status"] = "warning"
+            result.setdefault("warnings", []).extend(chain)
 
         # If scan detected, add detailed scan information
         if scan_detected and events_dir:
@@ -1028,6 +1150,107 @@ _NO_DIAGRAM_RE = re.compile(r"NoDiagramException|no diagrams? for (?:this )?proc
 # A run-card 'set' issued out of place (e.g. top-level 'set nevents'): MG5 emits
 # "InvalidCmd: Possible options for set are [...]".
 _BAD_SET_RE = re.compile(r"Possible options for set are|InvalidCmd.*\bset\b", re.I)
+
+
+def _top_level(text: str, sep: str = ","):
+    """Split at `sep` outside parentheses."""
+    out, depth, cur = [], 0, []
+    for ch in text:
+        depth += (ch == "(") - (ch == ")")
+        if ch == sep and depth == 0:
+            out.append("".join(cur))
+            cur = []
+        else:
+            cur.append(ch)
+    out.append("".join(cur))
+    return [x.strip() for x in out if x.strip()]
+
+
+def _decay_chain_warnings(card_text: str) -> List[str]:
+    """A decay at the top level of a decay chain whose particle another top-level decay makes: MG5 applies it to
+    that particle of the core process only (e+ e- > Ap hp, hp > Ap Ap, Ap > e+ e- decays the one Ap made with
+    the hp, not the two from the hp), so those are left undecayed unless the decay is nested."""
+    out = []
+    for ln in card_text.splitlines():
+        words = ln.split("#")[0].strip()
+        m = re.match(r"^(?:generate|add\s+process)\s+(.*)$", words)
+        if not m:
+            continue
+        body = re.split(r"\s@|\s--|\s\$\$?\s", " " + m.group(1) + " ")[0].strip()
+        parts = _top_level(body)
+        if len(parts) < 2:
+            continue
+        decays = []
+        for part in parts[1:]:
+            if part.startswith("("):
+                continue
+            lhs, _, rhs = part.partition(">")
+            if lhs.split() and rhs:
+                decays.append((lhs.split()[0], rhs.split(), part))
+        for x, _, part in decays:
+            makers = [(y, p) for y, rhs, p in decays if y != x and x in rhs]
+            for y, p in makers:
+                out.append(f"in '{body}', the top-level decay '{part}' applies to the {x} of the core process only; "
+                           f"each {x} from '{p}' stays undecayed. Nest the decay to decay those too: "
+                           f"({p}, {part})")
+    return out
+
+
+# A lepton beam's ISR PDF (lpp = +-3 electron, +-4 muon) is that of the beam
+# particle named by its sign; MG5 pairs beam 1 with the first initial-state
+# particle of the generate line.
+_LEPTON_BEAMS = {3: "e-", -3: "e+", 4: "mu-", -4: "mu+"}
+_ZERO_XSEC_RE = re.compile(r"zero cross[- ]section", re.I)
+
+
+def _beam_mismatch(card_text: str) -> List[str]:
+    """Lepton beams whose lpp sign names the other charge from the generate
+    line's initial state: ['beam 1 is e+ (generate e+ e- > ...) but lpp1 = 3
+    selects the e- ISR PDF', ...]."""
+    initial, lpp = None, {}
+    for ln in card_text.splitlines():
+        words = ln.split("#")[0].split()
+        if words[:1] == ["generate"] and initial is None and ">" in words:
+            initial = words[1:words.index(">")]
+        elif len(words) >= 3 and words[0] == "set" and words[1] in ("lpp1", "lpp2"):
+            try:
+                lpp[int(words[1][-1])] = int(float(words[2]))
+            except ValueError:
+                pass
+    out = []
+    if not initial or len(initial) != 2:
+        return out
+    for i, part in ((1, initial[0]), (2, initial[1])):
+        beam = _LEPTON_BEAMS.get(lpp.get(i))
+        if beam and part in _LEPTON_BEAMS.values() and part != beam:
+            out.append(f"beam {i} is {part} (generate {' '.join(initial)} > ...) but lpp{i} = {lpp[i]} "
+                       f"selects the {beam} ISR PDF")
+    return out
+
+
+def _missing_output_error(card_text: str, log_path: str) -> Optional[dict]:
+    """The cause of a launched run that wrote no events, when the log names
+    one: a zero cross section from the survey, with a lepton-beam lpp whose
+    sign mismatches the process. None otherwise."""
+    try:
+        with open(log_path, "r", encoding="utf-8", errors="replace") as fp:
+            raw = _ANSI_RE.sub("", fp.read())
+    except Exception:
+        return None
+    if not _ZERO_XSEC_RE.search(raw):
+        return None
+    beams = _beam_mismatch(card_text)
+    if beams:
+        return {"error": "Zero Cross Section",
+                "reason": "MadGraph's survey returned a zero cross section: " + "; ".join(beams)
+                          + ", so the survey finds no such particle in that beam",
+                "suggestion": "Set each lpp to the beam particle of the generate line in order "
+                              "(e+ e- > ...: lpp1 = -3, lpp2 = 3)"}
+    return {"error": "Zero Cross Section",
+            "reason": "MadGraph's survey returned a zero cross section",
+            "suggestion": "MadGraph names two common causes: a massive s-channel particle with zero width, "
+                          "or a PDF that is zero for an initial-state particle (check lpp1/lpp2 and pdlabel "
+                          "against the generate line). See mg5_run.log"}
 
 
 def _classify_mg5_log(log_path: str) -> Optional[dict]:

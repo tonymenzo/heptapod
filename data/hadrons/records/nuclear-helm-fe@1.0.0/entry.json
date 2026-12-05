@@ -1,0 +1,164 @@
+{
+ "format": "heptapod-hadronic/1",
+ "id": "nuclear-helm-fe",
+ "version": "1.0.0",
+ "kind": "nuclear_ff",
+ "process": "Fe-56 nucleus (Z = 26, A = 56): coherent elastic charge form factor, Helm (uniform sphere of radius R folded with a Gaussian of width s)",
+ "target": {
+  "symbol": "Fe",
+  "Z": 26,
+  "A": 56
+ },
+ "variable": {
+  "name": "q",
+  "unit": "GeV",
+  "min": 0.0,
+  "max": 0.5,
+  "outside": "refuse",
+  "rationale": "The range q <= 0.5 GeV (outside: refuse) is a choice made here, not a statement of Lewin-Smith: it covers coherent scattering up to and past the first diffraction minimum for every nucleus in the set (q0 = 0.13 GeV for Pb to 0.33 GeV for C), beyond which the Helm form is only approximate and Fermi or Fourier-Bessel densities (de Vries et al. 1987) should be used."
+ },
+ "parametrisation": {
+  "form": "helm",
+  "formula": "F(q) = 3 j1(q R)/(q R) exp(-q^2 s^2/2), q = |momentum transfer|; R^2 = c^2 + (7/3) pi^2 a^2 - 5 s^2, c = 1.23 A^(1/3) - 0.60 fm, a = 0.52 fm, s = 0.9 fm",
+  "convention": "Lewin-Smith Eqs. (4.7), (4.10), (4.11); R is r_n of Lewin-Smith"
+ },
+ "parameters": {
+  "R": {
+   "value": 4.362883,
+   "error": 0.0,
+   "unit": "fm",
+   "cite": [
+    "ls-rn",
+    "ls-c",
+    "ls-a",
+    "ls-s"
+   ],
+   "rationale": "Computed from Lewin-Smith Eq. (4.11) with Eq. (4.10) at A = 56: c = 4.105811 fm, a = 0.52 fm, s = 0.9 fm. Lewin-Smith give no uncertainty; error 0 means none is stated, not that R is exact."
+  },
+  "s": {
+   "value": 0.9,
+   "error": 0.0,
+   "unit": "fm",
+   "cite": [
+    "ls-s",
+    "ls-helm-s-meaning"
+   ]
+  },
+  "c_slope": {
+   "value": 1.23,
+   "error": 0.0,
+   "unit": "fm",
+   "cite": "ls-c",
+   "rationale": "Provenance of R (not used by the helm form): c = c_slope A^(1/3) + c_offset."
+  },
+  "c_offset": {
+   "value": -0.6,
+   "error": 0.0,
+   "unit": "fm",
+   "cite": "ls-c",
+   "rationale": "Provenance of R (not used by the helm form)."
+  },
+  "a": {
+   "value": 0.52,
+   "error": 0.0,
+   "unit": "fm",
+   "cite": "ls-a",
+   "rationale": "Fermi-distribution skin parameter entering R through Eq. (4.11); not used by the helm form."
+  },
+  "A": {
+   "value": 56,
+   "error": 0.0,
+   "unit": "",
+   "rationale": "Mass number of Fe-56, the most abundant stable isotope of Fe (chosen here; Lewin-Smith use A as the nucleus' mass number). For another isotope compute R with tools.hadrons.nuclear.lewin_smith_radius."
+  }
+ },
+ "normalisation": {
+  "value": 1.0,
+  "cite": "ls-helm-form",
+  "rationale": "F(0) = 1 by construction of Eq. (4.7) (3 j1(x)/x -> 1 as x -> 0)."
+ },
+ "alternatives": [],
+ "validation": [
+  {
+   "quantity": "first zero of F: q0 R = 4.4934 (first zero of j1), q0 in GeV",
+   "value": 0.203231,
+   "error": 0.0,
+   "tolerance": 0.0001,
+   "cite": "ls-helm-form",
+   "rationale": "Property of Eq. (4.7): F vanishes where j1(qR) = 0; checks that the record's R is the Lewin-Smith r_n.",
+   "test": "tools/hadrons/tests/test_nuclear.py::test_helm_first_zero_is_lewin_smith_radius",
+   "kind": "consistency",
+   "note": "An identity of the Helm form or Lewin-Smith's own approximation; a check against measured rms radii (Angeli-Marinova) is pending."
+  },
+  {
+   "quantity": "R / (1.14 A^(1/3) fm)",
+   "value": 1.0,
+   "error": 0.0,
+   "tolerance": 0.12,
+   "cite": "ls-114",
+   "rationale": "Lewin-Smith state that (4.11) is well fitted by r_n = 1.14 A^(1/3) for most A; the tolerance (12%, chosen here) covers the light nuclei where the fit is worse.",
+   "test": "tools/hadrons/tests/test_nuclear.py::test_helm_radius_close_to_114",
+   "kind": "consistency",
+   "note": "An identity of the Helm form or Lewin-Smith's own approximation; a check against measured rms radii (Angeli-Marinova) is pending."
+  }
+ ],
+ "citations": [
+  {
+   "id": "ls-helm-form",
+   "source": "Lewin:1995rx, J. D. Lewin and P. F. Smith, Astropart. Phys. 6 (1996) 87, DOI 10.1016/S0927-6505(96)00047-3; preprint dated May 29, 1996 as hosted by RAL at https://hepwww.pp.rl.ac.uk/groups/ukdmc/pub/papers/journal/app6-87.pdf (fetched 2026-11-11, PDF sha256 b8ed19c75e0782918b40e84cada88ce09164a362bd3803f2e5e46c2485650072)",
+   "locator": "Sec. 4.1, Eq. (4.7) and the sentence before it (printed page 14). Quoted from the pdftotext -layout extraction of the PDF (poppler), in which the TeX symbols render as: ' for ≃, , for the minus sign, A1=3 for A^{1/3}, 1:23 for 1.23, \\u0019 for pi, superscripts flattened (c2 = c^2); ligatures fi are dropped. Read against the rendered PDF pages ../../sources/preprint/lewin-smith-1996/page15.pdf and page16.pdf (printed pages 15 and 16).",
+   "quote": "The distribution proposed by Helm [21], however, has the advantage of yielding an analytic",
+   "file": "../../sources/preprint/lewin-smith-1996/app6-87.txt",
+   "sha256": "7ecde08ab8599a6bd12bcc20cca9fe61b849f04837a2259c95123e00bc749ae8"
+  },
+  {
+   "id": "ls-helm-s-meaning",
+   "source": "Lewin:1995rx, J. D. Lewin and P. F. Smith, Astropart. Phys. 6 (1996) 87, DOI 10.1016/S0927-6505(96)00047-3; preprint dated May 29, 1996 as hosted by RAL at https://hepwww.pp.rl.ac.uk/groups/ukdmc/pub/papers/journal/app6-87.pdf (fetched 2026-11-11, PDF sha256 b8ed19c75e0782918b40e84cada88ce09164a362bd3803f2e5e46c2485650072)",
+   "locator": "Sec. 4.1, text after Eq. (4.7). Quoted from the pdftotext -layout extraction of the PDF (poppler), in which the TeX symbols render as: ' for ≃, , for the minus sign, A1=3 for A^{1/3}, 1:23 for 1.23, \\u0019 for pi, superscripts flattened (c2 = c^2); ligatures fi are dropped. Read against the rendered PDF pages ../../sources/preprint/lewin-smith-1996/page15.pdf and page16.pdf (printed pages 15 and 16).",
+   "quote": "where s is a measure of the nuclear skin thickness.",
+   "file": "../../sources/preprint/lewin-smith-1996/app6-87.txt",
+   "sha256": "7ecde08ab8599a6bd12bcc20cca9fe61b849f04837a2259c95123e00bc749ae8"
+  },
+  {
+   "id": "ls-c",
+   "source": "Lewin:1995rx, J. D. Lewin and P. F. Smith, Astropart. Phys. 6 (1996) 87, DOI 10.1016/S0927-6505(96)00047-3; preprint dated May 29, 1996 as hosted by RAL at https://hepwww.pp.rl.ac.uk/groups/ukdmc/pub/papers/journal/app6-87.pdf (fetched 2026-11-11, PDF sha256 b8ed19c75e0782918b40e84cada88ce09164a362bd3803f2e5e46c2485650072)",
+   "locator": "Sec. 4.1, Eq. (4.10), printed page 15: c = 1.23 A^{1/3} - 0.60 fm, a two-parameter least-squares fit to the Fricke et al. compilation. Quoted from the pdftotext -layout extraction of the PDF (poppler), in which the TeX symbols render as: ' for ≃, , for the minus sign, A1=3 for A^{1/3}, 1:23 for 1.23, \\u0019 for pi, superscripts flattened (c2 = c^2); ligatures fi are dropped. Read against the rendered PDF pages ../../sources/preprint/lewin-smith-1996/page15.pdf and page16.pdf (printed pages 15 and 16).",
+   "quote": "c ' 1:23A1=3 , 0:60 fm;",
+   "file": "../../sources/preprint/lewin-smith-1996/app6-87.txt",
+   "sha256": "7ecde08ab8599a6bd12bcc20cca9fe61b849f04837a2259c95123e00bc749ae8"
+  },
+  {
+   "id": "ls-a",
+   "source": "Lewin:1995rx, J. D. Lewin and P. F. Smith, Astropart. Phys. 6 (1996) 87, DOI 10.1016/S0927-6505(96)00047-3; preprint dated May 29, 1996 as hosted by RAL at https://hepwww.pp.rl.ac.uk/groups/ukdmc/pub/papers/journal/app6-87.pdf (fetched 2026-11-11, PDF sha256 b8ed19c75e0782918b40e84cada88ce09164a362bd3803f2e5e46c2485650072)",
+   "locator": "Sec. 4.1, printed page 15: a = 0.52 fm (from the Fricke et al. 10%-90% thickness 2.30 fm). Quoted from the pdftotext -layout extraction of the PDF (poppler), in which the TeX symbols render as: ' for ≃, , for the minus sign, A1=3 for A^{1/3}, 1:23 for 1.23, \\u0019 for pi, superscripts flattened (c2 = c^2); ligatures fi are dropped. Read against the rendered PDF pages ../../sources/preprint/lewin-smith-1996/page15.pdf and page16.pdf (printed pages 15 and 16).",
+   "quote": "10%{90% thickness of 2.30 fm (a ' 0:52 fm) in",
+   "file": "../../sources/preprint/lewin-smith-1996/app6-87.txt",
+   "sha256": "7ecde08ab8599a6bd12bcc20cca9fe61b849f04837a2259c95123e00bc749ae8"
+  },
+  {
+   "id": "ls-rn",
+   "source": "Lewin:1995rx, J. D. Lewin and P. F. Smith, Astropart. Phys. 6 (1996) 87, DOI 10.1016/S0927-6505(96)00047-3; preprint dated May 29, 1996 as hosted by RAL at https://hepwww.pp.rl.ac.uk/groups/ukdmc/pub/papers/journal/app6-87.pdf (fetched 2026-11-11, PDF sha256 b8ed19c75e0782918b40e84cada88ce09164a362bd3803f2e5e46c2485650072)",
+   "locator": "Sec. 4.1, Eq. (4.11), printed page 15: r_n^2 = c^2 + (7/3) pi^2 a^2 - 5 s^2. Quoted from the pdftotext -layout extraction of the PDF (poppler), in which the TeX symbols render as: ' for ≃, , for the minus sign, A1=3 for A^{1/3}, 1:23 for 1.23, \\u0019 for pi, superscripts flattened (c2 = c^2); ligatures fi are dropped. Read against the rendered PDF pages ../../sources/preprint/lewin-smith-1996/page15.pdf and page16.pdf (printed pages 15 and 16).",
+   "quote": "rn 2 = c2 + 73 \u00192a2 , 5s2 :",
+   "file": "../../sources/preprint/lewin-smith-1996/app6-87.txt",
+   "sha256": "7ecde08ab8599a6bd12bcc20cca9fe61b849f04837a2259c95123e00bc749ae8"
+  },
+  {
+   "id": "ls-s",
+   "source": "Lewin:1995rx, J. D. Lewin and P. F. Smith, Astropart. Phys. 6 (1996) 87, DOI 10.1016/S0927-6505(96)00047-3; preprint dated May 29, 1996 as hosted by RAL at https://hepwww.pp.rl.ac.uk/groups/ukdmc/pub/papers/journal/app6-87.pdf (fetched 2026-11-11, PDF sha256 b8ed19c75e0782918b40e84cada88ce09164a362bd3803f2e5e46c2485650072)",
+   "locator": "Sec. 4.1, printed page 16: s = 0.9 fm. Quoted from the pdftotext -layout extraction of the PDF (poppler), in which the TeX symbols render as: ' for ≃, , for the minus sign, A1=3 for A^{1/3}, 1:23 for 1.23, \\u0019 for pi, superscripts flattened (c2 = c^2); ligatures fi are dropped. Read against the rendered PDF pages ../../sources/preprint/lewin-smith-1996/page15.pdf and page16.pdf (printed pages 15 and 16).",
+   "quote": "s ' 0:9 fm improves the match between Helm and numerically integrated Fermi",
+   "file": "../../sources/preprint/lewin-smith-1996/app6-87.txt",
+   "sha256": "7ecde08ab8599a6bd12bcc20cca9fe61b849f04837a2259c95123e00bc749ae8"
+  },
+  {
+   "id": "ls-114",
+   "source": "Lewin:1995rx, J. D. Lewin and P. F. Smith, Astropart. Phys. 6 (1996) 87, DOI 10.1016/S0927-6505(96)00047-3; preprint dated May 29, 1996 as hosted by RAL at https://hepwww.pp.rl.ac.uk/groups/ukdmc/pub/papers/journal/app6-87.pdf (fetched 2026-11-11, PDF sha256 b8ed19c75e0782918b40e84cada88ce09164a362bd3803f2e5e46c2485650072)",
+   "locator": "Sec. 4.1, printed page 16: r_n = 1.14 A^{1/3} fits Eq. (4.11) for most A. Quoted from the pdftotext -layout extraction of the PDF (poppler), in which the TeX symbols render as: ' for ≃, , for the minus sign, A1=3 for A^{1/3}, 1:23 for 1.23, \\u0019 for pi, superscripts flattened (c2 = c^2); ligatures fi are dropped. Read against the rendered PDF pages ../../sources/preprint/lewin-smith-1996/page15.pdf and page16.pdf (printed pages 15 and 16).",
+   "quote": "and, for most A, (4.11) is well tted by rn ' 1:14A1=3.",
+   "file": "../../sources/preprint/lewin-smith-1996/app6-87.txt",
+   "sha256": "7ecde08ab8599a6bd12bcc20cca9fe61b849f04837a2259c95123e00bc749ae8"
+  }
+ ],
+ "notes": "Helm with the Lewin-Smith parameters is the conventional form factor for coherent elastic scattering of dark matter or neutrinos on nuclei. It is approximate beyond the first diffraction minimum; there the de Vries et al. 1987 Fermi or Fourier-Bessel charge densities (DeVries:1987atn) are preferred, but no record for them exists yet (the tables were not transcribed). The q range up to 0.5 GeV is a choice made here, not a statement of the source (see variable.rationale). One isotope per element: natural targets are a mixture, and the isotope spread changes R by a fraction of A^(1/3) (e.g. Xe-129 to Xe-136: 1.7%). R carries no uncertainty because the source states none. The charge and weak (neutron) distributions differ; this record is the Lewin-Smith charge-radius-based form used for both."
+}

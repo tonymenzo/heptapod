@@ -1,0 +1,88 @@
+{
+ "format": "heptapod-hadronic/2",
+ "id": "fds",
+ "version": "1.0.0",
+ "kind": "decay_constant",
+ "process": "D_s+ -> vacuum (axial current)",
+ "unit": "GeV",
+ "definition": {
+  "tex": "\\langle 0|\\bar c\\gamma^\\mu\\gamma_5 s|D_s^+(p)\\rangle = i p^\\mu f_{D_s}",
+  "conventions": "The normalisation in which f_pi+ is about 130 MeV (Gamma(P -> l nu) is proportional to f_P^2/(8 pi)); a source in the f_pi ~ 92 MeV normalisation must be multiplied by sqrt(2). The value is for the isospin-symmetric or charged meson as stated in the notes, in GeV.",
+  "cite": "definition"
+ },
+ "parametrisation": {
+  "form": "constant"
+ },
+ "parameters": {
+  "value": {
+   "value": 0.2499,
+   "error": 0.0005,
+   "cite": "value",
+   "note": "249.9(0.5) MeV as quoted; FLAG 2024, Nf = 2+1+1"
+  }
+ },
+ "alternatives": [
+  {
+   "id": "fds-nf21@1.0.0",
+   "why": "FLAG 2024 Nf = 2+1 average"
+  }
+ ],
+ "validation": [
+  {
+   "quantity": "BR(D_s+ -> mu+ nu_mu)",
+   "value": 0.005369060426144293,
+   "error": 0.0001104769167833508,
+   "tolerance": 0.06,
+   "cite": "check-br-d-s-mu-nu-mu",
+   "test": "tools/hadrons/tests/test_weak_records.py::test_validation",
+   "kind": "independent",
+   "inputs": "f_Ds, |V_cs| (CKM unitarity fit), tau_Ds, S_EW; the rate is evaluated at tree level times S_EW; the long-distance electromagnetic corrections are not included and the tolerance allows 2% for them"
+  },
+  {
+   "quantity": "BR(D_s+ -> tau+ nu_tau)",
+   "value": 0.05392330166109127,
+   "error": null,
+   "tolerance": 0.08,
+   "cite": "check-br-d-s-tau-nu-tau",
+   "test": "tools/hadrons/tests/test_weak_records.py::test_validation",
+   "kind": "independent",
+   "inputs": "f_Ds, |V_cs| (CKM unitarity fit), tau_Ds, S_EW; the rate is evaluated at tree level times S_EW; the long-distance electromagnetic corrections are not included and the tolerance allows 2% for them",
+   "error_note": "asymmetric in the PDG summary; see the quote"
+  }
+ ],
+ "citations": [
+  {
+   "id": "value",
+   "source": "FlavourLatticeAveragingGroupFLAG:2024oxs, arXiv:2411.04268v3 (TeX source), Phys.Rev.D 113 (2026) 014508",
+   "locator": "Eq. (130), Sec. 7.1",
+   "quote": "&\\label{eq:fDs2+1+1}\n\\Nf=2+1+1: &\\FLAGAVBEGIN f_{D_s} &= 249.9(0.5) \\FLAGAVEND\\; {\\rm MeV} \n&&\\Refs~\\mbox{\\cite{Bazavov:2017lyh,Carrasco:2014poa}}, \\\\",
+   "file": "../../sources/arxiv/2411.04268/HQ/HQSubsections/DL.tex",
+   "sha256": "ec71363477e1692f6cd04ad25216996fb05aa1e9539278e8c688da29e187561e"
+  },
+  {
+   "id": "definition",
+   "source": "FlavourLatticeAveragingGroupFLAG:2024oxs, arXiv:2411.04268v3 (TeX source), Phys.Rev.D 113 (2026) 014508",
+   "locator": "Eq. (125), Sec. 7.1",
+   "quote": "\\be\n\\langle 0| A^{\\mu}_{cq} | D_q(p) \\rangle = if_{D_q}\\;p_{D_q}^\\mu  \\;,\n\\label{eq:dkconst}\n\\ee\n% \nwith $q=d,s$ and $A^{\\mu}_{cq} =\\bar{c}\\gamma^\\mu \\gamma_5 q$.\nSuch matrix elements can be extracted from Euclidean two-point\nfunctions computed on the lattice.\n\nResults for $\\Nf=2+1$ and $2+1+1$ dynamical flavours are\nsummarized in Tab.~\\ref{tab_FDsummary} and Fig.~\\ref{fig:fD}.\nSince the publication of FLAG 21, a handful of results\nfor  $f_D$ and $f_{D_s}$ have appeared, as described below.\nWe consider isospin-averaged quantities, although, in a few cases, results for $f_{D^+}$ \nare quoted\n(see, for example, the FNAL/MILC~11,14A and 17 computations, where\nthe strong-isospin-breaking effect given by the difference \nbetween $f_D$ and $f_{D^+}$ has been estimated to be around 0.5 MeV).",
+   "file": "../../sources/arxiv/2411.04268/HQ/HQSubsections/DL.tex",
+   "sha256": "ec71363477e1692f6cd04ad25216996fb05aa1e9539278e8c688da29e187561e"
+  },
+  {
+   "id": "check-br-d-s-mu-nu-mu",
+   "source": "ParticleDataGroup:2026mpi, PDG API edition 2026 (https://pdgapi.lbl.gov/summaries/S034, data release 2026-05-30, CC BY 4.0), Int. J. Mod. Phys. A 41 (2026) 2630011",
+   "locator": "PDG 2026 summary, pdgid S034.7",
+   "quote": "\"pdgid\": \"S034.7\", \"description\": \"D_s()+ --> mu+ nu_mu\", \"mode_number\": 21, \"section\": \"Leptonic and semileptonic modes\", \"pdg_values\": [ { \"value\": 0.005369060426144293, \"error_positive\": 1.104769167833508E-4, \"error_negative\": 1.104769167833508E-4, \"value_text\": \"(5.37+-0.11)E-3\", \"type\": \"OUR AVERAGE\"",
+   "file": "../../sources/pdg/S034.json",
+   "sha256": "4b41ad745ae8e0bec7e164d783116fdda02ded68a36d861dc5c2b3e9e984bc0d"
+  },
+  {
+   "id": "check-br-d-s-tau-nu-tau",
+   "source": "ParticleDataGroup:2026mpi, PDG API edition 2026 (https://pdgapi.lbl.gov/summaries/S034, data release 2026-05-30, CC BY 4.0), Int. J. Mod. Phys. A 41 (2026) 2630011",
+   "locator": "PDG 2026 summary, pdgid S034.89",
+   "quote": "\"pdgid\": \"S034.89\", \"description\": \"D_s()+ --> tau+ nu_tau\", \"mode_number\": 22, \"section\": \"Leptonic and semileptonic modes\", \"pdg_values\": [ { \"value\": 0.05392330166109127, \"error_positive\": 8.953814713756793E-4, \"error_negative\": 8.942192172162408E-4, \"value_text\": \"(5.39+-0.09)E-2\", \"type\": \"OUR AVERAGE\"",
+   "file": "../../sources/pdg/S034.json",
+   "sha256": "4b41ad745ae8e0bec7e164d783116fdda02ded68a36d861dc5c2b3e9e984bc0d"
+  }
+ ],
+ "notes": ""
+}

@@ -10,6 +10,7 @@ Provides methods to search papers, authors, institutions, conferences,
 journals, and experiments from the INSPIRE database.
 """
 
+from tools import blocklist
 import time
 import requests
 from typing import Optional, List, Dict, Any
@@ -245,8 +246,11 @@ class InspireInterface:
         Returns:
             PaperInfo with full paper details
         """
+        blocklist.refuse(recid=recid)
         data = self._request(f"literature/{recid}")
-        return self._parse_paper(data)
+        paper = self._parse_paper(data)
+        blocklist.refuse(arxiv_id=paper.arxiv_id, recid=paper.recid)
+        return paper
 
     def get_paper_citations(
         self,
@@ -298,6 +302,7 @@ class InspireInterface:
         Returns:
             BibTeX string
         """
+        blocklist.refuse(recid=recid)
         url = f"{BASE_URL}literature/{recid}"
         params = {"format": "bibtex"}
 
@@ -623,9 +628,10 @@ class InspireInterface:
         hits = data.get("hits", {})
         total = hits.get("total", 0)
         papers = [self._parse_paper(hit) for hit in hits.get("hits", [])]
+        papers, withheld = blocklist.keep(papers, lambda p: p.arxiv_id, lambda p: p.recid)
 
         return SearchResults(
-            total=total,
+            total=max(0, total - withheld),
             query=query,
             papers=papers
         )

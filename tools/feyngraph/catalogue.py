@@ -252,13 +252,56 @@ def diagram_record(model, diagram, parent, final, orders):
     if model.info["source"] != "ufo":
         return graph, diagram.orders(), None
     amplitude, monomials = amplitude_class(vertices)
-    if amplitude != {k: n for k, n in diagram.orders().items() if n}:
-        raise ValueError("FeynGraph and UFO coupling orders disagree")
+    seen = {k: n for k, n in diagram.orders().items() if n}
+    if seen != feyngraph_view(vertices):
+        raise ValueError(order_disagreement(vertices, seen, amplitude))
     if not selected_orders(amplitude, orders):
         return None
     if not orders and any(amplitude.get(k, 0) > v for k, v in model.expansion.items()):
         return None  # beyond the model's own truncation (as MG5 by default)
     return graph, amplitude, monomials
+
+
+def feyngraph_view(vertices):
+    """The amplitude orders FeynGraph reports for these vertices. Its UFO
+    loader drops a negative power from a coupling's order dict (warning
+    "Coupling 'QED' has non-negative order ..., ignoring"), so it sums only
+    the positive powers. MG5 and amplitude_class sum the signed powers."""
+    total = Counter()
+    for v in vertices:
+        total.update({k: n for k, n in v["terms"][0]["orders"].items() if n > 0})
+    return {k: n for k, n in total.items() if n}
+
+
+def order_disagreement(vertices, seen, amplitude):
+    """The refusal when FeynGraph's orders for a diagram differ from the UFO's,
+    naming the vertices, both order dicts and what to check in the model."""
+    per_vertex = "; ".join(
+        f"{v['ufo_vertex']} {sorted({t['coupling'] for t in v['terms']})} orders {v['terms'][0]['orders']}"
+        for v in vertices
+    )
+    return (
+        "FeynGraph and UFO coupling orders disagree for a diagram with vertices "
+        f"[{per_vertex}]: FeynGraph reports {seen}, the UFO couplings give {feyngraph_view(vertices)} "
+        f"counting only positive powers as FeynGraph does (signed sum {amplitude}). "
+        "FeynGraph mapped a diagram vertex to a UFO vertex whose couplings carry other orders, "
+        "or read an order dict differently from couplings.py; check that every coupling's "
+        "order in couplings.py is a literal dict of integer powers over the names in "
+        "coupling_orders.py, and that each vertex's couplings share one order dict"
+    )
+
+
+def negative_order_names(model):
+    """Order names that some coupling of the model carries with a negative
+    power. FeynGraph's selector cannot constrain these (it drops the negative
+    powers), so a requested value for them is applied in diagram_record only."""
+    return {
+        k
+        for v in model.vertex_data.values()
+        for t in v["terms"]
+        for k, n in t["orders"].items()
+        if n < 0
+    }
 
 
 def amplitude_class(vertices):
@@ -268,7 +311,12 @@ def amplitude_class(vertices):
     for v in vertices:
         per = {json.dumps(t["orders"], sort_keys=True) for t in v["terms"]}
         if len(per) != 1:
-            raise ValueError("Mixed coupling orders within a vertex are not supported: " + v["ufo_vertex"])
+            raise ValueError(
+                "Mixed coupling orders within a vertex are not supported: " + v["ufo_vertex"]
+                + " has terms " + str({t["coupling"]: t["orders"] for t in v["terms"]})
+                + "; split the vertex so each carries one order dict (FeynRules does this "
+                "when every coupling has its InteractionOrder)"
+            )
         total.update(v["terms"][0]["orders"])
     monomials = {
         json.dumps(dict(Counter(choice)), sort_keys=True)
@@ -311,8 +359,12 @@ def enumerate_processes(
             f"Candidate budget exceeded: {total} > {max_candidates}; restrict parents or raise the explicit budget"
         )
     selector = fg.DiagramSelector()
+    # A UFO diagram is filtered on its signed orders in diagram_record; the
+    # selector only prunes early, on orders FeynGraph counts the same way.
+    signed = negative_order_names(model) if model.info["source"] == "ufo" else set()
     for k, v in (orders or {}).items():
-        selector.select_coupling_power(k, v)
+        if k not in signed:
+            selector.select_coupling_power(k, v)
     rows = []
     exclusions = []
     counts = Counter()

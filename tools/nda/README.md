@@ -172,7 +172,11 @@ of `"in:0"`, `"out:<i>"` (index into `final`) and `"prop:<j>"` (index into
 
 Other optional fields: `vertices[i].coupling_dimension` (mass dimension of a
 coupling such as a trilinear scalar or `h W W`; the raw estimate counts it in
-units of the decaying mass), `propagators[j].decay_color_factor` (to split the
+units of the decaying mass; when absent it is the vertex type's, 1 for
+`scalar-3pt`, -1 for dimension-5 types, -2 for `dim6-4fermion`, else the
+fields' at the vertex, so `S V V` is `g m_V`), `vertices[i].derivatives`
+(momenta the coupling multiplies; when absent, 4 minus the coupling's and the
+fields' dimensions), `propagators[j].decay_color_factor` (to split the
 colour factor in the narrow-width approximation) and
 `check_quantum_numbers: false` (conservation already established, e.g. by a
 census built from the model's vertices).

@@ -12,7 +12,7 @@ Tools:
     ValidateLagrangianTool  — run FeynRules' consistency checks only
     ValidateUFOModelTool    — compile to a UFO, then check what was produced
     WriteFeynArtsModel      — write a FeynArts model, with a manifest and a linter
-    WriteToyModel           — a .fr for a toy theory from a compact spec
+    LagrangianToFeynRules   — a .fr from a stated Lagrangian (fields, couplings, terms)
 
 Library:
     parse_check_verdicts        — read check verdicts out of generator stdout
@@ -22,7 +22,7 @@ Library:
 from .feynrules import FeynRulesToUFOTool, ValidateLagrangianTool
 from .validate_tool import ValidateUFOModelTool
 from .feynarts_model import WriteFeynArtsModel
-from .toy_model import WriteToyModel
+from .lagrangian_to_feynrules import LagrangianToFeynRules
 from .lagrangian_checks import parse_check_verdicts, failed_checks, summarise
 
 __all__ = [
@@ -30,7 +30,7 @@ __all__ = [
     "ValidateLagrangianTool",
     "ValidateUFOModelTool",
     "WriteFeynArtsModel",
-    "WriteToyModel",
+    "LagrangianToFeynRules",
     "parse_check_verdicts",
     "failed_checks",
     "summarise",

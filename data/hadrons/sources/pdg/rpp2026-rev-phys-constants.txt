@@ -1,0 +1,100 @@
+1                                                                         1. Physical Constants
+
+
+                                                                     1. Physical Constants
+
+Table 1.1: Revised May 2026 by D. Robinson (LBNL) and P.A. Zyla (LBNL). Mainly from “CODATA recommended values of the
+fundamental physical constants: 2022,” P.J. Mohr, D.B. Newell, B.N. Taylor, and E. Tiesinga [1]. The electron charge magnitude e,
+and the Planck, Boltzmann, and Avogadro constants h, k, and NA , now join c as having defined values; the free-space permittivity
+and permeability constants 0 and µ0 are no longer exact. These changes affect practically everything else in the Table. Figures in
+parentheses after the values are the 1-standard-deviation uncertainties in the last digits; the fractional uncertainties in parts per 109
+(ppb) are in the last column. The full 2022 CODATA Committee on Data for Science and Technology set of constants are found
+at https://physics.nist.gov/Constants. The last set of constants (beginning with the Fermi coupling constant) comes from the
+Particle Data Group. See also “The International System of Units (SI),” 9th ed. (2019) of the International Bureau of Weights and
+Measures (BIPM), https://www.bipm.org/utils/common/pdf/si-brochure/SI-Brochure-9-EN.pdf.
+
+     Quantity                                     Symbol, equation                              Value                                      Uncertainty (ppb)
+speed of light in vacuum                     c                                             299 792 458 m s−1                                             exact
+Planck constant                              h                                             6.626 070 15×10−34 J s (or J/Hz) §                            exact
+Planck constant, reduced                     ~ ≡ h/2π                                      1.054 571 817. . . × 10−34 Js                                exact∗
+                                                                                            = 6.582 119 569. . . × 10 −22 MeV s                         exact∗
+electron charge magnitude∗∗∗                 e                                             1.602 176 634×10−19 C                                         exact
+conversion constant                          ~c                                            197.326 980 4. . . MeV fm                                    exact∗
+conversion constant                          (~c)2                                                                 2
+                                                                                           0.389 379 372 1. . . GeV mbarn                               exact∗
+electron mass                                me                                            0.510 998 950 69(16) MeV/c2 = 9.109 383 7139(28)×10−31 kg       0.31
+proton mass                                  mp                                            938.272 089 43(29) MeV/c2 = 1.672 621 925 95(52)×10−27 kg       0.31
+                                                                                            = 1.007 276 466 5789(83) u =1836.152 673 426(32) me 0.0083, 0.017
+neutron mass                                 mn                                            939.565 421 94(48) MeV/c2 = 1.008 664 916 06(40) u        0.51, 0.40
+deuteron mass                                md                                            1875.612 945 00(58) MeV/c2                                      0.31
+unified atomic mass unit∗∗                   u = (mass 12 C atom)/12                       931.494 103 72(29) MeV/c2 = 1.660 539 068 92(52)×10−27 kg       0.31
+permittivity of free space                   0 = 1/µ0 c2                                  8.854 187 8188(14) ×10−12 F m−1                                 0.16
+permeability of free space                   µ0 /(4π × 10−7 )                              0.999 999 999 87(16) N A−2                                      0.16
+fine-structure constant                      α = e2 /4π0 ~c                               7.297 352 5643(11)×10−3 =1/137.035 999 177(21) †                0.16
+classical electron radius                    re = e2 /4π0 me c2                           2.817 940 3205(13)×10   −15  m                                  0.47
+(e− Compton wavelength)/2π                   −
+                                             λe = ~/me c = re α−1           3.861 592 6744(12)×10−13 m                                              0.31
+Bohr radius (mnucleus = ∞)                   a∞ = 4π0 ~2 /me e2 = re α−2   0.529 177 210 544(82)×10−10 m                                           0.16
+wavelength of 1 eV/c particle                hc/(1 eV)                      1.239 841 984. . . × 10−6   m                                         exact∗
+Rydberg energy                               hcR∞ = me e4 /2(4π0 )2 ~2 = me c2 α2 /2
+                                                                            13.605 693 122 990(15) eV                                         1.1×10−3
+Thomson cross section                        σT = 8πre2 /3                  0.665 245 870 51(62) barn                                               0.93
+Bohr magneton                                µB = e~/2me                    5.788 381 7982(18)×10−11 MeV T−1                                        0.31
+nuclear magneton                             µN = e~/2mp                    3.152 451 254 17(98)×10−14 MeV T−1                                      0.31
+electron cyclotron freq./field                 e
+                                             ωcycl /B = e/me                1.758 820 008 38(55)×1011 rad s−1 T−1                                   0.31
+                                               p
+proton cyclotron freq./field                 ωcycl /B = e/mp                9.578 833 1430(30)×107 rad s−1 T−1                                      0.31
+gravitational constant‡                      GN                             6.674 30(15)×10−11 m3 kg−1 s−2                                     2.2 × 104
+                                                                             = 6.708 83(15)×10−39 ~c (GeV/c2 )−2                               2.2 × 104
+standard gravitational accel.    gN                                         9.806 65 m s−2                                                         exact
+Avogadro constant                NA                                         6.022 140 76×1023 mol−1                                                exact
+Boltzmann constant               k                                          1.380 649×10    −23 JK  −1                                             exact
+                                                                             = 8.617 333 262. . . × 10  −5  eV K  −1                              exact∗
+molar volume, ideal gas at STP NA k (273.15 K)/(101 325 Pa)                 22.413 969 54. . . × 10−3     3
+                                                                                                        m mol   −1                                exact∗
+Wien displacement law constant b = λmax T                                   2.897 771 955. . . × 10−3 m K                                         exact∗
+Stefan-Boltzmann constant        σ = π 2 k4 /60~3 c2                        5.670 374 419. . . × 10−8 W m−2 K−4                                   exact∗
+Fermi coupling constant‡‡        GF /(~c)3                                  1.166 378 5(6) ×10−5 GeV−2                                               514
+weak-mixing angle‡‡              sin2 θb(MZ ) (MS)                          0.231 22(6)††                                                      2.6 × 105
+W ± boson mass                   mW                                         80.3625(77) GeV/c2¶                                                9.6 × 104
+Z 0 boson mass                   mZ                                         91.1879(20) GeV/c2k                                                2.2 × 104
+strong coupling constant         αs (mZ )                                   0.1180(9)                                                          7.6 × 106
+          π = 3.141 592 653 589 793 238 . . .         e = 2.718 281 828 459 045 235. . .                γ = 0.577 215 664 901 532 860. . .
+   1 in ≡ 0.0254 m      1 G ≡ 10−4 × rµ0 T§§         1 eV = 1.602 176 634 × 10−19 J (exact)         kT at 300 K = [38.681 727 0718 . . .]−1 eV (exact∗ )
+   1 Å ≡ 0.1 nm          1 dyne ≡ 10−5 N              (1 kg)c2 = 5.609 588 603 . . . × 1035 eV(exact∗ )       0 ◦ C ≡ 273.15K
+     1 barn ≡ 10−28 m2 1 erg ≡ 10−7 J                  1 C ≡ 299 792 458 × 10 × rµ0 esu§§           1 atmosphere ≡ 760 Torr ≡ 101 325Pa
+
+     §
+       CODATA recommends that the unit be J/Hz to stress that in h = E/ν the frequency ν is in cycles/sec (Hz), not radians/sec.
+     ∗
+       These are calculated from exact values and are exact to the number of places given (i.e. no rounding).
+∗∗∗
+                                                           √
+       While e is exact in SI units, in natural units e = 4πα is a measured quantity.
+    ∗∗
+       The molar mass of 12 C is 12.000 000 0126(37) g.
+     †                                                                                 ‡‡
+       CODATA recommended value at Q2 = 0. At Q2 ≈ m2          W the value is ∼ 1/128.
+     ‡
+       Absolute laboratory measurements of GN have been made only on scales of about 1 cm to 1 m.
+    ‡‡
+       See the discussion in “Electroweak model and constraints on new physics” review.
+    ††
+       Derived from sin2 θ for the effective angle s̄2
+                                                     `
+                                                       = 0.23154(6).
+     ¶
+       See the “Mass and width of the W boson” and “Electroweak model and constraints on new physics” reviews.
+     k
+       See the “Z boson” and “Electroweak model and constraints on new physics” reviews.
+                           p
+    §§
+         The ratio rµ0 ≡       µ0 /(4π × 10−7 N A−2 ) = 0.999 999 999 93(8). Prior to the 2019 revision of the SI unit system, µ0 ≡ 4π × 10−7 N A−2 .
+
+
+
+
+References
+[1] P. J. Mohr et al., Rev. Mod. Phys. 97, 2, 025002 (2025), [arXiv:2409.03787].
+

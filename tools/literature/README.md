@@ -9,6 +9,7 @@ Find a paper, then get its text in a form worth reading.
 | | `ArxivPDFTool` | `arxiv`, `literature` |
 | | `PDFToTeXTool` (fallback) | `literature` |
 | cite it | `QuoteSourceTool` | `arxiv`, `literature` |
+| read a figure | `DigitizeFigureTool` (`tools/figures/`) | `literature`, `figures` |
 
 The INSPIRE bundle covers HEP metadata and citations, and has no arXiv access
 or retrieval of its own, so these are additive rather than overlapping.
@@ -60,6 +61,24 @@ When arXiv has no source for a paper, the e-print endpoint serves the PDF
 itself. `ArxivSourceTool` saves those bytes to `pdf_path` in the same
 directory rather than discarding them and asking you to fetch the identical
 file again through a rate limiter that allows one request every three seconds.
+
+## Reading a figure
+
+`DigitizeFigureTool` reads curves out of a vector figure from the e-print
+(`source/*.pdf`, `*.eps`), for searches with no HEPData record. It renders the
+page to SVG (poppler; ghostscript for PostScript), fits each axis from the
+tick marks and their labels (linear or log; the residual is reported), lists
+candidate curves and filled regions with colour, width and dash, and on a
+second call extracts the chosen ones (`curves`, `color`, `dash`) as data
+points with a per-axis reading uncertainty (fit residual and half the stroke
+width; a factor on a log axis). The result, with the figure's sha256 and the
+arXiv id when the file is a member of the fetched e-print, goes to
+`figures/digitized/<name>-p<page>.json` with an overlay PNG. A multi-panel
+figure needs `region` around one panel; an axis without two labelled ticks
+(one decade on a log axis) needs `x_ticks`/`y_ticks`, best with three or more
+ticks so the residual tests the labelling. Raster figures are refused. The
+points are the curve as drawn, so check one against a number the paper
+states.
 
 ## Why this exists
 

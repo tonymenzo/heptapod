@@ -22,6 +22,12 @@ same Lagrangian is also written as a UFO, and the linter compares them:
   - gauge: in Feynman gauge every massive vector has a Goldstone and every
     vector a ghost, in couplings; in unitary gauge no Goldstone couples.
 
+Levi-Civita: FeynRules' Eps and the UFO's Epsilon have eps^{0123} = -1,
+FeynCalc's (with $LeviCivitaSign = -1, as every heptapod FeynCalc program
+sets it) +1. The FeynArts model is written from the Lagrangian with each
+four-index Eps negated, so it describes the operator the UFO describes;
+the manifest's "levi_civita" says so when the model has one.
+
 The FeynCalc-patched copy (FAPatch renames FourVector, MetricTensor, ... and
 the SM mass symbols MH, MT, ... to FCGV["MH"], ...) is written beside the
 original as <name>_FeynCalc; plain FeynArts reads the original.
@@ -195,7 +201,7 @@ def untied_indices(mod_path: str) -> Dict[str, object]:
     not) -- and the UFO it writes has colour '1' there too. FeynArts then sums
     every vertex's index on its own: a scalar loop gets N_c^(vertices)
     instead of N_c. Reported, not patched: the fix is in the .fr, and it
-    fixes the UFO as well."""
+    fixes the UFO (and a MaRTIn model written from it) as well."""
     text = Path(mod_path).read_text(errors="replace")
     found = []
     for m in _COUPLING.finditer(text):
@@ -321,12 +327,18 @@ def gauge_check(classes: Sequence[FAClass], couplings: Sequence[Coupling],
             "problems": problems}
 
 
+#: How the model's Levi-Civita tensor relates to the .fr's (FeynArts_generator.wl).
+LEVI_CIVITA_NOTE = ("the .fr's Eps (FeynRules, UFO: eps^{0123} = -1) is written to the FeynArts model as "
+                    "-Eps, FeynCalc's Levi-Civita tensor with $LeviCivitaSign = -1 (eps^{0123} = +1): "
+                    "the UFO and the FeynArts model describe the same operator")
+
 #: The script's own symbols are Global`, like every symbol the .mod defines:
 #: a model mass called m writes m[___] := m, which a global m = "<path>"
 #: turned into a SetDelayed::write and a false "loads" failure. Hence the
 #: heptapod prefix.
 FA_LOAD_SCRIPT = r'''$FeynCalcStartupMessages = False; $FAPatch = False; $LoadAddOns = {{"FeynArts"}};
 Needs["FeynCalc`"];
+$LeviCivitaSign = -1;
 FAPatch[PatchModelsOnly -> True, FAModelsDirectory -> "{dir}", Quiet -> True];
 heptapodLoadModel = "{model}";
 heptapodLoadResult = Check[InitializeModel[heptapodLoadModel, GenericModel -> heptapodLoadModel], $Failed];
@@ -360,9 +372,9 @@ TOY_TEMPLATE = "the oneloop skill's references/toy_models.md and toy_model.fr"
 
 
 def template_text(load_sm: bool) -> str:
-    """The tested template a refusal hands back verbatim (agents did not always
-    find the skill's reference files): the SM add-on for load_sm, else the
-    standalone QED toy."""
+    """The tested template a refusal hands back verbatim, so the caller has it
+    without looking up the skill's reference files: the SM add-on for load_sm,
+    else the standalone QED toy."""
     name = "sm_addon_doublet.fr" if load_sm else "toy_model.fr"
     path = Path(__file__).resolve().parents[2] / "skills" / "oneloop" / "references" / name
     try:
@@ -376,6 +388,10 @@ _RESERVED = {"S", "F", "V", "U", "T", "E", "I", "N", "C", "D", "O", "K", "Pi", "
 #: FeynRules' SM.fr class names (tools/feynrules/test_files/models/SM.fr).
 _SM_FR_CLASSES = {"A", "Z", "W", "G", "ghA", "ghZ", "ghWp", "ghWm", "ghG", "B", "Wi", "ghB", "ghWi",
                   "vl", "l", "uq", "dq", "LL", "lR", "QL", "uR", "dR", "H", "G0", "GP", "Phi"}
+#: SM.fr's gauge-eigenstate classes and their keys. Redeclared under the same key in the
+#: add-on's M$ClassesDescription, the add-on's class replaces SM.fr's and LSM uses its Definitions.
+_SM_FR_UNPHYSICAL = {"B": "V[11]", "Wi": "V[12]", "LL": "F[11]", "lR": "F[12]", "QL": "F[13]",
+                     "uR": "F[14]", "dR": "F[15]", "Phi": "S[11]"}
 _FR_BARE = re.compile(r"(?<![\w$\[])([A-Za-z][A-Za-z0-9]*)\s*==\s*\{[^{}]*ClassName")
 
 
@@ -404,6 +420,19 @@ def fr_classes(text: str) -> List[FRClass]:
                            bool(re.search(r"Goldstone\s*->", body)),
                            q.group(1).strip() if q else None))
     return out
+
+
+def _classes_list(code: str) -> str:
+    """The body of `M$ClassesDescription = {...}`, the only place FeynRules reads classes from."""
+    m = re.search(r"M\$ClassesDescription\s*=\s*\{", code)
+    if not m:
+        return ""
+    depth = 0
+    for i in range(m.end() - 1, len(code)):
+        depth += {"{": 1, "}": -1}.get(code[i], 0)
+        if depth == 0:
+            return code[m.end():i]
+    return code[m.end():]
 
 
 def dangling_lines(text: str) -> List[int]:
@@ -453,18 +482,22 @@ def fr_syntax_problems(text: str, load_sm: bool, dangling: bool = True) -> List[
                         "FeynRules needs the field type and a number as the key: S[1] == {...} for a "
                         "scalar, F[1] for a fermion, V[1] for a vector (S, F, V themselves are "
                         "FeynArts' heads and must not be used as class names)")
-    names = set(re.findall(r"ClassName\s*->\s*([A-Za-z][A-Za-z0-9]*)", code))
-    reserved = sorted(names & _RESERVED)
+    declared = Counter(re.findall(r"ClassName\s*->\s*([A-Za-z][A-Za-z0-9]*)", code))
+    reserved = sorted(declared.keys() & _RESERVED)
     if reserved:
         problems.append(f"class names {reserved} are FeynArts field heads or Mathematica built-ins "
                         "(E is e = 2.718..., I the imaginary unit, N, C, D, O, K functions); the class "
                         "vanishes from the model -- rename it (e.g. E -> Lv)")
     if load_sm:
-        clash = sorted(names & _SM_FR_CLASSES)
+        overrides = {c.name for c in fr_classes(_classes_list(code))
+                     if c.unphysical and _SM_FR_UNPHYSICAL.get(c.name) == c.head}
+        clash = sorted(n for n in _SM_FR_CLASSES if declared[n] > (n in overrides))
         if clash:
             problems.append(f"class names {clash} are SM.fr's own, which load_sm=true loads too "
                             "(FeynRules: 'Doubly defined particle classes'); rename them, or drop "
-                            "load_sm for a standalone model with its own photon")
+                            "load_sm for a standalone model with its own photon. To change an SM "
+                            "gauge eigenstate such as Phi, copy its SM.fr class (same key, "
+                            "Unphysical -> True) into M$ClassesDescription and edit its Definitions")
     if not fr_classes(text) and not load_sm:
         problems.append("the .fr declares no particle classes (M$ClassesDescription = "
                         "{S[1] == {ClassName -> ..., ...}, ...})")
@@ -529,6 +562,55 @@ def photon_check(declared: Sequence[FRClass], classes: Sequence["FAClass"],
             "problems": problems}
 
 
+_GENERIC_HEAD = re.compile(r"\]\s*==\s*G\[[^\]]*\]\[(?P<g>[^\]]*(?:\][^\]]*)*?)\]\s*\.\s*\{")
+
+
+def generic_check(gen_path: Optional[str]) -> Dict[str, object]:
+    """Every generic coupling FeynRules wrote has its kinematic structures.
+    A vertex FeynRules could not express -- a malformed interaction term, a
+    fermion bilinear it misread -- comes out as G[..][s1 S[j1]].{, , , }: an
+    empty list that FeynArts reads with a syntax warning, and the vertex the
+    term should have made is missing."""
+    if not gen_path or not os.path.isfile(gen_path):
+        return {"verdict": "not_applicable", "reason": "no .gen file was written"}
+    text = Path(gen_path).read_text(errors="replace")
+    problems = []
+    for chunk in text.split("AnalyticalCoupling[")[1:]:
+        m = _GENERIC_HEAD.search(chunk)
+        if not m:
+            continue
+        depth, k = 0, m.end() - 1
+        for k in range(m.end() - 1, len(chunk)):
+            depth += {"{": 1, "}": -1}.get(chunk[k], 0)
+            if depth == 0:
+                break
+        if not chunk[m.end():k].replace(",", "").strip():
+            fields = " ".join(re.findall(r"[FSVUT](?=\[)", chunk[:m.start()]))
+            problems.append(f"the generic {fields} coupling has no Lorentz structure "
+                            "(FeynRules could not express a vertex: an interaction term it misread -- check "
+                            "the interaction terms; a coloured fermion bilinear needs its spinor indices "
+                            "written out, which LagrangianToFeynRules does)")
+    return {"verdict": "failed" if problems else "ok", "problems": problems}
+
+
+def interaction_check(fr_text: str, couplings: Sequence["Coupling"]) -> Dict[str, object]:
+    """A LagrangianToFeynRules .fr: every coupling its interaction terms use is in
+    some vertex. FeynRules can drop a term silently (a leptoquark Yukawa
+    vanishes, the gauge vertices stay and every other lint passes)."""
+    if "written by heptapod LagrangianToFeynRules" not in fr_text:
+        return {"verdict": "not_applicable", "reason": "not a LagrangianToFeynRules .fr"}
+    lint = fr_text.split("LInt :=", 1)[1].split("LToy :=", 1)[0] if "LInt :=" in fr_text else ""
+    params = re.findall(r"^\s*([A-Za-z][A-Za-z0-9]*)\s*==\s*\{[^\n]*InteractionOrder\s*->\s*\{NP,", fr_text, re.M)
+    used = [p for p in params if re.search(rf"(?<![\w$]){p}(?![\w$])", lint)]
+    text = " ".join(c.value for c in couplings)
+    missing = [p for p in used if not re.search(rf"(?<![\w$]){p}(?![\w$])", text)]
+    problems = [f"{p} is in the interaction terms but in no vertex of the model: FeynRules dropped the "
+                "term(s) with it. Rewrite them as LagrangianToFeynRules documents (it writes a coloured fermion "
+                "bilinear with explicit spinor indices) and check the term's fields and charges"
+                for p in missing]
+    return {"verdict": "failed" if problems else "ok", "parameters": used, "problems": problems}
+
+
 class WriteFeynArtsModel(BaseTool):
     """
     Write a FeynArts model from a FeynRules .fr model (FeynRules'
@@ -551,6 +633,12 @@ class WriteFeynArtsModel(BaseTool):
     members. Couplings are written out in the model's parameters unless
     rename_couplings (FeynRules' gc1, gc2, ...).
 
+    Levi-Civita: the .fr's Eps is FeynRules' (eps^{0123} = -1, as in the
+    UFO); FeynCalc's, with $LeviCivitaSign = -1, has eps^{0123} = +1. Each
+    four-index Eps is written negated into the FeynArts model, so it and the
+    UFO describe the same operator (manifest "levi_civita"). A
+    LagrangianToFeynRules spec's Eps has eps^{0123} = +1.
+
     The .fr is checked first for what FeynRules would silently misread
     (class keys written `X == {...}` instead of `S[1] == {...}`, non-FeynRules
     syntax); a worked standalone model is the oneloop skill's
@@ -572,17 +660,22 @@ class WriteFeynArtsModel(BaseTool):
         per massive vector; unitary gauge has no coupled Goldstone;
       - photon: every electrically charged field (QuantumNumbers Q != 0) is
         in a vertex with the photon (a charged field without one has a
-        kinetic term without DC, or, on SM.fr, no hypercharge Y).
+        kinetic term without DC, or, on SM.fr, no hypercharge Y);
+      - generic: no generic coupling in the .gen is empty (FeynRules writes
+        G[..][S].{, , , } for a vertex it could not express);
+      - interactions (LagrangianToFeynRules .fr): every coupling the interaction
+        terms use is in a vertex (FeynRules can drop a misread term silently).
 
     Output: {"status", "model": {"dir", "mod", "gen", "feyncalc_dir",
     "name"}, "manifest": {"fields", "couplings", "gauge", "lagrangian",
-    "feynrules_warnings"}, "lint": {"index_deltas", "model", "photon", "loads", "vertices", "gauge"},
+    "feynrules_warnings"}, "lint": {"index_deltas", "model", "photon", "loads", "vertices", "gauge",
+    "generic", "interactions"},
     "manifest_file", "logs"}
     """
 
-    model_path: Optional[str] = RuntimeField(default=None, description="FeynRules .fr model file (or toy_spec)")
-    toy_spec: Optional[Union[Dict[str, Any], str]] = RuntimeField(
-        default=None, description="Instead of model_path: a WriteToyModel spec (fields, parameters, interactions)")
+    model_path: Optional[str] = RuntimeField(default=None, description="FeynRules .fr model file (or lagrangian_spec)")
+    lagrangian_spec: Optional[Union[Dict[str, Any], str]] = RuntimeField(
+        default=None, description="Instead of model_path: a LagrangianToFeynRules spec (fields, parameters, interactions)")
     lagrangian: Optional[str] = RuntimeField(default=None, description="Total Lagrangian, e.g. 'LSM + LBSM'")
     name: str = RuntimeField(default="Model_FA", description="FeynArts model name: letters, digits, _")
     output_dir: str = RuntimeField(default="feynarts_models", description="Parent directory for the model")
@@ -604,14 +697,14 @@ class WriteFeynArtsModel(BaseTool):
         from config_resolve import resolve_path
         if not re.fullmatch(r"[A-Za-z][A-Za-z0-9_]*", self.name):
             return self.format_error(error="Invalid Input", reason="name: letters, digits and _")
-        if self.toy_spec is not None:
-            from .toy_model import apply_toy_spec
-            err = apply_toy_spec(self, self.toy_spec, self._abs(self.output_dir if os.path.isdir(
+        if self.lagrangian_spec is not None:
+            from .lagrangian_to_feynrules import apply_lagrangian_spec
+            err = apply_lagrangian_spec(self, self.lagrangian_spec, self._abs(self.output_dir if os.path.isdir(
                 self._abs(self.output_dir)) else "."), self.name)
             if err:
                 return self.format_error(error="Invalid Model Spec", reason=err)
         if not self.model_path:
-            return self.format_error(error="Missing Parameter", reason="model_path (a .fr) or toy_spec")
+            return self.format_error(error="Missing Parameter", reason="model_path (a .fr) or lagrangian_spec")
         model = self._abs(self.model_path)
         if not os.path.isfile(model):
             return self.format_error(error="File Not Found", reason=model)
@@ -672,11 +765,16 @@ class WriteFeynArtsModel(BaseTool):
             "lagrangian": {"expression": lag.group("e"), "terms": int(lag.group("t"))} if lag else None,
             "feynrules_warnings": warnings,
         }
+        eps = re.search(r"HEPTAPOD-EPS\|lorentz=(\d+)", stdout)
+        if eps and int(eps.group(1)):
+            manifest["levi_civita"] = {"lorentz_eps": int(eps.group(1)), "convention": LEVI_CIVITA_NOTE}
         lint = {"index_deltas": deltas,
                 "model": model_check(fr_classes(fr_text), classes, in_couplings, self.load_sm,
                                      self.lagrangian),
                 "photon": photon_check(fr_classes(fr_text), classes, couplings),
-                "gauge": gauge_check(classes, couplings, feynman)}
+                "gauge": gauge_check(classes, couplings, feynman),
+                "generic": generic_check(fa.group("gen")),
+                "interactions": interaction_check(fr_text, couplings)}
         u = _UFOOUT.search(stdout)
         if u and os.path.isfile(os.path.join(u.group("dir"), "vertices.py")):
             lint["vertices"] = compare_with_ufo(couplings, classes, u.group("dir"))

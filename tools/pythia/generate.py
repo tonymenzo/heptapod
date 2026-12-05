@@ -33,11 +33,14 @@ from tools.events.generation import (
 from tools.cpp.build import BuildError, configured_path, resolve_install
 
 from .card import IncludeError, include_search_path, inline_includes
+from .slha import card_precedence
 from .driver import DriverInitError, PythiaDriverSource
 from .runtime import (
     STDERR,
     STDOUT,
     FdSilence,
+    error_statistics_from_log,
+    format_error_statistics,
     get_info,
     import_pythia,
     log_tail,
@@ -48,6 +51,14 @@ from .runtime import (
 # Schema of manifest.json. The dataset's own schema is recorded inside it, as
 # outputs.events_schema, since it depends on the output format.
 MANIFEST_SCHEMA_VERSION = "pythia-run-manifest-1.0"
+
+# A run that writes fewer than this fraction of the events it asked for has
+# failed, as for MadGraphFromRunCardTool: Pythia delivers the requested count
+# unless events fail, and a large shortfall means most of them do (a card
+# whose only decay channel is closed fails every event). Below the warning
+# fraction the run succeeds with a warning.
+_MIN_EVENT_FRACTION = 0.5
+_WARN_EVENT_FRACTION = 0.95
 
 
 def _beams(pythia: object) -> List[Dict[str, float]]:
@@ -115,6 +126,7 @@ def _edit_pythia_card(
     *,
     lhe_path: Optional[str] = None,
     seed: Optional[int] = None,
+    slha_file: Optional[str] = None,
 ) -> str:
     """
     Apply the tool's runtime overrides to a run card.
@@ -133,6 +145,8 @@ def _edit_pythia_card(
         lhe_path: LHE file to shower; also sets Beams:frameType = 4, without
             which Pythia ignores Beams:LHEF
         seed: Random seed, which then takes precedence over any in the card
+        slha_file: SLHA file Pythia reads in place of the LHE header's
+            (SLHA:readFrom = 2), so the card's forced decays are not replaced
 
     Returns:
         The card with overrides applied, unchanged when there are none
@@ -142,6 +156,8 @@ def _edit_pythia_card(
         overrides += ["Beams:frameType = 4", f"Beams:LHEF = {lhe_path}"]
     if seed is not None:
         overrides += ["Random:setSeed = on", f"Random:seed = {int(seed)}"]
+    if slha_file is not None:
+        overrides += ["SLHA:readFrom = 2", f"SLHA:file = {slha_file}"]
     if not overrides:
         return card_text
 
@@ -399,7 +415,10 @@ _DOC_INPUTS = """
         parsing anything. HepMC3 is what Delphes and Rivet read: the final
         state between the two beams, with the weights, their names and the
         cross section; it cannot hold the "full" store spec. JSONL is
-        human-readable, which is what a small sample wants
+        human-readable, which is what a small sample wants; a large sample
+        to select on is "hepmc3" or "root", since JSONL with store "full"
+        runs to about 100 kB an event (3 GB for 30000 tt events), and
+        ApplySelection then caches its objects on the first read
       - store: what to keep -- "finals+kinematics" (default), "finals", or
         "full". This is the largest lever on dataset size: the same events
         cost 58.6 KiB each under "full" and 7 KiB under the default
@@ -455,10 +474,28 @@ _DOC_RUN = """
           level events
         - An LHE file with fewer events than n_events ends the run early; the
           shortfall is reported as "lhe_exhausted", not as failed events
+        - The card's forced decays (oneChannel, onMode, onIfAny, ...) win
+          over DECAY blocks in the LHE header's SLHA, which Pythia would
+          otherwise let replace them (a zero-width DECAY makes the particle
+          stable): Pythia then reads the header's SLHA from
+          data_dir/lhe_header.slha without those blocks, and the result
+          names the particles in "slha_card_precedence" and "warnings". A
+          card that sets SLHA:readFrom itself is left as it is.
+
+    Failed events:
+      Events Pythia fails to make (an abort, a decay with no open channel)
+      are counted in "failed". A run that writes under 50% of the events
+      requested is an error ("Too Few Events") naming the log and manifest;
+      under 95%, or with more than 5% of the events it tried failing, it
+      returns status "warning". Both carry Pythia's leading
+      error counts (its "Error and Warning Messages Statistics" table), and,
+      when a forced decay channel of a resonance is closed, what to change.
+      The manifest records the table as outputs.pythia_messages and the
+      verdict as outputs.shortfall.
 
     Output (JSON):
       {
-        "status": "ok",
+        "status": "ok" | "warning",
         "data_dir": "<relative output directory>",
         "events": "<relative path to the events file>",
         "format": "root" | "hepmc3" | "jsonl",
@@ -873,12 +910,47 @@ class _PythiaRunCardTool(BaseTool):
                 "inside the sandbox",
             )
 
+        # A DECAY block in the LHE header's SLHA replaces, at init, the decay
+        # table the card forced for that particle (a zero width makes it
+        # stable). The card wins: Pythia reads the header's SLHA from a copy
+        # without those blocks.
+        slha_note = slha_file = precedence = None
+        if lhe_path_abs:
+            precedence = card_precedence(card_text, lhe_path_abs)
+            if precedence:
+                slha_file = os.path.join(outdir, "lhe_header.slha")
+                try:
+                    with open(slha_file, "w", encoding="utf-8") as f:
+                        f.write(precedence["slha"])
+                except Exception as e:
+                    return self.format_error(
+                        error="Write Error",
+                        reason=str(e),
+                        context=f"dst={self.data_dir}/lhe_header.slha",
+                        suggestion="Verify permissions and disk space",
+                    )
+                ids = ", ".join(str(i) for i in precedence["ids"])
+                slha_note = (
+                    f"The run card forces the decays of {ids}, which the "
+                    "LHE header's SLHA also has DECAY blocks for. Pythia "
+                    "would let those blocks replace the card's channels at "
+                    "init (a zero-width DECAY makes the particle stable), so "
+                    "the card's settings were kept: Pythia read the header's "
+                    "SLHA from lhe_header.slha, without those DECAY blocks "
+                    "(SLHA:readFrom = 2). To use the header's decay tables "
+                    "instead, remove the card's forced decays, or set "
+                    "SLHA:readFrom in the card to choose the source yourself."
+                )
+
         # Append the runtime overrides, so run.cmnd records exactly what ran.
         # The LHE path is absolute so Pythia finds it whatever its working
         # directory; n_events is not a card setting, since the loop controls
         # it.
         card_text = _edit_pythia_card(
-            card_text, lhe_path=lhe_path_abs, seed=seed if seed != -1 else None
+            card_text,
+            lhe_path=lhe_path_abs,
+            seed=seed if seed != -1 else None,
+            slha_file=slha_file,
         )
 
         # Write modified card to output directory.
@@ -1029,6 +1101,27 @@ class _PythiaRunCardTool(BaseTool):
         xsec = cross_section_fields(source)
         events_name = os.path.basename(events_path)
 
+        # Events Pythia failed to make. A run stopped by the size guard or by
+        # the LHE file running out is measured against what it tried, not
+        # against the request.
+        pythia_messages = error_statistics_from_log(log_path)
+        expected = (
+            accepted + failed
+            if truncated or lhe_exhausted
+            else int(self.n_events)
+        )
+        # The loop asks again for events that failed, so a sample can be
+        # complete and still have lost many: those that failed are not a
+        # random subset, and the sample is biased toward the ones that pass.
+        tried = accepted + failed
+        shortfall = None
+        if (expected > 0 and accepted < _WARN_EVENT_FRACTION * expected) or (
+            tried > 0 and failed > (1 - _WARN_EVENT_FRACTION) * tried
+        ):
+            shortfall = self._shortfall(
+                source, accepted, failed, expected, pythia_messages
+            )
+
         # Create manifest file.
         manifest = {
             "schema": MANIFEST_SCHEMA_VERSION,
@@ -1057,6 +1150,14 @@ class _PythiaRunCardTool(BaseTool):
                 "precision": str(self.precision),
                 "shower_lhe": bool(self.shower_lhe),
                 **({"lhe_path": self.lhe_path} if self.lhe_path else {}),
+                **(
+                    {
+                        "slha_file": "lhe_header.slha",
+                        "slha_card_precedence": precedence["ids"],
+                    }
+                    if slha_file
+                    else {}
+                ),
             },
             "outputs": {
                 **(
@@ -1073,6 +1174,12 @@ class _PythiaRunCardTool(BaseTool):
                 "truncated": bool(truncated),
                 **({"lhe_exhausted": True} if lhe_exhausted else {}),
                 "pythia_log": "pythia.log",
+                **(
+                    {"pythia_messages": pythia_messages}
+                    if pythia_messages
+                    else {}
+                ),
+                **({"shortfall": shortfall} if shortfall else {}),
                 **({"xsec": xsec} if xsec else {}),
                 **({"weights": weights} if weights else {}),
                 **(
@@ -1094,6 +1201,20 @@ class _PythiaRunCardTool(BaseTool):
                 reason=str(e),
                 context=f"path={manifest_path}",
                 suggestion="Verify disk space and permissions",
+            )
+
+        if shortfall and shortfall["severity"] == "error":
+            return self.format_error(
+                error="Too Few Events",
+                reason=shortfall["message"],
+                context=(
+                    f"log={os.path.relpath(log_path, self.base_directory)}, "
+                    f"manifest={os.path.relpath(manifest_path, self.base_directory)}"
+                ),
+                suggestion=shortfall.get("hint")
+                or "Read the error counts above and pythia.log; "
+                "ValidatePythiaRunCardTool with dry_run_init=True generates a "
+                "few events and reports why they fail",
             )
 
         # Create result object.
@@ -1122,6 +1243,8 @@ class _PythiaRunCardTool(BaseTool):
         }
         if xsec:
             result["xsec"] = xsec
+        if pythia_messages and (failed or shortfall):
+            result["pythia_messages"] = pythia_messages[:4]
         # The summary is what an agent should read instead of the dataset,
         # which is far too large to open at any realistic event count.
         if accepted:
@@ -1135,6 +1258,39 @@ class _PythiaRunCardTool(BaseTool):
         # Truncation and weighting are independent and can both apply, so
         # warnings accumulate rather than overwrite.
         run_warnings: List[str] = list(getattr(source, "notes", []))
+        if slha_note:
+            result["slha_card_precedence"] = precedence["ids"]
+            run_warnings.append(slha_note)
+        if shortfall:
+            result["status"] = "warning"
+            run_warnings.append(
+                shortfall["message"]
+                + " Events that fail are not a random subset, so the sample "
+                "may be biased as well as small; check pythia.log before "
+                "using it."
+                + (f" {shortfall['hint']}" if shortfall.get("hint") else "")
+            )
+        # A particle the card set outside the mass window Pythia samples it in (35 and 36 keep mMin = 50 GeV).
+        card_path = getattr(source, "card", None)
+        if getattr(source, "pythia", None) is not None and card_path:
+            try:
+                from .pythia_check import _particle_masses
+                from .validate import _mass_window_findings
+                masses = _particle_masses(source.pythia, Path(card_path).read_text())
+                run_warnings += [f["message"] for f in _mass_window_findings(masses, [])]
+                from .pythia_check import parton_decay_message, parton_decays
+                run_warnings += [parton_decay_message(p["id"], p["channels"])
+                                 for p in parton_decays(source.pythia, Path(card_path).read_text())]
+            except Exception:  # pragma: no cover - a check, never a failure
+                pass
+            # A Higgs-like stand-in (35, 36, or 25 off 125 GeV) decaying to taus with its parity at the default.
+            try:
+                from .pythia_check import parity_message, parity_proxies
+                card_lines = list(enumerate(Path(card_path).read_text().splitlines(), 1))
+                run_warnings += [parity_message(p["id"], p["setting"], p["default"])
+                                 for p in parity_proxies(card_lines, source.pythia)]
+            except Exception:  # pragma: no cover - a check, never a failure
+                pass
 
         if truncated:
             projected = (
@@ -1199,6 +1355,59 @@ class _PythiaRunCardTool(BaseTool):
         if run_warnings:
             result["warnings"] = run_warnings
         return json.dumps(result, separators=(",", ":"), ensure_ascii=False)
+
+    def _shortfall(
+        self,
+        source: Any,
+        accepted: int,
+        failed: int,
+        expected: int,
+        messages: List[Dict[str, Any]],
+    ) -> Dict[str, Any]:
+        """The verdict on a run that wrote fewer events than it should have:
+        severity, a message with Pythia's leading errors, and, for a decay
+        that could not be made, what to change about the resonance."""
+        severity = (
+            "error"
+            if expected > 0 and accepted < _MIN_EVENT_FRACTION * expected
+            else "warning"
+        )
+        leading = format_error_statistics(messages)
+        tried = accepted + failed
+        message = (
+            f"Pythia wrote {accepted} of the {expected} events requested, "
+            f"and {failed} of the {tried} events it tried failed"
+            + (
+                f"; below {_MIN_EVENT_FRACTION:.0%}, the sample is unusable"
+                if severity == "error"
+                else ""
+            )
+            + (f". Pythia reports: {leading}." if leading else ".")
+        )
+        out: Dict[str, Any] = {"severity": severity, "message": message}
+        # The pythia8mc source still holds the initialised generator, so the
+        # resonance whose channels are closed can be asked for directly.
+        pythia = getattr(source, "pythia", None)
+        card = getattr(source, "card", None)
+        if pythia is not None and card:
+            try:
+                from .pythia_check import (
+                    closed_resonance_hint,
+                    closed_resonances,
+                    is_decay_failure,
+                )
+
+                rows = [m["message"] for m in messages]
+                if is_decay_failure(rows):
+                    found = closed_resonances(
+                        pythia, Path(card).read_text(), rows
+                    )
+                    if found:
+                        out["closed_resonances"] = found
+                        out["hint"] = closed_resonance_hint(found)
+            except Exception:  # pragma: no cover - a hint, never a failure
+                pass
+        return out
 
 
 class PythiaFromRunCardTool(_PythiaRunCardTool):

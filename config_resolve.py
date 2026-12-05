@@ -45,14 +45,19 @@ PATH_KEYS: Dict[str, str] = {
     "pythia_path": "PYTHIA_PATH",
     "sherpa_path": "SHERPA_PATH",
     "rivet_path": "RIVET_PATH",
+    "form_path": "FORM_PATH",
+    "martin_path": "MARTIN_PATH",
+    "qgraf_path": "QGRAF_PATH",
+    "looptools_path": "LOOPTOOLS_PATH",
+    "packagex_path": "PACKAGEX_PATH",
 }
 
 #: What `config.example.py` ships. A value still equal to one of these means
 #: the field was never filled in, not that the path is genuinely "/path/to".
 _PLACEHOLDERS = {
     "/path/to/FeynRules", "/path/to/wolframscript", "/path/to/MG5_aMC",
-    "/path/to/Delphes", "/path/to/pythia", "/path/to/Sherpa", "/path/to/rivet",
-    "", None,
+    "/path/to/Delphes", "/path/to/pythia", "/path/to/Sherpa", "/path/to/rivet", "/path/to/form", "/path/to/martin",
+    "/path/to/qgraf", "/path/to/LoopTools", "/path/to/OneLoopFromPackageX", "", None,
 }
 
 

@@ -1,0 +1,497 @@
+{
+ "experiment": "lhcb-13tev-run2@0.1.1",
+ "description": "Standard Model prompt dimuon backgrounds at this forward experiment, generated once as full events with Pythia 8 (showers, multiparton interactions, hadronization) and reused by every theory screened against it: Drell-Yan muon pairs, prompt quarkonia scaled to the LHCb cross sections, and the dimuon decays of light mesons from soft QCD. The muons from hadrons that decay at the collision vertex count, as the prompt-like selection keeps them. The final state lists the processes that make it and the events expected after the description's thresholds, efficiencies and triggers.",
+ "generation": {
+  "generate.py": {
+   "uri": "generation/generate.py",
+   "sha256": "64fb28137848c6c5861a1d1331763630aa67fa954f5cc26b9c482377e6d41071"
+  },
+  "histograms.py": {
+   "uri": "generation/histograms.py",
+   "sha256": "5f0df9777122e24bcafdd6da0494f894e4b2f358ae26d802be03cd7bc04fc9ad"
+  },
+  "validate.py": {
+   "uri": "generation/validate.py",
+   "sha256": "6bb23fdd32563937ded8630719d84592c0ef5a110e7b751dfb22f27eba4a274c"
+  },
+  "build_library.py": {
+   "uri": "generation/build_library.py",
+   "sha256": "997a2342b9a5eb73eabea913de2f4be7994b576ee5f4c937905b6b62c3f259f8"
+  }
+ },
+ "final_states": {
+  "2mu": {
+   "label": "two muons",
+   "requires": {
+    "mu": 2
+   },
+   "cuts": {},
+   "selection": "the objects at the description's thresholds after its prompt response (muons from the collision vertex), and a prompt-region trigger",
+   "samples": [
+    {
+     "id": "onia-cc",
+     "events": 533457345.636365,
+     "selected_mc": 32695
+    },
+    {
+     "id": "lightmeson-mumu",
+     "events": 408005410.3815793,
+     "selected_mc": 8436
+    },
+    {
+     "id": "dy-mumu-m1-12",
+     "events": 18163120.26689159,
+     "selected_mc": 16883
+    },
+    {
+     "id": "onia-bb",
+     "events": 8037121.830433618,
+     "selected_mc": 26088
+    },
+    {
+     "id": "dy-mumu-m12-120",
+     "events": 2053695.4500355956,
+     "selected_mc": 38014
+    }
+   ],
+   "events": 969716693.5653051,
+   "quoted": [
+    "misidentified"
+   ],
+   "histograms": {
+    "data": {
+     "uri": "histograms/2mu.json",
+     "sha256": "8e2f30581846955bba710583bf65d6cf634b5767c4bedf646c5101c51b3ef4e9"
+    },
+    "figure": {
+     "uri": "histograms/2mu.png",
+     "sha256": "520eebac23a60260dc1be8253588d85dcfca8777abcd9c7d1ad58532168e1f39"
+    }
+   },
+   "observables": {
+    "m_mumu": "$m_{\\mu\\mu}$ [GeV]",
+    "pt_mumu": "dimuon $p_T$ [GeV]",
+    "eta_mu1": "leading muon $\\eta$",
+    "p_mu2": "second muon momentum [GeV]"
+   },
+   "validated": true
+  }
+ },
+ "stated": [
+  {
+   "region": "displaced-dimuon",
+   "regime": "displaced",
+   "events": 160,
+   "rel_unc": 1.0,
+   "luminosity_fb": 5.1,
+   "cite": [
+    "dv-bkg-fig",
+    "dv-bkg-src",
+    "dv-trig",
+    "dv-kin",
+    "dv-angle"
+   ],
+   "rationale": "Inclusive displaced dimuons (any production point): about 20 candidates per $\\sigma/2$ mass bin between 0.5 and 3 GeV, so about 160 in a $\\pm 2\\sigma$ window, from material interactions and misidentified $K_S$ decays; below the $K_S$ veto it is several times larger. The search also requires $2 < p_T(X) < 10$ GeV and a dimuon opening angle above 3 mrad, which the format cannot express. The count is per mass window and is not reduced by the screen's window."
+  },
+  {
+   "region": "displaced-dimuon-pv",
+   "regime": "displaced",
+   "events": 1,
+   "rel_unc": 1.0,
+   "luminosity_fb": 5.1,
+   "cite": [
+    "dv-bkg-fig",
+    "dv-pointing"
+   ],
+   "rationale": "For a long-lived particle produced in the pp collision, the dimuon must point back to the primary vertex; the figure shows mostly zero or one candidate per $\\sigma/2$ bin above the $K_S$ veto, so about 1 in a $\\pm 2\\sigma$ window. Applies only when the long-lived particle is produced at the primary vertex, not in a b-hadron decay."
+  }
+ ],
+ "quoted": [
+  {
+   "id": "misidentified",
+   "label": "misidentified hadrons and heavy-flavour muons taken as prompt",
+   "final_states": [
+    "2mu"
+   ],
+   "treatment": "Pairs of misidentified prompt hadrons, a misidentified hadron with a muon from a heavy-flavour decay, and two heavy-flavour muons taken as prompt are not simulated. The dark-photon search determines them from data (same-sign pairs and the impact-parameter distribution) and shows them only in its prompt-like mass spectrum by candidate type; they are read off that figure when a theory needs them.",
+   "cite": [
+    "ap-bkg-types",
+    "ap-bkg-fig"
+   ]
+  },
+  {
+   "id": "diphoton",
+   "label": "two photons",
+   "final_states": [],
+   "treatment": "The background of the prompt diphoton region is not simulated: photons from neutral-meson decays and misidentified electrons dominate it. It is quoted from the LHCb diphoton search's fit to data when a theory needs it.",
+   "cite": [
+    "trig-gg"
+   ]
+  }
+ ],
+ "samples": [
+  {
+   "id": "dy-mumu-m1-12",
+   "process": "p p > gamma*/Z > mu+ mu-, 1 < m_mumu < 12 GeV",
+   "generator": "Pythia 8.317",
+   "level": "full events (showers, multiparton interactions, hadronization, decays), stored as truth objects with the muons from hadron decays flagged (nonprompt, displaced) and the prompt electrons and photons",
+   "objects": {
+    "R": 0.4,
+    "jet_ptmin": 20.0,
+    "jet_eta_max": 4.9,
+    "nonprompt": true,
+    "isolation_cone": 0.3,
+    "nonprompt_kept": [
+     "mu"
+    ]
+   },
+   "settings": [
+    "Beams:eCM = 13000",
+    "Next:numberCount = 0",
+    "Init:showChangedSettings = off",
+    "Init:showProcesses = off",
+    "Init:showChangedParticleData = off",
+    "Next:numberShowEvent = 0",
+    "Next:numberShowProcess = 0",
+    "Next:numberShowInfo = 0",
+    "Random:setSeed = on",
+    "WeakSingleBoson:ffbar2gmZ = on",
+    "23:onMode = off",
+    "23:onIfAny = 13",
+    "23:mMin = 1",
+    "23:mMax = 12",
+    "PhaseSpace:mHatMin = 1",
+    "PhaseSpace:mHatMax = 12",
+    "Random:seed = 1101 x 100 + chunk (4 chunks)"
+   ],
+   "pythia_cross_section_pb": 1479743.5491604311,
+   "cross_section_error_pb": 306.5912778389305,
+   "generated": 5796273,
+   "events": 60000,
+   "filter": "two muons with 1.9 < eta < 4.6, p > 8.0 GeV, pT > 0.4 GeV",
+   "dimuon_branching_fractions": null,
+   "cross_section_pb": 15317.53472440409,
+   "cross_section_note": "Pythia's cross section times the stored records' weight per generated event: the rate of the stored records, with the event weights relative to it",
+   "k_factor": 1.324,
+   "normalisation": null,
+   "source": "1928 pb (NNLO QCD, NLO EW, FEWZ, per flavour, 60-120 GeV; CMS-EXO-19-019 Sec. 9) / 1455.7 pb (Pythia LO), the cms-13tev-run2 library's",
+   "file": {
+    "uri": "samples/dy-mumu-m1-12.objects.jsonl.gz",
+    "sha256": "ee6dba1a491f042addfb0b8f2e93cae6a65efdf80b02e0814a96c7c599ca004f"
+   },
+   "reach": null,
+   "seconds": 2924.3,
+   "final_states": [
+    "2mu"
+   ]
+  },
+  {
+   "id": "dy-mumu-m12-120",
+   "process": "p p > gamma*/Z > mu+ mu-, 12 < m_mumu < 120 GeV",
+   "generator": "Pythia 8.317",
+   "level": "full events (showers, multiparton interactions, hadronization, decays), stored as truth objects with the muons from hadron decays flagged (nonprompt, displaced) and the prompt electrons and photons",
+   "objects": {
+    "R": 0.4,
+    "jet_ptmin": 20.0,
+    "jet_eta_max": 4.9,
+    "nonprompt": true,
+    "isolation_cone": 0.3,
+    "nonprompt_kept": [
+     "mu"
+    ]
+   },
+   "settings": [
+    "Beams:eCM = 13000",
+    "Next:numberCount = 0",
+    "Init:showChangedSettings = off",
+    "Init:showProcesses = off",
+    "Init:showChangedParticleData = off",
+    "Next:numberShowEvent = 0",
+    "Next:numberShowProcess = 0",
+    "Next:numberShowInfo = 0",
+    "Random:setSeed = on",
+    "WeakSingleBoson:ffbar2gmZ = on",
+    "23:onMode = off",
+    "23:onIfAny = 13",
+    "23:mMin = 12",
+    "23:mMax = 120",
+    "PhaseSpace:mHatMin = 12",
+    "PhaseSpace:mHatMax = 120",
+    "Random:seed = 1102 x 100 + chunk (2 chunks)"
+   ],
+   "pythia_cross_section_pb": 4801.288713204875,
+   "cross_section_error_pb": 3.08118707127278,
+   "generated": 487916,
+   "events": 60000,
+   "filter": "two muons with 1.9 < eta < 4.6, p > 8.0 GeV, pT > 0.4 GeV",
+   "dimuon_branching_fractions": null,
+   "cross_section_pb": 590.4240131340077,
+   "cross_section_note": "Pythia's cross section times the stored records' weight per generated event: the rate of the stored records, with the event weights relative to it",
+   "k_factor": 1.324,
+   "normalisation": null,
+   "source": "1928 pb (NNLO QCD, NLO EW, FEWZ, per flavour, 60-120 GeV; CMS-EXO-19-019 Sec. 9) / 1455.7 pb (Pythia LO), the cms-13tev-run2 library's",
+   "file": {
+    "uri": "samples/dy-mumu-m12-120.objects.jsonl.gz",
+    "sha256": "a58367547138c66e0d511b7b8ab19b7aa6b4723750a4dd463219db2bfabdf0ed"
+   },
+   "reach": null,
+   "seconds": 2743.3,
+   "final_states": [
+    "2mu"
+   ]
+  },
+  {
+   "id": "lightmeson-mumu",
+   "process": "p p (soft QCD, non-diffractive) > eta, rho, omega, phi, eta' > mu+ mu- (X)",
+   "generator": "Pythia 8.317",
+   "level": "full events (showers, multiparton interactions, hadronization, decays), stored as truth objects with the muons from hadron decays flagged (nonprompt, displaced) and the prompt electrons and photons",
+   "objects": {
+    "R": 0.4,
+    "jet_ptmin": 20.0,
+    "jet_eta_max": 4.9,
+    "nonprompt": true,
+    "isolation_cone": 0.3,
+    "nonprompt_kept": [
+     "mu"
+    ]
+   },
+   "settings": [
+    "Beams:eCM = 13000",
+    "Next:numberCount = 0",
+    "Init:showChangedSettings = off",
+    "Init:showProcesses = off",
+    "Init:showChangedParticleData = off",
+    "Next:numberShowEvent = 0",
+    "Next:numberShowProcess = 0",
+    "Next:numberShowInfo = 0",
+    "Random:setSeed = on",
+    "SoftQCD:nonDiffractive = on",
+    "221:mayDecay = off",
+    "113:mayDecay = off",
+    "223:mayDecay = off",
+    "333:mayDecay = off",
+    "331:mayDecay = off",
+    "Random:seed = 1105 x 100 + chunk (3 chunks)"
+   ],
+   "pythia_cross_section_pb": 56418493983.27889,
+   "cross_section_error_pb": 0.0,
+   "generated": 434820,
+   "events": 90000,
+   "filter": "two muons with 1.9 < eta < 4.6, p > 8.0 GeV, pT > 0.4 GeV",
+   "dimuon_branching_fractions": {
+    "221": 0.000316,
+    "113": 4.54e-05,
+    "223": 0.0002211,
+    "333": 0.0002872,
+    "331": 0.0001076
+   },
+   "cross_section_pb": 1790820.0011569425,
+   "cross_section_note": "Pythia's cross section times the stored records' weight per generated event: the rate of the stored records, with the event weights relative to it",
+   "k_factor": 1.0,
+   "normalisation": null,
+   "source": "none: leading order, an assumption",
+   "file": {
+    "uri": "samples/lightmeson-mumu.objects.jsonl.gz",
+    "sha256": "dffe7ef221a6220caaaa94e227920c80839defd5fd7151fb175ae69a6eed3157"
+   },
+   "reach": null,
+   "seconds": 2181.5,
+   "final_states": [
+    "2mu"
+   ]
+  },
+  {
+   "id": "onia-bb",
+   "process": "p p > Upsilon(1S, 2S, 3S) (NRQCD, with chi_b feed-down), > mu+ mu-",
+   "generator": "Pythia 8.317",
+   "level": "full events (showers, multiparton interactions, hadronization, decays), stored as truth objects with the muons from hadron decays flagged (nonprompt, displaced) and the prompt electrons and photons",
+   "objects": {
+    "R": 0.4,
+    "jet_ptmin": 20.0,
+    "jet_eta_max": 4.9,
+    "nonprompt": true,
+    "isolation_cone": 0.3,
+    "nonprompt_kept": [
+     "mu"
+    ]
+   },
+   "settings": [
+    "Beams:eCM = 13000",
+    "Next:numberCount = 0",
+    "Init:showChangedSettings = off",
+    "Init:showProcesses = off",
+    "Init:showChangedParticleData = off",
+    "Next:numberShowEvent = 0",
+    "Next:numberShowProcess = 0",
+    "Next:numberShowInfo = 0",
+    "Random:setSeed = on",
+    "Bottomonium:all = on",
+    "PhaseSpace:pTHatMin = 1.0",
+    "553:mayDecay = off",
+    "100553:mayDecay = off",
+    "200553:mayDecay = off",
+    "Random:seed = 1104 x 100 + chunk (3 chunks)"
+   ],
+   "pythia_cross_section_pb": 12866691.489486882,
+   "cross_section_error_pb": 5216.587942792671,
+   "generated": 1547816,
+   "events": 40000,
+   "filter": "two muons with 1.9 < eta < 4.6, p > 8.0 GeV, pT > 0.4 GeV",
+   "dimuon_branching_fractions": {
+    "553": 0.0248,
+    "100553": 0.0193,
+    "200553": 0.0379639
+   },
+   "cross_section_pb": 3204.6288703396067,
+   "cross_section_note": "Pythia's cross section times the stored records' weight per generated event: the rate of the stored records, with the event weights relative to it",
+   "k_factor": 1.0,
+   "normalisation": {
+    "to": "B(nS -> mu mu) x sigma(nS), pT < 15 GeV, 2 < y < 4.5: 4687, 1134, 561 pb (LHCb, arXiv:1804.09214)",
+    "cite": "upsilon-xs",
+    "rows": [
+     {
+      "pid": 553,
+      "measured_pb": 4687.0,
+      "pythia_pb": 13819.564969734995,
+      "scale": 0.3391568410629845
+     },
+     {
+      "pid": 100553,
+      "measured_pb": 1134.0,
+      "pythia_pb": 1016.0482990331953,
+      "scale": 1.1160886751929409
+     },
+     {
+      "pid": 200553,
+      "measured_pb": 561.0,
+      "pythia_pb": 2210.367642161774,
+      "scale": 0.25380393256722367
+     }
+    ]
+   },
+   "source": "B(nS -> mu mu) x sigma(nS), pT < 15 GeV, 2 < y < 4.5: 4687, 1134, 561 pb (LHCb, arXiv:1804.09214)",
+   "file": {
+    "uri": "samples/onia-bb.objects.jsonl.gz",
+    "sha256": "7d0a9f70b71960af40973d41494f0792af807ad20fa42f63a8126c766fd273af"
+   },
+   "reach": null,
+   "seconds": 5043.2,
+   "final_states": [
+    "2mu"
+   ]
+  },
+  {
+   "id": "onia-cc",
+   "process": "p p > prompt J/psi, psi(2S) (NRQCD, with chi_c feed-down), > mu+ mu-",
+   "generator": "Pythia 8.317",
+   "level": "full events (showers, multiparton interactions, hadronization, decays), stored as truth objects with the muons from hadron decays flagged (nonprompt, displaced) and the prompt electrons and photons",
+   "objects": {
+    "R": 0.4,
+    "jet_ptmin": 20.0,
+    "jet_eta_max": 4.9,
+    "nonprompt": true,
+    "isolation_cone": 0.3,
+    "nonprompt_kept": [
+     "mu"
+    ]
+   },
+   "settings": [
+    "Beams:eCM = 13000",
+    "Next:numberCount = 0",
+    "Init:showChangedSettings = off",
+    "Init:showProcesses = off",
+    "Init:showChangedParticleData = off",
+    "Next:numberShowEvent = 0",
+    "Next:numberShowProcess = 0",
+    "Next:numberShowInfo = 0",
+    "Random:setSeed = on",
+    "Charmonium:all = on",
+    "PhaseSpace:pTHatMin = 1.0",
+    "443:mayDecay = off",
+    "100443:mayDecay = off",
+    "Random:seed = 1103 x 100 + chunk (2 chunks)"
+   ],
+   "pythia_cross_section_pb": 1164789377.3929863,
+   "cross_section_error_pb": 303740.3957165804,
+   "generated": 3216766,
+   "events": 60000,
+   "filter": "two muons with 1.9 < eta < 4.6, p > 8.0 GeV, pT > 0.4 GeV",
+   "dimuon_branching_fractions": {
+    "443": 0.0593,
+    "100443": 0.0073
+   },
+   "cross_section_pb": 352089.8973559402,
+   "cross_section_note": "Pythia's cross section times the stored records' weight per generated event: the rate of the stored records, with the event weights relative to it",
+   "k_factor": 1.0,
+   "normalisation": {
+    "to": "prompt J/psi, pT < 14 GeV, 2.0 < y < 4.5: 15.03 ub (LHCb, arXiv:1509.00771v5, with the erratum)",
+    "cite": "jpsi-xs",
+    "rows": [
+     {
+      "pids": [
+       443
+      ],
+      "measured_pb": 15030000.0,
+      "pythia_pb": 51892842.20971195,
+      "scale": 0.2896353207877883
+     }
+    ]
+   },
+   "source": "prompt J/psi, pT < 14 GeV, 2.0 < y < 4.5: 15.03 ub (LHCb, arXiv:1509.00771v5, with the erratum)",
+   "file": {
+    "uri": "samples/onia-cc.objects.jsonl.gz",
+    "sha256": "488fbbb64409c3f4af34be643441660b58133cc3d0d826b70205a77bc3f788a5"
+   },
+   "reach": null,
+   "seconds": 4725.3,
+   "final_states": [
+    "2mu"
+   ]
+  }
+ ],
+ "validation": {
+  "final_state": "2mu",
+  "target": "LHCb Z -> mu mu fiducial cross section at 13 TeV, arXiv:1607.06495",
+  "selection": "The fiducial selection is applied to the Drell-Yan samples' truth muons (prompt, dressed with photons within 0.1), with no detector response, since the measurement is corrected for it. The library's cross section, with its K-factor, is compared with the measured one.",
+  "rows": [
+   {
+    "label": "Z -> mu mu, 2.0 < eta < 4.5, pT > 20 GeV, 60 < m < 120 GeV",
+    "library": 199.79495946044753,
+    "published": 198.0,
+    "published_unc": 9.065870063044143,
+    "ratio": 1.009065451820442,
+    "by_sample": {
+     "dy-mumu-m1-12": 0.0,
+     "dy-mumu-m12-120": 199.79495946044753
+    },
+    "selected_mc": {
+     "dy-mumu-m1-12": null,
+     "dy-mumu-m12-120": null
+    }
+   }
+  ],
+  "tolerance": 3.0,
+  "passed": true,
+  "cite": [
+   "z-xs",
+   "z-fid"
+  ],
+  "result": {
+   "uri": "validation.json",
+   "sha256": "e423fb36c982a4076f90d0c28d340ff82e4237cc3ce08005f1bdd1f62e050573"
+  },
+  "figure": {
+   "uri": "validation.png",
+   "sha256": "21c7b28a6d217cb5664a5c0820858bbf1f4380d7ad6f2aefec3a2369c1d267ad"
+  }
+ },
+ "limitations": [
+  "Events are stored as truth objects with the muons from hadron decays flagged by where they come from, and the prompt electrons and photons; there is no detector material, so no photon conversions or decays in flight.",
+  "The light-meson dimuons come from Pythia's soft-QCD model in the forward region, without a forward tune or a measured normalisation.",
+  "The prompt $J/\\psi$ and $\\psi(2S)$ records share the $J/\\psi$ scale to the LHCb measurement; the $\\psi(2S)$ is kept stable to give its dimuon peak, so its feed-down to $J/\\psi$ is missing (taken up by the scale).",
+  "Each $\\Upsilon(nS)$ is scaled to its measured branching fraction times cross section with $p_T < 15$ GeV; above that and outside $2 < y < 4.5$ it follows Pythia's NRQCD shape.",
+  "The Drell-Yan K-factor is the inclusive NNLO ratio at the $Z$ peak, applied at every mass; below about 2 GeV the parton densities make the low-mass Drell-Yan uncertain.",
+  "Heavy-flavour dimuons are not simulated: the prompt-like selection removes most of them, and those it keeps are quoted with the misidentified backgrounds."
+ ],
+ "luminosity_fb": 5.4
+}

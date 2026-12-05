@@ -28,6 +28,8 @@ from urllib.parse import urlencode, urlparse
 
 import requests
 
+from tools import blocklist
+
 ARXIV_API_URL = "https://export.arxiv.org/api/query"
 ATOM_NS = {
     "atom": "http://www.w3.org/2005/Atom",
@@ -288,7 +290,8 @@ class ArxivInterface:
         resp = self._session.get(url, timeout=self.timeout)
         resp.raise_for_status()
         self.last_raw = resp.text
-        return self._parse_feed(resp.text), url
+        papers, self.withheld = blocklist.keep(self._parse_feed(resp.text), lambda p: p.get("arxiv_id"))
+        return papers, url
 
     def resolve_version(self, arxiv_id: str) -> Dict[str, Any]:
         """Pin an arXiv id to a version: ``{"versioned_id", "request_url"}``.
@@ -298,6 +301,7 @@ class ArxivInterface:
         its ``<id>`` element, which names the current version. Raises
         ValueError when no version can be determined.
         """
+        blocklist.refuse(arxiv_id=arxiv_id)
         valid = validate_arxiv_id(arxiv_id)
         if not valid:
             raise ValueError(f"Invalid arXiv id: {arxiv_id!r}")
@@ -419,6 +423,7 @@ class ArxivInterface:
         temp file, and atomically renames on success. Returns ``{"bytes",
         "sha256"}``.
         """
+        blocklist.refuse(arxiv_id=arxiv_id or pdf_url)
         if not pdf_url:
             if not arxiv_id:
                 raise ValueError("Either arxiv_id or pdf_url is required")
@@ -494,6 +499,7 @@ class ArxivInterface:
         Rate limiting (429/503) and truncated downloads are retried with
         backoff (see ``with_retries``) before the error is raised.
         """
+        blocklist.refuse(arxiv_id=arxiv_id)
         valid = validate_arxiv_id(arxiv_id)
         if not valid:
             raise ValueError(f"Invalid arXiv id: {arxiv_id!r}")

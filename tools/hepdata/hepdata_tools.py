@@ -34,6 +34,8 @@ from urllib.parse import quote
 import requests
 import yaml
 
+from tools import blocklist
+
 from orchestral.tools.base.tool import BaseTool
 from orchestral.tools.base.field_utils import RuntimeField, StateField
 
@@ -70,6 +72,10 @@ def _get(session: requests.Session, url: str, params: Optional[Dict[str, Any]] =
     record or table with an HTML page, sometimes with status 200, so the
     content type is checked as well as the status."""
     sent = requests.Request("GET", url, params=params).prepare().url
+    m = re.search(r"/ins(\d+)", url)
+    if m and blocklist.recid_blocked(m.group(1)):
+        raise HEPDataError("Withheld", f"HEPData record ins{m.group(1)} is withheld in this environment "
+                                       f"({blocklist.ENV})", sent)
     try:
         resp = session.get(url, params=params, timeout=TIMEOUT)
     except requests.RequestException as e:
@@ -227,6 +233,8 @@ class HEPDataSearchTool(BaseTool):
             hits = []
             for r in (data.get("results") or [])[:size]:
                 ins, ver = str(r.get("inspire_id") or ""), r.get("version")
+                if blocklist.blocked(r.get("arxiv_id"), ins):
+                    continue
                 hits.append({
                     "inspire_id": ins or None,
                     "version": ver,

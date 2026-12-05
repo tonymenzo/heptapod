@@ -98,6 +98,41 @@ y = Particle(name='y',antiname='y',pdg_code=900003,spin=1,color=1,mass=Param.MY,
     assert data["scope"]["expansion_orders"] == {"NP": 1} and not data["processes"]
 
 
+def test_negative_and_undeclared_orders(tmp_path):
+    # FeynRules writes negative powers for vev factors ({'NP':1,'QED':-1}) and
+    # an order named '1' for parameters declared InteractionOrder -> {NP, 0}.
+    # FeynGraph drops the negative power; the catalogue keeps MG5's signed sum.
+    source = toy_model(tmp_path / "toy")
+    (source / "couplings.py").write_text(
+        "from object_library import Coupling\n"
+        "GC_1=Coupling(name='GC_1',value='1.0',order={'NP':1,'QED':-1})\n"
+        "GC_2=Coupling(name='GC_2',value='2.0',order={'1':1})\n")
+    (source / "vertices.py").write_text((source / "vertices.py").read_text()
+        + "V_2=Vertex(name='V_2',particles=[P.s,P.s,P.x,P.x],color=['1'],lorentz=[L.SSS1],couplings={(0,0):C.GC_2})\n")
+    (source / "coupling_orders.py").write_text((source / "coupling_orders.py").read_text()
+        + "QED=CouplingOrder(name='QED',expansion_order=99,hierarchy=2)\n")
+    model = ProcessModel(str(source))
+    out = tmp_path / "out"
+    out.mkdir()
+    data = enumerate_processes(model, out, parents=["s"], render=False)
+    (row,) = [r for r in data["processes"] if r["final"] == ["x", "x"]]
+    assert [c["orders"] for c in row["classes"]] == [{"NP": 1, "QED": -1}]
+    # A requested QED value is applied to the signed sum, not FeynGraph's view.
+    for i, (orders, kept) in enumerate((({"QED": 0}, False), ({"NP": 1}, True), ({"NP": 1, "QED": 0}, False))):
+        o = tmp_path / ("o" + str(i))
+        o.mkdir()
+        rows = enumerate_processes(model, o, parents=["s"], orders=orders, render=False)["processes"]
+        assert bool([r for r in rows if r["final"] == ["x", "x"]]) == kept, orders
+
+
+def test_order_disagreement_names_vertices_and_cause():
+    from tools.feyngraph.catalogue import order_disagreement
+    vertices = [{"ufo_vertex": "V_7", "terms": [{"coupling": "GC_3", "orders": {"NP": 2}}]}]
+    msg = order_disagreement(vertices, {"NP": 1}, {"NP": 2})
+    assert "V_7" in msg and "GC_3" in msg and "{'NP': 1}" in msg and "{'NP': 2}" in msg
+    assert "coupling_orders.py" in msg
+
+
 def test_no_silent_fallback(tmp_path):
     interface = FeynGraphInterface(str(tmp_path / "missing"))
     for _ in range(2):

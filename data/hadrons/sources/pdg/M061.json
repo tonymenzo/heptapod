@@ -1,0 +1,135 @@
+{
+  "status_code": 200,
+  "status_message": "OK",
+  "request_timestamp": "2026-11-13 10:56:41 PST",
+  "request_url": "https://pdgapi.lbl.gov/summaries/M061",
+  "edition": "2026",
+  "about": "For further information see https://pdg.lbl.gov/api",
+  "pdgid": "M061",
+  "description": "D^*(2007)0",
+  "summaries": {
+    "properties": [
+      {
+        "pdgid": "M061M",
+        "description": "D*(2007)0 MASS",
+        "pdg_values": [
+          {
+            "value": 2006.856662548903,
+            "error_positive": 0.05376901475059818,
+            "error_negative": 0.05376901475059818,
+            "value_text": "2006.86+-0.05",
+            "unit": "MeV",
+            "scale_factor": 1.130446,
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "M061DM",
+        "description": "mass(D*(2007)0)-mass(D0)",
+        "pdg_values": [
+          {
+            "value": 142.014220398032,
+            "error_positive": 0.03024120684490934,
+            "error_negative": 0.03024120684490934,
+            "value_text": "142.014+-0.030",
+            "unit": "MeV",
+            "scale_factor": 1.540725,
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "M061W",
+        "description": "D*(2007)0 WIDTH",
+        "pdg_values": [
+          {
+            "value": 2.1,
+            "value_text": "<2.1",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "unit": "MeV",
+            "confidence_level": 90.0,
+            "type": "BEST LIMIT"
+          }
+        ]
+      }
+    ],
+    "branching_fractions": [
+      {
+        "pdgid": "M061.1",
+        "description": "D^*(2007)0 --> D0 pi0",
+        "mode_number": 1,
+        "pdg_values": [
+          {
+            "value": 0.6467184821405996,
+            "error_positive": 0.008814469569326308,
+            "error_negative": 0.008814469569326308,
+            "value_text": "(64.7+-0.9)E-2",
+            "scale_factor": 1.027182,
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "M061.2",
+        "description": "D^*(2007)0 --> D0 gamma",
+        "mode_number": 2,
+        "pdg_values": [
+          {
+            "value": 0.3532815178594005,
+            "error_positive": 0.008814469569326308,
+            "error_negative": 0.008814469569326308,
+            "value_text": "(35.3+-0.9)E-2",
+            "scale_factor": 1.027182,
+            "type": "OUR FIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "M061.3",
+        "description": "D^*(2007)0 --> D0 e+ e-",
+        "mode_number": 3,
+        "pdg_values": [
+          {
+            "value": 0.003914359217882157,
+            "error_positive": 3.340564072855844E-4,
+            "error_negative": 3.340564072855844E-4,
+            "value_text": "(3.91+-0.33)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M061.4",
+        "description": "D^*(2007)0 --> mu+ mu-",
+        "mode_number": 4,
+        "pdg_values": [
+          {
+            "value": 2.5E-8,
+            "value_text": "<2.5 E-8",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "M061.5",
+        "description": "D^*(2007)0 --> e+ e-",
+        "mode_number": 5,
+        "pdg_values": [
+          {
+            "value": 1.7E-6,
+            "value_text": "<1.7 E-6",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      }
+    ]
+  }
+}

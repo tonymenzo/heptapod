@@ -13,9 +13,11 @@ from typing import List, Tuple
 from dataclasses import dataclass
 
 try:
-    from .particle_database import infer_quantum_numbers, SM_PARTICLES
+    from .particle_database import infer_quantum_numbers, lookup_particle, SM_PARTICLES
 except ImportError:
-    from particle_database import infer_quantum_numbers, SM_PARTICLES
+    from particle_database import infer_quantum_numbers, lookup_particle, SM_PARTICLES
+
+_QUANTUM_NUMBERS = ("charge", "lepton_e", "lepton_mu", "lepton_tau", "baryon_number")
 
 
 # Particle swap suggestions for common lepton number issues
@@ -122,14 +124,35 @@ def validate_quantum_numbers(
     warnings = []
     violations = []
 
-    # Step 1: Infer missing quantum numbers
-    initial_particles = [infer_quantum_numbers(p) for p in diagram.initial]
-    final_particles = [infer_quantum_numbers(p) for p in diagram.final]
+    # Step 1: Infer missing quantum numbers. A particle the database does
+    # not hold (or holds with another spin or mass) is user-defined; what it
+    # does not state is taken as zero, a neutral singlet, and said so.
+    defaulted = []
+    for state, particles in (("initial", diagram.initial), ("final", diagram.final)):
+        for i, p in enumerate(particles):
+            if lookup_particle(p) is not None:
+                infer_quantum_numbers(p)
+                continue
+            unset = [qn for qn in _QUANTUM_NUMBERS if getattr(p, qn, None) is None]
+            for qn in unset:
+                setattr(p, qn, 0.0)
+            if unset:
+                defaulted.append(f"{state} {i} ({p.label or 'unlabelled'})")
+    if defaulted:
+        note = (
+            f"Not in the SM particle database with the given spin and mass, so treated as "
+            f"user-defined neutral singlets (charge, lepton numbers and baryon number 0): "
+            f"{', '.join(defaulted)}. If a particle is charged or carries lepton or baryon "
+            f"number, give charge, lepton_e, lepton_mu, lepton_tau or baryon_number on its entry."
+        )
+        notes = getattr(diagram, "notes", None)
+        if isinstance(notes, list) and note not in notes:
+            notes.append(note)
+    initial_particles = list(diagram.initial)
+    final_particles = list(diagram.final)
 
     # Step 2: Check global conservation
-    quantum_numbers = [
-        "charge", "lepton_e", "lepton_mu", "lepton_tau", "baryon_number"
-    ]
+    quantum_numbers = list(_QUANTUM_NUMBERS)
 
     for qn in quantum_numbers:
         # Calculate totals

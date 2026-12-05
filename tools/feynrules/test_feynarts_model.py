@@ -8,7 +8,8 @@ WriteFeynArtsModel and its linter.
 
 The parsing and comparison are tested on their own; the rest needs
 FeynRules and Mathematica (feynrules_path, wolframscript_path) and skips
-without them. Runs are serial: each starts a Mathematica kernel.
+without them. The tree amplitude check also needs FORM (ufoform). Runs
+are serial: each starts a Mathematica kernel.
 """
 
 import json
@@ -159,7 +160,7 @@ def test_sm_in_unitary_gauge(tmp_path):
 
 
 def test_leptoquark_model_loads(tmp_path):
-    """The S1 leptoquark (3, 1, -1/3) on the SM."""
+    """The S1 leptoquark (3, 1, -1/3) on the SM, the model the MaRTIn BSM test uses."""
     r = _write(tmp_path, model_path=str(MODELS / "S1_LQ_RR.fr"), lagrangian="LSM + LBSM",
                load_sm=True, name="S1LQ")
     assert r["status"] == "ok", r.get("lint")
@@ -174,13 +175,87 @@ def test_missing_lagrangian_lists_candidates(tmp_path):
     assert "LNotThere" in json.dumps(r) and "LBSM" in json.dumps(r)
 
 
+def test_tree_amplitude_matches_ufoform(sm_feynman, tmp_path):
+    """e+ e- -> mu+ mu- (photon, Z, Higgs and G0 exchange), spin-summed |M|^2 at
+    sqrt(s) = 60 GeV, cos(theta) = 0.3, from the generated FeynArts model via
+    FeynCalc and from the generated UFO via ufoform (FORM), Z width off on both
+    sides. Tests the FeynArts couplings' normalisations and relative signs."""
+    from tools.form import FormRunner
+    from tools.ufoform.amplitude import SquaredAmplitude
+    from tools.ufoform.model import Model
+    from tools.ufoform.numeric import evaluate, two_body
+    from tools.wolfram.wolfram_runner import WolframRunner
+    ok, _ = FormRunner().check_available()
+    if not ok:
+        pytest.skip("FORM unavailable")
+    _, ws = _configured()
+
+    ufo = sm_feynman["lint"]["vertices"]["ufo_dir"]
+    model = Model(ufo, gauge="feynman")
+    amp = SquaredAmplitude(model, "e+ e- > mu+ mu-", nc=3, mandelstam=True)
+    res = amp.compute(FormRunner(), str(tmp_path), stem="ee_mumu")
+    ns = model.numeric_namespace()
+    ns[model.form_symbol["WZ"]] = 0
+    me, mmu = 0.000511, 0.10566
+    point = two_body(60.0, me, me, mmu, mmu, cos_theta=0.3)
+    ufo_value = evaluate(res.msq, point, ns, incoming=2).real
+
+    pars = {k: complex(v).real for k, v in model.parameter_values.items()}
+    p1, p2, p3 = point[0], point[1], point[2]
+    dot = lambda a, b: a[0] * b[0] - a[1] * b[1] - a[2] * b[2] - a[3] * b[3]
+    s = dot([x + y for x, y in zip(p1, p2)], [x + y for x, y in zip(p1, p2)])
+    t = dot([x - y for x, y in zip(p1, p3)], [x - y for x, y in zip(p1, p3)])
+    patched = sm_feynman["model"]["feyncalc_dir"]
+    pars = {k: repr(v).replace("e", "*^") for k, v in pars.items()}     # Mathematica's exponent
+    me_, mmu_, s_, t_ = (repr(x).replace("e", "*^") for x in (me, mmu, s, t))
+    u_ = repr(2 * me * me + 2 * mmu * mmu - s - t).replace("e", "*^")
+    code = f'''$FeynCalcStartupMessages = False; $FAPatch = False; $LoadAddOns = {{"FeynArts"}};
+Needs["FeynCalc`"];
+m = "{patched}/SMFA";
+ins = InsertFields[CreateTopologies[0, 2 -> 2], {{-F[2, {{1}}], F[2, {{1}}]}} -> {{-F[2, {{2}}], F[2, {{2}}]}},
+  Model -> m, GenericModel -> m, InsertionLevel -> {{Classes}}];
+amp = FCFAConvert[CreateFeynAmp[ins], IncomingMomenta -> {{p1, p2}}, OutgoingMomenta -> {{p3, p4}},
+  UndoChiralSplittings -> True, ChangeDimension -> 4, List -> False];
+FCClearScalarProducts[];
+SetMandelstam[s, t, u, p1, p2, -p3, -p4, Me, Me, MMU, MMU];
+sq = (amp ComplexConjugate[amp]) // FermionSpinSum // DiracSimplify // FeynAmpDenominatorExplicit // ExpandScalarProduct;
+vals = {{FCGV["EL"] -> {pars["ee"]}, sw -> {pars["sw"]}, cw -> {pars["cw"]}, FCGV["MZ"] -> {pars["MZ"]},
+  FCGV["MW"] -> {pars["MW"]}, FCGV["MH"] -> {pars["MH"]}, Me -> {me_}, MMU -> {mmu_},
+  yl[1, 1] -> {pars["ye"]}, yl[2, 2] -> {pars["ym"]}, yl[3, 3] -> {pars["ytau"]},
+  yl[_, _] -> 0, s -> {s_}, t -> {t_}, u -> {u_}}};
+Print["NUMERICAL_RESULT[msq]: ", ToString[N[Chop[sq //. vals], 20], InputForm]];
+'''
+    script = tmp_path / "ee_mumu.wl"
+    script.write_text(code)
+    out = WolframRunner(ws, timeout_sec=600).run_script(str(script))
+    fc_value = out.parsed_results["numerical"]["msq"]
+    assert isinstance(fc_value, float), out.stdout[-2000:]
+    assert abs(fc_value - ufo_value) < 1e-9 * abs(ufo_value)
+
+
+# ── what FeynRules writes or reads wrongly, repaired or refused ─────────
+
+COLOURED_SCALAR_MOD = """M$CouplingMatrices = {
+
+C[ S[2, {e1x1}] , -S[2, {e2x1}] , S[1] ] == {{(-I)*kap, 0}},
+
+C[ S[2, {e3x1}] , -S[2, {e4x1}] , V[1] , V[1] ] == {{((8*I)/9)*EL^2, 0}},
+
+C[ S[2, {e1x1}] , -S[2, {e2x1}] , S[2, {e3x1}] , -S[2, {e4x1}] ] == {{(-I)*lam, 0}},
+
+C[ -F[1, {e1x2}] , F[1, {e2x2}] , S[1] ] == {{(-I)*yF*IndexDelta[e1x2, e2x2], 0}, {(-I)*yF*IndexDelta[e1x2, e2x2], 0}}
+
+}
+"""
+
+
 def test_untied_scalar_colour_is_a_lint_failure(tmp_path):
     """A coloured scalar written Sqbar Sq (no index) in the .fr: FeynRules writes
     its colour-singlet couplings with the field's and antifield's indices untied
     (and colour '1' in the UFO), so FeynArts sums each vertex's index on its own --
-    N_c^3 for a triangle, N_c^2 for the seagull. Found by the oneloop toy-template
-    test, whose X -> gamma gamma scalar loop was off Djouadi's A_0 and UV
-    divergent. The fermion's IndexDelta is fine."""
+    N_c^3 for a triangle, N_c^2 for the seagull. The symptom is an
+    X -> gamma gamma scalar loop off Djouadi's A_0 and UV divergent. The
+    fermion's IndexDelta is fine."""
     from tools.feynrules.feynarts_model import untied_indices
     mod = tmp_path / "m.mod"
     mod.write_text(COLOURED_SCALAR_MOD)
@@ -190,7 +265,7 @@ def test_untied_scalar_colour_is_a_lint_failure(tmp_path):
     assert not any("F[1" in c for c in out["couplings"])
 
 def test_misread_fr_syntax_is_named():
-    """Patterns from pilot agents' .fr files that FeynRules misreads silently."""
+    """Patterns in hand-written .fr files that FeynRules misreads silently."""
     from tools.feynrules.feynarts_model import fr_syntax_problems, fr_classes
     sm = (Path(__file__).parent / "test_files" / "models" / "SM.fr").read_text()
     assert fr_syntax_problems(sm, load_sm=False) == []
@@ -204,6 +279,25 @@ def test_misread_fr_syntax_is_named():
     assert "load_sm=true" in fr_syntax_problems('Get["models/sm.fr"];\nM$ClassesDescription = {S[4] == {ClassName -> X}};', True)[0]
 
 
+def test_sm_gauge_eigenstate_override_is_accepted():
+    """An add-on may redeclare SM.fr's Phi under its own key inside M$ClassesDescription;
+    reusing an SM name any other way is refused."""
+    from tools.feynrules.feynarts_model import fr_syntax_problems
+    phi = ('S[{key}] == {{ClassName -> Phi, Unphysical -> True, Indices -> {{Index[SU2D]}}, '
+           'Definitions -> {{Phi[2] -> (vev + H)/Sqrt[2]}}}}')
+    listed = 'M$ClassesDescription = {{{}}};'
+    refused = "['Phi'] are SM.fr's own"
+    assert fr_syntax_problems(listed.format(phi.format(key=11)), load_sm=True) == []
+    assert refused in fr_syntax_problems(listed.format(phi.format(key=100)), load_sm=True)[0]
+    new_h = 'M$ClassesDescription = {S[1] == {ClassName -> H, Mass -> {MH, 125}}};'
+    assert "['H'] are SM.fr's own" in fr_syntax_problems(new_h, load_sm=True)[0]
+    # FeynRules ignores a class written after the list: it replaces nothing and exempts nothing.
+    after = listed.format("S[100] == {ClassName -> H2}") + "\n" + phi.format(key=11) + ";"
+    assert refused in fr_syntax_problems(after, load_sm=True)[0]
+    after = listed.format(phi.format(key=100)) + "\n" + phi.format(key=11) + ";"
+    assert refused in fr_syntax_problems(after, load_sm=True)[0]
+
+
 def test_feynrules_to_ufo_refuses_a_misread_fr(tmp_path):
     from tools.feynrules.feynrules import FeynRulesToUFOTool
     fr = tmp_path / "bad.fr"
@@ -215,8 +309,8 @@ def test_feynrules_to_ufo_refuses_a_misread_fr(tmp_path):
 
 # ── fail closed: false alarms and silent decouplings ────────────────────
 
-#: A model whose mass is called m (from a dogfood run): the .mod defines
-#: m[___] := m, which collided with the load script's own global m.
+#: A model whose mass is called m: the .mod defines m[___] := m, which
+#: collides with any global m in the load script.
 MASS_CALLED_M_FR = """M$ModelName = "PhiChiScat";
 
 M$Parameters = {
@@ -249,8 +343,9 @@ def test_load_script_symbols_cannot_collide_with_the_model():
 
 
 def test_a_mass_called_m_loads(tmp_path):
-    """Regression: a mass named m gave lint 'loads' failed (SetDelayed::write on
-    the load script's m = "<path>") for a model that loads fine."""
+    """A mass named m loads: the load script's globals are heptapod-prefixed,
+    so no SetDelayed::write on an m = "<path>" fails lint 'loads' for a model
+    that loads fine."""
     fr = tmp_path / "PhiChiScat.fr"
     fr.write_text(MASS_CALLED_M_FR)
     r = _write(tmp_path, model_path=str(fr), lagrangian="LToy", load_sm=False, name="PCScat")
@@ -272,8 +367,8 @@ def _photon_fixture(with_photon_vertex: bool):
 
 
 def test_a_charged_field_without_a_photon_vertex_is_a_lint_failure():
-    """s_to_zgamma dogfood: a charge -1 lepton declared on SM.fr without its
-    hypercharge had no photon or Z vertex, and every lint said ok."""
+    """A charge -1 lepton declared on SM.fr without its hypercharge has no
+    photon or Z vertex, which no other lint notices."""
     bad = _photon_fixture(False)
     assert bad["verdict"] == "failed" and "Lx" in bad["problems"][0] and "hypercharge" in bad["problems"][0]
     assert _photon_fixture(True)["verdict"] == "ok"
@@ -286,8 +381,7 @@ def fr_charge(qn: str):
     return fr_classes(f"M$ClassesDescription = {{ F[1] == {{ ClassName -> X, {qn} }} }};")[0].charge
 
 
-#: What WriteToyModel wrote, before the fix, for a charged singlet on SM.fr
-#: with no hypercharge (the s_to_zgamma dogfood's SZAnoY.fr).
+#: A charged singlet on SM.fr declared with no hypercharge, so it has no Z coupling.
 NO_HYPERCHARGE_FR = """M$ModelName = "SZAnoY";
 
 M$Parameters = {

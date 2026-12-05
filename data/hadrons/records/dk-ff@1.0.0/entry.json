@@ -1,0 +1,277 @@
+{
+ "format": "heptapod-hadronic/2",
+ "id": "dk-ff",
+ "version": "1.0.0",
+ "kind": "meson_meson_ff",
+ "process": "D -> K (c -> s vector current)",
+ "variable": {
+  "name": "q2",
+  "unit": "GeV^2",
+  "min": 0.0,
+  "max": 1.896145524036,
+  "outside": "refuse",
+  "domain_rationale": "the physical region of D -> K with the fit's own masses, 0 <= q^2 <= (m_P - m_P')^2"
+ },
+ "definition": {
+  "tex": "\\langle P'(k)|\\bar q'\\gamma^\\mu q|P(p)\\rangle = f_+(q^2)\\left[(p+k)^\\mu - \\frac{m_P^2-m_{P'}^2}{q^2}q^\\mu\\right] + f_0(q^2)\\frac{m_P^2-m_{P'}^2}{q^2}q^\\mu,\\ q = p-k",
+  "conventions": "FLAG normalisation; for D0 -> K- l+ nu (the isospin factor of D+ -> Kbar0 is 1). f_+(0) = f_0(0).",
+  "cite": "definition"
+ },
+ "components": {
+  "f_plus": {
+   "parametrisation": {
+    "form": "bcl",
+    "t_cut": 5.608816470435999,
+    "t0": 1.0455183261682457,
+    "pole_mass": 2.1122
+   },
+   "parameters": {
+    "a_0": {
+     "value": 0.7953,
+     "error": 0.0053,
+     "cite": "coeff-plus-0"
+    },
+    "a_1": {
+     "value": -1.009,
+     "error": 0.0087,
+     "cite": "coeff-plus-1"
+    },
+    "a_2": {
+     "value": 0.22,
+     "error": 0.59,
+     "cite": "coeff-plus-2"
+    },
+    "a_3": {
+     "value": 0.14,
+     "error": 0.1,
+     "cite": "coeff-plus-3"
+    }
+   }
+  },
+  "f_zero": {
+   "parametrisation": {
+    "form": "z_expansion",
+    "t_cut": 5.608816470435999,
+    "t0": 1.0455183261682457,
+    "pole_mass": 2.317
+   },
+   "parameters": {
+    "a_0": {
+     "value": 0.7026,
+     "error": 0.0021,
+     "cite": "coeff-zero-0"
+    },
+    "a_1": {
+     "value": 0.773,
+     "error": 0.039,
+     "cite": "coeff-zero-1"
+    },
+    "a_2": {
+     "value": 0.54,
+     "error": 0.4,
+     "cite": "coeff-zero-2"
+    },
+    "a_3": {
+     "derived": {
+      "equal_at": {
+       "component": "f_plus",
+       "x": 0.0
+      }
+     },
+     "cite": [
+      "setup-0",
+      "setup-1"
+     ]
+    }
+   }
+  }
+ },
+ "correlations": {
+  "names": [
+   "f_plus.a_0",
+   "f_plus.a_1",
+   "f_plus.a_2",
+   "f_plus.a_3",
+   "f_zero.a_0",
+   "f_zero.a_1",
+   "f_zero.a_2"
+  ],
+  "matrix": [
+   [
+    1.0,
+    -0.690759,
+    -0.051101,
+    -0.061092,
+    0.501293,
+    0.46981,
+    0.13247
+   ],
+   [
+    -0.690759,
+    1.0,
+    -0.231861,
+    0.133663,
+    0.004097,
+    0.149657,
+    0.137516
+   ],
+   [
+    -0.051101,
+    -0.231861,
+    1.0,
+    -0.113075,
+    -0.095636,
+    0.101738,
+    0.238861
+   ],
+   [
+    -0.061092,
+    0.133663,
+    -0.113075,
+    1.0,
+    -0.109883,
+    0.116543,
+    0.112918
+   ],
+   [
+    0.501293,
+    0.004097,
+    -0.095636,
+    -0.109883,
+    1.0,
+    0.339786,
+    -0.251322
+   ],
+   [
+    0.46981,
+    0.149657,
+    0.101738,
+    0.116543,
+    0.339786,
+    1.0,
+    0.589149
+   ],
+   [
+    0.13247,
+    0.137516,
+    0.238861,
+    0.112918,
+    -0.251322,
+    0.589149,
+    1.0
+   ]
+  ]
+ },
+ "alternatives": [],
+ "validation": [
+  {
+   "quantity": "BR(D0 -> K- e+ nu_e)",
+   "value": 0.0353690564440648,
+   "error": 0.0001723103522889717,
+   "tolerance": 0.05,
+   "cite": "check-br-d0-k-e-nu-e",
+   "test": "tools/hadrons/tests/test_weak_records.py::test_ff_validation",
+   "kind": "consistency",
+   "inputs": "the record's f_+, |V_cs| (CKM unitarity fit, which includes the D -> K l nu determinations among its inputs), tau_D0, S_EW; tree level times S_EW"
+  }
+ ],
+ "citations": [
+  {
+   "id": "coeff-plus-0",
+   "source": "FlavourLatticeAveragingGroupFLAG:2024oxs, arXiv:2411.04268v3 (TeX source), Phys.Rev.D 113 (2026) 014508",
+   "locator": "Tab. 30, Sec. 7.2",
+   "quote": "\\begin{table}[t]\\footnotesize\n\\begin{center}\n\\begin{tabular}{|c|r|rrrrrrr|}\n\\multicolumn{7}{l}{$D\\to K\\ell\\nu \\; (\\Nf=2+1+1)$} \\\\[0.2em]\\hline\n        & \\multicolumn{1}{c}{values} & \\multicolumn{7}{|c|}{correlation matrix} \\\\[0.2em]\\hline\n$a_0^+$  & 0.7953(53)    &    1.       & $-$0.690759 & $-$0.051101 & $-$0.061092 &    0.501293 & 0.469810 &    0.132470 \\\\[0.2em]\n$a_1^+$  & $-$1.0090(87) & $-$0.690759 &    1.       & $-$0.231861 &    0.133663 &    0.004097 & 0.149657 &    0.137516 \\\\[0.2em]\n$a_2^+$  & 0.22(59)      & $-$0.051101 & $-$0.231861 &    1.       & $-$0.113075 & $-$0.095636 & 0.101738 &    0.238861 \\\\[0.2em]\n$a_3^+$  & 0.14(10)      & $-$0.061092 &    0.133663 & $-$0.113075 &    1.       & $-$0.109883 & 0.116543 &    0.112918 \\\\[0.2em]\n$a_0^0$  & 0.7026(21)    &    0.501293 &    0.004097 & $-$0.095636 & $-$0.109883 &    1.       & 0.339786 & $-$0.251322 \\\\[0.2em]\n$a_1^0$  & 0.773(39)     &    0.469810 &    0.149657 &    0.101738 &    0.116543 &    0.339786 & 1.       &    0.589149  \\\\[0.2em]\n$a_2^0$  & 0.54(40)      &    0.132470 &    0.137516 &    0.238861 &    0.112918 & $-$0.251322 & 0.589149 &    1. \\\\[0.2em]\n\\hline\n\\end{tabular}\n\\end{center}\n\\caption{Coefficients for the $N^+ =4, N^0=4$ $z$-expansion of the $\\Nf=2+1+1$ FLAG average for the $D\\to K$ form factors $f_+$ and $f_0$, and their correlation matrix. The inputs are from ETM~17D, HPQCD~21A, and FNAL/MILC~22. The form factors can be reconstructed using parameterization and inputs given in Appendix~\\ref{sec:app_D2K}.\n\\label{tab:FFDK}}\n\\end{table}",
+   "file": "../../sources/arxiv/2411.04268/HQ/HQSubsections/DSL.tex",
+   "sha256": "7d6f325000f07bbac023c3377a4b5bb3559fb1311f17c97c9208f3d8cb77671d"
+  },
+  {
+   "id": "coeff-plus-1",
+   "source": "FlavourLatticeAveragingGroupFLAG:2024oxs, arXiv:2411.04268v3 (TeX source), Phys.Rev.D 113 (2026) 014508",
+   "locator": "Tab. 30, Sec. 7.2",
+   "quote": "\\begin{table}[t]\\footnotesize\n\\begin{center}\n\\begin{tabular}{|c|r|rrrrrrr|}\n\\multicolumn{7}{l}{$D\\to K\\ell\\nu \\; (\\Nf=2+1+1)$} \\\\[0.2em]\\hline\n        & \\multicolumn{1}{c}{values} & \\multicolumn{7}{|c|}{correlation matrix} \\\\[0.2em]\\hline\n$a_0^+$  & 0.7953(53)    &    1.       & $-$0.690759 & $-$0.051101 & $-$0.061092 &    0.501293 & 0.469810 &    0.132470 \\\\[0.2em]\n$a_1^+$  & $-$1.0090(87) & $-$0.690759 &    1.       & $-$0.231861 &    0.133663 &    0.004097 & 0.149657 &    0.137516 \\\\[0.2em]\n$a_2^+$  & 0.22(59)      & $-$0.051101 & $-$0.231861 &    1.       & $-$0.113075 & $-$0.095636 & 0.101738 &    0.238861 \\\\[0.2em]\n$a_3^+$  & 0.14(10)      & $-$0.061092 &    0.133663 & $-$0.113075 &    1.       & $-$0.109883 & 0.116543 &    0.112918 \\\\[0.2em]\n$a_0^0$  & 0.7026(21)    &    0.501293 &    0.004097 & $-$0.095636 & $-$0.109883 &    1.       & 0.339786 & $-$0.251322 \\\\[0.2em]\n$a_1^0$  & 0.773(39)     &    0.469810 &    0.149657 &    0.101738 &    0.116543 &    0.339786 & 1.       &    0.589149  \\\\[0.2em]\n$a_2^0$  & 0.54(40)      &    0.132470 &    0.137516 &    0.238861 &    0.112918 & $-$0.251322 & 0.589149 &    1. \\\\[0.2em]\n\\hline\n\\end{tabular}\n\\end{center}\n\\caption{Coefficients for the $N^+ =4, N^0=4$ $z$-expansion of the $\\Nf=2+1+1$ FLAG average for the $D\\to K$ form factors $f_+$ and $f_0$, and their correlation matrix. The inputs are from ETM~17D, HPQCD~21A, and FNAL/MILC~22. The form factors can be reconstructed using parameterization and inputs given in Appendix~\\ref{sec:app_D2K}.\n\\label{tab:FFDK}}\n\\end{table}",
+   "file": "../../sources/arxiv/2411.04268/HQ/HQSubsections/DSL.tex",
+   "sha256": "7d6f325000f07bbac023c3377a4b5bb3559fb1311f17c97c9208f3d8cb77671d"
+  },
+  {
+   "id": "coeff-plus-2",
+   "source": "FlavourLatticeAveragingGroupFLAG:2024oxs, arXiv:2411.04268v3 (TeX source), Phys.Rev.D 113 (2026) 014508",
+   "locator": "Tab. 30, Sec. 7.2",
+   "quote": "\\begin{table}[t]\\footnotesize\n\\begin{center}\n\\begin{tabular}{|c|r|rrrrrrr|}\n\\multicolumn{7}{l}{$D\\to K\\ell\\nu \\; (\\Nf=2+1+1)$} \\\\[0.2em]\\hline\n        & \\multicolumn{1}{c}{values} & \\multicolumn{7}{|c|}{correlation matrix} \\\\[0.2em]\\hline\n$a_0^+$  & 0.7953(53)    &    1.       & $-$0.690759 & $-$0.051101 & $-$0.061092 &    0.501293 & 0.469810 &    0.132470 \\\\[0.2em]\n$a_1^+$  & $-$1.0090(87) & $-$0.690759 &    1.       & $-$0.231861 &    0.133663 &    0.004097 & 0.149657 &    0.137516 \\\\[0.2em]\n$a_2^+$  & 0.22(59)      & $-$0.051101 & $-$0.231861 &    1.       & $-$0.113075 & $-$0.095636 & 0.101738 &    0.238861 \\\\[0.2em]\n$a_3^+$  & 0.14(10)      & $-$0.061092 &    0.133663 & $-$0.113075 &    1.       & $-$0.109883 & 0.116543 &    0.112918 \\\\[0.2em]\n$a_0^0$  & 0.7026(21)    &    0.501293 &    0.004097 & $-$0.095636 & $-$0.109883 &    1.       & 0.339786 & $-$0.251322 \\\\[0.2em]\n$a_1^0$  & 0.773(39)     &    0.469810 &    0.149657 &    0.101738 &    0.116543 &    0.339786 & 1.       &    0.589149  \\\\[0.2em]\n$a_2^0$  & 0.54(40)      &    0.132470 &    0.137516 &    0.238861 &    0.112918 & $-$0.251322 & 0.589149 &    1. \\\\[0.2em]\n\\hline\n\\end{tabular}\n\\end{center}\n\\caption{Coefficients for the $N^+ =4, N^0=4$ $z$-expansion of the $\\Nf=2+1+1$ FLAG average for the $D\\to K$ form factors $f_+$ and $f_0$, and their correlation matrix. The inputs are from ETM~17D, HPQCD~21A, and FNAL/MILC~22. The form factors can be reconstructed using parameterization and inputs given in Appendix~\\ref{sec:app_D2K}.\n\\label{tab:FFDK}}\n\\end{table}",
+   "file": "../../sources/arxiv/2411.04268/HQ/HQSubsections/DSL.tex",
+   "sha256": "7d6f325000f07bbac023c3377a4b5bb3559fb1311f17c97c9208f3d8cb77671d"
+  },
+  {
+   "id": "coeff-plus-3",
+   "source": "FlavourLatticeAveragingGroupFLAG:2024oxs, arXiv:2411.04268v3 (TeX source), Phys.Rev.D 113 (2026) 014508",
+   "locator": "Tab. 30, Sec. 7.2",
+   "quote": "\\begin{table}[t]\\footnotesize\n\\begin{center}\n\\begin{tabular}{|c|r|rrrrrrr|}\n\\multicolumn{7}{l}{$D\\to K\\ell\\nu \\; (\\Nf=2+1+1)$} \\\\[0.2em]\\hline\n        & \\multicolumn{1}{c}{values} & \\multicolumn{7}{|c|}{correlation matrix} \\\\[0.2em]\\hline\n$a_0^+$  & 0.7953(53)    &    1.       & $-$0.690759 & $-$0.051101 & $-$0.061092 &    0.501293 & 0.469810 &    0.132470 \\\\[0.2em]\n$a_1^+$  & $-$1.0090(87) & $-$0.690759 &    1.       & $-$0.231861 &    0.133663 &    0.004097 & 0.149657 &    0.137516 \\\\[0.2em]\n$a_2^+$  & 0.22(59)      & $-$0.051101 & $-$0.231861 &    1.       & $-$0.113075 & $-$0.095636 & 0.101738 &    0.238861 \\\\[0.2em]\n$a_3^+$  & 0.14(10)      & $-$0.061092 &    0.133663 & $-$0.113075 &    1.       & $-$0.109883 & 0.116543 &    0.112918 \\\\[0.2em]\n$a_0^0$  & 0.7026(21)    &    0.501293 &    0.004097 & $-$0.095636 & $-$0.109883 &    1.       & 0.339786 & $-$0.251322 \\\\[0.2em]\n$a_1^0$  & 0.773(39)     &    0.469810 &    0.149657 &    0.101738 &    0.116543 &    0.339786 & 1.       &    0.589149  \\\\[0.2em]\n$a_2^0$  & 0.54(40)      &    0.132470 &    0.137516 &    0.238861 &    0.112918 & $-$0.251322 & 0.589149 &    1. \\\\[0.2em]\n\\hline\n\\end{tabular}\n\\end{center}\n\\caption{Coefficients for the $N^+ =4, N^0=4$ $z$-expansion of the $\\Nf=2+1+1$ FLAG average for the $D\\to K$ form factors $f_+$ and $f_0$, and their correlation matrix. The inputs are from ETM~17D, HPQCD~21A, and FNAL/MILC~22. The form factors can be reconstructed using parameterization and inputs given in Appendix~\\ref{sec:app_D2K}.\n\\label{tab:FFDK}}\n\\end{table}",
+   "file": "../../sources/arxiv/2411.04268/HQ/HQSubsections/DSL.tex",
+   "sha256": "7d6f325000f07bbac023c3377a4b5bb3559fb1311f17c97c9208f3d8cb77671d"
+  },
+  {
+   "id": "coeff-zero-0",
+   "source": "FlavourLatticeAveragingGroupFLAG:2024oxs, arXiv:2411.04268v3 (TeX source), Phys.Rev.D 113 (2026) 014508",
+   "locator": "Tab. 30, Sec. 7.2",
+   "quote": "\\begin{table}[t]\\footnotesize\n\\begin{center}\n\\begin{tabular}{|c|r|rrrrrrr|}\n\\multicolumn{7}{l}{$D\\to K\\ell\\nu \\; (\\Nf=2+1+1)$} \\\\[0.2em]\\hline\n        & \\multicolumn{1}{c}{values} & \\multicolumn{7}{|c|}{correlation matrix} \\\\[0.2em]\\hline\n$a_0^+$  & 0.7953(53)    &    1.       & $-$0.690759 & $-$0.051101 & $-$0.061092 &    0.501293 & 0.469810 &    0.132470 \\\\[0.2em]\n$a_1^+$  & $-$1.0090(87) & $-$0.690759 &    1.       & $-$0.231861 &    0.133663 &    0.004097 & 0.149657 &    0.137516 \\\\[0.2em]\n$a_2^+$  & 0.22(59)      & $-$0.051101 & $-$0.231861 &    1.       & $-$0.113075 & $-$0.095636 & 0.101738 &    0.238861 \\\\[0.2em]\n$a_3^+$  & 0.14(10)      & $-$0.061092 &    0.133663 & $-$0.113075 &    1.       & $-$0.109883 & 0.116543 &    0.112918 \\\\[0.2em]\n$a_0^0$  & 0.7026(21)    &    0.501293 &    0.004097 & $-$0.095636 & $-$0.109883 &    1.       & 0.339786 & $-$0.251322 \\\\[0.2em]\n$a_1^0$  & 0.773(39)     &    0.469810 &    0.149657 &    0.101738 &    0.116543 &    0.339786 & 1.       &    0.589149  \\\\[0.2em]\n$a_2^0$  & 0.54(40)      &    0.132470 &    0.137516 &    0.238861 &    0.112918 & $-$0.251322 & 0.589149 &    1. \\\\[0.2em]\n\\hline\n\\end{tabular}\n\\end{center}\n\\caption{Coefficients for the $N^+ =4, N^0=4$ $z$-expansion of the $\\Nf=2+1+1$ FLAG average for the $D\\to K$ form factors $f_+$ and $f_0$, and their correlation matrix. The inputs are from ETM~17D, HPQCD~21A, and FNAL/MILC~22. The form factors can be reconstructed using parameterization and inputs given in Appendix~\\ref{sec:app_D2K}.\n\\label{tab:FFDK}}\n\\end{table}",
+   "file": "../../sources/arxiv/2411.04268/HQ/HQSubsections/DSL.tex",
+   "sha256": "7d6f325000f07bbac023c3377a4b5bb3559fb1311f17c97c9208f3d8cb77671d"
+  },
+  {
+   "id": "coeff-zero-1",
+   "source": "FlavourLatticeAveragingGroupFLAG:2024oxs, arXiv:2411.04268v3 (TeX source), Phys.Rev.D 113 (2026) 014508",
+   "locator": "Tab. 30, Sec. 7.2",
+   "quote": "\\begin{table}[t]\\footnotesize\n\\begin{center}\n\\begin{tabular}{|c|r|rrrrrrr|}\n\\multicolumn{7}{l}{$D\\to K\\ell\\nu \\; (\\Nf=2+1+1)$} \\\\[0.2em]\\hline\n        & \\multicolumn{1}{c}{values} & \\multicolumn{7}{|c|}{correlation matrix} \\\\[0.2em]\\hline\n$a_0^+$  & 0.7953(53)    &    1.       & $-$0.690759 & $-$0.051101 & $-$0.061092 &    0.501293 & 0.469810 &    0.132470 \\\\[0.2em]\n$a_1^+$  & $-$1.0090(87) & $-$0.690759 &    1.       & $-$0.231861 &    0.133663 &    0.004097 & 0.149657 &    0.137516 \\\\[0.2em]\n$a_2^+$  & 0.22(59)      & $-$0.051101 & $-$0.231861 &    1.       & $-$0.113075 & $-$0.095636 & 0.101738 &    0.238861 \\\\[0.2em]\n$a_3^+$  & 0.14(10)      & $-$0.061092 &    0.133663 & $-$0.113075 &    1.       & $-$0.109883 & 0.116543 &    0.112918 \\\\[0.2em]\n$a_0^0$  & 0.7026(21)    &    0.501293 &    0.004097 & $-$0.095636 & $-$0.109883 &    1.       & 0.339786 & $-$0.251322 \\\\[0.2em]\n$a_1^0$  & 0.773(39)     &    0.469810 &    0.149657 &    0.101738 &    0.116543 &    0.339786 & 1.       &    0.589149  \\\\[0.2em]\n$a_2^0$  & 0.54(40)      &    0.132470 &    0.137516 &    0.238861 &    0.112918 & $-$0.251322 & 0.589149 &    1. \\\\[0.2em]\n\\hline\n\\end{tabular}\n\\end{center}\n\\caption{Coefficients for the $N^+ =4, N^0=4$ $z$-expansion of the $\\Nf=2+1+1$ FLAG average for the $D\\to K$ form factors $f_+$ and $f_0$, and their correlation matrix. The inputs are from ETM~17D, HPQCD~21A, and FNAL/MILC~22. The form factors can be reconstructed using parameterization and inputs given in Appendix~\\ref{sec:app_D2K}.\n\\label{tab:FFDK}}\n\\end{table}",
+   "file": "../../sources/arxiv/2411.04268/HQ/HQSubsections/DSL.tex",
+   "sha256": "7d6f325000f07bbac023c3377a4b5bb3559fb1311f17c97c9208f3d8cb77671d"
+  },
+  {
+   "id": "coeff-zero-2",
+   "source": "FlavourLatticeAveragingGroupFLAG:2024oxs, arXiv:2411.04268v3 (TeX source), Phys.Rev.D 113 (2026) 014508",
+   "locator": "Tab. 30, Sec. 7.2",
+   "quote": "\\begin{table}[t]\\footnotesize\n\\begin{center}\n\\begin{tabular}{|c|r|rrrrrrr|}\n\\multicolumn{7}{l}{$D\\to K\\ell\\nu \\; (\\Nf=2+1+1)$} \\\\[0.2em]\\hline\n        & \\multicolumn{1}{c}{values} & \\multicolumn{7}{|c|}{correlation matrix} \\\\[0.2em]\\hline\n$a_0^+$  & 0.7953(53)    &    1.       & $-$0.690759 & $-$0.051101 & $-$0.061092 &    0.501293 & 0.469810 &    0.132470 \\\\[0.2em]\n$a_1^+$  & $-$1.0090(87) & $-$0.690759 &    1.       & $-$0.231861 &    0.133663 &    0.004097 & 0.149657 &    0.137516 \\\\[0.2em]\n$a_2^+$  & 0.22(59)      & $-$0.051101 & $-$0.231861 &    1.       & $-$0.113075 & $-$0.095636 & 0.101738 &    0.238861 \\\\[0.2em]\n$a_3^+$  & 0.14(10)      & $-$0.061092 &    0.133663 & $-$0.113075 &    1.       & $-$0.109883 & 0.116543 &    0.112918 \\\\[0.2em]\n$a_0^0$  & 0.7026(21)    &    0.501293 &    0.004097 & $-$0.095636 & $-$0.109883 &    1.       & 0.339786 & $-$0.251322 \\\\[0.2em]\n$a_1^0$  & 0.773(39)     &    0.469810 &    0.149657 &    0.101738 &    0.116543 &    0.339786 & 1.       &    0.589149  \\\\[0.2em]\n$a_2^0$  & 0.54(40)      &    0.132470 &    0.137516 &    0.238861 &    0.112918 & $-$0.251322 & 0.589149 &    1. \\\\[0.2em]\n\\hline\n\\end{tabular}\n\\end{center}\n\\caption{Coefficients for the $N^+ =4, N^0=4$ $z$-expansion of the $\\Nf=2+1+1$ FLAG average for the $D\\to K$ form factors $f_+$ and $f_0$, and their correlation matrix. The inputs are from ETM~17D, HPQCD~21A, and FNAL/MILC~22. The form factors can be reconstructed using parameterization and inputs given in Appendix~\\ref{sec:app_D2K}.\n\\label{tab:FFDK}}\n\\end{table}",
+   "file": "../../sources/arxiv/2411.04268/HQ/HQSubsections/DSL.tex",
+   "sha256": "7d6f325000f07bbac023c3377a4b5bb3559fb1311f17c97c9208f3d8cb77671d"
+  },
+  {
+   "id": "correlations",
+   "source": "FlavourLatticeAveragingGroupFLAG:2024oxs, arXiv:2411.04268v3 (TeX source), Phys.Rev.D 113 (2026) 014508",
+   "locator": "Tab. 30, Sec. 7.2",
+   "quote": "\\begin{table}[t]\\footnotesize\n\\begin{center}\n\\begin{tabular}{|c|r|rrrrrrr|}\n\\multicolumn{7}{l}{$D\\to K\\ell\\nu \\; (\\Nf=2+1+1)$} \\\\[0.2em]\\hline\n        & \\multicolumn{1}{c}{values} & \\multicolumn{7}{|c|}{correlation matrix} \\\\[0.2em]\\hline\n$a_0^+$  & 0.7953(53)    &    1.       & $-$0.690759 & $-$0.051101 & $-$0.061092 &    0.501293 & 0.469810 &    0.132470 \\\\[0.2em]\n$a_1^+$  & $-$1.0090(87) & $-$0.690759 &    1.       & $-$0.231861 &    0.133663 &    0.004097 & 0.149657 &    0.137516 \\\\[0.2em]\n$a_2^+$  & 0.22(59)      & $-$0.051101 & $-$0.231861 &    1.       & $-$0.113075 & $-$0.095636 & 0.101738 &    0.238861 \\\\[0.2em]\n$a_3^+$  & 0.14(10)      & $-$0.061092 &    0.133663 & $-$0.113075 &    1.       & $-$0.109883 & 0.116543 &    0.112918 \\\\[0.2em]\n$a_0^0$  & 0.7026(21)    &    0.501293 &    0.004097 & $-$0.095636 & $-$0.109883 &    1.       & 0.339786 & $-$0.251322 \\\\[0.2em]\n$a_1^0$  & 0.773(39)     &    0.469810 &    0.149657 &    0.101738 &    0.116543 &    0.339786 & 1.       &    0.589149  \\\\[0.2em]\n$a_2^0$  & 0.54(40)      &    0.132470 &    0.137516 &    0.238861 &    0.112918 & $-$0.251322 & 0.589149 &    1. \\\\[0.2em]\n\\hline\n\\end{tabular}\n\\end{center}\n\\caption{Coefficients for the $N^+ =4, N^0=4$ $z$-expansion of the $\\Nf=2+1+1$ FLAG average for the $D\\to K$ form factors $f_+$ and $f_0$, and their correlation matrix. The inputs are from ETM~17D, HPQCD~21A, and FNAL/MILC~22. The form factors can be reconstructed using parameterization and inputs given in Appendix~\\ref{sec:app_D2K}.\n\\label{tab:FFDK}}\n\\end{table}",
+   "file": "../../sources/arxiv/2411.04268/HQ/HQSubsections/DSL.tex",
+   "sha256": "7d6f325000f07bbac023c3377a4b5bb3559fb1311f17c97c9208f3d8cb77671d"
+  },
+  {
+   "id": "definition",
+   "source": "FlavourLatticeAveragingGroupFLAG:2024oxs, arXiv:2411.04268v3 (TeX source), Phys.Rev.D 113 (2026) 014508",
+   "locator": "Eq. (134), Sec. 7.2",
+   "quote": "The vector and scalar form\nfactors $f_+(q^2)$ and $f_0(q^2)$ parameterize the hadronic matrix\nelement of the heavy-to-light quark flavour-changing vector current\n$V_\\mu = \\overline{x} \\gamma_\\mu c$,\n%\n\\begin{equation}\n\\langle P| V_\\mu | D \\rangle  = f_+(q^2) \\left( {p_D}_\\mu+ {p_P}_\\mu - \\frac{m_D^2 - m_P^2}{q^2}\\,q_\\mu \\right) + f_0(q^2) \\frac{m_D^2 - m_P^2}{q^2}\\,q_\\mu \\,,\n\\end{equation}\n%\nand satisfy the kinematic constraint $f_+(0) = f_0(0)$.  Because the contribution to the decay width from",
+   "file": "../../sources/arxiv/2411.04268/HQ/HQSubsections/DSL.tex",
+   "sha256": "7d6f325000f07bbac023c3377a4b5bb3559fb1311f17c97c9208f3d8cb77671d"
+  },
+  {
+   "id": "setup-0",
+   "source": "FlavourLatticeAveragingGroupFLAG:2024oxs, arXiv:2411.04268v3 (TeX source), Phys.Rev.D 113 (2026) 014508",
+   "locator": "Sec. 7.2, text before Tab. 30",
+   "quote": "For $D\\to K$, we update our previous BCL fit to include the FNAL/MILC~22 results. We consider the statistical correlations\nbetween the final HPQCD~21A and FNAL/MILC~22 results to be negligible, given that there is only partial overlap among the ensembles, the source positions\nfor the correlation functions are different, and the analyses are performed with different fit methodologies. As in FLAG~21,\nwe generate synthetic data from the parameterizations provided by the collaborations. The inputs to our fit from ETM~17D and HPQCD~21A are unchanged;\nfor FNAL/MILC~22 we use four $q^2$ values because the parameterization used in\nthat reference is of higher order.  In both cases, this includes the kinematical endpoints $q^2=0$ and $q^2=(m_D-m_K)^2$ of the semileptonic interval.\nWe fit the resulting dataset to a BCL ansatz (cf. Eqs.~(\\ref{eq:bcl_c}) and (\\ref{eq:bcl_f0}));\nthe constraint $f_+(0)=f_0(0)$ is used to rewrite the highest-order coefficient $a^0_{N_0-1}$\nin $f_0$ in terms of the other $N_++N_0-1$ coefficients. In both form factors, we include\nnontrivial Blaschke factors, with pole masses set to the experimental values of the $D_s^*$\n(for the vector channel) and $D_{s0}^*$ (scalar channel) masses found in the PDG~\\cite{Zyla:2020zbs}.\nWe take flavour averages of charged and neutral states for the $D$ and $K$ masses.\nOur external input is thus $m_D=1.87265~{\\rm GeV}$, $m_K=495.644~{\\rm MeV}$,\n$m_{D_s^*}=2.1122~{\\rm GeV}$, and $m_{D_{s0}^*}=2.317~{\\rm GeV}$. As a result of including the new FNAL/MILC~22\ndata points, we found it necessary to increase the order of the $z$ expansion from $N_+=N_0=3$ (as used in FLAG~21)\nto  $N_+=N_0=4$. The fit has $\\chi^2/{\\rm dof}\\approx 2.39$ (due to the tension between the ETM~17D results at high $q^2$ and the results from the\nother two collaborations, and due to a slight tension between the results from HPQCD~21A and  FNAL/MILC~22 in $f_0$) and we have scaled the uncertainties of all parameters by a factor of $\\sqrt{\\chi^2/{\\rm dof}}\\approx1.55$. The results\nare quoted in full in Tab.~\\ref{tab:FFDK} and illustrated in Fig.~\\ref{fig:LQCDzfitDK}.",
+   "file": "../../sources/arxiv/2411.04268/HQ/HQSubsections/DSL.tex",
+   "sha256": "7d6f325000f07bbac023c3377a4b5bb3559fb1311f17c97c9208f3d8cb77671d"
+  },
+  {
+   "id": "setup-1",
+   "source": "FlavourLatticeAveragingGroupFLAG:2024oxs, arXiv:2411.04268v3 (TeX source), Phys.Rev.D 113 (2026) 014508",
+   "locator": "App. B.3.1, Eqs. (535)-(536)",
+   "quote": "\\subsubsection{$D\\to K$ form factors}\n\\label{sec:app_D2K}\n\n\nBCL parameterization:\n%\n\\begin{align}\nf_+(q^2) &= \\frac{1}{1-q^2/m_{D_s^*}^2}\\,\\sum_{n=0}^{N^+-1} a_n^{+}\\left[z^n-(-1)^{n-N^+}\\,\\frac{n}{N^+}\\,z^N\\right] \\; , \\\\\nf_0(q^2) &= \\frac{1}{1-q^2/m_{D_s^*(0^+)}^2}\\,\\sum_{n=0}^{N^0-1} a_n^{0} z^n \\; .  \n\\end{align}\n%\nThe kinematical constraint $f_+(0)=f_0(0)$ is implemented expressing $a^0_{N^0-1}$ in terms of the other coefficients. We use $t_+=(m_D+m_K)^2$, $t_- = (m_D-m_K)^2$ and  $t_0 = t_+ - \\sqrt{t_+ (t_+ - t_-)}$. The numerical inputs are: $m_D = 1.87265$ GeV, $m_{D_s^*} = 2.1122$ GeV, $m_{D_s^*(0^+)} = 2.317$ GeV, and $m_K = 0.495644$ GeV.",
+   "file": "../../sources/arxiv/2411.04268/Glossary/app_zParameterization.tex",
+   "sha256": "1308c274a55b52ad881c90849b61d1e6e7e7709b3522a9cbde19f4614c3fc155"
+  },
+  {
+   "id": "check-br-d0-k-e-nu-e",
+   "source": "ParticleDataGroup:2026mpi, PDG API edition 2026 (https://pdgapi.lbl.gov/summaries/S032, data release 2026-05-30, CC BY 4.0), Int. J. Mod. Phys. A 41 (2026) 2630011",
+   "locator": "PDG 2026 summary, pdgid S032.46",
+   "quote": "\"pdgid\": \"S032.46\", \"description\": \"D0 --> K- e+ nu_e\", \"mode_number\": 20, \"section\": \"Semileptonic modes\", \"pdg_values\": [ { \"value\": 0.0353690564440648, \"error_positive\": 1.723103522889717E-4, \"error_negative\": 1.723103522889717E-4, \"value_text\": \"(3.537+-0.017)E-2\", \"scale_factor\": 1.13586, \"type\": \"OUR FIT\"",
+   "file": "../../sources/pdg/S032.json",
+   "sha256": "6d1a32eccab1bc9a6f051e5342788d08d412ae614f563405c316b845d1b771b4"
+  }
+ ],
+ "notes": "FLAG 2024 fit to ETM 17D, HPQCD 21 and FNAL/MILC 22 (Nf = 2+1+1), N+ = N0 = 4; FLAG rescaled the errors by about 1.55. Kinematic inputs (FLAG App. B.3): m = 1.87265 and 0.495644 GeV, t_+ = 5.60882 GeV^2, t_- = 1.89615 GeV^2, t_0 = 1.04552 GeV^2, f_+ pole 2.1122 GeV, f_0 pole 2.317 GeV."
+}

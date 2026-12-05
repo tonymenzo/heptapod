@@ -1,0 +1,628 @@
+{
+ "format": "heptapod-experiment/1",
+ "id": "faser-run3",
+ "version": "0.1.0",
+ "class": "collider_pp",
+ "description": "FASER, pp collisions at 13.6 TeV, LHC Run 3 (2022-2023), 480 m downstream of ATLAS on the beam collision axis. A crude description of the far region where a long-lived particle decays in the 1.5 m decay volume to an electron-positron pair (the 2022 dark photon search), and of the extended 4.15 m volume where it decays to photons (the 2022-2023 ALP search), each with its published background.",
+ "overview": {
+  "name": "FASER",
+  "facility": "Large Hadron Collider, CERN",
+  "collaboration": "FASER",
+  "summary": "A small forward experiment in the TI12 tunnel, on the line of sight of the ATLAS collisions 480 m downstream of the interaction point, behind about 100 m of rock and concrete. Light, feebly interacting particles produced in the far-forward direction decay inside a 10 cm-radius detector: scintillator vetoes, a 1.5 m magnetised decay volume, a timing scintillator, a three-station silicon tracking spectrometer with two dipole magnets, a preshower and an electromagnetic calorimeter. The FASER$\\nu$ emulsion detector sits in front for neutrino measurements.",
+  "setup": [
+   {
+    "component": "Veto scintillators",
+    "description": "the VetoNu station in front of FASER$\\nu$ and the Veto station of three counters in front of the decay volume",
+    "cite": "dp-veto"
+   },
+   {
+    "component": "FASERnu",
+    "description": "tungsten and emulsion neutrino detector, about eight interaction lengths in front of the decay volume",
+    "cite": "det-fasernu"
+   },
+   {
+    "component": "Decay volume",
+    "description": "1.5 m long, inside a 0.57 T permanent dipole magnet of 10 cm aperture radius",
+    "coverage": {
+     "eta_min": 9.2,
+     "theta_max_mrad": 0.21
+    },
+    "cite": [
+     "dp-volume",
+     "dp-aperture",
+     "det-magnets",
+     "det-acceptance"
+    ]
+   },
+   {
+    "component": "Timing scintillator",
+    "description": "after the decay volume; the trigger for charged particles leaving it",
+    "cite": "det-timing"
+   },
+   {
+    "component": "Tracking spectrometer",
+    "description": "three stations of ATLAS SCT silicon strip modules interleaved with two 1 m, 0.57 T dipoles",
+    "cite": "dp-tracker"
+   },
+   {
+    "component": "Preshower and calorimeter",
+    "description": "two scintillator layers with tungsten radiators, then four LHCb outer ECAL modules (25 radiation lengths), about 1% energy resolution at high energy",
+    "cite": [
+     "dp-calo",
+     "dp-calo-res",
+     "det-calo-res"
+    ]
+   }
+  ],
+  "runs": [
+   {
+    "period": "Run 3",
+    "years": "2022",
+    "beam": "pp",
+    "sqrt_s_gev": 13600,
+    "luminosity_fb": 27.0,
+    "cite": [
+     "dp-lumi",
+     "dp-sqrts"
+    ]
+   },
+   {
+    "period": "Run 3",
+    "years": "2022-2023",
+    "beam": "pp",
+    "sqrt_s_gev": 13600,
+    "luminosity_fb": 57.7,
+    "cite": [
+     "alp-lumi",
+     "alp-years"
+    ]
+   }
+  ],
+  "links": [
+   {
+    "label": "Detector paper (JINST 19 P05066)",
+    "url": "https://doi.org/10.1088/1748-0221/19/05/P05066"
+   },
+   {
+    "label": "Dark photon search (arXiv:2308.05587)",
+    "url": "https://arxiv.org/abs/2308.05587"
+   },
+   {
+    "label": "ALP search (arXiv:2410.10363)",
+    "url": "https://arxiv.org/abs/2410.10363"
+   }
+  ]
+ },
+ "exposure": {
+  "sqrt_s_gev": 13600,
+  "luminosity_fb": 27.0,
+  "cite": [
+   "dp-lumi",
+   "dp-sqrts"
+  ],
+  "comment": "The 2022 dataset of the dark photon search; the photon region uses the 57.7 fb$^{-1}$ of 2022-2023 of the ALP search."
+ },
+ "objects": {
+  "e": {
+   "p_min": 20,
+   "efficiency": 0.7,
+   "resolution": 0.01,
+   "cite": [
+    "dp-tracks",
+    "dp-fiducial",
+    "det-acceptance",
+    "alp-eta",
+    "dp-eff",
+    "dp-eff-tracks",
+    "dp-tev",
+    "dp-calo-res"
+   ],
+   "rationale": "Tracks need a momentum above 20 GeV. No $\\eta$ bound is set: the acceptance $\\eta > 9.2$ ($\\theta < 0.21$ mrad, the 10 cm radius at 480 m) is that of a particle from the interaction point, and for decay products it follows from the region's volume, since the long-lived particle must decay within 10 cm of the line of sight and its daughters diverge by far less than that over the few metres to the calorimeter; a bound on the daughters' own direction would reject them. The quoted selection efficiency, about 50% for dark photons decaying in the volume with the largest inefficiency from the two-track requirement, is taken as two electrons at 0.7 each; it includes the momentum and calorimeter-energy requirements, which are also applied as cuts here, but at the TeV energies of that benchmark they remove little, so the value is kept. The resolution is the quoted $\\mathcal{O}(1\\%)$ calorimeter energy resolution."
+  },
+  "gamma": {
+   "e_min": 0,
+   "efficiency": 0.91,
+   "resolution": 0.01,
+   "cite": [
+    "alp-unresolved",
+    "alp-cutflow",
+    "alp-res"
+   ],
+   "rationale": "The photons are not resolved; the selection is on the summed preshower and calorimeter signals, so a single photon has no threshold of its own (the 1.5 TeV calorimeter requirement is on the sum and is carried by the calorimeter trigger). As for electrons, the acceptance follows from the volume. The cumulative signal efficiency of the benchmark cutflow, 75.4%, divided by the 91.6% of the 1.5 TeV requirement that the screen applies itself, is 82.3%, taken as two photons at 0.91 each. The resolution is the quoted $\\mathcal{O}(1\\%)$."
+  }
+ },
+ "triggers": [
+  {
+   "id": "timing-scintillator",
+   "objects": [
+    {
+     "type": "e",
+     "e_min": 250
+    }
+   ],
+   "efficiency": 1.0,
+   "cite": [
+    "dp-trig",
+    "det-timing",
+    "dp-energy-cut"
+   ],
+   "rationale": "Charged particles leaving the decay volume fire the timing scintillator, which has no energy threshold and is 100% efficient for the dark photon phase space. The object threshold carries the offline requirement of more than 500 GeV in the calorimeter: a pair above 500 GeV has one electron above 250 GeV, so the leading electron is required above 250 GeV. That is necessary but not sufficient, so it is optimistic for pairs with a leading electron above 250 GeV and a summed energy below 500 GeV."
+  },
+  {
+   "id": "calorimeter",
+   "objects": [
+    {
+     "type": "gamma",
+     "e_min": 750
+    }
+   ],
+   "efficiency": 1.0,
+   "cite": [
+    "alp-trig",
+    "det-calo-trig",
+    "alp-energy-cut",
+    "alp-energy-eff"
+   ],
+   "rationale": "The calorimeter trigger is fully efficient above 20 GeV. The object threshold carries the offline requirement of more than 1.5 TeV in the calorimeter, on the summed energy of the unresolved photons: the leading photon is required above 750 GeV, which a pair above 1.5 TeV satisfies (necessary but not sufficient, so optimistic for asymmetric pairs below 1.5 TeV in sum). The requirement alone keeps 30% to 99% of the signal across the parameter space."
+  }
+ ],
+ "regions": [
+  {
+   "id": "decay-volume",
+   "regime": "far",
+   "comment": "The dark photon search: two tracks from a decay inside the 1.5 m decay volume, no veto signal, more than 500 GeV in the calorimeter.",
+   "volume": {
+    "r_max_mm": 100,
+    "z_min_mm": 476259,
+    "z_max_mm": 477759,
+    "cite": [
+     "dp-volume",
+     "dp-aperture",
+     "det-magnets",
+     "det-timing",
+     "det-z0",
+     "alp-origin"
+    ],
+    "rationale": "The decay volume is the 1.5 m magnet with a 10 cm aperture radius, in front of the timing station, which is in front of the first spectrometer tracking station at 477.759 m from IP1. Its downstream end is taken at 477.759 m and its upstream end 1.5 m before; the true volume sits upstream of this by the timing station's depth (not quoted, of order 10 cm), which changes the decay probability negligibly at 477 m. The cylinder is centred on the line of sight, whereas the line of sight is offset vertically by up to 6.5 cm from the detector axis by the crossing angle; centring it overestimates the acceptance."
+   },
+   "objects": {
+    "gamma": {
+     "efficiency": 0.0,
+     "cite": [
+      "dp-tracks",
+      "dp-trig"
+     ],
+     "rationale": "The search requires two good tracks and the timing trigger; photons leave neither unless they convert, which the selection does not use."
+    }
+   },
+   "triggers": [
+    "timing-scintillator"
+   ],
+   "background": {
+    "events": 0.0023,
+    "rel_unc": 1.0,
+    "cite": [
+     "dp-bkg",
+     "dp-observed"
+    ],
+    "rationale": "Neutrino interactions and neutral hadrons at 27.0 fb$^{-1}$; zero events were observed."
+   }
+  },
+  {
+   "id": "extended-volume",
+   "regime": "far",
+   "comment": "The ALP search: a decay anywhere from the veto station to the preshower, no veto or timing signal, an electromagnetic shower in the preshower and more than 1.5 TeV in the calorimeter.",
+   "volume": {
+    "r_max_mm": 100,
+    "z_min_mm": 476259,
+    "z_max_mm": 480409,
+    "cite": [
+     "alp-volume-def",
+     "alp-volume",
+     "det-magnets",
+     "alp-origin"
+    ],
+    "rationale": "The sensitive volume runs 4.15 m from the veto scintillators to the preshower with a 10 cm radius. Its upstream end is taken at the upstream end of the decay volume (as in the decay-volume region), so it ends 4.15 m later. The same line-of-sight offset applies."
+   },
+   "exposure": {
+    "luminosity_fb": 57.7,
+    "cite": [
+     "alp-lumi",
+     "alp-years"
+    ]
+   },
+   "objects": {
+    "e": {
+     "efficiency": 0.0,
+     "cite": "alp-timing-veto",
+     "rationale": "The timing scintillator must have no signal, so charged decay products are rejected."
+    }
+   },
+   "triggers": [
+    "calorimeter"
+   ],
+   "background": {
+    "events": 0.44,
+    "rel_unc": 0.886,
+    "cite": "alp-bkg",
+    "rationale": "Neutrino interactions at 57.7 fb$^{-1}$ ($0.44 \\pm 0.39$ events, an 88.6% uncertainty); one event was observed."
+   }
+  }
+ ],
+ "citations": [
+  {
+   "id": "dp-lumi",
+   "source": "FASER:2023tle, arXiv:2308.05587 (TeX source), Phys. Lett. B 848 (2024) 138378",
+   "locator": "Sec. 4, Dataset and Simulation Samples",
+   "quote": "This search uses 27.0~fb$^{-1}$ of Run 3 collision data collected by FASER between September and November 2022.",
+   "file": "sources/arxiv/2308.05587/ms.tex",
+   "sha256": "6ecb3007e0c4a141f12ffcfd4e9f4565e27f8273a092f80ac0019a4c8a6d2979"
+  },
+  {
+   "id": "dp-sqrts",
+   "source": "FASER:2023tle, arXiv:2308.05587 (TeX source), Phys. Lett. B 848 (2024) 138378",
+   "locator": "Sec. 1, Introduction",
+   "quote": "collected at center-of-mass energy $\\sqrt{s} = 13.6~\\tev$ from September to November 2022 during Run 3 of the LHC",
+   "file": "sources/arxiv/2308.05587/ms.tex",
+   "sha256": "6ecb3007e0c4a141f12ffcfd4e9f4565e27f8273a092f80ac0019a4c8a6d2979"
+  },
+  {
+   "id": "dp-location",
+   "source": "FASER:2023tle, arXiv:2308.05587 (TeX source), Phys. Lett. B 848 (2024) 138378",
+   "locator": "Sec. 3, The FASER Detector",
+   "quote": "The FASER detector, located approximately 480~m away from IP1 in the TI12 tunnel that connects the LHC with the Super Proton Synchotron (SPS), is aligned with the IP1 LOS.",
+   "file": "sources/arxiv/2308.05587/ms.tex",
+   "sha256": "6ecb3007e0c4a141f12ffcfd4e9f4565e27f8273a092f80ac0019a4c8a6d2979"
+  },
+  {
+   "id": "dp-offset",
+   "source": "FASER:2023tle, arXiv:2308.05587 (TeX source), Phys. Lett. B 848 (2024) 138378",
+   "locator": "Sec. 3, The FASER Detector",
+   "quote": "the LOS is offset vertically by 6.5~cm with respect to the centre of the detector, which is properly accounted for in the simulation.",
+   "file": "sources/arxiv/2308.05587/ms.tex",
+   "sha256": "6ecb3007e0c4a141f12ffcfd4e9f4565e27f8273a092f80ac0019a4c8a6d2979"
+  },
+  {
+   "id": "dp-volume",
+   "source": "FASER:2023tle, arXiv:2308.05587 (TeX source), Phys. Lett. B 848 (2024) 138378",
+   "locator": "Sec. 3, The FASER Detector",
+   "quote": "the detector components of interest are the 1.5~m long detector decay volume and the tracking spectrometer, both of which are immersed in a 0.57~T dipole magnetic field",
+   "file": "sources/arxiv/2308.05587/ms.tex",
+   "sha256": "6ecb3007e0c4a141f12ffcfd4e9f4565e27f8273a092f80ac0019a4c8a6d2979"
+  },
+  {
+   "id": "dp-aperture",
+   "source": "FASER:2023tle, arXiv:2308.05587 (TeX source), Phys. Lett. B 848 (2024) 138378",
+   "locator": "Sec. 3, The FASER Detector",
+   "quote": "The active transverse area of the detector is defined by the circular magnet aperture with a radius of 10~cm.",
+   "file": "sources/arxiv/2308.05587/ms.tex",
+   "sha256": "6ecb3007e0c4a141f12ffcfd4e9f4565e27f8273a092f80ac0019a4c8a6d2979"
+  },
+  {
+   "id": "dp-tracker",
+   "source": "FASER:2023tle, arXiv:2308.05587 (TeX source), Phys. Lett. B 848 (2024) 138378",
+   "locator": "Sec. 3, The FASER Detector",
+   "quote": "The tracking spectrometer is built from three tracking stations, each with three layers of double-sided silicon microstrip detectors, interleaved with two 1 m-long 0.57~T dipole magnets.",
+   "file": "sources/arxiv/2308.05587/ms.tex",
+   "sha256": "6ecb3007e0c4a141f12ffcfd4e9f4565e27f8273a092f80ac0019a4c8a6d2979"
+  },
+  {
+   "id": "dp-veto",
+   "source": "FASER:2023tle, arXiv:2308.05587 (TeX source), Phys. Lett. B 848 (2024) 138378",
+   "locator": "Sec. 3, The FASER Detector",
+   "quote": "Further downstream is the Veto station, constructed from three scintillator counters in front of the decay volume.",
+   "file": "sources/arxiv/2308.05587/ms.tex",
+   "sha256": "6ecb3007e0c4a141f12ffcfd4e9f4565e27f8273a092f80ac0019a4c8a6d2979"
+  },
+  {
+   "id": "dp-calo",
+   "source": "FASER:2023tle, arXiv:2308.05587 (TeX source), Phys. Lett. B 848 (2024) 138378",
+   "locator": "Sec. 3, The FASER Detector",
+   "quote": "The calorimeter is constructed from four outer ECAL modules from the LHCb experiment~\\cite{LHCB:2000ab}.",
+   "file": "sources/arxiv/2308.05587/ms.tex",
+   "sha256": "6ecb3007e0c4a141f12ffcfd4e9f4565e27f8273a092f80ac0019a4c8a6d2979"
+  },
+  {
+   "id": "dp-calo-res",
+   "source": "FASER:2023tle, arXiv:2308.05587 (TeX source), Phys. Lett. B 848 (2024) 138378",
+   "locator": "Sec. 3, The FASER Detector",
+   "quote": "to be $\\mathcal{O}{(1\\%)}$ in the high-energy range most relevant for this analysis.",
+   "file": "sources/arxiv/2308.05587/ms.tex",
+   "sha256": "6ecb3007e0c4a141f12ffcfd4e9f4565e27f8273a092f80ac0019a4c8a6d2979"
+  },
+  {
+   "id": "dp-saturation",
+   "source": "FASER:2023tle, arXiv:2308.05587 (TeX source), Phys. Lett. B 848 (2024) 138378",
+   "locator": "Sec. 3, The FASER Detector",
+   "quote": "The readout of the PMTs saturates for large pulses corresponding to energy deposits above 3~TeV.",
+   "file": "sources/arxiv/2308.05587/ms.tex",
+   "sha256": "6ecb3007e0c4a141f12ffcfd4e9f4565e27f8273a092f80ac0019a4c8a6d2979"
+  },
+  {
+   "id": "dp-tracks",
+   "source": "FASER:2023tle, arXiv:2308.05587 (TeX source), Phys. Lett. B 848 (2024) 138378",
+   "locator": "Sec. 6, Event Selection",
+   "quote": "a good quality track has a track fit $\\chi^2$/(number of degrees of freedom) $<$ 25, at least 12 hits on track, and a momentum $>$ 20 GeV",
+   "file": "sources/arxiv/2308.05587/ms.tex",
+   "sha256": "6ecb3007e0c4a141f12ffcfd4e9f4565e27f8273a092f80ac0019a4c8a6d2979"
+  },
+  {
+   "id": "dp-fiducial",
+   "source": "FASER:2023tle, arXiv:2308.05587 (TeX source), Phys. Lett. B 848 (2024) 138378",
+   "locator": "Sec. 6, Event Selection",
+   "quote": "a fiducial track has an extrapolated position of $<$ 9.5~cm radius at all scintillators and tracking stations",
+   "file": "sources/arxiv/2308.05587/ms.tex",
+   "sha256": "6ecb3007e0c4a141f12ffcfd4e9f4565e27f8273a092f80ac0019a4c8a6d2979"
+  },
+  {
+   "id": "dp-energy-cut",
+   "source": "FASER:2023tle, arXiv:2308.05587 (TeX source), Phys. Lett. B 848 (2024) 138378",
+   "locator": "Sec. 6, Event Selection",
+   "quote": "total calorimeter energy greater than 500~GeV;",
+   "file": "sources/arxiv/2308.05587/ms.tex",
+   "sha256": "6ecb3007e0c4a141f12ffcfd4e9f4565e27f8273a092f80ac0019a4c8a6d2979"
+  },
+  {
+   "id": "dp-eff",
+   "source": "FASER:2023tle, arXiv:2308.05587 (TeX source), Phys. Lett. B 848 (2024) 138378",
+   "locator": "Sec. 6, Event Selection",
+   "quote": "was found to be about 50\\% for dark photons that decay in the decay volume",
+   "file": "sources/arxiv/2308.05587/ms.tex",
+   "sha256": "6ecb3007e0c4a141f12ffcfd4e9f4565e27f8273a092f80ac0019a4c8a6d2979"
+  },
+  {
+   "id": "dp-eff-tracks",
+   "source": "FASER:2023tle, arXiv:2308.05587 (TeX source), Phys. Lett. B 848 (2024) 138378",
+   "locator": "Sec. 6, Event Selection",
+   "quote": "with the largest inefficiency arising from the two track requirement.",
+   "file": "sources/arxiv/2308.05587/ms.tex",
+   "sha256": "6ecb3007e0c4a141f12ffcfd4e9f4565e27f8273a092f80ac0019a4c8a6d2979"
+  },
+  {
+   "id": "dp-tev",
+   "source": "FASER:2023tle, arXiv:2308.05587 (TeX source), Phys. Lett. B 848 (2024) 138378",
+   "locator": "Sec. 2, Long-Lived Particles at FASER",
+   "quote": "For dark photons with TeV energies, FASER can be expected to be sensitive to parameter space with $\\epsilon \\sim 10^{-5}$ and $m_{A'} \\sim 100$~MeV.",
+   "file": "sources/arxiv/2308.05587/ms.tex",
+   "sha256": "6ecb3007e0c4a141f12ffcfd4e9f4565e27f8273a092f80ac0019a4c8a6d2979"
+  },
+  {
+   "id": "dp-trig",
+   "source": "FASER:2023tle, arXiv:2308.05587 (TeX source), Phys. Lett. B 848 (2024) 138378",
+   "locator": "Sec. 6, Event Selection",
+   "quote": "A requirement that the Timing scintillator trigger fired ensures that the trigger efficiency, measured using orthogonal triggers on two-track events, is 100\\% for the $A'$ phase space of interest.",
+   "file": "sources/arxiv/2308.05587/ms.tex",
+   "sha256": "6ecb3007e0c4a141f12ffcfd4e9f4565e27f8273a092f80ac0019a4c8a6d2979"
+  },
+  {
+   "id": "dp-bkg",
+   "source": "FASER:2023tle, arXiv:2308.05587 (TeX source), Phys. Lett. B 848 (2024) 138378",
+   "locator": "Sec. 7.6, Summary of the Expected Background",
+   "quote": "leading to a total background of $(2.3 \\pm 2.3) \\times 10^{-3}$ events.",
+   "file": "sources/arxiv/2308.05587/ms.tex",
+   "sha256": "6ecb3007e0c4a141f12ffcfd4e9f4565e27f8273a092f80ac0019a4c8a6d2979"
+  },
+  {
+   "id": "dp-observed",
+   "source": "FASER:2023tle, arXiv:2308.05587 (TeX source), Phys. Lett. B 848 (2024) 138378",
+   "locator": "Sec. 9, Results",
+   "quote": "zero events are observed in the data, which is compatible with the expected background of (2.3 $\\pm$ 2.3) $\\times 10^{-3}$ events.",
+   "file": "sources/arxiv/2308.05587/ms.tex",
+   "sha256": "6ecb3007e0c4a141f12ffcfd4e9f4565e27f8273a092f80ac0019a4c8a6d2979"
+  },
+  {
+   "id": "alp-lumi",
+   "source": "arXiv:2410.10363 (TeX source), JHEP 01 (2025) 199",
+   "locator": "Sec. 4, Data and Simulation Samples",
+   "quote": "The dataset analysed corresponds to an integrated luminosity of $57.7~\\ifb$ after data quality selections were applied to remove data taken during non-standard conditions.",
+   "file": "sources/arxiv/2410.10363/FASER_ALPsMP_JHEP.tex",
+   "sha256": "35e5899c1c586d69aa8e3775ce1686c3ab49d09a6afd823865bfe902f413a22f"
+  },
+  {
+   "id": "alp-years",
+   "source": "arXiv:2410.10363 (TeX source), JHEP 01 (2025) 199",
+   "locator": "Sec. 4, Data and Simulation Samples",
+   "quote": "This analysis uses data events collected during 2022 and 2023 in $\\sqrt{s}=13.6~\\tev$ collisions",
+   "file": "sources/arxiv/2410.10363/FASER_ALPsMP_JHEP.tex",
+   "sha256": "35e5899c1c586d69aa8e3775ce1686c3ab49d09a6afd823865bfe902f413a22f"
+  },
+  {
+   "id": "alp-origin",
+   "source": "arXiv:2410.10363 (TeX source), JHEP 01 (2025) 199",
+   "locator": "Sec. 3, The FASER Detector",
+   "quote": "In the longitudinal direction, the origin is at the front of the first tracking station of the spectrometer, which is 477.759~m from IP1.",
+   "file": "sources/arxiv/2410.10363/FASER_ALPsMP_JHEP.tex",
+   "sha256": "35e5899c1c586d69aa8e3775ce1686c3ab49d09a6afd823865bfe902f413a22f"
+  },
+  {
+   "id": "alp-eta",
+   "source": "arXiv:2410.10363 (TeX source), JHEP 01 (2025) 199",
+   "locator": "Sec. 3, The FASER Detector",
+   "quote": "With a 10 cm-radius active transverse size, it covers an angular acceptance corresponding to a pseudorapidity $\\eta>9.2$ around the LOS with respect to IP1.",
+   "file": "sources/arxiv/2410.10363/FASER_ALPsMP_JHEP.tex",
+   "sha256": "35e5899c1c586d69aa8e3775ce1686c3ab49d09a6afd823865bfe902f413a22f"
+  },
+  {
+   "id": "alp-offset",
+   "source": "arXiv:2410.10363 (TeX source), JHEP 01 (2025) 199",
+   "locator": "Sec. 3, The FASER Detector",
+   "quote": "the LOS is offset vertically by up to 6.5~cm with respect to the centre of the detector.",
+   "file": "sources/arxiv/2410.10363/FASER_ALPsMP_JHEP.tex",
+   "sha256": "35e5899c1c586d69aa8e3775ce1686c3ab49d09a6afd823865bfe902f413a22f"
+  },
+  {
+   "id": "alp-volume-def",
+   "source": "arXiv:2410.10363 (TeX source), JHEP 01 (2025) 199",
+   "locator": "Sec. 3, The FASER Detector",
+   "quote": "the analysis is sensitive to ALPs decaying within an extended decay volume comprising the region between the veto scintillators and the preshower scintillator station",
+   "file": "sources/arxiv/2410.10363/FASER_ALPsMP_JHEP.tex",
+   "sha256": "35e5899c1c586d69aa8e3775ce1686c3ab49d09a6afd823865bfe902f413a22f"
+  },
+  {
+   "id": "alp-volume",
+   "source": "arXiv:2410.10363 (TeX source), JHEP 01 (2025) 199",
+   "locator": "Sec. 3, The FASER Detector",
+   "quote": "referred to as the sensitive detector volume in the following and is a total length of 4.15~m with a 10~cm radius",
+   "file": "sources/arxiv/2410.10363/FASER_ALPsMP_JHEP.tex",
+   "sha256": "35e5899c1c586d69aa8e3775ce1686c3ab49d09a6afd823865bfe902f413a22f"
+  },
+  {
+   "id": "alp-res",
+   "source": "arXiv:2410.10363 (TeX source), JHEP 01 (2025) 199",
+   "locator": "Sec. 3, The FASER Detector",
+   "quote": "The energy resolution has been measured to be $\\mathcal{O}{(1\\%)}$~\\cite{FASER:2022hcn} in the high-energy range most relevant for this analysis",
+   "file": "sources/arxiv/2410.10363/FASER_ALPsMP_JHEP.tex",
+   "sha256": "35e5899c1c586d69aa8e3775ce1686c3ab49d09a6afd823865bfe902f413a22f"
+  },
+  {
+   "id": "alp-trig",
+   "source": "arXiv:2410.10363 (TeX source), JHEP 01 (2025) 199",
+   "locator": "Sec. 4, Data and Simulation Samples",
+   "quote": "In this analysis, only the calorimeter trigger is used and is fully efficient for energy deposits above 20 GeV.",
+   "file": "sources/arxiv/2410.10363/FASER_ALPsMP_JHEP.tex",
+   "sha256": "35e5899c1c586d69aa8e3775ce1686c3ab49d09a6afd823865bfe902f413a22f"
+  },
+  {
+   "id": "alp-unresolved",
+   "source": "arXiv:2410.10363 (TeX source), JHEP 01 (2025) 199",
+   "locator": "Sec. 5, Event Reconstruction and Event Selection",
+   "quote": "The two (or more) photons produced in signal particles’ decays cannot be resolved, hence selections on the overall charge deposits in the preshower and calorimeter are applied.",
+   "file": "sources/arxiv/2410.10363/FASER_ALPsMP_JHEP.tex",
+   "sha256": "35e5899c1c586d69aa8e3775ce1686c3ab49d09a6afd823865bfe902f413a22f"
+  },
+  {
+   "id": "alp-energy-cut",
+   "source": "arXiv:2410.10363 (TeX source), JHEP 01 (2025) 199",
+   "locator": "Sec. 5, Event Reconstruction and Event Selection",
+   "quote": "Lastly, a large calorimeter energy deposit above 1.5 TeV is required",
+   "file": "sources/arxiv/2410.10363/FASER_ALPsMP_JHEP.tex",
+   "sha256": "35e5899c1c586d69aa8e3775ce1686c3ab49d09a6afd823865bfe902f413a22f"
+  },
+  {
+   "id": "alp-timing-veto",
+   "source": "arXiv:2410.10363 (TeX source), JHEP 01 (2025) 199",
+   "locator": "Sec. 5, Event Reconstruction and Event Selection",
+   "quote": "Timing scintillator charge selections will also reject any event where a photon converts before the timing scintillator.",
+   "file": "sources/arxiv/2410.10363/FASER_ALPsMP_JHEP.tex",
+   "sha256": "35e5899c1c586d69aa8e3775ce1686c3ab49d09a6afd823865bfe902f413a22f"
+  },
+  {
+   "id": "alp-cutflow",
+   "source": "arXiv:2410.10363 (TeX source), JHEP 01 (2025) 199",
+   "locator": "Sec. 5, Event Reconstruction and Event Selection; Table 2 (tab:sec:cutflowALPW2)",
+   "quote": "Calorimeter to have a large energy deposit ($>$ 1.5 TeV)  &  91.6\\% &     75.4\\%",
+   "file": "sources/arxiv/2410.10363/FASER_ALPsMP_JHEP.tex",
+   "sha256": "35e5899c1c586d69aa8e3775ce1686c3ab49d09a6afd823865bfe902f413a22f"
+  },
+  {
+   "id": "alp-energy-eff",
+   "source": "arXiv:2410.10363 (TeX source), JHEP 01 (2025) 199",
+   "locator": "Sec. 5, Event Reconstruction and Event Selection",
+   "quote": "For low masses and high couplings the efficiency is close to 99\\%, whilst at higher masses the efficiency is between 30\\% and 90\\%.",
+   "file": "sources/arxiv/2410.10363/FASER_ALPsMP_JHEP.tex",
+   "sha256": "35e5899c1c586d69aa8e3775ce1686c3ab49d09a6afd823865bfe902f413a22f"
+  },
+  {
+   "id": "alp-bkg",
+   "source": "arXiv:2410.10363 (TeX source), JHEP 01 (2025) 199",
+   "locator": "Abstract",
+   "quote": "One event is observed, compared to a background expectation of $0.44 \\pm 0.39$ events, which is entirely dominated by neutrino interactions.",
+   "file": "sources/arxiv/2410.10363/FASER_ALPsMP_JHEP.tex",
+   "sha256": "35e5899c1c586d69aa8e3775ce1686c3ab49d09a6afd823865bfe902f413a22f"
+  },
+  {
+   "id": "det-location",
+   "source": "FASER:2022hcn, arXiv:2207.11427 (TeX source), JINST 19 (2024) P05066",
+   "locator": "Sec. 1, Experimental Overview",
+   "quote": "The detector is positioned on the beam collision axis line-of-sight (LOS) 480~m from the ATLAS collision point (interaction point 1, IP1) in an unused service tunnel, TI12.",
+   "file": "sources/arxiv/2207.11427/Introduction.tex",
+   "sha256": "4179168e3140df853111e7f196d453ca74e28ae7bea0207f654701d43fce8881"
+  },
+  {
+   "id": "det-radius",
+   "source": "FASER:2022hcn, arXiv:2207.11427 (TeX source), JINST 19 (2024) P05066",
+   "locator": "Sec. 1, Experimental Overview",
+   "quote": "including the 10~cm radius transverse-size of the active part of the detector",
+   "file": "sources/arxiv/2207.11427/Introduction.tex",
+   "sha256": "4179168e3140df853111e7f196d453ca74e28ae7bea0207f654701d43fce8881"
+  },
+  {
+   "id": "det-acceptance",
+   "source": "FASER:2022hcn, arXiv:2207.11427 (TeX source), JINST 19 (2024) P05066",
+   "locator": "Sec. 1, Experimental Overview",
+   "quote": "covers the $|\\theta| < 0.21$~mrad region (pseudorapidity $\\eta>9.2$) around the LOS, with respect to IP1",
+   "file": "sources/arxiv/2207.11427/Introduction.tex",
+   "sha256": "4179168e3140df853111e7f196d453ca74e28ae7bea0207f654701d43fce8881"
+  },
+  {
+   "id": "det-crossing",
+   "source": "FASER:2022hcn, arXiv:2207.11427 (TeX source), JINST 19 (2024) P05066",
+   "locator": "Sec. 1.1, LHC Run 3 beam conditions and data",
+   "quote": "In Run~3 the half crossing angle during the physics fills will be in the range 160 - 135 $\\mu$rad, and therefore this will move the position of the LOS at FASER by 7.7 - 6.5~cm.",
+   "file": "sources/arxiv/2207.11427/Introduction.tex",
+   "sha256": "4179168e3140df853111e7f196d453ca74e28ae7bea0207f654701d43fce8881"
+  },
+  {
+   "id": "det-magnets",
+   "source": "FASER:2022hcn, arXiv:2207.11427 (TeX source), JINST 19 (2024) P05066",
+   "locator": "Sec. 1.5, The magnet system",
+   "quote": "Each magnet has a 20~cm diameter aperture, and an outer diameter of 43~cm. The first dipole (1.5~m-long) surrounds the decay volume, and the other two (each 1~m-long) are part of the tracking spectrometer.",
+   "file": "sources/arxiv/2207.11427/Introduction.tex",
+   "sha256": "4179168e3140df853111e7f196d453ca74e28ae7bea0207f654701d43fce8881"
+  },
+  {
+   "id": "det-fasernu",
+   "source": "FASER:2022hcn, arXiv:2207.11427 (TeX source), JINST 19 (2024) P05066",
+   "locator": "Sec. 1.8, Emulsion detector",
+   "quote": "The FASER$\\nu$ emulsion detector is made up of 770 1-mm-thick tungsten plates interleaved with emulsion films.",
+   "file": "sources/arxiv/2207.11427/Introduction.tex",
+   "sha256": "4179168e3140df853111e7f196d453ca74e28ae7bea0207f654701d43fce8881"
+  },
+  {
+   "id": "det-timing",
+   "source": "FASER:2022hcn, arXiv:2207.11427 (TeX source), JINST 19 (2024) P05066",
+   "locator": "Sec. 3.1, Scintillator system",
+   "quote": "It is located after the decay volume magnet and before the first tracking station. It detects the appearance of a charged particle pair from the decay of a LLP in the decay volume and thus provides the primary trigger signal for physics analysis.",
+   "file": "sources/arxiv/2207.11427/CaloScint.tex",
+   "sha256": "926e1c50427b10c1ad3bd5a0f610d8917bbae65024aa13a2f57ad61e6184c27f"
+  },
+  {
+   "id": "det-calo-res",
+   "source": "FASER:2022hcn, arXiv:2207.11427 (TeX source), JINST 19 (2024) P05066",
+   "locator": "Sec. 3.2, Calorimeters",
+   "quote": "\\frac{\\sigma_E}{E} = \\frac{9.2\\%}{\\sqrt{E}} \\oplus 0.2\\%",
+   "file": "sources/arxiv/2207.11427/CaloScint.tex",
+   "sha256": "926e1c50427b10c1ad3bd5a0f610d8917bbae65024aa13a2f57ad61e6184c27f"
+  },
+  {
+   "id": "det-calo-constant",
+   "source": "FASER:2022hcn, arXiv:2207.11427 (TeX source), JINST 19 (2024) P05066",
+   "locator": "Sec. 3.2, Calorimeters",
+   "quote": "The simulation does not fully capture the expected 1\\% constant term",
+   "file": "sources/arxiv/2207.11427/CaloScint.tex",
+   "sha256": "926e1c50427b10c1ad3bd5a0f610d8917bbae65024aa13a2f57ad61e6184c27f"
+  },
+  {
+   "id": "det-calo-trig",
+   "source": "FASER:2022hcn, arXiv:2207.11427 (TeX source), JINST 19 (2024) P05066",
+   "locator": "Sec. 4.2.2, CAEN Digitizer",
+   "quote": "the calorimeter threshold will be set to trigger on electromagnetic showers depositing more than about 20~GeV of energy.",
+   "file": "sources/arxiv/2207.11427/TDAQ.tex",
+   "sha256": "1ea62e1632b5816961caaf46051dbb7cc24733593738d6bdc2680a8a7f532c1d"
+  },
+  {
+   "id": "det-z0",
+   "source": "FASER:2022hcn, arXiv:2207.11427 (TeX source), JINST 19 (2024) P05066",
+   "locator": "Sec. 8.6.1, The detector and magnet alignment",
+   "quote": "the distance of the FASER detector at $z = 0$ (corresponding to the front of the second tracking station) from the nominal IP1 collision point, which is calculated to be $477.759$~m",
+   "file": "sources/arxiv/2207.11427/Integration.tex",
+   "sha256": "9e24277d3b5d53fdba4820eb8d66ba6bd8c1580c0fc5c5a18e8b62fcbdc89124"
+  }
+ ],
+ "notes": [
+  "FASER sees only far decays: a long-lived particle produced at IP1 decaying 476-480 m downstream within 10 cm of the line of sight. There is no prompt region.",
+  "A screen of these regions takes require 'one': one long-lived particle in the event decaying inside the volume is enough.",
+  "Thresholds are on momentum and energy (20 GeV per track, 500 GeV or 1.5 TeV in the calorimeter). The calorimeter requirements are on the summed energy, which the format cannot express; the triggers carry them as half the sum on the leading object.",
+  "Muons are not described: no published FASER search selects a pair of muons from a long-lived particle decay."
+ ]
+}

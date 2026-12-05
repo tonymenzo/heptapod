@@ -128,13 +128,12 @@ def parse_particles(particles_py_path: str) -> List[Dict[str, Any]]:
         ):
             anti.append({"var": var, "of": val.func.value.id})
 
-    # Resolve the antiparticles. They were collected and then dropped, which
-    # made this function silently incomplete: a UFO declares W__minus__,
-    # e__plus__ and b__tilde__ as `X = Y.anti()` rather than as Particle(...)
-    # calls, so roughly a third of a model's states were absent from the
-    # result. Anything joining vertices to particles by name then failed on
-    # every vertex containing one -- a vertex inventory built on this read 98
-    # of the reference's 104 vertices as new physics.
+    # Resolve the antiparticles. A UFO declares W__minus__, e__plus__ and
+    # b__tilde__ as `X = Y.anti()` rather than as Particle(...) calls, so
+    # without this roughly a third of a model's states would be absent from
+    # the result, and anything joining vertices to particles by name would
+    # fail on every vertex containing one -- a vertex inventory would read
+    # nearly all of a reference model's vertices as new physics.
     by_var = {p["var"]: p for p in particles}
     for a in anti:
         parent = by_var.get(a["of"])
@@ -163,12 +162,12 @@ _SPIN_2SP1 = {"S": 1, "F": 2, "V": 3, "R": 4, "T": 5, "W": 2, "RW": 4, "U": -1}
 def parse_vertices(ufo_dir: str) -> List[Dict[str, Any]]:
     """Every vertex in a UFO, as particle content plus coupling orders.
 
-    A UFO's real content is its interactions, and until now the only way to see
-    them was to read ``vertices.py`` by eye. That file names particles by their
+    A UFO's real content is its interactions, and without this the only way to
+    see them is to read ``vertices.py`` by eye. That file names particles by their
     Python variable (``P.W__plus__``), so the mapping back to a physical state
     lives in ``particles.py``, and the coupling orders live a further hop away
     in ``couplings.py``. Anyone asking "what does this model actually do"
-    therefore had to join three files by hand.
+    would otherwise join three files by hand.
 
     Parsed with ``ast`` and never imported: ``vertices.py`` imports the model
     package, so reading it by importing would execute code from a directory

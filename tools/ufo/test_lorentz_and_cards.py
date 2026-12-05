@@ -112,8 +112,8 @@ def test_coupling_orders_are_read_per_coupling():
 
 def test_width_expressions_may_use_trigonometry_but_nothing_else():
     """MadGraph's MSSM writes Higgs widths with cmath.cos/sin of mixing
-    angles; 47 of its partial widths were unreadable before these were
-    allowed. Anything outside the whitelist is still refused."""
+    angles; 47 of its partial widths need them. Anything outside the
+    whitelist is refused."""
     import cmath
     from tools.ufo.width_gate import safe_eval_width
     assert safe_eval_width("cmath.cos(a)**2 + cmath.sin(a)**2", {"a": 0.3}) == pytest.approx(1)

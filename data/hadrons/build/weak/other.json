@@ -1,0 +1,2261 @@
+{
+ "area": "other",
+ "collected": "2026-11-13",
+ "references": [
+  {
+   "key": "HPQCD-McNeile2012",
+   "texkey": "McNeile:2012qf",
+   "inspire_recid": 1121133,
+   "arxiv": "1207.0994",
+   "arxiv_version": 1,
+   "doi": "10.1103/PhysRevD.86.074503",
+   "journal": "Phys.Rev.D 86 (2012) 074503",
+   "year": 2012,
+   "title": "Heavy meson masses and decay constants from relativistic heavy quarks in full lattice QCD",
+   "first_author": "McNeile, C.",
+   "collaboration": null,
+   "arxiv_license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+   "quantity": "f_Bc from HISQ heavy quarks (Nf=2+1 MILC asqtad), first full-QCD f_Bc",
+   "use": "default for f_Bc: most precise lattice value; agrees with HPQCD 2015 (NRQCD b) 0.434(15) GeV",
+   "values": [
+    {
+     "quantity": "Convention: pseudoscalar decay constant normalisation via the leptonic branching fraction (f_pi ~ 130 MeV convention)",
+     "kind": "convention",
+     "value": null,
+     "error": null,
+     "unit": "",
+     "locator": {
+      "kind": "equation",
+      "value": "Eq. (eq:gamma), Sec. II"
+     },
+     "quote": "{\\cal{B}}(P \\rightarrow l \\nu_l (\\gamma)) = \\frac{G_F^2 |V_{ab}|^2\\tau_P}{8\\pi}f_{P}^2m_l^2m_{P}\\left( 1-\\frac{m_l^2}{m_{P}^2}\\right)^2,\n\\label{eq:gamma}\n\\end{equation}\nup to calculable electromagnetic corrections.",
+     "file": "sources/arxiv/1207.0994/hisqpaper.tex",
+     "sha256": "36414c38847a4079b9ed573a368a8a2f3e53d2b5a333589773861dfaf7995c56",
+     "label": "V"
+    },
+    {
+     "quantity": "f_Bc (Nf=2+1, HISQ)",
+     "value": 0.427,
+     "error": null,
+     "unit": "GeV",
+     "error_note": "(6)(2): fit error, then additional systematics (electromagnetism, sea-mass, charm-in-sea); paper quotes 427(6) MeV in the conclusions",
+     "locator": {
+      "kind": "section",
+      "value": "Sec. 'm_Bc and f_Bc', equation after Table of error budget"
+     },
+     "quote": "and gives result: \n\\begin{equation}\nf_{B_c} = 0.427(6)(2) \\mathrm{GeV}. \n\\end{equation} \nHere the first error is from the fit and the second from \nadditional systematic effects missing from our lattice",
+     "file": "sources/arxiv/1207.0994/hisqpaper.tex",
+     "sha256": "36414c38847a4079b9ed573a368a8a2f3e53d2b5a333589773861dfaf7995c56",
+     "label": "V"
+    },
+    {
+     "quantity": "f_Bc (Nf=2+1, HISQ), as quoted in conclusions",
+     "value": 427,
+     "error": 6,
+     "unit": "MeV",
+     "locator": {
+      "kind": "section",
+      "value": "Conclusions"
+     },
+     "quote": "We determine the $B_c$ decay constant as 427(6) MeV",
+     "file": "sources/arxiv/1207.0994/hisqpaper.tex",
+     "sha256": "36414c38847a4079b9ed573a368a8a2f3e53d2b5a333589773861dfaf7995c56",
+     "label": "V"
+    }
+   ]
+  },
+  {
+   "key": "HPQCD-Colquhoun2015",
+   "texkey": "Colquhoun:2015oha",
+   "inspire_recid": 1353548,
+   "arxiv": "1503.05762",
+   "arxiv_version": 2,
+   "doi": "10.1103/PhysRevD.91.114509",
+   "journal": "Phys.Rev.D 91 (2015) 114509",
+   "year": 2015,
+   "title": "B-meson decay constants: a more complete picture from full lattice QCD",
+   "first_author": "Colquhoun, B.",
+   "collaboration": "HPQCD",
+   "arxiv_license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+   "quantity": "f_Bc (NRQCD b, HISQ c; Nf=2+1+1), f_B*/f_B, f_Bs*/f_Bs, f_Bc*/f_Bc and derived f_B*, f_Bs*, f_Bc*",
+   "use": "default for f_B*/f_B, f_Bs*/f_Bs ratios (Nf=2+1+1); cross-check for f_Bc (0.434(15) GeV vs 0.427(6) GeV)",
+   "values": [
+    {
+     "quantity": "Convention: <0|A_0|H> = f_H M_H, <0|V_i|H*_j> = f_H* M_H* delta_ij (mesons at rest)",
+     "kind": "convention",
+     "value": null,
+     "error": null,
+     "unit": "",
+     "locator": {
+      "kind": "equation",
+      "value": "Eq. (fdef)"
+     },
+     "quote": "\\langle 0 | J_{A_0} | H \\rangle &=& f_H M_H \\nonumber \\\\\n\\langle 0 | J_{V_i} | H_j^* \\rangle &=& f_{H^*} M_{H^*} \\delta_{ij} .",
+     "file": "sources/arxiv/1503.05762/hlvectors.tex",
+     "sha256": "1fdf034949f4a0cdfa41965595a987fe48567cd5d76f29ca93a9bb14a8e03b28",
+     "label": "V"
+    },
+    {
+     "quantity": "f_Bc (Nf=2+1+1, NRQCD b)",
+     "value": 0.434,
+     "error": 0.015,
+     "unit": "GeV",
+     "locator": {
+      "kind": "equation",
+      "value": "Eq. (fbcval)"
+     },
+     "quote": "f_{B_c} = 0.434(15) \\mathrm{GeV} .",
+     "file": "sources/arxiv/1503.05762/hlvectors.tex",
+     "sha256": "1fdf034949f4a0cdfa41965595a987fe48567cd5d76f29ca93a9bb14a8e03b28",
+     "label": "V"
+    },
+    {
+     "quantity": "f_B*/f_B (Nf=2+1+1)",
+     "value": 0.941,
+     "error": 0.026,
+     "unit": "",
+     "locator": {
+      "kind": "section",
+      "value": "Conclusions, ratio summary"
+     },
+     "quote": "\\frac{f_{B^*}}{f_B} &=& 0.941(26) \\\\",
+     "file": "sources/arxiv/1503.05762/hlvectors.tex",
+     "sha256": "1fdf034949f4a0cdfa41965595a987fe48567cd5d76f29ca93a9bb14a8e03b28",
+     "label": "V"
+    },
+    {
+     "quantity": "f_Bs*/f_Bs (Nf=2+1+1)",
+     "value": 0.953,
+     "error": 0.023,
+     "unit": "",
+     "locator": {
+      "kind": "section",
+      "value": "Conclusions, ratio summary"
+     },
+     "quote": "\\frac{f_{B^*_s}}{f_{B_s}} &=& 0.953(23) \\nonumber",
+     "file": "sources/arxiv/1503.05762/hlvectors.tex",
+     "sha256": "1fdf034949f4a0cdfa41965595a987fe48567cd5d76f29ca93a9bb14a8e03b28",
+     "label": "V"
+    },
+    {
+     "quantity": "f_Bc*/f_Bc (Nf=2+1+1)",
+     "value": 0.988,
+     "error": 0.027,
+     "unit": "",
+     "locator": {
+      "kind": "section",
+      "value": "Conclusions, ratio summary"
+     },
+     "quote": "\\frac{f_{B^*_c}}{f_{B_c}} &=& 0.988(27) \\nonumber.",
+     "file": "sources/arxiv/1503.05762/hlvectors.tex",
+     "sha256": "1fdf034949f4a0cdfa41965595a987fe48567cd5d76f29ca93a9bb14a8e03b28",
+     "label": "V"
+    },
+    {
+     "quantity": "f_B* (ratio times HPQCD f_B = 0.186(4) GeV)",
+     "value": 0.175,
+     "error": 0.006,
+     "unit": "GeV",
+     "locator": {
+      "kind": "section",
+      "value": "Conclusions"
+     },
+     "quote": "f_{B^*} &=& 0.175(6) \\,\\mathrm{GeV} \\\\",
+     "file": "sources/arxiv/1503.05762/hlvectors.tex",
+     "sha256": "1fdf034949f4a0cdfa41965595a987fe48567cd5d76f29ca93a9bb14a8e03b28",
+     "label": "V"
+    },
+    {
+     "quantity": "f_Bs* (ratio times HPQCD f_Bs = 0.224(5) GeV)",
+     "value": 0.213,
+     "error": 0.007,
+     "unit": "GeV",
+     "locator": {
+      "kind": "section",
+      "value": "Conclusions"
+     },
+     "quote": "f_{B^*_s} &=& 0.213(7)\\, \\mathrm{GeV} \\nonumber",
+     "file": "sources/arxiv/1503.05762/hlvectors.tex",
+     "sha256": "1fdf034949f4a0cdfa41965595a987fe48567cd5d76f29ca93a9bb14a8e03b28",
+     "label": "V"
+    },
+    {
+     "quantity": "f_Bc* (ratio times f_Bc = 0.427(6) GeV)",
+     "value": 0.422,
+     "error": 0.013,
+     "unit": "GeV",
+     "locator": {
+      "kind": "section",
+      "value": "Conclusions"
+     },
+     "quote": "f_{B^*_c} &=& 0.422(13)\\, \\mathrm{GeV} \\nonumber",
+     "file": "sources/arxiv/1503.05762/hlvectors.tex",
+     "sha256": "1fdf034949f4a0cdfa41965595a987fe48567cd5d76f29ca93a9bb14a8e03b28",
+     "label": "V"
+    }
+   ]
+  },
+  {
+   "key": "ETM-Lubicz2017",
+   "texkey": "Lubicz:2017asp",
+   "inspire_recid": 1610020,
+   "arxiv": "1707.04529",
+   "arxiv_version": 1,
+   "doi": "10.1103/PhysRevD.96.034524",
+   "journal": "Phys.Rev.D 96 (2017) 034524",
+   "year": 2017,
+   "title": "Masses and decay constants of D*$_{(s)}$ and B*$_{(s)}$ mesons with N$_f = 2 + 1 + 1$ twisted mass fermions",
+   "first_author": "Lubicz, V.",
+   "collaboration": "ETM",
+   "arxiv_license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+   "quantity": "f_D*, f_Ds*, f_B*, f_Bs* and f_V/f_P ratios, Nf=2+1+1 twisted mass",
+   "use": "default for f_D*, f_B*, f_Bs* (only Nf=2+1+1 set covering all four); f_Ds* cross-checked by HPQCD 2014 and chiQCD 2020",
+   "values": [
+    {
+     "quantity": "Convention: <0|V_mu|H*(p,lambda)> = f_H* M_H* epsilon_mu^lambda",
+     "kind": "convention",
+     "value": null,
+     "error": null,
+     "unit": "",
+     "locator": {
+      "kind": "equation",
+      "value": "Eq. (fV)"
+     },
+     "quote": "\\langle 0 | \\widehat{V}_\\mu | H^*_\\ell(\\vec{p}, \\lambda) \\rangle & = & f_{H_\\ell^*} M_{H_\\ell^*} \\epsilon_\\mu^\\lambda ~ ,",
+     "file": "sources/arxiv/1707.04529/fVPS.tex",
+     "sha256": "b6a4d426c5da705a4cf2883f30fb70720ace866d78badb19385b7e007902c330",
+     "label": "V"
+    },
+    {
+     "quantity": "f_D*/f_D (Nf=2+1+1)",
+     "value": 1.078,
+     "error": 0.036,
+     "unit": "",
+     "error_note": "[36] is the quadrature sum of (31)stat (5)input (6)tmin (8)disc (9)chir",
+     "locator": {
+      "kind": "equation",
+      "value": "Eq. (fDstar)"
+     },
+     "quote": "f_{D^*}/f_{D} & = & 1.078\\,(31)_{stat} (5)_{input} (6)_{tmin} (8)_{disc} (9)_{chir} \\,[36] ~ ,",
+     "file": "sources/arxiv/1707.04529/fVPS.tex",
+     "sha256": "b6a4d426c5da705a4cf2883f30fb70720ace866d78badb19385b7e007902c330",
+     "label": "V"
+    },
+    {
+     "quantity": "f_Ds*/f_Ds (Nf=2+1+1)",
+     "value": 1.087,
+     "error": 0.02,
+     "unit": "",
+     "error_note": "[20] total",
+     "locator": {
+      "kind": "equation",
+      "value": "Eq. (fDstars)"
+     },
+     "quote": "f_{D^*_s}/f_{D_s} & = & 1.087\\,(16)_{stat} (6)_{input} (6)_{tmin}  (7)_{disc} (5)_{chir}\\,[20] ~ ,",
+     "file": "sources/arxiv/1707.04529/fVPS.tex",
+     "sha256": "b6a4d426c5da705a4cf2883f30fb70720ace866d78badb19385b7e007902c330",
+     "label": "V"
+    },
+    {
+     "quantity": "f_D* and f_Ds* (ratios times ETM f_D = 207.4(3.8), f_Ds = 247.2(4.1) MeV)",
+     "value": 223.5,
+     "error": 8.7,
+     "unit": "MeV",
+     "note": "same quote gives f_Ds* = 268.8(6.5) MeV",
+     "locator": {
+      "kind": "section",
+      "value": "Sec. 4 (charm), equation after Eq. (fDstars)"
+     },
+     "quote": "f_{D^*} = 223.5 ~ (8.7)~ \\mbox{MeV} \\hspace{5mm} \\mathrm{and} \\hspace{5mm} f_{D_s^*}= 268.8 ~ (6.5) ~ \\mbox{MeV}",
+     "file": "sources/arxiv/1707.04529/fVPS.tex",
+     "sha256": "b6a4d426c5da705a4cf2883f30fb70720ace866d78badb19385b7e007902c330",
+     "label": "V"
+    },
+    {
+     "quantity": "f_Ds* (Nf=2+1+1)",
+     "value": 268.8,
+     "error": 6.5,
+     "unit": "MeV",
+     "locator": {
+      "kind": "section",
+      "value": "Sec. 4 (charm)"
+     },
+     "quote": "f_{D^*} = 223.5 ~ (8.7)~ \\mbox{MeV} \\hspace{5mm} \\mathrm{and} \\hspace{5mm} f_{D_s^*}= 268.8 ~ (6.5) ~ \\mbox{MeV}",
+     "file": "sources/arxiv/1707.04529/fVPS.tex",
+     "sha256": "b6a4d426c5da705a4cf2883f30fb70720ace866d78badb19385b7e007902c330",
+     "label": "V"
+    },
+    {
+     "quantity": "f_B*/f_B (Nf=2+1+1)",
+     "value": 0.958,
+     "error": 0.022,
+     "unit": "",
+     "error_note": "[22] total",
+     "locator": {
+      "kind": "equation",
+      "value": "Eq. (fBstar)"
+     },
+     "quote": "f_{B^*}/f_B & = & 0.958\\,(18)_{stat} (10)_{disc}(6)_{chir}(5)_{tmin}(2)_{input} ~ [22] ~ ,",
+     "file": "sources/arxiv/1707.04529/fVPS.tex",
+     "sha256": "b6a4d426c5da705a4cf2883f30fb70720ace866d78badb19385b7e007902c330",
+     "label": "V"
+    },
+    {
+     "quantity": "f_Bs*/f_Bs (Nf=2+1+1)",
+     "value": 0.974,
+     "error": 0.01,
+     "unit": "",
+     "error_note": "[10] total",
+     "locator": {
+      "kind": "equation",
+      "value": "Eq. (fBstars)"
+     },
+     "quote": "f_{B^*_{s}}/f_{B_{s}} & = & 0.974\\,(7)_{stat}(6)_{disc}(3)_{tmin}(2)_{input} (1)_{chir} ~ [10] ~ ,",
+     "file": "sources/arxiv/1707.04529/fVPS.tex",
+     "sha256": "b6a4d426c5da705a4cf2883f30fb70720ace866d78badb19385b7e007902c330",
+     "label": "V"
+    },
+    {
+     "quantity": "f_B* (ratio times ETM f_B = 193(6) MeV)",
+     "value": 186.4,
+     "error": 7.1,
+     "unit": "MeV",
+     "locator": {
+      "kind": "section",
+      "value": "Sec. 5 (bottom), last equation"
+     },
+     "quote": "f_{B^*} = 186.4 ~ (7.1) ~ \\mbox{MeV} \\hspace{5mm} \\mathrm{and} \\hspace{5mm} f_{B_s^*} = 223.1 ~ (5.6) ~ \\mbox{MeV}",
+     "file": "sources/arxiv/1707.04529/fVPS.tex",
+     "sha256": "b6a4d426c5da705a4cf2883f30fb70720ace866d78badb19385b7e007902c330",
+     "label": "V"
+    },
+    {
+     "quantity": "f_Bs* (ratio times ETM f_Bs = 229(5) MeV)",
+     "value": 223.1,
+     "error": 5.6,
+     "unit": "MeV",
+     "locator": {
+      "kind": "section",
+      "value": "Sec. 5 (bottom), last equation"
+     },
+     "quote": "f_{B^*} = 186.4 ~ (7.1) ~ \\mbox{MeV} \\hspace{5mm} \\mathrm{and} \\hspace{5mm} f_{B_s^*} = 223.1 ~ (5.6) ~ \\mbox{MeV}",
+     "file": "sources/arxiv/1707.04529/fVPS.tex",
+     "sha256": "b6a4d426c5da705a4cf2883f30fb70720ace866d78badb19385b7e007902c330",
+     "label": "V"
+    },
+    {
+     "quantity": "Abstract values (differ from the body in errors and f_B* central value)",
+     "value": 185.9,
+     "error": 7.2,
+     "unit": "MeV",
+     "note": "abstract f_B* = 185.9(7.2) MeV vs body 186.4(7.1); abstract f_D* error 8.4 vs 8.7, f_Ds* 6.6 vs 6.5, f_Bs* 5.4 vs 5.6",
+     "locator": {
+      "kind": "section",
+      "value": "Abstract"
+     },
+     "quote": "$f_{D^*} = 223.5(8.4)~\\mathrm{MeV}$, $f_{D_s^*} = 268.8(6.6)~\\mathrm{MeV}$, $M_{B^*} = 5320.5(7.6)~\\mathrm{MeV}$, $M_{B_s^*} = 5411.36(5.3)~\\mathrm{MeV}$, $f_{B^*} = 185.9(7.2)~\\mathrm{MeV}$ and $f_{B_s^*} = 223.1(5.4)~\\mathrm{MeV}$",
+     "file": "sources/arxiv/1707.04529/fVPS.tex",
+     "sha256": "b6a4d426c5da705a4cf2883f30fb70720ace866d78badb19385b7e007902c330",
+     "label": "V"
+    }
+   ]
+  },
+  {
+   "key": "HPQCD-Donald2014-Dsstar",
+   "texkey": "Donald:2013sra",
+   "inspire_recid": 1272692,
+   "arxiv": "1312.5264",
+   "arxiv_version": 1,
+   "doi": "10.1103/PhysRevLett.112.212002",
+   "journal": "Phys.Rev.Lett. 112 (2014) 212002",
+   "year": 2014,
+   "title": "Prediction of the $D_s^*$ width from a calculation of its radiative decay in full lattice QCD",
+   "first_author": "Donald, G.C.",
+   "collaboration": null,
+   "arxiv_license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+   "quantity": "f_Ds* and f_Ds*/f_Ds (Nf=2+1, HISQ)",
+   "use": "cross-check for f_Ds* (agrees with ETM 2017 and chiQCD 2020)",
+   "values": [
+    {
+     "quantity": "Convention: decay constants from ground-state amplitudes as in refs [Dsdecayconst, jpsi]; vector current normalised nonperturbatively (matrix element not written in this paper)",
+     "kind": "convention",
+     "value": null,
+     "error": null,
+     "unit": "",
+     "locator": {
+      "kind": "section",
+      "value": "Sec. on lattice calculation"
+     },
+     "quote": "For the \n$D_s^*$ we use the local vector operator, whose normalisation \ncan be determined fully nonperturbatively as described in~\\cite{dsphi}. \nThe $Z$ factors from~\\cite{dsphi} are reproduced in Table~\\ref{tab:res}. \nThe correlators are fit to a multi-exponential form using a Bayesian \napproach~\\cite{gplbayes} so that we can include systematic errors from \nthe presence of higher excitations in the correlator when extracting \nthe ground-state mass and amplitude. \nThe excited state parameters are loosely constrained by prior values and \nwidths; splittings between excited states are given \na prior of 600(300) MeV and amplitudes are \ngiven priors of 0.01(1.0). \nThe ground-state masses obtained from a 6-exponential fit \nare given in Table~\\ref{tab:res} along \nwith the decay constants determined from the ground-state \namplitude as discussed in~\\cite{Dsdecayconst, jpsi}.",
+     "file": "sources/arxiv/1312.5264/ds-star.tex",
+     "sha256": "35ec8fa35852df4713672dcdcf3192f0251149a5a62d6549f5bc7c594bb78e65",
+     "label": "V"
+    },
+    {
+     "quantity": "f_Ds*/f_Ds (Nf=2+1)",
+     "value": 1.1,
+     "error": 0.02,
+     "unit": "",
+     "locator": {
+      "kind": "section",
+      "value": "Results"
+     },
+     "quote": "Our physical result for $f_{D_s^*}/f_{D_s}$ is 1.10(2)",
+     "file": "sources/arxiv/1312.5264/ds-star.tex",
+     "sha256": "35ec8fa35852df4713672dcdcf3192f0251149a5a62d6549f5bc7c594bb78e65",
+     "label": "V"
+    },
+    {
+     "quantity": "f_Ds* (ratio times HPQCD f_Ds = 248.0(2.5) MeV)",
+     "value": 274,
+     "error": 6,
+     "unit": "MeV",
+     "locator": {
+      "kind": "section",
+      "value": "Results"
+     },
+     "quote": "248.0(2.5) MeV~\\cite{Dsdecayconst} (with which we agree here but with \nlarger errors) we predict   \n$f_{D_s^*} = 274(6)$ MeV.",
+     "file": "sources/arxiv/1312.5264/ds-star.tex",
+     "sha256": "35ec8fa35852df4713672dcdcf3192f0251149a5a62d6549f5bc7c594bb78e65",
+     "label": "V"
+    }
+   ]
+  },
+  {
+   "key": "chiQCD-Chen2020",
+   "texkey": "Chen:2020qma",
+   "inspire_recid": 1811377,
+   "arxiv": "2008.05208",
+   "arxiv_version": 3,
+   "doi": "10.1088/1674-1137/abcd8f",
+   "journal": "Chin.Phys.C 45 (2021) 023109",
+   "year": 2021,
+   "title": "Charmed and $\\phi$ meson decay constants from 2+1-flavor lattice QCD",
+   "first_author": "Chen, Ying",
+   "collaboration": "χQCD",
+   "arxiv_license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+   "quantity": "f_D*, f_Ds*, f_phi (and f_D, f_Ds) at the physical pion mass, Nf=2+1 domain wall sea, overlap valence, one lattice spacing",
+   "use": "cross-check for f_D* (234(6) MeV, 1.2 sigma above ETM 223.5(8.7)), f_Ds*, and lattice f_phi",
+   "values": [
+    {
+     "quantity": "Convention: <0|psibar_1 gamma_mu psi_2|V(p,lambda)> = m_V f_V epsilon_mu(p,lambda)",
+     "kind": "convention",
+     "value": null,
+     "error": null,
+     "unit": "",
+     "locator": {
+      "kind": "equation",
+      "value": "Eq. (fv)"
+     },
+     "quote": "\\langle 0|\\bar\\psi_1(0)\\gamma_{\\mu}\\psi_2(0)|V(p,\\lambda)\\rangle = m_{V}f_V \\epsilon_{\\mu}(p,\\lambda),\n\\label{eq:fv}",
+     "file": "sources/arxiv/2008.05208/decay_constants.tex",
+     "sha256": "7bb3151f8fece7c9cc285900ce3be763bc9cb405260fa52e2ecbe6881e81ebae",
+     "label": "V"
+    },
+    {
+     "quantity": "f_D* (Nf=2+1, physical point)",
+     "value": 234,
+     "error": 6,
+     "unit": "MeV",
+     "error_note": "columns D_s, D_s*, D, D*, phi; total errors",
+     "locator": {
+      "kind": "table",
+      "value": "Table (tab:final1)"
+     },
+     "quote": "$f_{P/V}$/MeV & 249(7)  & 274(7) & 213(5)  & 234(6) & 241(9) \\\\",
+     "file": "sources/arxiv/2008.05208/decay_constants.tex",
+     "sha256": "7bb3151f8fece7c9cc285900ce3be763bc9cb405260fa52e2ecbe6881e81ebae",
+     "label": "V"
+    },
+    {
+     "quantity": "f_Ds* (Nf=2+1, physical point)",
+     "value": 274,
+     "error": 7,
+     "unit": "MeV",
+     "locator": {
+      "kind": "table",
+      "value": "Table (tab:final1)"
+     },
+     "quote": "$f_{P/V}$/MeV & 249(7)  & 274(7) & 213(5)  & 234(6) & 241(9) \\\\",
+     "file": "sources/arxiv/2008.05208/decay_constants.tex",
+     "sha256": "7bb3151f8fece7c9cc285900ce3be763bc9cb405260fa52e2ecbe6881e81ebae",
+     "label": "V"
+    },
+    {
+     "quantity": "f_phi (Nf=2+1, physical point)",
+     "value": 241,
+     "error": null,
+     "unit": "MeV",
+     "error_note": "(9)(2): statistical incl. Z_V and scale, then constant-fit vs linear-extrapolation difference; Table gives 241(9)",
+     "locator": {
+      "kind": "equation",
+      "value": "Eq. (fphi)"
+     },
+     "quote": "f_{\\phi}^{\\rm phys}=241(9)(2)\\mbox{ MeV}",
+     "file": "sources/arxiv/2008.05208/decay_constants.tex",
+     "sha256": "7bb3151f8fece7c9cc285900ce3be763bc9cb405260fa52e2ecbe6881e81ebae",
+     "label": "V"
+    },
+    {
+     "quantity": "f_Ds*/f_Ds (Nf=2+1)",
+     "value": 1.101,
+     "error": null,
+     "unit": "",
+     "error_note": "(27)(22): statistical/fit, then 2% discretisation",
+     "locator": {
+      "kind": "equation",
+      "value": "Eq. (rDs_hqs)"
+     },
+     "quote": "(f_{D_s^*}/f_{D_s})^{\\rm phys}=1.101(27)(22).",
+     "file": "sources/arxiv/2008.05208/decay_constants.tex",
+     "sha256": "7bb3151f8fece7c9cc285900ce3be763bc9cb405260fa52e2ecbe6881e81ebae",
+     "label": "V"
+    },
+    {
+     "quantity": "Formula: Gamma(phi -> e+e-) = 4 pi alpha^2 f_phi^2 / (27 m_phi), and f_phi^exp = 227(2) MeV from PDG 2018 Gamma = 1.251(21) keV",
+     "kind": "formula",
+     "value": 227,
+     "error": 2,
+     "unit": "MeV",
+     "locator": {
+      "kind": "section",
+      "value": "Sec. Summary and discussion"
+     },
+     "quote": "\\Gamma(\\phi\\rightarrow e^+ e^-)=\\frac{4\\pi\\alpha^2_{\\rm em}}{27m_\\phi} f_\\phi^2.\n\\end{equation}\nInputting $\\alpha_{\\rm em}=1/137.036$ and $m_\\phi=1019.461(16)$ MeV~\\cite{Tanabashi:2018oca}, one finds $f_\\phi^{\\rm exp}=227(2)$ MeV.",
+     "file": "sources/arxiv/2008.05208/decay_constants.tex",
+     "sha256": "7bb3151f8fece7c9cc285900ce3be763bc9cb405260fa52e2ecbe6881e81ebae",
+     "label": "V"
+    }
+   ]
+  },
+  {
+   "key": "HPQCD-Donald2014-Dsphi",
+   "texkey": "Donald:2013pea",
+   "inspire_recid": 1266267,
+   "arxiv": "1311.6669",
+   "arxiv_version": 1,
+   "doi": "10.1103/PhysRevD.90.074506",
+   "journal": "Phys.Rev.D 90 (2014) 074506",
+   "year": 2014,
+   "title": "$V_{cs}$ from $D_s \\to \\phi \\ell \\nu$ semileptonic decay and full lattice QCD",
+   "first_author": "Donald, G.C.",
+   "collaboration": "HPQCD",
+   "arxiv_license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+   "quantity": "f_phi from HISQ (Nf=2+1), with the e+e- width formula for f_phi",
+   "use": "lattice cross-check for f_phi (241(18) MeV); its formula fixes the normalisation of f_V from Gamma(V->ee)",
+   "values": [
+    {
+     "quantity": "Formula and normalisation: Gamma(phi->e+e-) = (4 pi/3) alpha^2 e_s^2 f_phi^2/m_phi, e_s = -1/3",
+     "kind": "convention",
+     "value": null,
+     "error": null,
+     "unit": "",
+     "locator": {
+      "kind": "section",
+      "value": "Sec. on the phi meson"
+     },
+     "quote": "\\begin{equation} \\Gamma(\\phi\\to e^+e^-) = \\frac{4\\pi}{3}\\alpha^2_{QED} e_s^2\\frac{f_\\phi^2}{m_\\phi}, \\end{equation}\nwhere $e_s$ is the electric charge of the $s$ quarks in \nunits of $e$, i.e. $-1/3$.",
+     "file": "sources/arxiv/1311.6669/dsphi.tex",
+     "sha256": "7db4a420611a0599c596830dc1d315533f2eaa39fa65c5f08d280ca9bdf7156b",
+     "label": "V"
+    },
+    {
+     "quantity": "f_phi (Nf=2+1, HISQ)",
+     "value": 241,
+     "error": 18,
+     "unit": "MeV",
+     "note": "same quote: experimental f_phi = 229(4) MeV from Gamma(phi->ee) = 1.27(4) keV",
+     "locator": {
+      "kind": "section",
+      "value": "Sec. on the phi meson"
+     },
+     "quote": "gives a physical result of $f_\\phi = 241(18)$ MeV, which agrees \nwithin errors with the\nexperimental value of $f_\\phi = 229(4)$ MeV obtained \nfrom $\\Gamma(\\phi\\to e^+e^-)$ (1.27(4) keV~\\cite{pdg}).",
+     "file": "sources/arxiv/1311.6669/dsphi.tex",
+     "sha256": "7db4a420611a0599c596830dc1d315533f2eaa39fa65c5f08d280ca9bdf7156b",
+     "label": "V"
+    }
+   ]
+  },
+  {
+   "key": "chiQCD-Sun2015-rho",
+   "texkey": "Sun:2015enu",
+   "inspire_recid": 1382153,
+   "arxiv": "1507.02541",
+   "arxiv_version": 2,
+   "doi": "10.1088/1674-1137/42/6/063102",
+   "journal": "Chin.Phys.C 42 (2018) 063102",
+   "year": 2018,
+   "title": "Anatomy of the ρ resonance from lattice QCD at the physical point",
+   "first_author": "Sun, Wei",
+   "collaboration": "χQCD",
+   "arxiv_license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+   "quantity": "f_rho (q-qbar component) at the physical point (overlap on domain wall, Nf=2+1)",
+   "use": "cross-check only: the lattice f_rho is the 'bare' rho; the paper relates it to experiment by sqrt(Z_rho), Z_rho ~ 1.13",
+   "values": [
+    {
+     "quantity": "Convention: <0|J_mu^(-)|rho^-(p,zeta)> = m_rho f_rho- epsilon_mu, J^(-) = ubar gamma_mu d",
+     "kind": "convention",
+     "value": null,
+     "error": null,
+     "unit": "",
+     "locator": {
+      "kind": "equation",
+      "value": "Eq. (rho_decay_constant)"
+     },
+     "quote": "\\langle 0|J_\\mu^{(-)}(0)|\\rho^-(\\vec{p},\\zeta)\\rangle = m_{\\rho} f_{\\rho^-} \\epsilon_\\mu(\\vec{p},\\zeta),\r\n\\end{equation}\r\nwhere $J_\\mu^{(-)}(x)=(\\bar{u}\\gamma_\\mu d)(x)$ is the charged vector current",
+     "file": "sources/arxiv/1507.02541/paper.tex",
+     "sha256": "e9d062955777c0ccd81b8e372e8a7020bce011f60428bd743b4d34f0cca0ac99",
+     "label": "V"
+    },
+    {
+     "quantity": "f_rho+- (lattice, q-qbar component)",
+     "value": 208.5,
+     "error": null,
+     "unit": "MeV",
+     "error_note": "+-5.5 statistical, +-0.9 (Z_V, scale, wall-wall approximation)",
+     "locator": {
+      "kind": "equation",
+      "value": "Eq. (prediction)"
+     },
+     "quote": "f_{\\rho^{\\pm}}=208.5\\pm 5.5\\pm 0.9~\\,{\\rm MeV}",
+     "file": "sources/arxiv/1507.02541/paper.tex",
+     "sha256": "e9d062955777c0ccd81b8e372e8a7020bce011f60428bd743b4d34f0cca0ac99",
+     "label": "V"
+    },
+    {
+     "quantity": "f_rho from experiment as evaluated by the paper (tau: 221.1(1.6) MeV; e+e-: 221(1) MeV with Q^2 = 1/2), PDG 2016 inputs",
+     "value": 221.1,
+     "error": 1.6,
+     "unit": "MeV",
+     "locator": {
+      "kind": "section",
+      "value": "Sec. 'The leptonic decay constant of the rho meson'"
+     },
+     "quote": "$\\mathcal{B}_{\\rho}$ gives $f_{\\rho^-}^{\\rm exp}=221.1\\pm 1.6$ MeV when $\\Gamma_\\rho$ is taken into account.\r\nOn the other hand, the partial decay width $\\Gamma(\\rho^0\\rightarrow e^+e^-)=7.04(6)$ keV~\\cite{PDG:2016} gives\r\n$f_{\\rho^0}^{\\rm exp}=221(1)$ MeV if one takes the quark-model value $\\bar{Q}_{\\rho^0}^2=1/2$ of $\\rho^0$ effective\r\ncharge squared.",
+     "file": "sources/arxiv/1507.02541/paper.tex",
+     "sha256": "e9d062955777c0ccd81b8e372e8a7020bce011f60428bd743b4d34f0cca0ac99",
+     "label": "V"
+    }
+   ]
+  },
+  {
+   "key": "BBGR2018-fV",
+   "texkey": "Bondarenko:2018ptm",
+   "inspire_recid": 1674321,
+   "arxiv": "1805.08567",
+   "arxiv_version": 3,
+   "doi": "10.1007/JHEP11(2018)032",
+   "journal": "JHEP 11 (2018) 032",
+   "year": 2018,
+   "title": "Phenomenology of GeV-scale Heavy Neutral Leptons",
+   "first_author": "Bondarenko, Kyrylo",
+   "collaboration": null,
+   "arxiv_license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/ (journal version CC-BY-4.0 per hnl.json)",
+   "quantity": "Vector-meson couplings g_h = f_h m_h used in HNL rates; formulas for extracting f_rho from tau -> rho nu and rho -> e+e-",
+   "use": "formula: the tau and e+e- extraction of f_V and the g_h = f_h m_h normalisation used by the HNL rates; its numbers are cross-checks (PDG inputs are collected by the PDG area)",
+   "values": [
+    {
+     "quantity": "Convention: <0|J^mu_UD|h_V> = i g_h epsilon^mu (charged current, J = Dbar gamma^mu(1-gamma5) U); g_h = f_h m_h",
+     "kind": "convention",
+     "value": null,
+     "error": null,
+     "unit": "",
+     "locator": {
+      "kind": "equation",
+      "value": "Eq. (vectorgh)"
+     },
+     "quote": "\\bra{0}J^\\mu_{UD}\\ket{h_V} \\equiv  i g_h \\varepsilon^\\mu(p),\n  \\label{eq:vectorgh}",
+     "file": "sources/arxiv/1805.08567/HNLatSHiP_appendices.tex",
+     "sha256": "eec8678f2e7e1c894d84ae4e247e87d80ceb20d8991b4e4da10e2ddde691e17f",
+     "label": "V"
+    },
+    {
+     "quantity": "Convention: g_h = f_h m_h",
+     "kind": "convention",
+     "value": null,
+     "error": null,
+     "unit": "",
+     "locator": {
+      "kind": "section",
+      "value": "App. on meson decay constants"
+     },
+     "quote": "In the literature they often appear as $f_h$,\nconnected to our prescription by mass of the meson $g_h = f_h\nm_h$.",
+     "file": "sources/arxiv/1805.08567/HNLatSHiP_appendices.tex",
+     "sha256": "eec8678f2e7e1c894d84ae4e247e87d80ceb20d8991b4e4da10e2ddde691e17f",
+     "label": "V"
+    },
+    {
+     "quantity": "Convention: neutral vector <0|J^Z_mu|h_V^0> = i kappa_h g_h/sqrt(2) epsilon_mu",
+     "kind": "convention",
+     "value": null,
+     "error": null,
+     "unit": "",
+     "locator": {
+      "kind": "equation",
+      "value": "Eq. (vectorgh0)"
+     },
+     "quote": "\\bra{0}J_\\mu^{Z}\\ket{h_V^0} \\equiv  i \\frac{\\kappa_h g_h}{\\sqrt{2}} \\varepsilon^\\mu(p),\n  \\label{eq:vectorgh0}",
+     "file": "sources/arxiv/1805.08567/HNLatSHiP_appendices.tex",
+     "sha256": "eec8678f2e7e1c894d84ae4e247e87d80ceb20d8991b4e4da10e2ddde691e17f",
+     "label": "V"
+    },
+    {
+     "quantity": "Formulas: Gamma(tau -> nu rho) and Gamma(rho -> e+e-) in terms of g_rho",
+     "kind": "formula",
+     "value": null,
+     "error": null,
+     "unit": "",
+     "locator": {
+      "kind": "section",
+      "value": "App. 'Decay constant of rho meson'"
+     },
+     "quote": "\\Gamma(\\tau\\to \\nu\\rho) &= \n\t\\frac{G_F^2 g_{\\rho}^2 m_{\\tau}^3}{16\\pi m_{\\rho}^2} |V_{ud}|^2\n\t\\left( 1 + 2 \\frac{m_{\\rho}^2}{m_\\tau^2} \\right)\n\t\\left( 1 - \\frac{m_{\\rho}^2}{m_\\tau^2} \\right)^2,\n\t\\\\\n\t\\Gamma(\\rho\\to e^+ e^-) &= \\frac{e^4 g_\\rho^2}{24 \\pi m_{\\rho}^3},",
+     "file": "sources/arxiv/1805.08567/HNLatSHiP_appendices.tex",
+     "sha256": "eec8678f2e7e1c894d84ae4e247e87d80ceb20d8991b4e4da10e2ddde691e17f",
+     "label": "V"
+    },
+    {
+     "quantity": "g_rho from tau (default in BBGR)",
+     "value": 0.162,
+     "error": null,
+     "unit": "GeV^2",
+     "note": "same quote: g_rho,ee = 0.171 GeV^2; f_rho,tau = 209 MeV; f_rho,ee = 221 MeV; no uncertainties given",
+     "locator": {
+      "kind": "section",
+      "value": "App. 'Decay constant of rho meson'"
+     },
+     "quote": "and get $g_{\\rho,\\tau} = \\unit[0.162]{GeV}^{2}$ and $g_{\\rho,ee} = \\unit[0.171]{GeV}^{2}$, which corresponds to \n$f_{\\rho,\\tau} = \\unit[209]{MeV}$ and $f_{\\rho,ee} = \\unit[221]{MeV}$",
+     "file": "sources/arxiv/1805.08567/HNLatSHiP_appendices.tex",
+     "sha256": "eec8678f2e7e1c894d84ae4e247e87d80ceb20d8991b4e4da10e2ddde691e17f",
+     "label": "V"
+    },
+    {
+     "quantity": "f_rho from tau",
+     "value": 209,
+     "error": null,
+     "unit": "MeV",
+     "locator": {
+      "kind": "section",
+      "value": "App. 'Decay constant of rho meson'"
+     },
+     "quote": "and get $g_{\\rho,\\tau} = \\unit[0.162]{GeV}^{2}$ and $g_{\\rho,ee} = \\unit[0.171]{GeV}^{2}$, which corresponds to \n$f_{\\rho,\\tau} = \\unit[209]{MeV}$ and $f_{\\rho,ee} = \\unit[221]{MeV}$",
+     "file": "sources/arxiv/1805.08567/HNLatSHiP_appendices.tex",
+     "sha256": "eec8678f2e7e1c894d84ae4e247e87d80ceb20d8991b4e4da10e2ddde691e17f",
+     "label": "V"
+    },
+    {
+     "quantity": "f_rho from rho -> e+e- (via the isospin relation)",
+     "value": 221,
+     "error": null,
+     "unit": "MeV",
+     "locator": {
+      "kind": "section",
+      "value": "App. 'Decay constant of rho meson'"
+     },
+     "quote": "and get $g_{\\rho,\\tau} = \\unit[0.162]{GeV}^{2}$ and $g_{\\rho,ee} = \\unit[0.171]{GeV}^{2}$, which corresponds to \n$f_{\\rho,\\tau} = \\unit[209]{MeV}$ and $f_{\\rho,ee} = \\unit[221]{MeV}$",
+     "file": "sources/arxiv/1805.08567/HNLatSHiP_appendices.tex",
+     "sha256": "eec8678f2e7e1c894d84ae4e247e87d80ceb20d8991b4e4da10e2ddde691e17f",
+     "label": "V"
+    },
+    {
+     "quantity": "Table of vector couplings: g_omega = 0.153 GeV^2 [Atre:2009rg], g_phi = 0.234 GeV^2 [Ebert:2006hj], g_D*+ = 0.535, g_Ds*+ = 0.650 GeV^2 [Dhiman:2017urn], kappa factors",
+     "value": 0.234,
+     "error": null,
+     "unit": "GeV^2",
+     "note": "value given is g_phi; D*(s) values are quark-model averages with large uncertainty (table caption)",
+     "locator": {
+      "kind": "table",
+      "value": "Table (tab:g_meson)"
+     },
+     "quote": "g_{\\rho^+} & $\\unit[0.162]{GeV^2}$~\\cite{Ebert:2006hj}\\footnote{See discussion in the section~\\ref{sec:rho-decay-constant}.} \\\\\n%     g_{a_1^+} & $\\unit[?]{GeV^2}$~\\cite{Ebert:2006hj} \\\\\n    g_{D^{+*}} & $\\unit[0.535]{GeV^2}$~\\cite{Dhiman:2017urn}\\\\ \n    g_{D_s^{+*}} & $\\unit[0.650]{GeV^2}$~\\cite{Dhiman:2017urn}\\\\\n    \\hline    \n  \\end{tabular}\n  ~ \n  \\begin{tabular}[c]{|>{$}c<{$}|c|c|}\n    \\hline\n    h & $g_h~[\\unit{GeV^2}]$ & $\\kappa_h$ \\\\\n    \\hline\n    \\rho^0 & $0.162$ & $1-2\\sin^2\\theta_W$\\footnote{See Eq.~\\eqref{eq:relation4even}.} \\\\\n%     a_1^0 & $?$ & 1 \\\\\n    \\omega & $0.153$~\\cite{Atre:2009rg} & $\\frac{4}{3}\\sin^2\\theta_W$ \\\\\n    \\phi & $0.234$~\\cite{Ebert:2006hj} & \n    $\\frac{4}{3}\\sin^2\\theta_W - 1$\\\\\n    J/\\psi & $1.29$~\\cite{Becirevic:2013bsa} & \n    $1 - \\frac{8}{3}\\sin^2\\theta_W$\\\\\n    \\hline    \n  \\end{tabular}\n  \\caption{Decay constants of vector charged mesons (left table) and\n    vector neutral mesons (right table). Decay constants for\n    $D_{(s)}^*$ mesons in~\\cite{Dhiman:2017urn} show large theoretical\n    uncertainty, we quote only the average value here.}\n  \\label{tab:g_meson}",
+     "file": "sources/arxiv/1805.08567/HNLatSHiP_appendices.tex",
+     "sha256": "eec8678f2e7e1c894d84ae4e247e87d80ceb20d8991b4e4da10e2ddde691e17f",
+     "label": "V"
+    }
+   ]
+  },
+  {
+   "key": "FlaviaNet2010",
+   "texkey": "FlaviaNetWorkingGrouponKaonDecays:2010lot",
+   "inspire_recid": 855741,
+   "arxiv": "1005.2323",
+   "arxiv_version": 2,
+   "doi": "10.1140/epjc/s10052-010-1406-3",
+   "journal": "Eur.Phys.J.C 69 (2010) 399",
+   "year": 2010,
+   "title": "An Evaluation of $|V_{us}|$ and precise tests of the Standard Model from world data on leptonic and semileptonic kaon decays",
+   "first_author": "Antonelli, M.",
+   "collaboration": "FlaviaNet Working Group on Kaon Decays",
+   "arxiv_license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+   "quantity": "K_l3 rate formula, S_EW, form-factor definitions, Taylor and dispersive (Lambda_+, ln C) parametrisations, world averages of shape parameters, K_l3 and K_l2/pi_l2 EM corrections",
+   "use": "default for the K -> pi shape (dispersive average Lambda_+, ln C) and the K_l3 rate master formula",
+   "values": [
+    {
+     "quantity": "Convention: <pi|sbar gamma_mu u|K> = (p_pi+p_K)_mu f_+ + (p_K-p_pi)_mu f_-; f_0 = f_+ + t/(m_K^2-m_pi^2) f_-",
+     "kind": "convention",
+     "value": null,
+     "error": null,
+     "unit": "",
+     "locator": {
+      "kind": "equation",
+      "value": "Eqs. (eq:element), (eq:f0def)"
+     },
+     "quote": "\\langle \\pi(p_\\pi) | \\bar{s}\\gamma_{\\mu}u | K(p_K)\\rangle &=& \\nonumber \\\\\n(p_\\pi+p_K)_\\mu f^{K \\pi}_+(t) &+& (p_K-p_\\pi)_\\mu f_-^{K \\pi }(t),         \n\\label{eq:element}\n\\end{eqnarray}\nwhere $t=(p_K-p_\\pi)^2= (p_\\ell+p_\\nu)^2$. \nThe vector form factor $f_+(t)$ represents the P-wave projection \nof the crossed channel matrix element \n$\\langle 0 |\\bar{s}\\gamma^{\\mu}u| K \\pi \\rangle$.\nThe scalar form factor $f_0(t)$ describes the S-wave projection, \nand in terms of $f_+(t)$ and $f_-(t)$ reads\n\\begin{equation}\nf_0(t)= f_+(t) + \\frac{t}{m_K^2-m_\\pi^2} f_-(t).\n\\label{eq:f0def}\n\\end{equation}\nBy construction, $f_0(0)=\\fp$.",
+     "file": "sources/arxiv/1005.2323/flavia_vus.tex",
+     "sha256": "e20fde427834f242208f4d04e7a5b3239e660c4f4d0918cdb860fe57b8b19b55",
+     "label": "V"
+    },
+    {
+     "quantity": "Formula: K_l3 rate with S_EW = 1.0232(3), C_K, delta_EM, delta_SU2",
+     "kind": "formula",
+     "value": 1.0232,
+     "error": 0.0003,
+     "unit": "",
+     "note": "value is S_EW as used for K_l3, citing Sirlin:1977sv, Marciano:1993sh",
+     "locator": {
+      "kind": "equation",
+      "value": "Eq. (eq:Mkl3)"
+     },
+     "quote": "\\Gamma_{K_{\\ell 3}} = {} &\n\\frac{G_F^2m_K^5}{192\\pi^3}\\, C_K^2 S_{\\rm EW} \n\\left(\\Vus f_+^{K^0 \\pi^-}(0) \\right)^2 I_{K\\ell}\\\\\n& \\times \\left(1 + \\dEM{K\\ell} + \\dSU{K\\pi} \\right)^2,\n\\label{eq:Mkl3}\n\\end{split}\n\\end{align}\nwhere $G_F$ is the Fermi constant as determined from muon decays, \n$S_{EW}= 1.0232(3)$ \\cite{Sirlin:1977sv,Marciano:1993sh} is \nthe short-distance electroweak correction,",
+     "file": "sources/arxiv/1005.2323/flavia_vus.tex",
+     "sha256": "e20fde427834f242208f4d04e7a5b3239e660c4f4d0918cdb860fe57b8b19b55",
+     "label": "V"
+    },
+    {
+     "quantity": "Convention: Taylor parametrisation in t/m_pi+-^2 (lambda'_+, lambda''_+, lambda_0)",
+     "kind": "convention",
+     "value": null,
+     "error": null,
+     "unit": "",
+     "locator": {
+      "kind": "equation",
+      "value": "Eq. (eq:Taylor)"
+     },
+     "quote": "\\bar f_{+,0}^{\\rm Taylor}(t) = 1 & + \n\\lambda'_{+,0} \\frac{t}{m_{\\pi^\\pm}^2} + \n\\frac{1}{2}\\lambda''_{+,0} \\left(\\frac{t}{m_{\\pi^\\pm}^2}\\right)^2 \\\\\n& + \\frac{1}{6}\\lambda'''_{+,0} \\left(\\frac{t}{m_{\\pi^\\pm}^2}\\right)^3 + \n\\cdots,\n\\label{eq:Taylor}",
+     "file": "sources/arxiv/1005.2323/flavia_vus.tex",
+     "sha256": "e20fde427834f242208f4d04e7a5b3239e660c4f4d0918cdb860fe57b8b19b55",
+     "label": "V"
+    },
+    {
+     "quantity": "Convention: dispersive scalar form factor fbar_0 = exp[t/Delta_Kpi (ln C - G(t))] and G(t)",
+     "kind": "convention",
+     "value": null,
+     "error": null,
+     "unit": "",
+     "locator": {
+      "kind": "equation",
+      "value": "Eqs. (eq:Dispf), (eq:G)"
+     },
+     "quote": "\\bar f_0^{\\rm disp}(t)=\\exp\\left[\\frac{t}{\\Delta_{K\\pi}}(\\lnC- G(t))\\right], \n\\label{eq:Dispf}\n\\end{equation}\nwith\n\\begin{align}\n\\begin{split}\nG(t) = & \\frac{\\Delta_{K\\pi}(\\Delta_{K\\pi}-t)}{\\pi} \\\\ \n& \\times \\int_{t_{\\rm lim}}^{\\infty}\\!\n\\frac{ds}{s} \\frac{\\phi_0(s)}{(s-\\Delta_{K\\pi})(s-t-i\\epsilon)}.\n\\label{eq:G}",
+     "file": "sources/arxiv/1005.2323/flavia_vus.tex",
+     "sha256": "e20fde427834f242208f4d04e7a5b3239e660c4f4d0918cdb860fe57b8b19b55",
+     "label": "V"
+    },
+    {
+     "quantity": "Convention: dispersive vector form factor fbar_+ = exp[t/m_pi^2 (Lambda_+ + H(t))] and H(t)",
+     "kind": "convention",
+     "value": null,
+     "error": null,
+     "unit": "",
+     "locator": {
+      "kind": "equation",
+      "value": "Eqs. (eq:Dispfp), (eq:H)"
+     },
+     "quote": "\\bar f_+^{\\rm disp}(t) = \n\\exp\\left[\\frac{t}{m_\\pi^2}\\left(\\Lambda_+ + H(t)\\right)\\right],\n\\label{eq:Dispfp}\n\\end{equation}\nwith\n\\begin{equation}\nH(t)=\\frac{m_\\pi^2 t}{\\pi} \\int_{t_{\\rm lim}}^{\\infty}\n\\frac{ds}{s^2}\n\\frac{\\phi_+ (s)}\n{(s-t-i\\epsilon)}. \n\\label{eq:H}",
+     "file": "sources/arxiv/1005.2323/flavia_vus.tex",
+     "sha256": "e20fde427834f242208f4d04e7a5b3239e660c4f4d0918cdb860fe57b8b19b55",
+     "label": "V"
+    },
+    {
+     "quantity": "G(0) of the dispersive scalar form factor",
+     "value": 0.0398,
+     "error": 0.0044,
+     "unit": "",
+     "locator": {
+      "kind": "section",
+      "value": "Sec. 3.3 (dispersive parameterization)"
+     },
+     "quote": "G(0) &= 0.0398(44), \\\\",
+     "file": "sources/arxiv/1005.2323/flavia_vus.tex",
+     "sha256": "e20fde427834f242208f4d04e7a5b3239e660c4f4d0918cdb860fe57b8b19b55",
+     "label": "V"
+    },
+    {
+     "quantity": "-2 m_pi^4/Delta_Kpi G'(0)",
+     "value": 4.16,
+     "error": 0.56,
+     "unit": "1e-4",
+     "locator": {
+      "kind": "section",
+      "value": "Sec. 3.3"
+     },
+     "quote": "-2\\frac{m_\\pi^4}{\\Delta_{K\\pi}}\\,G'(0) &= \\SN{4.16(56)}{-4}",
+     "file": "sources/arxiv/1005.2323/flavia_vus.tex",
+     "sha256": "e20fde427834f242208f4d04e7a5b3239e660c4f4d0918cdb860fe57b8b19b55",
+     "label": "V"
+    },
+    {
+     "quantity": "2 m_pi^2 H'(0)",
+     "value": 5.79,
+     "error": 0.97,
+     "unit": "1e-4",
+     "note": "BOPS 2009 App. gives 5.79(+1.91,-0.97)e-4 (asymmetric)",
+     "locator": {
+      "kind": "section",
+      "value": "Sec. 3.3"
+     },
+     "quote": "2m_\\pi^2\\,H'(0) &= \\SN{5.79(97)}{-4}",
+     "file": "sources/arxiv/1005.2323/flavia_vus.tex",
+     "sha256": "e20fde427834f242208f4d04e7a5b3239e660c4f4d0918cdb860fe57b8b19b55",
+     "label": "V"
+    },
+    {
+     "quantity": "Dispersive average Lambda_+ (KLOE, KTeV, NA48 Ke3, ISTRA+)",
+     "value": 25.66,
+     "error": 0.41,
+     "unit": "1e-3",
+     "error_note": "excludes the common dispersive-representation error 0.30e-3, which is added to the average (text after table)",
+     "locator": {
+      "kind": "table",
+      "value": "Table (tab:ffdis)"
+     },
+     "quote": "Average & $25.66\\pm0.41$ & $0.2004\\pm0.0091$ & $-0.33$ & \\\\",
+     "file": "sources/arxiv/1005.2323/flavia_vus.tex",
+     "sha256": "e20fde427834f242208f4d04e7a5b3239e660c4f4d0918cdb860fe57b8b19b55",
+     "label": "V"
+    },
+    {
+     "quantity": "Dispersive average ln C",
+     "value": 0.2004,
+     "error": 0.0091,
+     "unit": "",
+     "error_note": "excludes common 0.0040",
+     "locator": {
+      "kind": "table",
+      "value": "Table (tab:ffdis)"
+     },
+     "quote": "Average & $25.66\\pm0.41$ & $0.2004\\pm0.0091$ & $-0.33$ & \\\\",
+     "file": "sources/arxiv/1005.2323/flavia_vus.tex",
+     "sha256": "e20fde427834f242208f4d04e7a5b3239e660c4f4d0918cdb860fe57b8b19b55",
+     "label": "V"
+    },
+    {
+     "quantity": "Correlation rho(Lambda_+, ln C) of the dispersive average",
+     "matrix": [
+      [
+       1.0,
+       -0.33
+      ],
+      [
+       -0.33,
+       1.0
+      ]
+     ],
+     "names": [
+      "Lambda_+",
+      "lnC"
+     ],
+     "locator": {
+      "kind": "table",
+      "value": "Table (tab:ffdis)"
+     },
+     "quote": "Average & $25.66\\pm0.41$ & $0.2004\\pm0.0091$ & $-0.33$ & \\\\",
+     "file": "sources/arxiv/1005.2323/flavia_vus.tex",
+     "sha256": "e20fde427834f242208f4d04e7a5b3239e660c4f4d0918cdb860fe57b8b19b55",
+     "label": "V"
+    },
+    {
+     "quantity": "Common dispersive-representation uncertainties added to the averages",
+     "value": 0.004,
+     "error": null,
+     "unit": "",
+     "note": "also 0.30e-3 on Lambda_+",
+     "locator": {
+      "kind": "section",
+      "value": "Sec. 4.3 text after Table (tab:ffdis)"
+     },
+     "quote": "these contributions are common to all experiments and are included as\nadditional uncertainties of\n\\SN{0.30}{-3} on our average value of $\\Lambda_+$ and\n0.0040 on our average value of \\lnC.",
+     "file": "sources/arxiv/1005.2323/flavia_vus.tex",
+     "sha256": "e20fde427834f242208f4d04e7a5b3239e660c4f4d0918cdb860fe57b8b19b55",
+     "label": "V"
+    },
+    {
+     "quantity": "Quadratic-linear averages (all four experiments; errors scaled)",
+     "value": 25.02,
+     "error": 1.12,
+     "unit": "1e-3",
+     "note": "lambda'_+ = 25.02(1.12), lambda''_+ = 1.57(0.48), lambda_0 = 13.34(1.41) [1e-3]; rho = -0.950, +0.376, -0.573",
+     "locator": {
+      "kind": "table",
+      "value": "Table (tab:Kl3ffdata)"
+     },
+     "quote": "Our avg &\n     $25.02\\pm1.12$ & $1.57\\pm0.48$ & $13.34\\pm1.41$ & \n     $-0.950$ & $+0.376$ & $-0.573$ & \\\\",
+     "file": "sources/arxiv/1005.2323/flavia_vus.tex",
+     "sha256": "e20fde427834f242208f4d04e7a5b3239e660c4f4d0918cdb860fe57b8b19b55",
+     "label": "V"
+    },
+    {
+     "quantity": "Kl2/pil2 ratio formula and delta_EM = -0.0070(18) (ChPT, O(e^2 p^2), 25% uncertainty)",
+     "kind": "formula",
+     "value": -0.007,
+     "error": 0.0018,
+     "unit": "",
+     "note": "model estimate (Marciano 2004) quoted in the same passage: -0.0070(35)",
+     "locator": {
+      "kind": "equation",
+      "value": "Eq. (eq:Mkl2) and following"
+     },
+     "quote": "\\frac{\\Gamma_{K_{\\ell2}}}{\\Gamma_{\\pi_{\\ell2}}} =\n\\frac{\\Vus^2}{\\Vud^2}\\frac{\\FK^2}{\\Fpi^2}\n\\frac{m_K(1 - m_\\ell^2/m_K^2)^2}{m_\\pi(1 - m_\\ell^2/m_\\pi^2)^2} \n\\left(1 + \\dEM{}\\right),\n\\label{eq:Mkl2}\n\\end{equation}\nwhere \\FK\\ and \\Fpi\\ are the kaon and pion decay constants, and\n\\dEM{} denotes the effect of long-distance electromagnetic\ncorrections. Short-distance radiative effects are universal and cancel from \nthe ratio. For pointlike kaons and pions, the long-distance electromagnetic \ncorrections depend only on the particle masses. The dominant uncertainty\non \\dEM{} comes from terms depending on the hadronic structure.\nMost analyses to date make use of the results of \n\\Refs{Decker:1994ea} and~\\citen{Finkemeier:1995gi}, which were computed in a \nmodel of hadronic structure assuming Breit-Wigner form factors for the \nlow-lying vector resonances in order to handle the scale matching. \nThese results give $\\dEM{} = -0.0070(35)$ (see, e.g., \\Ref{Marciano:2004uf}).\nUsing chiral perturbation theory \\cite{Knecht:1999ag,Cirigliano:2007ga}\nit has been shown that to leading nontrivial order\\footnote\n{In ChPT, physical amplitudes are systematically\nexpanded in powers of the external momenta of pseudo-Goldstone \nbosons $(\\pi,K,\\eta)$ and quark masses. When including electromagnetic \ncorrections, the power counting is in $e^{2m}\\,(p/4\\pi\\Fpi)^{2n}$. Powers of\nthe quark masses count as two powers of the external momenta \n($\\order{p^2} = \\order{m_q}$).}\n$\\order{e^2p^2}$, the structure-dependent corrections to \\dEM{} \ncan be expressed in terms of the electromagnetic pion mass splitting.\nWith the relative theoretical uncertainty estimated at 25\\% \nto account for \\order{e^2p^4} effects suppressed by chiral power counting,\none obtains\n\\begin{equation}\n\\dEM{} = -0.0070(18).",
+     "file": "sources/arxiv/1005.2323/flavia_vus.tex",
+     "sha256": "e20fde427834f242208f4d04e7a5b3239e660c4f4d0918cdb860fe57b8b19b55",
+     "label": "V"
+    },
+    {
+     "quantity": "Long-distance EM corrections to K_l3 (Cirigliano 2008), percent",
+     "value": 0.495,
+     "error": 0.11,
+     "unit": "%",
+     "note": "K0e3 0.495(110), K+-e3 0.050(125), K0mu3 0.700(110), K+-mu3 0.008(125) %; correlation matrix follows in the text (not collected)",
+     "locator": {
+      "kind": "table",
+      "value": "Table (tab:Kl3radcorr)"
+     },
+     "quote": "$K^0_{e3}$      &  0.495 $\\pm$ 0.110 \\\\\n$K^\\pm_{e3}$    &  0.050 $\\pm$ 0.125 \\\\\n$K^0_{\\mu3}$    &  0.700 $\\pm$ 0.110 \\\\\n$K^\\pm_{\\mu3}$  &  0.008 $\\pm$ 0.125 \\\\",
+     "file": "sources/arxiv/1005.2323/flavia_vus.tex",
+     "sha256": "e20fde427834f242208f4d04e7a5b3239e660c4f4d0918cdb860fe57b8b19b55",
+     "label": "V"
+    }
+   ]
+  },
+  {
+   "key": "BOPS2009",
+   "texkey": "Bernard:2009zm",
+   "inspire_recid": 815062,
+   "arxiv": "0903.1654",
+   "arxiv_version": 1,
+   "doi": "10.1103/PhysRevD.80.034034",
+   "journal": "Phys.Rev.D 80 (2009) 034034",
+   "year": 2009,
+   "title": "Dispersive representation and shape of the K(l3) form factors: Robustness",
+   "first_author": "Bernard, Veronique",
+   "collaboration": null,
+   "arxiv_license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+   "quantity": "Dispersive representation of the K_l3 form factors (Lambda_+, ln C), polynomial approximations G_P(t), H_P(t) and phase-space polynomial",
+   "use": "formula: defines the dispersive parametrisation and the G and H functions needed to evaluate it",
+   "values": [
+    {
+     "quantity": "Convention: hadronic matrix element and f_0 definition",
+     "kind": "convention",
+     "value": null,
+     "error": null,
+     "unit": "",
+     "locator": {
+      "kind": "equation",
+      "value": "Eqs. (hadronic element), (defffactor), (defnffactor)"
+     },
+     "quote": "\\langle \\pi(p_\\pi) | \\bar{s}\\gamma_{\\mu}u | K(p_K)\\rangle = \n(p_\\pi+p_K)_\\mu\\  f^{K \\pi}_+ (t) + (p_K-p_\\pi)_\\mu\\  f_-^{K \\pi } (t)~,         \n\\label{hadronic element}\n\\end{equation}\nwhere $t=(p_K-p_\\pi)^2$.\n%=(p_\\ell+p_\\nu)^2$.\nThe vector form factor $f^{K \\pi}_+ (t)$ represents\nthe P-wave projection of the crossed channel matrix element\n$\\langle 0 |\\bar{s}\\gamma_{\\mu}u | K\\pi \\rangle$, whereas                \nthe S-wave projection is described by the scalar form factor defined as\n\\begin{equation}\nf_0 (t) = f^{K \\pi}_+ (t) + \\frac{t}{m^2_{K } - m^2_{\\pi }} f^{K \\pi}_-(t).\n\\label{defffactor}\n\\end{equation}\nIn the following discussion we will  consider the normalized form factors    \n\\begin{equation}\n\\bar{f}_0(t)=\\frac{f_0(t)}{f_+(0)}~~\\mathrm{and}~~\\bar{f}_+(t)=\\frac{f_+(t)}{f_+(0)}~~\\mathrm{with}~~\n\\bar{f}_0(0)=\\bar{f}_+(0)= 1~,\n\\label{defnffactor}",
+     "file": "sources/arxiv/0903.1654/papier3ff31.tex",
+     "sha256": "0598e857b2bf0d9796a8cb8e2e1fc115c7b081f5b82fb5580fcfb638de723519",
+     "label": "V"
+    },
+    {
+     "quantity": "Convention: kinematics t_0 = (m_K - m_pi)^2, Delta_Kpi = m_K^2 - m_pi^2; numerics use m_K+ and m_pi0",
+     "kind": "convention",
+     "value": null,
+     "error": null,
+     "unit": "",
+     "locator": {
+      "kind": "figure",
+      "value": "Fig. 1 caption"
+     },
+     "quote": "lepton mass squared $m_\\ell^2$ and $t_0=(m_K-m_\\pi)^2$, $ \\Delta_{K \\pi}=m_K^2-m_\\pi^2$ \ndenotes the CT point and the right-hand cut \nfrom $K \\pi$ scattering starts at $t_{K \\pi} =(m_K+m_\\pi)^2$. For the numerical values, \n$m_{K^+}$ and $m_{\\pi^0}$ have been used.",
+     "file": "sources/arxiv/0903.1654/papier3ff31.tex",
+     "sha256": "0598e857b2bf0d9796a8cb8e2e1fc115c7b081f5b82fb5580fcfb638de723519",
+     "label": "V"
+    },
+    {
+     "quantity": "Convention: scalar dispersive form",
+     "kind": "convention",
+     "value": null,
+     "error": null,
+     "unit": "",
+     "locator": {
+      "kind": "equation",
+      "value": "Eq. (Dispf)"
+     },
+     "quote": "\\bar {f}_0(t) =\n\\exp\\Bigl{[}\\frac{t}{\\Delta_{K\\pi}}(\\mathrm{ln}C- G(t))\\Bigr{]}~, \n\\label{Dispf}",
+     "file": "sources/arxiv/0903.1654/papier3ff31.tex",
+     "sha256": "0598e857b2bf0d9796a8cb8e2e1fc115c7b081f5b82fb5580fcfb638de723519",
+     "label": "V"
+    },
+    {
+     "quantity": "Convention: vector dispersive form",
+     "kind": "convention",
+     "value": null,
+     "error": null,
+     "unit": "",
+     "locator": {
+      "kind": "equation",
+      "value": "Eq. (Dispfp)"
+     },
+     "quote": "\\bar{f}_+(t)=\\exp\\Bigl{[}\\frac{t}{m_\\pi^2}\\left(\\Lambda_+ + H(t)\\right)\\Bigr{]}~,~\\mathrm{where}~~ \nH(t)=\\frac{m_\\pi^2t}{\\pi} \\int_{t_{K\\pi}}^{\\infty}\n\\frac{ds}{s^2}\n\\frac{\\phi_1(s)}\n{(s-t-i\\epsilon)}~,\n\\label{Dispfp}",
+     "file": "sources/arxiv/0903.1654/papier3ff31.tex",
+     "sha256": "0598e857b2bf0d9796a8cb8e2e1fc115c7b081f5b82fb5580fcfb638de723519",
+     "label": "V"
+    },
+    {
+     "quantity": "Convention: G_P(t) = x D + (1-x) d + x(1-x) k, x = t/t_0",
+     "kind": "convention",
+     "value": null,
+     "error": null,
+     "unit": "",
+     "locator": {
+      "kind": "section",
+      "value": "App. A.1"
+     },
+     "quote": "G_P(t) = x D + (1-x) d + x (1-x) k~,\n\\end{equation}\nwhere $x \\equiv t/t_0, d \\equiv G(0), D \\equiv G(t_0) $. The value of\n$k$ can be obtained from the constraint $G(\\Delta_{K\\pi}) =0$.",
+     "file": "sources/arxiv/0903.1654/papier3ff31.tex",
+     "sha256": "0598e857b2bf0d9796a8cb8e2e1fc115c7b081f5b82fb5580fcfb638de723519",
+     "label": "V"
+    },
+    {
+     "quantity": "G_P coefficient d = G(0)",
+     "value": 0.0398,
+     "error": 0.0044,
+     "unit": "",
+     "locator": {
+      "kind": "table",
+      "value": "Table (table:ddk)"
+     },
+     "quote": "$d$& 0.0398 &0.0005 & 0.0036 & 0.0018 & 0.0017& 0.0044\\\\",
+     "file": "sources/arxiv/0903.1654/papier3ff31.tex",
+     "sha256": "0598e857b2bf0d9796a8cb8e2e1fc115c7b081f5b82fb5580fcfb638de723519",
+     "label": "V"
+    },
+    {
+     "quantity": "G_P coefficient D = G(t_0)",
+     "value": 0.0209,
+     "error": 0.0021,
+     "unit": "",
+     "locator": {
+      "kind": "table",
+      "value": "Table (table:ddk)"
+     },
+     "quote": "$D$ &0.0209 &0.0002& 0.0016 & 0.0010&0.0010& 0.0021\\\\",
+     "file": "sources/arxiv/0903.1654/papier3ff31.tex",
+     "sha256": "0598e857b2bf0d9796a8cb8e2e1fc115c7b081f5b82fb5580fcfb638de723519",
+     "label": "V"
+    },
+    {
+     "quantity": "G_P coefficient k",
+     "value": 0.0045,
+     "error": 0.0004,
+     "unit": "",
+     "locator": {
+      "kind": "table",
+      "value": "Table (table:ddk)"
+     },
+     "quote": "$k$ &0.0045 & 0.0000& 0.0001 &0.0002&0.0003&0.0004\\\\",
+     "file": "sources/arxiv/0903.1654/papier3ff31.tex",
+     "sha256": "0598e857b2bf0d9796a8cb8e2e1fc115c7b081f5b82fb5580fcfb638de723519",
+     "label": "V"
+    },
+    {
+     "quantity": "Convention: H_P(t) = H_1 x + H_2 x^2",
+     "kind": "convention",
+     "value": null,
+     "error": null,
+     "unit": "",
+     "locator": {
+      "kind": "section",
+      "value": "App. A.2"
+     },
+     "quote": "H_P(t) = H_1 x + H_2 x^2~.",
+     "file": "sources/arxiv/0903.1654/papier3ff31.tex",
+     "sha256": "0598e857b2bf0d9796a8cb8e2e1fc115c7b081f5b82fb5580fcfb638de723519",
+     "label": "V"
+    },
+    {
+     "quantity": "H_1 (x 1e3)",
+     "value": 1.92,
+     "error": null,
+     "unit": "1e-3",
+     "error_note": "asymmetric total +0.63 -0.32",
+     "locator": {
+      "kind": "table",
+      "value": "Table (table:h1h2)"
+     },
+     "quote": "$H_1\\times 10^3$& 1.92 & 0.04 & 0.01 & 0.01 & 0.06 & $^{+0.62}_{-0.31}$ & $^{+0.63}_{-0.32}$ \\\\",
+     "file": "sources/arxiv/0903.1654/papier3ff31.tex",
+     "sha256": "0598e857b2bf0d9796a8cb8e2e1fc115c7b081f5b82fb5580fcfb638de723519",
+     "label": "V"
+    },
+    {
+     "quantity": "H_2 (x 1e4)",
+     "value": 2.63,
+     "error": null,
+     "unit": "1e-4",
+     "error_note": "asymmetric total +0.28 -0.15",
+     "locator": {
+      "kind": "table",
+      "value": "Table (table:h1h2)"
+     },
+     "quote": "$H_2\\times 10^4$ & 2.63 &0.04 & 0.01 & 0.02 & 0.04 & $^{+0.27}_{-0.13}$ & $^{+0.28}_{-0.15}$ \\\\",
+     "file": "sources/arxiv/0903.1654/papier3ff31.tex",
+     "sha256": "0598e857b2bf0d9796a8cb8e2e1fc115c7b081f5b82fb5580fcfb638de723519",
+     "label": "V"
+    }
+   ]
+  },
+  {
+   "key": "Moulson2017",
+   "texkey": "Moulson:2017ive",
+   "inspire_recid": 1591531,
+   "arxiv": "1704.04104",
+   "arxiv_version": 1,
+   "doi": "10.22323/1.291.0033",
+   "journal": "PoS CKM2016 (2017) 033",
+   "year": 2017,
+   "title": "Experimental determination of $V_{us}$ from kaon decays",
+   "first_author": "Moulson, Matthew",
+   "collaboration": null,
+   "arxiv_license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+   "quantity": "Updated dispersive averages of Lambda_+ and ln C including preliminary NA48/2 (2012) K+- results; ETM lattice shape",
+   "use": "alternative K -> pi shape (update of FlaviaNet with NA48/2 preliminary); ETM lattice Lambda_+, ln C as cross-check",
+   "values": [
+    {
+     "quantity": "Dispersive average Lambda_+ incl. NA48/2 preliminary",
+     "value": 25.75,
+     "error": 0.36,
+     "unit": "1e-3",
+     "locator": {
+      "kind": "section",
+      "value": "Sec. 2 (form factors)"
+     },
+     "quote": "$\\Lambda_+ = (25.75\\pm0.36)\\times10^{-3}$, \n$\\ln C = 0.1985(70)$, with $\\rho = -0.202$ and $P(\\chi^2) = 55\\%$",
+     "file": "sources/arxiv/1704.04104/CKM16_proc.tex",
+     "sha256": "0ad7745da991f4c1547534c1541cf2e4439ea52f4ecbf534f8c37c41ff240dc2",
+     "label": "V"
+    },
+    {
+     "quantity": "Dispersive average ln C incl. NA48/2 preliminary",
+     "value": 0.1985,
+     "error": 0.007,
+     "unit": "",
+     "note": "quoted as 0.1985(70); rho = -0.202",
+     "locator": {
+      "kind": "section",
+      "value": "Sec. 2"
+     },
+     "quote": "$\\Lambda_+ = (25.75\\pm0.36)\\times10^{-3}$, \n$\\ln C = 0.1985(70)$, with $\\rho = -0.202$ and $P(\\chi^2) = 55\\%$",
+     "file": "sources/arxiv/1704.04104/CKM16_proc.tex",
+     "sha256": "0ad7745da991f4c1547534c1541cf2e4439ea52f4ecbf534f8c37c41ff240dc2",
+     "label": "V"
+    },
+    {
+     "quantity": "Correlation of the average",
+     "matrix": [
+      [
+       1.0,
+       -0.202
+      ],
+      [
+       -0.202,
+       1.0
+      ]
+     ],
+     "names": [
+      "Lambda_+",
+      "lnC"
+     ],
+     "locator": {
+      "kind": "section",
+      "value": "Sec. 2"
+     },
+     "quote": "$\\Lambda_+ = (25.75\\pm0.36)\\times10^{-3}$, \n$\\ln C = 0.1985(70)$, with $\\rho = -0.202$ and $P(\\chi^2) = 55\\%$",
+     "file": "sources/arxiv/1704.04104/CKM16_proc.tex",
+     "sha256": "0ad7745da991f4c1547534c1541cf2e4439ea52f4ecbf534f8c37c41ff240dc2",
+     "label": "V"
+    },
+    {
+     "quantity": "ETM Nf=2+1+1 lattice shape in dispersive form",
+     "value": 24.22,
+     "error": 1.16,
+     "unit": "1e-3",
+     "note": "ln C = 0.1998(138), rho = +0.376 (Carrasco:2016kpy)",
+     "locator": {
+      "kind": "section",
+      "value": "Sec. 2"
+     },
+     "quote": "$\\Lambda_+ = (24.22\\pm1.16)\\times10^{-3}$ and \n$\\ln C = 0.1998(138)$ (with $\\rho = +0.376$)",
+     "file": "sources/arxiv/1704.04104/CKM16_proc.tex",
+     "sha256": "0ad7745da991f4c1547534c1541cf2e4439ea52f4ecbf534f8c37c41ff240dc2",
+     "label": "V"
+    }
+   ]
+  },
+  {
+   "key": "NA482-2018",
+   "texkey": "NA482:2018rgv",
+   "inspire_recid": 1691824,
+   "arxiv": "1808.09041",
+   "arxiv_version": 1,
+   "doi": "10.1007/JHEP10(2018)150",
+   "journal": "JHEP 10 (2018) 150",
+   "year": 2018,
+   "title": "Measurement of the form factors of charged kaon semileptonic decays",
+   "first_author": "Batley, John Richard",
+   "collaboration": "NA48/2",
+   "arxiv_license": "http://creativecommons.org/licenses/by/4.0/",
+   "quantity": "Final NA48/2 K+-_l3 form-factor fits (Taylor, pole, dispersive) with polynomial G(t), H(t)",
+   "use": "alternative/cross-check shape; the most recent single-experiment dispersive fit, its ln C is 1 sigma below FlaviaNet",
+   "values": [
+    {
+     "quantity": "Convention: parametrisations (Taylor in t/m_pi+^2; pole; dispersive exp((Lambda_+ + H)/m_pi+^2 t), exp((ln C - G)/(m_K^2 - m_pi0^2) t))",
+     "kind": "convention",
+     "value": null,
+     "error": null,
+     "unit": "",
+     "locator": {
+      "kind": "table",
+      "value": "Table (parameterizations)"
+     },
+     "quote": "Taylor expansion & $\\displaystyle 1 + \\lmp \\, \\frac{t}{m_{\\pi^+}^2} + \\tfrac{1}{2} \\, \\lmmp \\, \\left(\\frac{t}{m_{\\pi^+}^2}\\right)^2$\n                     & $\\displaystyle 1 + \\lmz \\, \\frac{t}{m_{\\pi^+}^2}$ \\\\*[1em]\n    \\hline  & & \\\\*[-1.2em]\n    Pole             & $\\displaystyle \\frac{M_V^2}{M_V^2-t}$ \n                     & $\\displaystyle \\frac{M_S^2}{M_S^2-t}$ \\\\*[1em] \n    \\hline & & \\\\*[-1.2em]\n    Dispersive       & $\\displaystyle \\exp{\\left(\\frac{\\Lambda_+ + H(t)}{m_{\\pi^+}^2} \\, t \\right)}$\n                     & $\\displaystyle \\exp{\\left(\\frac{\\ln{C}-G(t)}{m_K^2 -m_{\\pi^0}^2}  \\, t\\right)}$ \\\\*[1em] \\hline\n  \\end{tabular}\n  \\caption{Form factor parameterizations used in this analysis. \n  The free parameters to be measured are the $\\lmp$, $\\lmmp$, $\\lmz$ coefficients (slopes) for the Taylor expansion, \n       the scalar $M_S$ and vector $M_V$ mass values for the pole model, and the $\\Lambda_+$ and $\\ln{C}$ parameters for the dispersive model.}\n  \\label{parameterizations}",
+     "file": "sources/arxiv/1808.09041/introduction.tex",
+     "sha256": "6bbb401d1f602bc285012d4cb460dc2f845d4bf973748fd0b81afe273c9923f7",
+     "label": "V"
+    },
+    {
+     "quantity": "Convention: G(t), H(t) polynomials with x = t/(m_K - m_pi0)^2 and BOPS parameters",
+     "kind": "convention",
+     "value": null,
+     "error": null,
+     "unit": "",
+     "locator": {
+      "kind": "equation",
+      "value": "Eq. (eq:gh) and following"
+     },
+     "quote": "G(t) &\\: = \\: x \\cdot G_{p1} + (1-x) \\cdot G_{p2} + x \\cdot (1-x) \\cdot G_{p3}, \\\\ \n    H(t) &\\: = \\: x \\cdot H_{p1} + x^2 \\cdot H_{p2}, \n  \\end{aligned}\n\\end{equation}\n with $x=t/(m_K-m_{\\pi^0})^2$, and  the numerical values of the parameters~\\cite{Bernard:2009zm}:\n\\begin{equation}\n\\begin{aligned}\n  G_{p1} &=  0.0209 \\pm 0.0021,  ~~G_{p2} = 0.0398 \\pm 0.0044,  ~~G_{p3} =  0.0045 \\pm 0.0004,   \\\\\n   H_{p1} &= (1.92^{+0.63}_{-0.32})\\cdot 10^{-3},  \n   ~~H_{p2} = (2.63^{+0.28}_{-0.15})\\cdot 10^{-4}.",
+     "file": "sources/arxiv/1808.09041/introduction.tex",
+     "sha256": "6bbb401d1f602bc285012d4cb460dc2f845d4bf973748fd0b81afe273c9923f7",
+     "label": "V"
+    },
+    {
+     "quantity": "Lambda_+ (joint Ke3+Kmu3 fit) x 1e3",
+     "value": 24.99,
+     "error": 0.65,
+     "unit": "1e-3",
+     "locator": {
+      "kind": "table",
+      "value": "Table (tab:jointfit)"
+     },
+     "quote": "\\textbf{Central values} & 24.24 & 1.67 & 14.47   & 884.4 & 1208.3   & 24.99 & 183.65 \\\\ \\hline\n \\textbf{Statistical error} & 0.75 & 0.29 & 0.63   & 3.1 & 21.2   & 0.20 & 5.92 \\\\ \\hline\n  Diverging beam component & 0.97 & 0.35 & 0.55    & 1.1 & 32.2    & 0.08 & 9.43 \\\\  \n Kaon momentum spectrum  & 0.00 & 0.00 & 0.02    & 0.1 & 0.7    & 0.00 & 0.19 \\\\  \n Kaon mean momentum  & 0.04 & 0.01 & 0.04    & 0.2 & 1.7    & 0.01 & 0.47 \\\\  \n LKr~energy scale  & 0.66 & 0.12 & 0.61  & 4.9 & 17.4  & 0.32 & 5.16 \\\\\n LKr~non-linearity & 0.20 & 0.01 & 0.55    & 3.1 & 19.6    & 0.20 & 5.77 \\\\  \n Residual background & 0.08 & 0.03 & 0.04    & 0.1 & 0.7    & 0.01 & 0.16 \\\\  \n Electron identification  & 0.01 & 0.01 & 0.01    & 0.2 & 0.2    & 0.01 & 0.05 \\\\  \n %Muon identification & 0.00 & 0.00 & 0.00    & 0.0 & 0.2    & 0.00 & 0.05 \\\\  \n Event pileup & 0.23 & 0.08 & 0.08    & 0.4 & 0.2    & 0.03 & 0.07 \\\\  \n Acceptance & 0.23 & 0.07 & 0.03    & 0.7 & 4.3    & 0.05 & 1.11 \\\\  \n Neutrino momentum resolution & 0.16 & 0.04 & 0.04    & 0.9 & 3.3    & 0.06 & 0.88 \\\\  \n Trigger efficiency & 0.29 & 0.13 & 0.20    & 1.1 & 9.9    & 0.07 & 2.82 \\\\  \n Dalitz plot binning & 0.05 & 0.04 & 0.06    & 0.9 & 1.1    & 0.06 & 0.29 \\\\  \n Dalitz plot resolution & 0.02 & 0.01 & 0.03    & 0.0 & 1.3    & 0.00 & 0.39 \\\\  \n\\hline\n Radiative corrections  & 0.17 & 0.01 & 0.57  & 2.5 & 20.1  & 0.16 & 5.92 \\\\\nExternal inputs   & & & & & & 0.44 & 2.94 \\\\  \n     \\hline\n \\textbf{Systematic error} & 1.30 & 0.41 & 1.17   & 6.7 & 47.5   & 0.62 & 14.25 \\\\ \\hline\n \\textbf{Total error} & 1.50 & 0.50 & 1.32   & 7.4 & 52.1   & 0.65 & 15.43 \\\\",
+     "file": "sources/arxiv/1808.09041/jointfit.tex",
+     "sha256": "b82b5a9244d1143cd529df92d4e2a08d7aed13aa51774b7f9e19129c00a1b321",
+     "label": "V"
+    },
+    {
+     "quantity": "ln C (joint fit) x 1e3",
+     "value": 183.65,
+     "error": 15.43,
+     "unit": "1e-3",
+     "locator": {
+      "kind": "table",
+      "value": "Table (tab:jointfit)"
+     },
+     "quote": "\\textbf{Central values} & 24.24 & 1.67 & 14.47   & 884.4 & 1208.3   & 24.99 & 183.65 \\\\ \\hline\n \\textbf{Statistical error} & 0.75 & 0.29 & 0.63   & 3.1 & 21.2   & 0.20 & 5.92 \\\\ \\hline\n  Diverging beam component & 0.97 & 0.35 & 0.55    & 1.1 & 32.2    & 0.08 & 9.43 \\\\  \n Kaon momentum spectrum  & 0.00 & 0.00 & 0.02    & 0.1 & 0.7    & 0.00 & 0.19 \\\\  \n Kaon mean momentum  & 0.04 & 0.01 & 0.04    & 0.2 & 1.7    & 0.01 & 0.47 \\\\  \n LKr~energy scale  & 0.66 & 0.12 & 0.61  & 4.9 & 17.4  & 0.32 & 5.16 \\\\\n LKr~non-linearity & 0.20 & 0.01 & 0.55    & 3.1 & 19.6    & 0.20 & 5.77 \\\\  \n Residual background & 0.08 & 0.03 & 0.04    & 0.1 & 0.7    & 0.01 & 0.16 \\\\  \n Electron identification  & 0.01 & 0.01 & 0.01    & 0.2 & 0.2    & 0.01 & 0.05 \\\\  \n %Muon identification & 0.00 & 0.00 & 0.00    & 0.0 & 0.2    & 0.00 & 0.05 \\\\  \n Event pileup & 0.23 & 0.08 & 0.08    & 0.4 & 0.2    & 0.03 & 0.07 \\\\  \n Acceptance & 0.23 & 0.07 & 0.03    & 0.7 & 4.3    & 0.05 & 1.11 \\\\  \n Neutrino momentum resolution & 0.16 & 0.04 & 0.04    & 0.9 & 3.3    & 0.06 & 0.88 \\\\  \n Trigger efficiency & 0.29 & 0.13 & 0.20    & 1.1 & 9.9    & 0.07 & 2.82 \\\\  \n Dalitz plot binning & 0.05 & 0.04 & 0.06    & 0.9 & 1.1    & 0.06 & 0.29 \\\\  \n Dalitz plot resolution & 0.02 & 0.01 & 0.03    & 0.0 & 1.3    & 0.00 & 0.39 \\\\  \n\\hline\n Radiative corrections  & 0.17 & 0.01 & 0.57  & 2.5 & 20.1  & 0.16 & 5.92 \\\\\nExternal inputs   & & & & & & 0.44 & 2.94 \\\\  \n     \\hline\n \\textbf{Systematic error} & 1.30 & 0.41 & 1.17   & 6.7 & 47.5   & 0.62 & 14.25 \\\\ \\hline\n \\textbf{Total error} & 1.50 & 0.50 & 1.32   & 7.4 & 52.1   & 0.65 & 15.43 \\\\",
+     "file": "sources/arxiv/1808.09041/jointfit.tex",
+     "sha256": "b82b5a9244d1143cd529df92d4e2a08d7aed13aa51774b7f9e19129c00a1b321",
+     "label": "V"
+    },
+    {
+     "quantity": "Correlation (Lambda_+, ln C) of the joint fit",
+     "matrix": [
+      [
+       1.0,
+       0.354
+      ],
+      [
+       0.354,
+       1.0
+      ]
+     ],
+     "names": [
+      "Lambda_+",
+      "lnC"
+     ],
+     "locator": {
+      "kind": "table",
+      "value": "Table (tab:jointfit)"
+     },
+     "quote": "Correlation coefficient   & \\multicolumn{3}{c|}{$-0.934$~($\\lambda'_+/\\lambda''_+$)} \n                           & \\multicolumn{2}{c|}{$0.374$} & \\multicolumn{2}{c|}{$0.354$} \\\\",
+     "file": "sources/arxiv/1808.09041/jointfit.tex",
+     "sha256": "b82b5a9244d1143cd529df92d4e2a08d7aed13aa51774b7f9e19129c00a1b321",
+     "label": "V"
+    }
+   ]
+  },
+  {
+   "key": "HPQCD-McLean2019",
+   "texkey": "McLean:2019qcx",
+   "inspire_recid": 1737717,
+   "arxiv": "1906.00701",
+   "arxiv_version": 2,
+   "doi": "10.1103/PhysRevD.101.074513",
+   "journal": "Phys.Rev.D 101 (2020) 074513",
+   "year": 2020,
+   "title": "$B_s\\to D_s \\ell\\nu$ Form Factors for the full $q^2$ range from Lattice QCD with non-perturbatively normalized currents",
+   "first_author": "McLean, E.",
+   "collaboration": null,
+   "arxiv_license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+   "quantity": "B_s -> D_s f_+ and f_0 over the full q^2 range, Nf=2+1+1 heavy-HISQ; BCL coefficients and covariance",
+   "use": "default for B_s -> D_s (FLAG 2024 reproduces the same table but not t_+, t_0, masses)",
+   "values": [
+    {
+     "quantity": "Convention: <D_s|V^mu|B_s> decomposition and f_+(0) = f_0(0)",
+     "kind": "convention",
+     "value": null,
+     "error": null,
+     "unit": "",
+     "locator": {
+      "kind": "equation",
+      "value": "Eqs. (vectorcurrent), (q20constraint)"
+     },
+     "quote": "\\langle D_s | V^{\\mu} | B_s \\rangle &= f_+^s(q^2) \\left[ p_{B_s}^{\\mu} + p_{D_s}^{\\mu} - {M_{B_s}^2 - M_{D_s}^2 \\over q^2} q^{\\mu} \\right] \\nonumber \\\\\n  &+ f_0^s(q^2) { M_{B_s}^2 - M_{D_s}^2 \\over q^2} q^{\\mu}.\n  \\label{eq:vectorcurrent}\n\\end{align}\nAnalyticity of this matrix element demands that\n\\begin{align}\n  f_+^s(0) = f_0^s(0).\n  \\label{eq:q20constraint}",
+     "file": "sources/arxiv/1906.00701/paper.tex",
+     "sha256": "f07cff4a4e5993995633a806b817944ba918c82b679af53edc4b39ead428fc0f",
+     "label": "V"
+    },
+    {
+     "quantity": "Convention: BCL form (N=3) with poles M_Bc0 = 6.704 GeV (f_0), M_Bc* = 6.329 GeV (f_+); z with t_0 = 0; t_+ = (M_Bs + M_Ds)^2 with 5.3669 and 1.9683 GeV",
+     "kind": "convention",
+     "value": null,
+     "error": null,
+     "unit": "",
+     "locator": {
+      "kind": "equation",
+      "value": "App. A, Eq. (BCLappendix)"
+     },
+     "quote": "&f^s_0(q^2) = {1\\over 1 - {q^2\\over M_{B_{c0}}^2} } \\sum_{n=0}^{2} a_n^0 z^n(q^2), \\\\\n  \\nonumber\n  &f^s_+(q^2) = {1\\over 1 - {q^2\\over M_{B_c^*}^2} } \\sum_{n=0}^{2} a_n^+ \\left( z^n(q^2) - {n\\over 3} (-1)^{n-3} z^3(q^2) \\right),  \\nonumber\n\\end{align}\nwhere the function $z(q^2)$ is defined by defined by\n\\begin{align}\n  z(q^2) = {\\sqrt{t_+ - q^2} - \\sqrt{t_+} \\over \\sqrt{t_+ - q^2} + \\sqrt{t_+} },\n\\end{align}\nand $t_+ = (M_{B_s}+M_{D_s})^2$. We take the PDG 2018 values for these masses, \n5.3669~GeV for the $B_s$ and 1.9683~GeV for the $D_s$~\\cite{Tanabashi:2018oca}.\nFor the position of the poles, we use $M_{B_{c0}} = 6.704$GeV \nand $M_{B_c^*} = 6.329$GeV.",
+     "file": "sources/arxiv/1906.00701/paper.tex",
+     "sha256": "f07cff4a4e5993995633a806b817944ba918c82b679af53edc4b39ead428fc0f",
+     "label": "V"
+    },
+    {
+     "quantity": "Convention: t_0 = 0 (main text)",
+     "kind": "convention",
+     "value": null,
+     "error": null,
+     "unit": "",
+     "locator": {
+      "kind": "section",
+      "value": "Sec. Kinematic Behaviour"
+     },
+     "quote": "Here $t_+ = (M_{H_s}+M_{D_s})^2$ and we choose $t_0$ to be $t_0 = 0$. \nThis $t_0$ choice means that $q^2=0$ maps to $z=0$ and \nthe fit functions simplify to $f_{0,+}^s(0) = a_0^{0,+}$.",
+     "file": "sources/arxiv/1906.00701/paper.tex",
+     "sha256": "f07cff4a4e5993995633a806b817944ba918c82b679af53edc4b39ead428fc0f",
+     "label": "V"
+    },
+    {
+     "quantity": "Constraint a_0^+ = a_0^0 imposed in the fit",
+     "kind": "convention",
+     "value": null,
+     "error": null,
+     "unit": "",
+     "locator": {
+      "kind": "section",
+      "value": "Sec. Heavy Quark Mass and Discretisation Effects"
+     },
+     "quote": "The fact that $f^s_+(0) = f^s_0(0) \\,(\\,\\Rightarrow a^+_0 = a^0_0)$ is \na powerful constraint within the heavy-HISQ approach. Since this relation \nmust be true at all $m_h$, it translates to constraints on the \nfit parameters; $d^+_{i000}=d^0_{i000} \\,\\forall \\,i$ and $\\rho^+_0 = \\rho^0_0$.We impose these constraints in the fit.",
+     "file": "sources/arxiv/1906.00701/paper.tex",
+     "sha256": "f07cff4a4e5993995633a806b817944ba918c82b679af53edc4b39ead428fc0f",
+     "label": "V"
+    },
+    {
+     "quantity": "BCL coefficients (means) a0^0, a1^0, a2^0, a0^+, a1^+, a2^+",
+     "value": 0.66574,
+     "error": null,
+     "unit": "",
+     "note": "a0^0 = 0.66574, a1^0 = -0.25944, a2^0 = -0.10636, a0^+ = 0.66574, a1^+ = -3.23599, a2^+ = -0.07478; errors from the covariance",
+     "locator": {
+      "kind": "table",
+      "value": "Table VIII (tab:coeffs), first row"
+     },
+     "quote": " & 0.66574 & -0.25944 & -0.10636 & 0.66574 & -3.23599 & -0.07478\\\\",
+     "file": "sources/arxiv/1906.00701/paper.tex",
+     "sha256": "f07cff4a4e5993995633a806b817944ba918c82b679af53edc4b39ead428fc0f",
+     "label": "V"
+    },
+    {
+     "quantity": "Covariance matrix of the BCL coefficients (upper triangle as printed; null below the diagonal)",
+     "matrix": [
+      [
+       0.00015,
+       0.00188,
+       0.0007,
+       0.00015,
+       0.00022,
+       3e-05
+      ],
+      [
+       null,
+       0.06129,
+       0.16556,
+       0.00188,
+       0.01449,
+       1e-05
+      ],
+      [
+       null,
+       null,
+       3.29493,
+       0.0007,
+       0.18757,
+       -0.00614
+      ],
+      [
+       null,
+       null,
+       null,
+       0.00015,
+       0.00022,
+       3e-05
+      ],
+      [
+       null,
+       null,
+       null,
+       null,
+       0.20443,
+       0.1008
+      ],
+      [
+       null,
+       null,
+       null,
+       null,
+       null,
+       4.04413
+      ]
+     ],
+     "names": [
+      "a0^0",
+      "a1^0",
+      "a2^0",
+      "a0^+",
+      "a1^+",
+      "a2^+"
+     ],
+     "note": "a covariance (not correlation); symmetric; singular because a0^0 = a0^+",
+     "locator": {
+      "kind": "table",
+      "value": "Table VIII (tab:coeffs)"
+     },
+     "quote": " & 0.00015 & 0.00188 & 0.00070 & 0.00015 & 0.00022 & 0.00003\\\\ [1ex]\n &  & 0.06129 & 0.16556 & 0.00188 & 0.01449 & 0.00001\\\\ [1ex]\n &  &  & 3.29493 & 0.00070 & 0.18757 & -0.00614\\\\ [1ex]\n &  &  &  & 0.00015 & 0.00022 & 0.00003\\\\ [1ex]\n &  &  &  &  & 0.20443 & 0.10080\\\\ [1ex]\n &  &  &  &  &  & 4.04413\\\\",
+     "file": "sources/arxiv/1906.00701/paper.tex",
+     "sha256": "f07cff4a4e5993995633a806b817944ba918c82b679af53edc4b39ead428fc0f",
+     "label": "V"
+    },
+    {
+     "quantity": "f_+(0) = f_0(0) and endpoint values",
+     "value": 0.666,
+     "error": 0.012,
+     "unit": "",
+     "note": "also f_+(q2max) = 1.209(42), f_0(q2max) = 0.917(15)",
+     "locator": {
+      "kind": "section",
+      "value": "App. A"
+     },
+     "quote": "$f^s_+(q^2_{\\text{max}})=1.209(42)$; $f^s_0(q^2_{\\text{max}})=0.917(15)$ \n(note that this value differs slightly from that in Eq.~(\\ref{eq:f0qmax}) \nbecause this value comes from a fit that includes all $q^2$ values); \n$f^s_+(q^2=0)=f_0(q^2=0)=0.666(12)$.",
+     "file": "sources/arxiv/1906.00701/paper.tex",
+     "sha256": "f07cff4a4e5993995633a806b817944ba918c82b679af53edc4b39ead428fc0f",
+     "label": "V"
+    }
+   ]
+  },
+  {
+   "key": "GKvD2018",
+   "texkey": "Gubernari:2018wyi",
+   "inspire_recid": 1701628,
+   "arxiv": "1811.00983",
+   "arxiv_version": 2,
+   "doi": "10.1007/JHEP01(2019)150",
+   "journal": "JHEP 01 (2019) 150",
+   "year": 2019,
+   "title": "$B\\to P$ and $B\\to V$ Form Factors from $B$-Meson Light-Cone Sum Rules beyond Leading Twist",
+   "first_author": "Gubernari, Nico",
+   "collaboration": null,
+   "arxiv_license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+   "quantity": "B -> D* (and pi, K, D, rho, K*) form factors from B-meson LCSR; BSZ fits with and without lattice; ancillary JSON with means, uncertainties and correlations",
+   "use": "default for B -> D* in the BSZ form (LCSR-Lattice file); LCSR-only file as alternative",
+   "values": [
+    {
+     "quantity": "Convention: B -> V form factors V, A1, A2, A0 (A3), T1, T2, T3; epsilon_0123 = +1; final state Dbar* for b -> c",
+     "kind": "convention",
+     "value": null,
+     "error": null,
+     "unit": "",
+     "locator": {
+      "kind": "equation",
+      "value": "Eqs. (BtoV:vector)-(BtoV:tensor5)"
+     },
+     "quote": "\\bra{V(k, \\eta)} \\bar{q}_1 \\gamma^\\mu b \\ket{B(p)}\n        & = \\epsilon^{\\mu\\nu\\rho\\sigma} \\eta^*_\\nu p_\\rho k_\\sigma \\frac{2 \\V{V}}{m_B + m_V}\\,,\\\\\n    \\label{eq:BtoV:axial}\n    \\bra{V(k, \\eta)} \\bar{q}_1 \\gamma^\\mu \\gamma_5 b \\ket{B(p)}\n        & = i \\eta^*_\\nu\\ \\bigg[g^{\\mu\\nu} (m_B + m_V) \\Aone{V} - \\frac{(p + k)^\\mu q^\\nu}{m_B + m_V}\\, \\Atwo{V}\\\\\n    \\nonumber\n        & \\qquad\\qquad  - q^\\mu q^\\nu \\frac{2 m_V}{q^2} \\left(A_3 - A_0\\right)\\bigg]\\,,\\\\\n    \\label{eq:BtoV:tensor}\n    \\bra{V(k, \\eta)} \\bar{q}_1  i \\sigma^{\\mu\\nu}\\, q_\\nu b \\ket{B(p)}\n        & = \\epsilon^{\\mu\\nu\\rho\\sigma} \\eta^*_\\nu p_\\rho k_\\sigma 2 \\Tone{V}\\,,\\\\\n    \\label{eq:BtoV:tensor5}\n    \\bra{V(k, \\eta)} \\bar{q}_1 i \\sigma^{\\mu\\nu}\\, q_\\nu \\gamma_5 b \\ket{B(p)}\n        & = i \\eta^*_\\nu \\bigg[\\left( g^{\\mu\\nu} (m_B^2 - m_V^2) - (p + k)^\\mu q^\\nu\\right) \\Ttwo{V}\\\\\n    \\nonumber\n        & \\qquad\\qquad +  q^\\nu \\left(q^\\mu - \\frac{q^2}{m_B^2 - m_V^2} (p + k)^\\mu\\right) \\Tthree{V}\\bigg]\\,,\n\\end{align}\nwith $\\eta$ representing the polarization of the vector meson, and we use the Bjorken-Drell convention with $\\epsilon_{0123} = +1$.\nIf the final state is either a $\\pi^0$ or a $\\rho^0$, the l.h.s. of \\refeqs{BtoP:vector}{BtoV:tensor5}\nhave to be multiplied with a factor of $\\sqrt{2}$.",
+     "file": "sources/arxiv/1811.00983/draft.tex",
+     "sha256": "c77d54299a90c1fd46d64228fdca11a04365cd892928a10e86f978835caa727c",
+     "label": "V"
+    },
+    {
+     "quantity": "Convention: q^2 = 0 identities A0 = A3, T1 = T2; definitions of A12 and T23",
+     "kind": "convention",
+     "value": null,
+     "error": null,
+     "unit": "",
+     "locator": {
+      "kind": "equation",
+      "value": "Sec. 2, eqs. after (BtoV:tensor5)"
+     },
+     "quote": "These are removed by the identities\n\\begin{align}\n    \\fp{P}(q^2 = 0)\n        & = \\fz{P}(q^2 = 0)\\,, &\n    \\Azero{V}(q^2 = 0)\n        & = \\Athree{V}(q^2 = 0)\\,.\n\\end{align}\nIn addition, the algebraic relations between $\\sigma^{\\mu\\nu}$ and $\\sigma^{\\mu\\nu}\\gamma_5$ give rise to the\nidentity\n\\begin{equation}\n    \\Tone{V}(q^2 = 0)\n        = \\Ttwo{V}(q^2 = 0)\\,.\n\\end{equation}\nIt is common to replace the form factors $\\Atwo{V}$ and $\\Tthree{V}$ with the linear combinations\n\\begin{align}\n    \\Aonetwo{V}   & \\equiv \\frac{(m_B+m_V)^2(m_B^2 - m_V^2 - q^2)A_1 - \\lambda (q^2) A_2}{16 m_B m_V^2 (m_B + m_V)}, \\\\\n    \\Ttwothree{V} & \\equiv \\frac{(m_B^2-m_V^2)(m_B^2 + 3m_V^2 - q^2)T_2 - \\lambda (q^2) T_3}{8 m_B m_V^2 (m_B - m_V)};\n\\end{align}\nwhere $\\lambda(q^2) \\equiv [(m_B+m_V)^2-q^2][(m_B-m_V)^2-q^2)]$ is the K\\\"all\\'en function.",
+     "file": "sources/arxiv/1811.00983/draft.tex",
+     "sha256": "c77d54299a90c1fd46d64228fdca11a04365cd892928a10e86f978835caa727c",
+     "label": "V"
+    },
+    {
+     "quantity": "Convention: BSZ parametrisation F = (1 - q^2/m_R^2)^-1 sum_{k=0}^{2} alpha_k (z - z(0))^k; t_+- = (m_B +- m_V)^2; t_0 = t_+(1 - sqrt(1 - t_-/t_+))",
+     "kind": "convention",
+     "value": null,
+     "error": null,
+     "unit": "",
+     "locator": {
+      "kind": "equation",
+      "value": "Eq. (BSZ-param) and following"
+     },
+     "quote": "F(q^2) \\equiv \\frac{1}{1 - q^2 / m_{R,F}^2}\\, \\sum_{k=0}^{2} \\alpha_k^{(F)} \\left[z(q^2) - z(0)\\right]^k\\,.\n\\end{equation}\nHere $m_{R,F}$ denotes the mass of sub-threshold resonances compatible with the quantum numbers of the\nform factor $F$, as listed in \\reftab{resonances}. We also apply the conformal map from $q^2$ to $z$:\n\\begin{equation}\n    z(t) \\equiv \\frac{\\sqrt{t_+ - t} - \\sqrt{t_+ - t_0}}{\\sqrt{t_+ - t} + \\sqrt{t_+ - t_0}}\\,,\n\\end{equation}\nwhere $t_\\pm = (m_B \\pm m_{P,V})^2$ and $t_0$ is a free parameter that governs the size of $z$ in\nthe semileptonic phase space. As in ref.~\\cite{Straub:2015ica} we use\n$t_0 \\equiv t_+ \\left(1 - \\sqrt{1 - t_- / t_+}\\right)$.",
+     "file": "sources/arxiv/1811.00983/draft.tex",
+     "sha256": "c77d54299a90c1fd46d64228fdca11a04365cd892928a10e86f978835caa727c",
+     "label": "V"
+    },
+    {
+     "quantity": "Convention: resonance masses; B_c column (b -> c): A0 6.275, (f_+, f_T, V, T1) 6.330, (A1, A12, T2, T23) 6.767 GeV; f_0 6.420 GeV",
+     "kind": "convention",
+     "value": null,
+     "error": null,
+     "unit": "",
+     "locator": {
+      "kind": "table",
+      "value": "Table (tab:resonances)"
+     },
+     "quote": "$0^-$ & $\\Azero{V}$                                            & 5.279          & 5.336        & 6.275 \\\\\\hline\n        $0^+$ & $\\fz{P}$                                               & 5.540          & 5.630        & 6.420 \\\\\\hline\n        $1^-$ & $\\fp{P}$, $\\fT{P}$, $\\V{V}$, $\\Tone{V}$                & 5.325          & 5.412        & 6.330 \\\\\\hline\n        $1^+$ & $\\Aone{V}$, $\\Aonetwo{V}$, $\\Ttwo{V}$, $\\Ttwothree{V}$ & 5.724          & 5.829        & 6.767 \\\\\\hline",
+     "file": "sources/arxiv/1811.00983/draft.tex",
+     "sha256": "c77d54299a90c1fd46d64228fdca11a04365cd892928a10e86f978835caa727c",
+     "label": "V"
+    },
+    {
+     "quantity": "Ancillary file B->D* LCSR+lattice (JSON keys 'central', 'uncertainty', 'correlation'; A12 and T2 have no a0)",
+     "value": 0.6759274184148141,
+     "error": null,
+     "unit": "",
+     "note": "central A0.a0 shown as a spot value; the file holds 19 coefficients (A0, A1, V, T1, T23: a0..a2; A12, T2: a1, a2), their 1-sigma 'uncertainty', and 'correlation' blocks keyed '<F1><F2>' -> '<ai><aj>'",
+     "locator": {
+      "kind": "listing",
+      "value": "anc/BDstar_LCSR-Lattice.json, central.A0"
+     },
+     "quote": "\"central\": {\n        \"T23\": {\n            \"a1\": 0.5855443911134184,\n            \"a2\": 4.667079193615467,\n            \"a0\": 0.806230464649646\n        },\n        \"A0\": {\n            \"a1\": -2.663700079984666,\n            \"a2\": 9.24495323738047,\n            \"a0\": 0.6759274184148141",
+     "file": "sources/arxiv/1811.00983/anc/BDstar_LCSR-Lattice.json",
+     "sha256": "4f9591c1f2273848d5d2add996b600e91d4c541088ddcb95f71f884329d418d8",
+     "label": "V"
+    },
+    {
+     "quantity": "Ancillary file: uncertainty of A0.a0 in the LCSR+lattice fit",
+     "value": 0.0808876366190005,
+     "error": null,
+     "unit": "",
+     "locator": {
+      "kind": "listing",
+      "value": "anc/BDstar_LCSR-Lattice.json, uncertainty.A0"
+     },
+     "quote": "\"uncertainty\": {\n        \"T23\": {\n            \"a1\": 3.644391367282415,\n            \"a2\": 57.422246099903546,\n            \"a0\": 0.09270560375498305\n        },\n        \"A0\": {\n            \"a1\": 3.2589476757157074,\n            \"a2\": 45.87705696547663,\n            \"a0\": 0.0808876366190005",
+     "file": "sources/arxiv/1811.00983/anc/BDstar_LCSR-Lattice.json",
+     "sha256": "4f9591c1f2273848d5d2add996b600e91d4c541088ddcb95f71f884329d418d8",
+     "label": "V"
+    },
+    {
+     "quantity": "Ancillary file B->D* LCSR only",
+     "value": 0.599986664237791,
+     "error": null,
+     "unit": "",
+     "note": "central A1.a0 (LCSR only) as spot value",
+     "locator": {
+      "kind": "listing",
+      "value": "anc/BDstar_LCSR.json, central.A1"
+     },
+     "quote": "\"central\": {\n        \"T2\": {\n            \"a2\": -0.4904037070379432,\n            \"a1\": 1.585024376626186\n        },\n        \"A12\": {\n            \"a2\": -0.2245847149849823,\n            \"a1\": 0.2290328090903999\n        },\n        \"A1\": {\n            \"a1\": 0.9206797471679162,\n            \"a2\": 0.804639222042595,\n            \"a0\": 0.599986664237791",
+     "file": "sources/arxiv/1811.00983/anc/BDstar_LCSR.json",
+     "sha256": "a2e611ebef2070f3a839c62c2174acedf5d333f6aa27a09d957198a52f71fd1e",
+     "label": "V"
+    },
+    {
+     "quantity": "B -> D* form-factor ratios at q^2 = 0 (R0, R1, R2)",
+     "value": 1.117,
+     "error": 0.061,
+     "unit": "",
+     "note": "R0 = A0/A1 = 1.117(61), R1 = V/A1 = 1.151(114), R2 = A2/A1 = 0.856(76)",
+     "locator": {
+      "kind": "section",
+      "value": "Sec. 4 (B -> D*)"
+     },
+     "quote": "R_0(q^2 \\!=\\! 0)\n        & = 1.117 \\pm 0.061\\,, &\n    R_1(q^2 \\!=\\! 0)\n        & = 1.151 \\pm 0.114\\,, \\\\\n    R_2(q^2 \\!=\\! 0)\n        & = 0.856 \\pm 0.076\\,.",
+     "file": "sources/arxiv/1811.00983/draft.tex",
+     "sha256": "c77d54299a90c1fd46d64228fdca11a04365cd892928a10e86f978835caa727c",
+     "label": "V"
+    },
+    {
+     "quantity": "B and D* masses used in t_+- and in the A12(0) = (m_B^2 - m_V^2)/(8 m_B m_V) A0(0) constraint for the ancillary fits",
+     "kind": "convention",
+     "value": null,
+     "error": null,
+     "unit": "",
+     "locator": {
+      "kind": "section",
+      "value": "not stated in 1811.00983; the JSON format follows Straub:2015ica (flavio), whose masses would have to be read from flavio/BSZ"
+     },
+     "label": "U"
+    }
+   ]
+  },
+  {
+   "key": "BESIII-2026-DKstar",
+   "texkey": "BESIII:2026txt",
+   "inspire_recid": 3125677,
+   "arxiv": "2603.04136",
+   "arxiv_version": 1,
+   "doi": "10.1103/9mzg-5jvr",
+   "journal": "Phys.Rev.D 114 (2026) L071101",
+   "year": 2026,
+   "title": "Precise measurement of the form factors in <math display=\"inline\"><msup><mi>D</mi><mn>0</mn></msup><mo stretchy=\"false\">→</mo><msup><mi>K</mi><mo>*</mo></msup><mo stretchy=\"false\">(</mo><mn>892</mn><msup><mo stretchy=\"false\">)</mo><mo>-</mo></msup><msup><mo>ℓ</mo><mo>+</mo></msup><msub><mi>ν</mi><mo>ℓ</mo></msub></math> and observation of <math display=\"inline\"><msup><mi>D</mi><mn>0</mn></msup><mo stretchy=\"false\">→</mo><msubsup><mi>K</mi><mn>2</mn><mo>*</mo></msubsup><mo stretchy=\"false\">(</mo><mn>1430</mn><msup><mo stretchy=\"false\">)</mo><mo>-</mo></msup><msup><mo>ℓ</mo><mo>+</mo></msup><msub><mi>ν</mi><mo>ℓ</mo></msub></math>",
+   "first_author": "Ablikim, Medina",
+   "collaboration": "BESIII",
+   "arxiv_license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+   "quantity": "D0 -> K*(892)- l+ nu form-factor ratios r_V, r_2 and A_1(0) (BESIII, 20.3 fb^-1)",
+   "use": "default for D -> K* (measured; single-pole q^2 dependence whose pole masses are in the supplement)",
+   "values": [
+    {
+     "quantity": "r_V = V(0)/A_1(0) (abstract)",
+     "value": 1.444,
+     "error": null,
+     "unit": "",
+     "error_note": "0.026 stat, 0.010 syst (abstract); Table I gives 0.011 syst",
+     "locator": {
+      "kind": "section",
+      "value": "Abstract"
+     },
+     "quote": "$r_{V} = V(0)/A_1(0) = 1.444 \\pm 0.026_{\\rm stat} \\pm 0.010_{\\rm syst}$, $r_{2} = A_2(0)/A_1(0) = 0.752 \\pm 0.020_{\\rm stat} \\pm 0.004_{\\rm syst}$, and $A_1(0)=0.618\\pm0.002_{\\rm stat} \\pm0.004_{\\rm syst}$, where $V(0)$ is the vector form factor and $A_{1,2}(0)$ are the axial-vector form factors evaluated at $q^2=0$.",
+     "file": "sources/arxiv/2603.04136/Draft.tex",
+     "sha256": "37b2efe768d10ecc1d43133f463e21b22c95c9659379471492a30642467b9a2a",
+     "label": "V"
+    },
+    {
+     "quantity": "r_V, r_2 (Table I)",
+     "value": 0.752,
+     "error": null,
+     "unit": "",
+     "error_note": "r_2: 0.020 stat, 0.004 syst",
+     "locator": {
+      "kind": "table",
+      "value": "Table I (tab:FitResults)"
+     },
+     "quote": "$r_V$                 &  $1.444\\pm0.026\\pm0.011$  \\\\\n$r_2$                 &  $0.752\\pm0.020\\pm0.004$  \\\\",
+     "file": "sources/arxiv/2603.04136/Draft.tex",
+     "sha256": "37b2efe768d10ecc1d43133f463e21b22c95c9659379471492a30642467b9a2a",
+     "label": "V"
+    },
+    {
+     "quantity": "A_1(0) using tau_D0 = 410.3(1.0) fs and |V_cs| = 0.97435(16)",
+     "value": 0.618,
+     "error": null,
+     "unit": "",
+     "error_note": "0.002 stat, 0.004 syst",
+     "locator": {
+      "kind": "section",
+      "value": "Summary"
+     },
+     "quote": "Taking into account the $D^0$ lifetime, \n$\\tau_{D^0}=410.3\\pm1.0~{\\rm fs}$, and $|V_{cs}|=0.97435\\pm0.00016$~\\cite{pdg24}, we obtain $A_1(0)=0.618\\pm0.002_{\\rm stat} \\pm0.004_{\\rm syst}$.",
+     "file": "sources/arxiv/2603.04136/Draft.tex",
+     "sha256": "37b2efe768d10ecc1d43133f463e21b22c95c9659379471492a30642467b9a2a",
+     "label": "V"
+    },
+    {
+     "quantity": "Correlation r_V-r_2",
+     "matrix": [
+      [
+       1.0,
+       -0.17
+      ],
+      [
+       -0.17,
+       1.0
+      ]
+     ],
+     "names": [
+      "r_V",
+      "r_2"
+     ],
+     "locator": {
+      "kind": "figure",
+      "value": "Fig. comparison caption"
+     },
+     "quote": "The correlation coefficient between the measured $r_V$ and $r_2$ is $-0.17$.",
+     "file": "sources/arxiv/2603.04136/Draft.tex",
+     "sha256": "37b2efe768d10ecc1d43133f463e21b22c95c9659379471492a30642467b9a2a",
+     "label": "V"
+    },
+    {
+     "quantity": "P-wave form-factor q^2 dependence (pole masses M_V, M_A) used in the fit",
+     "kind": "convention",
+     "value": null,
+     "error": null,
+     "unit": "",
+     "locator": {
+      "kind": "section",
+      "value": "Supplemental Material (not in the arXiv source)"
+     },
+     "label": "U"
+    }
+   ]
+  },
+  {
+   "key": "Lin2025-LCSR",
+   "texkey": "Lin:2025cmn",
+   "inspire_recid": 2917782,
+   "arxiv": "2505.01329",
+   "arxiv_version": 2,
+   "doi": "10.1103/jp8y-j9g8",
+   "journal": "Phys.Rev.D 111 (2025) 113005",
+   "year": 2025,
+   "title": "Semileptonic decays of <math display=\"inline\"><mi>D</mi><mo stretchy=\"false\">→</mo><mi>ρ</mi><msup><mi>l</mi><mo>+</mo></msup><mi>ν</mi></math> and <math display=\"inline\"><msub><mi>D</mi><mrow><mo stretchy=\"false\">(</mo><mi>s</mi><mo stretchy=\"false\">)</mo></mrow></msub><mo stretchy=\"false\">→</mo><msup><mi>K</mi><mo>*</mo></msup><msup><mi>l</mi><mo>+</mo></msup><mi>ν</mi></math> from light-cone sum rules",
+   "first_author": "Lin, Wang",
+   "collaboration": null,
+   "arxiv_license": "http://creativecommons.org/licenses/by/4.0/",
+   "quantity": "D -> rho, D_s -> K*, D -> K* form factors from light-cone sum rules (twist 5), z-series fit coefficients without uncertainties",
+   "use": "alternative for D -> K* (theory); r_V is 2.5 sigma above BESIII; coefficients carry no uncertainties or correlations",
+   "values": [
+    {
+     "quantity": "Convention: D -> V matrix element of qbar' gamma^mu(1-gamma5) c (sign convention differs from BSZ)",
+     "kind": "convention",
+     "value": null,
+     "error": null,
+     "unit": "",
+     "locator": {
+      "kind": "equation",
+      "value": "Eqs. (FFs-def1), (Lor.operators)"
+     },
+     "quote": "\\beq \\langle V(p, \\eta^\\ast) \\vert \\Gamma^\\mu \\vert D(p_D) \\rangle = &-\\left( m_D + m_V \\right) \\mathcal{O}_{A_1}^\\mu  A_1(q^2) +  \\dfrac{\\mathcal{O}_{A_2}^\\mu}{m_D + m_V} A_2(q^2) \\non\n&+ \\dfrac{2m_V}{q^2}\\mathcal{O}_{A_3}^\\mu \\left( A_3(q^2) - A_0(q^2) \\right) - \\dfrac{\\mathcal{O}^\\mu_V}{m_D +m_V} V(q^2). \\label{eq:FFs-def1} \\eeq\nwhere $\\Gamma^\\mu = {\\bar q}^\\prime \\gamma^\\mu \\left( 1 - \\gamma_5 \\right) c$ with $q^\\prime\\in\\{d,s\\}$, and the Lorentz operators are given by\n\\begin{align}\n    \\mathcal{O}_{A_1}^\\mu = i \\eta^{\\ast \\mu}\n    \\ ,\\quad  \\mathcal{O}_{A_2}^\\mu =i \\left( p_D +p \\right)^\\mu\\eta^\\ast \\cdot q\\ ,\\quad\n    \\mathcal{O}_{A_3}^\\mu =i q^\\mu (\\eta^\\ast \\cdot q)\n    \\ ,\\quad\n   \\mathcal{O}^\\mu_V= -2 \\varepsilon^{\\mu\\nu\\rho\\sigma} \\eta^\\ast_\\nu q_{\\rho} p_\\sigma \\ .\\label{eq.Lor.operators}",
+     "file": "sources/arxiv/2505.01329/Ds2Vlnu.tex",
+     "sha256": "cc7e43bd86d09e13ffde1086bd47de8cda609f66554139ebc5ca68a4464958cd",
+     "label": "V"
+    },
+    {
+     "quantity": "Convention: z-series F = P(q^2) sum_k alpha_k [z - z(0)]^k, t_+- = (m_D +- m_V)^2, t_0 = t_+(1 - sqrt(1 - t_-/t_+)), truncated at third order",
+     "kind": "convention",
+     "value": null,
+     "error": null,
+     "unit": "",
+     "locator": {
+      "kind": "section",
+      "value": "Sec. 'Form factors in the whole kinematical region'"
+     },
+     "quote": "\\beq F_i(q^2) = P_i(q^2)\\sum_k\\alpha_k^i\\left[z(q^2)-z(0) \\right]^k. \\eeq\nThe BCL parametrization corresponds to a combination of nearest pole dominance and a complex $z$-series expansion with \n\\beq\nP_i(q^2) = \\frac{1}{1 - q^2/m_{R,i}^2}\\ , \\quad\nz(q^2) = \\frac{\\sqrt{t_{+} - q^2} - \\sqrt{t_{+} - t_{0}}}{\\sqrt{t_{+} - q^2} + \\sqrt{t_{+} - t_{0}}}\\ ,\n\\eeq\nwhere $m_{R,i}$ denotes the lowest pole in the spectrum, and the $t$-variables are defined by\n\\begin{align}\n   t_{\\pm} = (m_D \\pm m_V)^2\\ ,\\quad t_0 = t_+(1 - \\sqrt{1 - t_-/t_+}) \\ .\n\\end{align} \nThe third column of Table~\\ref{tab:mDVR} shows the masses of the lowest excited states of various $J^P$ quantum numbers. In practice, the series in the BCL parametrization should be truncated at certain order. In our case, the truncation is done at the third order. The coefficients $a_i$'s are unknown constants and are fixed by fitting to the LCSR predictions. Fit results of the coefficients for $D\\to \\rho$, $D_s\\to K^\\ast$ and $D\\to K^\\ast$ are collected in Table~\\ref{tab:mDVR}.",
+     "file": "sources/arxiv/2505.01329/Ds2Vlnu.tex",
+     "sha256": "cc7e43bd86d09e13ffde1086bd47de8cda609f66554139ebc5ca68a4464958cd",
+     "label": "V"
+    },
+    {
+     "quantity": "D -> K* z-series coefficients and poles (c -> s: A0 1.97, V 2.12, A1/A2 2.46 GeV)",
+     "value": 0.89,
+     "error": null,
+     "unit": "",
+     "note": "D -> K* V: a1 = 0.89, a2 = -3.57, a3 = 29.9; A0: 0.58, -2.05, -4.01; A1: 0.50, 0.61, -22.1; A2: 0.34, -1.45, 4.14. a_1 is the q^2 = 0 value (V/A1 = 0.89/0.50 = 1.78 = r_V); no uncertainties",
+     "locator": {
+      "kind": "table",
+      "value": "Table (tab:mDVR)"
+     },
+     "quote": "$A_0$ \\quad & $0^-$ & $1.97$ & $1.87$ & \\quad $0.46$ & $-1.11$ & $18.4$ \\quad & \\quad $0.54$ & $-2.15$ & $10.3$ \\quad & \\quad $0.58$ & $-2.05$ & $-4.01$ \\quad \\\\\n$V$ \\quad & $1^-$ & $2.12$  & $2.01$ & \\quad $0.58$ & $-2.33$ & $24.2$ \\quad & \\quad $0.82$ & $-3.30$ & $34.0$ \\quad & \\quad $0.89$ & $-3.57$ & $~29.9$ \\quad \\\\ \n$A_1$\\quad & $1^+$ & $2.46$  & $2.43$ & \\quad $0.36$ & $0.31$ & $-6.18$ \\quad & \\quad $0.42$ & $0.42$ & $-20.2$ \\quad  & \\quad $0.50$ & $0.61$ & $-22.1$ \\quad \\\\\n$A_2$ \\quad & $1^+$ & $2.46$  & $2.43$ & \\quad $0.20$ & $-0.49$ & $-7.06$ \\quad & \\quad $0.21$ & $-0.23$ & $-16.9$ \\quad & \\quad $0.34$ & $-1.45$ & $ 4.14$ \\quad \\\\",
+     "file": "sources/arxiv/2505.01329/Ds2Vlnu.tex",
+     "sha256": "cc7e43bd86d09e13ffde1086bd47de8cda609f66554139ebc5ca68a4464958cd",
+     "label": "V"
+    },
+    {
+     "quantity": "r_V and r_2 for D -> K* (this work) and quenched lattice (Abada 2002)",
+     "value": 1.78,
+     "error": 0.13,
+     "unit": "",
+     "note": "this work r_2 = 0.68(+0.11,-0.09); LQCD Abada:2002ie r_V = 1.47(+0.14,-0.13), r_2 = 0.60(7)",
+     "locator": {
+      "kind": "table",
+      "value": "Table (tab:ff-ratios)"
+     },
+     "quote": "This work \\quad & \\quad $1.64^{+0.11}_{-0.17}$ \\quad & \\quad $0.56^{+0.11}_{-0.16}$ \\quad & \\quad $1.95^{+0.28}_{-0.16}$ \\quad & \\quad $0.50^{+0.13}_{-0.20}$ \\quad & \\quad $1.78\\pm0.13$ \\quad & \\quad $0.68^{+0.11}_{-0.09}$ \\quad \\\\ \nLCSR2006 \\cite{Wu:2006rd} \\quad & \\quad $1.34^{+0.16}_{-0.13}$ \\quad & \\quad $0.62\\pm0.08$ \\quad & \\quad $1.31^{+0.19}_{-0.16}$ \\quad & \\quad $0.53^{+0.09}_{-0.16}$ \\quad & \\quad $1.39^{+0.09}_{-0.10}$ \\quad & \\quad $0.60^{+0.09}_{-0.08}$ \\quad \\\\ \nQM \\cite{Melikhov:2000yu} \\quad & \\quad $1.53$ \\quad & \\quad $0.83$ \\quad & \\quad $1.82$ \\quad & \\quad $0.74$ \\quad & \\quad $1.56$ \\quad & \\quad $0.74$ \\quad \\\\ \nLFQM \\cite{Verma:2011yw} \\quad & \\quad $1.47$ \\quad & \\quad $0.78$ \\quad & \\quad $1.55$ \\quad & \\quad $0.82$ \\quad & \\quad $1.36$ \\quad & \\quad $0.82$ \\quad \\\\ \nLEChQM \\cite{Palmer:2013yia} \\quad & \\quad $1.47$ \\quad & \\quad $0.84$ \\quad & \\quad $1.53$ \\quad & \\quad $0.91$ \\quad & \\quad $1.56$ \\quad & \\quad $0.89$ \\quad \\\\ \nHChPT \\cite{Fajfer:2005ug} \\quad & \\quad $1.72$ \\quad & \\quad $0.51$ \\quad & \\quad $1.93$ \\quad & \\quad $0.55$ \\quad & \\quad $1.60$ \\quad & \\quad $0.50$ \\quad \\\\ \nLQCD \\cite{Abada:2002ie} \\quad & \\quad $1.69$ \\quad & \\quad $0.85$ \\quad & \n\\quad --- \\quad & \\quad --- \\quad & \\quad $1.47^{+0.14}_{-0.13}$ \\quad & \\quad $0.60\\pm0.07$ \\quad \\\\",
+     "file": "sources/arxiv/2505.01329/Ds2Vlnu.tex",
+     "sha256": "cc7e43bd86d09e13ffde1086bd47de8cda609f66554139ebc5ca68a4464958cd",
+     "label": "V"
+    }
+   ]
+  },
+  {
+   "key": "Abada2002-lattice",
+   "texkey": "Abada:2002ie",
+   "inspire_recid": 594847,
+   "arxiv": "hep-lat/0209116",
+   "arxiv_version": 1,
+   "doi": "10.1016/S0920-5632(03)01643-8",
+   "journal": "Nucl.Phys.B Proc.Suppl. 119 (2003) 625",
+   "year": 2003,
+   "title": "Heavy to light vector meson semileptonic decays",
+   "first_author": "Abada, A.",
+   "collaboration": "SPQcdR",
+   "arxiv_license": "http://arxiv.org/licenses/assumed-1991-2003/",
+   "quantity": "Quenched lattice D -> K* (and heavy-to-light vector) form factors, Lattice 2002 proceedings",
+   "use": "not usable as default: quenched, proceedings, no q^2 parametrisation with errors read here; ratios known only through Lin 2025 Table",
+   "values": [
+    {
+     "quantity": "D -> K* form factors (quenched)",
+     "value": null,
+     "error": null,
+     "unit": "",
+     "locator": {
+      "kind": "section",
+      "value": "hep-lat/0209116 not downloaded; r_V, r_2 read via Lin 2025 Table (tab:ff-ratios)"
+     },
+     "label": "U"
+    }
+   ]
+  },
+  {
+   "key": "Sirlin1982",
+   "texkey": "Sirlin:1981ie",
+   "inspire_recid": 166593,
+   "arxiv": null,
+   "arxiv_version": null,
+   "doi": "10.1016/0550-3213(82)90303-0",
+   "journal": "Nucl.Phys.B 196 (1982) 83",
+   "year": 1982,
+   "title": "Large m(W), m(Z) Behavior of the O(alpha) Corrections to Semileptonic Processes Mediated by W",
+   "first_author": "Sirlin, A.",
+   "collaboration": null,
+   "arxiv_license": null,
+   "quantity": "Leading short-distance O(alpha) correction to semileptonic processes, universal log ln(M_Z/mu)",
+   "use": "formula origin; the formula is taken as restated in Cirigliano et al. 2012 (RMP), since no source text was read",
+   "values": [
+    {
+     "quantity": "S_EW = 1 + (2 alpha/pi) ln(M_Z/mu) as written in Sirlin 1982",
+     "kind": "formula",
+     "value": null,
+     "error": null,
+     "unit": "",
+     "locator": {
+      "kind": "section",
+      "value": "Nucl. Phys. B196 (1982) 83, no arXiv version; not read"
+     },
+     "label": "U"
+    }
+   ]
+  },
+  {
+   "key": "MarcianoSirlin1993",
+   "texkey": "Marciano:1993sh",
+   "inspire_recid": 359732,
+   "arxiv": null,
+   "arxiv_version": null,
+   "doi": "10.1103/PhysRevLett.71.3629",
+   "journal": "Phys.Rev.Lett. 71 (1993) 3629",
+   "year": 1993,
+   "title": "Radiative corrections to pi(lepton 2) decays",
+   "first_author": "Marciano, William J.",
+   "collaboration": null,
+   "arxiv_license": null,
+   "quantity": "Radiative corrections to pi_l2 (C_pi, F(x), leading-log resummation, R_e/mu)",
+   "use": "formula origin for pi_l2/K_l2 radiative corrections; numbers are taken from later sources that quote it",
+   "values": [
+    {
+     "quantity": "Gamma(pi -> l nu (gamma)) radiative factor and C_pi, F(x) as written in Marciano-Sirlin 1993",
+     "kind": "formula",
+     "value": null,
+     "error": null,
+     "unit": "",
+     "locator": {
+      "kind": "section",
+      "value": "PRL 71 (1993) 3629, no arXiv version; not read"
+     },
+     "label": "U"
+    },
+    {
+     "quantity": "S_EW leading-log resummed value",
+     "value": null,
+     "error": null,
+     "unit": "",
+     "locator": {
+      "kind": "section",
+      "value": "PRL 71 (1993) 3629; not read"
+     },
+     "label": "U"
+    }
+   ]
+  },
+  {
+   "key": "Marciano2004",
+   "texkey": "Marciano:2004uf",
+   "inspire_recid": 645325,
+   "arxiv": "hep-ph/0402299",
+   "arxiv_version": 1,
+   "doi": "10.1103/PhysRevLett.93.231803",
+   "journal": "Phys.Rev.Lett. 93 (2004) 231803",
+   "year": 2004,
+   "title": "Precise determination of |V(us)| from lattice calculations of pseudoscalar decay constants",
+   "first_author": "Marciano, William J.",
+   "collaboration": null,
+   "arxiv_license": "http://arxiv.org/licenses/assumed-1991-2003/",
+   "quantity": "pi_l2, K_l2 rate formulas with (1 + alpha/pi C_P), C_pi - C_K, K_mu2/pi_mu2 radiative factor",
+   "use": "formula: K_mu2/pi_mu2 ratio with radiative factor; cross-check of FlaviaNet delta_EM",
+   "values": [
+    {
+     "quantity": "Formula: Gamma(P -> mu nu (gamma)) = G^2|V|^2/(8 pi) f_P^2 m_P m_mu^2 (1 - m_mu^2/m_P^2)^2 [1 + alpha/pi C_P] (f_pi ~ 130 MeV)",
+     "kind": "formula",
+     "value": null,
+     "error": null,
+     "unit": "",
+     "locator": {
+      "kind": "equation",
+      "value": "Eqs. (9), (10)"
+     },
+     "quote": "\\Gamma(\\pi\\to\\mu\\bar\\nu_\\mu(\\gamma)) & = & \\frac{G^2_\\mu |V_{ud}|^2}{8\\pi} f^2_\\pi m_\\pi m^2_\\mu \\left( 1-\\frac{m^2_\\mu}{m^2_\\pi} \\right)^2 \\left[1+ \\frac{\\alpha}{\\pi} C_\\pi\\right] \\label{eqnine} \\\\\n\\Gamma(K\\to\\mu\\bar\\nu_\\mu(\\gamma)) & = & \\frac{G^2_\\mu |V_{us}|^2}{8\\pi} f^2_K m_K m^2_\\mu \\left( 1-\\frac{m^2_\\mu}{m^2_K} \\right)^2 \\left[1+ \\frac{\\alpha}{\\pi} C_K\\right] \\label{eqten}",
+     "file": "sources/arxiv/hep-ph/0402299/precise.tex",
+     "sha256": "59a7f8887f0e016f61fe770b3c0092da630f7f8776d05989fc81313c2b68f538",
+     "label": "V"
+    },
+    {
+     "quantity": "Short-distance correction +2.4%, universal for pi and K",
+     "value": 2.4,
+     "error": null,
+     "unit": "%",
+     "locator": {
+      "kind": "section",
+      "value": "text after Eq. (11)"
+     },
+     "quote": "The largest radiative corrections in eqs.~(\\ref{eqnine}) and (\\ref{eqten}) are $+2.4\\%$ short-distance effects which are the same (universal) for $C_\\pi$ and $C_K$ \\cite{sirlin,marcthree}.",
+     "file": "sources/arxiv/hep-ph/0402299/precise.tex",
+     "sha256": "59a7f8887f0e016f61fe770b3c0092da630f7f8776d05989fc81313c2b68f538",
+     "label": "V"
+    },
+    {
+     "quantity": "C_pi - C_K",
+     "value": 3.0,
+     "error": 1.5,
+     "unit": "",
+     "locator": {
+      "kind": "equation",
+      "value": "Eq. (12)"
+     },
+     "quote": "C_\\pi - C_K = 3.0 \\pm 1.5",
+     "file": "sources/arxiv/hep-ph/0402299/precise.tex",
+     "sha256": "59a7f8887f0e016f61fe770b3c0092da630f7f8776d05989fc81313c2b68f538",
+     "label": "V"
+    },
+    {
+     "quantity": "Radiative factor in Gamma(K_mu2)/Gamma(pi_mu2)",
+     "value": 0.993,
+     "error": 0.0035,
+     "unit": "",
+     "locator": {
+      "kind": "equation",
+      "value": "Eq. (13)"
+     },
+     "quote": "& & \\times (0.9930(35))",
+     "file": "sources/arxiv/hep-ph/0402299/precise.tex",
+     "sha256": "59a7f8887f0e016f61fe770b3c0092da630f7f8776d05989fc81313c2b68f538",
+     "label": "V"
+    }
+   ]
+  },
+  {
+   "key": "CiriglianoRosell2007-PRL",
+   "texkey": "Cirigliano:2007xi",
+   "inspire_recid": 756516,
+   "arxiv": "0707.3439",
+   "arxiv_version": 1,
+   "doi": "10.1103/PhysRevLett.99.231801",
+   "journal": "Phys.Rev.Lett. 99 (2007) 231801",
+   "year": 2007,
+   "title": "Two-loop effective theory analysis of pi (K) ---> e anti-nu/e [gamma] branching ratios",
+   "first_author": "Cirigliano, Vincenzo",
+   "collaboration": null,
+   "arxiv_license": "http://arxiv.org/licenses/assumed-1991-2003/",
+   "quantity": "R_e/mu^(pi) and R_e/mu^(K) to O(e^2 p^4) in ChPT",
+   "use": "default for R_e/mu (pi and K); tests the lepton-mass dependence of the leptonic rate formulas",
+   "values": [
+    {
+     "quantity": "Convention: R_e/mu = R^(0) [1 + Delta_e2p2 + Delta_e2p4 + ...], R^(0) = (m_e^2/m_mu^2)((m_P^2 - m_e^2)/(m_P^2 - m_mu^2))^2",
+     "kind": "formula",
+     "value": null,
+     "error": null,
+     "unit": "",
+     "locator": {
+      "kind": "equation",
+      "value": "Eq. (eq:R0)"
+     },
+     "quote": "R_{e/\\mu}^{(P)} &= & R_{e/\\mu}^{(0),(P)}   \n\\, \\Bigg[   1 + \n\\Delta_{e^2 p^2}^{(P)} +   \\Delta_{e^2 p^4}^{(P)}  + \\Delta_{e^2 p^6}^{(P)}   +  ...  \n\\Bigg]  \\ \\ \\ \\  \\\\  \nR_{e/\\mu}^{(0),(P)} & =& \\frac{m_e^2}{m_\\mu^2}  \\left(  \\frac{m_P^2 - m_e^2}{m_P^2 - m_\\mu^2} \n \\right)^2  ~. \n\\label{eq:R0}",
+     "file": "sources/arxiv/0707.3439/letter.tex",
+     "sha256": "92841a593ed045a123b3aede088d87ee8e8fb965fff13a5c6a68214e819b772d",
+     "label": "V"
+    },
+    {
+     "quantity": "R_e/mu^(pi)",
+     "value": 1.2352,
+     "error": 0.0001,
+     "unit": "1e-4",
+     "locator": {
+      "kind": "section",
+      "value": "Abstract"
+     },
+     "quote": "finding  $R_{e/\\mu}^{(\\pi)} = ( 1.2352 \\pm 0.0001 ) \\times 10^{-4}$  \nand  $R_{e/\\mu}^{(K)} = ( 2.477 \\pm 0.001 ) \\times 10^{-5}$.",
+     "file": "sources/arxiv/0707.3439/letter.tex",
+     "sha256": "92841a593ed045a123b3aede088d87ee8e8fb965fff13a5c6a68214e819b772d",
+     "label": "V"
+    },
+    {
+     "quantity": "R_e/mu^(K)",
+     "value": 2.477,
+     "error": 0.001,
+     "unit": "1e-5",
+     "locator": {
+      "kind": "section",
+      "value": "Abstract"
+     },
+     "quote": "finding  $R_{e/\\mu}^{(\\pi)} = ( 1.2352 \\pm 0.0001 ) \\times 10^{-4}$  \nand  $R_{e/\\mu}^{(K)} = ( 2.477 \\pm 0.001 ) \\times 10^{-5}$.",
+     "file": "sources/arxiv/0707.3439/letter.tex",
+     "sha256": "92841a593ed045a123b3aede088d87ee8e8fb965fff13a5c6a68214e819b772d",
+     "label": "V"
+    }
+   ]
+  },
+  {
+   "key": "CiriglianoRosell2007-JHEP",
+   "texkey": "Cirigliano:2007ga",
+   "inspire_recid": 756946,
+   "arxiv": "0707.4464",
+   "arxiv_version": 1,
+   "doi": "10.1088/1126-6708/2007/10/005",
+   "journal": "JHEP 10 (2007) 005",
+   "year": 2007,
+   "title": "pi/K ---> e anti-nu(e) branching ratios to O(e**2 p**4) in Chiral Perturbation Theory",
+   "first_author": "Cirigliano, Vincenzo",
+   "collaboration": null,
+   "arxiv_license": "http://arxiv.org/licenses/assumed-1991-2003/",
+   "quantity": "Full O(e^2 p^4) analysis of R_e/mu; Gamma^(0) normalisation with F_pi (~92 MeV); earlier predictions (Marciano-Sirlin 1993, Finkemeier 1996)",
+   "use": "companion of the PRL; records the F_pi normalisation and the Marciano-Sirlin 1993 R_e/mu value",
+   "values": [
+    {
+     "quantity": "Convention: Gamma^(0)(pi -> l nu) = G_F^2 |V_ud|^2 F_pi^2/(4 pi) m_pi m_l^2 (1 - m_l^2/m_pi^2)^2 (F_pi ~ 92 MeV normalisation)",
+     "kind": "convention",
+     "value": null,
+     "error": null,
+     "unit": "",
+     "locator": {
+      "kind": "equation",
+      "value": "Eq. (gamma0)"
+     },
+     "quote": "\\Gamma^{(0)} (\\pi \\to \\ell \\nu) =  \\frac{G_F^2 |V_{ud}|^2  F_\\pi^2 }{4 \\pi} \\, \nm_\\pi  \\, m_\\ell^2  \\, \\left(1 - \\frac{m_\\ell^2}{m_\\pi^2} \\right)^2 \n\\label{eq:gamma0}",
+     "file": "sources/arxiv/0707.4464/paper.tex",
+     "sha256": "5a101b3966969a2ce24ac3781aa8fddd69ac3bd5f299472f72ec23b30553bc75",
+     "label": "V"
+    },
+    {
+     "quantity": "R_e/mu^(pi) of Marciano-Sirlin 1993 as quoted",
+     "value": 1.2352,
+     "error": 0.0005,
+     "unit": "1e-4",
+     "note": "same quote: Finkemeier 1996 R^(pi) = 1.2354(2)e-4, R^(K) = 2.472(1)e-5",
+     "locator": {
+      "kind": "section",
+      "value": "Sec. 1"
+     },
+     "quote": "theoretical predictions read  $R^{(\\pi)}_{e/\\mu} = (1.2352   \\pm  0.0005) \\times 10^{-4}$~\\cite{MS93}, \n$R^{(\\pi)}_{e/\\mu} = (1.2354   \\pm  0.0002) \\times 10^{-4}$~\\cite{Fink96}, and \n$R^{(K)}_{e/\\mu} = (2.472   \\pm  0.001) \\times 10^{-5}$~\\cite{Fink96}.",
+     "file": "sources/arxiv/0707.4464/paper.tex",
+     "sha256": "5a101b3966969a2ce24ac3781aa8fddd69ac3bd5f299472f72ec23b30553bc75",
+     "label": "V"
+    }
+   ]
+  },
+  {
+   "key": "Cirigliano2012-RMP",
+   "texkey": "Cirigliano:2011ny",
+   "inspire_recid": 921514,
+   "arxiv": "1107.6001",
+   "arxiv_version": 3,
+   "doi": "10.1103/RevModPhys.84.399",
+   "journal": "Rev.Mod.Phys. 84 (2012) 399",
+   "year": 2012,
+   "title": "Kaon Decays in the Standard Model",
+   "first_author": "Cirigliano, Vincenzo",
+   "collaboration": null,
+   "arxiv_license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+   "quantity": "Review: S_EW formula and value, P_l2 inclusive rate parametrisation with F_P normalisation",
+   "use": "formula: S_EW = 1 + (2 alpha/pi)(1 - alpha_s/4pi) ln(M_Z/M_rho) = 1.0223(5) for P_l2 (Sirlin 1977/1982, Marciano-Sirlin 1993); K_l3 analyses use 1.0232(3)",
+   "values": [
+    {
+     "quantity": "S_EW formula and value",
+     "kind": "formula",
+     "value": 1.0223,
+     "error": 0.0005,
+     "unit": "",
+     "locator": {
+      "kind": "equation",
+      "value": "Eq. (SEW)"
+     },
+     "quote": "S_{\\rm EW} &=& 1 + \\frac{2 \\alpha}{\\pi} \\left(1-\\frac{\\alpha_s}{4\\pi}\n\\right)\\ln \\frac{M_Z}{M_\\rho} + \\cO \\left(\\frac{\\alpha \\alpha_s}{\\pi^2}\n\\right) \\nn\n&=&  1.0223 \\pm 0.0005\n\\label{SEW}\n\\end{eqnarray}\nencodes electroweak corrections not included in $G_F$ \\cite{Sirlin:1977sv,Sirlin:1981ie}\nand small QCD effects \\cite{Marciano:1993sh}.",
+     "file": "sources/arxiv/1107.6001/kaons_archive_v4.tex",
+     "sha256": "4987ab93d7efbd1e1cbcc0486e5fcc77f84ea352a4591ca985d15ecc244e845b",
+     "label": "V"
+    },
+    {
+     "quantity": "Formula: inclusive P_l2 rate with S_EW, F(m_l/M_P), c_i^(P) structure terms",
+     "kind": "formula",
+     "value": null,
+     "error": null,
+     "unit": "",
+     "note": "Gamma^(0) uses F_P (F_pi ~ 92 MeV) with 1/(4 pi)",
+     "locator": {
+      "kind": "equation",
+      "value": "Eqs. (GPl2full), (GPL20)"
+     },
+     "quote": "\\lefteqn{\\Gamma_{P_{\\ell 2 (\\gamma)}} =\n\\Gamma^{(0)}_{P_{\\ell 2}}\\, S_{\\rm EW}\\,\n\\Bigg\\{\n1 + \\frac{\\alpha}{\\pi}  \\,  F (m_\\ell/M_P)\n\\Bigg\\} }\\quad && \\\\\n &\\times &{} \\Bigg\\{  1 - \\frac{\\alpha}{\\pi}\n\\bigg[\n\\frac{3}{2}  \\ln \\frac{M_\\rho}{M_P} +  c_1^{(P)}\n -  \\frac{M_P^2}{M_\\rho^2} \\,  \\tilde{c}_{2}^{(P)}  \\,\n\\ln \\frac{M_\\rho^2}{m_\\ell^2}\n \\nn\n&&{} +~\n\\frac{m_\\ell^2}{M_\\rho^2}\\,\n\\bigg( c_2^{(P)}  \\, \\ln \\frac{M_\\rho^2}{m_\\ell^2}\n+  c_3^{(P)}\n+ c_4^{(P)}\\! (m_\\ell/M_P) \\bigg) \\bigg]\n\\Bigg\\}, \\nonumber\n\\label{GPl2full}\n\\end{eqnarray}\n\\noindent\nwhich is a modified version of the expression given in\n\\textcite{Marciano:1993sh}.\nThe decay rate in the absence of radiative corrections is given by\n\\begin{equation}\n\\Gamma^{(0)}_{P_{\\ell 2}}\n=\n\\frac{G_F^2 |V_P|^2  F_P^2 }{4\n\\pi} \\,\nM_P  \\, m_\\ell^2  \\, \\left(1 - \\frac{m_\\ell^2}{M_P^2} \\right)^2,\n\\label{GPL20}",
+     "file": "sources/arxiv/1107.6001/kaons_archive_v4.tex",
+     "sha256": "4987ab93d7efbd1e1cbcc0486e5fcc77f84ea352a4591ca985d15ecc244e845b",
+     "label": "V"
+    }
+   ]
+  }
+ ],
+ "open_items": [
+  "f_Bc: HPQCD 2012 (HISQ b, Nf=2+1) 0.427(6)(2) GeV vs HPQCD 2015 (NRQCD b, Nf=2+1+1) 0.434(15) GeV: consistent. No newer published numeric HPQCD f_Bc was found; McLean et al. 2019 (1904.02046) computes f_Hc on Nf=2+1+1 but gives f_Bc only in a figure (not collected).",
+  "f_B*/f_B: HPQCD 2015 0.941(26) vs ETM 2017 0.958(22); f_Bs*/f_Bs 0.953(23) vs 0.974(10). Consistent within 1 sigma; the absolute f_B* and f_Bs* depend on which f_B, f_Bs they are multiplied by (HPQCD used 0.186(4)/0.224(5) GeV, ETM 193(6)/229(5) MeV). Better: multiply the ratio by the FLAG 2024 f_B, f_Bs (other area).",
+  "ETM 2017 abstract and body disagree: abstract f_D* = 223.5(8.4), f_Ds* = 268.8(6.6), f_B* = 185.9(7.2), f_Bs* = 223.1(5.4) MeV; body equations give 223.5(8.7), 268.8(6.5), 186.4(7.1), 223.1(5.6) MeV. The body values are recorded as the result.",
+  "f_D*: ETM 2017 223.5(8.7) MeV vs chiQCD 2020 234(6) MeV (one spacing, Nf=2+1): 1.0 sigma. f_D*/f_D: ETM 1.078(36) vs chiQCD 1.10(3). f_Ds*: ETM 268.8(6.5), HPQCD 2014 274(6), chiQCD 274(7) MeV: consistent.",
+  "f_phi: lattice HPQCD 2014 241(18) and chiQCD 2020 241(9)(2) MeV vs e+e- values 229(4) MeV (HPQCD, PDG 2012 width) and 227(2) MeV (chiQCD, PDG 2018 width): lattice 1.5 sigma high. Default should be the e+e- extraction with the PDG 2026 width (PDG area), with the lattice as cross-check.",
+  "f_rho: lattice q-qbar f_rho = 208.5(5.5)(0.9) MeV (chiQCD 2015) vs experiment ~221 MeV; the paper attributes the 6% to sqrt(Z_rho) of the rho-pi pi coupling. BBGR 2018 takes f_rho from tau (209 MeV) rather than e+e- (221 MeV) and attributes the 5% gap to the approximate isospin relation; chiQCD 2015 gets 221.1(1.6) MeV from tau after subtracting non-rho tau -> pi pi0 nu. The tau-derived value therefore depends on the treatment of the rho width and the non-resonant part. Open: choose the extraction and state it.",
+  "f_K*: no lattice value at the physical point was found (chiQCD 2020 has f_K* = 224(9) MeV only inside an \\iffalse block, i.e. withdrawn). Use tau -> K* nu with the BBGR tau formula (|V_us| in place of |V_ud|); RBC/UKQCD 2008 quotes ~217 MeV from Br = 1.29% (Becirevic 2003), not collected.",
+  "f_omega: BBGR 2018 g_omega = 0.153 GeV^2 from Atre et al. 2009 without error; no lattice f_omega. Extract from Gamma(omega -> e+e-) with c_omega = 1/18 (Gamma = 4 pi alpha^2 c_V f_V^2/(3 m_V); c_rho = 1/2, c_phi = 1/9 as in HPQCD 2014 and chiQCD 2020 for the phi). The general c_V formula is standard but was not quoted from one source here; HPQCD 2014 gives the phi case (e_s^2 = 1/9) and BBGR the rho case.",
+  "BBGR 2018 g_D*+ = 0.535 and g_Ds*+ = 0.650 GeV^2 are quark-model averages (Dhiman 2017) with large spread; replace with lattice f_D* m_D*, f_Ds* m_Ds*.",
+  "Normalisations: all lattice f_V here use <0|qbar gamma^mu q|V> = f_V m_V epsilon^mu (ETM, chiQCD, HPQCD 2015, RBC/UKQCD). BBGR uses g_V = f_V m_V (GeV^2) for the charged current. Cirigliano-Rosell and the RMP use F_P ~ 92 MeV (Gamma^(0) with 1/(4 pi)); McNeile 2012 and Marciano 2004 use f_P ~ 130 MeV (1/(8 pi)). HPQCD 2014 D_s* paper does not write its matrix element (defers to refs).",
+  "K->pi shape: FlaviaNet 2010 average ln C = 0.2004(91) vs NA48/2 2018 final 0.18365(1543): 1 sigma. Moulson 2017 adds NA48/2 preliminary: Lambda_+ = 25.75(36)e-3, ln C = 0.1985(70). No later published world average was found (the PDG Vus review would be the place; PDG area). Quadratic fits are inconsistent across experiments (FlaviaNet chi2/ndf = 48/9 with NA48 Kmu3).",
+  "K->pi: pion mass in the dispersive form. NA48/2 normalises t by m_pi+^2 in f_+ and uses m_K^2 - m_pi0^2 and x = t/(m_K - m_pi0)^2; BOPS numerics use m_K+ and m_pi0. The definition of x in H_P (t/t_0) is stated for G_P and assumed for H_P (BOPS App. A.2 does not repeat it); NA48/2 states x for both.",
+  "K->pi: 2 m_pi^2 H'(0) is 5.79(97)e-4 in FlaviaNet and 5.79(+1.91,-0.97)e-4 in BOPS App. A. H_1, H_2 errors are asymmetric.",
+  "S_EW: FlaviaNet (K_l3) uses 1.0232(3); Cirigliano et al. 2012 RMP gives 1.0223(5) for the formula 1 + (2 alpha/pi)(1 - alpha_s/4pi) ln(M_Z/M_rho). The difference (0.0009) presumably reflects resummation/ the treatment of the (3/2) ln(M_rho/M_P) term placed separately in the P_l2 formula; the sources do not reconcile it. Sirlin 1982 and Marciano-Sirlin 1993 have no arXiv source and were not read (U).",
+  "Marciano 2004 Kmu2/pimu2 radiative factor 0.9930(35) corresponds to delta_EM = -0.0070(35); FlaviaNet's ChPT value -0.0070(18) has the same centre and half the error.",
+  "B_s->D_s: McLean 2019 Table VIII is a covariance matrix (printed upper triangle), singular because a0^0 = a0^+. FLAG 2024 reproduces the table (flag area records a correlation matrix) but not t_+, t_0 or the masses for t_+; those are only here (t_0 = 0, t_+ from M_Bs = 5.3669, M_Ds = 1.9683 GeV).",
+  "B->D* (GKvD 2018): the JSON has no header lines; the column meaning is fixed by the paper's BSZ formula and the BSZ 2015 JSON format. A12 and T2 carry no a0: they are fixed by A12(0) = (m_B^2 - m_V^2)/(8 m_B m_V) A0(0) (follows from the paper's A0(0) = A3(0) and the A12 definition) and T2(0) = T1(0). The m_B, m_D* values used for t_+- are not stated (U). The a2 uncertainties are large (e.g. A0.a2 sigma = 45.9 in the LCSR+lattice file), so the shape at large q^2 comes mainly from the lattice input (Harrison 2017 h_A1(1)).",
+  "B->D* lattice: GKvD 2018 predates the FNAL/MILC 2021, HPQCD 2023 and JLQCD 2023 full-q^2 B->D* calculations; FLAG 2024 has a BGL fit (flag area). The BSZ LCSR+lattice fit is the format default per the design, but its lattice input is only the zero-recoil point.",
+  "D->K*: no usable lattice calculation exists. The only lattice result is quenched (Abada et al. 2002 proceedings: r_V = 1.47(+14,-13), r_2 = 0.60(7) via Lin 2025). LCSR: Lin et al. 2025 gives z-series coefficients without errors and r_V = 1.78(13), 2.5 sigma above BESIII 1.444(28); Wu-Zhong-Zuo 2006 r_V = 1.39. Data: BESIII 2026 r_V = 1.444(26)(10), r_2 = 0.752(20)(4), A_1(0) = 0.618(2)(4) with a single-pole q^2 dependence whose pole masses are only in the supplemental material (U).",
+  "BESIII 2026: r_V systematic is 0.010 in the abstract/summary and 0.011 in Table I.",
+  "Lin 2025 labels the coefficients a_1..a_3 while the formula sums alpha_k from k = 0; a_1 is the q^2 = 0 value (checked: V/A1 = 0.89/0.50 = 1.78 = r_V). It calls the form 'BCL' but writes the BSZ form (z - z(0)).",
+  "B_s->D_s precision: McLean 2019 prints the covariance to 5 decimals, so var(a0) = 0.00015 has two significant digits (sigma = 0.0122). FLAG Tab. 46 prints the same fit as a correlation matrix with 5 digits (e.g. corr(a0^0, a1^0) = 0.62004; the printed covariance gives 0.620, consistent). Recommended record: means from McLean (5 decimals), errors and correlations from FLAG Tab. 46 (flag area), or the printed covariance with the rounding stated. Both have a0^0 = a0^+ (correlation 1)."
+ ]
+}

@@ -1,0 +1,52 @@
+# syntax=docker/dockerfile:1
+#
+# Dockerfile.wolfram is a part of the HEPTAPOD package.
+# Copyright (C) 2026 HEPTAPOD authors (see AUTHORS for details).
+# HEPTAPOD is licensed under the GNU GPL v3 or later, see LICENSE for details.
+#
+# The heptapod image plus the Wolfram Engine and FeynRules, for the bundles
+# that drive Mathematica (wolfram, feynrules, eda, oneloop). It is built on
+# your machine, never published: the Wolfram Engine is Wolfram's software,
+# used under Wolfram's licence terms, which you accept by building it.
+#
+#   docker build -f container/Dockerfile.wolfram -t heptapod:wolfram .
+#   tb install heptapod --image heptapod:wolfram
+#   tb exec heptapod -- wolframscript -activate      # once, with your Wolfram ID
+#
+# Activation is kept in the container's HOME, which toolbase persists. Wolfram
+# publishes the engine for linux/amd64 only; on an arm64 host the image runs
+# under emulation.
+
+ARG HEPTAPOD_IMAGE=ghcr.io/tonymenzo/heptapod:3.15.0
+ARG WOLFRAM_ENGINE_IMAGE=wolframresearch/wolframengine:15.0.0
+
+FROM ${WOLFRAM_ENGINE_IMAGE} AS wolfram-engine
+
+FROM ${HEPTAPOD_IMAGE}
+USER root
+SHELL ["/bin/bash", "-o", "pipefail", "-c"]
+
+# The engine's system dependencies, installed with the conda libraries off
+# the loader's path so apt runs against the system's own.
+RUN mv /etc/ld.so.conf.d/00-conda.conf /tmp/ && ldconfig \
+ && apt-get update \
+ && apt-get install -y --no-install-recommends ca-certificates libatomic1 netbase xz-utils \
+ && rm -rf /var/lib/apt/lists/* \
+ && mv /tmp/00-conda.conf /etc/ld.so.conf.d/ && ldconfig
+
+COPY --from=wolfram-engine /usr/local/Wolfram /usr/local/Wolfram
+COPY --from=wolfram-engine /usr/bin/wolframscript /usr/bin/wolframscript
+RUN kernel="$(find /usr/local/Wolfram/WolframEngine -path '*/Executables/WolframKernel' | head -n 1)" \
+ && test -x "${kernel}" \
+ && ln -sf "${kernel}" /usr/local/bin/WolframKernel \
+ && ln -sf "$(dirname "${kernel}")/wolfram" /usr/local/bin/wolfram
+
+# FeynRules, unpacked where heptapod's feynrules_path points. The download
+# has no version in its name; the checksum is that of 2.3.49.
+ARG FEYNRULES_SHA256=85eddac7b5b61eac772c93df93a0c44bc34f531069985a719fe454f0a54afc81
+RUN fetch https://feynrules.irmp.ucl.ac.be/downloads/feynrules-current.tar.gz "${FEYNRULES_SHA256}" \
+      | tar -xz -C /opt \
+ && mv /opt/feynrules-current /opt/feynrules \
+ && test -f /opt/feynrules/FeynRulesPackage.m
+
+COPY container/config-wolfram.yaml /etc/toolbase/config.yaml

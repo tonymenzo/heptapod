@@ -251,6 +251,160 @@ def test_schema_marks_only_real_inputs_required():
 
 
 # ------------------------------------------------------------------------- #
+# Failed events
+# ------------------------------------------------------------------------- #
+
+# A trial's card (h -> 36 36 -> 4 gamma at 35 GeV): 36 is a resonance, so
+# init() gives it a ResonanceGeneric width object, which gives the meMode-0
+# gamma gamma channel zero width. Every event failed on "no open decay
+# channel", and the run still returned "ok" with accepted = 0.
+CLOSED_CHANNEL_CARD = """\
+Beams:idA = 2212
+Beams:idB = 2212
+Beams:eCM = 13000
+HiggsSM:gg2H = on
+25:m0 = 125
+25:onMode = off
+25:addChannel = 1 1.0 100 36 36
+36:m0 = 35
+36:mMin = 34.95
+36:mMax = 35.05
+36:mWidth = 0.001
+36:mayDecay = on
+36:oneChannel = 1 1.0 0 22 22
+"""
+
+# The trial's fix: a new id that is not a resonance.
+NEW_ID_CARD = """\
+Beams:idA = 2212
+Beams:idB = 2212
+Beams:eCM = 13000
+HiggsSM:gg2H = on
+25:m0 = 125
+25:onMode = off
+25:addChannel = 1 1.0 100 9000006 9000006
+9000006:new = phi void 1 0 0 35 0.001 34.95 35.05 0.0
+9000006:mayDecay = on
+9000006:isResonance = off
+9000006:oneChannel = 1 1.0 0 22 22
+"""
+
+
+def test_a_run_whose_events_all_fail_is_an_error_naming_the_cause(tmp_path):
+    result = _generate(tmp_path, card=CLOSED_CHANNEL_CARD, seed=7)
+    assert result["status"] == "error", result
+    text = result["text"]
+    assert "Too Few Events" in text
+    assert "0 of the 20 events requested" in text
+    assert "Error in ResonanceDecays::next: no open decay channel" in text
+    assert "out/pythia.log" in text and "out/manifest.json" in text
+    # The resonance whose channel is closed, and what to change.
+    assert "particle 36 as a resonance (ResonanceGeneric)" in text
+    assert "36:isResonance = off" in text and "meMode 100" in text
+
+    outputs = json.loads((tmp_path / "out" / "manifest.json").read_text())[
+        "outputs"
+    ]
+    assert outputs["n_events_written"] == 0
+    assert outputs["shortfall"]["severity"] == "error"
+    assert outputs["shortfall"]["closed_resonances"][0]["id"] == 36
+    assert any(
+        "no open decay channel" in m["message"] and m["count"] > 0
+        for m in outputs["pythia_messages"]
+    )
+
+
+def test_the_card_with_a_non_resonant_new_id_runs_clean(tmp_path):
+    result = _generate(tmp_path, card=NEW_ID_CARD, seed=7)
+    assert result["status"] == "ok", result
+    assert result["accepted"] == 20 and result["failed"] == 0
+    outputs = json.loads((tmp_path / "out" / "manifest.json").read_text())[
+        "outputs"
+    ]
+    assert "shortfall" not in outputs
+
+
+# A CP-even scalar stand-in as id 36, decaying to taus, with HiggsA3:parity left at 2.
+PROXY_TAU_CARD = """\
+Beams:idA = 2212
+Beams:idB = 2212
+Beams:eCM = 13000
+HiggsSM:gg2H = on
+25:onMode = off
+25:addChannel = 1 1.0 100 36 36
+36:m0 = 30
+36:mMin = 29.95
+36:mMax = 30.05
+36:mWidth = 0.001
+36:isResonance = off
+36:oneChannel = 1 1.0 0 15 -15
+PartonLevel:all = off
+HadronLevel:all = off
+"""
+
+
+def test_a_run_with_a_higgs_stand_in_at_its_default_parity_warns(tmp_path):
+    """A CP-even scalar modelled as 36 gets CP-odd tau correlations at the default parity; the run warns."""
+    result = _generate(tmp_path, card=PROXY_TAU_CARD, seed=3, n_events=5)
+    assert result["status"] in ("ok", "warning"), result
+    assert any("particle 36 decays to tau pairs" in w and "HiggsA3:parity = 1" in w
+               for w in result.get("warnings", [])), result.get("warnings")
+    fixed = _generate(tmp_path, card=PROXY_TAU_CARD + "HiggsA3:parity = 1\n", seed=3, n_events=5,
+                      data_dir="out2")
+    assert not any("decays to tau pairs" in w for w in fixed.get("warnings", [])), fixed.get("warnings")
+
+
+@pytest.fixture()
+def failing_batches(monkeypatch):
+    """Make the pythia8mc source lose events: plan["drop"](call, want) gives
+    how many of each batch to drop, counted as failed."""
+    from tools.pythia import generate
+
+    original = generate._PythonSource.next_batch
+    plan = {"drop": lambda k, want: 0, "calls": 0}
+
+    def next_batch(self, want):
+        batch = original(self, want)
+        lost = min(len(batch), plan["drop"](plan["calls"], want))
+        plan["calls"] += 1
+        self.failed += lost
+        return batch[: len(batch) - lost]
+
+    monkeypatch.setattr(generate._PythonSource, "next_batch", next_batch)
+    return plan
+
+
+def test_a_run_short_of_the_request_is_a_warning(tmp_path, failing_batches):
+    # The second batch comes back empty, so the run stops at 10 of 20 (50%).
+    failing_batches["drop"] = lambda k, want: want if k >= 1 else 0
+    result = _generate(tmp_path, seed=5, chunk_size=10)
+    assert result["status"] == "warning", result
+    assert result["accepted"] == 10
+    assert any("10 of the 20 events requested" in w for w in result["warnings"])
+    manifest = json.loads((tmp_path / "out" / "manifest.json").read_text())
+    assert manifest["outputs"]["shortfall"]["severity"] == "warning"
+
+
+def test_a_complete_run_that_lost_many_events_is_a_warning(
+    tmp_path, failing_batches
+):
+    # Two of every batch fail; the loop asks again, so all 20 arrive.
+    failing_batches["drop"] = lambda k, want: 2 if want > 2 else 0
+    result = _generate(tmp_path, seed=5, chunk_size=10)
+    assert result["status"] == "warning", result
+    assert result["accepted"] == 20 and result["failed"] >= 4
+    assert any("biased" in w for w in result["warnings"])
+
+
+def test_a_clean_run_has_no_shortfall(tmp_path):
+    result = _generate(tmp_path, seed=5)
+    assert result["status"] == "ok", result
+    assert "pythia_messages" not in result
+    manifest = json.loads((tmp_path / "out" / "manifest.json").read_text())
+    assert "shortfall" not in manifest["outputs"]
+
+
+# ------------------------------------------------------------------------- #
 # Jet clustering
 # ------------------------------------------------------------------------- #
 
