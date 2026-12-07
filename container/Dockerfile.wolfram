@@ -17,7 +17,7 @@
 # publishes the engine for linux/amd64 only; on an arm64 host the image runs
 # under emulation.
 
-ARG HEPTAPOD_IMAGE=ghcr.io/tonymenzo/heptapod:3.15.0
+ARG HEPTAPOD_IMAGE=ghcr.io/tonymenzo/heptapod:3.15.1
 ARG WOLFRAM_ENGINE_IMAGE=wolframresearch/wolframengine:15.0.0
 
 FROM ${WOLFRAM_ENGINE_IMAGE} AS wolfram-engine
