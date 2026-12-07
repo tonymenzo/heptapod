@@ -1,5 +1,5 @@
 name: heptapod
-version: 3.15.0
+version: 3.15.1
 description: An open-source agentic toolkit for high-energy physics.
 author: Tony Menzo
 license: GPL-3.0
@@ -11,7 +11,7 @@ python_version: '>=3.12,<3.14'
 # Its tag follows `version` above and is bumped with it (container/README.md).
 environment:
   container:
-    image: ghcr.io/tonymenzo/heptapod:3.15.0
+    image: ghcr.io/tonymenzo/heptapod:3.15.1
 keywords: []
 config:
   - name: base_directory
@@ -142,42 +142,54 @@ config:
     required: false
 bundles:
   # ── lightweight / always-available ───────────────────────────────
-  units: {}
-  inspire: {}
+  units:
+    description: "Convert between natural and SI units and between metric prefixes."
+  inspire:
+    description: "Search INSPIRE for papers, citations, authors and experiments; fetch BibTeX."
   hepdata:
+    description: "Find HEPData records and fetch their tables (limits, yields, efficiencies)."
     deps: [pyyaml>=6.0]
   pdg:
+    description: "Particle masses, widths, lifetimes and branching fractions from the PDG database."
     deps: [pdg>=0.2.0]
 
   # ── pipeline plumbing ────────────────────────────────────────────
   # Provenance ledgers (audit.json).
-  logging: {}
+  logging:
+    description: "Keep a provenance ledger of the stages of a pipeline."
   # Slow tools as detached processes: submit, poll, collect.
-  jobs: {}
+  jobs:
+    description: "Run slow tools in the background; poll, fetch or cancel them."
   # Blank-slate reverse check of a .fr by the CLI agent blank_agent_cmd names.
-  reverse: {}
+  reverse:
+    description: "Independent check of a FeynRules model by reconstructing its Lagrangian."
 
   # ── literature ───────────────────────────────────────────────────
   # arXiv search, PDF download and e-print source; needs only the base install.
-  arxiv: {}
+  arxiv:
+    description: "Search arXiv, fetch a paper's source or PDF, and locate a quoted statement in it."
   # The arXiv tools plus TeX-faithful text extraction from PDFs, and
   # DigitizeFigure for the curves in a paper's vector figures.
   literature:
+    description: "The arXiv tools plus PDF-to-TeX extraction and reading curves off figures."
     deps: [pypdfium2>=4.30.0, numpy>=2.3.5]
   # DigitizeFigure alone: curves out of a vector figure (PDF, EPS/PS, SVG).
   # Needs poppler (pdftocairo, pdftotext) on PATH, and ghostscript (gs) for
   # EPS/PS; the tool says which is missing. matplotlib, when installed, adds
   # an overlay PNG.
   figures:
+    description: "Read limit curves out of a vector figure."
     deps: [numpy>=2.3.5]
 
   # ── analysis stack ───────────────────────────────────────────────
   analysis:
+    description: "Event-level analysis of LHE and JSONL samples (cuts, kinematics, jets, cutflows, yields)."
     deps: [numpy>=2.3.5, tqdm>=4.67.0, pylhe>=1.0.2]
 
   # ── BSM / SUSY spectrum setup ────────────────────────────────────
   # Benchmark-point spectra and Pythia decay tables for stable BSM states.
-  bsm: {}
+  bsm:
+    description: "Helpers for SUSY simplified-model benchmark points and Pythia decay tables for BSM states."
 
   # ── event generation ─────────────────────────────────────────────
   # pythia8mc is installed only where PyPI has a wheel (Linux x86_64, macOS
@@ -188,6 +200,7 @@ bundles:
   # fewer platforms and no marker can test glibc. Uncomment it and reinstall
   # on a platform that has one; otherwise set sherpa_path.
   event_gen:
+    description: "Shower and hadronize events with Pythia 8 or Sherpa 3; validate run cards; convert formats."
     deps:
       - 'pythia8mc>=8.316.0; python_version < "3.15" and ((sys_platform == "linux" and platform_machine == "x86_64") or (sys_platform == "darwin" and platform_machine == "arm64" and platform_release >= "24"))'
       - pylhe>=1.0.2
@@ -200,6 +213,7 @@ bundles:
   # Pythia through its Python interface, with the card validator, settings
   # search, jets and the dataset writers.
   pythia:
+    description: "Hadron-level events with Pythia 8 from a run card, with settings search and card validation."
     deps:
       - 'pythia8mc>=8.316.0; python_version < "3.15" and ((sys_platform == "linux" and platform_machine == "x86_64") or (sys_platform == "darwin" and platform_machine == "arm64" and platform_release >= "24"))'
       - numpy>=2.3.5
@@ -210,6 +224,7 @@ bundles:
   # Sherpa through its Python interface (the wheel or a local build's module)
   # and the C++ run-card tool, with the card validator and dataset writers.
   sherpa:
+    description: "Hadron-level events with Sherpa 3 from a run card or a C++ program."
     deps:
       # - sherpa-mc>=3.0.3b2
       - pyyaml>=6.0
@@ -221,65 +236,82 @@ bundles:
   # C++ against a Pythia 8 or Sherpa install of your own: run-card drivers
   # and agent-written main programs. No generator packages.
   pythia_cpp:
+    description: "Pythia 8 through a compiled C++ driver or your own C++ main program."
     requires: [pythia_path]
     deps: [numpy>=2.3.5, tqdm>=4.67.0, awkward>=2.8.0, uproot>=5.7.0, pyhepmc>=2.13]
   sherpa_cpp:
+    description: "Sherpa 3 through a compiled C++ driver or your own C++ main program."
     requires: [sherpa_path]
     deps: [pyyaml>=6.0, numpy>=2.3.5, tqdm>=4.67.0, awkward>=2.8.0, uproot>=5.7.0, pyhepmc>=2.13]
   # MadGraph through a local install; six is imported by mg5_aMC's own helpers.
   mg5:
+    description: "Parton-level events, cross sections and widths with MadGraph5_aMC@NLO; fast process checks."
     requires: [mg5_path]
     deps: [six, pylhe>=1.0.2]
 
   # ── long-lived-particle reach studies ────────────────────────────
   llp:
+    description: "Long-lived particle production from forward hadron fluxes and decay-in-volume yields."
     deps: [numpy>=2.3.5, pyyaml>=6.0, awkward>=2.8.0, uproot>=5.7.0]
 
   # ── light vector bosons: widths with hadrons from data ───────────
-  hadrons: {}
+  hadrons:
+    description: "Rates involving hadrons from cited data (meson decays to new states, light vector decays, bremsstrahlung flux, nuclear form factors)."
 
   # ── EFT Wilson coefficients: WCxf, running, matching, SMEFTsim cards ──
   # wilson ships the WCxf definitions (wilson.wcxf); 2.5 is the first
   # release with the SMEFTsim_U35 basis.
   eft:
+    description: "Read, write, translate and RG-run Wilson coefficients (WCxf); SMEFTsim parameter cards."
     deps: [wilson>=2.5]
 
   # ── diagram analysis (NDA) ───────────────────────────────────────
   processes:
+    description: "Enumerate the tree-level decays of a model's particles; inspect a model's content."
     deps: [feyngraph==0.1.0b4]
   process_validation:
+    description: "Independent check of a decay catalogue with MadGraph diagram generation."
     requires: [mg5_path]
     deps: [feyngraph==0.1.0b4, six]
   nda:
+    description: "Dimensional-analysis estimates of widths and branching ratios; diagram enumeration; decay tables in LaTeX."
     deps: [feyngraph, numpy>=2.3.5]
 
   # ── generic Wolfram Language execution ───────────────────────────
   wolfram:
+    description: "Run Wolfram Language code or scripts (needs Mathematica)."
     requires: [wolframscript_path]
 
   # ── FORM: generic execution, exact algebra, tree-level rates from UFO ──
   form:
+    description: "Run FORM programs."
     requires: [form_path]
   algebra:
+    description: "Exact colour factors and Dirac traces."
     requires: [form_path]
   ufoform:
+    description: "Exact tree-level squared amplitudes, widths, 2->2 cross sections and decay tables from any UFO model; gauge-invariance checks."
     requires: [form_path]
 
   # ── MaRTIn (QGRAF + FORM, amplitudes to two loops) ───────────────
   # Writing and linting models.
-  martin: {}
+  martin:
+    description: "Write and lint MaRTIn models from a UFO."
   # Running MaRTIn and reading its results; its Makefile also needs gawk.
   martin_run:
+    description: "One- and two-loop amplitudes, counterterms and beta functions with MaRTIn."
     requires: [martin_path, qgraf_path, form_path]
     deps: [sympy>=1.14.0]
 
   # ── one-loop integrals and amplitudes ────────────────────────────
   # Numbers via LoopTools.
   looptools:
+    description: "Numerical one-loop Passarino-Veltman integrals and one-loop results with LoopTools."
     requires: [looptools_path]
     deps: [sympy>=1.14.0]
   # Closed forms via FeynCalc + Package-X.
   packagex:
+    description: "One-loop integrals in closed form with Package-X (needs Mathematica)."
     requires: [wolframscript_path, packagex_path]
     deps: [sympy>=1.14.0]
   # FeynArts -> FeynCalc -> PV functions, from a FeynArts model
@@ -288,40 +320,49 @@ bundles:
   # (named_functions) uses sympy's parse_latex, which needs the ANTLR 4.11
   # runtime.
   oneloop:
+    description: "One-loop amplitudes from a FeynArts model, with form factors, checks, oblique parameters and export."
     requires: [wolframscript_path]
     deps: [sympy>=1.14.0, antlr4-python3-runtime==4.11.1]
   # The oneloop result against MaRTIn's for the same model: UV poles, and
   # heavy-mass expansions (packagex_path, checked when used).
   oneloop_martin:
+    description: "Compare a one-loop result with MaRTIn's."
     requires: [wolframscript_path, martin_path, qgraf_path, form_path]
     deps: [sympy>=1.14.0]
 
   # ── exact symbolic amplitudes via Mathematica/FeynCalc ───────────
   eda:
+    description: "Tree-level widths and 2->2 cross sections from a diagram with FeynCalc, symbolic or numeric (needs Mathematica)."
     requires: [wolframscript_path]
     deps: [sympy>=1.14.0]
 
   # ── BSM model building ───────────────────────────────────────────
   # Structured spec -> FeynRules source.
   frgen:
+    description: "Write a FeynRules model file from a Lagrangian or a structured spec."
     deps: [jinja2>=3.1.0]
   # Static inspection of a UFO directory; needs no Mathematica or FeynRules.
-  ufo: {}
+  ufo:
+    description: "Inspect a compiled UFO and check its couplings against the intended Feynman rules."
   # .fr -> UFO through FeynRules.
   feynrules:
+    description: "Build a model with FeynRules (write the .fr, run its checks, compile to UFO or FeynArts; needs Mathematica)."
     requires: [feynrules_path, wolframscript_path]
 
   # ── event datasets: conversion between ROOT, HepMC3 and JSONL ────
   events:
+    description: "Convert event files between ROOT, HepMC3 and JSONL."
     deps: [awkward>=2.8.0, uproot>=5.7.0, pyhepmc>=2.13]
 
   # ── Delphes fast detector simulation (a local build with ROOT) ──
   delphes:
+    description: "Fast detector simulation with Delphes; flatten its output to JSONL."
     requires: [delphes_path]
     deps: [uproot>=5.0]
 
   # ── Rivet: generator predictions against published measurements ──
   rivet:
+    description: "Find and run Rivet analyses on generated events; compare and plot against published data."
     requires: [rivet_path]
     deps: [pyyaml>=6.0, pyhepmc>=2.13, matplotlib>=3.8, numpy>=2.3.5]
 
@@ -330,12 +371,14 @@ bundles:
   # from a generator's complete record, with Rivet's definitions. fastjet,
   # when installed, replaces the built-in anti-kt (the two agree).
   truth:
+    description: "Summarise a sample's truth-level objects."
     deps: [numpy>=2.3.5, awkward>=2.8.0, uproot>=5.7.0, pyhepmc>=2.13]
 
   # ── Declared selections ──────────────────────────────────────────
   # A selection file (heptapod-selection/1) applied to truth-level objects:
   # the cut flow with each cut's justification, efficiencies and yields.
   selection:
+    description: "Apply a declared selection file to generated events."
     deps: [numpy>=2.3.5, awkward>=2.8.0, uproot>=5.7.0, pyhepmc>=2.13]
 
   # ── Experiment descriptions and the crude screen ─────────────────
@@ -346,12 +389,14 @@ bundles:
   # 0.7.6, the version spey-pyhf 0.2.2 requires; checked with numpy 2.5.5,
   # scipy 1.18.1 and iminuit 2.33.0.
   experiment:
+    description: "Recast analyses from experiment descriptions (yields, efficiency maps, background models, limits, expected events)."
     deps: [numpy>=2.3.5, awkward>=2.8.0, uproot>=5.7.0, pyhepmc>=2.13, pyhf==0.7.6, iminuit>=2.33.0, scipy>=1.16.3]
   # ScreenExperiment: a signal against a description and its background
   # library. Gated on background_store, the libraries' event files: without
   # it every library screen fails, so the tool is hidden rather than served
   # broken. Grant it beside experiment.
   screen:
+    description: "Screen a signal against experiment descriptions and their background libraries."
     requires: [background_store]
     deps: [numpy>=2.3.5, awkward>=2.8.0, uproot>=5.7.0, pyhepmc>=2.13, pyhf==0.7.6, iminuit>=2.33.0, scipy>=1.16.3]
 # cite_args (per tool, optional): the arguments a citation of one of the

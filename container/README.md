@@ -20,7 +20,7 @@ no heptapod code: toolbase mounts the installed toolkit when it serves it.
 
 ```sh
 tb install heptapod --container                    # the full image for this release
-tb install heptapod --image ghcr.io/tonymenzo/heptapod:3.15.0-core   # the smaller one
+tb install heptapod --image ghcr.io/tonymenzo/heptapod:3.15.1-core   # the smaller one
 tb exec heptapod -- mg5_aMC --help                 # any program in the image
 tb shell heptapod                                  # a shell in the image
 ```
