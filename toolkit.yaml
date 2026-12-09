@@ -197,7 +197,7 @@ bundles:
   # ── analysis stack ───────────────────────────────────────────────
   analysis:
     description: "Event-level analysis of LHE and JSONL samples (cuts, kinematics, jets, cutflows, yields)."
-    deps: [numpy>=2.3.5, tqdm>=4.67.0, pylhe>=1.0.2]
+    deps: [numpy>=2.3.5, tqdm>=4.67.0, pylhe>=1.0.2, uproot>=5.3]
 
   # ── BSM / SUSY spectrum setup ────────────────────────────────────
   # Benchmark-point spectra and Pythia decay tables for stable BSM states.
@@ -412,10 +412,48 @@ bundles:
     description: "Screen a signal against experiment descriptions and their background libraries."
     requires: [background_store]
     deps: [numpy>=2.3.5, awkward>=2.8.0, uproot>=5.7.0, pyhepmc>=2.13, pyhf==0.7.6, iminuit>=2.33.0, scipy>=1.16.3]
+
+  # ── MadGraph gridpack builds via CMS genproductions ──────────────
+  # No pip deps: drives genproductions' own gridpack_generation.sh, which
+  # downloads and runs its own pinned MG5 (so mg5_path is NOT required, and
+  # deliberately not used -- the sandboxed MG5 is the one that matters).
+  gridpack:
+    description: "Build MadGraph gridpacks through CMS genproductions."
+
+  # ── batch execution of CMSSW jobs via HTCondor ───────────────────
+  # No pip deps: shells out to the HTCondor client tools (condor_submit,
+  # condor_q) on a submit node. The generated jobs need /cvmfs and a grid
+  # proxy at run time, neither of which is this toolkit's to provide.
+  condor:
+    description: "Submit and monitor CMSSW jobs on HTCondor, locally or over ssh."
+
+  # ── reproduce central CMS production chains via McM/DAS ──────────
+  # No pip deps: talks to McM's public REST API (requests, already in the
+  # base install) and shells out to `dasgoclient`, which comes from
+  # `source /cvmfs/cms.cern.ch/cmsset_default.sh` in a CMS environment,
+  # not from this toolkit's venv.
+  central_production:
+    description: "Resolve central CMS datasets into McM chains and runnable cmsDriver commands."
+
 # cite_args (per tool, optional): the arguments a citation of one of the
 # tool's calls shows (from toolbase's trace);
 # dotted names reach into nested arguments. toolbase ignores the key.
 tools:
+  - module: tools.analysis.nano_to_jsonl
+    name: NanoAODToJSONLTool
+    description: Convert flat NanoAOD (NANOAODSIM) files into reco-level JSONL
+      events (electrons, muons, photons, jets, MET) for the cutflow, selection
+      and reconstruction tools. Concatenates per-job files and warns on
+      duplicated (run, lumi, event) ids. Needs uproot.
+    bundle: analysis
+  - module: tools.analysis.histogram
+    name: NormalizedHistogramTool
+    description: Fill a luminosity-normalised histogram (pt, eta, any
+      per-object key, or two-object invariant mass) from one or more
+      reco-level JSONL files. Merges files and normalises with the total
+      generated-event count (sigma x lumi / N_generated) with Poisson errors,
+      and warns when n_generated is assumed or the range is empty.
+    bundle: analysis
   - module: tools.analysis.conversions
     name: EventJSONLToNumpyTool
     description: Convert a JSONL event dataset into a zero-padded NumPy array.
@@ -516,6 +554,55 @@ tools:
       the FeynCalc, runs it, and returns sigma(s) in closed form plus its numeric
       value at a chosen sqrt(s) in one call.
     bundle: eda
+  - module: tools.gridpack.gridpack_build
+    name: GridpackBuildTool
+    description: Build a MadGraph gridpack from a cards directory via CMS
+      genproductions, handling the path constraints that make the script fail
+      obscurely - relative carddir, the container binding only the cwd, and
+      SCRAM_ARCH matching the showering release. Verifies the tarball and
+      cross-section afterwards.
+    bundle: gridpack
+  - module: tools.condor.cmssw_condor
+    name: CMSSWJobSubmitTool
+    description: Prepare (and optionally submit) a cmsRun job as an HTCondor
+      cluster - the default execution mode for CMSSW work. Writes a submit
+      description and wrapper encoding per-job random seeds, an explicit
+      transfer_output_files, and the apptainer image matching SCRAM_ARCH;
+      checks the cfg for paths the worker node cannot reach. use_condor=False
+      emits an equivalent local run script instead. Also supports several steps across
+      CMSSW releases in one job (steps=), premix file selection per job,
+      site/OS classads for pools that need them, and remote submission over
+      ssh (remote_host=).
+    bundle: condor
+  - module: tools.condor.cmssw_condor
+    name: CondorJobStatusTool
+    description: Report an HTCondor cluster's per-status counts, hold reasons,
+      finished-job exit codes and wall times, live stdout of running jobs, and
+      failing jobs' error-log tails. Can poll for a bounded time (wait_seconds)
+      and query a remote submit node over ssh (remote_host=).
+    bundle: condor
+  - module: tools.central_production.cmsdriver_chain
+    name: CMSDriverChainTool
+    description: Turn a resolved production chain (MCMChainTool output) into
+      runnable cmsDriver commands, re-pointing every step's input at the
+      previous step's output, splitting at CMSSW release boundaries, and
+      carrying the campaign conditions through verbatim. Feeds
+      CMSSWJobSubmitTool, one cluster per release group.
+    bundle: central_production
+  - module: tools.central_production.mcm_chain
+    name: MCMChainTool
+    description: Resolve a central CMS dataset or McM request prepid into the
+      ordered, structured chain of production steps (release, SCRAM_ARCH,
+      parsed cmsDriver args) that actually produced it, from GEN-SIM through
+      the requested tier.
+    bundle: central_production
+  - module: tools.central_production.premix_files
+    name: PremixFileListTool
+    description: List a premix pileup dataset's files that are on disk at a
+      given site (dasgoclient block route) as xrootd URLs, written one per
+      line for CMSSWJobSubmitTool(premix_list=). Avoids empty or unresolved
+      mixData file lists and reads from sites that do not hold the data.
+    bundle: central_production
   - module: tools.eda.compute_symbolic_amplitude_tool
     name: ComputeSymbolicAmplitude
     description: Generate FeynCalc code with symbolic masses and couplings.
