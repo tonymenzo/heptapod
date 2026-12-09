@@ -70,7 +70,6 @@ from .visualization import (
 )
 
 from .enumerate_tool import EnumerateDiagramsTool
-from .visualize_tool import VisualizeDiagramsTool
 
 __all__ = [
     # Model mapping
@@ -111,5 +110,4 @@ __all__ = [
 
     # Agent-facing tools
     "EnumerateDiagramsTool",
-    "VisualizeDiagramsTool",
 ]

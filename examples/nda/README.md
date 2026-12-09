@@ -117,7 +117,7 @@ values, and optional MadGraph cross-checks:
 | EstimateBranchingRatioNDA | Branching ratios from diagram classes |
 | EstimatePhaseSpace | n-body phase space volume |
 | EnumerateDiagrams | Auto-enumerate Feynman diagrams |
-| VisualizeDiagrams | SVG/TikZ diagram rendering |
+| DrawDiagrams (bundle `diagrams`) | Feynman diagrams as PDF, SVG and TikZ source |
 | PDGDatabase | Reference experimental values |
 | PDGSearch | Search for particles by name |
 | MadGraphFromRunCard | Exact cross-check (requires MadGraph) |

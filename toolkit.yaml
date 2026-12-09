@@ -1,5 +1,5 @@
 name: heptapod
-version: 3.15.1
+version: 3.16.0
 description: An open-source agentic toolkit for high-energy physics.
 author: Tony Menzo
 license: GPL-3.0
@@ -11,7 +11,7 @@ python_version: '>=3.12,<3.14'
 # Its tag follows `version` above and is bumped with it (container/README.md).
 environment:
   container:
-    image: ghcr.io/tonymenzo/heptapod:3.15.1
+    image: ghcr.io/tonymenzo/heptapod:3.16.0
 keywords: []
 config:
   - name: base_directory
@@ -180,6 +180,19 @@ bundles:
   figures:
     description: "Read limit curves out of a vector figure."
     deps: [numpy>=2.3.5]
+  # Feynman diagrams drawn with TikZ-Feynman. LaTeX (pdflatex or lualatex,
+  # with tikz-feynman) and poppler are found on PATH; without them the TikZ
+  # source is still written. The diagrams come from QGRAF (qgraf_path),
+  # MadGraph (mg5_path) or FeynGraph, whichever the call names and is there,
+  # so the bundle requires none of them. RandomDiagram needs QGRAF.
+  diagrams:
+    description: "Publication-quality Feynman diagrams of a process (TikZ-Feynman), from QGRAF, MadGraph or FeynGraph; random diagrams."
+    deps: [feyngraph==0.1.0b4]
+  # QGRAF is not redistributed: its licence allows use for academic research
+  # and teaching. qgraf_path names an executable built by the user.
+  qgraf:
+    description: "Generate and count the Feynman diagrams of a process with QGRAF, at any number of loops."
+    requires: [qgraf_path]
 
   # ── analysis stack ───────────────────────────────────────────────
   analysis:
@@ -721,11 +734,32 @@ tools:
     name: EnumerateDiagramsTool
     description: Enumerate all Feynman diagrams for a process using FeynGraph.
     bundle: nda
-  - module: tools.feyngraph.visualize_tool
-    name: VisualizeDiagramsTool
-    description: Generate Feynman diagram visualizations using FeynGraph's
-      native SVG drawing.
-    bundle: nda
+  - module: tools.qgraf.tools
+    name: GenerateDiagrams
+    description: Generate every Feynman diagram of a process with QGRAF, at
+      any number of loops, for any UFO model; each diagram's legs,
+      propagators, sign and symmetry factor as JSON, or QGRAF's output in
+      a style file of your own.
+    bundle: qgraf
+  - module: tools.qgraf.tools
+    name: CountDiagrams
+    description: Count the Feynman diagrams of a process with QGRAF at one
+      or more loop orders, writing none; a check on a model and on another
+      generator's diagram set.
+    bundle: qgraf
+  - module: tools.diagrams.tools
+    name: DrawDiagrams
+    description: Draw the Feynman diagrams of a process, publication
+      quality, with TikZ-Feynman (PDF, SVG, PNG and editable TikZ source);
+      the diagrams come from QGRAF, from MadGraph (its own diagrams, with
+      its numbering) or from FeynGraph.
+    bundle: diagrams
+  - module: tools.diagrams.tools
+    name: RandomDiagram
+    description: Draw one Feynman diagram chosen at random (a random
+      process of the model, loop order and diagram), reproducible from a
+      seed; for illustration and test material.
+    bundle: diagrams
   - module: tools.frgen.frgen_tool
     name: GenerateFeynRulesModelTool
     description: Generate a FeynRules .fr model file from a structured JSON

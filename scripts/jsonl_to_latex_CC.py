@@ -1179,6 +1179,7 @@ BRIEF_INPUT_KEYS = {
     "EstimatePhaseSpace":       ["process_label"],
     "EnumerateDiagrams":        ["initial_state", "final_state"],
     "VisualizeDiagrams":        ["diagrams"],
+    "DrawDiagrams":             ["diagrams"],
 }
 
 
