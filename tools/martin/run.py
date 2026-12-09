@@ -272,6 +272,9 @@ def problem_text(problem: Problem, order: int, eplim: int, aux: Sequence[str] = 
 
 #: MaRTIn's own stop messages, and what to change.
 HINTS = {
+    "Error 127":
+        "the makefile could not run a command: FORM (check form_path), or the shell's "
+        "`time`, which needs bash on PATH (or GNU time) where /bin/sh is dash",
     "no g5s should ever appear in a trace":
         "NDR cannot take a trace with gamma5; use scheme sNDR (or HV, LARIN)",
     "Deno(0,0) encountered":
@@ -288,6 +291,19 @@ HINTS = {
     "Declaration out of order":
         "a fold's statements are followed by declarations: end the fold with .sort",
 }
+
+
+def _make_environment(base, path: str) -> Dict[str, str]:
+    """The environment MaRTIn's make runs in. Its makefile sets SHELL=/bin/sh and
+    times FORM with the shell's own `time`; where /bin/sh is dash (Debian,
+    Ubuntu) there is no such word, and every diagram fails with "Error 127"
+    unless GNU time happens to be installed. A variable given to make through
+    MAKEFLAGS overrides the makefile's, so make is handed bash."""
+    env = {**base, "PATH": path}
+    bash = shutil.which("bash", path=path)
+    if bash:
+        env["MAKEFLAGS"] = (env.get("MAKEFLAGS", "") + f" SHELL={bash}").strip()
+    return env
 
 
 def hint(message: str) -> Optional[str]:
@@ -435,7 +451,7 @@ class MartinRunner:
             os.makedirs(d)
         with open(loop_dat, "w") as fh:
             fh.write(problem_text(problem, order, eplim, aux, physical))
-        env = {**os.environ, "PATH": _gnu_awk_path(os.path.join(run_dir, ".bin"))}
+        env = _make_environment(os.environ, _gnu_awk_path(os.path.join(run_dir, ".bin")))
         # FORM 5 reads FORM_PATH from the environment as its include path,
         # replacing the FORMPATH MaRTIn's Makefile exports; MaRTIn's own
         # procedures (maindeclare, ...) are then not found and every diagram

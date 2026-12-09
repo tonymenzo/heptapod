@@ -1070,6 +1070,53 @@ tool = EnumerateDiagramsTool(
 )
 ```
 
+### Feynman diagrams (`diagrams` and `qgraf` bundles)
+
+#### DrawDiagrams
+
+Draws the Feynman diagrams of a process, typeset with TikZ-Feynman: incoming legs on the left, outgoing on the right, particles labelled in LaTeX. It writes a sheet of all drawn diagrams, one PDF and SVG per diagram, and the TikZ source, which has explicit coordinates and is meant to be pasted into a paper and adjusted by hand.
+
+The diagrams come from one of three generators, chosen with `source`:
+
+| `source` | Needs | Diagrams |
+|---|---|---|
+| `qgraf` | `qgraf_path` | Any number of loops, with QGRAF's options and filters |
+| `madgraph` | `mg5_path` | MadGraph's own, numbered as MadGraph numbers them |
+| `feyngraph` | nothing external | FeynGraph's built-in `SM` or a UFO directory |
+
+```python
+from tools.diagrams import DrawDiagrams
+
+DrawDiagrams(model="sm", incoming=["e-", "e+"], outgoing=["W+", "W-"], name="eeww",
+             base_directory="/path/to/workspace")._run()
+DrawDiagrams(model="sm", process="g g > t t~ h", diagrams=[3, 5], name="ttH",
+             base_directory="/path/to/workspace")._run()
+```
+
+LaTeX (pdflatex or lualatex, with `tikz-feynman`) and poppler are found on PATH. Without them the TikZ source is still written, and with `source="feyngraph"` FeynGraph's own plain SVG drawings as well.
+
+MadGraph lists a loop diagram by its loop alone, so a loop diagram with a tree attached to the loop (the triangle of `g g > h h`) is not drawn; the output says which.
+
+#### RandomDiagram
+
+Draws one diagram chosen at random: a random process of the model, a loop order in a range, and one of QGRAF's diagrams for it. The same `seed` gives the same diagram. Needs `qgraf_path`.
+
+#### GenerateDiagrams, CountDiagrams
+
+`GenerateDiagrams` runs QGRAF on a process of any UFO model and writes every diagram as JSON (legs, propagators, vertices, momenta, sign and symmetry factor), or QGRAF's output in a style file of your own. `CountDiagrams` counts them at one or more loop orders and writes none.
+
+```python
+from tools.qgraf import CountDiagrams
+
+CountDiagrams(model="sm", incoming=["H"], outgoing=["a", "a"], loops=[1, 2],
+              base_directory="/path/to/workspace")._run()
+# {"counts": {"1": 9, "2": 2713}, "gauge": "unitary", ...}
+```
+
+QGRAF is not redistributed with HEPTAPOD. Its licence allows use for academic research and teaching; cite P. Nogueira, J. Comput. Phys. 105 (1993) 279.
+
+---
+
 ### LLP Reach Tools (`llp` bundle)
 
 **Purpose:** Decay-in-volume long-lived-particle (LLP) reach studies — sampling a weighted LLP flux from an analytic parent-flux kernel and computing signal yields over a coupling grid with exact g² reweighting.

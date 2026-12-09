@@ -323,7 +323,7 @@ def main():
     )
     parser.add_argument(
         "--only",
-        choices=["prereqs", "conversions", "kinematics", "reconstruction", "delta_r_filter", "feynrules", "frgen", "validate", "jobs", "reverse", "mg5", "event_io", "events", "lhe", "ufo", "delphes", "rivet", "truth", "selection", "pythia", "sherpa", "cpp", "generators", "llm", "pdg", "inspire", "hepdata", "arxiv", "figures", "units", "nda", "wolfram", "form", "algebra", "ufoform", "ufoform_mg", "martin", "eda", "eft", "feyngraph", "llp", "logging"],
+        choices=["prereqs", "conversions", "kinematics", "reconstruction", "delta_r_filter", "feynrules", "frgen", "validate", "jobs", "reverse", "mg5", "event_io", "events", "lhe", "ufo", "delphes", "rivet", "truth", "selection", "pythia", "sherpa", "cpp", "generators", "llm", "pdg", "inspire", "hepdata", "arxiv", "figures", "units", "nda", "wolfram", "form", "algebra", "ufoform", "ufoform_mg", "martin", "diagrams", "eda", "eft", "feyngraph", "llp", "logging"],
         help="Run only tests for specified component (prereqs = prerequisites check only)"
     )
     parser.add_argument(
@@ -594,6 +594,18 @@ def main():
                 REPO_ROOT / "tools" / "martin" / "tests" / "test_renormalise.py",
             ],
             "description": "MaRTIn tools (linter, UFO -> MaRTIn model, four-fermion operators, running, comparing, renormalisation)"
+        },
+        # QGRAF and the diagram drawings. The model, layout and reader tests
+        # need nothing installed; running QGRAF needs qgraf_path, MadGraph's
+        # diagrams mg5_path, typesetting LaTeX with tikz-feynman. Each skips
+        # without them.
+        "diagrams": {
+            "use_pytest": True,
+            "scripts": [
+                REPO_ROOT / "tools" / "qgraf" / "tests" / "test_qgraf.py",
+                REPO_ROOT / "tools" / "diagrams" / "tests" / "test_diagrams.py",
+            ],
+            "description": "Feynman diagrams (QGRAF generation and counting; layout, TikZ, MadGraph and FeynGraph readers, drawing)"
         },
         "llp": {
             "use_pytest": True,

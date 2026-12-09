@@ -178,3 +178,16 @@ def test_toy_template_and_a_zero_expansion(runner, tmp_path):
     assert zero["status"] == "ok" and "Raise order" in zero.get("hint", ""), json.dumps(zero)[:3000]
     two = json.loads(RunMartin(name="o2", order=2, **common)._run())
     assert two["status"] == "ok" and "hint" not in two, two
+
+
+def test_make_is_handed_bash_because_the_makefile_times_form_with_the_shell(tmp_path):
+    """MaRTIn's makefile runs `time form` under /bin/sh; dash has no `time`."""
+    from tools.martin.run import _make_environment, hint
+    (tmp_path / "bash").write_text("#!/bin/sh\n")
+    (tmp_path / "bash").chmod(0o755)
+    env = _make_environment({"MAKEFLAGS": "-k", "HOME": "/h"}, str(tmp_path))
+    assert env["MAKEFLAGS"] == f"-k SHELL={tmp_path / 'bash'}" and env["PATH"] == str(tmp_path) and env["HOME"] == "/h"
+    empty = tmp_path / "none"
+    empty.mkdir()
+    assert "MAKEFLAGS" not in _make_environment({}, str(empty))
+    assert "bash" in hint("make: *** [Makefile:399: dia1.sav] Error 127")

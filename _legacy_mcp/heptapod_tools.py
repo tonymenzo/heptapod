@@ -92,14 +92,15 @@ def _make_inspire_tools(base_dir: str) -> list:
 def _make_nda_tools(base_dir: str) -> list:
     """NDA tools — decay width estimation, branching ratios, diagram enumeration, visualization."""
     from tools.nda import EstimateDecayWidthNDATool, EstimateDecayWidthFormulaNDATool, EstimateBranchingRatioNDATool, EstimatePhaseSpaceTool
-    from tools.feyngraph import EnumerateDiagramsTool, VisualizeDiagramsTool
+    from tools.feyngraph import EnumerateDiagramsTool
+    from tools.diagrams import DrawDiagrams
     return [
         _named(EstimateDecayWidthNDATool(base_directory=base_dir),      "EstimateDecayWidthNDA"),
         _named(EstimateDecayWidthFormulaNDATool(base_directory=base_dir), "EstimateDecayWidthFormulaNDA"),
         _named(EstimateBranchingRatioNDATool(base_directory=base_dir),  "EstimateBranchingRatioNDA"),
         _named(EstimatePhaseSpaceTool(base_directory=base_dir),         "EstimatePhaseSpace"),
         _named(EnumerateDiagramsTool(base_directory=base_dir),          "EnumerateDiagrams"),
-        _named(VisualizeDiagramsTool(base_directory=base_dir),          "VisualizeDiagrams"),
+        _named(DrawDiagrams(base_directory=base_dir),                   "DrawDiagrams"),
     ]
 
 
@@ -258,7 +259,8 @@ def _make_nda_toolkit_tools(base_dir: str) -> list:
     """
     import config
     from tools.nda import EstimateDecayWidthNDATool, EstimateDecayWidthFormulaNDATool, EstimateBranchingRatioNDATool, EstimatePhaseSpaceTool
-    from tools.feyngraph import EnumerateDiagramsTool, VisualizeDiagramsTool
+    from tools.feyngraph import EnumerateDiagramsTool
+    from tools.diagrams import DrawDiagrams
     from tools.pdg import PDGDatabaseTool, PDGSearchTool
     from tools.mg5 import MadGraphFromRunCardTool
     return [
@@ -268,7 +270,7 @@ def _make_nda_toolkit_tools(base_dir: str) -> list:
         _named(EstimateBranchingRatioNDATool(base_directory=base_dir),  "EstimateBranchingRatioNDA"),
         _named(EstimatePhaseSpaceTool(base_directory=base_dir),         "EstimatePhaseSpace"),
         _named(EnumerateDiagramsTool(base_directory=base_dir),          "EnumerateDiagrams"),
-        _named(VisualizeDiagramsTool(base_directory=base_dir),          "VisualizeDiagrams"),
+        _named(DrawDiagrams(base_directory=base_dir),                   "DrawDiagrams"),
         # PDG
         _named(PDGDatabaseTool(base_directory=base_dir),                "PDGDatabase"),
         _named(PDGSearchTool(base_directory=base_dir),                  "PDGSearch"),
