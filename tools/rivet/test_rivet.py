@@ -1177,6 +1177,68 @@ def test_plot_tool_draws_every_histogram_with_a_gallery(
     )
 
 
+def test_normalize_to_area_scales_values_and_errors():
+    from tools.rivet.plot import normalize_to_area
+
+    obj = _estimate("/A/h", [2.0, 6.0], [0.2, 0.6], edges=[0.0, 1.0, 1.5])
+    scaled, area = normalize_to_area(obj)
+    assert area == pytest.approx(2.0 * 1.0 + 6.0 * 0.5)
+    assert sum(
+        v * w for v, w in zip(scaled["values"], [1.0, 0.5])
+    ) == pytest.approx(1.0)
+    assert scaled["err_up"][1] == pytest.approx(0.6 / 5.0)
+    assert obj["values"] == [2.0, 6.0]  # the input is left alone
+
+
+def _two_runs(tmp_path):
+    """An NLO and an LO run of a data analysis and an MC_ analysis."""
+    (tmp_path / "a.yoda").write_text(
+        "FAKEYODA events=400 analyses=FAKE_2012_I1,MC_FAKE inputs=1\n"
+    )
+    (tmp_path / "b.yoda").write_text(
+        "FAKEYODA events=1600 analyses=FAKE_2012_I1,MC_FAKE inputs=1\n"
+    )
+    return dict(yoda_paths=["a.yoda", "b.yoda"], labels=["NLO", "LO"])
+
+
+@pytest.mark.skipif(not HAVE_MATPLOTLIB, reason="matplotlib not installed")
+def test_plot_tool_unit_area(tmp_path, fake_install):
+    common = _two_runs(tmp_path)
+    tool = RivetPlotTool(base_directory=str(tmp_path))
+    out = _json(tool.execute(output_dir="area", normalize="area", **common))
+    assert out["status"] == "ok" and out["normalize"] == "area"
+    assert "Invalid Parameter" in tool.execute(normalize="shape", **common)
+
+
+def _ratio_to(tmp_path, output_dir):
+    index = json.loads((tmp_path / output_dir / "index.json").read_text())
+    return {p["analysis"]: p["ratio_to"] for p in index["plots"]}
+
+
+@pytest.mark.skipif(not HAVE_MATPLOTLIB, reason="matplotlib not installed")
+def test_ratio_reference_auto_is_the_first_label(tmp_path, fake_install):
+    common = _two_runs(tmp_path)
+    tool = RivetPlotTool(base_directory=str(tmp_path))
+    out = _json(tool.execute(output_dir="auto", **common))
+    assert out["ratio_reference"] == "NLO"
+    # Data stays the denominator where it exists; otherwise the first label.
+    assert _ratio_to(tmp_path, "auto") == {"FAKE_2012_I1": "data",
+                                           "MC_FAKE": "NLO"}
+
+
+@pytest.mark.skipif(not HAVE_MATPLOTLIB, reason="matplotlib not installed")
+def test_ratio_reference_by_label_or_none(tmp_path, fake_install):
+    common = dict(_two_runs(tmp_path), histograms="MC_FAKE")
+    tool = RivetPlotTool(base_directory=str(tmp_path))
+    chosen = _json(tool.execute(output_dir="lo", ratio_reference="LO", **common))
+    assert chosen["ratio_reference"] == "LO" and chosen["n_plots"] == 2
+    assert _ratio_to(tmp_path, "lo") == {"MC_FAKE": "LO"}
+    off = _json(tool.execute(output_dir="off", ratio_reference="none", **common))
+    assert off["ratio_reference"] is None
+    assert _ratio_to(tmp_path, "off") == {"MC_FAKE": None}
+    assert "Invalid Parameter" in tool.execute(ratio_reference="NNLO", **common)
+
+
 def test_merge_tool_combines_runs(tmp_path, fake_install):
     (tmp_path / "a.yoda").write_text(
         "FAKEYODA events=400 analyses=FAKE_2012_I1 inputs=1\n"

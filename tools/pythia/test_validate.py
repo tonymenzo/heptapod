@@ -825,6 +825,117 @@ def test_validator_schema_requires_nothing():
     )
 
 
+# ---------------------------------------------------------------------- #
+# POWHEG matching checks
+# ---------------------------------------------------------------------- #
+
+# The validated hvq matching card from skills/powheg, inline so the test does
+# not depend on the skill's file layout.
+POWHEG_CARD = """\
+Beams:frameType = 4
+POWHEG:veto = 1
+POWHEG:vetoCount = 3
+POWHEG:pThard = 0
+POWHEG:pTemt = 0
+POWHEG:emitted = 0
+POWHEG:pTdef = 1
+POWHEG:nFinal = 2
+POWHEG:MPIveto = 0
+POWHEG:QEDveto = 1
+SpaceShower:pTmaxMatch = 2
+TimeShower:pTmaxMatch = 2
+"""
+
+
+def _powheg(card):
+    report = lint_card(card, ask_pythia=False)
+    return [
+        f for f in report["findings"]
+        if "POWHEG" in f["message"] or "pTmaxMatch" in f["message"]
+    ]
+
+
+def _warnings(card):
+    return [f for f in _powheg(card) if f["severity"] == "warning"]
+
+
+def _set(card, key, value):
+    old = card.splitlines()
+    new = [
+        f"{key} = {value}" if line.split("=")[0].strip() == key else line
+        for line in old
+    ]
+    assert new != old, key
+    return "\n".join(new) + "\n"
+
+
+def test_validated_powheg_card_has_only_notes():
+    found = _powheg(POWHEG_CARD)
+    assert [f["severity"] for f in found] == ["note", "note"]
+    assert any("PythiaCPPFromRunCardTool" in f["message"] for f in found)
+
+
+def test_veto_with_default_pTmaxMatch_is_flagged_on_both_showers():
+    card = "\n".join(
+        line for line in POWHEG_CARD.splitlines() if "pTmaxMatch" not in line
+    )
+    warnings = _warnings(card)
+    assert len(warnings) == 2
+    messages = " ".join(w["message"] for w in warnings)
+    assert "SpaceShower:pTmaxMatch = 0 (the default)" in messages
+    assert "TimeShower:pTmaxMatch = 1 (the default)" in messages
+    assert all(w["line"] == 0 for w in warnings)
+
+
+def test_veto_with_pTmaxMatch_1_points_at_the_line():
+    (warning,) = _warnings(_set(POWHEG_CARD, "TimeShower:pTmaxMatch", 1))
+    assert warning["line"] == 12 and "nearly inert" in warning["message"]
+
+
+def test_pTmaxMatch_2_without_the_veto_is_double_counting():
+    warnings = _warnings(_set(POWHEG_CARD, "POWHEG:veto", 0))
+    assert len(warnings) == 2
+    assert all("double-counted" in w["message"] for w in warnings)
+
+
+def test_shower_from_scalup_variation_is_clean():
+    card = _set(POWHEG_CARD, "POWHEG:veto", 0)
+    card = _set(card, "SpaceShower:pTmaxMatch", 1)
+    card = _set(card, "TimeShower:pTmaxMatch", 1)
+    assert _powheg(card) == []
+
+
+def test_pThard_variation_needs_nFinal():
+    card = _set(_set(POWHEG_CARD, "POWHEG:pThard", 2), "POWHEG:nFinal", -1)
+    (warning,) = _warnings(card)
+    assert "reset pThard = 0" in warning["message"]
+    # With nFinal set, pThard = 2 is a legitimate variation.
+    assert _warnings(_set(POWHEG_CARD, "POWHEG:pThard", 2)) == []
+
+
+def test_QEDveto_2_needs_nFinal():
+    card = _set(_set(POWHEG_CARD, "POWHEG:QEDveto", 2), "POWHEG:nFinal", -1)
+    (warning,) = _warnings(card)
+    assert "QEDveto = 2" in warning["message"]
+    # Tops are not partons to Pythia: the guess fails for light partons only.
+    assert "right for t tbar" in warning["message"]
+    assert "dijets" in warning["message"]
+
+
+def test_veto_without_lhe_input_is_flagged():
+    card = (
+        "Beams:eCM = 13600.\nTop:all = on\nPOWHEG:veto = 1\n"
+        "SpaceShower:pTmaxMatch = 2\nTimeShower:pTmaxMatch = 2\n"
+    )
+    (warning,) = _warnings(card)
+    assert "does not read an LHE file" in warning["message"]
+
+
+def test_cards_without_POWHEG_settings_are_untouched():
+    # pTmaxMatch = 2 is a legitimate power-shower choice for other LHE input.
+    assert _powheg("Beams:frameType = 4\nSpaceShower:pTmaxMatch = 2\n") == []
+
+
 def run_all_tests() -> bool:
     import sys as _sys
 

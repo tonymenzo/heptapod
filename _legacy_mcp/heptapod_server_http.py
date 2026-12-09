@@ -47,7 +47,7 @@ import os
 import argparse
 
 # Repository root for imports
-sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..')))
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 
 from heptapod_tools import get_tools, TOOL_GROUPS
 

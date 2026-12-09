@@ -135,6 +135,89 @@ def _envelope(
     return lows, highs
 
 
+def normalize_to_area(obj: Dict[str, Any]) -> Tuple[Dict[str, Any], float]:
+    """A copy of a dumped 1D estimate scaled to unit area, sum(value * width)
+    over its bins, with the errors scaled alike. Returned unchanged (with the
+    area) when the area is not positive."""
+    ranges = yoda_io.bin_ranges(obj)
+    area = sum(
+        v * (hi - lo) for v, (lo, hi) in zip(obj["values"], ranges)
+        if v is not None
+    )
+    if not area > 0:
+        return obj, area
+    out = dict(obj)
+    for key in ("values", "err_down", "err_up"):
+        if key in obj and obj[key] is not None:
+            out[key] = [None if v is None else v / area for v in obj[key]]
+    return out, area
+
+
+def _unit_area(obj: Optional[Dict[str, Any]], on: bool):
+    """normalize_to_area(obj) when on, else obj (None stays None)."""
+    return normalize_to_area(obj)[0] if on and obj is not None else obj
+
+
+def resolve_ratio_reference(value: str, labels: List[str]):
+    """The label whose prediction divides MC-only ratio panels, or None:
+    "auto" is the first label when there are two or more, "none" is None.
+    Returns (label or None, error message or None)."""
+    choice = (value or "none").strip()
+    if choice.lower() == "auto":
+        return (labels[0] if len(labels) > 1 else None), None
+    if choice.lower() == "none":
+        return None, None
+    if choice not in labels:
+        return None, f"ratio_reference {choice!r} is not one of the labels {labels}"
+    return choice, None
+
+
+def _pick_mc_reference(ref, predictions, ratio_ref):
+    """(label, estimate) to divide by when there is no data, or None."""
+    if ref is not None or ratio_ref is None:
+        return None
+    return next(
+        ((lab, o) for lab, o, _ in predictions if lab == ratio_ref), None
+    )
+
+
+def _ratio_to(ref, mc_reference, ratio: bool) -> Optional[str]:
+    """What a plot's ratio panel divides by: "data", a label, or None."""
+    if not ratio:
+        return None
+    if ref is not None:
+        return "data"
+    return mc_reference[0] if mc_reference is not None else None
+
+
+def _draw_data_band(ax_ratio, ref, ranges, y_data) -> None:
+    """The data's own relative uncertainty as the yellow ratio band."""
+    import numpy as np
+
+    with np.errstate(divide="ignore", invalid="ignore"):
+        rel_down = np.array([d or 0.0 for d in ref["err_down"]]) / y_data
+        rel_up = np.array([u or 0.0 for u in ref["err_up"]]) / y_data
+    ax_ratio.fill_between(
+        *_step_xy(ranges, list(1 - rel_down)),
+        _step_xy(ranges, list(1 + rel_up))[1],
+        color="#ffd54f",
+        alpha=0.6,
+        linewidth=0,
+        zorder=1,
+    )
+
+
+def _label_ratio_axis(ax_ratio, ref, mc_reference) -> None:
+    if ref is not None:
+        ax_ratio.set_ylabel("MC / Data", fontsize=9)
+        return
+    ax_ratio.set_ylabel("Ratio", fontsize=9)
+    ax_ratio.text(
+        0.01, 0.95, f"ratio to {plain_text(mc_reference[0])}",
+        transform=ax_ratio.transAxes, fontsize=7, va="top",
+    )
+
+
 def draw_histogram(
     path: str,
     style: Dict[str, str],
@@ -147,6 +230,8 @@ def draw_histogram(
     ratio: bool = True,
     dpi: int = 150,
     comparisons: Optional[Sequence[Optional[Dict[str, Any]]]] = None,
+    y_label_override: Optional[str] = None,
+    mc_reference: Optional[Tuple[str, Dict[str, Any]]] = None,
 ) -> None:
     """
     Draw one histogram: data points, stepped predictions with optional
@@ -158,8 +243,13 @@ def draw_histogram(
         ref: The dumped reference estimate, or None for a prediction-only plot
         predictions: (label, dumped estimate, envelope) per file
         output: Image file to write; the suffix selects the format
-        ratio: Draw the prediction/data panel when there is data
+        ratio: Draw the ratio panel (against the data when there is data,
+            else against mc_reference)
         comparisons: compare_histograms results per prediction, for the legend
+        y_label_override: y-axis label replacing the .plot one (used for
+            unit-area plots, whose .plot label no longer applies)
+        mc_reference: (label, dumped estimate) of the prediction to divide by
+            when ref is None, for generator-vs-generator comparisons
     """
     import matplotlib
 
@@ -167,7 +257,10 @@ def draw_histogram(
     import matplotlib.pyplot as plt
     import numpy as np
 
-    with_ratio = ratio and ref is not None
+    denominator = ref if ref is not None else (
+        mc_reference[1] if mc_reference is not None else None
+    )
+    with_ratio = ratio and denominator is not None
     if with_ratio:
         fig, (ax, ax_ratio) = plt.subplots(
             2,
@@ -269,7 +362,10 @@ def draw_histogram(
 
     title = style.get("Title", "") or path
     ax.set_title(mathtext(title), fontsize=10)
-    y_label = style.get("YLabel", "")
+    y_label = (
+        y_label_override if y_label_override is not None
+        else style.get("YLabel", "")
+    )
     if y_label:
         ax.set_ylabel(mathtext(y_label), fontsize=10)
     x_label = style.get("XLabel", "")
@@ -306,24 +402,18 @@ def draw_histogram(
     ax.grid(False)
 
     if with_ratio:
+        den_ranges = yoda_io.bin_ranges(denominator)
         y_data = np.array(
-            [np.nan if v is None else v for v in ref["values"]], dtype=float
+            [np.nan if v is None else v for v in denominator["values"]],
+            dtype=float,
         )
-        with np.errstate(divide="ignore", invalid="ignore"):
-            rel_down = np.array([d or 0.0 for d in ref["err_down"]]) / y_data
-            rel_up = np.array([u or 0.0 for u in ref["err_up"]]) / y_data
-        ax_ratio.fill_between(
-            *_step_xy(ranges, list(1 - rel_down)),
-            _step_xy(ranges, list(1 + rel_up))[1],
-            color="#ffd54f",
-            alpha=0.6,
-            linewidth=0,
-            zorder=1,
-        )
+        if ref is not None:
+            # Against a prediction, its own band is drawn in the loop below.
+            _draw_data_band(ax_ratio, ref, ranges, y_data)
         ax_ratio.axhline(1.0, color="black", linewidth=0.8, zorder=2)
         for index, (label, obj, envelope) in enumerate(predictions):
             colour = _COLOURS[index % len(_COLOURS)]
-            if len(yoda_io.bin_ranges(obj)) != len(ranges):
+            if len(yoda_io.bin_ranges(obj)) != len(den_ranges):
                 continue
             with np.errstate(divide="ignore", invalid="ignore"):
                 values = np.array(
@@ -369,7 +459,7 @@ def draw_histogram(
         ax_ratio.set_ylim(
             0.5 if r_min is None else r_min, 1.5 if r_max is None else r_max
         )
-        ax_ratio.set_ylabel("MC / Data", fontsize=9)
+        _label_ratio_axis(ax_ratio, ref, mc_reference)
         ax_ratio.tick_params(labelsize=8)
         if log_x:
             ax_ratio.set_xscale("log")
@@ -476,6 +566,16 @@ class RivetPlotTool(RivetToolBase):
       - variation_band: draw the envelope of the weight variations
         (default True)
       - max_plots: stop after this many (default 200)
+      - normalize: "none" (default) draws cross sections as stored; "area"
+        scales every histogram (data, each prediction and each weight
+        variation) to unit area, for shape comparisons of samples with
+        different cross sections (NLO vs LO, generator A vs B). The chi2 is
+        then a shape chi2.
+      - ratio_reference: what the ratio panel divides by for a histogram
+        WITHOUT reference data (the MC_* analyses). "auto" (default) uses the
+        first prediction when there are two or more; a label uses that
+        prediction; "none" draws no ratio panel there. Histograms with data
+        always show prediction / data.
 
     Output (JSON): the directory, the gallery, the number of plots and a
     per-analysis list of images with each prediction's chi2/ndf and p-value.
@@ -515,6 +615,16 @@ class RivetPlotTool(RivetToolBase):
     )
     max_plots: int = RuntimeField(
         default=200, description="At most this many histograms"
+    )
+    normalize: str = RuntimeField(
+        default="none",
+        description="'none' (cross sections as stored) or 'area' (every "
+        "histogram scaled to unit area, for shape comparisons)",
+    )
+    ratio_reference: str = RuntimeField(
+        default="auto",
+        description="For histograms without data: 'auto' (ratio to the first "
+        "prediction when there are two or more), a label, or 'none'",
     )
 
     def _run(self) -> str:
@@ -561,6 +671,18 @@ class RivetPlotTool(RivetToolBase):
                 error="Invalid Parameter",
                 reason=f"image_format must be one of "
                 f"{', '.join(IMAGE_FORMATS)}",
+            )
+        if self.normalize not in ("none", "area"):
+            return self.format_error(
+                error="Invalid Parameter",
+                reason="normalize must be 'none' or 'area'",
+            )
+        unit_area = self.normalize == "area"
+        ratio_ref, problem = resolve_ratio_reference(self.ratio_reference, labels)
+        if problem:
+            return self.format_error(
+                error="Invalid Parameter", reason=problem,
+                suggestion="pass one of the labels, 'auto' or 'none'",
             )
         try:
             selector = re.compile(self.histograms) if self.histograms else None
@@ -646,7 +768,9 @@ class RivetPlotTool(RivetToolBase):
             if name not in styles_cache:
                 styles_cache[name] = plot_styles(install.data_dir, name)
             style = plot_style(styles_cache[name], f"/{name}/{histogram}")
-            ref = references.get(yoda_io.reference_path(path))
+            ref = _unit_area(
+                references.get(yoda_io.reference_path(path)), unit_area
+            )
             predictions = []
             comparisons = []
             for label, objects in zip(labels, per_file):
@@ -661,13 +785,16 @@ class RivetPlotTool(RivetToolBase):
                         if yoda_io.nominal_path(p) == path
                         and yoda_io.is_variation(p)
                     ]
+                    variations = [_unit_area(v, unit_area) for v in variations]
                     envelope = _envelope(variations) if variations else None
+                obj = _unit_area(obj, unit_area)
                 predictions.append((label, obj, envelope))
                 comparisons.append(
                     compare_histograms(obj, ref) if ref is not None else None
                 )
             if not predictions:
                 continue
+            mc_reference = _pick_mc_reference(ref, predictions, ratio_ref)
             safe = re.sub(r"[^\w.\-]+", "_", histogram)
             image = os.path.join(
                 output_dir,
@@ -684,6 +811,10 @@ class RivetPlotTool(RivetToolBase):
                     ratio=self.ratio,
                     dpi=int(self.dpi),
                     comparisons=comparisons,
+                    y_label_override=(
+                        "unit area: (1/N) dN/dx" if unit_area else None
+                    ),
+                    mc_reference=mc_reference,
                 )
             except (
                 Exception
@@ -698,6 +829,7 @@ class RivetPlotTool(RivetToolBase):
                     "title": style.get("Title", ""),
                     "image": image,
                     "has_data": ref is not None,
+                    "ratio_to": _ratio_to(ref, mc_reference, self.ratio),
                     "comparisons": [
                         (
                             {
@@ -753,6 +885,8 @@ class RivetPlotTool(RivetToolBase):
             "index_json": self._rel(os.path.join(output_dir, "index.json")),
             "n_plots": len(entries),
             "labels": labels,
+            "normalize": self.normalize,
+            "ratio_reference": ratio_ref,
             "analyses": per_analysis,
         }
         if len(paths) > limit:

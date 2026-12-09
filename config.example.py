@@ -98,6 +98,11 @@ sherpa_path = "/path/to/Sherpa"
 # MadGraph5_aMC PATH (the unpacked MG5_aMC_v<version> directory).
 mg5_path = "/path/to/MG5_aMC"
 
+# POWHEG-BOX-V2 root (git clone https://gitlab.com/POWHEG-BOX/V2/POWHEG-BOX-V2.git),
+# with each process built in its subdirectory as skills/powheg/references/build.md
+# says. Leave unset to keep the POWHEG tool off.
+# powheg_box_path = "/path/to/POWHEG-BOX-V2"
+
 # Rivet installation prefix (the directory holding bin/rivet-config), for the
 # rivet bundle. A conda-forge environment works:
 #   conda create -n rivet -c conda-forge rivet

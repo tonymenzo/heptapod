@@ -30,11 +30,22 @@ from tools.events.generation import (
     cross_section_pb_from_mb,
     run_generation,
 )
-from tools.cpp.build import BuildError, configured_path, resolve_install
+from tools.cpp.build import (
+    BuildError,
+    build_driver,
+    configured_path,
+    resolve_install,
+)
 
 from .card import IncludeError, include_search_path, inline_includes
 from .slha import card_precedence
-from .driver import DriverInitError, PythiaDriverSource
+from . import fanout
+from .driver import (
+    DRIVER_NAME,
+    DRIVER_SOURCE,
+    DriverInitError,
+    PythiaDriverSource,
+)
 from .runtime import (
     STDERR,
     STDOUT,
@@ -191,6 +202,53 @@ _QUIET_SETTINGS = (
 )
 
 
+class PowhegHooksUnavailable(RuntimeError):
+    """The card asks for POWHEG vetoed showers (POWHEG:veto or
+    POWHEG:MPIveto > 0), which need Pythia8Plugins/PowhegHooks.h attached
+    as a UserHooks. Pythia's Python interface cannot attach it, and without
+    it the card's SpaceShower/TimeShower:pTmaxMatch = 2 runs an unvetoed
+    power shower that double-counts the hardest emission."""
+
+
+def powheg_veto_requested(pythia: Any) -> bool:
+    """True if the settings ask for the PowhegHooks vetoed shower."""
+    try:
+        settings = pythia.settings
+        return any(
+            settings.isMode(key) and settings.mode(key) > 0
+            for key in ("POWHEG:veto", "POWHEG:MPIveto")
+        )
+    except Exception:
+        return False
+
+
+def refuse_unvetoed_powheg(pythia: Any) -> None:
+    """Raise PowhegHooksUnavailable for a card that needs PowhegHooks."""
+    if powheg_veto_requested(pythia):
+        raise PowhegHooksUnavailable(
+            "the card sets POWHEG:veto or POWHEG:MPIveto > 0, which needs "
+            "the PowhegHooks user hook; Pythia's Python interface cannot "
+            "attach it, and running without it would double-count the "
+            "POWHEG emission"
+        )
+
+
+def _report_powheg_hooks(source, accepted, result, warnings) -> None:
+    """Copy the C++ driver's PowhegHooks veto counts into the result, and
+    warn when an attached hook vetoed nothing (an inert matching setup)."""
+    hooks = (getattr(source, "end", None) or {}).get("powheg_hooks")
+    if not hooks:
+        return
+    result["powheg_hooks"] = hooks
+    if accepted and not hooks.get("events_with_veto"):
+        warnings.append(
+            "PowhegHooks was attached but vetoed no emission in "
+            f"{accepted} events: check that the shower starts at the "
+            "kinematic limit (SpaceShower/TimeShower:pTmaxMatch = 2) and "
+            "that POWHEG:nFinal matches the Born process."
+        )
+
+
 class VertexLayoutError(RuntimeError):
     """nextBatch stored the production vertices against the wrong
     particles."""
@@ -255,6 +313,7 @@ class _PythonSource:
             for setting in _QUIET_SETTINGS:
                 pythia.readString(setting)
             pythia.readFile(str(self.card))
+            refuse_unvetoed_powheg(pythia)
             init_ok = pythia.init()
             if not init_ok:
                 # Print:quiet (which the card may also set) hides Pythia's
@@ -599,6 +658,36 @@ _DOC_CPP = (
       and JSONL writers are the same code PythiaFromRunCardTool uses, so
       the dataset does not depend on which tool ran; the manifest records
       it under inputs.generator.
+
+    Several LHE files at once (lhe_paths):
+      POWHEG-BOX and MadGraph write one LHE file per seed or channel. Give
+      them as lhe_paths (globs allowed, e.g. "powheg/pwgevents-*.lhe") and
+      each file is showered by its own worker process, n_jobs at a time
+      (default: one per file, up to the number of cores), into
+      data_dir/job_NNN/ with its own run.cmnd, pythia.log and manifest.
+      Each job gets a distinct seed: seed, seed+1, ... (from 1 when seed is
+      -1, since jobs sharing the card's seed would shower with one random
+      stream). n_events caps each file; a file that runs out first is
+      showered completely, which is the usual way to run.
+
+      chunk_size bounds the memory of the whole run: each of the n_jobs
+      workers batches chunk_size // n_jobs events. A showered event held in
+      an open batch costs about 2 MB with store="full" (hvq t tbar with
+      Rivet), so the default 10000 needs about 20 GB in all. On a laptop
+      pass a smaller chunk_size, e.g. 1600 (100 per worker for 16 files);
+      batch size barely changes the speed.
+
+      With rivet_analyses, each job writes job_NNN/rivet.yoda and the jobs
+      are then combined with `rivet-merge -e` (RivetMergeTool,
+      equivalent=True) into rivet_output (default data_dir/rivet.yoda): the
+      files are statistically independent samples of one process. Without
+      -e, rivet-merge treats them as different processes and sums their
+      cross sections, N times too large for N files.
+
+      The result lists every job, the summed accepted/failed counts and
+      PowhegHooks veto counters, the per-job cross sections, and
+      data_dir/jobs.json records the same. Status "partial" means some jobs
+      failed; the merge then holds only the jobs that succeeded.
 """
     + _DOC_RUN
 )
@@ -644,7 +733,8 @@ class _PythiaRunCardTool(BaseTool):
     )
     chunk_size: int = RuntimeField(
         default=10000,
-        description="Events generated per batch; bounds peak memory",
+        description="Events generated per batch; bounds peak memory (with "
+        "lhe_paths, shared by the workers)",
     )
     select_pids: List[int] = Field(
         default_factory=list,
@@ -1021,6 +1111,8 @@ class _PythiaRunCardTool(BaseTool):
             init_ok = source.start()
         except DriverInitError:
             init_ok = False
+        except PowhegHooksUnavailable as e:
+            return self._powheg_hooks_error(e)
         except BuildError as e:
             return self.format_error(
                 error="C++ Build Failed",
@@ -1313,6 +1405,7 @@ class _PythiaRunCardTool(BaseTool):
                 "or raise max_output_gb deliberately."
             )
 
+        _report_powheg_hooks(source, accepted, result, run_warnings)
         if lhe_exhausted:
             result["lhe_exhausted"] = True
             run_warnings.append(
@@ -1410,6 +1503,17 @@ class _PythiaRunCardTool(BaseTool):
         return out
 
 
+    def _powheg_hooks_error(self, e: Exception) -> str:
+        return self.format_error(
+            error="POWHEG Hooks Unavailable",
+            reason=str(e),
+            suggestion="Run the card with PythiaCPPFromRunCardTool, whose "
+            "driver attaches PowhegHooks; or, only for a matching "
+            "systematic, set POWHEG:veto = 0 with "
+            "SpaceShower:pTmaxMatch = 1 and TimeShower:pTmaxMatch = 1",
+        )
+
+
 class PythiaFromRunCardTool(_PythiaRunCardTool):
     __doc__ = _DOC_PYTHON
 
@@ -1457,11 +1561,275 @@ class PythiaFromRunCardTool(_PythiaRunCardTool):
 class PythiaCPPFromRunCardTool(_PythiaRunCardTool):
     __doc__ = _DOC_CPP
 
+    lhe_paths: List[str] = Field(
+        default_factory=list,
+        json_schema_extra={"runtime": True},
+        description="Several LHE files to shower in parallel, one worker "
+        "process per file (globs allowed, e.g. 'powheg/pwgevents-*.lhe'); "
+        "use instead of lhe_path. With rivet_analyses the per-file YODAs "
+        "are merged as equivalent runs (rivet-merge -e)",
+    )
+    n_jobs: int = RuntimeField(
+        default=0,
+        description="With lhe_paths: files showered at once (default 0: "
+        "one per file, up to the number of cores)",
+    )
+
     pythia_path: str = StateField(
         default="",
         description="Pythia 8 install prefix (holds bin/pythia8-config); "
         "PYTHIA_PATH when unset",
     )
+
+    def _run(self) -> str:
+        if not self.lhe_paths:
+            return super()._run()
+        return self._run_files()
+
+    def _run_files(self) -> str:
+        """Shower each of lhe_paths in its own worker process."""
+        problem = self._fanout_check()
+        if problem:
+            return problem
+        where, problem = self._fanout_locations()
+        if problem:
+            return problem
+        problem = self._fanout_build()
+        if problem:
+            return problem
+        specs, n_jobs = self._fanout_specs(where)
+        results = fanout.run_jobs(specs, n_jobs, timeout_s=None)
+        return self._fanout_finish(where, specs, results, n_jobs)
+
+    def _fanout_check(self) -> Optional[str]:
+        """The runtime fields an lhe_paths run needs, or an error."""
+        for key in ("data_dir", "cmnd_path", "n_events"):
+            if getattr(self, key, None) in (None, ""):
+                return self.format_error(
+                    error="Missing Parameter", reason=f"{key} is required",
+                    suggestion="Provide required runtime fields")
+        if self.lhe_path:
+            return self.format_error(
+                error="Invalid Parameter",
+                reason="give lhe_path or lhe_paths, not both",
+                suggestion="Put every file in lhe_paths")
+        seed = int(self.seed)
+        if seed != -1 and not 1 <= seed <= _SEED_MAX:
+            return self.format_error(
+                error="Invalid Parameter",
+                reason=f"seed {seed} is outside [1, {_SEED_MAX}]",
+                suggestion="Pass a seed in range, or -1")
+        if self.rivet_analyses and self.store != "full":
+            return self.format_error(
+                error="Invalid Parameter",
+                reason="Rivet analyses need the complete event record",
+                context=f"store='{self.store}'",
+                suggestion="Pass store='full' with rivet_analyses")
+        return None
+
+    def _fanout_dirs(self):
+        """({"outdir", "cmnd", "merged"}, None), or (None, error). merged
+        is where the jobs' YODAs are combined (rivet_analyses only)."""
+        outdir = self._safe_path(self.data_dir)
+        cmnd = self._safe_path(self.cmnd_path)
+        merged = (
+            self._safe_path(self.rivet_output) if self.rivet_output
+            else (os.path.join(outdir, "rivet.yoda") if outdir else None)
+        )
+        if not outdir or not cmnd or (self.rivet_analyses and not merged):
+            return None, self.format_error(
+                error="Access Denied", reason="Path escapes base_directory",
+                context=f"data_dir={self.data_dir}, "
+                f"cmnd_path={self.cmnd_path}, "
+                f"rivet_output={self.rivet_output}")
+        return {"outdir": outdir, "cmnd": cmnd, "merged": merged}, None
+
+    def _fanout_locations(self):
+        """_fanout_dirs plus "files", the expanded lhe_paths."""
+        where, problem = self._fanout_dirs()
+        if problem:
+            return None, problem
+        if not os.path.isfile(where["cmnd"]):
+            return None, self.format_error(
+                error="File Not Found", reason="Run card does not exist",
+                context=f"path={self.cmnd_path}")
+        files, problem = fanout.expand_lhe_paths(
+            list(self.lhe_paths), self._safe_path)
+        if problem:
+            error, pattern = problem
+            reason = ("lhe_paths entry escapes base_directory"
+                      if error == "Access Denied"
+                      else "lhe_paths entry matches no file")
+            return None, self.format_error(
+                error=error, reason=reason, context=f"entry={pattern}")
+        where["files"] = files
+        return where, None
+
+    def _fanout_build(self) -> Optional[str]:
+        """Build the driver once here: workers starting together would
+        each compile it."""
+        problem = self._locate()
+        if problem:
+            return problem
+        try:
+            build_driver(self._install, DRIVER_SOURCE, DRIVER_NAME)
+        except BuildError as e:
+            return self.format_error(
+                error="C++ Build Failed", reason=str(e),
+                suggestion="Check that pythia_path is a complete Pythia 8 "
+                "install and a C++ compiler is on PATH")
+        return None
+
+    def _fanout_common(self) -> Dict[str, Any]:
+        """The part of every job spec that does not depend on the file."""
+        runtime = {
+            k: getattr(self, k)
+            for k in self._get_runtime_fields()
+            if k not in ("lhe_paths", "n_jobs")
+        }
+        state = {
+            "base_directory": self.base_directory,
+            "rivet_path": self.rivet_path,
+            "pythia_path": self.pythia_path,
+        }
+        return {"schema": fanout.SPEC_SCHEMA, "tool": type(self).__name__,
+                "state": state, "runtime": runtime}
+
+    def _job_spec(self, job_dir, path, seed, common) -> Dict[str, Any]:
+        os.makedirs(job_dir, exist_ok=True)
+        result_path = os.path.join(job_dir, "result.json")
+        if os.path.exists(result_path):
+            os.remove(result_path)
+        runtime = {
+            **common["runtime"],
+            "data_dir": self._rel(job_dir),
+            "lhe_path": self._rel(path),
+            "shower_lhe": True,
+            "seed": seed,
+            "rivet_output": "",
+        }
+        return {**common, "runtime": runtime,
+                "spec_path": os.path.join(job_dir, "job.json"),
+                "result_path": result_path,
+                "worker_log": os.path.join(job_dir, "worker.log")}
+
+    def _fanout_specs(self, where):
+        """One spec per file, in data_dir/job_NNN, and the job count."""
+        files = where["files"]
+        n = len(files)
+        n_jobs = int(self.n_jobs) if int(self.n_jobs) > 0 else n
+        n_jobs = max(1, min(n_jobs, n, os.cpu_count() or 1))
+        seeds = fanout.job_seeds(int(self.seed), n, _SEED_MAX)
+        width = max(3, len(str(n - 1)))
+        common = self._fanout_common()
+        common["runtime"]["chunk_size"] = self._job_chunk(n_jobs)
+        os.makedirs(where["outdir"], exist_ok=True)
+        specs = [
+            self._job_spec(os.path.join(where["outdir"], f"job_{i:0{width}d}"),
+                           path, seed, common)
+            for i, (path, seed) in enumerate(zip(files, seeds))
+        ]
+        return specs, n_jobs
+
+    def _job_chunk(self, n_jobs: int) -> int:
+        """Each worker's chunk_size. chunk_size bounds the memory of the whole
+        run: n_jobs workers each hold one batch of showered events at once."""
+        return max(1, int(self.chunk_size) // max(1, n_jobs))
+
+    def _all_jobs_failed(self, jobs) -> str:
+        first = jobs[0]
+        return self.format_error(
+            error=f"All {len(jobs)} jobs failed",
+            reason=f"{first.get('error')}: {first.get('reason')}",
+            context=f"see {first.get('worker_log')} and "
+            f"{first['data_dir']}/pythia.log",
+        )
+
+    def _fanout_result(self, where, totals, n_jobs) -> Dict[str, Any]:
+        good, n = totals.good, len(totals.jobs)
+        result: Dict[str, Any] = {
+            "status": "ok" if len(good) == n else "partial",
+            "data_dir": self._rel(where["outdir"]),
+            "n_files": n,
+            "n_jobs": n_jobs,
+            "chunk_size_per_job": self._job_chunk(n_jobs),
+            "jobs_ok": len(good),
+            "accepted": sum(j["accepted"] for j in good),
+            "failed": sum(j["failed"] for j in good),
+            "files_showered_to_end": totals.exhausted,
+            "format": "hepmc3" if totals.streaming else str(self.output_format),
+            "jobs": totals.jobs,
+        }
+        if totals.hooks:
+            result["powheg_hooks"] = totals.hooks
+        if int(self.seed) == -1:
+            totals.warnings.append(
+                f"seed was -1, so the jobs were given seeds 1..{n} rather "
+                "than the card's seed, which they would all have shared")
+        return result
+
+    def _fanout_write(self, where, result, warnings) -> str:
+        """Record the result in data_dir/jobs.json and return it."""
+        if warnings:
+            result["warnings"] = list(dict.fromkeys(warnings))
+        jobs_json = os.path.join(where["outdir"], "jobs.json")
+        try:
+            with open(jobs_json, "w", encoding="utf-8") as fp:
+                json.dump(result, fp, indent=2)
+        except OSError as e:
+            result.setdefault("warnings", []).append(
+                f"could not write jobs.json: {e}")
+        result["jobs_json"] = self._rel(jobs_json)
+        return json.dumps(result, separators=(",", ":"), ensure_ascii=False)
+
+    def _copy_yoda(self, yodas, merged) -> Dict[str, Any]:
+        """One job: its YODA is the result; nothing to merge."""
+        import shutil
+
+        os.makedirs(os.path.dirname(merged), exist_ok=True)
+        shutil.copyfile(self._safe_path(yodas[0]), merged)
+        return {"output_yoda": self._rel(merged), "merged_from": yodas}
+
+    def _rivet_merge(self, yodas, merged, result, warnings) -> None:
+        """rivet-merge -e: the files are equivalent runs of one process."""
+        from tools.rivet.merge import RivetMergeTool
+
+        out = RivetMergeTool(
+            base_directory=self.base_directory, rivet_path=self.rivet_path,
+        ).execute(yoda_paths=yodas, output_path=self._rel(merged),
+                  equivalent=True)
+        try:
+            result["rivet"] = {**json.loads(out), "merged_from": yodas}
+        except json.JSONDecodeError:
+            result["status"] = "partial"
+            result["rivet"] = {"error": out, "merged_from": yodas}
+            warnings.append(
+                "rivet-merge failed; the per-job YODA files are intact and "
+                "RivetMergeTool can merge them (equivalent=True)")
+
+    def _merge_yodas(self, where, totals, result) -> None:
+        yodas = [j["yoda"] for j in totals.good if j.get("yoda")]
+        if len(yodas) == 1:
+            result["rivet"] = self._copy_yoda(yodas, where["merged"])
+        elif yodas:
+            self._rivet_merge(yodas, where["merged"], result, totals.warnings)
+        result["next"] = (
+            "RivetPlotTool draws the merged YODA against another sample "
+            "(normalize='area' compares shapes)")
+
+    def _fanout_finish(self, where, specs, results, n_jobs) -> str:
+        totals = fanout.JobTotals(bool(self.rivet_analyses))
+        for spec, res in zip(specs, results):
+            totals.add(spec, res, self._rel)
+        if not totals.good:
+            return self._all_jobs_failed(totals.jobs)
+        result = self._fanout_result(where, totals, n_jobs)
+        if totals.streaming:
+            self._merge_yodas(where, totals, result)
+        return self._fanout_write(where, result, totals.warnings)
+
+    def _rel(self, path: str) -> str:
+        return os.path.relpath(path, self.base_directory)
 
     def _locate(self) -> Optional[str]:
         try:

@@ -57,7 +57,8 @@ The choice of JSONL over traditional HEP formats reflects the integration of AI-
 
 While JSONL is the internal working format, HEPTAPOD provides conversion tools for standard HEP formats:
 
-- **LHEToJSONLTool**: Import Les Houches Event files from MadGraph/other generators
+- **LHEToJSONLTool**: Import Les Houches Event files from MadGraph, POWHEG-BOX or any other generator
+- **InspectLHETool**: Summarise LHE files in place (weights, scales, resonance masses, generator card) before showering them
 - **EventJSONLToNumpyTool**: Export to zero-padded NumPy arrays for ML pipelines
 - **JetsJSONLToNumpyTool**: Convert jet collections to vectorized arrays
 
@@ -265,6 +266,15 @@ version and with whatever plugins the install was built; it is part of the
   configured `rivet_path`); `rivet_output` names the YODA file
 - `max_output_gb` (float): Stop early before the dataset exceeds this size
   (default 2.0)
+- `lhe_paths` (list[str], C++ tool only) / `n_jobs` (int): Shower several LHE
+  files (globs allowed, e.g. `powheg/pwgevents-*.lhe`) in parallel, one
+  worker process per file into `data_dir/job_NNN/`, each with a distinct
+  seed. `chunk_size` is shared by the workers (each batches
+  `chunk_size // n_jobs` events), so it bounds the memory of the whole
+  run: about 2 MB per batched event with `store="full"`. With
+  `rivet_analyses` the per-file YODAs are merged as equivalent runs
+  (`rivet-merge -e`) into `rivet_output`; `data_dir/jobs.json` lists
+  every job
 - `pythia_path` (state): A Pythia 8 install prefix (holds
   `bin/pythia8-config`); `PYTHIA_PATH` when unset. Required by the C++ tool;
   the Python tool uses it only for the build's own Python extension
@@ -308,6 +318,22 @@ every histogram must use each event's `weight`. `backend` and the manifest's
 `inputs.generator` record what ran Pythia: `pythia8mc` or `pythia8` for the
 Python interface, `cpp` with the install's prefix and version for the driver.
 
+**POWHEG LHE files.** A card with `POWHEG:veto = 1` needs Pythia's
+`PowhegHooks` attached. The C++ driver attaches it and reports its veto counts
+as `powheg_hooks`. The Python tool cannot attach it, so it refuses the card
+instead of running an unvetoed power shower. Before showering, run
+`InspectLHETool` with `pythia_card` to check that the masses agree, and
+`ValidatePythiaRunCardTool` to check the matching settings.
+
+```python
+from tools.pythia import PythiaCPPFromRunCardTool
+
+PythiaCPPFromRunCardTool(base_directory="./workspace", rivet_path="/opt/rivet").execute(
+    cmnd_path="cards/powheg_py8.cmnd", data_dir="ttbar_nlo", n_events=10**7,
+    lhe_paths=["powheg/pwgevents-*.lhe"], store="full",
+    rivet_analyses=["MC_TTBAR:TTMODE=ONELEP"])
+```
+
 ---
 
 #### ValidatePythiaRunCardTool
@@ -317,6 +343,15 @@ against the installed Pythia's settings database and parser, and the mistakes
 Pythia accepts silently (a boolean typo read as `off`, `5.5` read as `5`) are
 reported too. With `dry_run_init=True` it also initialises Pythia and reports
 settings a later line (typically a `Tune:`) silently replaced.
+
+When a card sets any `POWHEG:*` key, the matching settings are checked too:
+- `POWHEG:veto = 1` with the default `pTmaxMatch` leaves the hook almost
+  inert, because the shower starts at the hard scale. In a 2000-event hvq
+  test it vetoed 0 ISR and 18 FSR emissions, against 3194 and 148 with
+  `pTmaxMatch = 2`.
+- `pTmaxMatch = 2` without the veto double-counts the hardest emission.
+- `pThard = 1/2` and `QEDveto = 2` need `nFinal > 0`.
+- a veto with no LHE input is flagged.
 
 ```python
 from tools.pythia import ValidatePythiaRunCardTool
@@ -604,6 +639,23 @@ RivetPlotTool(base_directory="./workspace").execute(
     yoda_paths=["zpt/rivet.yoda"], labels=["Pythia 8.317"], output_dir="zpt/plots")
 ```
 
+Two predictions of an MC_ analysis, which has no data, can be compared too.
+`ratio_reference` picks the denominator of the ratio panel when there is no
+data:
+- `"auto"` (the default) uses the first label when two or more files are
+  given;
+- a label uses that prediction;
+- `"none"` draws no ratio panel.
+
+`normalize="area"` scales every histogram to unit area, which compares shapes
+when the cross sections differ:
+
+```python
+RivetPlotTool(base_directory="./workspace").execute(
+    yoda_paths=["nlo/rivet.yoda", "lo/rivet.yoda"], labels=["POWHEG+Py8", "Py8 LO"],
+    analyses=["MC_TTBAR"], normalize="area", output_dir="ttbar/shape")
+```
+
 #### RivetMergeTool
 
 **Purpose**: Combine the YODA outputs of independent runs (different seeds,
@@ -621,13 +673,22 @@ RivetMergeTool(base_directory="./workspace").execute(
 
 #### LHEToJSONLTool
 
-**Purpose**: Convert Les Houches Event (LHE) files to JSONL format
+**Purpose**: Convert Les Houches Event (LHE) files to JSONL format. Works for
+any generator, including POWHEG-BOX's signed weights and `#rwgt` lines.
 
 **Input Parameters:**
 - `lhe_path` (str): Path to `.lhe` file
-- `output_dir` (str): Output directory
+- `jsonl_path` (str): Output JSONL file
 - `finals_only` (bool): Keep only final-state particles (default: True)
-- `full_history` (bool): Include mother indices (default: False)
+- `full_history` (bool): Include status, 0-based `mother1`/`mother2` (-1 for
+  none) and `lhe_index`, the particle's position in the full record (default:
+  False)
+- `named_weights` (bool): Also store each event's named weights as `weights`,
+  in the order of the result's `weight_names` (default: False)
+
+Every row carries the event's `weight` (XWGTUP, signed), `scale` (SCALUP),
+`aqed`, `aqcd` and `process_id`. The result reports the `<init>` cross section
+(`xsec_pb`), `idwtup`, the sum of weights and the number of negative weights.
 
 **Example:**
 ```python
@@ -636,9 +697,36 @@ from utils.data_conversion_tools import LHEToJSONLTool
 tool = LHEToJSONLTool(base_directory="./workspace")
 result = tool.run(
     lhe_path="mg5_output/events.lhe",
-    output_dir="converted",
+    jsonl_path="converted/events.jsonl",
     finals_only=True
 )
+```
+
+---
+
+#### InspectLHETool
+
+**Purpose**: Summarise one or more LHE files without converting them (globs
+and `.lhe.gz` are allowed). It reports:
+- the generator and its card, read from the header: POWHEG's echoed
+  `powheg.input`, or MadGraph's SLHA masses and widths;
+- the `<init>` block;
+- the weight normalisation (IDWTUP, the negative fraction, whether
+  mean weight = σ);
+- scale quantiles and final-state multiplicities;
+- each resonance's mass median and IQR, which estimate m0 and Γ for a
+  Breit-Wigner.
+
+Given `pythia_card`, it compares those masses with the values Pythia will use:
+the card's own, after includes, or else Pythia's defaults. A mismatch is
+flagged before showering. The common case is POWHEG `qmass 172.5` against
+Pythia's default `6:m0 = 173`.
+
+```python
+from tools.analysis.lhe_inspect import InspectLHETool
+
+InspectLHETool(base_directory="./workspace").execute(
+    lhe_paths=["powheg/pwgevents-*.lhe"], pythia_card="cards/powheg_py8.cmnd")
 ```
 
 ---

@@ -1,0 +1,28 @@
+! Settings shared by the POWHEG+Pythia and Pythia-only ttbar samples.
+! Default tune (Monash 2013, NNPDF2.3 QCD+QED LO) for shower, MPI, hadronization.
+Main:timesAllowErrors = 1000
+Next:numberCount      = 10000
+Init:showChangedParticleData = off
+6:m0      = 172.5    ! same as POWHEG qmass (Pythia default 173.0)
+6:mWidth  = 1.32     ! same as POWHEG tdec/twidth (Pythia default 1.40)
+24:m0     = 80.36    ! PDG 2026, same as POWHEG tdec/wmass
+24:mWidth = 2.14     ! PDG 2026, same as POWHEG tdec/wwidth
+5:m0      = 4.8      ! same as POWHEG tdec/bmass (Pythia default)
+! Shower POWHEG-BOX-V2 hvq LHE events (t tbar + up to 1 parton, decays in LHE).
+Beams:frameType = 4              ! read Les Houches events
+! Beams:LHEF is set from lhe_path by the tool
+
+! --- POWHEG matching: vetoed shower (PowhegHooks, attached by the driver) ---
+POWHEG:veto      = 1   ! shower from kinematic limit, veto emissions with pT > pThard
+POWHEG:vetoCount = 3   ! stop checking after 3 accepted emissions in a row
+POWHEG:pThard    = 0   ! pThard = SCALUP from the LHE event (POWHEG's emission pT)
+POWHEG:pTemt     = 0   ! hardness of a shower emission w.r.t. its radiator only
+POWHEG:emitted   = 0   ! Pythia definition of the emitted parton
+POWHEG:pTdef     = 1   ! POWHEG ISR pT definition for ISR and FSR
+POWHEG:nFinal    = 2   ! t tbar; checked: at the MPI-step hook the record holds only t, tbar (+ POWHEG parton), LHE decays are added later
+POWHEG:MPIveto   = 0   ! no MPI veto (meant for 2->2 QCD)
+POWHEG:QEDveto   = 1   ! colourless partons included only for pTemt>0 (no effect here)
+SpaceShower:pTmaxMatch = 2   ! ISR starts at the kinematic limit; the hook vetoes
+TimeShower:pTmaxMatch  = 2   ! FSR starts at the kinematic limit; the hook vetoes
+! FSR inside the top decays lives in its own parton systems (iSys != 0),
+! which PowhegHooks does not veto: correct, hvq does not radiate in decays.

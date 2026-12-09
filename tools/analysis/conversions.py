@@ -5,7 +5,7 @@
 # Please respect the MCnet Guidelines, see GUIDELINES for details.
 """
 import json, os
-from typing import Optional
+from typing import Any, Dict, Optional
 
 from orchestral.tools.base.tool import BaseTool
 from orchestral.tools.base.field_utils import RuntimeField, StateField
@@ -162,38 +162,135 @@ class EventJSONLToNumpyTool(BaseTool):
 # ======================== LHE \to JSONL tool ========================== #
 # ====================================================================== #
 
+def _read_lhe_init(path: str) -> Optional[Dict[str, Any]]:
+    """The <init> cross section (summed over processes) and weighting
+    strategy (IDWTUP) of an LHE file, or None when it cannot be read."""
+    try:
+        from tools.events.lhe import read_init
+
+        init = read_init(path)
+    except Exception:
+        return None
+    return {
+        "xsec_pb": sum(p["xsec_pb"] for p in init["processes"]),
+        "idwtup": init["weighting_strategy"],
+    }
+
+
+def _particle_records(raw_parts, finals_only: bool, full_history: bool):
+    """The JSONL particle list of one pylhe event. With full_history each
+    particle also gets its status, lhe_index (0-based position in the full
+    LHE record) and 0-based mothers (-1 for none): LHE counts mothers from
+    1 with 0 for none, which would not match lhe_index or "i"."""
+    indexed = [(k, p) for k, p in enumerate(raw_parts)
+               if not finals_only or int(p.get("status", 0)) == 1]
+    out = []
+    for i_local, (lhe_index, p) in enumerate(indexed):
+        rec = {
+            "i": i_local,
+            "id": int(p.get("id", 0)),
+            "px": float(p.get("px", 0.0)),
+            "py": float(p.get("py", 0.0)),
+            "pz": float(p.get("pz", 0.0)),
+            "E": float(p.get("e", 0.0)),
+            "m": float(p.get("m", 0.0)),
+        }
+        if full_history:
+            rec["status"] = int(p.get("status", 0))
+            rec["lhe_index"] = lhe_index
+            rec["mother1"] = int(p.get("mother1", 0)) - 1
+            rec["mother2"] = int(p.get("mother2", 0)) - 1
+        out.append(rec)
+    return out
+
+
+class _WeightTally:
+    """Per-event weight fields for the JSONL rows, and their totals."""
+
+    def __init__(self) -> None:
+        self.sum_w = 0.0
+        self.n_neg = 0
+        self.names = None  # named-weight ids, from the first event with any
+
+    def event_fields(self, ev: Dict[str, Any], named: bool = False) -> Dict[str, Any]:
+        weight = float(ev["weight"])
+        self.sum_w += weight
+        self.n_neg += weight < 0
+        out = {
+            "weight": weight,
+            "scale": float(ev["scale"]),
+            "aqed": float(ev["aqed"]),
+            "aqcd": float(ev["aqcd"]),
+            "process_id": int(ev["proc_id"]),
+        }
+        if named and ev["weights"]:
+            if self.names is None:
+                self.names = list(ev["weights"])
+            out["weights"] = list(ev["weights"].values())
+        return out
+
+    def result_fields(self, init: Optional[Dict[str, Any]]) -> Dict[str, Any]:
+        out = {
+            "xsec_pb": init["xsec_pb"] if init else None,
+            "idwtup": init["idwtup"] if init else None,
+            "sum_weights": self.sum_w,
+            "n_negative_weights": int(self.n_neg),
+        }
+        if self.names is not None:
+            out["weight_names"] = self.names
+        return out
+
+
 class LHEToJSONLTool(BaseTool):
     """
-    Convert a MadGraph LHE file into the JSONL (evtjsonl-1.0) schema.
+    Convert a Les Houches event file (MadGraph, POWHEG-BOX, ...) into the
+    JSONL (evtjsonl-1.0) schema.
 
-    Reads the file with pylhe, through tools.events.lhe.
+    Reads the file with pylhe, through tools.events.lhe. Each row carries the
+    event's own weight (XWGTUP) and scale (SCALUP): POWHEG and NLO MadGraph
+    events have signed weights, and every histogram made from them must use
+    the weight. To summarize files without converting them, use
+    SummarizeLHETool or, for NLO/POWHEG samples, InspectLHETool.
 
     Input (runtime):
-      - lhe_path: relative or absolute path to unweighted_events.lhe (.gz ok)
+      - lhe_path: relative or absolute path to the LHE file (.gz ok)
                   If absolute, it must still live under base_directory or we refuse.
       - jsonl_path: output path for events.jsonl (relative to base_directory)
       - finals_only: keep only status==1 particles (default True)
-      - full_history: include mother indices and status (default False)
+      - full_history: include status, mother indices and each particle's
+        position in the LHE record (default False)
+      - named_weights: also write the event's named weights (<rwgt>/<wgt>,
+        e.g. scale and PDF variations) as "weights" (default False)
 
     Output:
       JSON string:
       {
         "status": "ok",
         "events_jsonl": "<relative path>",
-        "n_events": <int>
+        "n_events": <int>,
+        "xsec_pb": <float>,   # the <init> cross section (sum over processes)
+        "idwtup": <int>,
+        "sum_weights": <float>,
+        "n_negative_weights": <int>,
+        "weight_names": [...] # only with named_weights
       }
 
     Schema per line:
       {
         "schema": "evtjsonl-1.0",
         "event_id": <int>,
+        "weight": <float>,        # XWGTUP
+        "scale": <float>,         # SCALUP (POWHEG: hardness of its emission)
+        "aqed": <float>, "aqcd": <float>,
+        "process_id": <int>,      # IDPRUP
+        "weights": [<float>],     # only with named_weights
         "finals_only": <bool>,
         "full_history": <bool>,
         "data": {
-          "n": <int>,
+          "n_particles": <int>,
           "particles": [
              {
-               "i": <int>,         # index within this filtered final-state list
+               "i": <int>,         # position in this (possibly filtered) list
                "id": <pdgId>,
                "status": <status>, # if full_history True
                "px": <float>,
@@ -201,8 +298,12 @@ class LHEToJSONLTool(BaseTool):
                "pz": <float>,
                "E":  <float>,
                "m":  <float>,
-               "mother1": <int>,   # if full_history True and available
-               "mother2": <int>    # if full_history True and available
+               "lhe_index": <int>, # if full_history: 0-based position in the
+                                   # full LHE record (equals "i" unless
+                                   # finals_only filtered the list)
+               "mother1": <int>,   # if full_history: the mother's lhe_index,
+               "mother2": <int>    # 0-based, -1 for none (LHE itself counts
+                                   # from 1 with 0 for none)
              },
              ...
           ]
@@ -214,7 +315,8 @@ class LHEToJSONLTool(BaseTool):
     lhe_path: str = RuntimeField(description="Path to LHE file (.lhe or .lhe.gz)")
     jsonl_path: str = RuntimeField(description="Relative path to write events.jsonl")
     finals_only: bool = RuntimeField(default=True, description="Keep only status==1 particles")
-    full_history: bool = RuntimeField(default=False, description="Include mothers/status in output records")
+    full_history: bool = RuntimeField(default=False, description="Include status, 0-based mother indices and the LHE record position (lhe_index)")
+    named_weights: bool = RuntimeField(default=False, description="Also write each event's named weights (<rwgt> scale/PDF variations) as 'weights'")
 
     # ---------------------------------------------------------------------- #
 
@@ -291,6 +393,9 @@ class LHEToJSONLTool(BaseTool):
         # Read events through the reader shared with SummarizeLHETool, which uses the
         # interface pylhe 1.x and 2.x have in common.
         from tools.events.lhe import iter_events
+
+        # The <init> block (cross section, weighting strategy).
+        init = _read_lhe_init(src_lhe_abs)
         try:
             events_iter = iter_events(src_lhe_abs)
         except Exception as e:
@@ -313,44 +418,21 @@ class LHEToJSONLTool(BaseTool):
 
         # Stream convert -> JSONL.
         n_written = 0
+        tally = _WeightTally()
         try:
             with open(dst_jsonl_abs, "w", encoding="utf-8") as outfp:
                 for ev_id, ev in enumerate(tqdm(events_iter, desc="Converting LHE to JSONL", unit="evt", **TQDM_CONFIG)):
                     # ev["particles"]: dicts with id, status, mother1, mother2,
                     # px, py, pz, e and m (tools.events.lhe.iter_events).
 
-                    raw_parts = ev["particles"]
-
-                    # Filter final-state if requested.
-                    if self.finals_only:
-                        filt_parts = [p for p in raw_parts if int(p.get("status", 0)) == 1]
-                    else:
-                        filt_parts = list(raw_parts)
-
-                    # Build particle list for JSONL row.
-                    particles_out = []
-                    for i_local, p in enumerate(filt_parts):
-                        rec = {
-                            "i": i_local,
-                            "id": int(p.get("id", 0)),
-                            "px": float(p.get("px", 0.0)),
-                            "py": float(p.get("py", 0.0)),
-                            "pz": float(p.get("pz", 0.0)),
-                            "E":  float(p.get("e", 0.0)),
-                            "m":  float(p.get("m", 0.0)),
-                        }
-
-                        if self.full_history:
-                            rec["status"] = int(p.get("status", 0))
-                            # Mother indices come from LHE (1-based indices of parent particles in this event).
-                            rec["mother1"] = int(p.get("mother1", 0))
-                            rec["mother2"] = int(p.get("mother2", 0))
-
-                        particles_out.append(rec)
+                    particles_out = _particle_records(
+                        ev["particles"], self.finals_only, self.full_history
+                    )
 
                     row = {
                         "schema": SCHEMA_VERSION,
                         "event_id": ev_id,
+                        **tally.event_fields(ev, self.named_weights),
                         "finals_only": bool(self.finals_only),
                         "full_history": bool(self.full_history),
                         "data": {
@@ -375,6 +457,7 @@ class LHEToJSONLTool(BaseTool):
             "status": "ok",
             "events_jsonl": os.path.relpath(dst_jsonl_abs, self.base_directory),
             "n_events": int(n_written),
+            **tally.result_fields(init),
         }
         return json.dumps(result, separators=(",", ":"), ensure_ascii=False)
 

@@ -104,6 +104,14 @@ config:
       Python module when the build has one for the serving Python.
     type: path
     required: false
+  - name: powheg_box_path
+    description: POWHEG-BOX-V2 root directory (a clone of
+      https://gitlab.com/POWHEG-BOX/V2/POWHEG-BOX-V2.git), each process a
+      subdirectory holding a built pwhg_main; build it as
+      skills/powheg/references/build.md says (the hvq commit, flags and
+      macOS fixes). Required for the powheg bundle.
+    type: path
+    required: false
   - name: rivet_path
     description: Rivet installation prefix, the directory holding
       bin/rivet-config (a conda-forge environment created with
@@ -256,6 +264,12 @@ bundles:
     description: "Sherpa 3 through a compiled C++ driver or your own C++ main program."
     requires: [sherpa_path]
     deps: [pyyaml>=6.0, numpy>=2.3.5, tqdm>=4.67.0, awkward>=2.8.0, uproot>=5.7.0, pyhepmc>=2.13]
+  # POWHEG-BOX-V2 NLO event generation through a local build (gfortran,
+  # LHAPDF); its LHE files are showered by PythiaCPPFromRunCardTool.
+  powheg:
+    description: NLO events from a local POWHEG-BOX-V2 build through its parallel
+      stages, and checks of the LHE files before showering.
+    requires: [powheg_box_path]
   # MadGraph through a local install; six is imported by mg5_aMC's own helpers.
   mg5:
     description: "Parton-level events, cross sections and widths with MadGraph5_aMC@NLO; fast process checks."
@@ -424,10 +438,18 @@ tools:
     name: JetsJSONLToNumpyTool
     description: Convert a JSONL jets dataset into a zero-padded NumPy array.
     bundle: analysis
+  - module: tools.analysis.lhe_inspect
+    name: InspectLHETool
+    description: Summarize LHE files without converting them (init cross
+      section, signed weights, scales, resonance line shapes, final state)
+      and check resonance masses against the Pythia card that will shower
+      them. Run it before showering POWHEG or MadGraph events.
+    bundle: [analysis, event_gen, powheg]
   - module: tools.analysis.conversions
     name: LHEToJSONLTool
-    description: Convert a MadGraph LHE file into the JSONL (evtjsonl-1.0)
-      schema.
+    description: Convert an LHE file (MadGraph, POWHEG-BOX, any generator)
+      into the JSONL (evtjsonl-1.0) schema, keeping each event's signed
+      weight, scale and, on request, its named weights.
     bundle: [analysis, event_gen]
   - module: tools.analysis.kinematics
     name: ApplyCutsTool
@@ -1103,6 +1125,14 @@ tools:
     description: Run MadGraph5_aMC@NLO to generate parton-level events given a
       .mg5 run card template.
     bundle: mg5
+  - module: tools.powheg.powheg
+    name: PowhegBoxFromInputTool
+    description: Run a POWHEG-BOX-V2 process (e.g. hvq for t tbar) from a
+      powheg.input template through its four parallel stages over n_seeds
+      concurrent processes; returns the LHE files, NLO cross section and
+      negative-weight fraction. Shower the LHE with PythiaCPPFromRunCardTool
+      and a POWHEG:veto = 1 card.
+    bundle: powheg
   - module: tools.mg5.validate_process
     name: ValidateProcessTool
     description: "FAST (seconds) symbolic check of a MadGraph process + spectrum without\
@@ -1188,7 +1218,9 @@ tools:
     description: Generate hadron-level events with Pythia 8 from a .cmnd run
       card, through a C++ driver compiled against the Pythia 8 install named
       by pythia_path; same inputs and dataset as PythiaFromRunCardTool, for
-      any Pythia version and build.
+      any Pythia version and build. Attaches PowhegHooks for POWHEG:veto
+      cards, and showers many LHE files in parallel (lhe_paths) with an
+      equivalent-runs Rivet merge.
     bundle: pythia_cpp
   - module: tools.pythia.search
     name: PythiaSettingsSearchTool
@@ -1198,7 +1230,9 @@ tools:
   - module: tools.pythia.validate
     name: ValidatePythiaRunCardTool
     description: Validate a Pythia8 .cmnd run card before generating events -
-      unknown settings, bad values, and LHE-showering requirements.
+      unknown settings, bad values, LHE-showering requirements, and POWHEG
+      matching settings that run without error but double-count or do not
+      veto.
     bundle: [event_gen, pythia, pythia_cpp]
   - module: tools.sherpa.generate
     name: SherpaFromRunCardTool
@@ -1361,7 +1395,9 @@ tools:
     name: RivetPlotTool
     description: Plot Rivet histograms against the measured data in Rivet's
       layout (data points, stepped predictions, variation bands, ratio
-      panel), with an HTML gallery.
+      panel), with an HTML gallery. Compares generators without data too -
+      unit-area shapes (normalize) and a ratio to one prediction
+      (ratio_reference).
     bundle: rivet
   - module: tools.rivet.merge
     name: RivetMergeTool
