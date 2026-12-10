@@ -127,6 +127,15 @@ def test_scan_unreachable_inputs():
     assert _scan_unreachable_inputs(cvmfs_cfg, transferred=[]) == []
 
     assert _scan_unreachable_inputs(CFG_CLEAN, transferred=[]) == []
+
+    # The usual way a cfg names an input file: PoolSource's "file:" prefix.
+    pool = "fileNames = cms.untracked.vstring('file:/uscms_data/d1/someone/in.root')"
+    findings = _scan_unreachable_inputs(pool, transferred=[])
+    assert len(findings) == 1 and "does not exist on the worker" in findings[0]
+    # Transferred in: the job patch does not rewrite it, so use the basename.
+    findings = _scan_unreachable_inputs(
+        pool, transferred=["/uscms_data/d1/someone/in.root"])
+    assert len(findings) == 1 and "'file:in.root'" in findings[0]
     print("[OK] test_scan_unreachable_inputs")
 
 

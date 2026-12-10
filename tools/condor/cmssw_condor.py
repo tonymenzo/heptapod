@@ -58,7 +58,10 @@ _WORKER_INVISIBLE_PREFIXES = (
 
 # Absolute paths appearing in a cfg or fragment. Deliberately loose: it only
 # feeds a reachability warning, so a false positive costs a sentence.
-_ABS_PATH_RE = re.compile(r"['\"](/[^'\"\s]+)['\"]")
+# A "file:" prefix (PoolSource fileNames, LHESource) is captured separately:
+# the path behind it is just as unreachable, but the job patch does not
+# rewrite it, so the advice differs.
+_ABS_PATH_RE = re.compile(r"['\"](file:)?(/[^'\"\s]+)['\"]")
 
 _DEFAULT_SEED = 1000
 
@@ -118,10 +121,18 @@ def _scan_unreachable_inputs(
     """
     transferred_basenames = {os.path.basename(p) for p in transferred}
     findings: List[str] = []
-    for match in sorted(set(_ABS_PATH_RE.findall(cfg_text))):
+    for prefix, match in sorted(set(_ABS_PATH_RE.findall(cfg_text))):
         if not match.startswith(_WORKER_INVISIBLE_PREFIXES):
             continue
-        if os.path.basename(match) in transferred_basenames:
+        if prefix and os.path.basename(match) in transferred_basenames:
+            findings.append(
+                f"file:{match} is transferred in, but the job patch rewrites "
+                "only externalLHEProducer args, so this reference still points "
+                "at the submit node. Refer to it as "
+                f"'file:{os.path.basename(match)}' (the job runs in the scratch "
+                "dir the file is transferred to)."
+            )
+        elif os.path.basename(match) in transferred_basenames:
             findings.append(
                 f"{match} is transferred in, so the job patch will rewrite it "
                 "to its absolute location in the scratch dir at run time -- no "
