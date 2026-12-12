@@ -307,6 +307,36 @@ def test_tool_launch_dir_covers_local_model(tmp_path: Path):
     print("[OK] test_tool_launch_dir_covers_local_model")
 
 
+def test_restriction_suffix_is_not_part_of_the_path(tmp_path: Path):
+    """
+    `import model /abs/MyBSM_UFO-full` names the directory MyBSM_UFO with
+    MG5's `full` restriction. The suffix must be split off before the path is
+    checked or bound, but only when the stripped directory exists: a dash can
+    be part of a real directory name too.
+    """
+    model = tmp_path / "models" / "MyBSM_UFO"
+    model.mkdir(parents=True)
+    dashed = tmp_path / "models" / "My-BSM_UFO"
+    dashed.mkdir()
+    card = "import model {}\ngenerate p p > x x\n"
+    assert _proc_card_model_path(card.format(f"{model}-full")) == str(model)
+    assert _proc_card_model_path(card.format(f"{model}-no_b_mass")) == str(model)
+    assert _proc_card_model_path(card.format(dashed)) == str(dashed)
+    assert _proc_card_model_path(card.format(f"{dashed}-full")) == str(dashed)
+    # Neither form exists: reported as given, so the missing-model warning fires.
+    assert _proc_card_model_path(card.format("/nowhere/X_UFO-full")) == "/nowhere/X_UFO-full"
+
+    _fake_genproductions(tmp_path)
+    cards = _cards(tmp_path, proc_text=card.format(f"{model}-full"))
+    r = json.loads(GridpackBuildTool(base_directory=str(tmp_path)).execute(
+        process_name="MyProc", cards_dir=str(cards),
+        genproductions_dir=str(tmp_path / "genproductions"),
+        scram_arch="el8_amd64_gcc10"))
+    assert r["model_path"] == str(model)
+    assert not any("does not exist" in w for w in r.get("warnings", []))
+    print("[OK] test_restriction_suffix_is_not_part_of_the_path")
+
+
 def test_tool_warns_on_missing_model(tmp_path: Path):
     """A model path that does not exist is caught before the build, not during."""
     _fake_genproductions(tmp_path)
@@ -455,6 +485,7 @@ def main():
         test_tool_copies_outside_cards_and_goes_relative,
         test_tool_launch_dir_covers_local_model,
         test_tool_warns_on_missing_model,
+        test_restriction_suffix_is_not_part_of_the_path,
         test_launch_dir_includes_genproductions_root,
         test_launch_dir_covers_the_script_itself,
         test_tool_rejects_bad_inputs,

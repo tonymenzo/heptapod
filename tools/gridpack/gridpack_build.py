@@ -107,9 +107,16 @@ def _proc_card_model_path(proc_card_text: str) -> Optional[str]:
     if not match:
         return None
     model = match.group("model")
-    # MG5 allows `model-restriction`; the path is the part before the dash only
-    # when the dash is not inside the path itself, so split on the last one.
-    return model if os.path.isabs(model) else None
+    if not os.path.isabs(model):
+        return None
+    # MG5 allows `model-restriction` (e.g. MyModel_UFO-full, -no_b_mass): the
+    # directory is the part before the LAST dash of the final component, but
+    # only when that directory exists -- a dash can also be part of the name.
+    if not os.path.isdir(model):
+        head, sep, _ = model.rpartition("-")
+        if sep and "/" not in model[len(head):] and os.path.isdir(head):
+            return head
+    return model
 
 
 def _common_launch_dir(paths: List[str]) -> str:
