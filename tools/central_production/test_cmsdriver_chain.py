@@ -225,6 +225,74 @@ def test_tool_warns_without_fragment(tmp_path: Path):
     print("[OK] test_tool_warns_without_fragment")
 
 
+def test_tool_returns_container_launch_command(tmp_path: Path):
+    """
+    The command must cd somewhere the container can see both the script and
+    the fragment. Launched from elsewhere, cmssw-elN reports the script as
+    "No such file or directory" -- the failure this field exists to prevent.
+    """
+    work = tmp_path / "work"
+    frags = tmp_path / "frags"
+    frags.mkdir()
+    (frags / "frag.py").write_text("# fragment\n")
+
+    # Fragment inside work_dir: launch from work_dir itself.
+    work.mkdir()
+    (work / "frag.py").write_text("# fragment\n")
+    tool = CMSDriverChainTool(base_directory=str(tmp_path))
+    r = json.loads(tool.execute(steps=_real_steps(), prefix="MySig",
+                                work_dir="work",
+                                fragment_path=str(work / "frag.py")))
+    arches = {g["scram_arch"].split("_")[0] for g in r["release_groups"]}
+    assert r["executed"] is False
+    assert r["launch_dir"] == str(work)
+    assert r["command"].startswith(f"cd {work} && ")
+    assert r["command"].endswith(f"--command-to-run bash {r['script']}")
+    if arches == {"el8"}:
+        assert r["container"] == "cmssw-el8"
+
+    # Fragment outside work_dir: launch from the common ancestor, and say so.
+    r = json.loads(tool.execute(steps=_real_steps(), prefix="MySig",
+                                work_dir="work",
+                                fragment_path=str(frags / "frag.py")))
+    assert r["launch_dir"] == str(tmp_path)
+    assert r["command"].startswith(f"cd {tmp_path} && ")
+    assert any("bind-mounted" in w for w in r["warnings"])
+    print("[OK] test_tool_returns_container_launch_command")
+
+
+def test_relative_fragment_is_anchored_to_base_directory(tmp_path: Path):
+    """
+    Since 3.15 the sandbox hands tools relative paths. The script cd's into
+    work_dir before its cp, so a relative fragment must be made absolute
+    against base_directory, or it resolves against the wrong directory.
+    """
+    (tmp_path / "frag.py").write_text("# fragment\n")
+    tool = CMSDriverChainTool(base_directory=str(tmp_path))
+    r = json.loads(tool.execute(steps=_real_steps(), prefix="MySig",
+                                work_dir="work", fragment_path="frag.py"))
+    text = Path(r["script"]).read_text()
+    assert f"cp {tmp_path / 'frag.py'} " in text
+    assert not any("does not exist" in w for w in r.get("warnings", []))
+    print("[OK] test_relative_fragment_is_anchored_to_base_directory")
+
+
+def test_mixed_os_groups_are_warned(tmp_path: Path):
+    """One script, one shell, one container: an el8+el9 chain cannot share it."""
+    steps = _real_steps()
+    last_release = steps[-1]["cmssw_release"]
+    for st in steps:
+        if st["cmssw_release"] == last_release:
+            st["scram_arch"] = "el9_amd64_gcc11"
+    tool = CMSDriverChainTool(base_directory=str(tmp_path))
+    r = json.loads(tool.execute(steps=steps, prefix="MySig",
+                                fragment_path="/nonexistent/frag.py"))
+    joined = " ".join(r["warnings"])
+    assert "different OS containers" in joined
+    assert "does not exist" in joined
+    print("[OK] test_mixed_os_groups_are_warned")
+
+
 def test_tool_rejects_bad_input(tmp_path: Path):
     """Missing or malformed steps are clean errors, not tracebacks."""
     tool = CMSDriverChainTool(base_directory=str(tmp_path))
@@ -248,6 +316,9 @@ def main():
         test_tool_end_to_end,
         test_tool_accepts_full_mcm_json,
         test_tool_warns_without_fragment,
+        test_tool_returns_container_launch_command,
+        test_relative_fragment_is_anchored_to_base_directory,
+        test_mixed_os_groups_are_warned,
         test_tool_rejects_bad_input,
     ]
 

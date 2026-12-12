@@ -48,6 +48,15 @@ _FLAG_ORDER = [
     "customise",
 ]
 
+# SCRAM_ARCH prefix -> the cmssw-elN wrapper that provides a matching OS.
+# Duplicated from the gridpack bundle rather than imported, so the two bundles
+# stay installable independently.
+_ARCH_CONTAINER: Dict[str, str] = {
+    "slc7": "cmssw-el7",
+    "el8": "cmssw-el8",
+    "el9": "cmssw-el9",
+}
+
 _TIER_HINT = {
     "LHE": "LHE", "GEN": "GS", "SIM": "GS", "DIGI": "DR", "RECO": "AOD",
     "PAT": "MiniAOD", "NANO": "NanoAOD",
@@ -219,6 +228,36 @@ def _group_by_release(cfgs: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
     return groups
 
 
+def _container_for_arch(scram_arch: Optional[str]) -> Optional[str]:
+    """el8_amd64_gcc10 -> cmssw-el8. None for a missing or unrecognized arch."""
+    if not scram_arch:
+        return None
+    return _ARCH_CONTAINER.get(scram_arch.split("_", 1)[0])
+
+
+def _launch_dir(paths: List[str]) -> str:
+    """
+    Deepest directory containing every path the script must be able to read.
+
+    cmssw-elN binds only the cwd (plus /cvmfs and friends), so launching from
+    anywhere else makes the script itself vanish inside the container --
+    reported as "bash: .../make_cfgs.sh: No such file or directory" even
+    though the file plainly exists on the host.
+    """
+    dirs = [p if os.path.isdir(p) else os.path.dirname(p) for p in paths if p]
+    return os.path.commonpath(dirs) if len(dirs) > 1 else dirs[0]
+
+
+def _build_launch_command(script_path: str, launch_dir: str,
+                          container: Optional[str]) -> str:
+    """The `cd` is load-bearing: see _launch_dir."""
+    script = shlex.quote(script_path)
+    if container:
+        return (f"cd {shlex.quote(launch_dir)} && "
+                f"{container} --command-to-run bash {script}")
+    return f"cd {shlex.quote(launch_dir)} && bash {script}"
+
+
 def _build_make_cfgs_script(
     groups: List[Dict[str, Any]],
     fragment_path: Optional[str],
@@ -316,7 +355,9 @@ class CMSDriverChainTool(BaseTool):
         events: events for the root step; later steps use -1 (all input).
 
     Output: JSON with per-step cfg specs, release groups, the generated
-    script's path, and warnings.
+    script's path, a ready-to-run `command` (cd to a directory the container
+    can see, then cmssw-elN --command-to-run bash <script>), and warnings.
+    The tool never runs the script itself.
     """
 
     # ======================== Runtime fields ======================== #
@@ -384,13 +425,23 @@ class CMSDriverChainTool(BaseTool):
         work_dir = self.work_dir or self.base_directory
         if not os.path.isabs(work_dir):
             work_dir = os.path.join(self.base_directory, work_dir)
+        work_dir = os.path.abspath(work_dir)
         os.makedirs(work_dir, exist_ok=True)
+
+        # The script cd's into work_dir before copying the fragment, so a
+        # relative fragment path (which is what the sandbox hands us since
+        # 3.15) must be anchored to base_directory here, not left for bash.
+        fragment_path = self.fragment_path
+        if fragment_path and not os.path.isabs(fragment_path):
+            fragment_path = os.path.join(self.base_directory, fragment_path)
+        if fragment_path:
+            fragment_path = os.path.abspath(fragment_path)
 
         cfgs, warnings = _rewrite_chain(raw, self.prefix, self.events,
                                         self.eventcontent_overrides)
         groups = _group_by_release(cfgs)
 
-        if any(c["needs_fragment"] for c in cfgs) and not self.fragment_path:
+        if any(c["needs_fragment"] for c in cfgs) and not fragment_path:
             warnings.append(
                 "The root step needs a fragment but fragment_path was not "
                 "given; the generated command has a FRAGMENT.py placeholder. "
@@ -406,16 +457,59 @@ class CMSDriverChainTool(BaseTool):
                 "The generated script will not set up a usable area for those."
             )
 
+        if fragment_path and not os.path.isfile(fragment_path):
+            warnings.append(
+                f"fragment_path {fragment_path} does not exist; the script's "
+                "cp of it will fail."
+            )
+
         script_path = os.path.join(work_dir, self.script_name)
         with open(script_path, "w") as fh:
             fh.write(_build_make_cfgs_script(
-                groups, self.fragment_path, work_dir))
+                groups, fragment_path, work_dir))
         os.chmod(script_path, 0o755)
+
+        # The script runs every release group in one shell, so it gets one
+        # container. Groups needing different OSes cannot share it.
+        containers = {_container_for_arch(g["scram_arch"]) for g in groups}
+        containers.discard(None)
+        container = None
+        if len(containers) == 1:
+            container = containers.pop()
+        elif len(containers) > 1:
+            container = _container_for_arch(groups[0]["scram_arch"])
+            warnings.append(
+                "Release groups need different OS containers "
+                f"({', '.join(sorted(containers))}), but make_cfgs.sh runs "
+                f"them all in one shell. The command uses {container}; split "
+                "the script at the group boundary and run each part in its "
+                "own container."
+            )
+        elif groups:
+            warnings.append(
+                "No cmssw-elN container matches the chain's SCRAM_ARCH; the "
+                "command runs the script on the host directly."
+            )
+
+        launch_dir = _launch_dir(
+            [work_dir] + ([fragment_path] if fragment_path else []))
+        command = _build_launch_command(script_path, launch_dir, container)
+        if launch_dir != work_dir:
+            warnings.append(
+                f"The fragment is outside work_dir, so the container is "
+                f"launched from {launch_dir}, their common ancestor. Only the "
+                "cwd is bind-mounted; launching from work_dir alone would "
+                "hide the fragment."
+            )
 
         result: Dict[str, Any] = {
             "status": "ok",
             "schema": SCHEMA_VERSION,
             "script": script_path,
+            "launch_dir": launch_dir,
+            "container": container,
+            "command": command,
+            "executed": False,
             "n_steps": len(cfgs),
             "release_groups": [
                 {
@@ -433,8 +527,9 @@ class CMSDriverChainTool(BaseTool):
                 for c in cfgs
             ],
             "next_step": (
-                "Run the script in a CMS environment (cmssw-elN if the release "
-                "predates this host's OS), then submit each release group as "
+                "Run `command` exactly as given (shell=True); the cd matters, "
+                "because the container binds only the cwd. The cfgs land in "
+                "<work_dir>/<release>/src/. Then submit each release group as "
                 "one CMSSWJobSubmitTool cluster, passing that group's cfgs as "
                 "cfg_files so intermediates stay on the worker's scratch."
             ),
