@@ -38,6 +38,8 @@ from tools.condor.cmssw_condor import (
     _check_submit_dir,
     _image_for_arch,
     _parse_cluster_id,
+    _probe_proxy,
+    _proxy_findings,
     _scan_unreachable_inputs,
 )
 
@@ -1065,6 +1067,222 @@ def test_remote_submit_rsyncs_flat_and_exports_proxy(tmp_path: Path):
     print("[OK] test_remote_submit_rsyncs_flat_and_exports_proxy")
 
 
+# ====================================================================== #
+# ======================== Grid proxy lifetime ========================= #
+# ====================================================================== #
+
+def _voms_probe_stdout(timeleft_s, actimeleft_s=None, vo="cms"):
+    """What _PROXY_PROBE prints on a host with voms-proxy-info."""
+    ac = "" if actimeleft_s is None else str(actimeleft_s)
+    return (f"{timeleft_s}\n@@\n{ac}\n@@\n{vo or ''}\n@@\n"
+            "notAfter=Jan  1 00:00:00 2030 GMT\n@@\nreadable\n")
+
+
+def _fake_info(hours, voms_hours=None, vo="cms", tool="voms-proxy-info"):
+    return {"path": "/tmp/x509up_u1", "hours_left": hours,
+            "voms_hours_left": voms_hours, "vo": vo,
+            "readable": True, "checked_with": tool}
+
+
+def test_probe_proxy_parses_voms_output():
+    """Both lifetimes and the VO come out of voms-proxy-info's output."""
+    class _Done:
+        returncode = 0
+        stdout = _voms_probe_stdout(500_000, 3600)
+    original = mod.subprocess.run
+    seen = []
+    mod.subprocess.run = lambda cmd, **kw: (seen.append(cmd), _Done())[1]
+    try:
+        info = _probe_proxy("/tmp/x509up_u1")
+        remote = _probe_proxy("/home/u/x509up", ssh=["ssh", "u@h"])
+    finally:
+        mod.subprocess.run = original
+    assert abs(info["hours_left"] - 500_000 / 3600) < 1e-6
+    assert info["voms_hours_left"] == 1.0 and info["vo"] == "cms"
+    assert info["checked_with"] == "voms-proxy-info" and info["readable"]
+    assert seen[0][:2] == ["sh", "-c"]
+    assert seen[1][:2] == ["ssh", "u@h"] and "/home/u/x509up" in seen[1][2]
+    print("[OK] test_probe_proxy_parses_voms_output")
+
+
+def test_probe_proxy_openssl_fallback(tmp_path: Path):
+    """
+    Without voms-proxy-info (this Mac, many laptops) the proxy's own cert
+    still gives the lifetime via openssl. A real 1-day cert stands in.
+    """
+    import shutil as _sh
+    if not _sh.which("openssl"):
+        print("[SKIP] test_probe_proxy_openssl_fallback: no openssl")
+        return
+    key, crt = tmp_path / "k.pem", tmp_path / "c.pem"
+    subprocess.run(["openssl", "req", "-x509", "-newkey", "rsa:2048", "-nodes",
+                    "-days", "1", "-subj", "/CN=heptapod-test",
+                    "-keyout", str(key), "-out", str(crt)],
+                   check=True, capture_output=True)
+    proxy = tmp_path / "x509up"
+    proxy.write_text(crt.read_text() + key.read_text())
+    info = _probe_proxy(str(proxy))
+    if info["checked_with"] == "voms-proxy-info":
+        # A host whose voms-proxy-info accepts a plain cert: still a lifetime.
+        assert info["hours_left"] is not None
+    else:
+        assert info["checked_with"] == "openssl"
+        assert 23.0 < info["hours_left"] <= 24.0
+    missing = _probe_proxy(str(tmp_path / "nope"))
+    assert missing["readable"] is False and missing["hours_left"] is None
+    print("[OK] test_probe_proxy_openssl_fallback")
+
+
+def test_proxy_findings_policy():
+    """What blocks a submission, and what is only advice."""
+    ok_b, ok_a = _proxy_findings(_fake_info(150, 150), 72, needs_voms=True)
+    assert ok_b == [] and ok_a == []
+
+    short_b, _ = _proxy_findings(_fake_info(10, 10), 72, needs_voms=False)
+    assert short_b and "10.0 h left" in short_b[0]
+    assert "-valid 192:00" in short_b[0]
+
+    expired_b, _ = _proxy_findings(_fake_info(0, 0), 72, needs_voms=False)
+    assert "expired" in expired_b[0]
+
+    # The proxy outlives its VOMS attributes: fatal only for premix reads.
+    b, a = _proxy_findings(_fake_info(150, 5), 72, needs_voms=True)
+    assert b and "VOMS attributes" in b[0]
+    b, a = _proxy_findings(_fake_info(150, 5), 72, needs_voms=False)
+    assert not b and a and "VOMS attributes" in a[0]
+
+    # A plain grid proxy, no AC at all.
+    b, _ = _proxy_findings(_fake_info(150, None, vo=None), 72, needs_voms=True)
+    assert b and "no VOMS attributes" in b[0]
+
+    # Undeterminable lifetime never blocks.
+    info = _fake_info(None, tool=None)
+    b, a = _proxy_findings(info, 72, needs_voms=True)
+    assert not b and "Could not determine" in a[0]
+
+    # Missing file blocks.
+    info = dict(_fake_info(None, tool=None), readable=False)
+    b, _ = _proxy_findings(info, 72, needs_voms=False)
+    assert b and "does not exist" in b[0]
+    print("[OK] test_proxy_findings_policy")
+
+
+def test_tool_refuses_submit_on_short_proxy(tmp_path: Path):
+    """
+    submit=True with a proxy shorter than the production is refused before
+    condor_submit runs; the files are still written. submit=False warns.
+    """
+    cfg = _write_cfg(tmp_path)
+    calls = []
+    orig_probe, orig_run = mod._probe_proxy, mod.subprocess.run
+    mod._probe_proxy = lambda proxy, ssh=None, now=None: _fake_info(10, 10)
+    class _Done:
+        returncode = 0
+        stdout = "2 job(s) submitted to cluster 55."
+        stderr = ""
+    mod.subprocess.run = lambda cmd, **kw: (calls.append(cmd), _Done())[1]
+    try:
+        tool = CMSSWJobSubmitTool(base_directory=str(tmp_path))
+        kw = dict(cfg_file=str(cfg), cmssw_release="CMSSW_12_4_8",
+                  scram_arch="el8_amd64_gcc10", n_jobs=2,
+                  proxy_path="/tmp/x509up_u1",
+                  allow_nonshared_submit_dir=True)
+        refused = tool.execute(submit=True, **kw)
+        written = json.loads(tool.execute(**kw))
+        lowered = tool.execute(submit=True, min_proxy_hours=8, **kw)
+    finally:
+        mod._probe_proxy, mod.subprocess.run = orig_probe, orig_run
+
+    assert refused.startswith("Error: Grid proxy too short-lived")
+    assert "10.0 h left" in refused and "nothing was submitted" in refused
+    assert (tmp_path / "condor_jobs" / "submit.jdl").is_file()
+    assert written["submitted"] is False
+    assert written["proxy"]["hours_left"] == 10.0
+    assert written["proxy"]["required_hours"] == 72.0
+    assert any("10.0 h left" in w for w in written["warnings"])
+    # With the requirement lowered below 10 h, condor_submit is reached.
+    assert json.loads(lowered)["cluster_id"] == "55"
+    assert calls and calls[-1][0] == "condor_submit"
+    print("[OK] test_tool_refuses_submit_on_short_proxy")
+
+
+def test_tool_proxy_requirement_follows_wall_time(tmp_path: Path):
+    """A 96 h wall-time limit needs more than the 72 h default."""
+    cfg = _write_cfg(tmp_path)
+    orig = mod._probe_proxy
+    mod._probe_proxy = lambda proxy, ssh=None, now=None: _fake_info(100, 100)
+    try:
+        r = json.loads(CMSSWJobSubmitTool(base_directory=str(tmp_path)).execute(
+            cfg_file=str(cfg), cmssw_release="CMSSW_12_4_8",
+            scram_arch="el8_amd64_gcc10", proxy_path="/tmp/x509up_u1",
+            max_wall_time_mins=96 * 60, allow_nonshared_submit_dir=True))
+    finally:
+        mod._probe_proxy = orig
+    assert r["proxy"]["required_hours"] == 120.0
+    assert any("100.0 h left" in w for w in r["warnings"])
+    print("[OK] test_tool_proxy_requirement_follows_wall_time")
+
+
+def test_tool_premix_needs_voms(tmp_path: Path):
+    """A cfg with mixData makes a lapsed VOMS AC fatal on submit."""
+    cfg = _write_cfg(tmp_path, CFG_CLEAN + "process.mixData = cms.EDProducer('X')\n")
+    orig = mod._probe_proxy
+    mod._probe_proxy = lambda proxy, ssh=None, now=None: _fake_info(150, 2)
+    try:
+        r = CMSSWJobSubmitTool(base_directory=str(tmp_path)).execute(
+            cfg_file=str(cfg), cmssw_release="CMSSW_12_4_8",
+            scram_arch="el8_amd64_gcc10", proxy_path="/tmp/x509up_u1",
+            submit=True, allow_nonshared_submit_dir=True)
+    finally:
+        mod._probe_proxy = orig
+    assert r.startswith("Error:") and "VOMS attributes" in r
+    print("[OK] test_tool_premix_needs_voms")
+
+
+def test_tool_remote_proxy_probed_only_on_submit(tmp_path: Path):
+    """Writing files for a remote host must not open an ssh connection."""
+    cfg = _write_cfg(tmp_path)
+    probed = []
+    orig = mod._probe_proxy
+    mod._probe_proxy = lambda proxy, ssh=None, now=None: (
+        probed.append(ssh), _fake_info(150, 150))[1]
+    try:
+        r = json.loads(CMSSWJobSubmitTool(base_directory=str(tmp_path)).execute(
+            cfg_file=str(cfg), cmssw_release="CMSSW_12_4_8",
+            scram_arch="el8_amd64_gcc10", proxy_path="/home/u/x509up",
+            remote_host="u@login.example.org", allow_nonshared_submit_dir=True))
+    finally:
+        mod._probe_proxy = orig
+    assert probed == [] and "proxy" not in r
+    print("[OK] test_tool_remote_proxy_probed_only_on_submit")
+
+
+def test_tool_anchors_relative_proxy_path(tmp_path: Path):
+    """
+    A proxy under base_directory arrives relative (sandbox path rewriting).
+    Both the probe and the JDL's x509userproxy must see it absolute, since
+    condor_submit runs in job_dir, not base_directory.
+    """
+    cfg = _write_cfg(tmp_path)
+    (tmp_path / "x509up").write_text("not a real proxy\n")
+    probed = []
+    orig = mod._probe_proxy
+    mod._probe_proxy = lambda proxy, ssh=None, now=None: (
+        probed.append(proxy), _fake_info(150, 150))[1]
+    try:
+        r = json.loads(CMSSWJobSubmitTool(base_directory=str(tmp_path)).execute(
+            cfg_file=str(cfg), cmssw_release="CMSSW_12_4_8",
+            scram_arch="el8_amd64_gcc10", proxy_path="x509up",
+            allow_nonshared_submit_dir=True))
+    finally:
+        mod._probe_proxy = orig
+    want = str(tmp_path / "x509up")
+    assert probed == [want]
+    assert f"x509userproxy           = {want}" in Path(
+        r["written"]["jdl"]).read_text()
+    print("[OK] test_tool_anchors_relative_proxy_path")
+
+
 def main():
     simple_tests = [
         test_image_for_arch,
@@ -1081,6 +1299,8 @@ def main():
         test_run_condor_cmd_retries_on_enoexec,
         test_chain_wrapper_uses_one_subshell_and_release_per_step,
         test_jdl_extra_classads_and_native_mode,
+        test_probe_proxy_parses_voms_output,
+        test_proxy_findings_policy,
     ]
     tmp_tests = [
         test_tool_defaults_to_condor,
@@ -1108,6 +1328,12 @@ def main():
         test_tool_chain_mode_writes_one_job,
         test_tool_chain_rejects_mixed_os_and_conflicts,
         test_remote_submit_rsyncs_flat_and_exports_proxy,
+        test_probe_proxy_openssl_fallback,
+        test_tool_refuses_submit_on_short_proxy,
+        test_tool_proxy_requirement_follows_wall_time,
+        test_tool_premix_needs_voms,
+        test_tool_remote_proxy_probed_only_on_submit,
+        test_tool_anchors_relative_proxy_path,
     ]
 
     print("=" * 70)

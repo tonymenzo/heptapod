@@ -158,6 +158,14 @@ negligible. Therefore:
    appears once a premix job is eight minutes in. `voms-proxy-init` needs a
    TTY, so it cannot be run from an agent session:
    `voms-proxy-init -rfc -voms cms -valid 192:00`.
+   The tool checks both lifetimes, the proxy's and its VOMS attributes', with
+   `voms-proxy-info`, falling back to `openssl` for the proxy alone. It checks
+   them against `min_proxy_hours`, which defaults to 72 h, or to
+   `max_wall_time_mins` + 24 h if that is longer. It refuses `submit=True` if
+   either lifetime is too short; with `submit=False` it only warns. The two can
+   differ: the proxy may still be valid after its VOMS attributes have lapsed,
+   and premix reads fail anyway. Each job also logs `proxy seconds left` at
+   start-up, so an auth failure partway through can be matched against expiry.
 5. **Where does output go?** Small outputs come back through the schedd;
    anything large should `xrdcp` to EOS via `output_eos_dir`, which also
    empties `transfer_output_files`.

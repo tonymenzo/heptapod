@@ -136,8 +136,14 @@ McM rather than assuming the boundary is always at the same step.
 at all — it's just text at that point. The read only happens when `cmsRun`
 tries to actually open the DBS-registered pileup files over xrootd, so a
 missing proxy surfaces as a file-open failure partway through the DIGI step,
-not as a config-time error. Run `voms-proxy-init -voms cms` (check with
-`voms-proxy-info`) **before** starting the DIGI step, not after it fails.
+not as a config-time error. Run `voms-proxy-init -rfc -voms cms -valid 192:00`
+(check with `voms-proxy-info -all`) **before** starting the DIGI step, not after
+it fails. The default lifetime is 12 h, shorter than a premix production's
+queue wait plus run time. Without `-valid`, jobs that are already running
+start failing their pileup reads once it expires. `CMSSWJobSubmitTool` checks
+the proxy's remaining life and that of its VOMS attributes against
+`min_proxy_hours` (default 72 h), and refuses `submit=True` if either is too
+short.
 
 ## 6. NanoAOD step: EDM wrapper vs. flat ntuple is a deliberate choice
 
@@ -175,7 +181,7 @@ already looked safe. So wrap production commands from the start with
 ```bash
 # 0. EL8 container + grid proxy — needed before anything else
 cmssw-el8
-voms-proxy-init -voms cms
+voms-proxy-init -rfc -voms cms -valid 192:00   # long enough for the whole production
 
 # 1. Per release: cmsrel + cmsenv (repeat at each release boundary, §4)
 source /cvmfs/cms.cern.ch/cmsset_default.sh

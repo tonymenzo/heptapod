@@ -22,6 +22,7 @@ badly misreported at run time:
     events and never errors.
 """
 
+import calendar
 import errno
 import json
 import os
@@ -259,6 +260,8 @@ def _build_wrapper(
         'echo "[heptapod] proc=$PROC seed=$SEED host=$(hostname)"',
         "",
         "source /cvmfs/cms.cern.ch/cmsset_default.sh",
+        "# Logged so a mid-production auth failure can be matched to expiry.",
+        'command -v voms-proxy-info >/dev/null 2>&1 && [ -n "${X509_USER_PROXY:-}" ] && echo "[heptapod] proxy seconds left: $(voms-proxy-info -timeleft 2>/dev/null)" || true',
         f"export SCRAM_ARCH={scram_arch}",
     ]
 
@@ -391,6 +394,7 @@ def _build_chain_wrapper(
         "export X509_VOMS_DIR=${X509_VOMS_DIR:-/cvmfs/grid.cern.ch/etc/grid-security/vomsdir}",
         "export XrdSecPROTOCOL=gsi XrdSecGSISRVNAMES='*' XRD_REQUESTTIMEOUT=120",
         "source /cvmfs/cms.cern.ch/cmsset_default.sh",
+        'command -v voms-proxy-info >/dev/null 2>&1 && [ -n "${X509_USER_PROXY:-}" ] && echo "[heptapod] proxy seconds left: $(voms-proxy-info -timeleft 2>/dev/null)" || true',
         "",
         "run_step() {   # $1=release $2=arch $3=cfg $4=log",
         "  ( export SCRAM_ARCH=$2",
@@ -536,7 +540,11 @@ class CMSSWJobSubmitTool(BaseTool):
       * the apptainer image matching SCRAM_ARCH, so an EL8 release does not
         land on an EL9 worker;
       * a reachability check on absolute paths in the cfg, since the worker
-        sees neither /uscms_data nor $HOME nor POSIX EOS.
+        sees neither /uscms_data nor $HOME nor POSIX EOS;
+      * a grid-proxy lifetime check (proxy and VOMS attributes, locally or on
+        remote_host) against min_proxy_hours, so a cluster is not submitted
+        on a proxy that expires mid-production. submit=True is refused if
+        it is too short.
 
     Nothing is submitted unless submit=True. The default writes the files and
     returns the exact command to run, so the submission stays an explicit act.
@@ -617,6 +625,13 @@ class CMSSWJobSubmitTool(BaseTool):
         description="Grid proxy to ship with the job. Defaults to "
         "$X509_USER_PROXY when set. Needed for xrootd reads (premix pileup) "
         "and EOS stage-out.",
+    )
+    min_proxy_hours: Optional[float] = RuntimeField(
+        default=None,
+        description="Lifetime the grid proxy (and its VOMS attributes) must "
+        "still have at submission: queue wait plus run time of the slowest "
+        "job. Default 72 h, or max_wall_time_mins/60 + 24 h if that is "
+        "larger. submit=True is refused below it; otherwise it is a warning.",
     )
     job_dir: Optional[str] = RuntimeField(
         default=None,
@@ -842,10 +857,12 @@ class CMSSWJobSubmitTool(BaseTool):
         # Each cfg is scanned; a later step's --filein usually names an
         # intermediate produced by an earlier step in the same job, which is
         # a relative name and so never trips the absolute-path check.
+        reads_premix = bool(self.premix_list)
         for cfg_path in cfg_paths:
             try:
                 with open(cfg_path) as fh:
                     cfg_text = fh.read()
+                reads_premix = reads_premix or "mixData" in cfg_text
             except OSError as e:  # unreadable cfg is a warning, not a hard stop
                 warnings.append(
                     f"Could not read {os.path.basename(cfg_path)} for path "
@@ -861,6 +878,12 @@ class CMSSWJobSubmitTool(BaseTool):
             )
 
         proxy = self.proxy_path or os.environ.get("X509_USER_PROXY")
+        # The sandbox hands tools relative paths for anything under
+        # base_directory (3.15+). Left relative, the proxy would resolve
+        # against condor_submit's cwd (job_dir) instead. A remote_host proxy
+        # is a path on that host, so it is left exactly as given.
+        if proxy and not self.remote_host and not os.path.isabs(proxy):
+            proxy = os.path.join(self.base_directory, proxy)
         if not proxy:
             warnings.append(
                 "No grid proxy found (proxy_path unset and X509_USER_PROXY "
@@ -868,6 +891,29 @@ class CMSSWJobSubmitTool(BaseTool):
                 "xrootd, or staging out to EOS, will fail without one; run "
                 "voms-proxy-init first."
             )
+
+        # Proxy lifetime. Only probed when the cluster is condor (a local run
+        # is short and interactive) and a proxy is named.
+        proxy_info: Optional[Dict[str, Any]] = None
+        proxy_blocking: List[str] = []
+        need_h = self.min_proxy_hours
+        if need_h is None:
+            need_h = _DEFAULT_PROXY_MARGIN_H
+            if self.max_wall_time_mins:
+                need_h = max(need_h, self.max_wall_time_mins / 60.0 + 24.0)
+        # A remote proxy is probed over ssh only when submitting, so writing
+        # the files never needs the network.
+        if proxy and self.use_condor and (self.submit or not self.remote_host):
+            proxy_info = _probe_proxy(
+                proxy,
+                ssh=_ssh_base(self.remote_host, self.ssh_key)
+                if self.remote_host else None)
+            proxy_info["required_hours"] = need_h
+            proxy_blocking, advisory = _proxy_findings(
+                proxy_info, need_h, reads_premix)
+            warnings.extend(advisory)
+            if not self.submit:
+                warnings.extend(proxy_blocking)
 
         premix_list_path = None
         if self.premix_list:
@@ -991,6 +1037,21 @@ class CMSSWJobSubmitTool(BaseTool):
             result["remote"] = {"host": self.remote_host,
                                 "dir": self.remote_dir or "~/heptapod_jobs"}
 
+        if proxy_info is not None:
+            result["proxy"] = {k: (round(v, 1) if isinstance(v, float) else v)
+                               for k, v in proxy_info.items()}
+
+        if self.submit and proxy_blocking:
+            return self.format_error(
+                error="Grid proxy too short-lived to submit",
+                reason=" ".join(proxy_blocking),
+                context=f"The job files were written to {job_dir}; nothing "
+                        "was submitted.",
+                suggestion="Renew the proxy and rerun with submit=True, or "
+                           "lower min_proxy_hours if the jobs really are "
+                           "shorter.",
+            )
+
         if self.submit:
             try:
                 if remote:
@@ -1028,6 +1089,138 @@ class CMSSWJobSubmitTool(BaseTool):
         if warnings:
             result["warnings"] = warnings
         return json.dumps(result, indent=2)
+
+
+# A probe that runs on whichever host holds the proxy (locally, or over ssh
+# for remote_host). voms-proxy-info gives both lifetimes and the VO; openssl
+# is the fallback for the proxy lifetime when voms-proxy-info is absent.
+_PROXY_PROBE = (
+    "P={p}; "
+    "voms-proxy-info -file \"$P\" -timeleft 2>/dev/null; echo @@; "
+    "voms-proxy-info -file \"$P\" -actimeleft 2>/dev/null; echo @@; "
+    "voms-proxy-info -file \"$P\" -vo 2>/dev/null; echo @@; "
+    "openssl x509 -in \"$P\" -noout -enddate 2>/dev/null; echo @@; "
+    "test -r \"$P\" && echo readable"
+)
+
+_DEFAULT_PROXY_MARGIN_H = 72.0
+
+
+def _last_int(text: str) -> Optional[int]:
+    for tok in reversed((text or "").split()):
+        if tok.lstrip("-").isdigit():
+            return int(tok)
+    return None
+
+
+def _probe_proxy(proxy: str, ssh: Optional[List[str]] = None,
+                 now: Optional[float] = None) -> Dict[str, Any]:
+    """
+    Remaining life of a grid proxy, and of its VOMS attribute certificate.
+
+    Both matter. The proxy carries the identity; the VOMS AC carries
+    "member of cms", which xrootd reads of central data (premix pileup)
+    require. They are issued together but can expire separately, and a job
+    whose AC lapses fails a file open partway through, not at start-up.
+
+    Returns hours_left / voms_hours_left / vo (None where undeterminable),
+    `readable`, and `checked_with`.
+    """
+    script = _PROXY_PROBE.format(p=shlex.quote(proxy))
+    cmd = (ssh + [script]) if ssh else ["sh", "-c", script]
+    info: Dict[str, Any] = {"path": proxy, "hours_left": None,
+                            "voms_hours_left": None, "vo": None,
+                            "readable": None, "checked_with": None}
+    try:
+        out = subprocess.run(cmd, capture_output=True, text=True,
+                             timeout=60).stdout or ""
+    except (OSError, subprocess.TimeoutExpired):
+        return info
+    parts = out.split("@@")
+    if len(parts) < 5:
+        return info
+    timeleft, actimeleft, vo, enddate, readable = (x.strip() for x in parts[:5])
+    info["readable"] = readable == "readable"
+    secs = _last_int(timeleft)
+    if secs is not None:
+        info["hours_left"] = max(secs, 0) / 3600.0
+        info["checked_with"] = "voms-proxy-info"
+        ac = _last_int(actimeleft)
+        if ac is not None:
+            info["voms_hours_left"] = max(ac, 0) / 3600.0
+        if vo:
+            info["vo"] = vo.split()[0]
+    elif enddate.startswith("notAfter="):
+        try:
+            end = calendar.timegm(time.strptime(
+                enddate[len("notAfter="):].strip(), "%b %d %H:%M:%S %Y %Z"))
+        except ValueError:
+            return info
+        now = time.time() if now is None else now
+        info["hours_left"] = max(end - now, 0) / 3600.0
+        info["checked_with"] = "openssl"
+    return info
+
+
+def _proxy_findings(info: Dict[str, Any], need_h: float,
+                    needs_voms: bool) -> Tuple[List[str], List[str]]:
+    """
+    (blocking, advisory) messages for a probed proxy.
+
+    Blocking ones stop a submit=True: a cluster submitted on a proxy that
+    expires before the jobs finish runs for hours and then fails every job
+    still reading pileup or staging out -- the most expensive way to find out.
+    """
+    renew = ("Renew it from a terminal (voms-proxy-init needs a TTY, so an "
+             "agent cannot run it): voms-proxy-init -rfc -voms cms -valid "
+             "192:00, then resubmit.")
+    path = info["path"]
+    if info["readable"] is False:
+        return [f"Grid proxy {path} does not exist or is not readable. "
+                + renew], []
+    hours = info["hours_left"]
+    if hours is None:
+        return [], [f"Could not determine the lifetime of grid proxy {path} "
+                    "(neither voms-proxy-info nor openssl gave an answer). "
+                    f"Check it is valid for at least {need_h:.0f} h with "
+                    "voms-proxy-info -all before relying on it."]
+    blocking: List[str] = []
+    advisory: List[str] = []
+    if hours <= 0:
+        blocking.append(f"Grid proxy {path} has expired. " + renew)
+        return blocking, advisory
+    if hours < need_h:
+        blocking.append(
+            f"Grid proxy {path} has {hours:.1f} h left, less than the "
+            f"{need_h:.0f} h required (queue wait plus run time; set "
+            "min_proxy_hours to change it). Jobs still running when it "
+            "expires fail on their next xrootd read or stage-out, after "
+            "having used their whole slot. " + renew)
+    if info["checked_with"] == "voms-proxy-info":
+        voms_h = info["voms_hours_left"]
+        if voms_h is None or info["vo"] is None:
+            msg = (f"Grid proxy {path} has no VOMS attributes (a plain grid "
+                   "proxy). It can write your own EOS area but is rejected "
+                   "for reading CMS central data such as the premix pileup "
+                   "library. " + renew)
+            (blocking if needs_voms else advisory).append(msg)
+        else:
+            if info["vo"] != "cms":
+                advisory.append(f"Grid proxy {path} carries VO "
+                                f"{info['vo']!r}, not 'cms'.")
+            if voms_h < need_h:
+                msg = (f"The VOMS attributes on {path} have {voms_h:.1f} h "
+                       f"left (the proxy itself has {hours:.1f} h), less "
+                       f"than the {need_h:.0f} h required. Reads of premix "
+                       "pileup fail once they lapse, even though the proxy "
+                       "is still valid. " + renew)
+                (blocking if needs_voms else advisory).append(msg)
+    elif needs_voms:
+        advisory.append(
+            f"Only the lifetime of {path} could be checked (openssl; no "
+            "voms-proxy-info). These jobs read premix pileup, which needs "
+            "the VOMS cms attribute: confirm it with voms-proxy-info -all.")
+    return blocking, advisory
 
 
 def _ssh_base(host: str, key: Optional[str] = None) -> List[str]:
