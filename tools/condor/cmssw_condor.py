@@ -257,12 +257,17 @@ if hasattr(process, "externalLHEProducer"):
     process.externalLHEProducer.args = cms.vstring(*_args)
     print("[heptapod] externalLHEProducer.args ->", _args)
 _events = int(os.environ.get("HEPTAPOD_EVENTS") or 0)
-if _events > 0 and hasattr(process, "source") and process.source.type_() == "EmptySource":
+if hasattr(process, "source") and process.source.type_() == "EmptySource":
     # The generation step only: later steps read all of their input.
-    process.maxEvents.input = cms.untracked.int32(_events)
-    if hasattr(process, "externalLHEProducer"):
-        process.externalLHEProducer.nEvents = cms.untracked.uint32(_events)
-    print("[heptapod] events this job:", _events)
+    if _events > 0:
+        process.maxEvents.input = cms.untracked.int32(_events)
+        if hasattr(process, "externalLHEProducer"):
+            process.externalLHEProducer.nEvents = cms.untracked.uint32(_events)
+    _n = getattr(getattr(process, "maxEvents", None), "input", None)
+    if _n is not None:
+        # Read by CondorJobStatusTool: GenXSecAnalyzer prints no event count
+        # unless the sample has a generator filter.
+        print("[heptapod] events this job:", _n.value() if hasattr(_n, "value") else _n)
 if hasattr(process, "generator") and not hasattr(process, "heptapodGenXSec"):
     # Prints the cross section and filter efficiency at the end of the job.
     process.heptapodGenXSec = cms.EDAnalyzer("GenXSecAnalyzer")
@@ -272,16 +277,70 @@ if hasattr(process, "generator") and not hasattr(process, "heptapodGenXSec"):
 '''
 
 
-# GenXSecAnalyzer's summary. "Before Filter" is printed for events the
-# generator makes itself, "After matching" for events read from a gridpack;
-# "After filter" is the sample's cross section in both cases.
-_GENXSEC_GREP = "total cross section|Filter efficiency|final cross section"
+# HTCondor's job (user) log, the `log = logs/job.$(Cluster).log` of the JDL.
+# Each event starts "NNN (cluster.proc.subproc) <date> <time> <text>" and ends
+# with a "..." line; a 005 (terminated) event carries "(1) Normal termination
+# (return value N)" or "(0) Abnormal termination (signal N)", a 012 (held)
+# event its reason on the next line. The log is written wherever the jobs run,
+# so it still describes jobs that have left the queue, or that a condor_q
+# pointed at the wrong schedd cannot see.
+_ULOG_EVENT_RE = re.compile(r"^(\d{3}) \((\d+)\.(\d+)\.\d+\) ")
+_ULOG_STATE = {"000": "idle", "001": "running", "004": "idle", "005": "completed",
+               "009": "removed", "010": "suspended", "011": "running",
+               "012": "held", "013": "idle"}
+
+
+def _parse_user_log(text: str, cluster: str) -> Dict[str, Dict[str, Any]]:
+    """{proc: {"status", "exit_code"?, "signal"?, "hold_reason"?}} for one cluster."""
+    jobs: Dict[str, Dict[str, Any]] = {}
+    current: Optional[Dict[str, Any]] = None
+    code = None
+    for line in text.splitlines():
+        m = _ULOG_EVENT_RE.match(line)
+        if m:
+            code, current = m.group(1), None
+            if int(m.group(2)) != int(cluster):
+                continue
+            current = jobs.setdefault(str(int(m.group(3))), {})
+            if code in _ULOG_STATE:
+                current["status"] = _ULOG_STATE[code]
+                if code != "012":
+                    current.pop("hold_reason", None)
+            continue
+        if current is None or line.strip() == "...":
+            continue
+        if code == "005":
+            rv = re.search(r"Normal termination \(return value (-?\d+)\)", line)
+            sig = re.search(r"Abnormal termination \(signal (\d+)\)", line)
+            if rv:
+                current["exit_code"] = rv.group(1)
+            elif sig:
+                current["signal"] = sig.group(1)
+                current["exit_code"] = f"signal {sig.group(1)}"
+        elif code == "012" and "hold_reason" not in current and line.strip():
+            current["hold_reason"] = line.strip()
+    return jobs
+
+
+# GenXSecAnalyzer's summary, as GeneratorInterface/Core/plugins/GenXSecAnalyzer.cc
+# (CMSSW_12_4_X) prints it in endJob:
+#   "Before matching: / After matching: total cross section = X +- Y pb"  (LHE input)
+#   "Before Filter: total cross section = X +- Y pb"   (hepidwtup == -1: Pythia alone)
+#   "Filter efficiency (event-level)= (pass) / (total) = ..."  ONLY if the sample has a
+#       generator filter (filterOnlyEffStat_.sumWeights2() > 0); otherwise no event count
+#   "After filter: final cross section = X +- Y pb"   (always)
+#   "After filter: final fraction of events with negative weights = F +- E"  (always)
+# The job's own event count comes from the line the heptapod job patch prints.
+_GENXSEC_GREP = ("total cross section|Filter efficiency|final cross section|"
+                 "negative weights|events this job")
 _XSEC_BEFORE_RE = re.compile(r"(?:Before Filter|After matching): total cross section = "
                              r"([0-9.eE+-]+) \+- ([0-9.eE+-]+) pb")
 _XSEC_FINAL_RE = re.compile(r"After filter: final cross section = "
                             r"([0-9.eE+-]+) \+- ([0-9.eE+-]+) pb")
-_FILTER_RE = re.compile(r"Filter efficiency \(event-level\)\s*=\s*"
+_FILTER_RE = re.compile(r"(?<!HepMC )Filter efficiency \(event-level\)\s*=\s*"
                         r"\(([0-9.eE+-]+)\) / \(([0-9.eE+-]+)\)")
+_NEGW_RE = re.compile(r"final fraction of events with negative weights = ([0-9.eE+-]+)")
+_EVENTS_RE = re.compile(r"\[heptapod\] events this job: (-?\d+)")
 
 
 def _parse_genxsec(text: str) -> Dict[str, float]:
@@ -293,6 +352,15 @@ def _parse_genxsec(text: str) -> Dict[str, float]:
         out["xsec_final_pb"], out["xsec_final_err_pb"] = float(m.group(1)), float(m.group(2))
     for m in _FILTER_RE.finditer(text):
         out["passed"], out["generated"] = float(m.group(1)), float(m.group(2))
+    for m in _NEGW_RE.finditer(text):
+        out["negative_weight_fraction"] = float(m.group(1))
+    for m in _EVENTS_RE.finditer(text):
+        if int(m.group(1)) > 0:
+            out["events"] = float(m.group(1))
+    if "generated" not in out and "events" in out and "xsec_final_pb" in out:
+        # No generator filter: every generated event passes.
+        out["generated"] = out["passed"] = out["events"]
+        out["no_filter"] = 1.0
     return out
 
 
@@ -310,6 +378,16 @@ def _combine_genxsec(jobs: Dict[str, Dict[str, float]]) -> Dict[str, Any]:
     out: Dict[str, Any] = {"jobs_reporting": len(rep), "events_generated": int(gen),
                            "events_passed": int(passed),
                            "filter_efficiency": passed / gen}
+    if all(v.get("no_filter") for v in rep.values()):
+        out["note"] = "no generator filter: every generated event passes"
+    negw = [v for v in rep.values() if "negative_weight_fraction" in v]
+    if negw:
+        out["negative_weight_fraction"] = (
+            sum(v["negative_weight_fraction"] * v["passed"] for v in negw)
+            / max(sum(v["passed"] for v in negw), 1.0))
+        if out["negative_weight_fraction"] > 0:
+            out["warning"] = ("the sample has negative-weight events: weight every "
+                              "event by genWeight when filling histograms")
     for key, name in (("xsec_before_pb", "cross_section_before_filter_pb"),
                       ("xsec_final_pb", "cross_section_pb")):
         have = [v for v in rep.values() if key in v]
@@ -1708,6 +1786,46 @@ class CondorJobStatusTool(BaseTool):
 
         in_queue = sum(counts.values())
         result["done"] = in_queue == 0
+
+        # HTCondor's own job log for this cluster, when job_dir is given.
+        ulog_jobs: Dict[str, Dict[str, Any]] = {}
+        if self.job_dir:
+            jd = self.job_dir if os.path.isabs(self.job_dir) else os.path.join(
+                self.base_directory, self.job_dir)
+            ulog = os.path.join(jd, "logs", f"job.{self.cluster_id}.log")
+            if os.path.isfile(ulog):
+                with open(ulog, errors="replace") as fh:
+                    ulog_jobs = _parse_user_log(fh.read(), str(self.cluster_id))
+        if ulog_jobs:
+            log_counts: Dict[str, int] = {}
+            for j in ulog_jobs.values():
+                log_counts[j.get("status", "unknown")] = log_counts.get(j.get("status", "unknown"), 0) + 1
+            result["job_log"] = {"n_jobs": len(ulog_jobs), "counts": log_counts}
+            unfinished = [p for p, j in ulog_jobs.items()
+                          if j.get("status") not in ("completed", "removed")]
+            if not in_queue and unfinished:
+                # condor_q sees nothing, yet the log has jobs that never ended:
+                # they live on a schedd this query did not reach.
+                result["done"] = False
+                result["note"] = (
+                    f"condor_q shows nothing for this cluster, but its job log has "
+                    f"{len(unfinished)} job(s) not finished: the cluster is on "
+                    "another schedd (pass schedd_name, from condor_submit).")
+            if "finished" not in result:
+                fin = [{"proc": p, "status": j["status"], "exit_code": j.get("exit_code", ""),
+                        "source": "job log"}
+                       for p, j in sorted(ulog_jobs.items(), key=lambda kv: int(kv[0]))
+                       if j.get("status") in ("completed", "removed")]
+                if fin:
+                    result["finished"] = fin
+                    result["n_succeeded"] = sum(1 for r in fin if r["status"] == "completed"
+                                                and r["exit_code"] == "0")
+                    result["n_failed"] = sum(1 for r in fin if r["status"] == "completed"
+                                             and r["exit_code"] != "0")
+            held = [{"proc": p, "reason": j["hold_reason"]} for p, j in ulog_jobs.items()
+                    if j.get("status") == "held" and j.get("hold_reason")]
+            if held and "held_jobs" not in result:
+                result["held_jobs"] = held[:20]
         if result["done"] and "finished" in result:
             result["all_succeeded"] = (
                 result["n_failed"] == 0 and result["n_succeeded"] > 0

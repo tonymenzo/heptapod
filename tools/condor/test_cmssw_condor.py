@@ -560,6 +560,104 @@ def test_genxsec_parse_and_combine():
     print("[OK] test_genxsec_parse_and_combine")
 
 
+# Exactly as GenXSecAnalyzer.cc (CMSSW_12_4_X) prints a gridpack sample with NO
+# generator filter: no "Filter efficiency" line, so no event count from CMSSW.
+_GENXSEC_LHE_NOFILTER = """Before matching: total cross section = 3.640e-03 +- 1.200e-05 pb
+After matching: total cross section = 3.640e-03 +- 1.200e-05 pb
+Matching efficiency = 100.0 +/- 0.0   [TO BE USED IN MCM]
+
+After filter: final cross section = 3.640e-03 +- 1.200e-05 pb
+After filter: final fraction of events with negative weights = 0.000e+00 +- 0.000e+00
+"""
+
+
+def test_genxsec_without_filter_and_with_negative_weights():
+    """No filter line: the job's own event count stands in; negative weights warned."""
+    one = mod._parse_genxsec("[heptapod] events this job: 250\n" + _GENXSEC_LHE_NOFILTER)
+    assert one["generated"] == one["passed"] == 250 and one.get("no_filter")
+    two = mod._parse_genxsec("[heptapod] events this job: 150\n" + _GENXSEC_LHE_NOFILTER
+                             .replace("3.640e-03 +- 1.200e-05 pb\nAfter matching",
+                                      "3.000e-03 +- 1.200e-05 pb\nAfter matching"))
+    tot = mod._combine_genxsec({"0": one, "1": two})
+    assert tot["events_generated"] == 400 and tot["filter_efficiency"] == 1.0
+    assert tot["cross_section_pb"] == 3.64e-3 and "no generator filter" in tot["note"]
+    assert "warning" not in tot                                     # no negative weights
+
+    nlo = _GENXSEC_LHE_NOFILTER.replace(
+        "negative weights = 0.000e+00", "negative weights = 1.500e-01")
+    tot = mod._combine_genxsec({"0": mod._parse_genxsec("[heptapod] events this job: 100\n" + nlo)})
+    assert abs(tot["negative_weight_fraction"] - 0.15) < 1e-12 and "genWeight" in tot["warning"]
+
+    # The HepMC filter's line is not the generator filter's.
+    hepmc = ("HepMC filter efficiency (event-level)= (40) / (100) = 4.000e-01 +- 4.9e-02\n"
+             "[heptapod] events this job: 100\n" + _GENXSEC_LHE_NOFILTER)
+    one = mod._parse_genxsec(hepmc)
+    assert one["generated"] == 100 and one.get("no_filter")
+    # Without the job's count and without a filter, a job is not counted (no guess).
+    assert mod._combine_genxsec({"0": mod._parse_genxsec(_GENXSEC_LHE_NOFILTER)}) == {}
+    print("[OK] test_genxsec_without_filter_and_with_negative_weights")
+
+
+_ULOG = """000 (4242.000.000) 2026-12-14 10:00:00 Job submitted from host: <131.225.1.1:9618?addrs=131.225.1.1-9618>
+...
+000 (4242.001.000) 2026-12-14 10:00:00 Job submitted from host: <131.225.1.1:9618?addrs=131.225.1.1-9618>
+...
+000 (777.000.000) 2026-12-14 10:00:00 Job submitted from host: <131.225.1.1:9618>
+...
+001 (4242.000.000) 2026-12-14 10:01:00 Job executing on host: <131.225.2.2:9618>
+...
+001 (4242.001.000) 2026-12-14 10:01:05 Job executing on host: <131.225.2.3:9618>
+...
+005 (4242.000.000) 2026-12-14 10:30:00 Job terminated.
+\t(1) Normal termination (return value 0)
+\t\tUsr 0 00:10:00, Sys 0 00:00:10  -  Run Remote Usage
+...
+012 (4242.001.000) 2026-12-14 10:20:00 Job was held.
+\tError from slot1@node2: Job has gone over memory limit of 6000 megabytes.
+\tCode 34 Subcode 0
+...
+"""
+
+
+def test_status_tool_reads_the_job_log(tmp_path: Path):
+    """Jobs condor_q cannot see (another schedd) are not reported as done."""
+    logs = tmp_path / "jobs" / "logs"
+    logs.mkdir(parents=True)
+    (logs / "job.4242.log").write_text(_ULOG)
+    jobs = mod._parse_user_log(_ULOG, "4242")
+    assert jobs["0"] == {"status": "completed", "exit_code": "0"}
+    assert jobs["1"]["status"] == "held" and "memory limit" in jobs["1"]["hold_reason"]
+    assert "777" not in str(jobs) and set(jobs) == {"0", "1"}       # other cluster ignored
+
+    class _Empty:
+        returncode, stdout, stderr = 0, "", ""
+    original = mod.subprocess.run
+    mod.subprocess.run = lambda cmd, **kw: _Empty()                  # queue and history see nothing
+    try:
+        r = json.loads(CondorJobStatusTool(base_directory=str(tmp_path)).execute(
+            cluster_id="4242", job_dir="jobs"))
+        assert r["done"] is False and "another schedd" in r["note"], r
+        assert r["job_log"] == {"n_jobs": 2, "counts": {"completed": 1, "held": 1}}
+        assert r["held_jobs"][0]["proc"] == "1" and "memory" in r["held_jobs"][0]["reason"]
+        assert r["finished"] == [{"proc": "0", "status": "completed", "exit_code": "0",
+                                  "source": "job log"}]
+
+        # the held job is later killed by a signal: all ended, one failed
+        (logs / "job.4242.log").write_text(_ULOG + """013 (4242.001.000) 2026-12-14 10:40:00 Job was released.
+...
+005 (4242.001.000) 2026-12-14 11:00:00 Job terminated.
+\t(0) Abnormal termination (signal 9)
+...
+""")
+        r = json.loads(CondorJobStatusTool(base_directory=str(tmp_path)).execute(
+            cluster_id="4242", job_dir="jobs"))
+        assert r["done"] is True and r["n_succeeded"] == 1 and r["n_failed"] == 1, r
+        assert r["all_succeeded"] is False and "held_jobs" not in r
+    finally:
+        mod.subprocess.run = original
+    print("[OK] test_status_tool_reads_the_job_log")
+
+
 def test_status_tool_adds_up_genxsec(tmp_path: Path):
     job_dir = tmp_path / "jobs"
     (job_dir / "logs").mkdir(parents=True)
@@ -601,7 +699,8 @@ def test_tool_events_and_one_job_test(tmp_path: Path):
     assert r["status"] == "ok" and r["events_per_job"] == 250 and r["n_jobs"] == 40
     wrapper = (tmp_path / "jobs/lq/run_cmssw.sh").read_text()
     assert "export HEPTAPOD_EVENTS=250" in wrapper and "xrdcp" in wrapper
-    assert "grep -hE 'total cross section|Filter efficiency|final cross section' step1.log" in wrapper
+    grep = next(l for l in wrapper.splitlines() if l.startswith("grep -hE") and "step1.log" in l)
+    assert "total cross section" in grep and "events this job" in grep
 
     t = json.loads(CMSSWJobSubmitTool(base_directory=str(tmp_path)).execute(
         events_per_job=250, test_events=20, **common))
@@ -1597,6 +1696,7 @@ def main():
         test_job_patch_gives_each_module_its_own_seed,
         test_job_patch_sets_events_and_adds_genxsec,
         test_genxsec_parse_and_combine,
+        test_genxsec_without_filter_and_with_negative_weights,
         test_jdl_always_sets_transfer_output_files,
         test_parse_cluster_id,
         test_run_condor_cmd_retries_on_enoexec,
@@ -1619,6 +1719,7 @@ def main():
         test_tool_anchors_relative_transfer_inputs,
         test_chain_wrapper_stages_out_to_eos,
         test_status_tool_adds_up_genxsec,
+        test_status_tool_reads_the_job_log,
         test_tool_events_and_one_job_test,
         test_tool_submits_when_asked,
         test_tool_reports_missing_condor_binary,

@@ -195,7 +195,11 @@ Each job also adds a `GenXSecAnalyzer` to the step that has a `generator`.
 `generator`: events generated and passed, the filter efficiency, the cross
 section before the filter, and the sample's cross section (`cross_section_pb`).
 That is the only cross section a Pythia-only sample has; for a gridpack sample
-it is the one after the generator filter, not the gridpack's.
+it is the one after the generator filter, not the gridpack's. CMSSW prints an
+event count only for samples WITH a generator filter, so each job's own
+`[heptapod] events this job: N` line supplies it otherwise. `generator` also
+gives the fraction of negative-weight events and warns when it is not zero:
+then every histogram must weight events by `genWeight`.
 
 ## Running
 
@@ -223,8 +227,12 @@ CondorJobStatusTool(cluster_id="30052257", job_dir="condor_jobs/gensim")
 ```
 
 An empty result is ambiguous — the cluster either finished or lives on another
-schedd — so the tool says so rather than implying success. Pass `schedd_name`
-(reported by `condor_submit`) to disambiguate.
+schedd. With `job_dir`, the tool also reads HTCondor's own job log
+(`logs/job.<cluster>.log`), written wherever the jobs run: it reports
+`job_log` counts, the hold reasons, and each finished job's exit code even
+after the jobs have left the queue. If `condor_q` sees nothing but the log has
+jobs that never ended, `done` stays false and the note says the cluster is on
+another schedd. Pass `schedd_name` (reported by `condor_submit`) to query it.
 
 Debugging by hand:
 
