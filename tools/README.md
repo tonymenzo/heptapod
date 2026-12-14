@@ -1101,6 +1101,33 @@ MadGraph lists a loop diagram by its loop alone, so a loop diagram with a tree a
 
 Draws one diagram chosen at random: a random process of the model, a loop order in a range, and one of QGRAF's diagrams for it. The same `seed` gives the same diagram. Needs `qgraf_path`.
 
+#### SketchDiagram
+
+Draws one diagram from a description of its lines, in the same style, with no model and no generator. It is for schematic diagrams: a new particle before its model exists, an effective vertex, an operator insertion. Nothing is checked against a theory, so a sketch is an illustration and not evidence that a process exists.
+
+Each line joins two named points and has a `type`: `fermion` (arrow from `from` to `to`), `antifermion`, `plain`, `photon` or `boson`, `gluon`, `scalar`, `charged scalar`, `ghost`. A point listed in `incoming` or `outgoing` is the end of a leg; any other point is a vertex. Two lines between the same vertices open into a loop, and a line from a vertex to itself is a tadpole.
+
+```python
+from tools.diagrams import SketchDiagram
+
+SketchDiagram(
+    lines=[{"from": "a", "to": "v", "type": "fermion", "label": r"\mu^-"},
+           {"from": "v", "to": "b", "type": "fermion", "label": "e^-"},
+           {"from": "v", "to": "c", "type": "photon", "label": r"\gamma", "momentum": "q"}],
+    incoming=["a"], outgoing=["b", "c"],
+    vertices={"v": "blob"}, vertex_labels={"v": r"\mathcal{O}_{e\gamma}"},
+    name="mueg", base_directory=".")._run()
+```
+
+| Field | Meaning |
+|-------|---------|
+| `lines` | each `from`, `to`, `type`, and optionally `label` (LaTeX), `arrow` (`forward`, `backward`, `none`), `momentum` (LaTeX, an arrow beside the line along `from` to `to`) |
+| `vertices` | a vertex's mark: `dot`, `blob`, `cross`, `square`, `circle`, `none` |
+| `vertex_labels` | a name beside a vertex, in LaTeX |
+| `positions` | `[x, y]` for any point (one unit is about 1.5 cm); the others are placed around them |
+
+It writes `<output_dir>/<name>.pdf`, `.svg` and `.tex`, and returns every point's position, to adjust from. It needs LaTeX with `tikz-feynman`; without it only the `.tex` is written.
+
 #### GenerateDiagrams, CountDiagrams
 
 `GenerateDiagrams` runs QGRAF on a process of any UFO model and writes every diagram as JSON (legs, propagators, vertices, momenta, sign and symmetry factor), or QGRAF's output in a style file of your own. `CountDiagrams` counts them at one or more loop orders and writes none.

@@ -35,7 +35,7 @@ Keep the sandbox organized. Use subdirectories for different artifact types:
 - `figures/` — all generated plots (`.pdf`)
 - `output/` — deliverable documents, LaTeX builds, and final reports
 
-Keep the top-level directory clean: only `CLAUDE.md`, `heptapod.mplstyle`, `findings.md`, and subdirectories.
+Keep the top-level directory clean: only `CLAUDE.md`, `heptapod.mplstyle`, and subdirectories (the tools keep their own records in `research/`).
 
 ---
 

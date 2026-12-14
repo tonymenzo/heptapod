@@ -6,7 +6,7 @@
 """
 """HEPTAPOD logging utilities."""
 
-from .findings import append_finding, read_findings, FINDINGS_HEADER
+from .findings import append_finding, read_findings, findings_path, summary_path, FINDINGS_HEADER
 from .audit import (
     AUDIT_FILENAME,
     AUDIT_SCHEMA,
@@ -18,6 +18,8 @@ from .audit import (
 __all__ = [
     "append_finding",
     "read_findings",
+    "findings_path",
+    "summary_path",
     "FINDINGS_HEADER",
     "AUDIT_FILENAME",
     "AUDIT_SCHEMA",
