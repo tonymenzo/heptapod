@@ -1,7 +1,7 @@
 ---
 name: central-production
 bundle: mg5
-description: Reproduce an existing CMS central Monte Carlo dataset's full production chain locally — find it on GrASP/McM/DAS, pull each step's cmsDriver command from the McM chained request, and run GEN-SIM → DIGI-HLT-RECO (Premix pileup) → MiniAOD → NanoAOD end to end, usually crossing two different CMSSW releases partway through. Use whenever the user mentions McM, GrASP, DAS/dasgoclient, a "chained request", Premix pileup, voms-proxy-init, NANOEDMAODSIM vs NANOAODSIM, or wants to regenerate/reproduce an official/central dataset by name rather than build a private UFO gridpack. Also use proactively before running a multi-step cmsDriver chain copied from McM — the release boundary between steps and the root fragment's built-in filters both fail silently if copied verbatim.
+description: Reproduce an existing CMS central Monte Carlo dataset's full production chain locally — find it on GrASP/McM/DAS, pull each step's cmsDriver command from the McM chained request, and run GEN-SIM → DIGI-HLT-RECO (Premix pileup) → MiniAOD → NanoAOD end to end, usually crossing two different CMSSW releases partway through. Use whenever the user mentions McM, GrASP, DAS/dasgoclient, a "chained request", Premix pileup, voms-proxy-init, NANOEDMAODSIM vs NANOAODSIM, or wants to regenerate/reproduce an official/central dataset by name rather than build a private UFO gridpack. Also use to run a private gridpack or Pythia 8 fragment with a Run 3 period's conditions (2022, 2022EE, 2023, 2023BPix, 2024), where MCMChainTool's run_period picks the LHE (wmLHEGS) or GEN (GS) chain from the fragment. Also use proactively before running a multi-step cmsDriver chain copied from McM — the release boundary between steps and the root fragment's built-in filters both fail silently if copied verbatim.
 ---
 
 # Reproducing a central CMS MC dataset: McM chain → cmsDriver → cmsRun
@@ -58,6 +58,33 @@ Inside McM, open each request and use **Select View → tick "Fragment"** to
 get the exact CMSSW config snippet used, and the request's Actions icon to
 get the ready-made `cmsDriver` command — don't retype `--conditions`/`--era`
 from memory or from a different campaign's exercise notes.
+
+### Your own process, a run period's conditions: `run_period`
+
+To produce a *new* process (a private gridpack, a Pythia 8 fragment) with the
+conditions of a Run 3 period, no dataset or request is needed:
+`MCMChainTool(run_period="2022EE", fragment_path="fragments/X_cff.py")`.
+Periods: `2022`, `2022EE`, `2023`, `2023BPix`, `2024` (or the campaign name,
+`Run3Summer22EE`, ...).
+
+Within a period every request of one type follows the same McM *chained
+campaign*, e.g.
+`chain_Run3Summer22EEwmLHEGS_flowRun3Summer22EEDRPremix_flowRun3Summer22EEMiniAODv4_flowRun3Summer22EENanoAODv12`.
+So the tool walks one finished NanoAOD request of the period, live from McM, of the type
+the generator needs:
+
+| Fragment | Chain | First step |
+|---|---|---|
+| `ExternalLHEProducer` (MadGraph or Powheg gridpack) | `...wmLHEGS` | `LHE,GEN,SIM` |
+| no `ExternalLHEProducer` (Pythia 8 alone, Sherpa, Herwig) | `...GS` | `GEN,SIM` |
+
+The type is read from the fragment, or given as `lhe=True/False`. Only the
+first step differs between the two; DIGI-RECO, MiniAOD and NanoAOD are shared.
+The CMSSW release is set per request, so a different request of the same
+campaign can use another patch release (in 2022EE the example GS chain starts
+in 12_4_14_patch3, the LHE chain in 12_4_11_patch3). `CMSDriverChainTool`
+refuses a fragment whose type does not match the chain's first step: cmsDriver
+would otherwise fail later, inside the container, without saying why.
 
 ## 2. One chained request is not one cmsDriver call
 

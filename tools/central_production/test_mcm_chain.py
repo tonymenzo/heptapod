@@ -391,6 +391,71 @@ def test_mcm_chain_tool_walks_past_broken_das(tmp_path):
     print("[OK] test_mcm_chain_tool_walks_past_broken_das")
 
 
+def test_fragment_reads_lhe():
+    from tools.central_production.mcm_chain import fragment_reads_lhe
+    assert fragment_reads_lhe("x = cms.EDProducer('ExternalLHEProducer', args=cms.vstring())")
+    assert fragment_reads_lhe('x = cms.EDProducer(\n    "ExternalLHEProducer",')
+    assert not fragment_reads_lhe("# no ExternalLHEProducer: Pythia 8 alone\n"
+                                  "generator = cms.EDFilter('Pythia8GeneratorFilter')")
+    print("[OK] test_fragment_reads_lhe")
+
+
+def test_run_period_picks_the_chain(tmp_path):
+    """run_period + the fragment (or lhe) chooses the example request walked."""
+    import tools.central_production.mcm_chain as m
+
+    walked = []
+    def fake_walk(prepid):
+        walked.append(prepid)
+        first = "LHE,GEN,SIM" if prepid.startswith("TOP-") else "GEN,SIM"
+        return [(prepid, {"steps": [{"mcm_prepid": prepid, "step": first,
+                                     "parse_status": "ok"}]})], []
+    (tmp_path / "mg.py").write_text("g = cms.EDProducer('ExternalLHEProducer')\n")
+    (tmp_path / "py8.py").write_text("generator = cms.EDFilter('Pythia8GeneratorFilter')\n")
+    original = m._walk_and_parse_chain
+    m._walk_and_parse_chain = fake_walk
+    try:
+        def run(**kw):
+            out = MCMChainTool(base_directory=str(tmp_path)).execute(**kw)
+            return json.loads(out)
+
+        r = run(run_period="2022EE", fragment_path="mg.py")
+        assert r["status"] == "ok", r
+        assert (r["run_period"], r["campaign"], r["lhe"]) == ("2022EE", "Run3Summer22EE", True)
+        assert walked[-1] == m.RUN_PERIODS["2022EE"]["lhe"]
+        assert "warnings" not in r
+
+        r = run(run_period="run3summer23bpix", fragment_path="py8.py")    # campaign name, any case
+        assert (r["run_period"], r["lhe"]) == ("2023BPix", False)
+        assert walked[-1] == m.RUN_PERIODS["2023BPix"]["gen"]
+
+        r = run(run_period="2024", lhe=True)
+        assert walked[-1] == m.RUN_PERIODS["2024"]["lhe"]
+
+        for bad, words in (
+            (dict(run_period="2024"), "give lhe"),
+            (dict(run_period="2022EE", lhe=True, fragment_path="py8.py"), "has no"),
+            (dict(run_period="2018", lhe=True), "Unknown run_period"),
+            (dict(run_period="2022", lhe=True, request_prepid="X-Y-00001"), "exactly one"),
+            (dict(run_period="2022", fragment_path="../outside.py"), "outside base_directory"),
+            (dict(run_period="2022", fragment_path="missing.py"), "does not exist"),
+        ):
+            r = run(**bad)
+            assert r["status"] == "error" and words in r["reason"], (bad, r)
+
+        # A table entry whose chain is of the other type is reported, not trusted.
+        saved = dict(m.RUN_PERIODS["2023"])
+        m.RUN_PERIODS["2023"]["lhe"] = "BPH-Run3Summer23NanoAODv12-00001"
+        try:
+            r = run(run_period="2023", lhe=True)
+            assert any("table needs updating" in w for w in r["warnings"]), r
+        finally:
+            m.RUN_PERIODS["2023"] = saved
+    finally:
+        m._walk_and_parse_chain = original
+    print("[OK] test_run_period_picks_the_chain")
+
+
 def main():
     import tempfile
 
@@ -405,6 +470,7 @@ def main():
         test_walk_and_parse_stops_on_unresolvable_parent,
         test_dasgoclient_junk_output_is_not_a_prepid,
         test_dataset_lookup_prefers_mcm_then_das,
+        test_fragment_reads_lhe,
     ]
 
     print("=" * 70)
@@ -420,11 +486,15 @@ def main():
             all_passed = False
 
     with tempfile.TemporaryDirectory() as tmp_dir:
-        try:
-            test_mcm_chain_tool_end_to_end(Path(tmp_dir))
-        except Exception as e:
-            print(f"[FAIL] test_mcm_chain_tool_end_to_end: {e}")
-            all_passed = False
+        for test in (test_mcm_chain_tool_end_to_end, test_mcm_chain_tool_walks_past_broken_das,
+                     test_run_period_picks_the_chain):
+            sub = Path(tmp_dir) / test.__name__
+            sub.mkdir()
+            try:
+                test(sub)
+            except Exception as e:
+                print(f"[FAIL] {test.__name__}: {e}")
+                all_passed = False
 
     print("=" * 70)
     print("Test suite completed successfully! [OK]" if all_passed

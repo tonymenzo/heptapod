@@ -29,6 +29,8 @@ from typing import Any, Dict, List, Optional, Tuple
 from orchestral.tools.base.tool import BaseTool
 from orchestral.tools.base.field_utils import RuntimeField, StateField
 
+from tools.central_production.mcm_chain import fragment_reads_lhe
+
 SCHEMA_VERSION = "cmsdriver-chain-1.0"
 
 # Flags that carry McM bookkeeping rather than physics, and that would either
@@ -462,6 +464,20 @@ class CMSDriverChainTool(BaseTool):
                 f"fragment_path {fragment_path} does not exist; the script's "
                 "cp of it will fail."
             )
+        elif fragment_path and cfgs and cfgs[0]["needs_fragment"]:
+            # A gridpack fragment needs a chain whose first step is LHE, and a
+            # fragment without one must not get an LHE step: cmsDriver or
+            # cmsRun would fail later, inside the container, without saying why.
+            reads_lhe = fragment_reads_lhe(open(fragment_path, errors="replace").read())
+            first = str(cfgs[0]["flags"].get("step") or "")
+            if reads_lhe != ("LHE" in first.split(",")):
+                return self.format_error(
+                    error="Fragment and chain do not match",
+                    reason=(f"the fragment {'reads a gridpack (ExternalLHEProducer)' if reads_lhe else 'has no ExternalLHEProducer'}"
+                            f" but the chain's first step is --step {first}"),
+                    suggestion=("Use a chain of the other type: MCMChainTool(run_period=..., "
+                                "fragment_path=...) picks it from the fragment."),
+                )
 
         script_path = os.path.join(work_dir, self.script_name)
         with open(script_path, "w") as fh:

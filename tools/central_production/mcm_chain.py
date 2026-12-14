@@ -27,6 +27,55 @@ SCHEMA_VERSION = "mcm-chain-1.0"
 MCM_BASE_URL = "https://cms-pdmv-prod.web.cern.ch/mcm/public/restapi"
 MAX_CHAIN_LENGTH = 12  # sanity bound against a malformed/looping chain
 
+# One finished NanoAOD request per Run 3 run period and chain type, for the
+# `run_period` input. Within a period every request of a type follows the same
+# chained campaign (e.g. chain_Run3Summer22EEwmLHEGS_flowRun3Summer22EEDRPremix
+# _flowRun3Summer22EEMiniAODv4_flowRun3Summer22EENanoAODv12), so one request
+# gives the period's conditions, era, beamspot, pileup and HLT menu; the chain
+# is still read live from McM, not copied here. "lhe": the first step is
+# LHE,GEN,SIM, for a fragment that reads a gridpack through ExternalLHEProducer
+# (MadGraph, Powheg). "gen": GEN,SIM, for generators that run inside CMSSW
+# (Pythia 8 alone, Sherpa, Herwig). Chosen 2026-12-14 from McM's public API;
+# all status "done", and each walked to the expected first step. The CMSSW
+# release is set per request, so another request of the same campaign can use
+# a different patch release.
+RUN_PERIODS: Dict[str, Dict[str, str]] = {
+    "2022": {"campaign": "Run3Summer22",
+             "lhe": "TOP-Run3Summer22NanoAODv12-00001",
+             "gen": "BPH-Run3Summer22NanoAODv12-00001"},
+    "2022EE": {"campaign": "Run3Summer22EE",
+               "lhe": "TOP-Run3Summer22EENanoAODv12-00001",
+               "gen": "BPH-Run3Summer22EENanoAODv12-00001"},
+    "2023": {"campaign": "Run3Summer23",
+             "lhe": "TOP-Run3Summer23NanoAODv12-00001",
+             "gen": "BPH-Run3Summer23NanoAODv12-00001"},
+    "2023BPix": {"campaign": "Run3Summer23BPix",
+                 "lhe": "TOP-Run3Summer23BPixNanoAODv12-00001",
+                 "gen": "BPH-Run3Summer23BPixNanoAODv12-00001"},
+    "2024": {"campaign": "RunIII2024Summer24",
+             "lhe": "TOP-RunIII2024Summer24NanoAODv15-00001",
+             "gen": "BPH-RunIII2024Summer24NanoAODv15-00001"},
+}
+
+# A fragment that makes an ExternalLHEProducer reads a gridpack: its chain
+# must start with an LHE step. Matched on the module definition, not the bare
+# word, so a comment mentioning it does not count.
+_EXTERNAL_LHE_RE = re.compile(r"""EDProducer\s*\(\s*["']ExternalLHEProducer["']""")
+
+
+def fragment_reads_lhe(text: str) -> bool:
+    """Whether a CMSSW generator fragment defines an ExternalLHEProducer."""
+    return bool(_EXTERNAL_LHE_RE.search(text))
+
+
+def resolve_run_period(name: str) -> Optional[str]:
+    """'2022EE', '2022ee' or 'Run3Summer22EE' -> '2022EE'; None if unknown."""
+    key = (name or "").strip().lower()
+    for period, info in RUN_PERIODS.items():
+        if key in (period.lower(), info["campaign"].lower()):
+            return period
+    return None
+
 # Flags that take no value (next token, if any, is itself a flag or absent).
 _BOOLEAN_FLAGS = {
     "no_exec", "mc", "data", "fast", "runUnscheduled", "relval",
@@ -345,8 +394,20 @@ class MCMChainTool(BaseTool):
         request_prepid: a McM request prepid to start from directly,
             skipping the DAS dataset lookup above (use when the dataset
             isn't registered in DBS yet, or the prepid is already known).
+        run_period: a Run 3 period ("2022", "2022EE", "2023", "2023BPix",
+            "2024", or the campaign name, e.g. "Run3Summer22EE") instead of
+            a request. The chain is walked from a finished NanoAOD request
+            of that period (RUN_PERIODS), of the type the generator needs:
+            an LHE chain (first step LHE,GEN,SIM) for a gridpack, or a GEN
+            chain (GEN,SIM) for Pythia 8 alone, Sherpa or Herwig.
+        lhe: with run_period, which of the two chains. Optional when
+            fragment_path is given: a fragment with an ExternalLHEProducer
+            means lhe=True.
+        fragment_path: with run_period, the generator fragment the
+            production will use (relative to base_directory); the chain type
+            is read from it.
 
-    Exactly one of dataset / request_prepid must be given.
+    Exactly one of dataset / request_prepid / run_period must be given.
     """
 
     # ======================== Runtime fields ======================== #
@@ -360,6 +421,23 @@ class MCMChainTool(BaseTool):
         description="McM request prepid to start from directly, skipping "
         "the DAS dataset lookup (e.g. 'TOP-Run3Summer22EENanoAODv12-00001')"
     )
+    run_period: Optional[str] = RuntimeField(
+        default=None,
+        description="Run 3 period instead of a request: 2022, 2022EE, 2023, "
+        "2023BPix or 2024 (or its campaign name, e.g. Run3Summer22EE). Needs "
+        "lhe or fragment_path to choose the LHE or the GEN chain."
+    )
+    lhe: Optional[bool] = RuntimeField(
+        default=None,
+        description="With run_period: True for a gridpack (MadGraph, Powheg; "
+        "first step LHE,GEN,SIM), False for Pythia 8 alone, Sherpa or Herwig "
+        "(GEN,SIM). Read from fragment_path when omitted."
+    )
+    fragment_path: Optional[str] = RuntimeField(
+        default=None,
+        description="With run_period: the generator fragment, relative to "
+        "base_directory. An ExternalLHEProducer in it means the LHE chain."
+    )
     # ================================================================ #
 
     # ========================= State fields ========================= #
@@ -372,15 +450,47 @@ class MCMChainTool(BaseTool):
         self.base_directory = os.path.abspath(self.base_directory)
 
     def _run(self) -> str:
-        if not self.dataset and not self.request_prepid:
-            return json.dumps({
-                "status": "error",
-                "schema": SCHEMA_VERSION,
-                "reason": "Provide either 'dataset' or 'request_prepid'.",
-            }, indent=2)
+        def error(reason: str) -> str:
+            return json.dumps({"status": "error", "schema": SCHEMA_VERSION,
+                               "reason": reason}, indent=2)
+
+        given = [k for k in ("dataset", "request_prepid", "run_period") if getattr(self, k)]
+        if len(given) != 1:
+            return error("Provide exactly one of 'dataset', 'request_prepid' or "
+                         f"'run_period' (got {given or 'none'}).")
+
+        period_info: Dict[str, Any] = {}
+        if self.run_period:
+            period = resolve_run_period(self.run_period)
+            if not period:
+                return error(f"Unknown run_period {self.run_period!r}; known: "
+                             + ", ".join(f"{p} ({i['campaign']})" for p, i in RUN_PERIODS.items()))
+            lhe = self.lhe
+            if self.fragment_path:
+                base = os.path.realpath(self.base_directory)
+                path = os.path.realpath(os.path.join(base, self.fragment_path))
+                if not (path == base or path.startswith(base + os.sep)):
+                    return error(f"fragment_path {self.fragment_path!r} is outside base_directory.")
+                if not os.path.isfile(path):
+                    return error(f"fragment_path {self.fragment_path!r} does not exist.")
+                reads_lhe = fragment_reads_lhe(open(path, errors="replace").read())
+                if lhe is not None and bool(lhe) != reads_lhe:
+                    return error(
+                        f"lhe={lhe} but the fragment {'defines' if reads_lhe else 'has no'} "
+                        "an ExternalLHEProducer; drop lhe, or fix the fragment.")
+                lhe = reads_lhe
+            if lhe is None:
+                return error("With run_period, give lhe (True for a MadGraph or Powheg "
+                             "gridpack, False for Pythia 8 alone, Sherpa or Herwig) or "
+                             "fragment_path to read it from.")
+            info = RUN_PERIODS[period]
+            period_info = {"run_period": period, "campaign": info["campaign"],
+                           "lhe": bool(lhe),
+                           "example_request": info["lhe" if lhe else "gen"]}
 
         try:
-            start_prepid = self.request_prepid or _dataset_mcm_prepid(self.dataset)
+            start_prepid = (period_info.get("example_request") or self.request_prepid
+                            or _dataset_mcm_prepid(self.dataset))
         except Exception as e:
             return json.dumps({
                 "status": "error",
@@ -412,9 +522,17 @@ class MCMChainTool(BaseTool):
         result = {
             "status": "ok",
             "schema": SCHEMA_VERSION,
+            **period_info,
             "chain_prepids": [prepid for prepid, _ in chain],
             "steps": steps,
         }
+        if period_info:
+            first = str((steps[0] if steps else {}).get("step") or "")
+            if ("LHE" in first.split(",")) != period_info["lhe"]:
+                warnings.append(
+                    f"{period_info['example_request']}'s chain starts with {first!r}, not the "
+                    f"{'LHE' if period_info['lhe'] else 'GEN'} chain RUN_PERIODS says: the "
+                    "table needs updating.")
         if warnings:
             result["warnings"] = warnings
         return json.dumps(result, indent=2)

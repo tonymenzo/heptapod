@@ -57,6 +57,21 @@ def _real_steps():
 # ======================= Helper-level tests =========================== #
 # ====================================================================== #
 
+# The real chain in the fixtures starts with LHE,GEN,SIM, so a fragment for it
+# must read a gridpack.
+LHE_FRAGMENT = (
+    "import FWCore.ParameterSet.Config as cms\n"
+    "externalLHEProducer = cms.EDProducer('ExternalLHEProducer',\n"
+    "    args = cms.vstring('/cvmfs/some/gridpack.tar.xz'))\n"
+)
+PYTHIA_FRAGMENT = (
+    "import FWCore.ParameterSet.Config as cms\n"
+    "# no ExternalLHEProducer here: Pythia 8 makes the events itself\n"
+    "generator = cms.EDFilter('Pythia8GeneratorFilter',\n"
+    "    PythiaParameters = cms.PSet(processParameters = cms.vstring('Top:gg2ttbar = on')))\n"
+)
+
+
 def test_short_tier():
     """Output names say what the file is, not which McM request made it."""
     assert _short_tier("LHE,GEN,SIM", 0) == "GS"
@@ -234,11 +249,11 @@ def test_tool_returns_container_launch_command(tmp_path: Path):
     work = tmp_path / "work"
     frags = tmp_path / "frags"
     frags.mkdir()
-    (frags / "frag.py").write_text("# fragment\n")
+    (frags / "frag.py").write_text(LHE_FRAGMENT)
 
     # Fragment inside work_dir: launch from work_dir itself.
     work.mkdir()
-    (work / "frag.py").write_text("# fragment\n")
+    (work / "frag.py").write_text(LHE_FRAGMENT)
     tool = CMSDriverChainTool(base_directory=str(tmp_path))
     r = json.loads(tool.execute(steps=_real_steps(), prefix="MySig",
                                 work_dir="work",
@@ -267,7 +282,7 @@ def test_relative_fragment_is_anchored_to_base_directory(tmp_path: Path):
     work_dir before its cp, so a relative fragment must be made absolute
     against base_directory, or it resolves against the wrong directory.
     """
-    (tmp_path / "frag.py").write_text("# fragment\n")
+    (tmp_path / "frag.py").write_text(LHE_FRAGMENT)
     tool = CMSDriverChainTool(base_directory=str(tmp_path))
     r = json.loads(tool.execute(steps=_real_steps(), prefix="MySig",
                                 work_dir="work", fragment_path="frag.py"))
@@ -275,6 +290,27 @@ def test_relative_fragment_is_anchored_to_base_directory(tmp_path: Path):
     assert f"cp {tmp_path / 'frag.py'} " in text
     assert not any("does not exist" in w for w in r.get("warnings", []))
     print("[OK] test_relative_fragment_is_anchored_to_base_directory")
+
+
+def test_tool_rejects_fragment_chain_mismatch(tmp_path: Path):
+    """A Pythia-only fragment on an LHE chain (or the reverse) fails up front."""
+    (tmp_path / "pythia.py").write_text(PYTHIA_FRAGMENT)
+    (tmp_path / "lhe.py").write_text(LHE_FRAGMENT)
+    tool = CMSDriverChainTool(base_directory=str(tmp_path))
+    out = tool.execute(steps=_real_steps(), prefix="X", work_dir="work",
+                       fragment_path="pythia.py")
+    assert out.startswith("Error"), out[:200]
+    assert "has no ExternalLHEProducer" in out and "LHE,GEN,SIM" in out
+    r = json.loads(tool.execute(steps=_real_steps(), prefix="X", work_dir="work",
+                                fragment_path="lhe.py"))
+    assert r["status"] == "ok"
+    # The reverse: a gridpack fragment on a GEN,SIM chain.
+    gen_steps = _real_steps()
+    gen_steps[0] = dict(gen_steps[0], step="GEN,SIM",
+                        flags=dict(gen_steps[0].get("flags") or {}, step="GEN,SIM"))
+    out = tool.execute(steps=gen_steps, prefix="X", work_dir="work", fragment_path="lhe.py")
+    assert out.startswith("Error") and "reads a gridpack" in out, out[:200]
+    print("[OK] test_tool_rejects_fragment_chain_mismatch")
 
 
 def test_mixed_os_groups_are_warned(tmp_path: Path):
@@ -319,6 +355,7 @@ def main():
         test_tool_returns_container_launch_command,
         test_relative_fragment_is_anchored_to_base_directory,
         test_mixed_os_groups_are_warned,
+        test_tool_rejects_fragment_chain_mismatch,
         test_tool_rejects_bad_input,
     ]
 
