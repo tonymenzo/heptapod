@@ -320,6 +320,65 @@ def test_job_patch_sets_first_lumi_unconditionally():
     print("[OK] test_job_patch_sets_first_lumi_unconditionally")
 
 
+def test_job_patch_gives_each_module_its_own_seed():
+    """One seed for every module would correlate generator, Geant4, mixing."""
+    import os as _os, types
+    patch = mod._build_seed_patch()
+
+    class _V(list):
+        def __init__(self, *a): super().__init__(a)
+    _cfgmod = types.ModuleType("FWCore.ParameterSet.Config")
+    _cfgmod.vstring = _V
+    _cfgmod.untracked = types.SimpleNamespace(uint32=int, vuint32=_V)
+    sys.modules.update({
+        "FWCore": types.ModuleType("FWCore"),
+        "FWCore.ParameterSet": types.ModuleType("FWCore.ParameterSet"),
+        "FWCore.ParameterSet.Config": _cfgmod})
+
+    class _PSet:
+        def __init__(self, **kw): self.__dict__.update(kw)
+
+    class _RNG:
+        def __init__(self, **mods): self._mods = mods; self.__dict__.update(mods)
+        def parameterNames_(self): return list(self._mods)
+
+    class _Proc:
+        def __init__(self, name):
+            self._name = name
+            self.RandomNumberGeneratorService = _RNG(
+                externalLHEProducer=_PSet(initialSeed=1), generator=_PSet(initialSeed=1),
+                VtxSmeared=_PSet(initialSeed=1), g4SimHits=_PSet(initialSeed=1),
+                mix=_PSet(initialSeedSet=_V(1, 1, 1)),
+                saveFileName="")                       # not a module: ignored
+        def name_(self): return self._name
+
+    def run(seed, name):
+        proc = _Proc(name)
+        old = _os.environ.get("HEPTAPOD_SEED")
+        _os.environ["HEPTAPOD_SEED"] = str(seed)
+        try:
+            exec(compile(patch, "patch", "exec"), {"os": _os, "process": proc})
+        finally:
+            if old is None:
+                _os.environ.pop("HEPTAPOD_SEED")
+            else:
+                _os.environ["HEPTAPOD_SEED"] = old
+        r = proc.RandomNumberGeneratorService
+        single = [int(getattr(r, m).initialSeed)
+                  for m in ("externalLHEProducer", "generator", "VtxSmeared", "g4SimHits")]
+        return single + [int(x) for x in r.mix.initialSeedSet]
+
+    a = run(1000, "SIM")
+    assert len(set(a)) == len(a), a                        # every module and set entry distinct
+    assert all(1 <= x <= 900000000 for x in a), a          # Pythia 8 / MadGraph range
+    assert run(1000, "SIM") == a                           # reproducible
+    other_job = run(1001, "SIM")
+    assert set(other_job).isdisjoint(a)                    # next job: all new seeds
+    other_step = run(1000, "HLT")
+    assert set(other_step).isdisjoint(a)                   # same labels in another step differ
+    print("[OK] test_job_patch_gives_each_module_its_own_seed")
+
+
 def test_jdl_always_sets_transfer_output_files():
     """Unset, HTCondor would return the whole scratch dir including the release."""
     jdl = _build_jdl(
@@ -1294,6 +1353,7 @@ def main():
         test_wrapper_runs_multiple_cfgs_in_order,
         test_job_patch_rewrites_gridpack_path,
         test_job_patch_sets_first_lumi_unconditionally,
+        test_job_patch_gives_each_module_its_own_seed,
         test_jdl_always_sets_transfer_output_files,
         test_parse_cluster_id,
         test_run_condor_cmd_retries_on_enoexec,

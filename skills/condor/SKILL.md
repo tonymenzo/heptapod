@@ -56,9 +56,15 @@ Every one of these produces a job that exits 0 and writes a plausible file.
 **1. Unseeded jobs — identical physics.** `queue 100` without per-job seeds
 gives 100 identical copies of the same events. Nothing errors; the merged
 sample simply has a hundredth of the statistics it appears to. The generated
-wrapper derives `SEED = first_seed + $(Process)` and applies it to *every*
-module registered with `RandomNumberGeneratorService` — `generator`,
-`externalLHEProducer`, `VtxSmeared`, whatever the cfg has.
+wrapper derives `SEED = first_seed + $(Process)` and from it gives *every*
+module registered with `RandomNumberGeneratorService` (`generator`,
+`externalLHEProducer`, `VtxSmeared`, `g4SimHits`, `mix`, whatever the cfg has)
+a seed of its own, hashed from the job seed, the step's process name and the
+module label. The same number in every module is the quieter half of this
+mistake: same-type engines then run identical random sequences, correlating the
+generator, vertex smearing, Geant4 and pileup mixing within each event.
+`first_seed` ranges of two productions must not overlap, or the second repeats
+the first one's events.
 
 **1b. Seeded jobs — identical event IDs.** Distinct physics is *not* enough,
 and this is the half that gets missed. `EmptySource` numbers events

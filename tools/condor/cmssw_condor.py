@@ -161,6 +161,15 @@ def _build_seed_patch() -> str:
     correct across cfgs with different module sets. Without this, `queue N`
     yields N identical copies of the same events with no error anywhere.
 
+    Each module gets a seed of its OWN, derived from the job's seed, the
+    process name (the step: SIM, HLT, RECO, ...) and the module's label. One
+    seed for every module would start the generator, vertex smearing, Geant4,
+    the digitizers and the pileup mixing from the same random sequence (the
+    engines are of the same type), correlating parts of the simulation that
+    must be independent -- again silently. Engines seeded with a set
+    (`initialSeedSet`) get a distinct value per entry. Seeds stay in
+    [1, 900000000], the range Pythia 8 and MadGraph's gridpack accept.
+
     Distinct physics is not enough: the outputs also need distinct **event
     IDs**. An `EmptySource` cfg numbers events (run 1, lumi 1, event 1..N)
     regardless of RNG seeds, so N jobs produce N files whose events collide.
@@ -188,13 +197,26 @@ def _build_seed_patch() -> str:
     return '''
 # --- per-job fixups injected by heptapod CMSSWJobSubmitTool ---
 import FWCore.ParameterSet.Config as cms
+import hashlib as _hashlib
 _seed = int(os.environ["HEPTAPOD_SEED"])
+_pname = process.name_() if hasattr(process, "name_") else ""
+def _heptapod_seed(_label, _k=0):
+    # A module's own seed: the job's seed, the step's process name, the module.
+    _h = _hashlib.sha256(f"{_seed}:{_pname}:{_label}:{_k}".encode()).digest()
+    return int.from_bytes(_h[:8], "big") % 900000000 + 1
 if hasattr(process, "RandomNumberGeneratorService"):
     _rng = process.RandomNumberGeneratorService
+    _given = {}
     for _name in _rng.parameterNames_():
         _mod = getattr(_rng, _name)
         if hasattr(_mod, "initialSeed"):
-            _mod.initialSeed = cms.untracked.uint32(_seed)
+            _mod.initialSeed = cms.untracked.uint32(_heptapod_seed(_name))
+            _given[_name] = int(_heptapod_seed(_name))
+        if hasattr(_mod, "initialSeedSet"):
+            _n = len(_mod.initialSeedSet)
+            _mod.initialSeedSet = cms.untracked.vuint32(*[_heptapod_seed(_name, _k) for _k in range(_n)])
+    print("[heptapod] job seed", _seed, "->", len(_given), "module seeds, e.g.",
+          dict(list(_given.items())[:3]))
 if hasattr(process, "source") and process.source.type_() == "EmptySource":
     # Set unconditionally, NOT under hasattr: cmsDriver does not write this
     # parameter, so a hasattr guard skips it and every job emits event IDs

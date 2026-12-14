@@ -128,7 +128,8 @@ seed = int(sys.argv[1])
 cfg = open("step1_cfg.py").read()
 cfg += f"""
 process.RandomNumberGeneratorService.generator.initialSeed = {seed}
-process.RandomNumberGeneratorService.externalLHEProducer.initialSeed = {seed}
+# a different value per module: the same seed everywhere correlates the modules
+process.RandomNumberGeneratorService.externalLHEProducer.initialSeed = {seed + 100000}
 process.source.firstLuminosityBlock = cms.untracked.uint32({seed})
 """
 open("step1_seeded_cfg.py","w").write(cfg)
@@ -141,7 +142,9 @@ mv <whatever>.root out_${PROC}.root
 The seed handling is the part most often skipped, and it fails silently: N
 identical jobs produce N copies of the same events, and the merged sample just
 looks like it has better statistics than it does. `firstLuminosityBlock` also
-needs to differ, or downstream merging sees duplicate lumi IDs.
+needs to differ, or downstream merging sees duplicate lumi IDs. Every other
+module in `RandomNumberGeneratorService` (`VtxSmeared`, `g4SimHits`, `mix`, ...)
+needs its own seed too; `CMSSWJobSubmitTool` sets them all.
 
 ## Getting output out
 
