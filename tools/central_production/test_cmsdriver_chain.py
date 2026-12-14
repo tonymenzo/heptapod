@@ -313,6 +313,104 @@ def test_tool_rejects_fragment_chain_mismatch(tmp_path: Path):
     print("[OK] test_tool_rejects_fragment_chain_mismatch")
 
 
+def test_final_tier_and_no_pileup(tmp_path: Path):
+    """Stop at a tier, and drop the premix, in the cmsDriver commands written."""
+    (tmp_path / "lhe.py").write_text(LHE_FRAGMENT)
+    tool = CMSDriverChainTool(base_directory=str(tmp_path))
+
+    def run(**kw):
+        r = json.loads(tool.execute(steps=_real_steps(), prefix="X", work_dir="w",
+                                    fragment_path="lhe.py", **kw))
+        assert r["status"] == "ok", r
+        return r, Path(r["script"]).read_text()
+
+    r, text = run(pileup="none")
+    assert [c["tier"] for c in r["cfgs"]] == ["GS", "DR", "AOD", "MiniAOD", "NanoAOD"]
+    i = text.index("--step DIGI")                            # the whole DIGI command
+    digi = text[text.rindex("cmsDriver.py", 0, i):text.index("-n ", i)]
+    assert "DATAMIX" not in digi and "--pileup_input" not in digi and "--datamix" not in digi
+    assert "premix_stage2" not in digi and "siPixelQualityRawToDigi" in digi
+    assert "--eventcontent RAWSIM" in digi and "--pileup NoPileUp" in digi
+
+    r, text = run()                                          # default: premix kept
+    assert "--pileup_input" in text and "DATAMIX" in text
+
+    r, text = run(final_tier="AOD")
+    assert [c["tier"] for c in r["cfgs"]] == ["GS", "DR", "AOD"]
+    assert "--step PAT" not in text and "--step NANO" not in text
+
+    r, text = run(final_tier="GEN")
+    assert [c["tier"] for c in r["cfgs"]] == ["GEN"]
+    assert "--step LHE,GEN " in text and "--datatier GEN,LHE" in text
+    assert "--eventcontent RAWSIM,LHE" in text and "LHE,GEN,SIM" not in text
+
+    for bad in (dict(final_tier="RECO"), dict(pileup="nopu")):
+        out = tool.execute(steps=_real_steps(), prefix="X", work_dir="w",
+                           fragment_path="lhe.py", **bad)
+        assert out.startswith("Error"), out[:200]
+    print("[OK] test_final_tier_and_no_pileup")
+
+
+def _fake_cms_bin(root: Path) -> Path:
+    """Stand-ins for the container and the CMSSW commands make_cfgs.sh calls."""
+    import stat
+    b = root / "bin"
+    b.mkdir()
+    stubs = {
+        # skip the /cvmfs setup line the real container provides
+        "cmssw-el8": '[ -n "$FAKE_GO" ] && while [ ! -e "$FAKE_GO" ]; do sleep 0.1; done\n'
+                     'while [ "$1" != "--command-to-run" ]; do shift; done; shift\n'
+                     's=$2; shift 2; exec bash <(sed "s#^source /cvmfs/.*#:#" "$s") "$@"\n',
+        "cmsrel": 'mkdir -p "$1/src"\n',
+        "scram": '[ "$1" = runtime ] && echo true; exit 0\n',
+        "cmsDriver.py": 'while [ $# -gt 0 ]; do [ "$1" = --python_filename ] && f=$2; shift; done\n'
+                        'echo "import FWCore.ParameterSet.Config as cms" > "$f"\n',
+    }
+    for name, body in stubs.items():
+        f = b / name
+        f.write_text("#!/bin/bash\n" + body)
+        f.chmod(f.stat().st_mode | stat.S_IEXEC)
+    return b
+
+
+def test_run_and_background_write_the_cfgs(tmp_path: Path):
+    import os, time
+    (tmp_path / "lhe.py").write_text(LHE_FRAGMENT)
+    b = _fake_cms_bin(tmp_path)
+    saved = {k: os.environ.get(k) for k in ("PATH", "FAKE_GO")}
+    os.environ["PATH"] = f"{b}:{os.environ['PATH']}"
+    os.environ.pop("FAKE_GO", None)
+    try:
+        args = dict(steps=_real_steps(), prefix="X", fragment_path="lhe.py", final_tier="AOD")
+        r = json.loads(CMSDriverChainTool(base_directory=str(tmp_path)).execute(
+            work_dir="w1", run=True, **args))
+        assert r["executed"] and r["returncode"] == 0 and r["cfgs_written"] == 3, r
+        assert "cfgs_missing" not in r
+
+        os.environ["FAKE_GO"] = str(tmp_path / "go")
+        r = json.loads(CMSDriverChainTool(base_directory=str(tmp_path)).execute(
+            work_dir="w2", background=True, **args))
+        assert r["run_state"] == "started", r
+        r = json.loads(CMSDriverChainTool(base_directory=str(tmp_path)).execute(
+            work_dir="w2", background=True, **args))
+        assert r["run_state"] == "running", r
+        (tmp_path / "go").touch()
+        for _ in range(100):
+            r = json.loads(CMSDriverChainTool(base_directory=str(tmp_path)).execute(
+                work_dir="w2", background=True, **args))
+            if r["run_state"] != "running":
+                break
+            time.sleep(0.1)
+        assert r["run_state"] == "finished" and r["cfgs_written"] == 3, r
+    finally:
+        for k, v in saved.items():
+            if v is None:
+                os.environ.pop(k, None)
+            else:
+                os.environ[k] = v
+    print("[OK] test_run_and_background_write_the_cfgs")
+
+
 def test_mixed_os_groups_are_warned(tmp_path: Path):
     """One script, one shell, one container: an el8+el9 chain cannot share it."""
     steps = _real_steps()
@@ -356,6 +454,8 @@ def main():
         test_relative_fragment_is_anchored_to_base_directory,
         test_mixed_os_groups_are_warned,
         test_tool_rejects_fragment_chain_mismatch,
+        test_final_tier_and_no_pileup,
+        test_run_and_background_write_the_cfgs,
         test_tool_rejects_bad_input,
     ]
 

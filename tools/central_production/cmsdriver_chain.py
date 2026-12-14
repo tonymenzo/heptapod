@@ -24,6 +24,7 @@ import json
 import os
 import re
 import shlex
+import subprocess
 from typing import Any, Dict, List, Optional, Tuple
 
 from orchestral.tools.base.tool import BaseTool
@@ -77,10 +78,104 @@ def _short_tier(step_value: str, index: int) -> str:
     what the file is instead of which McM request happened to make it.
     """
     parts = [p.split(":")[0] for p in (step_value or "").split(",")]
+    if "GEN" in parts and "SIM" not in parts:
+        return "GEN"                     # a generator-only first step
     for key in ("NANO", "PAT", "RECO", "DIGI", "SIM", "GEN", "LHE"):
         if key in parts:
             return _TIER_HINT[key]
     return f"step{index + 1}"
+
+
+# The tiers a chain can stop at, in order, and the --step entry that makes each.
+FINAL_TIERS = ("GEN", "GEN-SIM", "AOD", "MINIAOD", "NANOAOD")
+_TIER_STEP = {"GEN-SIM": "SIM", "AOD": "RECO", "MINIAOD": "PAT", "NANOAOD": "NANO"}
+_STEP_KEYS = ("step", "conditions", "beamspot", "era", "eventcontent", "datatier",
+              "geometry", "datamix", "procModifiers", "pileup_input", "scenario")
+
+
+def _merged_flags(step: Dict[str, Any]) -> Dict[str, Any]:
+    flags = dict(step.get("flags") or {})
+    for key in _STEP_KEYS:
+        if step.get(key) is not None:
+            flags[key] = step[key]
+    return flags
+
+
+def _with_flags(step: Dict[str, Any], flags: Dict[str, Any]) -> Dict[str, Any]:
+    """A copy of `step` whose parsed values all come from `flags`."""
+    out = dict(step, flags=flags)
+    for key in _STEP_KEYS:
+        out[key] = flags.get(key)
+    return out
+
+
+def _step_parts(step: Dict[str, Any]) -> List[str]:
+    return [p.split(":")[0] for p in str(_merged_flags(step).get("step") or "").split(",")]
+
+
+def _trim_chain(steps: List[Dict[str, Any]], final_tier: str = "NANOAOD",
+                pileup: str = "premix") -> Tuple[List[Dict[str, Any]], List[str]]:
+    """
+    Stop the chain at `final_tier`, and with pileup="none" drop the premix.
+
+    GEN: the first step without the detector simulation (--step GEN, or
+    LHE,GEN for a gridpack), to measure a filter efficiency and cross section
+    in minutes.
+
+    pileup="none", on every DIGI step, following cmsDriver's ConfigBuilder
+    (CMSSW_12_4_X):
+      - DATAMIX, --datamix and the premix_stage2 modifier go: premix_stage2 is
+        "for mixing the premixed pileup library with the signal event".
+      - --pileup_input goes too. Without DATAMIX, ConfigBuilder reads it as the
+        input of CLASSIC mixing (ConfigBuilder.py:747), so leaving it would mix
+        the premix library in the wrong way rather than drop it.
+      - --pileup NoPileUp is written explicitly (it is cmsDriver's default), which
+        also turns off a classic-mixing chain's --pileup <scenario>.
+      - the premix-only PREMIXRAW event content becomes RAWSIM.
+    Faster and needs no grid proxy, but not comparable to data in anything
+    pileup affects (isolation, jet energies, vertex counts).
+    """
+    warnings: List[str] = []
+    if not steps:
+        return steps, warnings
+    if final_tier == "GEN":
+        flags = _merged_flags(steps[0])
+        lhe = "LHE" in _step_parts(steps[0])
+        flags["step"] = "LHE,GEN" if lhe else "GEN"
+        flags["eventcontent"] = "RAWSIM,LHE" if lhe else "RAWSIM"
+        flags["datatier"] = "GEN,LHE" if lhe else "GEN"
+        return [_with_flags(steps[0], flags)], warnings
+    want = _TIER_STEP[final_tier]
+    end = next((i for i, st in enumerate(steps) if want in _step_parts(st)), None)
+    if end is None:
+        warnings.append(f"No step makes {final_tier} (no {want} in any --step); "
+                        "the whole chain is kept.")
+        end = len(steps) - 1
+    out = []
+    removed = False
+    for st in steps[:end + 1]:
+        if pileup == "none" and "DIGI" in _step_parts(st):
+            flags = _merged_flags(st)
+            before = dict(flags)
+            flags["step"] = ",".join(p for p in str(flags["step"]).split(",") if p != "DATAMIX")
+            flags.pop("datamix", None)
+            flags.pop("pileup_input", None)
+            mods = [m for m in str(flags.get("procModifiers") or "").split(",")
+                    if m and m != "premix_stage2"]
+            if mods:
+                flags["procModifiers"] = ",".join(mods)
+            else:
+                flags.pop("procModifiers", None)
+            if str(flags.get("eventcontent", "")).upper() == "PREMIXRAW":
+                flags["eventcontent"] = "RAWSIM"
+            flags["pileup"] = "NoPileUp"
+            removed = removed or any(before.get(k) != flags.get(k)
+                                     for k in ("step", "pileup_input", "pileup"))
+            st = _with_flags(st, flags)
+        out.append(st)
+    if pileup == "none" and end > 0 and not removed:
+        warnings.append("pileup='none': no DIGI step had pileup to remove.")
+    return out, warnings
 
 
 def _rewrite_chain(
@@ -324,6 +419,75 @@ def _build_make_cfgs_script(
 # =============================== Tool ================================= #
 # ====================================================================== #
 
+# ---- background runs: start detached, then report on later calls -----------
+# The run outlives the tool call (its own session), writes its exit code to
+# <stem>.rc when it ends, and its pid to <stem>.pid when it starts. A later
+# call with the same arguments reads those instead of starting a second run.
+
+def _bg_paths(stem: str) -> Dict[str, str]:
+    return {"pid": stem + ".pid", "rc": stem + ".rc", "log": stem + ".log",
+            "sig": stem + ".sig"}
+
+
+def _bg_signature(text: str) -> str:
+    import hashlib
+    return hashlib.sha256(text.encode()).hexdigest()[:16]
+
+
+def _bg_state(stem: str) -> Dict[str, Any]:
+    """'none' (never started here), 'running', 'finished' (with returncode) or 'lost'."""
+    p = _bg_paths(stem)
+    if not os.path.exists(p["pid"]):
+        return {"state": "none"}
+    try:
+        sig = open(p["sig"]).read().strip()
+    except OSError:
+        sig = None
+    try:
+        pid = int(open(p["pid"]).read().strip())
+    except (OSError, ValueError):
+        return {"state": "lost", "reason": f"unreadable {p['pid']}"}
+    if os.path.exists(p["rc"]):
+        try:
+            rc = int(open(p["rc"]).read().strip())
+        except (OSError, ValueError):
+            rc = None
+        return {"state": "finished", "pid": pid, "returncode": rc, "sig": sig}
+    try:
+        os.kill(pid, 0)
+    except ProcessLookupError:
+        return {"state": "lost", "pid": pid, "sig": sig,
+                "reason": "the process is gone and left no exit code (killed, or the node rebooted)"}
+    except PermissionError:
+        pass
+    return {"state": "running", "pid": pid, "sig": sig}
+
+
+def _bg_start(command: str, cwd: str, stem: str, sig: str) -> int:
+    p = _bg_paths(stem)
+    with open(p["sig"], "w") as fh:
+        fh.write(sig)
+    for k in ("rc",):
+        if os.path.exists(p[k]):
+            os.remove(p[k])
+    wrapped = f"{command}; echo $? > {shlex.quote(p['rc'])}"
+    with open(p["log"], "w") as log:
+        proc = subprocess.Popen(["bash", "-c", wrapped], cwd=cwd, stdout=log,
+                                stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL,
+                                start_new_session=True)
+    with open(p["pid"], "w") as fh:
+        fh.write(str(proc.pid))
+    return proc.pid
+
+
+def _bg_tail(stem: str, n: int = 15) -> str:
+    try:
+        with open(_bg_paths(stem)["log"], errors="replace") as fh:
+            return "".join(fh.readlines()[-n:])
+    except OSError:
+        return ""
+
+
 class CMSDriverChainTool(BaseTool):
     """
     Turn a resolved production chain into runnable cmsDriver commands, with
@@ -396,6 +560,28 @@ class CMSDriverChainTool(BaseTool):
         default="make_cfgs.sh",
         description="Filename for the generated cfg-writing script.",
     )
+    final_tier: str = RuntimeField(
+        default="NANOAOD",
+        description="Stop the chain at this tier: GEN (generator only, no "
+        "detector simulation: filter efficiency and cross section in minutes), "
+        "GEN-SIM, AOD, MINIAOD or NANOAOD (the whole chain).",
+    )
+    run: bool = RuntimeField(
+        default=False,
+        description="Run the cfg-writing command here and wait (release "
+        "setup and cmsDriver for every step: minutes). Default only writes it.",
+    )
+    background: bool = RuntimeField(
+        default=False,
+        description="Run it detached and return at once; call again with the "
+        "same arguments to see 'running' or 'finished' with the cfgs checked.",
+    )
+    pileup: str = RuntimeField(
+        default="premix",
+        description="'premix' keeps the campaign's premixed pileup, as the "
+        "official samples have; 'none' drops it from the DIGI step (faster, no "
+        "grid proxy, not comparable to data where pileup matters).",
+    )
     # ================================================================ #
 
     # ========================= State fields ========================= #
@@ -439,8 +625,18 @@ class CMSDriverChainTool(BaseTool):
         if fragment_path:
             fragment_path = os.path.abspath(fragment_path)
 
+        if self.final_tier not in FINAL_TIERS:
+            return self.format_error(
+                error="Unknown final_tier",
+                reason=f"{self.final_tier!r}; one of {', '.join(FINAL_TIERS)}.")
+        if self.pileup not in ("premix", "none"):
+            return self.format_error(
+                error="Unknown pileup",
+                reason=f"{self.pileup!r}; 'premix' or 'none'.")
+        raw, trim_warnings = _trim_chain(raw, self.final_tier, self.pileup)
         cfgs, warnings = _rewrite_chain(raw, self.prefix, self.events,
                                         self.eventcontent_overrides)
+        warnings = trim_warnings + warnings
         groups = _group_by_release(cfgs)
 
         if any(c["needs_fragment"] for c in cfgs) and not fragment_path:
@@ -550,6 +746,52 @@ class CMSDriverChainTool(BaseTool):
                 "cfg_files so intermediates stay on the worker's scratch."
             ),
         }
+
+        if self.run or self.background:
+            expected = [os.path.join(work_dir, g["cmssw_release"], "src", c["python_filename"])
+                        for g in groups for c in g["cfgs"]]
+            stem = os.path.join(work_dir, os.path.splitext(self.script_name)[0])
+            with open(script_path) as fh:
+                sig = _bg_signature(fh.read() + command)
+
+            def _report(returncode):
+                missing = [os.path.relpath(x, work_dir) for x in expected if not os.path.isfile(x)]
+                result.update(executed=True, returncode=returncode, log=_bg_paths(stem)["log"],
+                              cfgs_written=len(expected) - len(missing))
+                if missing:
+                    result["cfgs_missing"] = missing
+                if returncode not in (0, None) or missing:
+                    result["log_tail"] = _bg_tail(stem, 25)
+                    warnings.append("cfg writing failed: see log_tail and the log.")
+
+            if self.background:
+                st = _bg_state(stem)
+                if st["state"] == "running" and st.get("sig") not in (None, sig):
+                    return self.format_error(
+                        error="Another cfg run is in progress",
+                        reason=f"pid {st['pid']} is writing cfgs for a different chain "
+                               "in this work_dir.",
+                        suggestion=f"Wait for it, or stop it (kill {st['pid']}) first.")
+                if st["state"] == "running":
+                    result.update(run_state="running", pid=st["pid"], log_tail=_bg_tail(stem))
+                elif st["state"] == "finished" and st.get("sig") == sig:
+                    result["run_state"] = "finished"
+                    _report(st["returncode"])
+                elif st["state"] == "lost" and st.get("sig") == sig:
+                    result.update(run_state="lost", log_tail=_bg_tail(stem))
+                    warnings.append(f"{st['reason']}. Remove {_bg_paths(stem)['pid']} to run again.")
+                else:
+                    result.update(run_state="started", pid=_bg_start(command, launch_dir, stem, sig))
+            else:
+                with open(_bg_paths(stem)["log"], "w") as log:
+                    try:
+                        done = subprocess.run(command, shell=True, cwd=launch_dir, stdout=log,
+                                              stderr=subprocess.STDOUT, timeout=2 * 3600)
+                        rc = done.returncode
+                    except subprocess.TimeoutExpired:
+                        rc = None
+                        warnings.append("cfg writing exceeded 2 h and was stopped.")
+                _report(rc)
         if warnings:
             result["warnings"] = warnings
         return json.dumps(result, indent=2)

@@ -86,6 +86,31 @@ in 12_4_14_patch3, the LHE chain in 12_4_11_patch3). `CMSDriverChainTool`
 refuses a fragment whose type does not match the chain's first step: cmsDriver
 would otherwise fail later, inside the container, without saying why.
 
+### Writing the fragment, trimming the chain, running it
+
+- **`GenFragmentTool`** writes the first step's fragment: from Pythia 8
+  settings (with optional generator filters ending in
+  `ProductionFilterSequence`), from a gridpack showered by Pythia 8
+  (`lhe_scheme="plain"` for MadGraph LO, `"powheg"` for Powheg's emission veto,
+  which needs `POWHEG:nFinal`), or fetched from an official request
+  (`mcm_prepid`). The settings are checked against Pythia's own settings and
+  particle databases (heptapod's Pythia run-card linter), so `HardQCD:al` is
+  refused with "did you mean HardQCD:all?" here, not by cmsRun on a batch node.
+  With a gridpack, an unknown particle id is only a warning (BSM particles come
+  with the events). MLM/FxFx matching is not written: fetch a matched sample's
+  fragment and edit it. Show the fragment to the user before a production.
+- **`CMSDriverChainTool(final_tier=...)`** stops the chain at GEN (generator
+  only: filter efficiency and cross section in minutes), GEN-SIM, AOD, MINIAOD
+  or NANOAOD. **`pileup="none"`** removes the premix from every DIGI step:
+  DATAMIX, `--datamix`, the `premix_stage2` modifier, and `--pileup_input`,
+  which cmsDriver would otherwise read as CLASSIC-mixing input once DATAMIX is
+  gone (ConfigBuilder); it writes `--pileup NoPileUp`. Faster and needs no
+  proxy, but not comparable to data where pileup matters.
+- **`run=True`** writes the cfgs and waits; **`background=True`** starts the
+  same detached and returns. Call again with the same arguments to get
+  `run_state` running or finished (with the cfgs counted); a different chain
+  while one runs is refused.
+
 ## 2. One chained request is not one cmsDriver call
 
 > "There are 4 requests and 5 cmsDrivers" — `ppd-short-exercise/exercise.pdf`, slide 30
