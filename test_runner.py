@@ -604,8 +604,9 @@ def main():
             "scripts": [
                 REPO_ROOT / "tools" / "qgraf" / "tests" / "test_qgraf.py",
                 REPO_ROOT / "tools" / "diagrams" / "tests" / "test_diagrams.py",
+                REPO_ROOT / "tools" / "diagrams" / "tests" / "test_sketch.py",
             ],
-            "description": "Feynman diagrams (QGRAF generation and counting; layout, TikZ, MadGraph and FeynGraph readers, drawing)"
+            "description": "Feynman diagrams (QGRAF generation and counting; layout, TikZ, MadGraph and FeynGraph readers, drawing, sketches)"
         },
         "llp": {
             "use_pytest": True,

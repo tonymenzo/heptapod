@@ -1389,10 +1389,9 @@ class EstimateDecayWidthNDATool(BaseTool):
 
             # Save summary to file
             if self.base_directory:
-                process_safe = (self.process_label or "single").replace(" ", "_").replace("→", "to").replace("->", "to")
-                summary_filename = f"nda_estimate_{process_safe}.md"
-                summary_filepath = os.path.join(self.base_directory, summary_filename)
                 try:
+                    from tools.logging.findings import summary_path
+                    summary_filepath = summary_path(self.base_directory, "nda", self.process_label, "single")
                     with open(summary_filepath, 'w') as f:
                         f.write(summary_text)
                     result["summary_file"] = summary_filepath

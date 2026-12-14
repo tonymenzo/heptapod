@@ -4,6 +4,6 @@
 # HEPTAPOD is licensed under the GNU GPL v3 or later, see LICENSE for details.
 # Please respect the MCnet Guidelines, see GUIDELINES for details.
 """
-from .tools import DrawDiagrams, RandomDiagram
+from .tools import DrawDiagrams, RandomDiagram, SketchDiagram
 
-__all__ = ["DrawDiagrams", "RandomDiagram"]
+__all__ = ["DrawDiagrams", "RandomDiagram", "SketchDiagram"]

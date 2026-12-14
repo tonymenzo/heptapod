@@ -83,6 +83,17 @@ def _distances(nodes: Sequence[str], edges: Sequence[Tuple[str, str]]) -> Dict[s
     return out
 
 
+def open_angle(angles: Sequence[float]) -> float:
+    """The middle of the widest gap between directions (degrees): where there is room at a
+    vertex. Of equal gaps, the one nearest straight up."""
+    if not angles:
+        return 90.0
+    turn = sorted(a % 360 for a in angles)
+    gaps = [((turn[(i + 1) % len(turn)] - a) % 360 or 360.0, a) for i, a in enumerate(turn)]
+    gap, start = max(gaps, key=lambda g: (round(g[0], 1), -abs(((g[1] + g[0] / 2) % 360) - 90)))
+    return (start + gap / 2) % 360
+
+
 def _segments_cross(p1: Point, p2: Point, p3: Point, p4: Point) -> bool:
     def side(a, b, c):
         return (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])
@@ -161,8 +172,12 @@ def _score(pos: Dict[str, Point], pairs: Sequence[Tuple[str, str]], dist, free: 
     return crossings, cost
 
 
-def place(diagram, seed: int = 0) -> Layout:
-    """Positions and line shapes for a diagram (tools.qgraf.run.Diagram)."""
+def place(diagram, seed: int = 0, fixed: Optional[Dict[str, Point]] = None) -> Layout:
+    """Positions and line shapes for a diagram (tools.qgraf.run.Diagram).
+
+    `fixed` (or the diagram's own `fixed`) puts named points where the caller wants them:
+    keys as in Layout.points. The others are placed around them."""
+    given: Dict[str, Point] = dict(fixed if fixed is not None else getattr(diagram, "fixed", None) or {})
     incoming = [l for l in diagram.legs if l.incoming]
     outgoing = [l for l in diagram.legs if not l.incoming]
     vertices = [f"v{v}" for v in diagram.vertices]
@@ -201,6 +216,7 @@ def place(diagram, seed: int = 0) -> Layout:
     pinned = {f"v{incoming[0].vertex}": (1.0, 0.0)} if through else {}
     if through:
         width = 2.0
+    pinned.update({k: p for k, p in given.items() if k in degree})
     free = [v for v in vertices if v not in pinned]
     rng = random.Random(1000003 * seed + 7919 * len(vertices) + len(pairs))
 
@@ -216,6 +232,7 @@ def place(diagram, seed: int = 0) -> Layout:
         for keys, perm, x, wide in ((in_keys, pin, 0.0, wide_in), (out_keys, pout, width, wide_out)):
             for slot, y in zip(perm, _spread(len(keys), wide)):
                 fixed[keys[slot]] = (x, y)
+        fixed.update({k: p for k, p in given.items() if k not in degree})
         for attempt in range(restarts):
             pos = dict(fixed)
             for v in free:
@@ -232,7 +249,7 @@ def place(diagram, seed: int = 0) -> Layout:
             if best is None or key < best[0]:
                 best = (key, pos)
     (crossings, _), pos = best
-    if through and free and sum(pos[v][1] for v in free) < 0:      # above the line, not below
+    if through and free and not given and sum(pos[v][1] for v in free) < 0:      # above the line, not below
         pos = {k: (x, -y) for k, (x, y) in pos.items()}
 
     lines: List[Line] = []
@@ -244,9 +261,8 @@ def place(diagram, seed: int = 0) -> Layout:
     for (a, b), members in sorted(groups.items()):
         if a == b:                                    # loops on one vertex, fanned away from the rest
             others = [pos[n] for n in pos if n != a and (tuple(sorted((a, n))) in set(pairs))]
-            away = math.degrees(math.atan2(pos[a][1] - sum(o[1] for o in others) / len(others),
-                                           pos[a][0] - sum(o[0] for o in others) / len(others))) if others else 90.0
-            if a in pinned and not free:              # the only vertex, on a straight line: the loop stands on it
+            away = open_angle([math.degrees(math.atan2(o[1] - pos[a][1], o[0] - pos[a][0])) for o in others])
+            if through and not free and not given:              # the only vertex, on a straight line: the loop stands on it
                 away = 90.0
             for i, k in enumerate(members):
                 offset = (i - (len(members) - 1) / 2) * 100.0

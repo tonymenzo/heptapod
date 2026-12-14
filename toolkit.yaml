@@ -1,5 +1,5 @@
 name: heptapod
-version: 3.16.0
+version: 3.18.0
 description: An open-source agentic toolkit for high-energy physics.
 author: Tony Menzo
 license: GPL-3.0
@@ -184,9 +184,10 @@ bundles:
   # with tikz-feynman) and poppler are found on PATH; without them the TikZ
   # source is still written. The diagrams come from QGRAF (qgraf_path),
   # MadGraph (mg5_path) or FeynGraph, whichever the call names and is there,
-  # so the bundle requires none of them. RandomDiagram needs QGRAF.
+  # so the bundle requires none of them. RandomDiagram needs QGRAF;
+  # SketchDiagram needs no generator and no model.
   diagrams:
-    description: "Publication-quality Feynman diagrams of a process (TikZ-Feynman), from QGRAF, MadGraph or FeynGraph; random diagrams."
+    description: "Publication-quality Feynman diagrams (TikZ-Feynman): a process's diagrams from QGRAF, MadGraph or FeynGraph, one sketched from a description of its lines, random diagrams."
     deps: [feyngraph==0.1.0b4]
   # QGRAF is not redistributed: its licence allows use for academic research
   # and teaching. qgraf_path names an executable built by the user.
@@ -759,6 +760,14 @@ tools:
     description: Draw one Feynman diagram chosen at random (a random
       process of the model, loop order and diagram), reproducible from a
       seed; for illustration and test material.
+    bundle: diagrams
+  - module: tools.diagrams.tools
+    name: SketchDiagram
+    description: Draw one Feynman diagram from a description of its lines
+      (type, label, the two points each joins), in the style of
+      DrawDiagrams, with no model and no generator; effective vertices as
+      blobs, insertions as crosses. For schematic diagrams; nothing is
+      checked against a theory.
     bundle: diagrams
   - module: tools.frgen.frgen_tool
     name: GenerateFeynRulesModelTool

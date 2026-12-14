@@ -5,8 +5,9 @@
 # Please respect the MCnet Guidelines, see GUIDELINES for details.
 """
 """
-DrawDiagrams and RandomDiagram -- Feynman diagrams typeset with
-TikZ-Feynman, from QGRAF's diagrams of a process.
+DrawDiagrams, RandomDiagram and SketchDiagram -- Feynman diagrams typeset
+with TikZ-Feynman: a process's diagrams from a generator, or one diagram
+described by hand.
 """
 
 import json
@@ -14,15 +15,16 @@ import os
 import random
 import re
 import shutil
-from typing import Dict, List, Optional, Sequence, Tuple
+from typing import Any, Dict, List, Optional, Sequence, Tuple
 
-from orchestral.tools.base.field_utils import RuntimeField
+from orchestral.tools.base.field_utils import RuntimeField, StateField
+from orchestral.tools.base.tool import BaseTool
 
 from tools.qgraf import model as qmodel
 from tools.qgraf import run as qrun
 from tools.qgraf.tools import _QgrafTool
 
-from . import layout, tikz
+from . import layout, sketch, tikz
 
 
 def _draw(diagrams: Sequence, model, directory: str, style: tikz.Style, formats: Sequence[str],
@@ -364,3 +366,111 @@ class RandomDiagram(_DrawingTool):
             "diagrams": counted, "seed": seed, "gauge": model.gauge, "options": self.options,
             "diagram": diagram.as_dict(model), "directory": directory, "files": drawn["files"], "notes": drawn["notes"],
         }, indent=2)
+
+
+class SketchDiagram(BaseTool):
+    """
+    Draw one Feynman diagram from a description of its lines, in the same
+    style as DrawDiagrams. No model and no generator: for a schematic
+    diagram in a note or a talk, a new particle before its model exists, an
+    effective vertex or an operator insertion.
+
+    Nothing is checked: a sketch may break charge conservation or use a
+    vertex no theory has. It is an illustration and never evidence that a
+    process exists; the diagrams a model really gives come from
+    DrawDiagrams.
+
+    Each line joins two named points and has a type:
+      fermion (arrow from -> to), antifermion (arrow to -> from), plain,
+      photon or boson (wavy), gluon, scalar (dashed), charged scalar
+      (dashed, with an arrow), ghost (dotted, with an arrow)
+    A point listed in `incoming` is a leg's end on the left, one in
+    `outgoing` on the right, top to bottom in the order given; any other
+    point is a vertex. Two lines between the same two vertices open into a
+    loop, and a line from a vertex to itself is a tadpole.
+
+      lines=[{"from": "a", "to": "v", "type": "fermion", "label": "\\mu^-"},
+             {"from": "v", "to": "b", "type": "fermion", "label": "e^-"},
+             {"from": "v", "to": "c", "type": "photon", "label": "\\gamma", "momentum": "q"}],
+      incoming=["a"], outgoing=["b", "c"],
+      vertices={"v": "blob"}, vertex_labels={"v": "\\mathcal{O}_{e\\gamma}"}
+
+    The vertices are placed automatically; `positions` puts any point
+    where you want it (x to the right, y up, one unit about 1.5 cm). The
+    output gives every point's position, to adjust from.
+
+    Written to <output_dir>/<name>.pdf, .svg and .tex. The .tex is
+    TikZ-Feynman with explicit coordinates, compiles with pdflatex and can
+    be pasted into a paper. Without LaTeX here only the .tex is written.
+
+    Output: {"status", "files", "loops", "crossings", "positions", "notes"}.
+    """
+
+    lines: List[Dict[str, Any]] = RuntimeField(
+        description="The lines: each {'from', 'to', 'type', and optionally 'label' (LaTeX, no dollars), "
+                    "'arrow' ('forward', 'backward' or 'none'), 'momentum' (LaTeX; an arrow beside the line, along from -> to)}")
+    incoming: Optional[List[str]] = RuntimeField(default=None, description="Points that are the ends of incoming legs, top to bottom")
+    outgoing: Optional[List[str]] = RuntimeField(default=None, description="Points that are the ends of outgoing legs, top to bottom")
+    vertices: Optional[Dict[str, str]] = RuntimeField(
+        default=None, description="A vertex's mark, by name: 'dot', 'blob' (an effective vertex), 'cross' (an insertion or "
+                                  "counterterm), 'square', 'circle' or 'none'")
+    vertex_labels: Optional[Dict[str, str]] = RuntimeField(default=None, description="A name written beside a vertex, in LaTeX, by vertex")
+    positions: Optional[Dict[str, List[float]]] = RuntimeField(
+        default=None, description="Where to put a point, [x, y], by name; the others are placed around them")
+    dots: bool = RuntimeField(default=False, description="Draw a dot at every vertex not given a mark")
+    formats: List[str] = RuntimeField(default=["pdf", "svg"], description="Any of pdf, svg, png")
+    output_dir: str = RuntimeField(default="diagrams", description="Directory for drawings, relative to base_directory")
+    name: str = RuntimeField(description="Name of this drawing: letters, digits, _ and -")
+    overwrite: bool = RuntimeField(default=False, description="Replace an existing drawing of this name")
+
+    base_directory: str = StateField(description="Working directory")
+
+    def _run(self) -> str:
+        bad = [f for f in self.formats if f not in ("pdf", "svg", "png")]
+        if bad:
+            return self.format_error(error="Bad Format", reason=f"formats are pdf, svg and png, not {', '.join(bad)}")
+        if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]*", self.name or ""):
+            return self.format_error(error="Bad Name", reason="name takes letters, digits, _ and -")
+        folder = self.output_dir if os.path.isabs(self.output_dir) else os.path.join(self.base_directory, self.output_dir)
+        stem = os.path.join(folder, self.name)
+        old = [stem + ext for ext in (".tex", ".pdf", ".svg", ".png") if os.path.exists(stem + ext)]
+        if old and not self.overwrite:
+            return self.format_error(error="Exists", reason=f"{old[0]} exists",
+                                     suggestion="Choose another name or pass overwrite=true")
+        try:
+            drawing, strokes = sketch.read(self.lines, self.incoming or [], self.outgoing or [], self.vertices,
+                                           self.vertex_labels, self.positions)
+        except sketch.SketchError as exc:
+            return self.format_error(error="Bad Sketch", reason=str(exc))
+        placed = layout.place(drawing)
+        source = tikz.document([tikz.picture(drawing, strokes, placed, tikz.Style(dots=self.dots, charged_arrows=True))])
+        try:
+            os.makedirs(folder, exist_ok=True)
+            for path in old:
+                os.remove(path)
+            with open(stem + ".tex", "w", encoding="utf-8") as fh:
+                fh.write(source)
+        except OSError as exc:
+            return self.format_error(error="Write Error", reason=str(exc))
+        files, notes = [stem + ".tex"], []
+        try:
+            pdf = tikz.typeset(stem + ".tex")
+            for ext in self.formats:
+                if ext == "pdf":
+                    files.append(pdf)
+                elif tikz.convert(pdf, 1, f"{stem}.{ext}"):
+                    files.append(f"{stem}.{ext}")
+                else:
+                    notes.append(f"no .{ext}: pdftocairo (poppler) is not here")
+            if "pdf" not in self.formats:
+                os.remove(pdf)
+        except tikz.TypesetError as exc:
+            notes.append(str(exc))
+            if "LaTeX failed" in str(exc):
+                return self.format_error(error="LaTeX Error", reason=str(exc),
+                                         suggestion=f"Check the labels' LaTeX; the source is {stem}.tex")
+        if placed.crossings:
+            notes.append(f"{placed.crossings} pair(s) of lines cross; move a point with `positions` if that is not meant")
+        where = {name: list(placed.points[key]) for name, key in drawing.keys.items()}
+        return json.dumps({"status": "ok" if len(files) > 1 else "source only", "files": files, "loops": drawing.loops,
+                           "crossings": placed.crossings, "positions": where, "notes": notes}, indent=2)

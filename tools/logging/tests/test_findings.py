@@ -23,6 +23,7 @@ REPO_ROOT = SCRIPT_PATH.parent.parent.parent.parent
 sys.path.insert(0, str(REPO_ROOT))
 
 from tools.logging.findings import append_finding, read_findings, FINDINGS_HEADER
+from tools.logging.findings import findings_path, slug, summary_path
 
 
 def test_creates_file_with_header():
@@ -97,6 +98,35 @@ def test_empty_entries_skipped():
         shutil.rmtree(tmp)
 
 
+def test_an_earlier_ledger_at_the_top_is_kept():
+    """A sandbox with a top-level findings.md keeps appending to it."""
+    tmp = tempfile.mkdtemp()
+    try:
+        legacy = os.path.join(tmp, "findings.md")
+        with open(legacy, "w") as f:
+            f.write(FINDINGS_HEADER + "\n## 1. Old\n- kept\n")
+        assert append_finding(tmp, "New", ["X"]) == legacy == findings_path(tmp)
+        assert "## 2. New" in read_findings(tmp) and not os.path.exists(os.path.join(tmp, "research"))
+        return True
+    finally:
+        shutil.rmtree(tmp)
+
+
+def test_a_summary_goes_under_research_with_an_ascii_name():
+    """A tool's summary is research/<kind>/<name>.md, the name plain ASCII with no spaces or quotes."""
+    tmp = tempfile.mkdtemp()
+    try:
+        path = summary_path(tmp, "nda", "A' → μ+μ- (m=1 GeV, eps=1, g=e)")
+        assert path == os.path.join(tmp, "research", "nda", "Ap_to_mu+mu-_m_1_GeV_eps_1_g_e.md"), path
+        assert os.path.isdir(os.path.dirname(path)) and os.listdir(tmp) == ["research"]
+        assert slug("Z_BL -> e- e+") == "Z_BL_to_e-_e+"
+        assert slug("", "single") == "single" and slug("???") == "result"
+        assert slug("x" * 200).isascii() and len(slug("x" * 200)) == 80
+        return True
+    finally:
+        shutil.rmtree(tmp)
+
+
 def test_returns_filepath():
     """Returns path to findings file."""
     print("=" * 60)
@@ -106,7 +136,7 @@ def test_returns_filepath():
     tmp = tempfile.mkdtemp()
     try:
         path = append_finding(tmp, "Test", ["X"])
-        assert path == os.path.join(tmp, "findings.md")
+        assert path == os.path.join(tmp, "research", "findings.md")
         print("  PASS")
         return True
     except AssertionError as e:
@@ -194,6 +224,8 @@ def run_all_tests():
         ("Returns empty when no file", test_returns_empty_when_no_file),
         ("Returns content", test_returns_content),
         ("Accumulates multiple", test_accumulates_multiple),
+        ("Earlier ledger kept", test_an_earlier_ledger_at_the_top_is_kept),
+        ("Summary path", test_a_summary_goes_under_research_with_an_ascii_name),
     ]
 
     results = []
