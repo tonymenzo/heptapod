@@ -245,10 +245,13 @@ def test_mcm_chain_tool_end_to_end(tmp_path):
 
     original_get_setup = mcm_chain_module._mcm_get_setup
     original_dasgoclient = mcm_chain_module._dasgoclient_mcm_prepid
+    original_produces = mcm_chain_module._mcm_produces_prepid
     mcm_chain_module._mcm_get_setup = lambda prepid, timeout=30.0: setup_texts[prepid]
     mcm_chain_module._dasgoclient_mcm_prepid = (
         lambda dataset, timeout=60.0: dataset_to_prepid.get(dataset)
     )
+    # McM's produces lookup knows nothing here, so the DAS fallback is exercised.
+    mcm_chain_module._mcm_produces_prepid = lambda dataset, timeout=30.0: None
     try:
         tool = MCMChainTool(base_directory=str(tmp_path))
         output = tool.execute(dataset="/TTto2L2Nu_HT-500_NJet-7_.../NANOAODSIM")
@@ -268,7 +271,124 @@ def test_mcm_chain_tool_end_to_end(tmp_path):
     finally:
         mcm_chain_module._mcm_get_setup = original_get_setup
         mcm_chain_module._dasgoclient_mcm_prepid = original_dasgoclient
+        mcm_chain_module._mcm_produces_prepid = original_produces
     print("[OK] test_mcm_chain_tool_end_to_end")
+
+
+# What dasgoclient printed on an LPC node, exit code 0, when DAS's McM service
+# had no record for a dataset McM itself knows.
+_DAS_JSONPARSER_FAILURE = (
+    'jsonparser failure of DAS record={"das":{"expire":1797193553,"instance":"prod/global",'
+    '"primary_key":"mcm.prepid","record":1,"services":["mcm:mcm4dataset"]},"mcm":[{"das":'
+    '{"services":["das:NA"],"status":"ok"},"query":"mcm dataset=/X/Y/MINIAODSIM"}]}'
+)
+
+
+def test_dasgoclient_junk_output_is_not_a_prepid():
+    """dasgoclient's DAS-side failure text must raise, not come back as a prepid."""
+    import subprocess
+    import tools.central_production.mcm_chain as m
+
+    original_run = m.subprocess.run
+    m.subprocess.run = lambda *a, **k: subprocess.CompletedProcess(
+        a[0], 0, stdout=_DAS_JSONPARSER_FAILURE + "\n", stderr="")
+    try:
+        try:
+            m._dasgoclient_mcm_prepid("/X/Y/MINIAODSIM")
+        except RuntimeError as e:
+            assert "no McM prepid" in str(e) and "jsonparser failure" in str(e)
+        else:
+            raise AssertionError("junk dasgoclient output was accepted as a prepid")
+        m.subprocess.run = lambda *a, **k: subprocess.CompletedProcess(
+            a[0], 0, stdout=f"{MINI_PREPID}\n", stderr="")
+        assert m._dasgoclient_mcm_prepid("/X/Y/MINIAODSIM") == MINI_PREPID
+    finally:
+        m.subprocess.run = original_run
+    print("[OK] test_dasgoclient_junk_output_is_not_a_prepid")
+
+
+def test_dataset_lookup_prefers_mcm_then_das():
+    import tools.central_production.mcm_chain as m
+
+    def boom(msg):
+        def f(dataset, timeout=0):
+            raise RuntimeError(msg)
+        return f
+
+    original = (m._mcm_produces_prepid, m._dasgoclient_mcm_prepid)
+    try:
+        m._mcm_produces_prepid, m._dasgoclient_mcm_prepid = (
+            lambda d, timeout=0: MINI_PREPID, boom("DAS down"))
+        assert m._dataset_mcm_prepid("/X/Y/MINIAODSIM") == MINI_PREPID
+
+        m._mcm_produces_prepid, m._dasgoclient_mcm_prepid = (
+            lambda d, timeout=0: None, lambda d, timeout=0: DRPREMIX_PREPID)
+        assert m._dataset_mcm_prepid("/X/Y/AODSIM") == DRPREMIX_PREPID
+
+        m._mcm_produces_prepid, m._dasgoclient_mcm_prepid = (
+            lambda d, timeout=0: None, lambda d, timeout=0: None)
+        assert m._dataset_mcm_prepid("/X/Y/AODSIM") is None
+
+        # One lookup failed and the other found nothing: say why.
+        m._mcm_produces_prepid, m._dasgoclient_mcm_prepid = (
+            lambda d, timeout=0: None, boom("DAS down"))
+        try:
+            m._dataset_mcm_prepid("/X/Y/AODSIM")
+        except RuntimeError as e:
+            assert "DAS down" in str(e)
+        else:
+            raise AssertionError("a failed lookup was reported as 'no request'")
+
+        m._mcm_produces_prepid, m._dasgoclient_mcm_prepid = (
+            boom("McM unreachable"), boom("DAS down"))
+        try:
+            m._dataset_mcm_prepid("/X/Y/AODSIM")
+        except RuntimeError as e:
+            assert "McM unreachable" in str(e) and "DAS down" in str(e)
+        else:
+            raise AssertionError("both lookups failed but no error was raised")
+    finally:
+        m._mcm_produces_prepid, m._dasgoclient_mcm_prepid = original
+    print("[OK] test_dataset_lookup_prefers_mcm_then_das")
+
+
+def test_mcm_chain_tool_walks_past_broken_das(tmp_path):
+    """The LPC failure: DAS's McM service returns junk for every dataset, but
+    McM's requests/produces resolves each dbs: hop, so the full chain comes back."""
+    import tools.central_production.mcm_chain as m
+
+    setup_texts = {
+        GENSIM_PREPID: _read_fixture("gensim_setup.sh"),
+        DRPREMIX_PREPID: _read_fixture("drpremix_setup.sh"),
+        MINI_PREPID: _read_fixture("mini_setup.sh"),
+        NANO_PREPID: _read_fixture("nano_setup.sh"),
+    }
+    produces = {NANO_INPUT_DATASET: MINI_PREPID, MINI_INPUT_DATASET: DRPREMIX_PREPID}
+
+    def broken_das(dataset, timeout=60.0):
+        raise RuntimeError(f"dasgoclient returned no McM prepid: {_DAS_JSONPARSER_FAILURE[:60]}")
+
+    original = (m._mcm_get_setup, m._dasgoclient_mcm_prepid, m._mcm_produces_prepid)
+    m._mcm_get_setup = lambda prepid, timeout=30.0: setup_texts[prepid]
+    m._dasgoclient_mcm_prepid = broken_das
+    m._mcm_produces_prepid = lambda dataset, timeout=30.0: produces.get(dataset)
+    try:
+        result = json.loads(MCMChainTool(base_directory=str(tmp_path)).execute(
+            request_prepid=NANO_PREPID))
+        assert result["status"] == "ok", result
+        assert result["chain_prepids"] == [GENSIM_PREPID, DRPREMIX_PREPID, MINI_PREPID, NANO_PREPID]
+        assert "LHE" in result["steps"][0]["step"] or result["steps"][0]["filein"] is None
+        assert not result.get("warnings"), result.get("warnings")
+
+        # With both lookups failing, the walk stops with a warning naming DAS's reply.
+        m._mcm_produces_prepid = lambda dataset, timeout=30.0: None
+        result = json.loads(MCMChainTool(base_directory=str(tmp_path)).execute(
+            request_prepid=NANO_PREPID))
+        assert result["chain_prepids"] == [NANO_PREPID]
+        assert any("jsonparser failure" in w for w in result["warnings"]), result["warnings"]
+    finally:
+        m._mcm_get_setup, m._dasgoclient_mcm_prepid, m._mcm_produces_prepid = original
+    print("[OK] test_mcm_chain_tool_walks_past_broken_das")
 
 
 def main():
@@ -283,6 +403,8 @@ def main():
         test_resolve_parent_prepid_dbs,
         test_walk_and_parse_full_chain,
         test_walk_and_parse_stops_on_unresolvable_parent,
+        test_dasgoclient_junk_output_is_not_a_prepid,
+        test_dataset_lookup_prefers_mcm_then_das,
     ]
 
     print("=" * 70)

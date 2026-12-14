@@ -44,6 +44,11 @@ _RELEASE_RE = re.compile(r"scram p CMSSW (CMSSW_\S+)")
 # number, e.g. "...-00001" -- verified against real get_setup output for
 # GEN-SIM, DIGI-RECO, MiniAOD, and NanoAOD requests).
 _LOCAL_FILEIN_PREPID_RE = re.compile(r"^(?P<prepid>.+?)(?:_\d+)?\.root$")
+# A McM request prepid: <PWG>-<campaign>-<5 digits>, e.g.
+# TOP-Run3Summer22EEMiniAODv4-00001. Used to reject anything else a lookup
+# prints (dasgoclient exits 0 and prints "jsonparser failure of DAS
+# record=..." when DAS's McM service has no record).
+_PREPID_RE = re.compile(r"^[A-Za-z0-9]+-[A-Za-z0-9_]+-\d{5}$")
 
 
 # ====================================================================== #
@@ -74,7 +79,52 @@ def _dasgoclient_mcm_prepid(dataset: str, timeout: float = 60.0) -> Optional[str
             f"dasgoclient failed for dataset={dataset!r}: {completed.stderr.strip()}"
         )
     lines = [ln.strip() for ln in completed.stdout.splitlines() if ln.strip()]
-    return lines[0] if lines else None
+    if not lines:
+        return None
+    if not _PREPID_RE.match(lines[0]):
+        # dasgoclient reports DAS-side failures on stdout with exit code 0.
+        raise RuntimeError(
+            f"dasgoclient returned no McM prepid for dataset={dataset!r}: {lines[0][:200]}"
+        )
+    return lines[0]
+
+
+def _mcm_produces_prepid(dataset: str, timeout: float = 30.0) -> Optional[str]:
+    """
+    Resolve a dataset name to the McM request that produced it with McM's
+    own public `requests/produces/<dataset>` endpoint: no DAS, no grid
+    certificate. Returns None if McM knows no request for it.
+    """
+    resp = requests.get(f"{MCM_BASE_URL}/requests/produces{dataset}", timeout=timeout)
+    resp.raise_for_status()
+    results = resp.json().get("results")
+    prepid = results.get("prepid") if isinstance(results, dict) else None
+    return prepid if prepid and _PREPID_RE.match(prepid) else None
+
+
+def _dataset_mcm_prepid(dataset: str) -> Optional[str]:
+    """
+    The McM prepid that produced `dataset`: McM's requests/produces first,
+    then DAS (`dasgoclient -query="mcm dataset=..."`). DAS's McM service can
+    return an empty record for a dataset McM knows, so it is the fallback.
+    Returns None if both lookups answered and neither found one; if a lookup
+    failed outright and neither found one, raises with the reasons, so the
+    caller's warning says why the walk stopped.
+    """
+    errors = []
+    # Looked up at call time so tests (or a site-specific resolver) can
+    # replace the module-level functions.
+    for name in ("_mcm_produces_prepid", "_dasgoclient_mcm_prepid"):
+        try:
+            prepid = globals()[name](dataset)
+        except Exception as e:
+            errors.append(f"{name.strip('_')}: {e}")
+            continue
+        if prepid:
+            return prepid
+    if errors:
+        raise RuntimeError("; ".join(errors))
+    return None
 
 
 def _mcm_get_setup(prepid: str, timeout: float = 30.0) -> str:
@@ -203,16 +253,19 @@ def _resolve_parent_prepid(
     - "file:X.root": a chain-internal reference to a step run in the same
       job/directory. McM's own local filenames are "<PREPID>[_<N>].root",
       so the parent prepid is read directly off the filename -- no lookup.
-    - "dbs:/.../TIER": an external DBS-registered dataset. Resolved via
-      dasgoclient's "mcm dataset=" query (the same query used to resolve
-      the tool's own `dataset` input). If DAS has no McM tag for it (e.g.
-      a private/non-McM predecessor, or pileup input -- which is filtered
-      out by the caller before this is reached), the walk stops there.
+    - "dbs:/.../TIER": an external DBS-registered dataset. Resolved by
+      _dataset_mcm_prepid (McM's requests/produces, then DAS), the same
+      lookup used for the tool's own `dataset` input. If neither has a McM
+      request for it (e.g. a private/non-McM predecessor, or pileup input
+      -- which is filtered out by the caller before this is reached), the
+      walk stops there.
+
+    `dasgoclient_fn` (name kept for compatibility) replaces that lookup.
     """
     if dasgoclient_fn is None:
         # Looked up at call time, not bound as a default, so the module-level
         # name can be replaced (tests, or a site-specific resolver).
-        dasgoclient_fn = _dasgoclient_mcm_prepid
+        dasgoclient_fn = _dataset_mcm_prepid
 
     if not filein:
         return None, None
@@ -229,10 +282,16 @@ def _resolve_parent_prepid(
 
     if filein.startswith("dbs:"):
         dataset = filein[len("dbs:"):].strip()
-        parent_prepid = dasgoclient_fn(dataset)
+        try:
+            parent_prepid = dasgoclient_fn(dataset)
+        except Exception as e:
+            return None, (
+                f"could not resolve parent dataset {dataset!r} to a McM "
+                f"request ({e}) -- chain walk stopped here."
+            )
         if not parent_prepid:
             return None, (
-                f"dasgoclient found no McM request for parent dataset "
+                f"no McM request found for parent dataset "
                 f"{dataset!r} -- chain walk stopped here (it may be a "
                 "private or non-McM-produced predecessor)."
             )
@@ -257,10 +316,11 @@ class MCMChainTool(BaseTool):
     first cmsDriver command's --filein value: a local "file:X.root"
     reference encodes its producing prepid directly in the filename (McM's
     own naming convention), while a "dbs:/.../TIER" reference is resolved
-    via the same DAS "mcm dataset=" lookup used for the tool's own `dataset`
-    input. The walk stops once a request has no --filein at all (the chain
-    root, generated from a fragment) or when a --filein can't be resolved
-    further (e.g. a private predecessor DAS has no McM tag for).
+    with McM's public requests/produces endpoint, falling back to DAS's
+    "mcm dataset=" query -- the same lookup used for the tool's own
+    `dataset` input. The walk stops once a request has no --filein at all
+    (the chain root, generated from a fragment) or when a --filein can't be
+    resolved further (e.g. a private predecessor with no McM request).
 
     (McM's own `input_dataset` request field looks like the obvious source
     for this, but is only populated when a step's input was an
@@ -280,6 +340,7 @@ class MCMChainTool(BaseTool):
     Input:
         dataset: full DAS dataset name for any tier in the chain (e.g. the
             terminal NanoAODSIM dataset). Resolved to a McM prepid via
+            McM's requests/produces endpoint, or failing that
             `dasgoclient -query="mcm dataset=<dataset>"`.
         request_prepid: a McM request prepid to start from directly,
             skipping the DAS dataset lookup above (use when the dataset
@@ -319,7 +380,7 @@ class MCMChainTool(BaseTool):
             }, indent=2)
 
         try:
-            start_prepid = self.request_prepid or _dasgoclient_mcm_prepid(self.dataset)
+            start_prepid = self.request_prepid or _dataset_mcm_prepid(self.dataset)
         except Exception as e:
             return json.dumps({
                 "status": "error",
@@ -331,7 +392,7 @@ class MCMChainTool(BaseTool):
             return json.dumps({
                 "status": "error",
                 "schema": SCHEMA_VERSION,
-                "reason": f"dasgoclient found no McM request for dataset={self.dataset!r} "
+                "reason": f"neither McM nor DAS found a McM request for dataset={self.dataset!r} "
                 "-- check the dataset name, or pass request_prepid directly.",
             }, indent=2)
 
