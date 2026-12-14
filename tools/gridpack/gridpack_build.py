@@ -24,6 +24,7 @@ cause (see skills/cmssw/references/pitfalls.md and skills/cmssw/SKILL.md):
 import json
 import os
 import re
+import shlex
 import shutil
 import subprocess
 from typing import Any, Dict, List, Optional, Tuple
@@ -323,6 +324,75 @@ def _build_launch_command(
 # =============================== Tool ================================= #
 # ====================================================================== #
 
+# ---- background runs: start detached, then report on later calls -----------
+# The run outlives the tool call (its own session), writes its exit code to
+# <stem>.rc when it ends, and its pid to <stem>.pid when it starts. A later
+# call with the same arguments reads those instead of starting a second run.
+
+def _bg_paths(stem: str) -> Dict[str, str]:
+    return {"pid": stem + ".pid", "rc": stem + ".rc", "log": stem + ".log",
+            "sig": stem + ".sig"}
+
+
+def _bg_signature(text: str) -> str:
+    import hashlib
+    return hashlib.sha256(text.encode()).hexdigest()[:16]
+
+
+def _bg_state(stem: str) -> Dict[str, Any]:
+    """'none' (never started here), 'running', 'finished' (with returncode) or 'lost'."""
+    p = _bg_paths(stem)
+    if not os.path.exists(p["pid"]):
+        return {"state": "none"}
+    try:
+        sig = open(p["sig"]).read().strip()
+    except OSError:
+        sig = None
+    try:
+        pid = int(open(p["pid"]).read().strip())
+    except (OSError, ValueError):
+        return {"state": "lost", "reason": f"unreadable {p['pid']}"}
+    if os.path.exists(p["rc"]):
+        try:
+            rc = int(open(p["rc"]).read().strip())
+        except (OSError, ValueError):
+            rc = None
+        return {"state": "finished", "pid": pid, "returncode": rc, "sig": sig}
+    try:
+        os.kill(pid, 0)
+    except ProcessLookupError:
+        return {"state": "lost", "pid": pid, "sig": sig,
+                "reason": "the process is gone and left no exit code (killed, or the node rebooted)"}
+    except PermissionError:
+        pass
+    return {"state": "running", "pid": pid, "sig": sig}
+
+
+def _bg_start(command: str, cwd: str, stem: str, sig: str) -> int:
+    p = _bg_paths(stem)
+    with open(p["sig"], "w") as fh:
+        fh.write(sig)
+    for k in ("rc",):
+        if os.path.exists(p[k]):
+            os.remove(p[k])
+    wrapped = f"{command}; echo $? > {shlex.quote(p['rc'])}"
+    with open(p["log"], "w") as log:
+        proc = subprocess.Popen(["bash", "-c", wrapped], cwd=cwd, stdout=log,
+                                stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL,
+                                start_new_session=True)
+    with open(p["pid"], "w") as fh:
+        fh.write(str(proc.pid))
+    return proc.pid
+
+
+def _bg_tail(stem: str, n: int = 15) -> str:
+    try:
+        with open(_bg_paths(stem)["log"], errors="replace") as fh:
+            return "".join(fh.readlines()[-n:])
+    except OSError:
+        return ""
+
+
 class GridpackBuildTool(BaseTool):
     """
     Build a MadGraph gridpack from a cards directory via CMS genproductions,
@@ -389,6 +459,14 @@ class GridpackBuildTool(BaseTool):
         description="Actually run the build (long: tens of minutes to hours). "
         "Default writes the script and returns the command. Named run_build, "
         "not execute, because BaseTool.execute() is how a tool is invoked.",
+    )
+    background: bool = RuntimeField(
+        default=False,
+        description="With run_build: start the build detached and return at "
+        "once. Call again with the same arguments to follow it: 'running' "
+        "with the log's tail, then 'finished' with the tarball and cross-"
+        "section checks. A call with different cards while one runs is "
+        "refused; once it has finished, different cards start a new build.",
     )
     verify_log: Optional[str] = RuntimeField(
         default=None,
@@ -592,7 +670,40 @@ class GridpackBuildTool(BaseTool):
             "executed": False,
         }
 
-        if self.run_build:
+        if self.run_build and self.background:
+            stem = os.path.join(build_dir, f"{self.process_name}_gridpack")
+            with open(script_path) as fh:
+                sig = _bg_signature(fh.read() + command)
+            st = _bg_state(stem)
+            paths = _bg_paths(stem)
+            result["log"] = paths["log"]
+            if st["state"] == "running" and st.get("sig") not in (None, sig):
+                return self.format_error(
+                    error="Another build is running",
+                    reason=f"pid {st['pid']} is building {self.process_name} with "
+                           "different cards or settings.",
+                    suggestion=f"Wait for it, or stop it (kill {st['pid']}) first.")
+            if st["state"] == "running":
+                result.update(build="running", pid=st["pid"], log_tail=_bg_tail(stem))
+                result["note"] = "Still building: call again later with the same arguments."
+            elif st["state"] == "finished" and st.get("sig") == sig:
+                result.update(build="finished", executed=True, returncode=st["returncode"])
+                with open(paths["log"], errors="replace") as fh:
+                    result.update(_parse_gridpack_log(fh.read()))
+                result.update(self._find_tarball(mg5_dir))
+                warnings.extend(_verify_build(result))
+                if st["returncode"] not in (0, None):
+                    warnings.append(f"The build exited with {st['returncode']}; "
+                                    f"see {paths['log']}.")
+            elif st["state"] == "lost" and st.get("sig") == sig:
+                result.update(build="lost", pid=st.get("pid"), log_tail=_bg_tail(stem))
+                warnings.append(f"{st['reason']}. Remove {paths['pid']} to start again.")
+            else:
+                pid = _bg_start(command, launch_dir, stem, sig)
+                result.update(build="started", pid=pid)
+                result["note"] = ("Building in the background (tens of minutes to "
+                                  "hours); call again with the same arguments to follow it.")
+        elif self.run_build:
             log_path = os.path.join(build_dir,
                                     f"{self.process_name}_gridpack.log")
             try:

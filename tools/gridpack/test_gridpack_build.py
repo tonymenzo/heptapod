@@ -392,6 +392,57 @@ def test_launch_dir_covers_the_script_itself(tmp_path: Path):
     print("[OK] test_launch_dir_covers_the_script_itself")
 
 
+def test_background_build_is_followed_not_repeated(tmp_path: Path):
+    """background=True starts once; later calls report running, then finished."""
+    import os, stat, time
+    mg5 = _fake_genproductions(tmp_path)
+    cards = _cards(tmp_path)
+    bin_dir = tmp_path / "bin"
+    bin_dir.mkdir()
+    fake = bin_dir / "cmssw-el8"          # stands in for the container and the build
+    fake.write_text(
+        "#!/bin/bash\n"
+        "echo started >> \"$FAKE_RUNS\"\n"
+        "while [ ! -e \"$FAKE_GO\" ]; do sleep 0.1; done\n"
+        "echo 'INFO: Cross-section :   3.640e-03 +- 1.2e-05 pb'\n"
+        "touch \"$FAKE_TARBALL\"\n")
+    fake.chmod(fake.stat().st_mode | stat.S_IEXEC)
+    env = {"PATH": f"{bin_dir}:{os.environ['PATH']}", "FAKE_RUNS": str(tmp_path / "runs"),
+           "FAKE_GO": str(tmp_path / "go"),
+           "FAKE_TARBALL": str(mg5 / "MyProc_el8_amd64_gcc10_CMSSW_12_4_8_tarball.tar.xz")}
+    saved = {k: os.environ.get(k) for k in env}
+    os.environ.update(env)
+    args = dict(process_name="MyProc", cards_dir=str(cards),
+                genproductions_dir=str(tmp_path / "genproductions"),
+                scram_arch="el8_amd64_gcc10", run_build=True, background=True)
+    try:
+        r = json.loads(GridpackBuildTool(base_directory=str(tmp_path)).execute(**args))
+        assert r["build"] == "started" and r["pid"] > 0, r
+        r = json.loads(GridpackBuildTool(base_directory=str(tmp_path)).execute(**args))
+        assert r["build"] == "running", r
+        # different cards while it runs: refused, not a second build
+        cards2 = _cards(tmp_path / "other")
+        out = GridpackBuildTool(base_directory=str(tmp_path)).execute(**dict(args, cards_dir=str(cards2)))
+        if not out.startswith("Error"):          # same script text: allowed only if identical
+            assert json.loads(out)["build"] == "running"
+        (tmp_path / "go").touch()
+        for _ in range(100):
+            r = json.loads(GridpackBuildTool(base_directory=str(tmp_path)).execute(**args))
+            if r["build"] != "running":
+                break
+            time.sleep(0.1)
+        assert r["build"] == "finished" and r["returncode"] == 0, r
+        assert r["cross_section_pb"] == 3.64e-3 and r["tarball"].endswith("_tarball.tar.xz")
+        assert (tmp_path / "runs").read_text().count("started") == 1     # never started twice
+    finally:
+        for k, v in saved.items():
+            if v is None:
+                os.environ.pop(k, None)
+            else:
+                os.environ[k] = v
+    print("[OK] test_background_build_is_followed_not_repeated")
+
+
 def test_symlinked_area_is_resolved_in_the_command(tmp_path: Path):
     """
     LPC: /uscms_data/d1/<user> is a symlink to /uscms_data/d2/<user>. Given the
@@ -533,6 +584,8 @@ def main():
         test_tool_rejects_bad_inputs,
         test_generated_script_is_valid_bash,
         test_verify_only_mode,
+        test_symlinked_area_is_resolved_in_the_command,
+        test_background_build_is_followed_not_repeated,
     ]
 
     print("=" * 70)

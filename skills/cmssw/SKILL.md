@@ -37,6 +37,13 @@ into a gridpack, see the `mg5` skill — do that validation *first*, ideally
 with `ValidateProcessTool` or a small interactive `launch`, since a gridpack
 build is much more expensive to redo than a MG5 shell session.
 
+`GridpackBuildTool` writes the genproductions build script and its launch
+command. `run_build=True, background=True` starts the build detached and
+returns; calling again with the same arguments reports `build` running (with
+the log's tail) or finished (with the tarball and the cross-section checks).
+`run_build=True` alone blocks for the whole build, up to 12 h, longer than
+most agent harnesses wait for a tool call.
+
 ## Step zero: search the card corpus
 
 Before building anything — and *especially* before concluding that a model
