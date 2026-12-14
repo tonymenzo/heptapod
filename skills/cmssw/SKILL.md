@@ -1,6 +1,6 @@
 ---
 name: cmssw
-bundle: mg5
+bundle: gridpack
 description: Take a UFO model from a validated MG5 process to CMSSW-showered events — build a MadGraph gridpack with CMS genproductions, shower it inside CMSSW with Pythia8, and validate the output. Use whenever the user mentions gridpacks, genproductions, genproductions_cards, gridpack_generation.sh, ExternalLHEProducer, cmsDriver.py, GEN-SIM, NanoGEN, Pythia8HadronizerFilter/Pythia8ConcurrentHadronizerFilter, proc/run/customize/extramodels cards, submitting cmsRun to HTCondor/condor_submit/LPC batch, or running a private/BSM UFO model through the CMS production chain. Also use proactively before writing a CMSSW GEN fragment for a non-stock model, or before concluding that a model or process must be built from scratch — the tutorial path (network-fetched models, cvmfs tarball, SM Rivet routines) silently doesn't generalize to a private UFO model, and the central card corpus often already has the process.
 ---
 

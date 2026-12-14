@@ -456,6 +456,27 @@ def test_run_period_picks_the_chain(tmp_path):
     print("[OK] test_run_period_picks_the_chain")
 
 
+def test_cms_skills_are_not_gated_on_other_software():
+    """The CMS guides must surface wherever their tools are served.
+
+    toolbase shows a skill only when its `bundle:` is available. The CMS
+    bundles need no configured path, so a skill naming a gated bundle (mg5,
+    which needs mg5_path) would hide its guide on a CMS node that serves the
+    tools it describes.
+    """
+    import yaml
+    bundles = yaml.safe_load((REPO_ROOT / "toolkit.yaml").read_text())["bundles"]
+    expected = {"cmssw": "gridpack", "central-production": "central_production",
+                "condor": "condor", "cmsconnect": "condor"}
+    for skill, bundle in expected.items():
+        head = (REPO_ROOT / "skills" / skill / "SKILL.md").read_text().split("---")[1]
+        declared = yaml.safe_load(head)["bundle"]
+        assert declared == bundle, (skill, declared)
+        assert declared in bundles, (skill, declared)
+        assert not bundles[declared].get("requires"), (skill, bundles[declared]["requires"])
+    print("[OK] test_cms_skills_are_not_gated_on_other_software")
+
+
 def main():
     import tempfile
 
@@ -471,6 +492,7 @@ def main():
         test_dasgoclient_junk_output_is_not_a_prepid,
         test_dataset_lookup_prefers_mcm_then_das,
         test_fragment_reads_lhe,
+        test_cms_skills_are_not_gated_on_other_software,
     ]
 
     print("=" * 70)

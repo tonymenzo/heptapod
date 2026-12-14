@@ -1,6 +1,6 @@
 ---
 name: central-production
-bundle: mg5
+bundle: central_production
 description: Reproduce an existing CMS central Monte Carlo dataset's full production chain locally — find it on GrASP/McM/DAS, pull each step's cmsDriver command from the McM chained request, and run GEN-SIM → DIGI-HLT-RECO (Premix pileup) → MiniAOD → NanoAOD end to end, usually crossing two different CMSSW releases partway through. Use whenever the user mentions McM, GrASP, DAS/dasgoclient, a "chained request", Premix pileup, voms-proxy-init, NANOEDMAODSIM vs NANOAODSIM, or wants to regenerate/reproduce an official/central dataset by name rather than build a private UFO gridpack. Also use to run a private gridpack or Pythia 8 fragment with a Run 3 period's conditions (2022, 2022EE, 2023, 2023BPix, 2024), where MCMChainTool's run_period picks the LHE (wmLHEGS) or GEN (GS) chain from the fragment. Also use proactively before running a multi-step cmsDriver chain copied from McM — the release boundary between steps and the root fragment's built-in filters both fail silently if copied verbatim.
 ---
 

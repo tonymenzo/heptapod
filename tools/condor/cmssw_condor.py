@@ -246,6 +246,23 @@ if hasattr(process, "externalLHEProducer"):
 '''
 
 
+def _stage_out_lines(output_eos_dir: str, names: List[str]) -> List[str]:
+    """
+    Bash that copies each job output to `output_eos_dir` over xrootd.
+
+    Each copy exits non-zero on failure, so a failed stage-out fails the job
+    (and HTCondor's retries apply) even in a wrapper that runs without
+    `set -e`; otherwise the job would exit 0 with its output lost, since
+    nothing is transferred back when outputs go to EOS.
+    """
+    eos_dir = output_eos_dir.rstrip("/")
+    lines = ["", "# Stage out over xrootd; POSIX /eos/uscms is not mounted here."]
+    for name in names:
+        lines.append(f'xrdcp -f "{name}" "{eos_dir}/{name}" '
+                     f'|| {{ echo "[heptapod] stage-out of {name} failed"; exit 103; }}')
+    return lines
+
+
 def _build_wrapper(
     cfg_files: List[str],
     cmssw_release: str,
@@ -343,13 +360,11 @@ def _build_wrapper(
             lines.append(f'mv "{out}" "{stem}_${{PROC}}{ext}"')
 
     if output_eos_dir:
-        eos_dir = output_eos_dir.rstrip("/")
-        lines.append("")
-        lines.append("# Stage out over xrootd; POSIX /eos/uscms is not mounted here.")
+        names = []
         for out in output_files:
             stem, ext = os.path.splitext(out)
-            name = f"{stem}_${{PROC}}{ext}" if suffix_outputs else out
-            lines.append(f'xrdcp -f "{name}" "{eos_dir}/{name}"')
+            names.append(f"{stem}_${{PROC}}{ext}" if suffix_outputs else out)
+        lines += _stage_out_lines(output_eos_dir, names)
 
     lines.append("")
     return "\n".join(lines)
@@ -365,6 +380,7 @@ def _build_chain_wrapper(
     keep_outputs: Optional[List[str]] = None,
     suffix_outputs: bool = True,
     local: bool = False,
+    output_eos_dir: Optional[str] = None,
 ) -> str:
     """
     Emit the bash for ONE job that runs several steps, each in its own CMSSW
@@ -384,7 +400,9 @@ def _build_chain_wrapper(
 
     `steps` items: {"cfg", "cmssw_release", "scram_arch", "input", "output"}.
     `input`/`output` are the intermediate filenames (optional); when given,
-    `input` is removed after the step succeeds. The last step's output is kept.
+    `input` is removed after the step succeeds. The last step's output is kept,
+    and copied to `output_eos_dir` when given (the JDL then transfers nothing
+    back, so without the copy the output would be lost).
     """
     proc_expr = '"$1"' if not local else "0"
     threads_arg = f" -n {n_threads}" if n_threads else ""
@@ -447,10 +465,16 @@ def _build_chain_wrapper(
         if st.get("input"):
             lines.append(f"rm -f {shlex.quote(st['input'])}")
     lines.append("")
-    if suffix_outputs:
-        for out in keep_outputs or []:
-            stem, ext = os.path.splitext(out)
+    names = []
+    for out in keep_outputs or []:
+        stem, ext = os.path.splitext(out)
+        if suffix_outputs:
             lines.append(f'mv "{out}" "{stem}_${{PROC}}{ext}"')
+            names.append(f"{stem}_${{PROC}}{ext}")
+        else:
+            names.append(out)
+    if output_eos_dir:
+        lines += _stage_out_lines(output_eos_dir, names)
     lines += ['echo "[heptapod] chain done $(date)"', ""]
     return "\n".join(lines)
 
@@ -854,6 +878,37 @@ class CMSSWJobSubmitTool(BaseTool):
                            "single-threaded.",
             )
 
+        # Anchored like cfg_file, proxy_path and premix_list: since 3.15 the
+        # sandbox hands tools relative paths, and HTCondor resolves a relative
+        # transfer_input_files entry against the directory condor_submit runs
+        # in (job_dir), where the file is not. URLs are left as given.
+        transfer_in: List[str] = []
+        for f in self.transfer_input_files or []:
+            if "://" not in f and not os.path.isabs(f):
+                f = os.path.join(self.base_directory, f)
+            if "://" not in f and not os.path.exists(f):
+                return self.format_error(
+                    error="transfer input not found",
+                    reason=f"{f!r} does not exist; condor_submit would refuse "
+                           "the job, or the job would go on hold.",
+                    suggestion="Give the path relative to the sandbox, or absolute.",
+                )
+            transfer_in.append(f)
+
+        # Checked before job_dir is created, so a missing file leaves no
+        # empty job directory behind.
+        premix_list_path = None
+        if self.premix_list:
+            premix_list_path = (self.premix_list if os.path.isabs(self.premix_list)
+                                else os.path.join(self.base_directory, self.premix_list))
+            if not os.path.isfile(premix_list_path):
+                return self.format_error(
+                    error="premix_list not found",
+                    reason=f"{premix_list_path!r} does not exist.",
+                )
+            if premix_list_path not in transfer_in:
+                transfer_in.append(premix_list_path)
+
         job_dir = self.job_dir or "condor_jobs"
         if not os.path.isabs(job_dir):
             job_dir = os.path.join(self.base_directory, job_dir)
@@ -874,8 +929,6 @@ class CMSSWJobSubmitTool(BaseTool):
         os.makedirs(os.path.join(job_dir, "logs"), exist_ok=True)
 
         output_files = list(self.output_files or ["step1.root"])
-        transfer_in = list(self.transfer_input_files or [])
-
         # Each cfg is scanned; a later step's --filein usually names an
         # intermediate produced by an earlier step in the same job, which is
         # a relative name and so never trips the absolute-path check.
@@ -937,18 +990,6 @@ class CMSSWJobSubmitTool(BaseTool):
             if not self.submit:
                 warnings.extend(proxy_blocking)
 
-        premix_list_path = None
-        if self.premix_list:
-            premix_list_path = (self.premix_list if os.path.isabs(self.premix_list)
-                                else os.path.join(self.base_directory, self.premix_list))
-            if not os.path.isfile(premix_list_path):
-                return self.format_error(
-                    error="premix_list not found",
-                    reason=f"{premix_list_path!r} does not exist.",
-                )
-            if premix_list_path not in transfer_in:
-                transfer_in.append(premix_list_path)
-
         wrapper_name = "run_cmssw.sh" if self.use_condor else "run_cmssw_local.sh"
         wrapper_path = os.path.join(job_dir, wrapper_name)
         if chain:
@@ -962,6 +1003,7 @@ class CMSSWJobSubmitTool(BaseTool):
                 keep_outputs=output_files,
                 suffix_outputs=self.n_jobs > 1,
                 local=not self.use_condor,
+                output_eos_dir=self.output_eos_dir,
             )
         else:
             wrapper_text = _build_wrapper(

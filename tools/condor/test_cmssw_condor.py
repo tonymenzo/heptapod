@@ -379,6 +379,97 @@ def test_job_patch_gives_each_module_its_own_seed():
     print("[OK] test_job_patch_gives_each_module_its_own_seed")
 
 
+def test_tool_anchors_relative_transfer_inputs(tmp_path: Path):
+    """A sandbox-relative transfer input must reach the JDL as an absolute path.
+
+    condor_submit runs in job_dir, and HTCondor resolves a relative
+    transfer_input_files entry against that directory, not the sandbox.
+    """
+    _write_cfg(tmp_path)
+    (tmp_path / "gridpacks").mkdir()
+    (tmp_path / "gridpacks" / "gp.tar.xz").write_text("x")
+    tool = CMSSWJobSubmitTool(base_directory=str(tmp_path))
+    r = json.loads(tool.execute(
+        cfg_file="step1_cfg.py", cmssw_release="CMSSW_12_4_11_patch3",
+        scram_arch="el8_amd64_gcc10", job_dir="jobs/gen", n_jobs=2,
+        transfer_input_files=["gridpacks/gp.tar.xz", "root://eos.example//store/x.root"],
+        allow_nonshared_submit_dir=True, submit=False))
+    assert r["status"] == "ok", r
+    jdl = (tmp_path / "jobs" / "gen" / "submit.jdl").read_text()
+    line = next(l for l in jdl.splitlines() if l.startswith("transfer_input_files"))
+    entries = [e.strip() for e in line.split("=", 1)[1].split(",")]
+    assert str(tmp_path / "gridpacks" / "gp.tar.xz") in entries, entries
+    assert "root://eos.example//store/x.root" in entries, entries      # URL untouched
+    assert all(os.path.isabs(e) or "://" in e for e in entries), entries
+
+    # A transfer input that does not exist is an error, not a held job later.
+    out = CMSSWJobSubmitTool(base_directory=str(tmp_path)).execute(
+        cfg_file="step1_cfg.py", cmssw_release="CMSSW_12_4_11_patch3",
+        scram_arch="el8_amd64_gcc10", job_dir="jobs/gen2",
+        transfer_input_files=["gridpacks/missing.tar.xz"],
+        allow_nonshared_submit_dir=True, submit=False)
+    assert out.startswith("Error") and "missing.tar.xz" in out, out[:300]
+    assert not (tmp_path / "jobs" / "gen2").exists()        # no empty job dir left
+    # The same for a missing premix list.
+    out = CMSSWJobSubmitTool(base_directory=str(tmp_path)).execute(
+        cfg_file="step1_cfg.py", cmssw_release="CMSSW_12_4_11_patch3",
+        scram_arch="el8_amd64_gcc10", job_dir="jobs/gen3", premix_list="missing.txt",
+        allow_nonshared_submit_dir=True, submit=False)
+    assert out.startswith("Error") and "premix_list not found" in out, out[:300]
+    assert not (tmp_path / "jobs" / "gen3").exists()
+    print("[OK] test_tool_anchors_relative_transfer_inputs")
+
+
+def test_chain_wrapper_stages_out_to_eos(tmp_path: Path):
+    """Chain mode with output_eos_dir must copy the final output to EOS.
+
+    The JDL transfers nothing back when output_eos_dir is set, so a chain
+    wrapper without its own xrdcp loses the output and still exits 0. Runs
+    the generated script with stand-in scramv1, cmsRun and xrdcp.
+    """
+    import stat
+    text = mod._build_chain_wrapper(
+        steps=[{"cfg": "gs_cfg.py", "cmssw_release": "CMSSW_A", "scram_arch": "el8_amd64_gcc10"},
+               {"cfg": "nano_cfg.py", "cmssw_release": "CMSSW_B", "scram_arch": "el8_amd64_gcc11"}],
+        first_seed=1000, keep_outputs=["nano.root"], suffix_outputs=True,
+        output_eos_dir="root://eos.example//store/user/x/out/")
+    assert 'xrdcp -f "nano_${PROC}.root" "root://eos.example//store/user/x/out/nano_${PROC}.root"' in text
+
+    bin_dir = tmp_path / "bin"
+    bin_dir.mkdir()
+    stubs = {
+        "scramv1": 'if [ "$1" = project ]; then mkdir -p "$3/src"; fi\n',
+        "cmsRun": 'touch nano.root\n',                      # every step "writes" the output
+        "xrdcp": 'echo "$@" >> "$XRDCP_LOG"; exit "${XRDCP_RC:-0}"\n',
+    }
+    for name, body in stubs.items():
+        f = bin_dir / name
+        f.write_text("#!/bin/bash\n" + body)
+        f.chmod(f.stat().st_mode | stat.S_IEXEC)
+
+    def run(rc):
+        work = tmp_path / f"job_rc{rc}"
+        work.mkdir()
+        for cfg in ("gs_cfg.py", "nano_cfg.py"):
+            (work / cfg).write_text("process = None\n")
+        (work / "run.sh").write_text(text)
+        env = dict(os.environ, PATH=f"{bin_dir}:{os.environ['PATH']}",
+                   XRDCP_LOG=str(work / "xrdcp.log"), XRDCP_RC=str(rc))
+        done = subprocess.run(["bash", "run.sh", "7"], cwd=work, env=env,
+                              capture_output=True, text=True)
+        log = (work / "xrdcp.log").read_text() if (work / "xrdcp.log").exists() else ""
+        return done, log
+
+    done, log = run(0)
+    assert done.returncode == 0, done.stdout + done.stderr
+    assert "nano_7.root root://eos.example//store/user/x/out/nano_7.root" in log, log
+
+    done, log = run(1)                                     # the copy fails
+    assert done.returncode == 103, (done.returncode, done.stdout[-500:])
+    assert "stage-out of nano_7.root failed" in done.stdout
+    print("[OK] test_chain_wrapper_stages_out_to_eos")
+
+
 def test_jdl_always_sets_transfer_output_files():
     """Unset, HTCondor would return the whole scratch dir including the release."""
     jdl = _build_jdl(
@@ -1373,6 +1464,8 @@ def main():
         test_tool_warns_about_unreachable_gridpack,
         test_tool_rejects_bad_inputs,
         test_tool_rejects_node_local_job_dir,
+        test_tool_anchors_relative_transfer_inputs,
+        test_chain_wrapper_stages_out_to_eos,
         test_tool_submits_when_asked,
         test_tool_reports_missing_condor_binary,
         test_status_tool_parses_condor_q,
