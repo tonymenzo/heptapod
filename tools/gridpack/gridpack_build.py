@@ -530,10 +530,24 @@ class GridpackBuildTool(BaseTool):
                     "will fail there."
                 )
             bind_paths.append(model_path)
+        if model_path and os.path.realpath(model_path) != os.path.normpath(model_path):
+            # MG5 opens the path as written in the proc card, inside the
+            # container, where only launch_dir (a resolved path) is bound.
+            # A symlinked spelling (e.g. /uscms_data/d1/<user> -> d2) can
+            # then be missing there even though it exists outside.
+            warnings.append(
+                f"Proc card imports {model_path}, which goes through a "
+                f"symlink to {os.path.realpath(model_path)}. The container "
+                "binds only the resolved launch directory, so write the "
+                "resolved path in the proc card."
+            )
         build_dir = self.build_dir or self.base_directory
         if not os.path.isabs(build_dir):
             build_dir = os.path.join(self.base_directory, build_dir)
         os.makedirs(build_dir, exist_ok=True)
+        # Resolved like launch_dir, so the script path in the command is
+        # spelled the way the bound directory is (no symlink to cross).
+        build_dir = os.path.realpath(build_dir)
         # The script itself must be readable from inside the container, so
         # where we WRITE it constrains where we can launch from just as much
         # as what it reads.

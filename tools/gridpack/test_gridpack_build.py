@@ -392,6 +392,48 @@ def test_launch_dir_covers_the_script_itself(tmp_path: Path):
     print("[OK] test_launch_dir_covers_the_script_itself")
 
 
+def test_symlinked_area_is_resolved_in_the_command(tmp_path: Path):
+    """
+    LPC: /uscms_data/d1/<user> is a symlink to /uscms_data/d2/<user>. Given the
+    d1 spelling, the command must not `cd` to the resolved d2 directory (the one
+    bound into the container) and then run a script by its d1 path, and a
+    model imported by its d1 path must be flagged.
+    """
+    real = tmp_path / "d2" / "user"
+    real.mkdir(parents=True)
+    (tmp_path / "d1").mkdir()
+    (tmp_path / "d1" / "user").symlink_to(real)
+    link = tmp_path / "d1" / "user"
+    _fake_genproductions(real)
+    gp_link = link / "genproductions"
+    model_link = gp_link / "bin" / "MadGraph5_aMCatNLO" / "heptapod_models" / "MyModel"
+    model_link.mkdir(parents=True)
+    cards = _cards(tmp_path, proc_text=f"import model {model_link}\ngenerate p p > t t~\noutput MyProc\n")
+
+    tool = GridpackBuildTool(base_directory=str(tmp_path))
+    r = json.loads(tool.execute(
+        process_name="MyProc", cards_dir=str(cards), genproductions_dir=str(gp_link),
+        scram_arch="el8_amd64_gcc10",
+        build_dir=str(gp_link / "bin" / "MadGraph5_aMCatNLO" / "heptapod_build" / "MyProc")))
+
+    assert r["status"] == "ok", r
+    launch = r["launch_dir"]
+    assert launch == os.path.realpath(launch)
+    # Literally under the bound directory, not merely after resolving symlinks.
+    assert r["script"].startswith(launch + os.sep), (r["script"], launch)
+    assert f"bash {r['script']}" in r["command"]
+    assert any("symlink" in w and str(model_link) in w for w in r.get("warnings", [])), r.get("warnings")
+
+    # A proc card with the resolved path draws no symlink warning.
+    (cards / "MyProc_proc_card.dat").write_text(
+        f"import model {os.path.realpath(model_link)}\ngenerate p p > t t~\noutput MyProc\n")
+    r = json.loads(GridpackBuildTool(base_directory=str(tmp_path)).execute(
+        process_name="MyProc", cards_dir=str(cards), genproductions_dir=str(gp_link),
+        scram_arch="el8_amd64_gcc10"))
+    assert not any("goes through a symlink" in w for w in r.get("warnings", [])), r.get("warnings")
+    print("[OK] test_symlinked_area_is_resolved_in_the_command")
+
+
 def test_cards_are_synced_not_merely_copied(tmp_path: Path):
     """A card deleted from the source must not survive in the build tree."""
     mg5 = _fake_genproductions(tmp_path)
