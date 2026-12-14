@@ -589,6 +589,14 @@ tools:
       carrying the campaign conditions through verbatim. Feeds
       CMSSWJobSubmitTool, one cluster per release group.
     bundle: central_production
+  - module: tools.central_production.gen_fragment
+    name: GenFragmentTool
+    description: Write the CMSSW generator fragment of a production's first
+      step from Pythia 8 settings (with optional generator filters), from a
+      MadGraph or Powheg gridpack showered by Pythia 8, or fetch an official
+      McM request's fragment. Carries the CMS common settings, the CP5 tune and
+      the parton-shower weights.
+    bundle: central_production
   - module: tools.central_production.mcm_chain
     name: MCMChainTool
     description: Resolve a central CMS dataset or McM request prepid into the

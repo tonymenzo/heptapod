@@ -499,8 +499,9 @@ def main():
                 REPO_ROOT / "tools" / "central_production" / "test_mcm_chain.py",
                 REPO_ROOT / "tools" / "central_production" / "test_cmsdriver_chain.py",
                 REPO_ROOT / "tools" / "central_production" / "test_premix_files.py",
+                REPO_ROOT / "tools" / "central_production" / "test_gen_fragment.py",
             ],
-            "description": "Central-production McM chain resolution, cmsDriver chain generation and premix file lists"
+            "description": "Central-production McM chain resolution, cmsDriver chain generation, premix file lists and generator fragments"
         },
         "gridpack": {
             "script": REPO_ROOT / "tools" / "gridpack" / "test_gridpack_build.py",
