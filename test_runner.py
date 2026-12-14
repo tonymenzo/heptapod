@@ -323,7 +323,7 @@ def main():
     )
     parser.add_argument(
         "--only",
-        choices=["prereqs", "conversions", "kinematics", "reconstruction", "delta_r_filter", "feynrules", "frgen", "validate", "jobs", "reverse", "mg5", "event_io", "events", "lhe", "ufo", "delphes", "rivet", "truth", "selection", "pythia", "sherpa", "cpp", "generators", "llm", "pdg", "inspire", "hepdata", "arxiv", "figures", "units", "nda", "wolfram", "form", "algebra", "ufoform", "ufoform_mg", "martin", "diagrams", "eda", "eft", "feyngraph", "llp", "logging", "central_production", "condor", "gridpack"],
+        choices=["prereqs", "conversions", "kinematics", "reconstruction", "delta_r_filter", "feynrules", "frgen", "validate", "jobs", "reverse", "mg5", "event_io", "events", "lhe", "ufo", "delphes", "rivet", "truth", "selection", "pythia", "sherpa", "cpp", "generators", "llm", "pdg", "inspire", "hepdata", "arxiv", "figures", "units", "nda", "wolfram", "form", "algebra", "ufoform", "ufoform_mg", "martin", "diagrams", "eda", "eft", "feyngraph", "llp", "logging", "central_production", "condor", "gridpack", "nano_analysis"],
         help="Run only tests for specified component (prereqs = prerequisites check only)"
     )
     parser.add_argument(
@@ -498,12 +498,20 @@ def main():
             "scripts": [
                 REPO_ROOT / "tools" / "central_production" / "test_mcm_chain.py",
                 REPO_ROOT / "tools" / "central_production" / "test_cmsdriver_chain.py",
+                REPO_ROOT / "tools" / "central_production" / "test_premix_files.py",
             ],
-            "description": "Central-production McM chain resolution and cmsDriver chain generation"
+            "description": "Central-production McM chain resolution, cmsDriver chain generation and premix file lists"
         },
         "gridpack": {
             "script": REPO_ROOT / "tools" / "gridpack" / "test_gridpack_build.py",
             "description": "Gridpack builds via genproductions (carddir, bind mounts, arch, log parsing)"
+        },
+        "nano_analysis": {
+            "scripts": [
+                REPO_ROOT / "tools" / "analysis" / "test_nano_to_jsonl.py",
+                REPO_ROOT / "tools" / "analysis" / "test_histogram.py",
+            ],
+            "description": "NanoAOD to JSONL conversion and luminosity-normalised histograms (lepton-jet overlap removal)"
         },
         "condor": {
             "script": REPO_ROOT / "tools" / "condor" / "test_cmssw_condor.py",

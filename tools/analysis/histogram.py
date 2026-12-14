@@ -39,6 +39,41 @@ def _pt(o: Dict[str, Any]) -> float:
     return math.hypot(float(o.get("px", 0.0)), float(o.get("py", 0.0)))
 
 
+def _eta_phi(o: Dict[str, Any]) -> Tuple[float, float]:
+    if "eta" in o and "phi" in o:
+        return float(o["eta"]), float(o["phi"])
+    px, py, pz = float(o.get("px", 0.0)), float(o.get("py", 0.0)), float(o.get("pz", 0.0))
+    pt = math.hypot(px, py)
+    eta = math.asinh(pz / pt) if pt > 0 else math.copysign(1e9, pz)
+    return eta, math.atan2(py, px)
+
+
+def _delta_r(a: Dict[str, Any], b: Dict[str, Any]) -> float:
+    (ea, pa), (eb, pb) = _eta_phi(a), _eta_phi(b)
+    dphi = (pa - pb + math.pi) % (2 * math.pi) - math.pi
+    return math.hypot(ea - eb, dphi)
+
+
+def remove_lepton_jet_overlap(data: Dict[str, Any], dr: float, min_pt: float = 0.0
+                              ) -> Tuple[Dict[str, Any], int]:
+    """
+    Drop every jet within `dr` of an electron or muon with pT >= min_pt.
+
+    NanoAOD's Jet collection is clustered from all particle-flow candidates,
+    so an isolated lepton usually also appears as a jet. Without this, the
+    "leading jet" is often a lepton, and a lepton+jet mass piles up near
+    zero (the lepton paired with itself) or at the dilepton mass.
+    Returns (data with the jets cleaned, number of jets removed).
+    """
+    leptons = [o for name in ("electrons", "muons") for o in data.get(name, [])
+               if _pt(o) >= min_pt]
+    jets = data.get("jets", [])
+    if not leptons or not jets:
+        return data, 0
+    kept = [j for j in jets if all(_delta_r(j, l) >= dr for l in leptons)]
+    return dict(data, jets=kept), len(jets) - len(kept)
+
+
 def _inv_mass(a: Dict[str, Any], b: Dict[str, Any]) -> float:
     e = a["E"] + b["E"]
     px, py, pz = a["px"] + b["px"], a["py"] + b["py"], a["pz"] + b["pz"]
@@ -140,6 +175,10 @@ class NormalizedHistogramTool(BaseTool):
         cross_section_pb, luminosity_fb: normalisation inputs.
         n_generated: generated events (default: events read).
         min_pt: ignore objects below this pT (GeV).
+        lepton_jet_overlap_dr: optional; drop every jet within this Delta R of
+            an electron or muon (pT >= min_pt) before anything else. 0.4 is
+            the usual value. Needed on NanoAOD, whose Jet collection also
+            holds the leptons: without it the leading "jet" is often a lepton.
         require: optional {collection: min_count}, event must have at least
             that many objects (after min_pt) to be filled, e.g. {"electrons": 1}.
         output_path: optional JSON file for the result.
@@ -170,6 +209,11 @@ class NormalizedHistogramTool(BaseTool):
         description="Events generated before selection; default: events read.")
     min_pt: float = RuntimeField(
         default=0.0, description="Ignore objects below this pT (GeV).")
+    lepton_jet_overlap_dr: Optional[float] = RuntimeField(
+        default=None,
+        description="Drop jets within this Delta R of an electron or muon "
+        "(pT >= min_pt) before the selection; 0.4 is usual. NanoAOD's Jet "
+        "collection also contains the leptons.")
     require: Optional[Dict[str, int]] = RuntimeField(
         default=None,
         description="{collection: min_count} an event must satisfy to be filled.")
@@ -210,6 +254,10 @@ class NormalizedHistogramTool(BaseTool):
             return self.format_error(
                 error="Bad normalisation",
                 reason="cross_section_pb and luminosity_fb must be >= 0.")
+        if self.lepton_jet_overlap_dr is not None and self.lepton_jet_overlap_dr <= 0:
+            return self.format_error(
+                error="Bad lepton_jet_overlap_dr",
+                reason="lepton_jet_overlap_dr must be > 0 (omit it to keep every jet).")
         if self.n_generated is not None and self.n_generated < 1:
             return self.format_error(
                 error="Bad n_generated", reason="n_generated must be >= 1.")
@@ -241,7 +289,7 @@ class NormalizedHistogramTool(BaseTool):
 
         require = {_norm_name(k): v for k, v in (self.require or {}).items()}
         values: List[float] = []
-        n_read = n_pass = 0
+        n_read = n_pass = n_jets_removed = 0
         for path in paths:
             with open(path) as fh:
                 for line in fh:
@@ -249,6 +297,10 @@ class NormalizedHistogramTool(BaseTool):
                         continue
                     data = json.loads(line).get("data", {})
                     n_read += 1
+                    if self.lepton_jet_overlap_dr:
+                        data, n_rm = remove_lepton_jet_overlap(
+                            data, self.lepton_jet_overlap_dr, self.min_pt)
+                        n_jets_removed += n_rm
                     if any(sum(1 for o in data.get(k, [])
                                if _pt(o) >= self.min_pt) < need
                            for k, need in require.items()):
@@ -290,12 +342,14 @@ class NormalizedHistogramTool(BaseTool):
                 "object": self.object, "variable": self.variable,
                 "index": self.index, "object2": self.object2,
                 "index2": self.index2, "min_pt": self.min_pt,
+                "lepton_jet_overlap_dr": self.lepton_jet_overlap_dr,
             },
             "n_files": len(paths),
             "n_events_read": n_read,
             "n_events_passing": n_pass,
             "n_generated": n_gen,
             "n_entries": len(values),
+            "n_jets_removed_as_lepton_overlap": n_jets_removed,
             "per_event_weight": weight,
             "bin_edges": bin_edges(self.bins, self.range_min, self.range_max),
             "raw_counts": counts,

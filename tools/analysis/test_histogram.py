@@ -21,7 +21,7 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO_ROOT))
 
 from tools.analysis.histogram import (
-    NormalizedHistogramTool, fill, values_for_event)
+    NormalizedHistogramTool, fill, remove_lepton_jet_overlap, values_for_event)
 
 
 def _obj(pt, eta=0.0, phi=0.0, m=0.0):
@@ -133,6 +133,57 @@ def test_rejects_bad_inputs():
     print("[OK] test_rejects_bad_inputs")
 
 
+def _lq_event():
+    """An S1 pair as NanoAOD shows it: each electron is also in the Jet collection.
+
+    e1 (500 GeV, phi 0) pairs with quark q1 (500 GeV, phi pi) at m = 1000;
+    the leading jet is e1's own copy, so without cleaning m(e1, jets[0]) ~ 0.
+    """
+    e1, e2 = _obj(500, 0.0, 0.0), _obj(300, 0.0, 1.5)
+    q1, q2 = _obj(480, 0.0, math.pi), _obj(250, 0.0, -1.5)
+    jets = [_obj(510, 0.02, 0.01), q1, _obj(305, 0.0, 1.52), q2]   # e1, q1, e2, q2 as jets
+    return {"electrons": [e1, e2], "jets": jets}
+
+
+def test_remove_lepton_jet_overlap():
+    ev = _lq_event()
+    cleaned, n = remove_lepton_jet_overlap(ev, 0.4)
+    assert n == 2 and [round(j["pt"]) for j in cleaned["jets"]] == [480, 250]
+    assert len(ev["jets"]) == 4                                   # input not modified
+    # a muon cleans jets too; a lepton below min_pt does not
+    mu_ev = {"muons": [_obj(60, 1.0, 2.0)], "jets": [_obj(65, 1.05, 2.0), _obj(200, -1.0, 0.0)]}
+    assert remove_lepton_jet_overlap(mu_ev, 0.4)[1] == 1
+    assert remove_lepton_jet_overlap(mu_ev, 0.4, min_pt=100)[1] == 0
+    # objects with only px/py/pz still get a Delta R
+    bare = {"electrons": [{k: v for k, v in _obj(100, 0.3, 0.2).items() if k not in ("eta", "phi")}],
+            "jets": [{k: v for k, v in _obj(110, 0.31, 0.21).items() if k not in ("eta", "phi")}]}
+    assert remove_lepton_jet_overlap(bare, 0.4)[1] == 1
+    print("[OK] test_remove_lepton_jet_overlap")
+
+
+def test_tool_overlap_removal_restores_the_lq_peak():
+    with tempfile.TemporaryDirectory() as d:
+        _write(Path(d) / "ev.jsonl", [_lq_event()] * 10)
+        common = dict(input_files=["ev.jsonl"], object="electrons", index=0,
+                      object2="jets", index2=0, variable="inv_mass", bins=20,
+                      range_min=0.0, range_max=2000.0, cross_section_pb=1.0,
+                      luminosity_fb=1.0, n_generated=10, require={"electrons": 2, "jets": 2})
+        raw = json.loads(NormalizedHistogramTool(base_directory=d).execute(**common))
+        assert raw["raw_counts"][0] == 10                          # e1 with itself: m ~ 0
+        clean = json.loads(NormalizedHistogramTool(base_directory=d).execute(
+            lepton_jet_overlap_dr=0.4, **common))
+        assert clean["raw_counts"][9] == 10, clean["raw_counts"]  # 900-1000 GeV bin
+        assert clean["n_jets_removed_as_lepton_overlap"] == 20
+        assert clean["observable"]["lepton_jet_overlap_dr"] == 0.4
+        # require counts jets after the cleaning: 2 real jets left, so 3 fails
+        strict = json.loads(NormalizedHistogramTool(base_directory=d).execute(
+            lepton_jet_overlap_dr=0.4, **dict(common, require={"jets": 3})))
+        assert strict["n_events_passing"] == 0
+        bad = NormalizedHistogramTool(base_directory=d).execute(lepton_jet_overlap_dr=0, **common)
+        assert bad.startswith("Error") and "lepton_jet_overlap_dr" in bad
+    print("[OK] test_tool_overlap_removal_restores_the_lq_peak")
+
+
 def main():
     tests = [
         test_fill_edges_and_overflow,
@@ -142,6 +193,8 @@ def main():
         test_n_generated_default_and_warnings,
         test_require_still_counts_failed_events_in_normalisation,
         test_rejects_bad_inputs,
+        test_remove_lepton_jet_overlap,
+        test_tool_overlap_removal_restores_the_lq_peak,
     ]
     ok = True
     for t in tests:
