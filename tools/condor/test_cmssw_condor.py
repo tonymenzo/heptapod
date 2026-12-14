@@ -470,6 +470,156 @@ def test_chain_wrapper_stages_out_to_eos(tmp_path: Path):
     print("[OK] test_chain_wrapper_stages_out_to_eos")
 
 
+def _exec_job_patch(proc, env):
+    """Run the job patch verbatim against a stand-in `process`."""
+    import os as _os, types
+    class _V(list):
+        def __init__(self, *a): super().__init__(a)
+    cfg = types.ModuleType("FWCore.ParameterSet.Config")
+    cfg.vstring = _V
+    cfg.untracked = types.SimpleNamespace(uint32=int, int32=int, vuint32=_V)
+    cfg.EDAnalyzer = lambda kind: types.SimpleNamespace(kind=kind)
+    cfg.EndPath = lambda mod_: types.SimpleNamespace(path_of=mod_)
+    sys.modules.update({"FWCore": types.ModuleType("FWCore"),
+                        "FWCore.ParameterSet": types.ModuleType("FWCore.ParameterSet"),
+                        "FWCore.ParameterSet.Config": cfg})
+    saved = {k: _os.environ.get(k) for k in env}
+    _os.environ.update(env)
+    try:
+        exec(compile(mod._build_seed_patch(), "patch", "exec"), {"os": _os, "process": proc})
+    finally:
+        for k, v in saved.items():
+            if v is None:
+                _os.environ.pop(k, None)
+            else:
+                _os.environ[k] = v
+
+
+def test_job_patch_sets_events_and_adds_genxsec():
+    """events_per_job reaches maxEvents and nEvents of the generation step only."""
+    import types
+    class _Src:
+        def __init__(self, kind): self._k = kind
+        def type_(self): return self._k
+
+    def gen_process():
+        p = types.SimpleNamespace()
+        p.source = _Src("EmptySource")
+        p.maxEvents = types.SimpleNamespace(input=50)
+        p.externalLHEProducer = types.SimpleNamespace(args=["/cvmfs/gp.tar.xz"], nEvents=5000)
+        p.generator = object()
+        p.schedule = []
+        return p
+
+    p = gen_process()
+    _exec_job_patch(p, {"HEPTAPOD_SEED": "1000", "HEPTAPOD_EVENTS": "250"})
+    assert p.maxEvents.input == 250 and p.externalLHEProducer.nEvents == 250
+    assert p.heptapodGenXSec.kind == "GenXSecAnalyzer"
+    assert p.schedule == [p.heptapodGenXSecPath]
+
+    p = gen_process()                                       # unset: the cfg's numbers stand
+    _exec_job_patch(p, {"HEPTAPOD_SEED": "1000", "HEPTAPOD_EVENTS": "0"})
+    assert p.maxEvents.input == 50 and p.externalLHEProducer.nEvents == 5000
+    assert hasattr(p, "heptapodGenXSec")
+
+    later = types.SimpleNamespace(source=_Src("PoolSource"),
+                                  maxEvents=types.SimpleNamespace(input=-1), schedule=None)
+    _exec_job_patch(later, {"HEPTAPOD_SEED": "1000", "HEPTAPOD_EVENTS": "250"})
+    assert later.maxEvents.input == -1                      # later steps read all input
+    assert not hasattr(later, "heptapodGenXSec")            # no generator, no analyzer
+    print("[OK] test_job_patch_sets_events_and_adds_genxsec")
+
+
+_GENXSEC_PYTHIA = """------------------------------------
+GenXsecAnalyzer:
+------------------------------------
+Before Filter: total cross section = 3.000e+06 +- 1.500e+04 pb
+Filter efficiency (taking into account weights)= (300) / (2000) = 1.500e-01 +- 8.0e-03
+Filter efficiency (event-level)= (300) / (2000) = 1.500e-01 +- 8.0e-03    [TO BE USED IN MCM]
+After filter: final cross section = 4.500e+05 +- 2.4e+04 pb
+"""
+_GENXSEC_LHE = """After matching: total cross section = 3.640e-03 +- 1.2e-05 pb
+Filter efficiency (event-level)= (250) / (250) = 1.000e+00 +- 0.0e+00    [TO BE USED IN MCM]
+After filter: final cross section = 3.640e-03 +- 1.2e-05 pb
+"""
+
+
+def test_genxsec_parse_and_combine():
+    one = mod._parse_genxsec(_GENXSEC_PYTHIA + _GENXSEC_PYTHIA)   # printed twice: counted once
+    assert one == {"xsec_before_pb": 3.0e6, "xsec_before_err_pb": 1.5e4,
+                   "passed": 300.0, "generated": 2000.0,
+                   "xsec_final_pb": 4.5e5, "xsec_final_err_pb": 2.4e4}, one
+    lhe = mod._parse_genxsec(_GENXSEC_LHE)
+    assert lhe["xsec_before_pb"] == 3.64e-3 and lhe["generated"] == 250
+    other = dict(one, xsec_before_pb=2.0e6, passed=100.0, generated=1000.0)
+    tot = mod._combine_genxsec({"0": one, "1": other, "2": {}})
+    assert tot["jobs_reporting"] == 2 and tot["events_generated"] == 3000
+    assert abs(tot["filter_efficiency"] - 400 / 3000) < 1e-12
+    assert abs(tot["cross_section_before_filter_pb"] - (3.0e6 * 2000 + 2.0e6 * 1000) / 3000) < 1e-6
+    assert mod._combine_genxsec({"0": {}}) == {}
+    print("[OK] test_genxsec_parse_and_combine")
+
+
+def test_status_tool_adds_up_genxsec(tmp_path: Path):
+    job_dir = tmp_path / "jobs"
+    (job_dir / "logs").mkdir(parents=True)
+    (job_dir / "logs" / "job.7.0.out").write_text("[heptapod] step 1\n" + _GENXSEC_LHE)
+    (job_dir / "logs" / "job.7.1.err").write_text(_GENXSEC_LHE.replace("(250) / (250)", "(250) / (250)"))
+    (job_dir / "logs" / "job.8.0.out").write_text(_GENXSEC_PYTHIA)   # another cluster: ignored
+
+    class _Completed:
+        returncode = 0
+        stdout = ""
+        stderr = ""
+    original = mod.subprocess.run
+    mod.subprocess.run = lambda cmd, **kw: _Completed()
+    try:
+        result = json.loads(CondorJobStatusTool(base_directory=str(tmp_path)).execute(
+            cluster_id="7", job_dir="jobs"))
+    finally:
+        mod.subprocess.run = original
+    g = result["generator"]
+    assert g["jobs_reporting"] == 2 and g["events_generated"] == 500, g
+    assert g["cross_section_pb"] == 3.64e-3 and g["filter_efficiency"] == 1.0, g
+    print("[OK] test_status_tool_adds_up_genxsec")
+
+
+def test_tool_events_and_one_job_test(tmp_path: Path):
+    """events_per_job reaches the job; test_events makes a one-job test cluster."""
+    for n in ("gs_cfg.py", "nano_cfg.py"):
+        _write_cfg(tmp_path, name=n)
+    steps = [{"cfg": "gs_cfg.py", "cmssw_release": "CMSSW_12_4_11_patch3",
+              "scram_arch": "el8_amd64_gcc10", "output": "gs.root"},
+             {"cfg": "nano_cfg.py", "cmssw_release": "CMSSW_13_0_13",
+              "scram_arch": "el8_amd64_gcc11", "input": "gs.root", "output": "nano.root"}]
+    common = dict(steps=steps, output_files=["nano.root"], n_jobs=40, job_dir="jobs/lq",
+                  output_eos_dir="root://eos.example//store/user/x/lq",
+                  allow_nonshared_submit_dir=True, submit=False)
+
+    r = json.loads(CMSSWJobSubmitTool(base_directory=str(tmp_path)).execute(
+        events_per_job=250, **common))
+    assert r["status"] == "ok" and r["events_per_job"] == 250 and r["n_jobs"] == 40
+    wrapper = (tmp_path / "jobs/lq/run_cmssw.sh").read_text()
+    assert "export HEPTAPOD_EVENTS=250" in wrapper and "xrdcp" in wrapper
+    assert "grep -hE 'total cross section|Filter efficiency|final cross section' step1.log" in wrapper
+
+    t = json.loads(CMSSWJobSubmitTool(base_directory=str(tmp_path)).execute(
+        events_per_job=250, test_events=20, **common))
+    assert t["status"] == "ok" and t.get("test") is True, t
+    assert t["n_jobs"] == 1 and t["events_per_job"] == 20
+    assert t["job_dir"] == str(tmp_path / "jobs/lq/test")
+    test_wrapper = (tmp_path / "jobs/lq/test/run_cmssw.sh").read_text()
+    assert "export HEPTAPOD_EVENTS=20" in test_wrapper
+    assert "xrdcp" not in test_wrapper                     # outputs come back, not to EOS
+    jdl = (tmp_path / "jobs/lq/test/submit.jdl").read_text()
+    assert "queue 1" in jdl and "transfer_output_files   = nano.root" in jdl, jdl
+    assert (tmp_path / "jobs/lq/run_cmssw.sh").read_text() == wrapper   # production untouched
+
+    bad = CMSSWJobSubmitTool(base_directory=str(tmp_path)).execute(test_events=0, **common)
+    assert bad.startswith("Error") and "test_events" in bad
+    print("[OK] test_tool_events_and_one_job_test")
+
+
 def test_jdl_always_sets_transfer_output_files():
     """Unset, HTCondor would return the whole scratch dir including the release."""
     jdl = _build_jdl(
@@ -1445,6 +1595,8 @@ def main():
         test_job_patch_rewrites_gridpack_path,
         test_job_patch_sets_first_lumi_unconditionally,
         test_job_patch_gives_each_module_its_own_seed,
+        test_job_patch_sets_events_and_adds_genxsec,
+        test_genxsec_parse_and_combine,
         test_jdl_always_sets_transfer_output_files,
         test_parse_cluster_id,
         test_run_condor_cmd_retries_on_enoexec,
@@ -1466,6 +1618,8 @@ def main():
         test_tool_rejects_node_local_job_dir,
         test_tool_anchors_relative_transfer_inputs,
         test_chain_wrapper_stages_out_to_eos,
+        test_status_tool_adds_up_genxsec,
+        test_tool_events_and_one_job_test,
         test_tool_submits_when_asked,
         test_tool_reports_missing_condor_binary,
         test_status_tool_parses_condor_q,

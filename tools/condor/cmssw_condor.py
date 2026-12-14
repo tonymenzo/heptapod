@@ -193,6 +193,19 @@ def _build_seed_patch() -> str:
     Rewriting each arg whose basename was transferred into the scratch dir to
     that file's absolute location covers both. Args naming something not
     transferred (a genuine /cvmfs gridpack) are left alone.
+
+    **Events per job.** With HEPTAPOD_EVENTS set (events_per_job, or
+    test_events), the generation step (the one reading an EmptySource) gets
+    that maxEvents, and its ExternalLHEProducer the same nEvents, so the
+    gridpack makes exactly the events the job uses. Later steps keep reading
+    all of their input. Without it the cfg's own numbers (cmsDriver -n, the
+    fragment's nEvents) stand.
+
+    **Cross section.** A cfg with a `generator` gets a GenXSecAnalyzer on an
+    EndPath. At the end of the job it prints the cross section before the
+    filter, the filter efficiency and the final cross section, which
+    CondorJobStatusTool adds up over the jobs. A Pythia-only sample has no
+    gridpack log to take its cross section from, so this is its only source.
     """
     return '''
 # --- per-job fixups injected by heptapod CMSSWJobSubmitTool ---
@@ -243,7 +256,67 @@ if hasattr(process, "externalLHEProducer"):
         _args.append(os.path.abspath(_local) if os.path.isfile(_local) else _a)
     process.externalLHEProducer.args = cms.vstring(*_args)
     print("[heptapod] externalLHEProducer.args ->", _args)
+_events = int(os.environ.get("HEPTAPOD_EVENTS") or 0)
+if _events > 0 and hasattr(process, "source") and process.source.type_() == "EmptySource":
+    # The generation step only: later steps read all of their input.
+    process.maxEvents.input = cms.untracked.int32(_events)
+    if hasattr(process, "externalLHEProducer"):
+        process.externalLHEProducer.nEvents = cms.untracked.uint32(_events)
+    print("[heptapod] events this job:", _events)
+if hasattr(process, "generator") and not hasattr(process, "heptapodGenXSec"):
+    # Prints the cross section and filter efficiency at the end of the job.
+    process.heptapodGenXSec = cms.EDAnalyzer("GenXSecAnalyzer")
+    process.heptapodGenXSecPath = cms.EndPath(process.heptapodGenXSec)
+    if process.schedule is not None:
+        process.schedule.append(process.heptapodGenXSecPath)
 '''
+
+
+# GenXSecAnalyzer's summary. "Before Filter" is printed for events the
+# generator makes itself, "After matching" for events read from a gridpack;
+# "After filter" is the sample's cross section in both cases.
+_GENXSEC_GREP = "total cross section|Filter efficiency|final cross section"
+_XSEC_BEFORE_RE = re.compile(r"(?:Before Filter|After matching): total cross section = "
+                             r"([0-9.eE+-]+) \+- ([0-9.eE+-]+) pb")
+_XSEC_FINAL_RE = re.compile(r"After filter: final cross section = "
+                            r"([0-9.eE+-]+) \+- ([0-9.eE+-]+) pb")
+_FILTER_RE = re.compile(r"Filter efficiency \(event-level\)\s*=\s*"
+                        r"\(([0-9.eE+-]+)\) / \(([0-9.eE+-]+)\)")
+
+
+def _parse_genxsec(text: str) -> Dict[str, float]:
+    """One job's GenXSecAnalyzer summary (the last report wins)."""
+    out: Dict[str, float] = {}
+    for m in _XSEC_BEFORE_RE.finditer(text):
+        out["xsec_before_pb"], out["xsec_before_err_pb"] = float(m.group(1)), float(m.group(2))
+    for m in _XSEC_FINAL_RE.finditer(text):
+        out["xsec_final_pb"], out["xsec_final_err_pb"] = float(m.group(1)), float(m.group(2))
+    for m in _FILTER_RE.finditer(text):
+        out["passed"], out["generated"] = float(m.group(1)), float(m.group(2))
+    return out
+
+
+def _combine_genxsec(jobs: Dict[str, Dict[str, float]]) -> Dict[str, Any]:
+    """
+    Add up per-job GenXSecAnalyzer summaries: the filter efficiency is total
+    passed over total generated; each cross section is the jobs' estimates
+    weighted by the events each generated.
+    """
+    rep = {k: v for k, v in jobs.items() if "generated" in v and v["generated"] > 0}
+    if not rep:
+        return {}
+    gen = sum(v["generated"] for v in rep.values())
+    passed = sum(v["passed"] for v in rep.values())
+    out: Dict[str, Any] = {"jobs_reporting": len(rep), "events_generated": int(gen),
+                           "events_passed": int(passed),
+                           "filter_efficiency": passed / gen}
+    for key, name in (("xsec_before_pb", "cross_section_before_filter_pb"),
+                      ("xsec_final_pb", "cross_section_pb")):
+        have = [v for v in rep.values() if key in v]
+        if have:
+            w = sum(v["generated"] for v in have)
+            out[name] = sum(v[key] * v["generated"] for v in have) / w
+    return out
 
 
 def _stage_out_lines(output_eos_dir: str, names: List[str]) -> List[str]:
@@ -276,6 +349,7 @@ def _build_wrapper(
     premix_list: Optional[str] = None,
     premix_n: int = 4,
     premix_prefix: str = "",
+    events_per_job: Optional[int] = None,
 ) -> str:
     """
     Emit the bash the job (or the local run) executes.
@@ -322,6 +396,7 @@ def _build_wrapper(
         "cd -",
         "",
         "export HEPTAPOD_SEED=$SEED HEPTAPOD_PROC=$PROC",
+        f"export HEPTAPOD_EVENTS={int(events_per_job or 0)}",
     ]
     if premix_list:
         lines += [
@@ -381,6 +456,7 @@ def _build_chain_wrapper(
     suffix_outputs: bool = True,
     local: bool = False,
     output_eos_dir: Optional[str] = None,
+    events_per_job: Optional[int] = None,
 ) -> str:
     """
     Emit the bash for ONE job that runs several steps, each in its own CMSSW
@@ -416,6 +492,7 @@ def _build_chain_wrapper(
         'echo "[heptapod] chain job proc=$PROC seed=$SEED host=$(hostname)"',
         "WORK=$PWD",
         "export HEPTAPOD_SEED=$SEED HEPTAPOD_PROC=$PROC",
+        f"export HEPTAPOD_EVENTS={int(events_per_job or 0)}",
     ]
     if premix_list:
         lines += [
@@ -461,6 +538,8 @@ def _build_chain_wrapper(
             "HEPTAPOD_SEED_PATCH",
             f"run_step {st['cmssw_release']} {st['scram_arch']} {job_cfg} "
             f"step{idx + 1}.log",
+            "# The step's log stays on the worker: copy GenXSecAnalyzer's summary out.",
+            f"grep -hE '{_GENXSEC_GREP}' step{idx + 1}.log | sort -u || true",
         ]
         if st.get("input"):
             lines.append(f"rm -f {shlex.quote(st['input'])}")
@@ -638,6 +717,22 @@ class CMSSWJobSubmitTool(BaseTool):
     first_seed: int = RuntimeField(
         default=_DEFAULT_SEED,
         description="Seed for Process 0; job N uses first_seed + N.",
+    )
+    events_per_job: Optional[int] = RuntimeField(
+        default=None,
+        description="Events each job generates, set when the job runs: the "
+        "generation step's maxEvents and its ExternalLHEProducer nEvents. "
+        "Unset, the cfg's own numbers (cmsDriver -n, the fragment's nEvents) "
+        "stand.",
+    )
+    test_events: Optional[int] = RuntimeField(
+        default=None,
+        description="Instead of the production, a ONE-job test of the whole "
+        "chain on this many events, in <job_dir>/test: outputs come back to "
+        "that directory (no EOS stage-out), kept apart from the production. "
+        "Submitted with submit=True like the real cluster; follow it with "
+        "CondorJobStatusTool(job_dir=<job_dir>/test), then submit the "
+        "production without test_events.",
     )
     output_files: Optional[List[str]] = RuntimeField(
         default=None,
@@ -878,6 +973,18 @@ class CMSSWJobSubmitTool(BaseTool):
                            "single-threaded.",
             )
 
+        # A test is one job of the whole chain on test_events events, in its own
+        # directory, with its outputs returned rather than staged to EOS.
+        test = bool(self.test_events)
+        for name in ("events_per_job", "test_events"):
+            v = getattr(self, name)
+            if v is not None and v < 1:
+                return self.format_error(error=f"{name} must be at least 1",
+                                         reason=f"got {v}")
+        n_jobs = 1 if test else self.n_jobs
+        eos_dir = None if test else self.output_eos_dir
+        events = self.test_events if test else self.events_per_job
+
         # Anchored like cfg_file, proxy_path and premix_list: since 3.15 the
         # sandbox hands tools relative paths, and HTCondor resolves a relative
         # transfer_input_files entry against the directory condor_submit runs
@@ -910,6 +1017,8 @@ class CMSSWJobSubmitTool(BaseTool):
                 transfer_in.append(premix_list_path)
 
         job_dir = self.job_dir or "condor_jobs"
+        if test:
+            job_dir = os.path.join(job_dir, "test")
         if not os.path.isabs(job_dir):
             job_dir = os.path.join(self.base_directory, job_dir)
         job_dir = os.path.abspath(job_dir)
@@ -946,7 +1055,7 @@ class CMSSWJobSubmitTool(BaseTool):
             for finding in _scan_unreachable_inputs(cfg_text, transfer_in):
                 warnings.append(f"{os.path.basename(cfg_path)}: {finding}")
 
-        if self.n_jobs > 1 and self.first_seed <= 0:
+        if n_jobs > 1 and self.first_seed <= 0:
             warnings.append(
                 "first_seed <= 0: Pythia8 treats seed 0 as 'pick from the "
                 "clock', which makes the run irreproducible."
@@ -1001,9 +1110,10 @@ class CMSSWJobSubmitTool(BaseTool):
                 premix_n=self.premix_files_per_job,
                 premix_prefix=self.premix_prefix or "",
                 keep_outputs=output_files,
-                suffix_outputs=self.n_jobs > 1,
+                suffix_outputs=n_jobs > 1,
                 local=not self.use_condor,
-                output_eos_dir=self.output_eos_dir,
+                output_eos_dir=eos_dir,
+                events_per_job=events,
             )
         else:
             wrapper_text = _build_wrapper(
@@ -1012,13 +1122,14 @@ class CMSSWJobSubmitTool(BaseTool):
                 scram_arch=self.scram_arch,
                 output_files=output_files,
                 first_seed=self.first_seed,
-                output_eos_dir=self.output_eos_dir,
+                output_eos_dir=eos_dir,
                 n_threads=self.n_threads,
                 local=not self.use_condor,
-                suffix_outputs=self.n_jobs > 1,
+                suffix_outputs=n_jobs > 1,
                 premix_list=premix_list_path,
                 premix_n=self.premix_files_per_job,
                 premix_prefix=self.premix_prefix or "",
+                events_per_job=events,
             )
         with open(wrapper_path, "w") as fh:
             fh.write(wrapper_text)
@@ -1031,18 +1142,27 @@ class CMSSWJobSubmitTool(BaseTool):
             "mode": "condor" if self.use_condor else "local",
             "container_image": image,
             "container_os": os_tag,
-            "seeds": [self.first_seed + i for i in range(self.n_jobs)][:10],
-            "n_jobs": self.n_jobs if self.use_condor else 1,
+            "seeds": [self.first_seed + i for i in range(n_jobs)][:10],
+            "n_jobs": n_jobs if self.use_condor else 1,
+            "events_per_job": events,
+            "job_dir": job_dir,
         }
+        if test:
+            result["test"] = True
+            result["note"] = (
+                f"A one-job test of the whole chain on {events} events, in "
+                f"{job_dir}: its outputs come back there and are not part of "
+                "the production. Check it (CondorJobStatusTool with this "
+                "job_dir), then submit the production without test_events.")
 
         if not self.use_condor:
             result["written"] = written
             result["run_command"] = f"cd {job_dir} && ./{wrapper_name}"
-            result["note"] = (
+            result.setdefault("note", (
                 "Local mode: no seeding parallelism, one sample only. This is "
                 "the escape hatch, not the default -- prefer use_condor=True "
                 "for anything past a short check."
-            )
+            ))
             if warnings:
                 result["warnings"] = warnings
             return json.dumps(result, indent=2)
@@ -1067,14 +1187,14 @@ class CMSSWJobSubmitTool(BaseTool):
             transfer_input_files=all_inputs,
             output_files=output_files,
             image=image,
-            n_jobs=self.n_jobs,
+            n_jobs=n_jobs,
             request_cpus=self.request_cpus,
             request_memory_mb=self.request_memory_mb,
             request_disk_kb=self.request_disk_kb,
             proxy_path=proxy,
-            stage_out_to_eos=bool(self.output_eos_dir),
+            stage_out_to_eos=bool(eos_dir),
             max_retries=self.max_retries,
-            suffix_outputs=self.n_jobs > 1,
+            suffix_outputs=n_jobs > 1,
             extra_classads=extra,
             flat_inputs=remote,
             use_apptainer_image=self.use_apptainer_image,
@@ -1625,5 +1745,26 @@ class CondorJobStatusTool(BaseTool):
                         break
                 if tails:
                     result["error_log_tails"] = tails
+
+                # GenXSecAnalyzer's summary, from this cluster's job logs
+                # (job.<cluster>.<proc>.out/.err), added up over the jobs.
+                per_job_xsec: Dict[str, Dict[str, float]] = {}
+                prefix = f"job.{self.cluster_id}."
+                for fname in sorted(os.listdir(err_dir)):
+                    if not (fname.startswith(prefix)
+                            and fname.endswith((".out", ".err"))):
+                        continue
+                    proc = fname[len(prefix):].rsplit(".", 1)[0]
+                    try:
+                        with open(os.path.join(err_dir, fname),
+                                  errors="replace") as fh:
+                            found = _parse_genxsec(fh.read())
+                    except OSError:
+                        continue
+                    if found:
+                        per_job_xsec.setdefault(proc, {}).update(found)
+                generator = _combine_genxsec(per_job_xsec)
+                if generator:
+                    result["generator"] = generator
 
         return json.dumps(result, indent=2)

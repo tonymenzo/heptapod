@@ -148,9 +148,15 @@ negligible. Therefore:
 
 ## Before submitting
 
-1. **Does the cfg run at all?** Run one job locally with `use_condor=False` and
-   a handful of events first. A cfg bug costs one job interactively and N jobs
-   on the farm.
+1. **Does the chain run at all, on a batch node?** Pass `test_events=N` (a few
+   tens of events) with otherwise the production's arguments: the tool writes a
+   ONE-job cluster of the whole chain in `<job_dir>/test`, with its outputs
+   returned there instead of staged to EOS, so it never mixes with the
+   production. Submit it, follow it with
+   `CondorJobStatusTool(job_dir="<job_dir>/test")`, then submit the production
+   without `test_events`. Unlike `use_condor=False`, this tests the worker's
+   environment too: file transfer, the container, the proxy. A chain bug costs
+   one job instead of N.
 2. **Is every input reachable from the worker?** Gridpack, fragment, and any
    input file: transferred, on `/cvmfs`, or via xrootd. Heed the tool's
    reachability warnings — they are the commonest batch-only failure.
@@ -177,6 +183,19 @@ negligible. Therefore:
    empties `transfer_output_files`.
 6. **Do the seeds differ?** Automatic here, but verify if you hand-edit the
    wrapper. Also avoid seed 0, which Pythia8 reads as "seed from the clock".
+7. **How many events does each job make?** Pass `events_per_job`: each job
+   then sets its generation step's `maxEvents` and its `ExternalLHEProducer`
+   `nEvents` to that number when it runs, so the cfgs need not be rewritten to
+   change it and the gridpack makes exactly the events used. Without it the
+   cfg's own numbers stand, and the fragment's `nEvents` must then match
+   cmsDriver's `-n` by hand.
+
+Each job also adds a `GenXSecAnalyzer` to the step that has a `generator`.
+`CondorJobStatusTool` (with `job_dir`) adds its reports up over the jobs as
+`generator`: events generated and passed, the filter efficiency, the cross
+section before the filter, and the sample's cross section (`cross_section_pb`).
+That is the only cross section a Pythia-only sample has; for a gridpack sample
+it is the one after the generator filter, not the gridpack's.
 
 ## Running
 
