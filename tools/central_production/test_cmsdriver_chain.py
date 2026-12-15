@@ -394,6 +394,17 @@ def test_run_and_background_write_the_cfgs(tmp_path: Path):
         r = json.loads(CMSDriverChainTool(base_directory=str(tmp_path)).execute(
             work_dir="w2", background=True, **args))
         assert r["run_state"] == "running", r
+        pid_file = tmp_path / "w2" / "make_cfgs.pid"
+        mine = pid_file.read_text()
+        pid_file.write_text(f"{r['pid']} othernode.example\n")
+        r2 = json.loads(CMSDriverChainTool(base_directory=str(tmp_path)).execute(
+            work_dir="w2", background=True, **args))
+        assert r2["run_state"] == "elsewhere" and r2["host"] == "othernode.example", r2
+        other = dict(args, final_tier="GEN-SIM")      # a different chain: refused, not started
+        out = CMSDriverChainTool(base_directory=str(tmp_path)).execute(
+            work_dir="w2", background=True, **other)
+        assert out.startswith("Error") and "othernode.example" in out, out
+        pid_file.write_text(mine)
         (tmp_path / "go").touch()
         for _ in range(100):
             r = json.loads(CMSDriverChainTool(base_directory=str(tmp_path)).execute(

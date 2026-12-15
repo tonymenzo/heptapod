@@ -41,6 +41,9 @@ build is much more expensive to redo than a MG5 shell session.
 command. `run_build=True, background=True` starts the build detached and
 returns; calling again with the same arguments reports `build` running (with
 the log's tail) or finished (with the tarball and the cross-section checks).
+On a login alias such as `cmslpc-el8` the next login may land on another
+node, where the build's pid means nothing: the tool then reports `build`
+`elsewhere` with the host that runs it, and you follow it from there.
 `run_build=True` alone blocks for the whole build, up to 12 h, longer than
 most agent harnesses wait for a tool call.
 

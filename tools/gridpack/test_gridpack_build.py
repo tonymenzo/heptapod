@@ -418,8 +418,20 @@ def test_background_build_is_followed_not_repeated(tmp_path: Path):
     try:
         r = json.loads(GridpackBuildTool(base_directory=str(tmp_path)).execute(**args))
         assert r["build"] == "started" and r["pid"] > 0, r
+        script_mtime = os.stat(r["script"]).st_mtime_ns
         r = json.loads(GridpackBuildTool(base_directory=str(tmp_path)).execute(**args))
         assert r["build"] == "running", r
+        # a follow-up call must not rewrite the script the build is executing
+        assert os.stat(r["script"]).st_mtime_ns == script_mtime
+        # started on another node of a login alias: its pid means nothing here
+        pid_file = Path(r["log"][:-len(".log")] + ".pid")
+        mine = pid_file.read_text()
+        assert mine.split()[1] == __import__("socket").gethostname()
+        pid_file.write_text(f"{r['pid']} othernode.example\n")
+        r2 = json.loads(GridpackBuildTool(base_directory=str(tmp_path)).execute(**args))
+        assert r2["build"] == "elsewhere" and r2["host"] == "othernode.example", r2
+        assert "othernode.example" in r2["note"]
+        pid_file.write_text(mine)
         # different cards while it runs: refused, not a second build
         cards2 = _cards(tmp_path / "other")
         out = GridpackBuildTool(base_directory=str(tmp_path)).execute(**dict(args, cards_dir=str(cards2)))

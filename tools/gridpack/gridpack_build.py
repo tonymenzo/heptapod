@@ -25,6 +25,7 @@ import json
 import os
 import re
 import shlex
+import socket
 import shutil
 import subprocess
 from typing import Any, Dict, List, Optional, Tuple
@@ -326,8 +327,11 @@ def _build_launch_command(
 
 # ---- background runs: start detached, then report on later calls -----------
 # The run outlives the tool call (its own session), writes its exit code to
-# <stem>.rc when it ends, and its pid to <stem>.pid when it starts. A later
-# call with the same arguments reads those instead of starting a second run.
+# <stem>.rc when it ends, and its pid and host to <stem>.pid when it starts.
+# A later call with the same arguments reads those instead of starting a
+# second run. The host matters where a login alias spreads users over
+# several nodes sharing one filesystem (cmslpc-el8, lxplus): a pid means
+# nothing on another node, so a run started elsewhere is reported as such.
 
 def _bg_paths(stem: str) -> Dict[str, str]:
     return {"pid": stem + ".pid", "rc": stem + ".rc", "log": stem + ".log",
@@ -340,7 +344,8 @@ def _bg_signature(text: str) -> str:
 
 
 def _bg_state(stem: str) -> Dict[str, Any]:
-    """'none' (never started here), 'running', 'finished' (with returncode) or 'lost'."""
+    """'none' (never started here), 'running', 'finished' (with returncode),
+    'elsewhere' (started on another host, not finished) or 'lost'."""
     p = _bg_paths(stem)
     if not os.path.exists(p["pid"]):
         return {"state": "none"}
@@ -349,8 +354,9 @@ def _bg_state(stem: str) -> Dict[str, Any]:
     except OSError:
         sig = None
     try:
-        pid = int(open(p["pid"]).read().strip())
-    except (OSError, ValueError):
+        fields = open(p["pid"]).read().split()
+        pid, host = int(fields[0]), (fields[1] if len(fields) > 1 else None)
+    except (OSError, ValueError, IndexError):
         return {"state": "lost", "reason": f"unreadable {p['pid']}"}
     if os.path.exists(p["rc"]):
         try:
@@ -358,6 +364,8 @@ def _bg_state(stem: str) -> Dict[str, Any]:
         except (OSError, ValueError):
             rc = None
         return {"state": "finished", "pid": pid, "returncode": rc, "sig": sig}
+    if host and host != socket.gethostname():
+        return {"state": "elsewhere", "pid": pid, "host": host, "sig": sig}
     try:
         os.kill(pid, 0)
     except ProcessLookupError:
@@ -381,8 +389,23 @@ def _bg_start(command: str, cwd: str, stem: str, sig: str) -> int:
                                 stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL,
                                 start_new_session=True)
     with open(p["pid"], "w") as fh:
-        fh.write(str(proc.pid))
+        fh.write(f"{proc.pid} {socket.gethostname()}\n")
     return proc.pid
+
+
+def _write_if_changed(path: str, text: str) -> None:
+    """Write a script only when its text changes: a background run may be
+    executing it, and bash reads a script as it goes, so truncating it under a
+    running build could end that build early."""
+    try:
+        with open(path) as fh:
+            if fh.read() == text:
+                return
+    except OSError:
+        pass
+    with open(path, "w") as fh:
+        fh.write(text)
+    os.chmod(path, 0o755)
 
 
 def _bg_tail(stem: str, n: int = 15) -> str:
@@ -466,7 +489,9 @@ class GridpackBuildTool(BaseTool):
         "once. Call again with the same arguments to follow it: 'running' "
         "with the log's tail, then 'finished' with the tarball and cross-"
         "section checks. A call with different cards while one runs is "
-        "refused; once it has finished, different cards start a new build.",
+        "refused; once it has finished, different cards start a new build. "
+        "Follow it from the node that started it: from another node of a "
+        "login alias it is reported 'elsewhere', with that host.",
     )
     verify_log: Optional[str] = RuntimeField(
         default=None,
@@ -646,12 +671,10 @@ class GridpackBuildTool(BaseTool):
 
         script_path = os.path.join(build_dir,
                                    f"build_{self.process_name}_gridpack.sh")
-        with open(script_path, "w") as fh:
-            fh.write(_build_gridpack_script(
-                process_name=self.process_name, rel_carddir=rel,
-                genprod_mg5_dir=mg5_dir, scram_arch=self.scram_arch,
-                queue=self.queue, launch_dir=launch_dir, container=container))
-        os.chmod(script_path, 0o755)
+        _write_if_changed(script_path, _build_gridpack_script(
+            process_name=self.process_name, rel_carddir=rel,
+            genprod_mg5_dir=mg5_dir, scram_arch=self.scram_arch,
+            queue=self.queue, launch_dir=launch_dir, container=container))
 
         command = _build_launch_command(script_path, launch_dir, container)
         tarball = os.path.join(
@@ -677,13 +700,21 @@ class GridpackBuildTool(BaseTool):
             st = _bg_state(stem)
             paths = _bg_paths(stem)
             result["log"] = paths["log"]
-            if st["state"] == "running" and st.get("sig") not in (None, sig):
+            if st["state"] in ("running", "elsewhere") and st.get("sig") not in (None, sig):
+                where = f" on {st['host']}" if st["state"] == "elsewhere" else ""
                 return self.format_error(
                     error="Another build is running",
-                    reason=f"pid {st['pid']} is building {self.process_name} with "
+                    reason=f"pid {st['pid']}{where} is building {self.process_name} with "
                            "different cards or settings.",
-                    suggestion=f"Wait for it, or stop it (kill {st['pid']}) first.")
-            if st["state"] == "running":
+                    suggestion=f"Wait for it, or stop it (kill {st['pid']}{where}) first; if it "
+                               f"is already gone, remove {paths['pid']}.")
+            if st["state"] == "elsewhere":
+                result.update(build="elsewhere", pid=st["pid"], host=st["host"],
+                              log_tail=_bg_tail(stem))
+                result["note"] = (f"Started on {st['host']} and not finished: log in there "
+                                  "(the pid means nothing on this node) and call again to "
+                                  f"follow it. If it was killed, remove {paths['pid']}.")
+            elif st["state"] == "running":
                 result.update(build="running", pid=st["pid"], log_tail=_bg_tail(stem))
                 result["note"] = "Still building: call again later with the same arguments."
             elif st["state"] == "finished" and st.get("sig") == sig:

@@ -109,7 +109,9 @@ would otherwise fail later, inside the container, without saying why.
 - **`run=True`** writes the cfgs and waits; **`background=True`** starts the
   same detached and returns. Call again with the same arguments to get
   `run_state` running or finished (with the cfgs counted); a different chain
-  while one runs is refused.
+  while one runs is refused. Follow it from the node that started it: the
+  pid file records the host, and from another node (`cmslpc-el8` and
+  `lxplus` are aliases over many) the state is `elsewhere`, with that host.
 
 ## 2. One chained request is not one cmsDriver call
 
