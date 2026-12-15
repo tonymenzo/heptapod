@@ -1061,6 +1061,127 @@ def test_tool_submits_when_asked(tmp_path: Path):
     print("[OK] test_tool_submits_when_asked")
 
 
+def test_tool_one_cluster_per_job_dir_and_no_repeated_seeds(tmp_path: Path):
+    """A job_dir is submitted once; a second production may not reuse seeds."""
+    cfg = _write_cfg(tmp_path)
+    other_cfg = _write_cfg(tmp_path, name="other_cfg.py")
+    calls = []
+    outcome = {"rc": 0, "raise": None}
+
+    class _Completed:
+        def __init__(self):
+            self.returncode = outcome["rc"]
+            self.stdout = ("3 job(s) submitted to cluster 4242." if outcome["rc"] == 0
+                           else "")
+            self.stderr = "ERROR: boom" if outcome["rc"] else ""
+
+    def fake_run(cmd, **kwargs):
+        if cmd and cmd[0] == "condor_submit":
+            calls.append(kwargs.get("cwd"))
+            if outcome["raise"]:
+                raise outcome["raise"]
+        return _Completed()
+
+    def submit(job_dir, first_seed=100, the_cfg=cfg, **kw):
+        out = CMSSWJobSubmitTool(base_directory=str(tmp_path)).execute(**dict(dict(
+            cfg_file=str(the_cfg), cmssw_release="CMSSW_12_4_14_patch3",
+            scram_arch="el8_amd64_gcc10", n_jobs=3, first_seed=first_seed,
+            job_dir=job_dir, submit=True, allow_nonshared_submit_dir=True), **kw))
+        return out if out.startswith("Error") else json.loads(out)
+
+    original = mod.subprocess.run
+    mod.subprocess.run = fake_run
+    try:
+        r = submit("jobs/a")
+        assert r["cluster_id"] == "4242", r
+        rec = json.loads((tmp_path / "jobs/a" / mod.SUBMISSION_RECORD).read_text())
+        assert (rec["state"], rec["first_seed"], rec["last_seed"]) == ("submitted", 100, 102)
+        assert r["submission_record"].endswith(mod.SUBMISSION_RECORD)
+        wrapper = (tmp_path / "jobs/a" / "run_cmssw.sh").read_text()
+
+        # The same call again (an agent's retry), or just rewriting the files.
+        for kw in ({}, {"submit": False}):
+            out = submit("jobs/a", **kw)
+            assert out.startswith("Error") and "Already submitted" in out, out[:300]
+            assert "cluster 4242" in out
+        assert len(calls) == 1
+        assert (tmp_path / "jobs/a" / "run_cmssw.sh").read_text() == wrapper
+
+        # A second production of the same cfg must not reuse seeds 100-102 ...
+        out = submit("jobs/b", first_seed=101)
+        assert out.startswith("Error") and "Seeds already used" in out, out[:300]
+        assert "first_seed=103" in out and len(calls) == 1
+        assert submit("jobs/b", first_seed=101, allow_seed_overlap=True)["cluster_id"]
+        r = submit("jobs/c", first_seed=104)                     # above every production
+        assert not any("overlap" in w for w in r.get("warnings", [])), r
+        # ... while another cfg (another process) only gets a warning.
+        r = submit("jobs/d", the_cfg=other_cfg)
+        assert any("another cfg" in w and "first_seed=107" in w for w in r["warnings"]), r
+
+        # A test job (its own job_dir/test) neither clashes nor takes seeds.
+        r = submit("jobs/e", first_seed=1, test_events=10)
+        assert r["cluster_id"] and r["job_dir"].endswith("jobs/e/test")
+        r = submit("jobs/e", first_seed=1)
+        assert r["cluster_id"] and not any("overlap" in w for w in r.get("warnings", []))
+
+        # condor_submit failed: nothing queued, so the job_dir is free again.
+        outcome["rc"] = 1
+        r = submit("jobs/f", first_seed=500)
+        assert r["submitted"] is False and not (tmp_path / "jobs/f" / mod.SUBMISSION_RECORD).exists()
+        outcome["rc"] = 0
+        assert submit("jobs/f", first_seed=500)["cluster_id"] == "4242"
+
+        # Timed out: the cluster may exist, so the job_dir stays taken.
+        outcome["raise"] = subprocess.TimeoutExpired("condor_submit", 180)
+        r = submit("jobs/g", first_seed=600)
+        assert r["submitted"] is False and any("condor_q" in w for w in r["warnings"])
+        assert json.loads((tmp_path / "jobs/g" / mod.SUBMISSION_RECORD).read_text())["state"] == "unknown"
+        outcome["raise"] = None
+        out = submit("jobs/g", first_seed=600)
+        assert out.startswith("Error") and "did not report a cluster id" in out, out[:300]
+
+        # resubmit=True replaces the job_dir's own cluster, whose seeds are then
+        # no clash; jobs/b's (101-103, the same cfg) still are.
+        n = len(calls)
+        out = submit("jobs/a", resubmit=True)
+        assert out.startswith("Error") and "from jobs/b" in out and "from jobs/a" not in out, out[:400]
+        r = submit("jobs/a", resubmit=True, allow_seed_overlap=True)
+        assert r["cluster_id"] and len(calls) == n + 1
+        assert any("resubmit=True" in w for w in r["warnings"]), r
+    finally:
+        mod.subprocess.run = original
+
+    log = [json.loads(l) for l in (tmp_path / mod.SUBMISSION_LOG).read_text().splitlines()]
+    assert [e["job_dir"] for e in log] == ["jobs/a", "jobs/b", "jobs/c", "jobs/d", "jobs/e/test",
+                                           "jobs/e", "jobs/f", "jobs/g", "jobs/a"]
+    print("[OK] test_tool_one_cluster_per_job_dir_and_no_repeated_seeds")
+
+
+def test_status_tool_reads_the_cluster_from_job_dir(tmp_path: Path):
+    """Given only job_dir, CondorJobStatusTool uses the recorded cluster id."""
+    (tmp_path / "jobs/a").mkdir(parents=True)
+    rec = tmp_path / "jobs/a" / mod.SUBMISSION_RECORD
+    rec.write_text(json.dumps({"state": "submitted", "cluster_id": "777", "host": "h"}))
+    seen = []
+
+    def fake_queue(self):
+        seen.append(self.cluster_id)
+        return {}, [], {}, "stop"
+    original = CondorJobStatusTool._queue
+    CondorJobStatusTool._queue = fake_queue
+    try:
+        assert CondorJobStatusTool(base_directory=str(tmp_path)).execute(job_dir="jobs/a") == "stop"
+        assert seen == ["777"]
+        rec.write_text(json.dumps({"state": "unknown", "cluster_id": None, "host": "h"}))
+        out = CondorJobStatusTool(base_directory=str(tmp_path)).execute(job_dir="jobs/a")
+        assert out.startswith("Error") and "No cluster id recorded" in out, out
+        out = CondorJobStatusTool(base_directory=str(tmp_path)).execute(job_dir="jobs/none")
+        assert out.startswith("Error") and "cluster_id must be provided" in out, out
+    finally:
+        CondorJobStatusTool._queue = original
+    print("[OK] test_status_tool_reads_the_cluster_from_job_dir")
+
+
 def test_tool_reports_missing_condor_binary(tmp_path: Path):
     """A site without HTCondor still gets its files, plus a warning."""
     cfg = _write_cfg(tmp_path)
@@ -1722,6 +1843,8 @@ def main():
         test_status_tool_reads_the_job_log,
         test_tool_events_and_one_job_test,
         test_tool_submits_when_asked,
+        test_tool_one_cluster_per_job_dir_and_no_repeated_seeds,
+        test_status_tool_reads_the_cluster_from_job_dir,
         test_tool_reports_missing_condor_binary,
         test_status_tool_parses_condor_q,
         test_status_tool_empty_queue_explains_schedd,

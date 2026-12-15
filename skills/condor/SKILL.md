@@ -64,7 +64,9 @@ module label. The same number in every module is the quieter half of this
 mistake: same-type engines then run identical random sequences, correlating the
 generator, vertex smearing, Geant4 and pileup mixing within each event.
 `first_seed` ranges of two productions must not overlap, or the second repeats
-the first one's events.
+the first one's events. The tool logs every submission's seeds in
+`base_directory/condor_submissions.jsonl` and refuses an overlap with an earlier
+production of the same generation cfg, naming the first free seed.
 
 **1b. Seeded jobs — identical event IDs.** Distinct physics is *not* enough,
 and this is the half that gets missed. `EmptySource` numbers events
@@ -221,6 +223,12 @@ CMSSWJobSubmitTool(
 Then submit, either by passing `submit=True` or by running the returned
 command yourself. Submission is left explicit by default because it is the
 step that consumes shared resources.
+
+A job_dir holds one cluster. Submitting leaves `heptapod_submission.json` in it,
+written before `condor_submit` runs, and the tool then refuses that job_dir.
+If a submit call times out or its answer is lost, do not call it again:
+`CondorJobStatusTool(job_dir=...)` reads the cluster id from the record. Pass
+`resubmit=True` only after `condor_q` shows the old cluster is gone.
 
 ```python
 CondorJobStatusTool(cluster_id="30052257", job_dir="condor_jobs/gensim")

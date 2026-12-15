@@ -723,6 +723,70 @@ def _build_jdl(
 # =============================== Tools ================================ #
 # ====================================================================== #
 
+# ---- submission records: one cluster per job_dir, no repeated seeds ---------
+# job_dir/SUBMISSION_RECORD says what was submitted from there. It is written
+# BEFORE condor_submit runs, so a call that times out on the caller's side
+# (condor_submit may still have queued the cluster) leaves it behind too.
+# base_directory/SUBMISSION_LOG lists every submission's seeds, so a second
+# production can be told which seeds are taken.
+SUBMISSION_RECORD = "heptapod_submission.json"
+SUBMISSION_LOG = "condor_submissions.jsonl"
+
+
+def _read_record(path: str) -> Optional[Dict[str, Any]]:
+    try:
+        with open(path) as fh:
+            return json.load(fh)
+    except (OSError, ValueError):
+        return None
+
+
+def _write_record(path: str, record: Dict[str, Any]) -> None:
+    tmp = path + ".tmp"
+    with open(tmp, "w") as fh:
+        json.dump(record, fh, indent=1)
+    os.replace(tmp, path)
+
+
+def _read_submission_log(path: str) -> List[Dict[str, Any]]:
+    entries: List[Dict[str, Any]] = []
+    try:
+        with open(path) as fh:
+            for line in fh:
+                try:
+                    entries.append(json.loads(line))
+                except ValueError:
+                    continue
+    except OSError:
+        pass
+    return entries
+
+
+def _seed_clashes(
+    entries: List[Dict[str, Any]], first: int, last: int, generator_cfg: str,
+) -> Tuple[List[str], List[str], int]:
+    """
+    Productions in `entries` whose seeds overlap [first, last]. Returns
+    (same_cfg, other_cfg, next_free): overlaps with a production of the same
+    generation cfg (the same events again), overlaps with other cfgs (other
+    processes: harmless unless they are the same physics under another name),
+    and the first seed above every recorded production.
+    """
+    same, other = [], []
+    next_free = 1
+    for e in entries:
+        if e.get("test") or e.get("first_seed") is None:
+            continue
+        lo, hi = int(e["first_seed"]), int(e["last_seed"])
+        next_free = max(next_free, hi + 1)
+        if hi < first or lo > last:
+            continue
+        what = (f"cluster {e.get('cluster_id') or '(id unknown)'} from "
+                f"{e.get('job_dir')} used seeds {lo}-{hi}")
+        (same if e.get("generator_cfg") == generator_cfg else other).append(what)
+    return same, other, next_free
+
+
 class CMSSWJobSubmitTool(BaseTool):
     """
     Prepare a `cmsRun` job for HTCondor -- the default execution mode for
@@ -751,6 +815,18 @@ class CMSSWJobSubmitTool(BaseTool):
 
     Nothing is submitted unless submit=True. The default writes the files and
     returns the exact command to run, so the submission stays an explicit act.
+
+    One cluster per job_dir: a submission leaves job_dir/heptapod_submission.json
+    (written before condor_submit runs), and the tool then refuses to write
+    into that job_dir again. A second call -- e.g. a retry after a call timed
+    out while condor_submit had already queued the jobs -- would queue the
+    same seeds twice, and rewriting the wrapper changes jobs still idle.
+    CondorJobStatusTool reads the cluster id from that file when given only
+    job_dir. resubmit=True overrides. Every submission's seeds are also
+    logged in base_directory/condor_submissions.jsonl: a production whose
+    seeds overlap an earlier one of the same generation cfg is refused (the
+    same events again; allow_seed_overlap=True overrides), and an overlap with
+    another cfg is a warning. Both name the first free seed.
 
     Input:
         cfg_file: path to the cmsRun python config (as produced by
@@ -873,6 +949,19 @@ class CMSSWJobSubmitTool(BaseTool):
         default=False,
         description="Actually run condor_submit. Default False writes the "
         "files and returns the command.",
+    )
+    resubmit: bool = RuntimeField(
+        default=False,
+        description="Write into (and submit from) a job_dir that already "
+        "holds a submission record. Only after checking condor_q that its "
+        "cluster is gone or unwanted: its idle jobs would start with the new "
+        "files, and the same seeds would run again.",
+    )
+    allow_seed_overlap: bool = RuntimeField(
+        default=False,
+        description="Submit although an earlier production of the same "
+        "generation cfg (condor_submissions.jsonl) used some of these seeds. "
+        "Those jobs repeat its events exactly.",
     )
     steps: Optional[List[Dict[str, str]]] = RuntimeField(
         default=None,
@@ -1102,6 +1191,58 @@ class CMSSWJobSubmitTool(BaseTool):
         job_dir = os.path.abspath(job_dir)
 
         warnings: List[str] = []
+        # One cluster per job_dir, checked before anything is written there:
+        # condor reads the wrapper from job_dir when each job starts.
+        record_path = os.path.join(job_dir, SUBMISSION_RECORD)
+        log_path = os.path.join(self.base_directory, SUBMISSION_LOG)
+        generator_cfg = os.path.realpath(cfg_paths[0])
+        first_seed, last_seed = self.first_seed, self.first_seed + n_jobs - 1
+        previous = _read_record(record_path) if self.use_condor else None
+        if self.use_condor and os.path.exists(record_path):
+            previous = previous or {}
+            if previous.get("cluster_id"):
+                what = (f"cluster {previous['cluster_id']} was submitted from "
+                        f"{job_dir} at {previous.get('time')}")
+            else:
+                what = (f"a condor_submit from {job_dir} at {previous.get('time')} "
+                        f"did not report a cluster id ({previous.get('state', 'unknown')}): "
+                        "its jobs may be queued")
+            what += (f" (seeds {previous.get('first_seed')}-{previous.get('last_seed')}"
+                     f", host {previous.get('host')})")
+            if not self.resubmit:
+                return self.format_error(
+                    error="Already submitted from this job_dir",
+                    reason=what + ".",
+                    context=f"Record: {record_path}. Nothing was written or submitted.",
+                    suggestion="Follow it with CondorJobStatusTool(job_dir=...). "
+                               "For another production use a new job_dir and a new "
+                               "first_seed. Only if condor_q shows that cluster gone "
+                               "or unwanted (condor_rm it), pass resubmit=True.")
+            warnings.append(f"resubmit=True: {what}. Its wrapper and JDL are rewritten.")
+        if self.use_condor and self.submit and not test:
+            entries = _read_submission_log(log_path)
+            if self.resubmit:   # this job_dir's own earlier cluster is being replaced
+                here = os.path.relpath(job_dir, self.base_directory)
+                entries = [e for e in entries if e.get("job_dir") != here]
+            same, other, next_free = _seed_clashes(
+                entries, first_seed, last_seed, generator_cfg)
+            if same and not self.allow_seed_overlap:
+                return self.format_error(
+                    error="Seeds already used for this cfg",
+                    reason=(f"seeds {first_seed}-{last_seed} with "
+                            f"{os.path.basename(generator_cfg)}: " + "; ".join(same)
+                            + ". These jobs would repeat its events exactly."),
+                    context=f"Seeds of every submission: {log_path}. Nothing was submitted.",
+                    suggestion=f"Use first_seed={next_free} (above every recorded "
+                               "production), or allow_seed_overlap=True if repeating "
+                               "is intended.")
+            for what in same + other:
+                warnings.append(
+                    f"Seeds {first_seed}-{last_seed} overlap: {what}"
+                    + ("" if what in same else
+                       " (another cfg: fine for a different process, repeated "
+                       "events if it is the same one)")
+                    + f". first_seed={next_free} is free.")
         if self.use_condor and not self.allow_nonshared_submit_dir:
             dir_error = _check_submit_dir(job_dir)
             if dir_error:
@@ -1315,6 +1456,19 @@ class CMSSWJobSubmitTool(BaseTool):
             )
 
         if self.submit:
+            # Recorded first: if this call is cut off while condor_submit
+            # runs, a retry still finds the job_dir taken.
+            record = {
+                "state": "submitting", "cluster_id": None,
+                "time": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
+                "host": os.uname().nodename,
+                "job_dir": os.path.relpath(job_dir, self.base_directory),
+                "first_seed": first_seed, "last_seed": last_seed,
+                "n_jobs": n_jobs, "test": test, "generator_cfg": generator_cfg,
+                "remote_host": self.remote_host or None,
+            }
+            _write_record(record_path, record)
+            queued: Optional[bool] = None    # None: cannot tell
             try:
                 if remote:
                     completed = _remote_submit(
@@ -1328,6 +1482,7 @@ class CMSSWJobSubmitTool(BaseTool):
                     )
             except FileNotFoundError:
                 result["submitted"] = False
+                queued = False
                 warnings.append(
                     ("ssh or rsync not found on PATH" if remote
                      else "condor_submit not found on PATH")
@@ -1335,16 +1490,35 @@ class CMSSWJobSubmitTool(BaseTool):
                 )
             except subprocess.TimeoutExpired:
                 result["submitted"] = False
-                warnings.append("submission timed out.")
+                warnings.append(
+                    "submission timed out: condor_submit may still have queued the "
+                    f"cluster. Check condor_q before anything else; {record_path} "
+                    "keeps this job_dir from being submitted again.")
             else:
                 result["submitted"] = completed.returncode == 0
                 result["submit_stdout"] = completed.stdout.strip()
                 if completed.returncode != 0:
                     result["submit_stderr"] = completed.stderr.strip()
+                    queued = False
                 else:
                     cluster = _parse_cluster_id(completed.stdout)
                     if cluster:
                         result["cluster_id"] = cluster
+                        record["cluster_id"] = cluster
+                        queued = True
+            if queued is False:
+                # Nothing queued: free the job_dir again (or restore the
+                # record this resubmit replaced).
+                if previous:
+                    _write_record(record_path, previous)
+                else:
+                    os.remove(record_path)
+            else:
+                record["state"] = "submitted" if queued else "unknown"
+                _write_record(record_path, record)
+                with open(log_path, "a") as fh:
+                    fh.write(json.dumps(record) + "\n")
+                result["submission_record"] = record_path
         else:
             result["submitted"] = False
 
@@ -1596,7 +1770,8 @@ class CondorJobStatusTool(BaseTool):
 
     # ======================== Runtime fields ======================== #
     cluster_id: Optional[str] = RuntimeField(
-        default=None, description="Cluster id returned by condor_submit")
+        default=None, description="Cluster id returned by condor_submit. "
+        "Optional with job_dir: read from CMSSWJobSubmitTool's record there.")
     schedd_name: Optional[str] = RuntimeField(
         default=None,
         description="Schedd host, e.g. lpcschedd6.fnal.gov. Needed at sites "
@@ -1735,10 +1910,24 @@ class CondorJobStatusTool(BaseTool):
         return "\n".join(lines[-nlines:])
 
     def _run(self) -> str:
+        if not self.cluster_id and self.job_dir:
+            # CMSSWJobSubmitTool's record of the submission from job_dir.
+            jd = (self.job_dir if os.path.isabs(self.job_dir)
+                  else os.path.join(self.base_directory, self.job_dir))
+            rec = _read_record(os.path.join(jd, SUBMISSION_RECORD)) or {}
+            self.cluster_id = rec.get("cluster_id")
+            if not self.cluster_id and rec:
+                return self.format_error(
+                    error="No cluster id recorded",
+                    reason=f"the submission from {jd} at {rec.get('time')} did not "
+                           f"report a cluster id ({rec.get('state')}).",
+                    suggestion="Look for it with condor_q (submitted from host "
+                               f"{rec.get('host')}), then pass cluster_id.")
         if not self.cluster_id:
             return self.format_error(
                 error="Missing required input",
-                reason="cluster_id must be provided.",
+                reason="cluster_id must be provided (or a job_dir that "
+                       "CMSSWJobSubmitTool submitted from).",
             )
 
         # Bounded wait: poll until nothing is left in the queue.
