@@ -9,7 +9,6 @@ These examples support coding-agent workflows through toolbase and standalone AP
 | [NDA](nda/) | Diagram enumeration and dimensional estimates |
 | [Leptoquark simulation](sim/s1_lq_rr/) | Monte Carlo event generation and analysis |
 | [Lagrangian extraction](lagrangian_extraction/) | Paper to a checked BSM model: a FeynRules model written from a paper, validated, and independently re-read |
-| [CMS production, Pythia only](cms_production/) | A process Pythia 8 makes by itself to Run 3 NanoAOD on HTCondor, calling the tools directly (no agent) |
 
 ## API and provider configuration
 

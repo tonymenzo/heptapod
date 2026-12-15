@@ -85,8 +85,6 @@ campaign can use another patch release (in 2022EE the example GS chain starts
 in 12_4_14_patch3, the LHE chain in 12_4_11_patch3). `CMSDriverChainTool`
 refuses a fragment whose type does not match the chain's first step: cmsDriver
 would otherwise fail later, inside the container, without saying why.
-`examples/cms_production/pythia_only_by_hand.py` walks a Pythia-only sample
-through every step, from settings to a NanoAOD histogram.
 
 ### Writing the fragment, trimming the chain, running it
 
