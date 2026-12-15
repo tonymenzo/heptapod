@@ -93,7 +93,6 @@ PER_JOB = -(-args.events // args.jobs)              # ceil: every job gets the s
 print(f"{args.jobs} jobs x {PER_JOB} events = {args.jobs * PER_JOB}, seeds {args.seed}-{args.seed + args.jobs - 1}")
 
 from tools.central_production.gen_fragment import GenFragmentTool
-from tools.pythia.generate import PythiaFromRunCardTool
 from tools.central_production.mcm_chain import MCMChainTool
 from tools.central_production.cmsdriver_chain import CMSDriverChainTool
 from tools.condor.cmssw_condor import CMSSWJobSubmitTool, CondorJobStatusTool
@@ -124,6 +123,11 @@ if frag.startswith("Error"):
     raise SystemExit(frag)
 frag = json.loads(frag)
 print(frag["fragment_path"], frag["generator"], frag["settings_checked_against"], frag.get("warnings", []))
+if not frag["settings_checked_against"]:
+    # The linter lives in tools.pythia, whose package imports need heptapod's environment
+    # (tqdm, ...). Without it the fragment is still written, but nothing checked the settings.
+    print("  WARNING: the Pythia settings were NOT checked (see the warning above); a typo "
+          "will only show up when cmsRun starts. `python3 -m pip install --user tqdm` usually fixes it.")
 print(frag["text"])                                 # read it: a wrong decay is cheap to fix now
 
 # 2. (Optional) A quick local run of the same process with heptapod's own Pythia, for its
@@ -131,7 +135,13 @@ print(frag["text"])                                 # read it: a wrong decay is 
 #    Pythia's default tune and PDF, not CP5 (NNPDF3.1 through LHAPDF), so expect sigma to
 #    differ by several per cent from the jobs' GenXSecAnalyzer figure in section 6.
 local_xs = None
-if args.check_events:
+try:   # tools.pythia needs heptapod's environment (tqdm, pythia8mc); without it, skip
+    from tools.pythia.generate import PythiaFromRunCardTool
+except ImportError as exc:
+    PythiaFromRunCardTool = None
+    print(f"2. local Pythia check not run: {exc} (install it, e.g. `python3 -m pip install --user "
+          f"{exc.name or 'tqdm'}`, or pass --check-events 0)")
+if args.check_events and PythiaFromRunCardTool:
     os.makedirs(f"{W}/pythia_check", exist_ok=True)
     open(f"{W}/pythia_check/check.cmnd", "w").write(
         "\n".join(["Beams:eCM = 13600.", *SETTINGS, "Next:numberCount = 0"]) + "\n")
@@ -146,7 +156,7 @@ if args.check_events:
         print(f"local Pythia ({r['backend']}): {r['accepted']} events, sigma = "
               f"{local_xs:.4g} +- {r['xsec']['sigmaErr_pb']:.2g} pb", r.get("warnings", []))
         print([(s["name"], round(s["per_event"], 2)) for s in r["summary"]["top_species"]])
-else:
+elif not args.check_events:
     print("2. skipped (--check-events 0)")
 
 # 3. The run period's production steps, from McM. The fragment picks the chain: with no
