@@ -95,7 +95,7 @@ print(f"{args.jobs} jobs x {PER_JOB} events = {args.jobs * PER_JOB}, seeds {args
 from tools.central_production.gen_fragment import GenFragmentTool
 from tools.central_production.mcm_chain import MCMChainTool
 from tools.central_production.cmsdriver_chain import CMSDriverChainTool
-from tools.condor.cmssw_condor import CMSSWJobSubmitTool, CondorJobStatusTool
+from tools.condor.cmssw_condor import CMSSWJobSubmitTool, CondorJobStatusTool, SUBMISSION_RECORD
 from tools.analysis.nano_to_jsonl import NanoAODToJSONLTool
 from tools.analysis.histogram import NormalizedHistogramTool
 
@@ -200,50 +200,65 @@ submit_args = dict(steps=steps, n_jobs=args.jobs, first_seed=args.seed,
                    output_files=[d["cfgs"][-1]["fileout"]], request_memory_mb=6000,
                    events_per_job=PER_JOB,            # the GEN,SIM step's maxEvents, set per job
                    output_eos_dir=args.eos_dir, job_dir=f"jobs/{PROC}", submit=True)
-cluster_file = f"{W}/jobs/{PROC}/cluster_id"          # so a rerun does not submit again
+# The tool records each submission in <job_dir>/heptapod_submission.json (before
+# condor_submit runs) and refuses that job_dir afterwards, so a rerun cannot queue the
+# same seeds twice; CondorJobStatusTool finds the cluster from job_dir alone. It also
+# refuses seeds an earlier production of the same cfg in this --work used. Work
+# directories from before the guard have a cluster_id file instead, still honoured.
+legacy = f"{W}/jobs/{PROC}/cluster_id"
+prod_submitted = os.path.exists(f"{W}/jobs/{PROC}/{SUBMISSION_RECORD}") or os.path.exists(legacy)
 
 # 5a. Optional: one job of the whole chain on --test events, in jobs/<PROC>/test, its outputs
 #     returned there (not to EOS). The production is submitted only once it has succeeded.
-if args.test and not os.path.exists(cluster_file):
-    test_file = f"{W}/jobs/{PROC}/test/cluster_id"
-    if os.path.exists(test_file):
-        test_cluster = open(test_file).read().strip()
-    else:
-        t = json.loads(CMSSWJobSubmitTool(base_directory=W).execute(**submit_args, test_events=args.test))
+if args.test and not prod_submitted:
+    tdir = f"jobs/{PROC}/test"
+    old = f"{W}/{tdir}/cluster_id"
+    if not (os.path.exists(f"{W}/{tdir}/{SUBMISSION_RECORD}") or os.path.exists(old)):
+        out = CMSSWJobSubmitTool(base_directory=W).execute(**submit_args, test_events=args.test)
+        if out.startswith("Error"):
+            raise SystemExit(out)
+        t = json.loads(out)
         print("test:", t.get("cluster_id"), t.get("warnings"))
         if not t.get("cluster_id"):
             raise SystemExit(f"condor_submit gave no cluster id for the test: {t.get('submit_stderr') or t.get('submit_stdout')}")
-        test_cluster = t["cluster_id"]
-        open(test_file, "w").write(test_cluster)
-    t2 = json.loads(CondorJobStatusTool(base_directory=W).execute(
-            cluster_id=test_cluster, job_dir=f"jobs/{PROC}/test", wait_seconds=600))
-    print("test:", t2["counts"], t2.get("done"), t2.get("all_succeeded"), t2.get("generator"))
+    out = CondorJobStatusTool(base_directory=W).execute(
+            job_dir=tdir, wait_seconds=600,
+            **({"cluster_id": open(old).read().strip()} if os.path.exists(old) else {}))
+    if out.startswith("Error"):     # e.g. a submission that never reported its cluster id
+        raise SystemExit(out)
+    t2 = json.loads(out)
+    print("test:", t2["cluster_id"], t2["counts"], t2.get("done"), t2.get("all_succeeded"), t2.get("generator"))
     if not t2.get("done"):
         raise SystemExit("Test job still running: run this again later.")
     if not t2.get("all_succeeded"):
-        raise SystemExit(f"Test job failed; nothing submitted. Logs: {W}/jobs/{PROC}/test/logs\n"
+        raise SystemExit(f"Test job failed; nothing submitted. Logs: {W}/{tdir}/logs\n"
                          + json.dumps(t2.get("error_log_tails", {}), indent=1)[:3000])
     print("test passed; submitting the production")
 
 # 5b. The production.
-if os.path.exists(cluster_file):
-    cluster = open(cluster_file).read().strip()
-    print("already submitted: cluster", cluster)
+if prod_submitted:
+    print("already submitted from", f"{W}/jobs/{PROC}")
 else:
     if EOS:   # the jobs' xrdcp may not create the directory, so make it once here
         subprocess.run(["xrdfs", EOS.group(1), "mkdir", "-p", EOS.group(2)], check=True)
-    j = json.loads(CMSSWJobSubmitTool(base_directory=W).execute(**submit_args))
+    out = CMSSWJobSubmitTool(base_directory=W).execute(**submit_args)
+    if out.startswith("Error"):     # e.g. the seeds of an earlier production of this cfg
+        raise SystemExit(out)
+    j = json.loads(out)
     print(j.get("cluster_id"), j.get("proxy"), j.get("warnings"))
     if not j.get("cluster_id"):
         raise SystemExit(f"condor_submit gave no cluster id: {j.get('submit_stderr') or j.get('submit_stdout')}")
-    cluster = j["cluster_id"]
-    open(cluster_file, "w").write(cluster)
 
-# 6. Job status; schedd_name only if your site needs it. Without a gridpack, the jobs'
-#    GenXSecAnalyzer is the sample's cross section: Pythia's, with the CP5 tune and PDF.
-j2 = json.loads(CondorJobStatusTool(base_directory=W).execute(
-        cluster_id=cluster, job_dir=f"jobs/{PROC}", wait_seconds=600))
-print(j2["counts"], j2.get("done"), j2.get("all_succeeded"))
+# 6. Job status, the cluster read from the job_dir's record; schedd_name only if your
+#    site needs it. Without a gridpack, the jobs' GenXSecAnalyzer is the sample's cross
+#    section: Pythia's, with the CP5 tune and PDF.
+out = CondorJobStatusTool(base_directory=W).execute(
+        job_dir=f"jobs/{PROC}", wait_seconds=600,
+        **({"cluster_id": open(legacy).read().strip()} if os.path.exists(legacy) else {}))
+if out.startswith("Error"):
+    raise SystemExit(out)
+j2 = json.loads(out)
+print("cluster", j2["cluster_id"], j2["counts"], j2.get("done"), j2.get("all_succeeded"))
 if not j2.get("done"):
     raise SystemExit("Jobs still running: run this again later.")
 g = j2.get("generator", {})   # GenXSecAnalyzer, added up over the jobs
