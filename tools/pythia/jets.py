@@ -16,7 +16,12 @@ import numpy as np
 from orchestral.tools.base.tool import BaseTool
 from orchestral.tools.base.field_utils import RuntimeField, StateField
 from pydantic import Field
-from tqdm import tqdm
+
+try:
+    from tqdm import tqdm
+except ImportError:  # only a progress bar; without it the loop runs bare
+    def tqdm(iterable, **kwargs):
+        return iterable
 
 from tools import event_io
 

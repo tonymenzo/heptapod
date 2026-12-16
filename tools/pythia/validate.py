@@ -522,7 +522,21 @@ def lint_card(
             checked_by = "installed Pythia"
             _apply_verdicts(statements, per_statement, verdicts)
 
+    # With LHE input (or another external generator) the hard process and its
+    # particles are MadGraph's (or that generator's): Pythia only showers and
+    # decays them, so the ids its own process pages use are no guide.
+    frame = (
+        _leading(INT_RE, resolved.get("Beams:frameType", "1") or "1") or "1"
+    )
+    external = bool(lhe_mode) or frame in ("4", "5")
+    hint = "" if external else _process_particle_hint(resolved, by_name, data)
     for here in per_statement:
+        for finding in here:
+            if hint and finding.get("code") == "unknown_particle":
+                finding["suggestion"] = (
+                    f"{hint}. If you meant a new particle, "
+                    f"{finding.get('suggestion', '')}"
+                )
         findings.extend(here)
     findings.extend(
         _lint_card_semantics(resolved, statements, lhe_mode, data, has_process)
@@ -741,6 +755,42 @@ _PROCESS_PREFIXES = (
     "LowEnergyQCD:",
     "TopThreshold:",
 )
+
+
+def _process_particle_hint(
+    resolved: Dict[str, str],
+    by_name: Dict[str, Dict[str, Any]],
+    data: Dict[str, Any],
+) -> str:
+    """Which particles the card's switched-on processes make, by their pages.
+
+    A card that turns on LeptoQuark:gg2LQLQbar and then sets `9000005:m0`
+    has the wrong id: the leptoquark page names particle 42. The page's
+    `particles` list in the settings database comes from the manual's text.
+    Only for cards in which Pythia makes the hard process: with LHE input the
+    generator's model defines the particles.
+    """
+    pages = data.get("pages") or {}
+    names = data.get("particles") or {}
+    parts: List[str] = []
+    seen: set = set()
+    for name, value in resolved.items():
+        if not (name.startswith(_PROCESS_PREFIXES) and _switched_on(value)):
+            continue
+        page = (by_name.get(name.lower()) or {}).get("page")
+        if not page or page in seen:
+            continue
+        seen.add(page)
+        ids = (pages.get(page) or {}).get("particles") or []
+        if not ids:
+            continue
+        listed = ", ".join(f"{pid} ({names.get(pid, '?')})" for pid in ids[:8])
+        more = f" and {len(ids) - 8} more" if len(ids) > 8 else ""
+        parts.append(
+            f"{name} is on, and the manual page for it ({page}) names "
+            f"particle id(s) {listed}{more}"
+        )
+    return "; ".join(parts)
 
 
 def _switched_on(value: str) -> bool:

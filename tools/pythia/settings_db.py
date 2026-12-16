@@ -331,6 +331,7 @@ def parse_xmldoc(xmldoc_dir: Path) -> Dict[str, Any]:
     unique = sorted(first.values(), key=lambda r: r["name"].lower())
 
     stale_aliases = _attach_curated_layer(unique)
+    particles = _parse_particles(xmldoc_dir)
 
     return {
         "schema": SNAPSHOT_VERSION,
@@ -338,9 +339,121 @@ def parse_xmldoc(xmldoc_dir: Path) -> Dict[str, Any]:
         "n_settings": len(unique),
         "topics": TOPICS,
         "stale_aliases": stale_aliases,
-        "particles": _parse_particles(xmldoc_dir),
+        "particles": particles,
+        "pages": parse_pages(xmldoc_dir, settings, particles),
         "settings": unique,
     }
+
+
+# ---------------------------------------------------------------------- #
+# Page prose. A setting's own block says what the switch does; what the
+# process makes is often only in the page's running text ("a single scalar
+# leptoquark, denoted LQ and assigned PDG code 42"), so that text is kept
+# too, split into paragraphs, for every page that declares settings.
+# ---------------------------------------------------------------------- #
+
+_PARAGRAPH_BREAK_RE = re.compile(
+    r"<p\s*/?>|</p>|<h[1-6][^>]*>|</h[1-6]>|\n[ \t]*\n", re.IGNORECASE
+)
+_MIN_PARAGRAPH = 40
+
+# "PDG code 42", "particle code 41", "identity 4900001", "code 5100039 and
+# 5100021": the ways the manual says which particle a process makes.
+_ID_MENTION_RE = re.compile(
+    r"\b(?:PDG\s+codes?|codes?|identity|identities|id)\s*[:=]?\s*\(?\s*"
+    r"(\d{2,7})((?:\s*(?:,|and|or)\s*\d{2,7})*)",
+    re.IGNORECASE,
+)
+# Quarks, leptons and gauge bosons: a page that mentions them is not
+# introducing them.
+_SM_IDS = {str(i) for i in (*range(1, 7), *range(11, 17), *range(21, 26))}
+
+
+def _new_particle_id(pid: str) -> bool:
+    """Ids a page can introduce: below 100 (beyond the SM ones) or from
+    1000000 up. Hadron and diquark ids in between collide with process codes
+    ("Code 3201" is a leptoquark process, 3201 also a diquark)."""
+    return pid not in _SM_IDS and (int(pid) < 100 or int(pid) >= 1000000)
+
+
+def _free_prose(raw: str) -> str:
+    """A page's XML with every setting block cut out."""
+    opens = list(_OPEN_RE.finditer(raw))
+    pieces: List[str] = []
+    pos = 0
+    for index, match in enumerate(opens):
+        if match.start() < pos:
+            continue
+        pieces.append(raw[pos : match.start()])
+        if match.group("selfclose"):
+            pos = match.end()
+            continue
+        stop = opens[index + 1].start() if index + 1 < len(opens) else len(raw)
+        closing = f"</{match.group('tag')}>"
+        close = raw.find(closing, match.end(), stop)
+        pos = close + len(closing) if close != -1 else stop
+    pieces.append(raw[pos:])
+    return "".join(pieces)
+
+
+def _paragraphs(raw: str) -> List[str]:
+    """Split free prose into readable paragraphs, dropping headings and
+    fragments."""
+    out = []
+    for chunk in _PARAGRAPH_BREAK_RE.split(raw):
+        text = _clean_text(chunk)
+        if len(text) >= _MIN_PARAGRAPH:
+            out.append(text)
+    return out
+
+
+def _mentioned_ids(texts: Iterable[str], particles: Dict[str, str]) -> List[str]:
+    """New-particle ids the texts name with "code"/"identity"/"PDG"."""
+    found: Dict[str, None] = {}
+    for text in texts:
+        for first, rest in _ID_MENTION_RE.findall(text):
+            for pid in [first, *re.findall(r"\d{2,7}", rest)]:
+                if pid in particles and _new_particle_id(pid):
+                    found[pid] = None
+    return sorted(found, key=int)
+
+
+def parse_pages(
+    xmldoc_dir: Path,
+    settings: List[Dict[str, Any]],
+    particles: Dict[str, str],
+) -> Dict[str, Dict[str, Any]]:
+    """Page name -> {chapter, notes, particles} for pages that declare
+    settings.
+
+    ``notes`` are the page's paragraphs outside any setting block;
+    ``particles`` the non-SM ids the page or its settings name as a code.
+    """
+    by_page: Dict[str, List[str]] = {}
+    for record in settings:
+        by_page.setdefault(record["page"], []).append(
+            record.get("description", "")
+        )
+    pages: Dict[str, Dict[str, Any]] = {}
+    for path in _indexed_files(Path(xmldoc_dir)):
+        if path.stem not in by_page:
+            continue
+        raw = path.read_text(encoding="utf-8", errors="replace")
+        chapter_match = _CHAPTER_RE.search(raw)
+        notes = _paragraphs(_free_prose(raw))
+        page: Dict[str, Any] = {
+            "chapter": (
+                _clean_text(chapter_match.group(1))
+                if chapter_match
+                else path.stem
+            ),
+            "notes": notes,
+        }
+        ids = _mentioned_ids([*notes, *by_page[path.stem]], particles)
+        if ids:
+            page["particles"] = ids
+        pages[path.stem] = page
+    return pages
 
 
 _PARTICLE_RE = re.compile(
@@ -901,6 +1014,114 @@ def search_settings(
             scored.append((value, entry["record"]))
     scored.sort(key=lambda pair: (-pair[0], pair[1]["name"]))
     return [record for _, record in scored[:limit]]
+
+
+def _notes_index(snapshot: Dict[str, Any]) -> List[Dict[str, Any]]:
+    """Per-paragraph token counts and a paragraph-level IDF table, built
+    once."""
+    if "_notes_index" in snapshot:
+        return snapshot["_notes_index"]
+    entries: List[Dict[str, Any]] = []
+    document_freq: Dict[str, int] = {}
+    for page, info in (snapshot.get("pages") or {}).items():
+        for order, text in enumerate(info.get("notes", [])):
+            counts: Dict[str, int] = {}
+            for token in _WORD_RE.findall(text.lower()):
+                counts[token] = counts.get(token, 0) + 1
+            entries.append(
+                {
+                    "page": page,
+                    "chapter": info.get("chapter", page),
+                    "order": order,
+                    "text": text,
+                    "counts": counts,
+                }
+            )
+            for token in counts:
+                document_freq[token] = document_freq.get(token, 0) + 1
+    total = max(len(entries), 1)
+    snapshot["_notes_idf"] = {
+        token: math.log(total / (1 + freq)) for token, freq in document_freq.items()
+    }
+    snapshot["_notes_index"] = entries
+    return entries
+
+
+def search_notes(
+    query: str,
+    *,
+    snapshot: Optional[Dict[str, Any]] = None,
+    pages: Iterable[str] = (),
+    limit: int = 3,
+) -> List[Dict[str, Any]]:
+    """Paragraphs of the manual's running text that best match ``query``.
+
+    Terms count by rarity, so in "leptoquark pair production" the word
+    "leptoquark" decides. A paragraph must hold the rarest term or at least
+    half the query's weight. Paragraphs on ``pages`` (those of the best
+    setting hits) rank higher, and so do earlier paragraphs of a page, where
+    the manual introduces what the page is about.
+    """
+    data = snapshot if snapshot is not None else load_snapshot()
+    entries = _notes_index(data)
+    idf = data.get("_notes_idf", {})
+    terms = list(dict.fromkeys(t.lower() for t in _WORD_RE.findall(query)))
+    if not terms or not entries:
+        return []
+    favoured = set(pages)
+    weight = {t: max(idf.get(t, 0.0), 0.1) for t in terms}
+    total = sum(weight.values())
+    rarest = max(terms, key=lambda t: weight[t])
+    scored: List[Tuple[float, Dict[str, Any]]] = []
+    for entry in entries:
+        counts = entry["counts"]
+        score = sum(weight[t] for t in terms if t in counts)
+        if score < 0.5 * total and rarest not in counts:
+            continue
+        score *= score / total
+        if entry["page"] in favoured:
+            score *= 1.5
+        score /= 1.0 + 0.05 * entry["order"]
+        scored.append((score, entry))
+    scored.sort(key=lambda pair: (-pair[0], pair[1]["page"], pair[1]["order"]))
+    return [
+        {"page": e["page"], "chapter": e["chapter"], "text": e["text"]}
+        for _, e in scored[:limit]
+    ]
+
+
+def search_particles(
+    query: str,
+    *,
+    snapshot: Optional[Dict[str, Any]] = None,
+    limit: int = 10,
+) -> List[Dict[str, Any]]:
+    """Particles whose PDG id or name matches ``query``.
+
+    A number matches the id; a word of two or more characters matches a whole
+    piece of the name ("LQ" finds LQ_ue, id 42), so that short words in an
+    ordinary query do not pull in every hadron.
+    """
+    data = snapshot if snapshot is not None else load_snapshot()
+    particles: Dict[str, str] = data.get("particles") or {}
+    whole = query.strip().lower()
+    terms = {t.lower() for t in _WORD_RE.findall(query)}
+    numbers = {t for t in terms if t.isdigit()}
+    words = {t for t in terms if not t.isdigit() and len(t) >= 2}
+    hits: List[Dict[str, Any]] = []
+    for pid, name in particles.items():
+        if pid.startswith("-"):
+            continue
+        lowered = name.lower()
+        pieces = {p for p in re.split(r"[^a-z0-9]+", lowered) if p}
+        if pid in numbers or lowered == whole or words & pieces:
+            hit: Dict[str, Any] = {"id": int(pid), "name": name}
+            anti = particles.get(f"-{pid}")
+            if anti:
+                hit["anti_name"] = anti
+            hits.append(hit)
+    hits.sort(key=lambda h: (h["name"].lower() != whole, h["id"]))
+    return hits[:limit]
 
 
 def get_setting(

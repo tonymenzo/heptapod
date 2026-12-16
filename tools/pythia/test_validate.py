@@ -1085,3 +1085,124 @@ def test_the_installed_pythia_defaults_are_the_ones_named():
     pythia = _new_pythia()
     for pid, (setting, default) in HIGGS_PARITY.items():
         assert pythia.settings.mode(setting) == default, setting
+
+
+# --------------------------------------------------------------------- #
+# What a process makes: page prose and the particle table
+# --------------------------------------------------------------------- #
+
+
+def _tiny_xmldoc(root):
+    """A three-file xmldoc: one process page, the particle table, the index."""
+    (root / "Index.xml").write_text(
+        '<aidx href="Version"/>\n<aidx href="LQPage"/>\n', encoding="utf-8"
+    )
+    (root / "Version.xml").write_text(
+        '<chapter name="Version"><parm name="Pythia:versionNumber" '
+        'default="8.317"></parm></chapter>',
+        encoding="utf-8",
+    )
+    (root / "LQPage.xml").write_text(
+        '<chapter name="Leptoquark Processes">\n<h2>Leptoquark Processes</h2>\n'
+        "A single scalar leptoquark, denoted <ei>LQ</ei> and assigned PDG\n"
+        "code 42, carrying u quark and electron numbers.\n<p/>\n"
+        "Change its flavours with <code>42:0:products = 4 -13</code> in a "
+        "command file.\n"
+        '<flag name="LeptoQuark:ql2LQ" default="off">\n'
+        "Scatterings q l -> LQ. Code 3201.\n</flag>\n"
+        "Prose after the settings, about the coupling of the leptoquark.\n"
+        "</chapter>\n",
+        encoding="utf-8",
+    )
+    (root / "ParticleData.xml").write_text(
+        '<particle id="42" name="LQ_ue" antiName="LQ_uebar" spinType="1"/>\n'
+        '<particle id="3201" name="su_0" antiName="su_0bar" spinType="1"/>\n'
+        '<particle id="13" name="mu-" antiName="mu+" spinType="2"/>\n',
+        encoding="utf-8",
+    )
+
+
+def test_parse_xmldoc_keeps_page_prose_and_the_ids_it_names(tmp_path):
+    _tiny_xmldoc(tmp_path)
+    page = parse_xmldoc(tmp_path)["pages"]["LQPage"]
+    assert page["chapter"] == "Leptoquark Processes"
+    assert any("PDG code 42" in note for note in page["notes"])
+    assert any("42:0:products" in note for note in page["notes"])
+    assert any("coupling of the leptoquark" in note for note in page["notes"])
+    # A setting's own block stays with the setting, not in the page prose.
+    assert not any("Scatterings" in note for note in page["notes"])
+    # "Code 3201" is a process code, though 3201 is also a diquark id.
+    assert page["particles"] == ["42"]
+
+
+def test_bundled_snapshot_says_the_leptoquark_is_42():
+    page = load_snapshot()["pages"]["LeptoquarkProcesses"]
+    assert page["particles"] == ["42"]
+    assert any("PDG code 42" in note for note in page["notes"])
+
+
+def test_search_tool_reports_the_particle_a_process_makes():
+    tool = PythiaSettingsSearchTool(base_directory=".")
+    payload = json.loads(tool.execute(query="leptoquark", limit=3))
+    assert payload["hits"][0]["name"].startswith("LeptoQuark:")
+    assert payload["page_particles"]["LeptoquarkProcesses"] == [
+        {"id": 42, "name": "LQ_ue"}
+    ]
+    assert payload["notes"][0]["page"] == "LeptoquarkProcesses"
+    assert "PDG code 42" in payload["notes"][0]["text"]
+
+    by_name = json.loads(tool.execute(query="LQ"))
+    assert {"id": 42, "name": "LQ_ue", "anti_name": "LQ_uebar"} in by_name[
+        "particles"
+    ]
+
+
+def test_note_search_lets_the_rare_word_decide():
+    from tools.pythia.settings_db import search_notes
+
+    notes = search_notes(
+        "leptoquark pair production", pages=["LeptoquarkProcesses"]
+    )
+    assert notes[0]["page"] == "LeptoquarkProcesses"
+
+
+def test_particle_search_ignores_short_words():
+    from tools.pythia.settings_db import search_particles
+
+    assert search_particles("pT cut") == []
+    assert search_particles("e") == []
+    assert [p["id"] for p in search_particles("42")] == [42]
+
+
+LQ_CARD = (
+    "Beams:eCM = 13600.\n"
+    "LeptoQuark:gg2LQLQbar = on\n"
+    "LeptoQuark:qqbar2LQLQbar = on\n"
+    "9000005:m0 = 1000.\n"
+)
+
+
+def _unknown_particle(report):
+    [found] = [
+        f
+        for f in report["findings"]
+        if "not in Pythia's particle data table" in f["message"]
+    ]
+    return found
+
+
+def test_unknown_particle_names_the_id_the_process_makes():
+    found = _unknown_particle(lint_card(LQ_CARD, ask_pythia=False))
+    assert "LeptoQuark:gg2LQLQbar is on" in found["suggestion"]
+    assert "42 (LQ_ue)" in found["suggestion"]
+    assert "9000005:new" in found["suggestion"]
+
+
+def test_with_lhe_input_the_generator_defines_the_particles():
+    # MadGraph makes the hard process; Pythia's own leptoquark is no guide.
+    for report in (
+        lint_card(LQ_CARD, ask_pythia=False, lhe_mode=True),
+        lint_card(LQ_CARD + "Beams:frameType = 4\n", ask_pythia=False),
+    ):
+        found = _unknown_particle(report)
+        assert "LQ_ue" not in found.get("suggestion", "")
