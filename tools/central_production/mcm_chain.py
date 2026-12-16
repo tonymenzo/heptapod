@@ -14,13 +14,15 @@ import json
 import os
 import re
 import shlex
-import subprocess
 from typing import Any, Dict, List, Optional, Tuple
 
 import requests
 
 from orchestral.tools.base.tool import BaseTool
 from orchestral.tools.base.field_utils import RuntimeField, StateField
+
+from tools.remote_exec import run as _run_cmd
+from tools.central_production.premix_files import CMSSET_DEFAULT
 
 SCHEMA_VERSION = "mcm-chain-1.0"
 
@@ -104,24 +106,29 @@ _PREPID_RE = re.compile(r"^[A-Za-z0-9]+-[A-Za-z0-9_]+-\d{5}$")
 # ========================= Helper functions =========================== #
 # ====================================================================== #
 
-def _dasgoclient_mcm_prepid(dataset: str, timeout: float = 60.0) -> Optional[str]:
+def _dasgoclient_mcm_prepid(dataset: str, timeout: float = 60.0,
+                            remote_host: Optional[str] = None,
+                            ssh_key: Optional[str] = None,
+                            proxy: Optional[str] = None) -> Optional[str]:
     """
     Resolve a DAS dataset name to the McM request prepid that produced it,
-    via `dasgoclient -query="mcm dataset=<dataset>"`.
+    via `dasgoclient -query="mcm dataset=<dataset>"`, here or on remote_host
+    over ssh (cmsset_default.sh sourced there first).
 
     Returns None if DAS has no McM tag for the dataset (e.g. it wasn't
     produced through McM at all -- a private/external input). Raises if
     dasgoclient itself is unavailable or fails outright.
     """
     try:
-        completed = subprocess.run(
+        completed = _run_cmd(
             ["dasgoclient", "-query", f"mcm dataset={dataset}"],
-            capture_output=True, text=True, timeout=timeout,
-        )
+            remote_host=remote_host, ssh_key=ssh_key, proxy=proxy,
+            setup=CMSSET_DEFAULT if remote_host else None, timeout=timeout)
     except FileNotFoundError as e:
         raise RuntimeError(
-            "dasgoclient not found on PATH -- "
-            "source /cvmfs/cms.cern.ch/cmsset_default.sh first"
+            ("ssh not found on PATH" if remote_host else
+             "dasgoclient not found on PATH -- "
+             "source /cvmfs/cms.cern.ch/cmsset_default.sh first")
         ) from e
     if completed.returncode != 0:
         raise RuntimeError(
@@ -151,21 +158,26 @@ def _mcm_produces_prepid(dataset: str, timeout: float = 30.0) -> Optional[str]:
     return prepid if prepid and _PREPID_RE.match(prepid) else None
 
 
-def _dataset_mcm_prepid(dataset: str) -> Optional[str]:
+def _dataset_mcm_prepid(dataset: str,
+                        das: Optional[Dict[str, Any]] = None) -> Optional[str]:
     """
     The McM prepid that produced `dataset`: McM's requests/produces first,
     then DAS (`dasgoclient -query="mcm dataset=..."`). DAS's McM service can
     return an empty record for a dataset McM knows, so it is the fallback.
     Returns None if both lookups answered and neither found one; if a lookup
     failed outright and neither found one, raises with the reasons, so the
-    caller's warning says why the walk stopped.
+    caller's warning says why the walk stopped. `das` holds keyword
+    arguments for the DAS lookup (remote_host, ssh_key, proxy).
     """
     errors = []
     # Looked up at call time so tests (or a site-specific resolver) can
     # replace the module-level functions.
     for name in ("_mcm_produces_prepid", "_dasgoclient_mcm_prepid"):
         try:
-            prepid = globals()[name](dataset)
+            if das and name == "_dasgoclient_mcm_prepid":
+                prepid = globals()[name](dataset, **das)
+            else:
+                prepid = globals()[name](dataset)
         except Exception as e:
             errors.append(f"{name.strip('_')}: {e}")
             continue
@@ -391,6 +403,10 @@ class MCMChainTool(BaseTool):
             terminal NanoAODSIM dataset). Resolved to a McM prepid via
             McM's requests/produces endpoint, or failing that
             `dasgoclient -query="mcm dataset=<dataset>"`.
+        remote_host / ssh_key / proxy_path: run that dasgoclient fallback
+            on a CMS login node over ssh (BatchMode: no password prompt);
+            proxy_path is a file on that host. McM itself is reached over
+            HTTPS from here.
         request_prepid: a McM request prepid to start from directly,
             skipping the DAS dataset lookup above (use when the dataset
             isn't registered in DBS yet, or the prepid is already known).
@@ -437,6 +453,19 @@ class MCMChainTool(BaseTool):
         default=None,
         description="With run_period: the generator fragment, relative to "
         "base_directory. An ExternalLHEProducer in it means the LHE chain."
+    )
+    remote_host: Optional[str] = RuntimeField(
+        default=None,
+        description="user@host or ~/.ssh/config alias of a CMS login node: "
+        "run the dasgoclient fallback there over ssh (BatchMode: no "
+        "password prompt). McM is reached from here either way."
+    )
+    ssh_key: Optional[str] = RuntimeField(
+        default=None, description="Private key for remote_host (optional).")
+    proxy_path: Optional[str] = RuntimeField(
+        default=None,
+        description="Grid proxy for dasgoclient; with remote_host, a path on "
+        "that host. Default: the environment's."
     )
     # ================================================================ #
 
@@ -488,9 +517,12 @@ class MCMChainTool(BaseTool):
                            "lhe": bool(lhe),
                            "example_request": info["lhe" if lhe else "gen"]}
 
+        das = ({"remote_host": self.remote_host, "ssh_key": self.ssh_key,
+                "proxy": self.proxy_path}
+               if self.remote_host or self.proxy_path else None)
         try:
             start_prepid = (period_info.get("example_request") or self.request_prepid
-                            or _dataset_mcm_prepid(self.dataset))
+                            or _dataset_mcm_prepid(self.dataset, das=das))
         except Exception as e:
             return json.dumps({
                 "status": "error",
@@ -507,7 +539,13 @@ class MCMChainTool(BaseTool):
             }, indent=2)
 
         try:
-            chain, warnings = _walk_and_parse_chain(start_prepid)
+            if das:
+                chain, warnings = _walk_and_parse_chain(
+                    start_prepid,
+                    resolve_parent_fn=lambda filein: _resolve_parent_prepid(
+                        filein, lambda d: _dataset_mcm_prepid(d, das=das)))
+            else:
+                chain, warnings = _walk_and_parse_chain(start_prepid)
         except Exception as e:
             return json.dumps({
                 "status": "error",

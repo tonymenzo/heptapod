@@ -1556,9 +1556,14 @@ def test_remote_submit_rsyncs_flat_and_exports_proxy(tmp_path: Path):
         stdout = "2 job(s) submitted to cluster 4242."
         stderr = ""
 
+    class _Probe:
+        returncode = 0
+        stdout = "@@END\n"     # remote_dir is empty
+        stderr = ""
+
     def fake_run(cmd, **kwargs):
         calls.append(list(cmd))
-        return _Done()
+        return _Probe() if "@@END" in cmd[-1] else _Done()
 
     cfg = _write_cfg(tmp_path)
     original = mod.subprocess.run
@@ -1585,6 +1590,193 @@ def test_remote_submit_rsyncs_flat_and_exports_proxy(tmp_path: Path):
     assert "transfer_input_files    = step1_cfg.py" in Path(
         result["written"]["jdl"]).read_text()
     print("[OK] test_remote_submit_rsyncs_flat_and_exports_proxy")
+
+
+class _Proc:
+    """A CompletedProcess stand-in."""
+    def __init__(self, stdout="", returncode=0, stderr=""):
+        self.stdout, self.returncode, self.stderr = stdout, returncode, stderr
+
+
+def _fake_remote(probe_stdout="@@END\n", probe_rc=0, calls=None):
+    """ssh/rsync stand-in for a remote submission: probe, prep, rsync, submit."""
+    def fake(cmd, **kw):
+        if calls is not None:
+            calls.append(list(cmd))
+        if cmd[0] == "ssh" and "@@END" in cmd[-1]:
+            return _Proc(probe_stdout, probe_rc,
+                         "" if probe_rc == 0 else "Permission denied")
+        if cmd[0] == "ssh" and "condor_submit" in cmd[-1]:
+            return _Proc("1 job(s) submitted to cluster 5150.")
+        return _Proc()
+    return fake
+
+
+def _remote_submit_call(tmp_path, **extra):
+    cfg = _write_cfg(tmp_path)
+    args = dict(cfg_file=str(cfg), cmssw_release="CMSSW_12_4_8",
+                scram_arch="el8_amd64_gcc10", submit=True,
+                remote_host="lpc", proxy_path="/home/u/x509up",
+                allow_nonshared_submit_dir=True)
+    args.update(extra)
+    orig = mod._probe_proxy
+    mod._probe_proxy = lambda proxy, ssh=None, now=None: _fake_info(150, 150)
+    try:
+        return CMSSWJobSubmitTool(base_directory=str(tmp_path)).execute(**args)
+    finally:
+        mod._probe_proxy = orig
+
+
+def test_remote_dir_is_one_per_job_dir_and_recorded(tmp_path: Path):
+    """Default remote_dir follows job_dir; it is claimed and recorded."""
+    calls = []
+    original = mod.subprocess.run
+    mod.subprocess.run = _fake_remote(calls=calls)
+    try:
+        r = json.loads(_remote_submit_call(tmp_path, job_dir="prod/zee"))
+    finally:
+        mod.subprocess.run = original
+    assert r["cluster_id"] == "5150", r
+    assert r["remote"]["dir"] == "~/heptapod_jobs/prod/zee"
+    rsync = [c for c in calls if c[0] == "rsync"][0]
+    assert rsync[-1] == "lpc:~/heptapod_jobs/prod/zee/"
+    prep = [c[-1] for c in calls if c[0] == "ssh" and "mkdir -p" in c[-1]][0]
+    assert mod.REMOTE_ORIGIN in prep and str(tmp_path / "prod" / "zee") in prep
+    rec = json.loads((tmp_path / "prod" / "zee" / mod.SUBMISSION_RECORD).read_text())
+    assert rec["remote_host"] == "lpc"
+    assert rec["remote_dir"] == "~/heptapod_jobs/prod/zee"
+    print("[OK] test_remote_dir_is_one_per_job_dir_and_recorded")
+
+
+def test_remote_dir_of_another_submission_is_refused(tmp_path: Path):
+    """A remote_dir with another job_dir's submit.jdl: refused, nothing written."""
+    taken = "@@JDL\n@@ORIGIN laptop:/elsewhere/jobs\n@@END\n"
+    calls = []
+    original = mod.subprocess.run
+    mod.subprocess.run = _fake_remote(taken, calls=calls)
+    try:
+        out = _remote_submit_call(tmp_path, job_dir="j1", remote_dir="~/shared")
+        assert out.startswith("Error:") and "allow_remote_dir_reuse" in out, out
+        assert not (tmp_path / "j1").exists()
+        assert not any(c[0] == "rsync" for c in calls)
+        r = json.loads(_remote_submit_call(
+            tmp_path, job_dir="j1", remote_dir="~/shared",
+            allow_remote_dir_reuse=True))
+        assert r["cluster_id"] == "5150", r
+    finally:
+        mod.subprocess.run = original
+    print("[OK] test_remote_dir_of_another_submission_is_refused")
+
+
+def test_remote_dir_own_claim_is_accepted(tmp_path: Path):
+    """The directory this job_dir claimed earlier is not 'another submission'."""
+    mine = mod._remote_origin(str(tmp_path / "j2"))
+    original = mod.subprocess.run
+    mod.subprocess.run = _fake_remote(f"@@JDL\n@@ORIGIN {mine}\n@@END\n")
+    try:
+        r = json.loads(_remote_submit_call(tmp_path, job_dir="j2"))
+    finally:
+        mod.subprocess.run = original
+    assert r["cluster_id"] == "5150", r
+    print("[OK] test_remote_dir_own_claim_is_accepted")
+
+
+def test_remote_dir_unchecked_is_refused_before_writing(tmp_path: Path):
+    """ssh failing, or output without the end marker: refuse, write nothing."""
+    original = mod.subprocess.run
+    try:
+        for stdout, rc in (("", 255), ("motd only\n", 0)):
+            mod.subprocess.run = _fake_remote(stdout, rc)
+            out = _remote_submit_call(tmp_path, job_dir="j3")
+            assert out.startswith("Error:") and "Cannot check remote_dir" in out, out
+            assert not (tmp_path / "j3").exists()
+
+        def timeout(cmd, **kw):
+            raise subprocess.TimeoutExpired(cmd, 60)
+        mod.subprocess.run = timeout
+        out = _remote_submit_call(tmp_path, job_dir="j3")
+        assert "timed out" in out and not (tmp_path / "j3").exists()
+    finally:
+        mod.subprocess.run = original
+    out = _remote_submit_call(tmp_path, job_dir="j3", remote_dir="~/a b;rm")
+    assert out.startswith("Error:") and "Bad remote_dir" in out
+    print("[OK] test_remote_dir_unchecked_is_refused_before_writing")
+
+
+def _remote_status_fixture(tmp_path: Path, record_extra=None):
+    job_dir = tmp_path / "jobs"
+    (job_dir / "logs").mkdir(parents=True)
+    rec = {"state": "submitted", "cluster_id": "77", "host": "laptop",
+           "remote_host": "lpc", "remote_dir": "~/heptapod_jobs/jobs"}
+    rec.update(record_extra or {})
+    (job_dir / mod.SUBMISSION_RECORD).write_text(json.dumps(rec))
+    return job_dir
+
+
+def test_status_tool_fetches_remote_logs_from_record(tmp_path: Path):
+    """job_dir alone: host, dir and cluster from the record; logs rsynced back."""
+    job_dir = _remote_status_fixture(tmp_path)
+    calls = []
+
+    def fake(cmd, **kw):
+        calls.append(list(cmd))
+        if cmd[0] == "rsync":
+            dest = Path(cmd[-1])
+            (dest / "job.77.0.out").write_text(_GENXSEC_LHE)
+            (dest / "job.77.1.out").write_text(_GENXSEC_LHE)
+            return _Proc()
+        if "condor_history" in cmd[-1]:
+            return _Proc("0 4 0 100 slot1@wn1\n1 4 0 100 slot1@wn2\n")
+        return _Proc("")                     # condor_q: queue empty
+    original = mod.subprocess.run
+    mod.subprocess.run = fake
+    try:
+        r = json.loads(CondorJobStatusTool(base_directory=str(tmp_path)).execute(
+            job_dir="jobs"))
+    finally:
+        mod.subprocess.run = original
+    assert r["cluster_id"] == "77"
+    assert all(c[-2] == "lpc" for c in calls if c[0] == "ssh")
+    rsync = [c for c in calls if c[0] == "rsync"][0]
+    assert rsync[-2] == "lpc:~/heptapod_jobs/jobs/logs/"
+    assert rsync[-1] == str(job_dir / "logs") + "/"
+    assert "job.77.*" in rsync
+    assert r["remote_logs"]["fetched"] is True
+    assert r["generator"]["jobs_reporting"] == 2, r
+    print("[OK] test_status_tool_fetches_remote_logs_from_record")
+
+
+def test_status_tool_remote_log_copy_failures(tmp_path: Path):
+    """rsync failing is False, a timeout None; the status itself still answers."""
+    _remote_status_fixture(tmp_path, {"remote_dir": None})   # an older record
+    original = mod.subprocess.run
+    try:
+        seen = []
+
+        def failing(cmd, **kw):
+            if cmd[0] == "rsync":
+                seen.append(cmd[-2])
+                return _Proc(returncode=23, stderr="No such file or directory")
+            return _Proc("0 2 undefined\n")
+        mod.subprocess.run = failing
+        r = json.loads(CondorJobStatusTool(base_directory=str(tmp_path)).execute(
+            job_dir="jobs", include_history=False))
+        assert r["status"] == "ok" and r["counts"] == {"running": 1}
+        assert r["remote_logs"]["fetched"] is False
+        assert "No such file" in r["remote_logs"]["error"]
+        assert seen == ["lpc:~/heptapod_jobs/logs/"]       # the old default
+
+        def slow(cmd, **kw):
+            if cmd[0] == "rsync":
+                raise subprocess.TimeoutExpired(cmd, 300)
+            return _Proc("0 2 undefined\n")
+        mod.subprocess.run = slow
+        r = json.loads(CondorJobStatusTool(base_directory=str(tmp_path)).execute(
+            job_dir="jobs", include_history=False))
+        assert r["status"] == "ok" and r["remote_logs"]["fetched"] is None
+    finally:
+        mod.subprocess.run = original
+    print("[OK] test_status_tool_remote_log_copy_failures")
 
 
 # ====================================================================== #
@@ -1865,6 +2057,12 @@ def main():
         test_tool_premix_needs_voms,
         test_tool_remote_proxy_probed_only_on_submit,
         test_tool_anchors_relative_proxy_path,
+        test_remote_dir_is_one_per_job_dir_and_recorded,
+        test_remote_dir_of_another_submission_is_refused,
+        test_remote_dir_own_claim_is_accepted,
+        test_remote_dir_unchecked_is_refused_before_writing,
+        test_status_tool_fetches_remote_logs_from_record,
+        test_status_tool_remote_log_copy_failures,
     ]
 
     print("=" * 70)

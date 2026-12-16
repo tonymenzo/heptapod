@@ -159,6 +159,75 @@ def test_das_helper_parses_lines_and_raises_on_failure():
     print("[OK] test_das_helper_parses_lines_and_raises_on_failure")
 
 
+class _Proc:
+    def __init__(self, rc=0, out="", err=""):
+        self.returncode, self.stdout, self.stderr = rc, out, err
+
+
+def test_das_remote_sources_cms_env_and_exports_proxy():
+    """remote_host: one ssh call, cmsset_default.sh sourced, proxy exported."""
+    from tools.remote_exec import RemoteUnreachable
+    original = mod.subprocess.run
+    seen = []
+    try:
+        def ok(cmd, **kw):
+            seen.append(cmd)
+            return _Proc(0, "a\n")
+        mod.subprocess.run = ok
+        assert _das("file block=/x/y/z#1", remote_host="lpc",
+                    proxy="/home/u/x509up") == ["a"]
+        cmd = seen[0]
+        assert cmd[0] == "ssh" and "BatchMode=yes" in cmd and cmd[-2] == "lpc"
+        remote = cmd[-1]
+        assert remote.startswith(f"source {mod.CMSSET_DEFAULT} >/dev/null 2>&1; ")
+        assert "export X509_USER_PROXY=/home/u/x509up; " in remote
+        assert remote.endswith("dasgoclient -query 'file block=/x/y/z#1'")
+
+        mod.subprocess.run = lambda cmd, **kw: _Proc(255, "", "Permission denied")
+        try:
+            _das("q", remote_host="lpc")
+        except RemoteUnreachable as e:
+            assert "ssh to lpc failed" in str(e) and "Permission denied" in str(e)
+        else:
+            raise AssertionError("expected RemoteUnreachable")
+
+        mod.subprocess.run = lambda cmd, **kw: _Proc(127, "", "dasgoclient: not found")
+        try:
+            _das("q", remote_host="lpc")
+        except RuntimeError as e:
+            assert "not found on lpc" in str(e)
+        else:
+            raise AssertionError("expected RuntimeError")
+    finally:
+        mod.subprocess.run = original
+    print("[OK] test_das_remote_sources_cms_env_and_exports_proxy")
+
+
+def test_tool_remote_queries_there_and_writes_here():
+    """The tool's queries go over ssh; the list is written under base_directory."""
+    original = mod.subprocess.run
+    hosts = []
+
+    def fake(cmd, **kw):
+        hosts.append(cmd[-2] if cmd[0] == "ssh" else None)
+        query = cmd[-1]
+        if "block dataset=" in query:
+            return _Proc(0, BLOCK_A + "\n")
+        return _Proc(0, "\n".join(FILES[BLOCK_A]) + "\n")
+    mod.subprocess.run = fake
+    try:
+        with tempfile.TemporaryDirectory() as tmp:
+            res = json.loads(PremixFileListTool(base_directory=tmp).execute(
+                dataset=DATASET, site="T1_US_FNAL_Disk", out_path="premix.txt",
+                remote_host="lpc", proxy_path="/home/u/x509up"))
+            assert res["status"] == "ok" and res["n_files"] == 3, res
+            assert Path(tmp, "premix.txt").read_text().count("/store/") == 3
+    finally:
+        mod.subprocess.run = original
+    assert hosts and all(h == "lpc" for h in hosts)
+    print("[OK] test_tool_remote_queries_there_and_writes_here")
+
+
 def main():
     tests = [
         test_select_files_stops_querying_once_full,
@@ -169,6 +238,8 @@ def main():
         test_tool_rejects_bad_inputs,
         test_missing_dasgoclient_is_a_clear_error,
         test_das_helper_parses_lines_and_raises_on_failure,
+        test_das_remote_sources_cms_env_and_exports_proxy,
+        test_tool_remote_queries_there_and_writes_here,
     ]
     ok = True
     for t in tests:

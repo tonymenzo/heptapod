@@ -288,9 +288,10 @@ def test_dasgoclient_junk_output_is_not_a_prepid():
     """dasgoclient's DAS-side failure text must raise, not come back as a prepid."""
     import subprocess
     import tools.central_production.mcm_chain as m
+    import tools.remote_exec as rx     # runs the command
 
-    original_run = m.subprocess.run
-    m.subprocess.run = lambda *a, **k: subprocess.CompletedProcess(
+    original_run = rx.subprocess.run
+    rx.subprocess.run = lambda *a, **k: subprocess.CompletedProcess(
         a[0], 0, stdout=_DAS_JSONPARSER_FAILURE + "\n", stderr="")
     try:
         try:
@@ -299,11 +300,11 @@ def test_dasgoclient_junk_output_is_not_a_prepid():
             assert "no McM prepid" in str(e) and "jsonparser failure" in str(e)
         else:
             raise AssertionError("junk dasgoclient output was accepted as a prepid")
-        m.subprocess.run = lambda *a, **k: subprocess.CompletedProcess(
+        rx.subprocess.run = lambda *a, **k: subprocess.CompletedProcess(
             a[0], 0, stdout=f"{MINI_PREPID}\n", stderr="")
         assert m._dasgoclient_mcm_prepid("/X/Y/MINIAODSIM") == MINI_PREPID
     finally:
-        m.subprocess.run = original_run
+        rx.subprocess.run = original_run
     print("[OK] test_dasgoclient_junk_output_is_not_a_prepid")
 
 
@@ -477,6 +478,42 @@ def test_cms_skills_are_not_gated_on_other_software():
     print("[OK] test_cms_skills_are_not_gated_on_other_software")
 
 
+def test_tool_remote_host_reaches_the_das_fallback(tmp_path):
+    """remote_host reaches the DAS lookup, for the dataset and for parents."""
+    import tools.central_production.mcm_chain as m
+
+    das_calls = []
+
+    def fake_das(dataset, timeout=60.0, **where):
+        das_calls.append((dataset, where))
+        return "TOP-Run3Summer22EENanoAODv12-00001"
+
+    def fake_walk(prepid, resolve_parent_fn=None):
+        # The walk asks for a dbs: parent once, through the tool's resolver.
+        parent, _ = resolve_parent_fn("dbs:/A/B-v1/MINIAODSIM")
+        return [(prepid, {"steps": [{"mcm_prepid": prepid, "step": "NANO",
+                                     "parse_status": "ok"}]})], []
+
+    saved = (m._dasgoclient_mcm_prepid, m._mcm_produces_prepid,
+             m._walk_and_parse_chain)
+    m._dasgoclient_mcm_prepid = fake_das
+    m._mcm_produces_prepid = lambda dataset, timeout=30.0: None
+    m._walk_and_parse_chain = fake_walk
+    try:
+        out = json.loads(MCMChainTool(base_directory=str(tmp_path)).execute(
+            dataset="/X/Y-v1/NANOAODSIM", remote_host="lpc",
+            proxy_path="/home/u/x509up"))
+    finally:
+        (m._dasgoclient_mcm_prepid, m._mcm_produces_prepid,
+         m._walk_and_parse_chain) = saved
+    assert out["status"] == "ok", out
+    assert [d for d, _ in das_calls] == ["/X/Y-v1/NANOAODSIM", "/A/B-v1/MINIAODSIM"]
+    for _, where in das_calls:
+        assert where == {"remote_host": "lpc", "ssh_key": None,
+                         "proxy": "/home/u/x509up"}, where
+    print("[OK] test_tool_remote_host_reaches_the_das_fallback")
+
+
 def main():
     import tempfile
 
@@ -509,7 +546,8 @@ def main():
 
     with tempfile.TemporaryDirectory() as tmp_dir:
         for test in (test_mcm_chain_tool_end_to_end, test_mcm_chain_tool_walks_past_broken_das,
-                     test_run_period_picks_the_chain):
+                     test_run_period_picks_the_chain,
+                     test_tool_remote_host_reaches_the_das_fallback):
             sub = Path(tmp_dir) / test.__name__
             sub.mkdir()
             try:

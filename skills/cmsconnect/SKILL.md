@@ -25,18 +25,24 @@ as guarantees.
 
 ## Submitting over ssh
 
-Use `CMSSWJobSubmitTool(remote_host="user@login.example.org", ssh_key=...,
-remote_dir=...)`. It rsyncs a flat job directory, creates `logs/`, and runs
-`condor_submit` there. Two things that fail without a clear message:
+Use `CMSSWJobSubmitTool(remote_host="user@login.example.org", ssh_key=...)`.
+It rsyncs a flat job directory into `remote_dir` (default
+`~/heptapod_jobs/<job_dir>`, one per job_dir), creates `logs/`, and runs
+`condor_submit` there. It refuses a `remote_dir` that holds another job_dir's
+`submit.jdl`. The `remote_host` section of the `condor` skill has the rest.
+Two things that fail without a clear message:
 
 - **The proxy.** Ship one with `proxy_path`, and make the remote command
   export `X509_USER_PROXY` to the *copied* proxy. Without it the wrapper
   around `condor_submit` may refuse with a generic "failed to create proxy".
   The tool warns if `remote_host` is set and `proxy_path` is not.
-- **Key auth only.** Every ssh call uses `BatchMode=yes`; a password prompt
-  becomes a failure, not a hang.
+- **No password prompts.** Every ssh call uses `BatchMode=yes`; a key, a
+  Kerberos ticket or an open ControlMaster connection works, and a password
+  prompt becomes a failure, not a hang.
 
-Check on the cluster with `CondorJobStatusTool(remote_host=...)`. Useful
+Check on the cluster with `CondorJobStatusTool(job_dir=...)`: it takes
+`remote_host` and `remote_dir` from the submission record and copies the
+cluster's logs back, so the cross section and error tails work. Useful
 options: `wait_seconds` (bounded polling — keep it under your agent's per-call
 timeout and call again), `tail_running=N` (live stdout via `condor_tail`;
 stdout only, other files are not permitted), and finished-job exit codes and

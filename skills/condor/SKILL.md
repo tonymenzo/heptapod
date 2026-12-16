@@ -1,7 +1,7 @@
 ---
 name: condor
 bundle: condor
-description: Run CMSSW work on HTCondor rather than interactively — the default for any cmsRun job past a quick check. Use whenever the user mentions condor, condor_submit, condor_q, batch jobs, JDL/submit files, grid/farm submission, splitting a production across jobs, or asks why a batch job is held, idle, or produced identical events. Also use proactively before running cmsRun for more than a few hundred events, before a multi-step GEN-SIM → NanoAOD chain, and whenever a job needs a file from a personal work area — the worker node cannot see /uscms_data, $HOME, or POSIX EOS, which is the single most common cause of batch failures that never occur interactively.
+description: Run CMSSW work on HTCondor rather than interactively — the default for any cmsRun job past a quick check. Use whenever the user mentions condor, condor_submit, condor_q, batch jobs, JDL/submit files, grid/farm submission, splitting a production across jobs, or asks why a batch job is held, idle, or produced identical events. Also use proactively before running cmsRun for more than a few hundred events, before a multi-step GEN-SIM → NanoAOD chain, when the tool server runs on a laptop and condor is on a login node reached over ssh (remote_host, e.g. an ~/.ssh/config alias for cmslpc), and whenever a job needs a file from a personal work area — the worker node cannot see /uscms_data, $HOME, or POSIX EOS, which is the single most common cause of batch failures that never occur interactively.
 ---
 
 # Running CMSSW on HTCondor
@@ -241,6 +241,34 @@ schedd. With `job_dir`, the tool also reads HTCondor's own job log
 after the jobs have left the queue. If `condor_q` sees nothing but the log has
 jobs that never ended, `done` stays false and the note says the cluster is on
 another schedd. Pass `schedd_name` (reported by `condor_submit`) to query it.
+
+### From a laptop: `remote_host`
+
+The tool server can run on a laptop while condor runs on a login node. Pass
+`remote_host`, either `user@host` or an `~/.ssh/config` alias such as `lpc`:
+
+- The job files are written locally, then rsynced flat into `remote_dir`,
+  which defaults to `~/heptapod_jobs/<job_dir>`: one directory per job_dir.
+  `submit=True` checks that directory over ssh first and refuses one that
+  holds another job_dir's `submit.jdl`, because condor reads the wrapper there
+  at each job start and that cluster's idle jobs would run the new one.
+- `proxy_path` names a proxy **on the remote host**; the tool copies no
+  credentials. Make it beforehand:
+  `ssh -t lpc 'voms-proxy-init -rfc -voms cms -valid 192:00'`.
+- ssh runs with `BatchMode=yes`, so any login that needs no prompt works: a
+  Kerberos ticket from `kinit` on the laptop, a key, or an open ControlMaster
+  connection. A password prompt is a failure, not a hang.
+- `CondorJobStatusTool(job_dir=...)` takes `remote_host` and `remote_dir` from
+  the submission record and rsyncs `logs/job.<cluster>.*` back into
+  `job_dir/logs` before reading them, so the job log, error tails and cross
+  section work as for a local cluster. Check `remote_logs.fetched`: `false`
+  means the logs shown are stale or missing, not that the jobs wrote none.
+- `PremixFileListTool` and `MCMChainTool` take the same `remote_host` and run
+  `dasgoclient` there, after sourcing `cmsset_default.sh`.
+
+Still local: the input-path checks (anything under `/uscms_data`, `$HOME` or
+POSIX EOS) look at the laptop's disk, and the `use_condor=False` run script
+needs `cmssw-el8` and cvmfs on the machine that runs it.
 
 Debugging by hand:
 

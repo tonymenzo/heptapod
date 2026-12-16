@@ -33,19 +33,34 @@ from typing import Any, Callable, Dict, List, Optional
 from orchestral.tools.base.tool import BaseTool
 from orchestral.tools.base.field_utils import RuntimeField, StateField
 
+from tools.remote_exec import run as _run_cmd
+
 SCHEMA_VERSION = "premix-files-1.0"
 
 _DEFAULT_REDIRECTOR = "root://cmsxrootd.fnal.gov/"
 _DATASET_RE = re.compile(r"^/[^/\s]+/[^/\s]+/[^/\s]+$")
 _BLOCK_RE = re.compile(r"^/[^/\s]+/[^/\s]+/[^/\s]+#[0-9a-fA-F-]+$")
 _LFN_RE = re.compile(r"^/store/\S+\.root$")
+# Sourced before dasgoclient on a remote host: a non-interactive ssh shell
+# has not set up the CMS environment.
+CMSSET_DEFAULT = "/cvmfs/cms.cern.ch/cmsset_default.sh"
 
 
-def _das(query: str, timeout: float = 120.0) -> List[str]:
-    """Run one dasgoclient query; one non-empty line per result."""
-    completed = subprocess.run(
-        ["dasgoclient", "-query", query],
-        capture_output=True, text=True, timeout=timeout)
+def _das(query: str, timeout: float = 120.0, remote_host: Optional[str] = None,
+         ssh_key: Optional[str] = None, proxy: Optional[str] = None) -> List[str]:
+    """
+    Run one dasgoclient query, here or on remote_host; one non-empty line
+    per result. Remote failures of ssh itself raise RemoteUnreachable (a
+    RuntimeError).
+    """
+    completed = _run_cmd(
+        ["dasgoclient", "-query", query], remote_host=remote_host,
+        ssh_key=ssh_key, proxy=proxy,
+        setup=CMSSET_DEFAULT if remote_host else None, timeout=timeout)
+    if remote_host and completed.returncode == 127:
+        raise RuntimeError(
+            f"dasgoclient not found on {remote_host} after sourcing "
+            f"{CMSSET_DEFAULT}: {completed.stderr.strip()[:300]}")
     if completed.returncode != 0:
         raise RuntimeError(
             f"dasgoclient failed for {query!r}: {completed.stderr.strip()}")
@@ -90,7 +105,10 @@ class PremixFileListTool(BaseTool):
     files that are really resident at the site you read from.
 
     Needs `dasgoclient` on PATH (`source /cvmfs/cms.cern.ch/cmsset_default.sh`
-    then `export PATH=$PATH:/cvmfs/cms.cern.ch/common`). Reading the files
+    then `export PATH=$PATH:/cvmfs/cms.cern.ch/common`), or remote_host: a
+    CMS login node where the query runs over ssh (cmsset_default.sh is
+    sourced there first; proxy_path is a proxy file on that host). The list
+    is written here either way. Reading the files
     later needs a grid proxy; some sites' data servers also need
     XrdSecGSISRVNAMES='*' (CMSSWJobSubmitTool's chain wrapper sets it).
 
@@ -102,6 +120,8 @@ class PremixFileListTool(BaseTool):
         redirector: xrootd prefix to put in front of each /store path. The
             redirector should be one that can serve that site.
         max_blocks: optional cap on blocks examined.
+        remote_host / ssh_key / proxy_path: run dasgoclient on this host
+            over ssh (BatchMode: no password prompt).
 
     Output (JSON): status, n_blocks, n_files, out_path, first_files, and a
     reminder of how to use it.
@@ -124,6 +144,17 @@ class PremixFileListTool(BaseTool):
         "(then pass premix_prefix to CMSSWJobSubmitTool).")
     max_blocks: Optional[int] = RuntimeField(
         default=None, description="Optional cap on blocks examined.")
+    remote_host: Optional[str] = RuntimeField(
+        default=None,
+        description="user@host or ~/.ssh/config alias of a CMS login node: "
+        "run dasgoclient there over ssh (BatchMode: no password prompt). "
+        "The list is still written under base_directory.")
+    ssh_key: Optional[str] = RuntimeField(
+        default=None, description="Private key for remote_host (optional).")
+    proxy_path: Optional[str] = RuntimeField(
+        default=None,
+        description="Grid proxy for dasgoclient (X509_USER_PROXY); with "
+        "remote_host, a path on that host. Default: the environment's.")
     # ================================================================ #
 
     # ========================= State fields ========================= #
@@ -169,9 +200,11 @@ class PremixFileListTool(BaseTool):
                 error="Path outside sandbox",
                 reason=f"{self.out_path!r} resolves outside base_directory.")
 
+        where = dict(remote_host=self.remote_host, ssh_key=self.ssh_key,
+                     proxy=self.proxy_path)
         blocks_fn = self._blocks_fn or (
-            lambda d, s: _das(f"block dataset={d} site={s}"))
-        files_fn = self._files_fn or (lambda b: _das(f"file block={b}"))
+            lambda d, s: _das(f"block dataset={d} site={s}", **where))
+        files_fn = self._files_fn or (lambda b: _das(f"file block={b}", **where))
 
         try:
             blocks = [b for b in blocks_fn(self.dataset, self.site)
@@ -179,7 +212,8 @@ class PremixFileListTool(BaseTool):
         except FileNotFoundError:
             return self.format_error(
                 error="dasgoclient not found",
-                reason="dasgoclient is not on PATH.",
+                reason=("ssh is not on PATH." if self.remote_host
+                        else "dasgoclient is not on PATH."),
                 suggestion="source /cvmfs/cms.cern.ch/cmsset_default.sh; "
                            "export PATH=$PATH:/cvmfs/cms.cern.ch/common")
         except (RuntimeError, subprocess.TimeoutExpired) as e:

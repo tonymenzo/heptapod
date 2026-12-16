@@ -36,6 +36,8 @@ from typing import Any, Dict, List, Optional, Tuple
 from orchestral.tools.base.tool import BaseTool
 from orchestral.tools.base.field_utils import RuntimeField, StateField
 
+from tools.remote_exec import ssh_base as _ssh_base
+
 SCHEMA_VERSION = "cmssw-condor-1.0"
 
 # SCRAM_ARCH prefix -> (apptainer image, human-readable OS). The image is what
@@ -1014,17 +1016,25 @@ class CMSSWJobSubmitTool(BaseTool):
         default=3, description="max_retries for the cluster.")
     remote_host: Optional[str] = RuntimeField(
         default=None,
-        description="user@host of a remote submit node (e.g. a CMS Connect "
-        "login node). Files are written locally, rsynced FLAT to remote_dir, "
-        "and condor_submit is run over ssh with BatchMode (key auth only; "
-        "no password prompt). proxy_path then names a proxy file ON THE "
-        "REMOTE HOST: this tool does not copy credentials for you.",
+        description="user@host, or an ~/.ssh/config alias, of a remote "
+        "submit node (an LPC or CMS Connect login node). Files are written "
+        "locally, rsynced FLAT to remote_dir, and condor_submit is run over "
+        "ssh with BatchMode: no password prompt, so a key, a Kerberos ticket "
+        "or an open ControlMaster connection. proxy_path then names a proxy "
+        "file ON THE REMOTE HOST: this tool does not copy credentials for you.",
     )
     remote_dir: Optional[str] = RuntimeField(
         default=None,
         description="Submit directory on remote_host (must be on storage the "
-        "remote schedd can read, normally the remote home). Default "
-        "~/heptapod_jobs.",
+        "remote schedd can read). One per job_dir; default "
+        "~/heptapod_jobs/<job_dir relative to base_directory>. Letters, "
+        "digits and _ . / + - only, with an optional leading ~.",
+    )
+    allow_remote_dir_reuse: bool = RuntimeField(
+        default=False,
+        description="Submit into a remote_dir that holds another job_dir's "
+        "submit.jdl. Its idle jobs would then run this wrapper: only for a "
+        "directory whose cluster is finished or removed.",
     )
     ssh_key: Optional[str] = RuntimeField(
         default=None, description="Private key for remote_host (optional).")
@@ -1254,6 +1264,44 @@ class CMSSWJobSubmitTool(BaseTool):
                                "allow_nonshared_submit_dir=True.",
                 )
 
+        rdir: Optional[str] = None
+        if self.remote_host:
+            rdir = self.remote_dir or _default_remote_dir(
+                job_dir, self.base_directory)
+            if not _REMOTE_DIR_RE.match(rdir) or ".." in rdir.split("/"):
+                return self.format_error(
+                    error="Bad remote_dir",
+                    reason=f"{rdir!r}: use letters, digits and _ . / + - "
+                           "only (an optional leading ~), and no '..'.",
+                    context="Nothing was written or submitted.")
+        if self.remote_host and self.use_condor and self.submit:
+            # The remote directory, too, holds one cluster: checked before
+            # anything is written here or copied there.
+            found, why = _probe_remote_dir(self.remote_host, rdir, self.ssh_key)
+            if found is None:
+                return self.format_error(
+                    error="Cannot check remote_dir",
+                    reason=f"{self.remote_host}:{rdir}: {why}.",
+                    context="Nothing was written or submitted.",
+                    suggestion=f"Check that `ssh {self.remote_host} true` "
+                               "works without a prompt (kinit; keys), then "
+                               "retry.")
+            mine = _remote_origin(job_dir)
+            if (found["has_jdl"] and found["origin"] != mine
+                    and not self.allow_remote_dir_reuse):
+                return self.format_error(
+                    error="remote_dir holds another submission",
+                    reason=f"{self.remote_host}:{rdir} already has a "
+                           "submit.jdl, from "
+                           f"{found['origin'] or 'an unrecorded job_dir'}. "
+                           "Condor reads the wrapper there at each job "
+                           "start, so its idle jobs would run this one's.",
+                    context="Nothing was written or submitted.",
+                    suggestion="Leave remote_dir unset (one directory per "
+                               "job_dir) or name an empty one. Only if that "
+                               "cluster is finished or removed, pass "
+                               "allow_remote_dir_reuse=True.")
+
         os.makedirs(os.path.join(job_dir, "logs"), exist_ok=True)
 
         output_files = list(self.output_files or ["step1.root"])
@@ -1423,7 +1471,6 @@ class CMSSWJobSubmitTool(BaseTool):
         written["jdl"] = jdl_path
 
         if remote:
-            rdir = self.remote_dir or "~/heptapod_jobs"
             ssh = _ssh_base(self.remote_host, self.ssh_key)
             submit_command = (
                 f"rsync -a <files> {self.remote_host}:{rdir}/ && "
@@ -1437,8 +1484,7 @@ class CMSSWJobSubmitTool(BaseTool):
         result["written"] = written
         result["submit_command"] = submit_command
         if remote:
-            result["remote"] = {"host": self.remote_host,
-                                "dir": self.remote_dir or "~/heptapod_jobs"}
+            result["remote"] = {"host": self.remote_host, "dir": rdir}
 
         if proxy_info is not None:
             result["proxy"] = {k: (round(v, 1) if isinstance(v, float) else v)
@@ -1466,15 +1512,16 @@ class CMSSWJobSubmitTool(BaseTool):
                 "first_seed": first_seed, "last_seed": last_seed,
                 "n_jobs": n_jobs, "test": test, "generator_cfg": generator_cfg,
                 "remote_host": self.remote_host or None,
+                "remote_dir": rdir,
             }
             _write_record(record_path, record)
             queued: Optional[bool] = None    # None: cannot tell
             try:
                 if remote:
                     completed = _remote_submit(
-                        self.remote_host, self.remote_dir or "~/heptapod_jobs",
-                        self.ssh_key, proxy,
-                        [wrapper_path, jdl_path] + all_inputs)
+                        self.remote_host, rdir, self.ssh_key, proxy,
+                        [wrapper_path, jdl_path] + all_inputs,
+                        origin=_remote_origin(job_dir))
                 else:
                     completed = _run_condor_cmd(
                         ["condor_submit", "submit.jdl"],
@@ -1659,16 +1706,66 @@ def _proxy_findings(info: Dict[str, Any], need_h: float,
     return blocking, advisory
 
 
-def _ssh_base(host: str, key: Optional[str] = None) -> List[str]:
-    """ssh argv prefix. BatchMode: a password prompt would hang the agent."""
-    cmd = ["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=30"]
-    if key:
-        cmd += ["-i", os.path.expanduser(key)]
-    return cmd + [host]
+
+
+# Remote submit directories. Every job_dir gets its own, because the files
+# land there FLAT under fixed names (run_cmssw.sh, submit.jdl) and condor
+# reads the wrapper from it when each job starts: two submissions sharing one
+# directory would run each other's wrapper. The origin file names the job_dir
+# that owns the directory.
+REMOTE_JOBS_ROOT = "~/heptapod_jobs"
+REMOTE_ORIGIN = ".heptapod_origin"
+# remote_dir goes into remote shell commands unquoted, so that ~ expands:
+# allow only characters that need no quoting.
+_REMOTE_DIR_RE = re.compile(r"^~?[A-Za-z0-9_./+-]*$")
+
+
+def _default_remote_dir(job_dir: str, base_directory: str) -> str:
+    """REMOTE_JOBS_ROOT/<job_dir relative to the sandbox>, made shell-safe."""
+    rel = os.path.relpath(job_dir, base_directory)
+    if rel == "." or rel.startswith(".."):
+        rel = os.path.basename(os.path.normpath(job_dir)) or "job"
+    rel = re.sub(r"[^A-Za-z0-9_./+-]", "_", rel.replace(os.sep, "/"))
+    return f"{REMOTE_JOBS_ROOT}/{rel}"
+
+
+def _remote_origin(job_dir: str) -> str:
+    """Who owns a remote submit directory: this host and the local job_dir."""
+    return f"{os.uname().nodename}:{job_dir}"
+
+
+def _probe_remote_dir(host: str, rdir: str, key: Optional[str]
+                      ) -> Tuple[Optional[Dict[str, Any]], Optional[str]]:
+    """
+    Look at `rdir` on `host` before anything is copied there.
+
+    Returns ({"has_jdl": bool, "origin": str or None}, None), or
+    (None, reason) when the directory could not be checked -- ssh missing or
+    failing, a timeout, or output without the end marker.
+    """
+    script = (f"if test -e {rdir}/submit.jdl; then echo @@JDL; fi; "
+              f"if test -r {rdir}/{REMOTE_ORIGIN}; then "
+              f"printf '@@ORIGIN '; head -n 1 {rdir}/{REMOTE_ORIGIN}; fi; "
+              "echo @@END")
+    try:
+        done = subprocess.run(_ssh_base(host, key) + [script],
+                              capture_output=True, text=True, timeout=60)
+    except FileNotFoundError:
+        return None, "ssh is not on PATH"
+    except subprocess.TimeoutExpired:
+        return None, f"ssh to {host} timed out"
+    lines = [ln.strip() for ln in (done.stdout or "").splitlines()]
+    if done.returncode != 0 or "@@END" not in lines:
+        return None, (f"ssh to {host} failed (exit {done.returncode}): "
+                      f"{(done.stderr or '').strip()[:300]}")
+    origin = next((ln[len("@@ORIGIN "):] for ln in lines
+                   if ln.startswith("@@ORIGIN ")), None)
+    return {"has_jdl": "@@JDL" in lines, "origin": origin}, None
 
 
 def _remote_submit(host: str, rdir: str, key: Optional[str],
-                   proxy: Optional[str], files: List[str]
+                   proxy: Optional[str], files: List[str],
+                   origin: Optional[str] = None
                    ) -> subprocess.CompletedProcess:
     """
     rsync the job files FLAT into `rdir` on `host`, then condor_submit there.
@@ -1677,11 +1774,14 @@ def _remote_submit(host: str, rdir: str, key: Optional[str],
     `condor_submit` at some pools (CMS Connect) refuses to run in a
     non-interactive shell unless X509_USER_PROXY already points at a valid
     proxy -- it tries to create one and fails with "Failed to create proxy" --
-    so the export is part of the same remote command.
+    so the export is part of the same remote command. `origin` is written to
+    rdir/REMOTE_ORIGIN, claiming the directory for this job_dir.
     """
     ssh = _ssh_base(host, key)
+    claim = (f" && printf '%s\\n' {shlex.quote(origin)} > {rdir}/{REMOTE_ORIGIN}"
+             if origin else "")
     prep = subprocess.run(
-        ssh + [f"mkdir -p {rdir}/logs"],
+        ssh + [f"mkdir -p {rdir}/logs{claim}"],
         capture_output=True, text=True, timeout=60)
     if prep.returncode != 0:
         return prep
@@ -1741,14 +1841,20 @@ class CondorJobStatusTool(BaseTool):
     finished-job exit codes and wall times, live progress of running jobs, and
     the tail of a failing job's log.
 
-    Read-only. Note that at sites which load-balance across schedd hosts, a
-    plain `condor_q <cluster>` may not find a job submitted through a
-    different schedd -- pass schedd_name (condor_submit reports which one it
-    used) when a known-live cluster comes back empty.
+    Changes nothing on the cluster; for a remote submission it copies this
+    cluster's logs into job_dir/logs. At sites which load-balance across
+    schedd hosts, a plain `condor_q <cluster>` may not find a job submitted
+    through a different schedd -- pass schedd_name (condor_submit reports
+    which one it used) when a known-live cluster comes back empty.
 
-    Remote pools: set remote_host (user@login-node) and every condor command
-    runs there over ssh with BatchMode (key auth only). That is the same host
-    CMSSWJobSubmitTool(remote_host=...) submitted through.
+    Remote pools: every condor command runs on remote_host over ssh with
+    BatchMode (no password prompt: a key, a Kerberos ticket or an open
+    ControlMaster connection). With job_dir, remote_host and remote_dir are
+    read from CMSSWJobSubmitTool's record there, and this cluster's logs
+    (job.<cluster>.*) are rsynced from remote_dir/logs into job_dir/logs
+    before they are read, so the job log, error tails and cross section
+    work as for a local submission. `remote_logs` in the result says whether
+    the copy worked.
 
     Waiting: wait_seconds > 0 polls until the cluster has no idle, running,
     held-free work left or the time is up, then reports. Keep it below your
@@ -1759,9 +1865,12 @@ class CondorJobStatusTool(BaseTool):
     Input:
         cluster_id: the cluster to query.
         schedd_name: schedd host, if the cluster is not on the default one.
-        job_dir: directory holding logs/, for tailing a held job's stderr
-            (local submissions; for remote ones the logs are on remote_host).
-        remote_host / ssh_key: run the condor commands over ssh.
+        job_dir: the directory submitted from: its record supplies
+            cluster_id, remote_host and remote_dir; its logs/ supplies the
+            job log, error tails and cross section.
+        remote_host / remote_dir / ssh_key: run the condor commands over
+            ssh, and fetch logs from remote_dir/logs. Read from job_dir's
+            record when not given.
         wait_seconds / poll_seconds: bounded polling, see above.
         include_history: also report finished jobs (exit code, wall time, host).
         tail_running: lines of live stdout to show for up to 3 running jobs
@@ -1782,8 +1891,13 @@ class CondorJobStatusTool(BaseTool):
         description="Job directory containing logs/, for error-log tails.")
     remote_host: Optional[str] = RuntimeField(
         default=None,
-        description="user@host: run condor_q/condor_history/condor_tail on "
-        "this submit node over ssh (BatchMode, key auth).")
+        description="user@host or ~/.ssh/config alias: run condor_q/"
+        "condor_history/condor_tail on this submit node over ssh (BatchMode: "
+        "no password prompt). Read from job_dir's record when not given.")
+    remote_dir: Optional[str] = RuntimeField(
+        default=None,
+        description="The remote submit directory, whose logs/ is copied into "
+        "job_dir/logs. Read from job_dir's record when not given.")
     ssh_key: Optional[str] = RuntimeField(
         default=None, description="Private key for remote_host (optional).")
     wait_seconds: int = RuntimeField(
@@ -1909,12 +2023,54 @@ class CondorJobStatusTool(BaseTool):
         lines = [l for l in done.stdout.splitlines() if l.strip()]
         return "\n".join(lines[-nlines:])
 
+    def _fetch_remote_logs(self, job_dir: str) -> Dict[str, Any]:
+        """
+        rsync this cluster's logs from remote_dir/logs into job_dir/logs.
+
+        fetched: True (copied), False (rsync failed or is missing: nothing
+        new), None (timed out: some files may have arrived).
+        """
+        rdir = self.remote_dir or REMOTE_JOBS_ROOT  # records before remote_dir
+        info: Dict[str, Any] = {"from": f"{self.remote_host}:{rdir}/logs/"}
+        if not _REMOTE_DIR_RE.match(rdir) or ".." in rdir.split("/"):
+            info.update(fetched=False, error=f"unsafe remote_dir {rdir!r}")
+            return info
+        local = os.path.join(job_dir, "logs")
+        os.makedirs(local, exist_ok=True)
+        ssh = _ssh_base(self.remote_host, self.ssh_key)
+        rsh = " ".join(shlex.quote(c) for c in ssh[:-1])
+        cmd = ["rsync", "-a", "-e", rsh,
+               "--include", f"job.{self.cluster_id}.*", "--exclude", "*",
+               f"{self.remote_host}:{rdir}/logs/", local + "/"]
+        try:
+            done = subprocess.run(cmd, capture_output=True, text=True,
+                                  timeout=300)
+        except FileNotFoundError:
+            info.update(fetched=False, error="rsync or ssh is not on PATH")
+            return info
+        except subprocess.TimeoutExpired:
+            info.update(fetched=None, error="rsync timed out after 300 s; "
+                        "the logs read below may be incomplete")
+            return info
+        if done.returncode != 0:
+            info.update(fetched=False, error=(
+                f"rsync exit {done.returncode}: "
+                f"{(done.stderr or '').strip()[:300]}"))
+        else:
+            info["fetched"] = True
+        return info
+
     def _run(self) -> str:
-        if not self.cluster_id and self.job_dir:
-            # CMSSWJobSubmitTool's record of the submission from job_dir.
+        if self.job_dir:
+            # CMSSWJobSubmitTool's record of the submission from job_dir:
+            # fills in whatever the call left out.
             jd = (self.job_dir if os.path.isabs(self.job_dir)
                   else os.path.join(self.base_directory, self.job_dir))
             rec = _read_record(os.path.join(jd, SUBMISSION_RECORD)) or {}
+            if not self.remote_host and rec.get("remote_host"):
+                self.remote_host = rec["remote_host"]
+                self.remote_dir = self.remote_dir or rec.get("remote_dir")
+        if not self.cluster_id and self.job_dir:
             self.cluster_id = rec.get("cluster_id")
             if not self.cluster_id and rec:
                 return self.format_error(
@@ -1975,6 +2131,18 @@ class CondorJobStatusTool(BaseTool):
 
         in_queue = sum(counts.values())
         result["done"] = in_queue == 0
+
+        if self.job_dir and self.remote_host:
+            # The logs are written on the remote submit node: copy this
+            # cluster's here, then read them as for a local submission.
+            jd = self.job_dir if os.path.isabs(self.job_dir) else os.path.join(
+                self.base_directory, self.job_dir)
+            if os.path.isdir(jd):
+                result["remote_logs"] = self._fetch_remote_logs(jd)
+            else:
+                result["remote_logs"] = {
+                    "fetched": False,
+                    "error": f"job_dir {jd} does not exist on this machine"}
 
         # HTCondor's own job log for this cluster, when job_dir is given.
         ulog_jobs: Dict[str, Dict[str, Any]] = {}
