@@ -99,6 +99,16 @@ would otherwise fail later, inside the container, without saying why.
   With a gridpack, an unknown particle id is only a warning (BSM particles come
   with the events). MLM/FxFx matching is not written: fetch a matched sample's
   fragment and edit it. Show the fragment to the user before a production.
+- **Pythia alone, BSM process:** before writing the settings, look the process
+  up with **`PythiaSettingsSearchTool`** ("leptoquark", "Z prime", "hidden
+  valley"). Besides the switches it returns the particle ids the process
+  makes (`page_particles`: the leptoquark is 42, `LQ_ue`) and the manual's
+  paragraphs on them, e.g. how to change the leptoquark's flavours with
+  `42:0:products`. Set masses and decays on those ids; an invented id
+  (`9000005:m0`) is refused. **With a gridpack this does not apply:** MadGraph
+  makes the hard process and Pythia only showers and decays it, so the
+  particles are the ones the MadGraph model defines, with the model's PDG ids
+  and names, whatever Pythia's own table calls them.
 - **`CMSDriverChainTool(final_tier=...)`** stops the chain at GEN (generator
   only: filter efficiency and cross section in minutes), GEN-SIM, AOD, MINIAOD
   or NANOAOD. **`pileup="none"`** removes the premix from every DIGI step:

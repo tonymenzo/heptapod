@@ -1288,8 +1288,9 @@ tools:
   - module: tools.pythia.search
     name: PythiaSettingsSearchTool
     description: Search Pythia8's ~2000 run-card settings by name, physics term,
-      or topic, with type, default, and allowed range.
-    bundle: [event_gen, pythia, pythia_cpp]
+      or topic, with type, default, and allowed range; also the particle table
+      and the manual's text (which ids a Pythia process makes).
+    bundle: [event_gen, pythia, pythia_cpp, central_production]
   - module: tools.pythia.validate
     name: ValidatePythiaRunCardTool
     description: Validate a Pythia8 .cmnd run card before generating events -
