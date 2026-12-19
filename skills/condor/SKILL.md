@@ -195,7 +195,11 @@ negligible. Therefore:
 Each job also adds a `GenXSecAnalyzer` to the step that has a `generator`.
 `CondorJobStatusTool` (with `job_dir`) adds its reports up over the jobs as
 `generator`: events generated and passed, the filter efficiency, the cross
-section before the filter, and the sample's cross section (`cross_section_pb`).
+section before the filter, and the sample's cross section (`cross_section_pb`,
+with `cross_section_err_pb`). Use these rather than combining the jobs' numbers
+by hand. The jobs are weighted by the events each generated, and so are their
+errors. Do not use inverse-variance weights: a job's error scales with its own
+estimate, so 1/err² favours the jobs that came out low and biases the sum low.
 That is the only cross section a Pythia-only sample has; for a gridpack sample
 it is the one after the generator filter, not the gridpack's. CMSSW prints an
 event count only for samples WITH a generator filter, so each job's own
@@ -241,6 +245,13 @@ schedd. With `job_dir`, the tool also reads HTCondor's own job log
 after the jobs have left the queue. If `condor_q` sees nothing but the log has
 jobs that never ended, `done` stays false and the note says the cluster is on
 another schedd. Pass `schedd_name` (reported by `condor_submit`) to query it.
+Without it, the tool takes the schedd from the job log's submit event
+(`alias=lpcschedd5.fnal.gov`) and reports `schedd_name_from: "job log"`. This
+matters at LPC, whose `condor_history` and `condor_tail` refuse to run without
+`-name`: they print the refusal on stdout and exit 1. The tool reports that as
+`history_error` or in `live_stdout_missing`, never as the job's output. It also
+passes the cluster's job count as `condor_history -limit`, which took a query
+at LPC from 22 s to 0.3 s.
 
 ### From a laptop: `remote_host`
 

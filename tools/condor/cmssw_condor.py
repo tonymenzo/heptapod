@@ -25,6 +25,7 @@ badly misreported at run time:
 import calendar
 import errno
 import json
+import math
 import os
 import re
 import shlex
@@ -292,6 +293,25 @@ _ULOG_STATE = {"000": "idle", "001": "running", "004": "idle", "005": "completed
                "012": "held", "013": "idle"}
 
 
+# The job log's submit event names the schedd, e.g. (FNAL LPC, 2026-12-18):
+#   000 (31410923.000.000) 2026-12-18 15:40:23 Job submitted from host:
+#   <131.225.204.62:9618?addrs=...&alias=lpcschedd5.fnal.gov&noUDP&sock=...>
+_SCHEDD_ALIAS_RE = re.compile(
+    r"Job submitted from host: <[^>]*?[?&]alias=([A-Za-z0-9][A-Za-z0-9.-]*)")
+
+
+def _schedd_from_user_log(text: str) -> Optional[str]:
+    """The schedd a cluster was submitted to, from its job log, or None."""
+    m = _SCHEDD_ALIAS_RE.search(text)
+    return m.group(1) if m else None
+
+
+def _jobs_in_user_log(text: str, cluster: str) -> int:
+    """How many jobs of `cluster` the job log saw submitted."""
+    return len(set(re.findall(
+        r"^000 \(0*" + re.escape(str(cluster)) + r"\.(\d+)\.", text, re.M)))
+
+
 def _parse_user_log(text: str, cluster: str) -> Dict[str, Dict[str, Any]]:
     """{proc: {"status", "exit_code"?, "signal"?, "hold_reason"?}} for one cluster."""
     jobs: Dict[str, Dict[str, Any]] = {}
@@ -370,7 +390,12 @@ def _combine_genxsec(jobs: Dict[str, Dict[str, float]]) -> Dict[str, Any]:
     """
     Add up per-job GenXSecAnalyzer summaries: the filter efficiency is total
     passed over total generated; each cross section is the jobs' estimates
-    weighted by the events each generated.
+    weighted by the events each generated, and its error is those weights
+    applied to the jobs' errors, sqrt(sum (N_i err_i)^2) / sum N_i.
+
+    Not inverse-variance weighting: a job's error scales with its own
+    estimate (err ~ sigma / sqrt(N)), so 1/err^2 favours the jobs that came
+    out low and biases the result low.
     """
     rep = {k: v for k, v in jobs.items() if "generated" in v and v["generated"] > 0}
     if not rep:
@@ -396,6 +421,10 @@ def _combine_genxsec(jobs: Dict[str, Dict[str, float]]) -> Dict[str, Any]:
         if have:
             w = sum(v["generated"] for v in have)
             out[name] = sum(v[key] * v["generated"] for v in have) / w
+            err = key.replace("_pb", "_err_pb")
+            if all(err in v for v in have):
+                out[name.replace("_pb", "_err_pb")] = math.sqrt(
+                    sum((v[err] * v["generated"]) ** 2 for v in have)) / w
     return out
 
 
@@ -1713,6 +1742,11 @@ def _proxy_findings(info: Dict[str, Any], need_h: float,
 # reads the wrapper from it when each job starts: two submissions sharing one
 # directory would run each other's wrapper. The origin file names the job_dir
 # that owns the directory.
+# condor_tail for the running jobs of one status call shares this many
+# seconds, so a hung tail cannot push the call past toolbase serve's
+# per-call timeout (60 s by default). A tail gets at least TAIL_MIN_S.
+TAIL_BUDGET_S = 15
+TAIL_MIN_S = 3
 REMOTE_JOBS_ROOT = "~/heptapod_jobs"
 REMOTE_ORIGIN = ".heptapod_origin"
 # remote_dir goes into remote shell commands unquoted, so that ~ expands:
@@ -1835,6 +1869,16 @@ def _parse_cluster_id(stdout: str) -> Optional[str]:
     return match.group(1) if match else None
 
 
+def _last_lines(done) -> str:
+    """A failed command's message: the last two non-empty lines of its
+    stderr, else of its stdout (LPC's wrappers print refusals there), <= 300 chars."""
+    for stream in (done.stderr, done.stdout):
+        lines = [l.strip() for l in (stream or "").splitlines() if l.strip()]
+        if lines:
+            return " ".join(lines[-2:])[:300]
+    return ""
+
+
 class CondorJobStatusTool(BaseTool):
     """
     Report the state of an HTCondor cluster: per-status counts, hold reasons,
@@ -1857,14 +1901,21 @@ class CondorJobStatusTool(BaseTool):
     the copy worked.
 
     Waiting: wait_seconds > 0 polls until the cluster has no idle, running,
-    held-free work left or the time is up, then reports. Keep it below your
-    agent's own per-call timeout (a few minutes); call again to keep waiting.
+    held-free work left or the time is up, then reports. The whole call must
+    fit under the server's per-call timeout: `toolbase serve` stops a call
+    after 60 s unless started with --call-timeout. On top of the wait, a call
+    spends time on condor_history, the remote log copy and condor_tail (at
+    most TAIL_BUDGET_S for all tails together), so time one call with
+    wait_seconds=0 first and keep the wait below the limit minus that. Call
+    again to keep waiting.
     The result's `done` flag says whether every job has left the queue, and
     `all_succeeded` whether each exited 0 (from condor_history).
 
     Input:
         cluster_id: the cluster to query.
         schedd_name: schedd host, if the cluster is not on the default one.
+            With job_dir, read from the cluster's job log when not given
+            (condor_history and condor_tail need it at LPC).
         job_dir: the directory submitted from: its record supplies
             cluster_id, remote_host and remote_dir; its logs/ supplies the
             job log, error tails and cross section.
@@ -1874,7 +1925,10 @@ class CondorJobStatusTool(BaseTool):
         wait_seconds / poll_seconds: bounded polling, see above.
         include_history: also report finished jobs (exit code, wall time, host).
         tail_running: lines of live stdout to show for up to 3 running jobs
-            (condor_tail; stdout only -- other files are not permitted).
+            (condor_tail; stdout only -- other files are not permitted). All
+            tails share TAIL_BUDGET_S seconds; a job whose tail timed out,
+            failed or was not reached is listed in live_stdout_missing with
+            the reason, never silently left out.
     """
 
     # ======================== Runtime fields ======================== #
@@ -1884,7 +1938,9 @@ class CondorJobStatusTool(BaseTool):
     schedd_name: Optional[str] = RuntimeField(
         default=None,
         description="Schedd host, e.g. lpcschedd6.fnal.gov. Needed at sites "
-        "that spread submissions across several schedds.",
+        "that spread submissions across several schedds (LPC refuses "
+        "condor_history and condor_tail without it). With job_dir, read from "
+        "the cluster's job log when not given.",
     )
     job_dir: Optional[str] = RuntimeField(
         default=None,
@@ -1904,7 +1960,10 @@ class CondorJobStatusTool(BaseTool):
         default=0,
         description="Poll for up to this many seconds until no job is idle, "
         "running or held-and-retrying (i.e. the cluster has left the queue). "
-        "0 = single query. Keep below the agent's per-call timeout.")
+        "0 = single query. The whole call (this wait, plus condor_history, "
+        "the log copy and condor_tail) must fit under the server's per-call "
+        "timeout: toolbase serve stops a call after 60 s unless started "
+        "with --call-timeout.")
     poll_seconds: int = RuntimeField(
         default=30, description="Seconds between polls when waiting.")
     include_history: bool = RuntimeField(
@@ -1914,7 +1973,9 @@ class CondorJobStatusTool(BaseTool):
     tail_running: int = RuntimeField(
         default=0,
         description="If > 0, show this many lines of live stdout for up to "
-        "three running jobs, via condor_tail (progress, e.g. which step).")
+        "three running jobs, via condor_tail (progress, e.g. which step). "
+        f"All tails together get at most {TAIL_BUDGET_S} s; jobs without a tail are "
+        "listed in live_stdout_missing with the reason.")
     # ================================================================ #
 
     # ========================= State fields ========================= #
@@ -1984,18 +2045,33 @@ class CondorJobStatusTool(BaseTool):
                 holds.append({"proc": proc, "reason": reason})
         return counts, holds, per_job, None
 
-    def _history(self) -> List[Dict[str, str]]:
+    def _history(self, n_jobs: Optional[int] = None
+                 ) -> Tuple[List[Dict[str, str]], Optional[str]]:
+        """
+        -> (finished jobs, None) or ([], why condor_history gave none).
+
+        n_jobs, when known, becomes -limit: condor_history then stops at the
+        cluster's last job instead of reading the schedd's whole history
+        (LPC, 2026-12-18: 0.27 s instead of 22 s).
+        """
         cmd = ["condor_history"]
         if self.schedd_name:
             cmd += ["-name", self.schedd_name]
+        if n_jobs:
+            cmd += ["-limit", str(int(n_jobs))]
         cmd += [str(self.cluster_id), "-af", "ProcId", "JobStatus",
                 "ExitCode", "RemoteWallClockTime", "LastRemoteHost"]
         try:
             completed = self._exec(cmd, timeout=180)
-        except (FileNotFoundError, subprocess.TimeoutExpired):
-            return []
+        except FileNotFoundError:
+            return [], ("ssh not found" if self.remote_host
+                        else "condor_history not found")
+        except subprocess.TimeoutExpired:
+            return [], "condor_history gave no answer in 180 s"
         if completed.returncode != 0:
-            return []
+            # LPC's wrapper refuses without -name, on stdout, with exit 1.
+            return [], (f"condor_history exited {completed.returncode}: "
+                        f"{_last_lines(completed)}")
         rows = []
         for line in completed.stdout.splitlines():
             f = line.split()
@@ -2009,19 +2085,40 @@ class CondorJobStatusTool(BaseTool):
                 "host": f[4].split("@")[-1],
             })
         rows.sort(key=lambda r: int(r["proc"]) if r["proc"].isdigit() else 0)
-        return rows
+        return rows, None
 
-    def _tail(self, proc: str, nlines: int) -> str:
+    def _tail(self, proc: str, nlines: int, seconds: int) -> Tuple[str, Optional[str]]:
+        """
+        Last `nlines` of a running job's stdout -> (text, None), or
+        ("", why) when there is none: condor_tail gave no answer within
+        `seconds`, failed, is missing, or the job has printed nothing yet.
+        """
         cmd = ["condor_tail"]
         if self.schedd_name:
             cmd += ["-name", self.schedd_name]
         cmd += [f"{self.cluster_id}.{proc}"]
+        # `timeout` bounds condor_tail where it runs (also over ssh); the
+        # subprocess timeout only catches a wedged ssh.
         try:
-            done = self._exec(["timeout", "40"] + cmd, timeout=60)
-        except (FileNotFoundError, subprocess.TimeoutExpired):
-            return ""
-        lines = [l for l in done.stdout.splitlines() if l.strip()]
-        return "\n".join(lines[-nlines:])
+            done = self._exec(["timeout", str(seconds)] + cmd,
+                              timeout=seconds + 10)
+        except FileNotFoundError:
+            return "", ("ssh not found" if self.remote_host
+                        else "timeout or condor_tail not found")
+        except subprocess.TimeoutExpired:
+            return "", f"no answer in {seconds + 10} s"
+        if done.returncode == 124:
+            return "", f"condor_tail gave no answer in {seconds} s"
+        if done.returncode == 127:
+            return "", "timeout or condor_tail not found"
+        if done.returncode != 0:
+            # Whatever it printed is an error message, not the job's stdout:
+            # LPC's wrapper refuses without -name, on stdout, with exit 1.
+            return "", f"condor_tail exited {done.returncode}: {_last_lines(done)}"
+        lines = [l for l in (done.stdout or "").splitlines() if l.strip()]
+        if not lines:
+            return "", "no stdout yet"
+        return "\n".join(lines[-nlines:]), None
 
     def _fetch_remote_logs(self, job_dir: str) -> Dict[str, Any]:
         """
@@ -2061,12 +2158,15 @@ class CondorJobStatusTool(BaseTool):
         return info
 
     def _run(self) -> str:
+        n_jobs: Optional[int] = None      # the cluster's size, if known
         if self.job_dir:
             # CMSSWJobSubmitTool's record of the submission from job_dir:
             # fills in whatever the call left out.
             jd = (self.job_dir if os.path.isabs(self.job_dir)
                   else os.path.join(self.base_directory, self.job_dir))
             rec = _read_record(os.path.join(jd, SUBMISSION_RECORD)) or {}
+            if str(rec.get("cluster_id")) == str(self.cluster_id or rec.get("cluster_id")):
+                n_jobs = rec.get("n_jobs")
             if not self.remote_host and rec.get("remote_host"):
                 self.remote_host = rec["remote_host"]
                 self.remote_dir = self.remote_dir or rec.get("remote_dir")
@@ -2118,20 +2218,6 @@ class CondorJobStatusTool(BaseTool):
         if holds:
             result["held_jobs"] = holds[:20]
 
-        if self.include_history:
-            fin = self._history()
-            if fin:
-                result["finished"] = fin
-                ok = [r for r in fin if r["status"] == "completed"
-                      and r["exit_code"] == "0"]
-                result["n_succeeded"] = len(ok)
-                result["n_failed"] = sum(
-                    1 for r in fin
-                    if r["status"] == "completed" and r["exit_code"] != "0")
-
-        in_queue = sum(counts.values())
-        result["done"] = in_queue == 0
-
         if self.job_dir and self.remote_host:
             # The logs are written on the remote submit node: copy this
             # cluster's here, then read them as for a local submission.
@@ -2143,6 +2229,44 @@ class CondorJobStatusTool(BaseTool):
                 result["remote_logs"] = {
                     "fetched": False,
                     "error": f"job_dir {jd} does not exist on this machine"}
+
+        if self.job_dir and (not self.schedd_name or not n_jobs):
+            # condor_history and condor_tail need the schedd at sites that
+            # spread clusters over several (LPC refuses them without -name);
+            # the job log's submit events name it and count the jobs.
+            jd = self.job_dir if os.path.isabs(self.job_dir) else os.path.join(
+                self.base_directory, self.job_dir)
+            ulog = os.path.join(jd, "logs", f"job.{self.cluster_id}.log")
+            found = None
+            if os.path.isfile(ulog):
+                with open(ulog, errors="replace") as fh:
+                    text = fh.read()
+                n_jobs = n_jobs or _jobs_in_user_log(text, str(self.cluster_id)) or None
+                if not self.schedd_name:
+                    found = _schedd_from_user_log(text)
+                if found:
+                    self.schedd_name = found
+                    result["schedd_name"] = found
+                    result["schedd_name_from"] = "job log"
+
+        if self.include_history:
+            fin, history_error = self._history(n_jobs)
+            if history_error:
+                result["history_error"] = history_error + (
+                    "" if self.schedd_name else
+                    " (pass schedd_name, from condor_submit, or job_dir with "
+                    "the cluster's job log)")
+            if fin:
+                result["finished"] = fin
+                ok = [r for r in fin if r["status"] == "completed"
+                      and r["exit_code"] == "0"]
+                result["n_succeeded"] = len(ok)
+                result["n_failed"] = sum(
+                    1 for r in fin
+                    if r["status"] == "completed" and r["exit_code"] != "0")
+
+        in_queue = sum(counts.values())
+        result["done"] = in_queue == 0
 
         # HTCondor's own job log for this cluster, when job_dir is given.
         ulog_jobs: Dict[str, Dict[str, Any]] = {}
@@ -2193,10 +2317,25 @@ class CondorJobStatusTool(BaseTool):
             running = [p for p, st in sorted(per_job.items(),
                                              key=lambda kv: int(kv[0]))
                        if st == "running"][:3]
-            tails = {p: self._tail(p, int(self.tail_running)) for p in running}
-            tails = {p: t for p, t in tails.items() if t}
+            # One budget for all tails: a hung condor_tail must not push the
+            # call past the server's per-call timeout (60 s by default).
+            tails: Dict[str, str] = {}
+            missing: Dict[str, str] = {}
+            deadline = time.time() + TAIL_BUDGET_S
+            for p in running:
+                left = int(deadline - time.time())
+                if left < TAIL_MIN_S:
+                    missing[p] = f"not tried: the {TAIL_BUDGET_S} s tail budget was used up"
+                    continue
+                text, why = self._tail(p, int(self.tail_running), left)
+                if why:
+                    missing[p] = why
+                else:
+                    tails[p] = text
             if tails:
                 result["live_stdout"] = tails
+            if missing:
+                result["live_stdout_missing"] = missing
 
         job_dir = self.job_dir
         if job_dir:

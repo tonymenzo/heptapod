@@ -17,9 +17,11 @@ Run with:
 
 import json
 import os
+import re
 import subprocess
 import sys
 import tempfile
+import types
 from pathlib import Path
 
 SCRIPT_PATH = Path(__file__).resolve()
@@ -1284,6 +1286,201 @@ def test_status_tool_tails_error_logs(tmp_path: Path):
     print("[OK] test_status_tool_tails_error_logs")
 
 
+def test_genxsec_combined_error_is_event_weighted():
+    """The combined error uses the event weights, not inverse variance.
+
+    The numbers are the two 100-event jobs of a Z/gamma* -> ee run on LPC
+    (2026-12-18): inverse variance would give 1734 pb, biased low because each
+    job's error scales with its own estimate; event weights give 1744.5 pb.
+    """
+    def job(xs, err):
+        return {"generated": 100.0, "passed": 100.0, "no_filter": True,
+                "xsec_before_pb": xs, "xsec_before_err_pb": err,
+                "xsec_final_pb": xs, "xsec_final_err_pb": err}
+    tot = mod._combine_genxsec({"0": job(1678.0, 95.0), "1": job(1811.0, 111.0)})
+    assert abs(tot["cross_section_pb"] - 1744.5) < 1e-9, tot
+    assert abs(tot["cross_section_err_pb"] - (95.0 ** 2 + 111.0 ** 2) ** 0.5 / 2) < 1e-9, tot
+    assert abs(tot["cross_section_before_filter_err_pb"] - tot["cross_section_err_pb"]) < 1e-12
+    # Unequal event counts: errors carry the same weights as the estimates.
+    big = dict(job(1700.0, 30.0), generated=900.0, passed=900.0)
+    tot = mod._combine_genxsec({"0": job(1678.0, 95.0), "1": big})
+    assert abs(tot["cross_section_pb"] - (1678.0 * 100 + 1700.0 * 900) / 1000) < 1e-9
+    assert abs(tot["cross_section_err_pb"]
+               - ((95.0 * 100) ** 2 + (30.0 * 900) ** 2) ** 0.5 / 1000) < 1e-9
+    # A job without an error: no combined error, rather than a wrong one.
+    noerr = job(1811.0, 111.0)
+    del noerr["xsec_final_err_pb"]
+    tot = mod._combine_genxsec({"0": job(1678.0, 95.0), "1": noerr})
+    assert "cross_section_err_pb" not in tot and "cross_section_before_filter_err_pb" in tot
+    print("[OK] test_genxsec_combined_error_is_event_weighted")
+
+
+def _fake_tails(answers, clock, calls):
+    """
+    subprocess.run stand-in for a status call with running jobs: condor_q says
+    jobs 0-2 run; condor_tail of job P answers answers[P] = (rc, stdout,
+    stderr, seconds_used). A tail that "hangs" uses every second it was given.
+    """
+    class _R:
+        def __init__(self, out, rc=0, err=""):
+            self.stdout, self.stderr, self.returncode = out, err, rc
+
+    def fake(cmd, **kw):
+        joined = " ".join(cmd)
+        m = re.search(r"timeout (\d+) condor_tail (?:-name \S+ )?\S+\.(\d+)", joined)
+        if m:
+            given, proc = int(m.group(1)), m.group(2)
+            calls.append((proc, given))
+            rc, out, err, used = answers[proc]
+            clock[0] += given if used is None else used
+            return _R(out, rc, err)
+        if "condor_q" in joined:
+            return _R("0 2 undefined\n1 2 undefined\n2 2 undefined\n")
+        return _R("")
+    return fake
+
+
+def test_status_tool_tails_share_one_budget(tmp_path: Path):
+    """A hung condor_tail cannot push the call past the per-call timeout."""
+    clock = [1000.0]
+    fake_time = types.SimpleNamespace(time=lambda: clock[0], sleep=lambda s: None)
+    calls = []
+    answers = {"0": (0, "== step 2/5: digi\n", "", 1),
+               "1": (124, "", "", None),               # hangs: uses all it gets
+               "2": (0, "never asked\n", "", 1)}
+    original_run, original_time = mod.subprocess.run, mod.time
+    mod.subprocess.run, mod.time = _fake_tails(answers, clock, calls), fake_time
+    try:
+        result = json.loads(CondorJobStatusTool(base_directory=str(tmp_path)).execute(
+            cluster_id="9", include_history=False, tail_running=5))
+    finally:
+        mod.subprocess.run, mod.time = original_run, original_time
+    assert [p for p, _ in calls] == ["0", "1"], calls          # job 2 never tried
+    # Each tail is given what is left of the budget; together they use no more.
+    assert calls == [("0", mod.TAIL_BUDGET_S), ("1", mod.TAIL_BUDGET_S - 1)], calls
+    assert clock[0] - 1000.0 <= mod.TAIL_BUDGET_S, clock
+    assert result["live_stdout"] == {"0": "== step 2/5: digi"}
+    miss = result["live_stdout_missing"]
+    assert "no answer in" in miss["1"] and "budget" in miss["2"], miss
+    print("[OK] test_status_tool_tails_share_one_budget")
+
+
+def test_status_tool_tail_reasons_are_reported(tmp_path: Path):
+    """No output, a failed condor_tail and a missing one each say why."""
+    clock = [0.0]
+    fake_time = types.SimpleNamespace(time=lambda: clock[0], sleep=lambda s: None)
+    calls = []
+    answers = {"0": (0, "", "", 0),
+               "1": (1, "", "Error: job 9.1 is not running\n", 0),
+               "2": (127, "", "timeout: failed to run command 'condor_tail'", 0)}
+    original_run, original_time = mod.subprocess.run, mod.time
+    mod.subprocess.run, mod.time = _fake_tails(answers, clock, calls), fake_time
+    try:
+        result = json.loads(CondorJobStatusTool(base_directory=str(tmp_path)).execute(
+            cluster_id="9", include_history=False, tail_running=5))
+    finally:
+        mod.subprocess.run, mod.time = original_run, original_time
+    assert "live_stdout" not in result
+    miss = result["live_stdout_missing"]
+    assert miss["0"] == "no stdout yet", miss
+    assert miss["1"].startswith("condor_tail exited 1") and "not running" in miss["1"], miss
+    assert "not found" in miss["2"], miss
+    print("[OK] test_status_tool_tail_reasons_are_reported")
+
+
+# Recorded on cmslpcgenmc, 2026-12-18: the submit event of a cluster's job log,
+# and what LPC's condor_history / condor_tail print (stdout, exit 1) without -name.
+_LPC_ULOG_SUBMIT = (
+    "000 (31410923.000.000) 2026-12-18 15:40:23 Job submitted from host: "
+    "<131.225.204.62:9618?addrs=131.225.204.62-9618+[2620-6a-0-8420-f0-0-204-62]-9618"
+    "&alias=lpcschedd5.fnal.gov&noUDP&sock=schedd_2311_bb75>\n...\n")
+_LPC_NEEDS_NAME = (
+    "This command should not be executed without explicitly targeting a single schedd\n"
+    "Please run \"condor_q\" to identify the relevant schedd and use -name "
+    "<schedd_name> in your command\n")
+
+
+def _fake_lpc(calls, running=True):
+    """condor_q works without -name; condor_history and condor_tail refuse."""
+    class _R:
+        def __init__(self, out, rc=0):
+            self.stdout, self.stderr, self.returncode = out, "", rc
+
+    def fake(cmd, **kw):
+        joined = " ".join(cmd)
+        calls.append(joined)
+        named = "-name lpcschedd5.fnal.gov" in joined
+        if "condor_history" in joined:
+            return (_R("0 4 0 300 slot1@wn1.fnal.gov\n") if named
+                    else _R(_LPC_NEEDS_NAME, 1))
+        if "condor_tail" in joined:
+            return _R("== step 4/5: nano\n") if named else _R(_LPC_NEEDS_NAME, 1)
+        if "condor_q" in joined:
+            return _R("0 2 undefined\n" if running else "")
+        return _R("")
+    return fake
+
+
+def test_schedd_from_user_log():
+    assert mod._schedd_from_user_log(_LPC_ULOG_SUBMIT) == "lpcschedd5.fnal.gov"
+    assert mod._schedd_from_user_log("000 (1.000.000) Job submitted from host: "
+                                     "<10.0.0.1:9618?sock=schedd_1>\n") is None
+    print("[OK] test_schedd_from_user_log")
+
+
+def test_status_tool_takes_schedd_from_the_job_log(tmp_path: Path):
+    """At LPC, condor_history and condor_tail get -name from the job log."""
+    jd = tmp_path / "jobs"
+    (jd / "logs").mkdir(parents=True)
+    (jd / "logs" / "job.31410923.log").write_text(_LPC_ULOG_SUBMIT)
+    calls = []
+    original = mod.subprocess.run
+    mod.subprocess.run = _fake_lpc(calls)
+    try:
+        result = json.loads(CondorJobStatusTool(base_directory=str(tmp_path)).execute(
+            cluster_id="31410923", job_dir="jobs", tail_running=2))
+    finally:
+        mod.subprocess.run = original
+    assert result["schedd_name"] == "lpcschedd5.fnal.gov", result
+    assert result["schedd_name_from"] == "job log"
+    assert result["finished"][0]["exit_code"] == "0" and "history_error" not in result
+    assert result["live_stdout"] == {"0": "== step 4/5: nano"}, result
+    assert all("-name lpcschedd5.fnal.gov" in c for c in calls
+               if "condor_history" in c or "condor_tail" in c), calls
+    # The job log saw one job submitted: condor_history stops after it.
+    assert any("condor_history" in c and "-limit 1 " in c for c in calls), calls
+
+    # The submission record's n_jobs gives the limit when it is this cluster's.
+    (jd / mod.SUBMISSION_RECORD).write_text(json.dumps(
+        {"cluster_id": "31410923", "n_jobs": 4, "state": "submitted"}))
+    calls.clear()
+    mod.subprocess.run = _fake_lpc(calls)
+    try:
+        CondorJobStatusTool(base_directory=str(tmp_path)).execute(job_dir="jobs")
+    finally:
+        mod.subprocess.run = original
+    assert any("condor_history" in c and "-limit 4 " in c for c in calls), calls
+    print("[OK] test_status_tool_takes_schedd_from_the_job_log")
+
+
+def test_status_tool_reports_a_refused_history_and_tail(tmp_path: Path):
+    """Without a schedd, LPC's refusal is reported, never shown as job output."""
+    calls = []
+    original = mod.subprocess.run
+    mod.subprocess.run = _fake_lpc(calls)
+    try:
+        result = json.loads(CondorJobStatusTool(base_directory=str(tmp_path)).execute(
+            cluster_id="31410923", tail_running=2))
+    finally:
+        mod.subprocess.run = original
+    assert "single schedd" in result["history_error"], result
+    assert "pass schedd_name" in result["history_error"]
+    assert "finished" not in result and "live_stdout" not in result, result
+    assert result["live_stdout_missing"]["0"].startswith("condor_tail exited 1"), result
+    assert "-name" in result["live_stdout_missing"]["0"]
+    print("[OK] test_status_tool_reports_a_refused_history_and_tail")
+
+
 def _fake_condor(queue_outputs, history="", tail="", calls=None):
     """subprocess.run stand-in: condor_q answers come from a queue (one per poll)."""
     class _R:
@@ -2009,6 +2206,8 @@ def main():
         test_job_patch_gives_each_module_its_own_seed,
         test_job_patch_sets_events_and_adds_genxsec,
         test_genxsec_parse_and_combine,
+        test_genxsec_combined_error_is_event_weighted,
+        test_schedd_from_user_log,
         test_genxsec_without_filter_and_with_negative_weights,
         test_jdl_always_sets_transfer_output_files,
         test_parse_cluster_id,
@@ -2045,6 +2244,10 @@ def main():
         test_status_tool_wait_gives_up_at_deadline,
         test_status_tool_failed_job_is_reported,
         test_status_tool_remote_and_live_tail,
+        test_status_tool_tails_share_one_budget,
+        test_status_tool_tail_reasons_are_reported,
+        test_status_tool_takes_schedd_from_the_job_log,
+        test_status_tool_reports_a_refused_history_and_tail,
         test_generated_wrapper_is_valid_bash,
         test_chain_wrapper_is_valid_bash_and_python,
         test_premix_patch_picks_distinct_files_per_job,

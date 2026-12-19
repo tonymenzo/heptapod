@@ -43,9 +43,13 @@ Two things that fail without a clear message:
 Check on the cluster with `CondorJobStatusTool(job_dir=...)`: it takes
 `remote_host` and `remote_dir` from the submission record and copies the
 cluster's logs back, so the cross section and error tails work. Useful
-options: `wait_seconds` (bounded polling — keep it under your agent's per-call
-timeout and call again), `tail_running=N` (live stdout via `condor_tail`;
-stdout only, other files are not permitted), and finished-job exit codes and
+options: `wait_seconds` (bounded polling — the whole call must fit under the
+server's per-call timeout, which `toolbase serve` sets to 60 s unless started
+with `--call-timeout`; time one call with `wait_seconds=0` first, keep the wait
+below the limit minus that, and call again), `tail_running=N` (live stdout via
+`condor_tail`; stdout only, other files are not permitted; all tails share 15 s,
+and a job without one is listed in `live_stdout_missing` with the reason), and
+finished-job exit codes and
 wall times from `condor_history`. `condor_ssh_to_job` was **not installed** at
 the pool observed, so do not plan around it; log progress to stdout instead
 (the chain wrapper prints one marker line per step for this reason).
