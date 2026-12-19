@@ -381,6 +381,68 @@ def test_job_patch_gives_each_module_its_own_seed():
     print("[OK] test_job_patch_gives_each_module_its_own_seed")
 
 
+# The producer as cmsDriver dumps it (from the LPC LQ run of 2026-12-18, with
+# the gridpack's directory replaced by {dir}).
+_LHE_CFG = """import FWCore.ParameterSet.Config as cms
+process = cms.Process('SIM')
+process.externalLHEProducer = cms.EDProducer("ExternalLHEProducer",
+    args = cms.vstring('{dir}/S1LQpair_noTch_M1000_el8_amd64_gcc10_CMSSW_12_4_8_tarball.tar.xz'),
+    nEvents = cms.untracked.uint32(100),
+    numberOfParameters = cms.uint32(1),
+    outputFile = cms.string('cmsgrid_final.lhe'),
+    scriptName = cms.FileInPath('GeneratorInterface/LHEInterface/data/run_generic_tarball_cvmfs.sh')
+)
+"""
+
+
+def test_lhe_gridpack_is_found_for_transfer(tmp_path: Path):
+    gp_dir = tmp_path / "uscms_data" / "gridpacks"
+    gp_dir.mkdir(parents=True)
+    gp = gp_dir / "S1LQpair_noTch_M1000_el8_amd64_gcc10_CMSSW_12_4_8_tarball.tar.xz"
+    gp.write_text("x")
+    saved = mod._WORKER_INVISIBLE_PREFIXES
+    mod._WORKER_INVISIBLE_PREFIXES = (str(tmp_path / "uscms_data") + "/",)
+    try:
+        cfg = _LHE_CFG.format(dir=gp_dir)
+        assert mod._lhe_gridpacks_to_transfer(cfg, []) == [str(gp)]
+        # already transferred (by basename, from anywhere): nothing to add
+        assert mod._lhe_gridpacks_to_transfer(cfg, ["/elsewhere/" + gp.name]) == []
+        # a gridpack on /cvmfs, or one that does not exist here: left alone
+        assert mod._lhe_gridpacks_to_transfer(_LHE_CFG.format(dir="/cvmfs/cms.cern.ch/phys_generator"), []) == []
+        assert mod._lhe_gridpacks_to_transfer(_LHE_CFG.format(dir=tmp_path / "uscms_data" / "gone"), []) == []
+        # a cfg without the producer
+        assert mod._lhe_gridpacks_to_transfer(CFG_CLEAN, []) == []
+    finally:
+        mod._WORKER_INVISIBLE_PREFIXES = saved
+    print("[OK] test_lhe_gridpack_is_found_for_transfer")
+
+
+def test_tool_transfers_the_lhe_gridpack(tmp_path: Path):
+    """The gridpack the cfg names reaches the JDL without being listed by hand."""
+    gp_dir = tmp_path / "uscms_data" / "gridpacks"
+    gp_dir.mkdir(parents=True)
+    gp = gp_dir / "S1LQpair_noTch_M1000_el8_amd64_gcc10_CMSSW_12_4_8_tarball.tar.xz"
+    gp.write_text("x")
+    _write_cfg(tmp_path, text=_LHE_CFG.format(dir=gp_dir))
+    saved = mod._WORKER_INVISIBLE_PREFIXES
+    mod._WORKER_INVISIBLE_PREFIXES = (str(tmp_path / "uscms_data") + "/",)
+    try:
+        r = json.loads(CMSSWJobSubmitTool(base_directory=str(tmp_path)).execute(
+            cfg_file="step1_cfg.py", cmssw_release="CMSSW_12_4_11_patch3",
+            scram_arch="el8_amd64_gcc10", job_dir="jobs/lhe", n_jobs=2,
+            allow_nonshared_submit_dir=True, submit=False))
+    finally:
+        mod._WORKER_INVISIBLE_PREFIXES = saved
+    assert r["status"] == "ok", r
+    jdl = (tmp_path / "jobs" / "lhe" / "submit.jdl").read_text()
+    line = next(l for l in jdl.splitlines() if l.startswith("transfer_input_files"))
+    assert str(gp) in [e.strip() for e in line.split("=", 1)[1].split(",")], line
+    joined = " ".join(r.get("warnings", []))
+    assert "added " + str(gp) in joined, joined
+    assert "does not exist on the worker" not in joined, joined
+    print("[OK] test_tool_transfers_the_lhe_gridpack")
+
+
 def test_tool_anchors_relative_transfer_inputs(tmp_path: Path):
     """A sandbox-relative transfer input must reach the JDL as an absolute path.
 
@@ -682,6 +744,34 @@ def test_status_tool_adds_up_genxsec(tmp_path: Path):
     assert g["jobs_reporting"] == 2 and g["events_generated"] == 500, g
     assert g["cross_section_pb"] == 3.64e-3 and g["filter_efficiency"] == 1.0, g
     print("[OK] test_status_tool_adds_up_genxsec")
+
+
+def test_status_tool_says_when_the_cross_section_is_partial(tmp_path: Path):
+    """2 of 3 jobs reporting: the combined number is marked partial."""
+    job_dir = tmp_path / "jobs"
+    (job_dir / "logs").mkdir(parents=True)
+    (job_dir / "logs" / "job.7.0.out").write_text(_GENXSEC_LHE)
+    (job_dir / "logs" / "job.7.1.out").write_text(_GENXSEC_LHE)
+
+    class _Completed:
+        returncode = 0
+        stdout = ""
+        stderr = ""
+    original = mod.subprocess.run
+    mod.subprocess.run = lambda cmd, **kw: _Completed()
+    try:
+        for n, partial in ((3, True), (2, False)):
+            (job_dir / mod.SUBMISSION_RECORD).write_text(json.dumps(
+                {"state": "submitted", "cluster_id": "7", "n_jobs": n}))
+            g = json.loads(CondorJobStatusTool(base_directory=str(tmp_path)).execute(
+                job_dir="jobs"))["generator"]
+            assert g["jobs_reporting"] == 2 and g["jobs_expected"] == n, g
+            assert ("partial" in g) is partial, g
+            if partial:
+                assert g["partial"].startswith("partial: 2 of 3 jobs"), g
+    finally:
+        mod.subprocess.run = original
+    print("[OK] test_status_tool_says_when_the_cross_section_is_partial")
 
 
 def test_tool_events_and_one_job_test(tmp_path: Path):
@@ -2228,9 +2318,12 @@ def main():
         test_tool_warns_about_unreachable_gridpack,
         test_tool_rejects_bad_inputs,
         test_tool_rejects_node_local_job_dir,
+        test_lhe_gridpack_is_found_for_transfer,
+        test_tool_transfers_the_lhe_gridpack,
         test_tool_anchors_relative_transfer_inputs,
         test_chain_wrapper_stages_out_to_eos,
         test_status_tool_adds_up_genxsec,
+        test_status_tool_says_when_the_cross_section_is_partial,
         test_status_tool_reads_the_job_log,
         test_tool_events_and_one_job_test,
         test_tool_submits_when_asked,

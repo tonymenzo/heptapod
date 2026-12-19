@@ -33,6 +33,8 @@ from typing import Any, Dict, List, Optional, Tuple
 from orchestral.tools.base.tool import BaseTool
 from orchestral.tools.base.field_utils import RuntimeField, StateField
 
+from tools.cms_container import CMS_COMMON, container_command
+
 SCHEMA_VERSION = "gridpack-build-1.0"
 
 # SCRAM_ARCH prefix -> the cmssw-elN wrapper that provides a matching OS on a
@@ -168,10 +170,19 @@ def _parse_gridpack_log(text: str) -> Dict[str, Any]:
     """
     found = [(float(v), float(e)) for v, e in _XSEC_RE.findall(text or "")]
     nonzero = [v for v in found if v[0] > 0]
+    zeros = len(found) - len(nonzero)
     result: Dict[str, Any] = {
-        "cross_sections_pb": [v for v, _ in found],
+        "cross_sections_pb": [v for v, _ in nonzero],
         "n_cross_section_reports": len(found),
     }
+    if zeros:
+        # Seen at LPC: "Results Summary for run: GridRun_234567" with
+        # "Cross-section : 0 +- 0 pb" and "Nb of events : 1000".
+        result["zero_reports_ignored"] = zeros
+        result["cross_section_note"] = (
+            f"{zeros} report(s) of 0 +- 0 pb left out: the GridRun test of "
+            "the packed grid prints a zero cross section, which is not a "
+            "result.")
     if nonzero:
         result["cross_section_pb"] = nonzero[-1][0]
         result["cross_section_err_pb"] = nonzero[-1][1]
@@ -531,6 +542,16 @@ class GridpackBuildTool(BaseTool):
                 suggestion="A mismatched arch fails at showering time, not "
                            "build time, so it is not guessed here.",
             )
+        # Off PATH (no cmsset_default.sh in the server's environment) the
+        # bare name fails as "No such file or directory": call it by path.
+        container_cmd = container_command(container)
+        if container_cmd is None and self.run_build:
+            return self.format_error(
+                error="Container wrapper not found",
+                reason=f"{container} is neither on PATH nor in {CMS_COMMON}.",
+                suggestion="Run on a host with /cvmfs/cms.cern.ch mounted (an "
+                           "LPC or lxplus login node).",
+            )
 
         # A relative path is under the sandbox: since 3.15 heptapod passes an
         # absolute path inside base_directory to the tool as a relative one.
@@ -676,7 +697,12 @@ class GridpackBuildTool(BaseTool):
             genprod_mg5_dir=mg5_dir, scram_arch=self.scram_arch,
             queue=self.queue, launch_dir=launch_dir, container=container))
 
-        command = _build_launch_command(script_path, launch_dir, container)
+        command = _build_launch_command(script_path, launch_dir,
+                                        container_cmd or container)
+        if container_cmd is None:
+            warnings.append(
+                f"{container} is neither on PATH nor in {CMS_COMMON} on this "
+                "host, so the command will not run here.")
         tarball = os.path.join(
             mg5_dir, f"{self.process_name}_{self.scram_arch}_*_tarball.tar.xz")
 

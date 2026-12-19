@@ -32,6 +32,7 @@ from orchestral.tools.base.tool import BaseTool
 from orchestral.tools.base.field_utils import RuntimeField, StateField
 
 from tools.central_production.mcm_chain import fragment_reads_lhe
+from tools.cms_container import CMS_COMMON, container_command
 
 SCHEMA_VERSION = "cmsdriver-chain-1.0"
 
@@ -727,7 +728,22 @@ class CMSDriverChainTool(BaseTool):
 
         launch_dir = _launch_dir(
             [work_dir] + ([fragment_path] if fragment_path else []))
-        command = _build_launch_command(script_path, launch_dir, container)
+        # Off PATH (no cmsset_default.sh in the server's environment) the
+        # bare name fails as "No such file or directory": call it by path.
+        container_cmd = container_command(container) if container else None
+        if container and container_cmd is None and (self.run or self.background):
+            return self.format_error(
+                error="Container wrapper not found",
+                reason=f"{container} is neither on PATH nor in {CMS_COMMON}.",
+                suggestion="Run on a host with /cvmfs/cms.cern.ch mounted (an "
+                           "LPC or lxplus login node).",
+            )
+        if container and container_cmd is None:
+            warnings.append(
+                f"{container} is neither on PATH nor in {CMS_COMMON} on this "
+                "host, so the command will not run here.")
+        command = _build_launch_command(script_path, launch_dir,
+                                        container_cmd or container)
         if launch_dir != work_dir:
             warnings.append(
                 f"The fragment is outside work_dir, so the container is "

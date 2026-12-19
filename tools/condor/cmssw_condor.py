@@ -111,6 +111,40 @@ def _check_submit_dir(job_dir: str) -> Optional[str]:
     return None
 
 
+def _lhe_gridpacks_to_transfer(cfg_text: str, transferred: List[str]) -> List[str]:
+    """
+    Files the cfg's ExternalLHEProducer reads that the job must be given.
+
+    cmsDriver dumps the producer as
+
+        process.externalLHEProducer = cms.EDProducer("ExternalLHEProducer",
+            args = cms.vstring('/uscms_data/.../X_tarball.tar.xz'),
+            ...
+        )
+
+    An arg that exists here, under a prefix the worker cannot see, and whose
+    basename is not transferred already, is returned; the job patch then
+    points the producer at the transferred copy. A /cvmfs gridpack is left
+    alone, as is a path that does not exist here (_scan_unreachable_inputs
+    warns about that one).
+    """
+    have = {os.path.basename(p) for p in transferred}
+    out: List[str] = []
+    for m in re.finditer(r'cms\.EDProducer\(\s*["\']ExternalLHEProducer["\']', cfg_text):
+        end = cfg_text.find("\n)", m.end())
+        block = cfg_text[m.end(): end if end >= 0 else None]
+        args = re.search(r"\bargs\s*=\s*cms\.vstring\(([^)]*)\)", block)
+        if not args:
+            continue
+        for path in re.findall(r"['\"]([^'\"]+)['\"]", args.group(1)):
+            if (os.path.isabs(path) and path.startswith(_WORKER_INVISIBLE_PREFIXES)
+                    and os.path.isfile(path)
+                    and os.path.basename(path) not in have):
+                out.append(path)
+                have.add(os.path.basename(path))
+    return out
+
+
 def _scan_unreachable_inputs(
     cfg_text: str,
     transferred: List[str],
@@ -1348,6 +1382,13 @@ class CMSSWJobSubmitTool(BaseTool):
                     f"Could not read {os.path.basename(cfg_path)} for path "
                     f"checking: {e}")
                 continue
+            for gridpack in _lhe_gridpacks_to_transfer(cfg_text, transfer_in):
+                transfer_in.append(gridpack)
+                warnings.append(
+                    f"{os.path.basename(cfg_path)}: added {gridpack} to "
+                    "transfer_input_files. The cfg's ExternalLHEProducer reads "
+                    "it and the worker cannot see that path; the job patch "
+                    "points the producer at the transferred copy.")
             for finding in _scan_unreachable_inputs(cfg_text, transfer_in):
                 warnings.append(f"{os.path.basename(cfg_path)}: {finding}")
 
@@ -2379,6 +2420,15 @@ class CondorJobStatusTool(BaseTool):
                         per_job_xsec.setdefault(proc, {}).update(found)
                 generator = _combine_genxsec(per_job_xsec)
                 if generator:
+                    # Say how much of the cluster the number covers: one job of
+                    # two reads like the sample's cross section otherwise.
+                    if n_jobs:
+                        generator["jobs_expected"] = int(n_jobs)
+                        if generator["jobs_reporting"] < int(n_jobs):
+                            generator["partial"] = (
+                                f"partial: {generator['jobs_reporting']} of "
+                                f"{int(n_jobs)} jobs; call again when the "
+                                "rest have finished")
                     result["generator"] = generator
 
         return json.dumps(result, indent=2)

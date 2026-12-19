@@ -44,7 +44,10 @@ So a job cannot open anything in your work area. Every input arrives via
 `transfer_input_files`, from `/cvmfs`, or over xrootd — and a cfg holding an
 absolute path to a gridpack in your scratch area will fail on the worker
 having run fine interactively. `CMSSWJobSubmitTool` scans the cfg for exactly
-this and warns before you submit.
+this and warns before you submit. The gridpack an `ExternalLHEProducer` names
+is the one exception it fixes itself: a file under `/uscms_data`, `$HOME` or
+POSIX `/eos` that exists on the submit host is added to `transfer_input_files`,
+with a warning that says so, and the job patch points the producer at the copy.
 
 Measured details, and a probe job for re-verifying them at another site, are in
 `references/lpc_environment.md`.
@@ -197,8 +200,10 @@ Each job also adds a `GenXSecAnalyzer` to the step that has a `generator`.
 `generator`: events generated and passed, the filter efficiency, the cross
 section before the filter, and the sample's cross section (`cross_section_pb`,
 with `cross_section_err_pb`). Use these rather than combining the jobs' numbers
-by hand. The jobs are weighted by the events each generated, and so are their
-errors. Do not use inverse-variance weights: a job's error scales with its own
+by hand. While some jobs have not reported, `generator` has `partial`
+("partial: 1 of 2 jobs") next to `jobs_reporting` and `jobs_expected`: that
+number is not yet the sample's. The jobs are weighted by the events each
+generated, and so are their errors. Do not use inverse-variance weights: a job's error scales with its own
 estimate, so 1/err² favours the jobs that came out low and biases the sum low.
 That is the only cross section a Pythia-only sample has; for a gridpack sample
 it is the one after the generator filter, not the gridpack's. CMSSW prints an

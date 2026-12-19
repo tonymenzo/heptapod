@@ -157,11 +157,17 @@ def test_parse_gridpack_log():
     assert parsed["cross_section_pb"] == 8.991e-06
     assert abs(parsed["cross_section_fb"] - 8.991e-03) < 1e-12
     assert parsed["cross_section_err_pb"] == 3.811e-08
+    # The zero report is counted and set aside, not listed with the result.
+    assert parsed["cross_sections_pb"] == [8.991e-06]
+    assert parsed["zero_reports_ignored"] == 1
+    assert "GridRun" in parsed["cross_section_note"]
 
     # A log with only the zero pass reports no usable cross-section.
     only_zero = _parse_gridpack_log("Cross-section :   0 +- 0 pb")
     assert "cross_section_pb" not in only_zero
     assert _parse_gridpack_log("")["n_cross_section_reports"] == 0
+    assert "zero_reports_ignored" not in _parse_gridpack_log(
+        "Cross-section :   1.5 +- 0.1 pb")
     print("[OK] test_parse_gridpack_log")
 
 
@@ -571,6 +577,56 @@ def test_verify_only_mode(tmp_path: Path):
     print("[OK] test_verify_only_mode")
 
 
+def test_container_command_falls_back_to_cvmfs(tmp_path: Path):
+    """Off PATH, the wrapper is called by its cvmfs path; the bare name otherwise."""
+    import os, stat
+    import tools.cms_container as cc
+    saved = (os.environ["PATH"], cc.CMS_COMMON)
+    common = tmp_path / "common"
+    common.mkdir()
+    wrapper = common / "cmssw-el8"
+    wrapper.write_text("#!/bin/sh\n")
+    wrapper.chmod(wrapper.stat().st_mode | stat.S_IEXEC)
+    try:
+        os.environ["PATH"] = str(tmp_path / "empty")
+        cc.CMS_COMMON = str(common)
+        assert cc.container_command("cmssw-el8") == str(wrapper)
+        assert cc.container_command("cmssw-el9") is None
+        os.environ["PATH"] = str(common)      # on PATH: the bare name stays,
+        assert cc.container_command("cmssw-el8") == "cmssw-el8"  # so does the build's signature
+    finally:
+        os.environ["PATH"], cc.CMS_COMMON = saved
+    print("[OK] test_container_command_falls_back_to_cvmfs")
+
+
+def test_tool_refuses_to_build_without_the_wrapper(tmp_path: Path):
+    """run_build with no cmssw-elN anywhere: refused before anything is written."""
+    import os
+    import tools.cms_container as cc
+    _fake_genproductions(tmp_path)
+    cards = _cards(tmp_path)
+    saved = (os.environ["PATH"], cc.CMS_COMMON)
+    try:
+        os.environ["PATH"] = "/usr/bin:/bin"
+        cc.CMS_COMMON = str(tmp_path / "no_cvmfs")
+        before = sorted(p for p in tmp_path.rglob("*"))
+        out = GridpackBuildTool(base_directory=str(tmp_path)).execute(
+            process_name="MyProc", cards_dir=str(cards),
+            genproductions_dir=str(tmp_path / "genproductions"),
+            scram_arch="el8_amd64_gcc10", run_build=True)
+        assert "Container wrapper not found" in out, out
+        assert sorted(p for p in tmp_path.rglob("*")) == before
+        # Without run_build the command is still written, with a warning.
+        r = json.loads(GridpackBuildTool(base_directory=str(tmp_path)).execute(
+            process_name="MyProc", cards_dir=str(cards),
+            genproductions_dir=str(tmp_path / "genproductions"),
+            scram_arch="el8_amd64_gcc10"))
+        assert any("neither on PATH" in w for w in r["warnings"])
+    finally:
+        os.environ["PATH"], cc.CMS_COMMON = saved
+    print("[OK] test_tool_refuses_to_build_without_the_wrapper")
+
+
 def main():
     simple = [
         test_container_for_arch,
@@ -598,6 +654,8 @@ def main():
         test_verify_only_mode,
         test_symlinked_area_is_resolved_in_the_command,
         test_background_build_is_followed_not_repeated,
+        test_container_command_falls_back_to_cvmfs,
+        test_tool_refuses_to_build_without_the_wrapper,
     ]
 
     print("=" * 70)

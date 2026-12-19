@@ -19,6 +19,11 @@ When the heptapod `MadGraphFromRunCard` tool returns `Could not locate unweighte
 - **Status:** Informational, not fatal *by itself*. MG5 auto-converts in place. If subsequent error is "invalid syntax", see above. If it loads, you're fine.
 - **Optional cleanup:** add `from __future__ import absolute_import` to UFO `__init__.py` and convert relative imports — but auto-convert handles it for normal usage.
 
+## "InvalidCmd : UFO model not python3 compatible. You can convert it via the command"
+- **Real cause:** A Python 2 UFO (FeynRules 2.3-era: `import particles`, `print "..."`) under an MG5 running on Python 3, with `auto_convert_model` off. That is MG5 2.9.x's default (`'auto_convert_model': False` in `madgraph_interface.py`), so the conversion above does not happen. Seen with MG5_aMC 2.9.18 and the CMS `LO_LQ_S1` model.
+- **Quiet part:** MG5 exits 0. Every later command is "not executed", so the run looks like missing output unless the log is read. The model path is on the line after the message; ValidateProcess and MadGraphFromRunCard report it as `UFO Model Is Python 2`.
+- **Fix:** Convert a copy. `convert model <path>` rewrites the directory in place (its help says "modify (in place) the UFO model"), and so does `set auto_convert_model T`. Copy the model into the sandbox, run `convert model <copy>` in mg5_aMC, and import the copy.
+
 ## "Process has 1 diagrams" repeated, then "0 processes generated"
 - **Real cause:** Your `generate` syntax referenced a particle name that isn't recognized.
 - **Fix:** Check `particles.py` for the exact `name` field — that's what MG5 wants. PDG-id is fine too via `pdg_id->...`. For self-conjugate particles, you can't use `~` suffix.

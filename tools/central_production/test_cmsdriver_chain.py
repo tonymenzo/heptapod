@@ -438,6 +438,29 @@ def test_mixed_os_groups_are_warned(tmp_path: Path):
     print("[OK] test_mixed_os_groups_are_warned")
 
 
+def test_run_refused_without_the_wrapper(tmp_path: Path):
+    """No cmssw-el8 on PATH or in cvmfs: run/background refused; a dry call warns."""
+    import os
+    import tools.cms_container as cc
+    (tmp_path / "lhe.py").write_text(LHE_FRAGMENT)
+    saved = (os.environ["PATH"], cc.CMS_COMMON)
+    try:
+        os.environ["PATH"] = "/usr/bin:/bin"
+        cc.CMS_COMMON = str(tmp_path / "no_cvmfs")
+        args = dict(steps=_real_steps(), prefix="X", fragment_path="lhe.py",
+                    final_tier="AOD", work_dir="w")
+        for how in (dict(run=True), dict(background=True)):
+            out = CMSDriverChainTool(base_directory=str(tmp_path)).execute(**args, **how)
+            assert "Container wrapper not found" in out, out
+        assert not (tmp_path / "w" / "make_cfgs.pid").exists()
+        r = json.loads(CMSDriverChainTool(base_directory=str(tmp_path)).execute(**args))
+        assert any("neither on PATH" in w for w in r["warnings"])
+        assert r["command"].endswith("cmssw-el8 --command-to-run bash " + r["script"])
+    finally:
+        os.environ["PATH"], cc.CMS_COMMON = saved
+    print("[OK] test_run_refused_without_the_wrapper")
+
+
 def test_tool_rejects_bad_input(tmp_path: Path):
     """Missing or malformed steps are clean errors, not tracebacks."""
     tool = CMSDriverChainTool(base_directory=str(tmp_path))
@@ -467,6 +490,7 @@ def main():
         test_tool_rejects_fragment_chain_mismatch,
         test_final_tier_and_no_pileup,
         test_run_and_background_write_the_cfgs,
+        test_run_refused_without_the_wrapper,
         test_tool_rejects_bad_input,
     ]
 
