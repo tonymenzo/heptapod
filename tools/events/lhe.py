@@ -77,6 +77,22 @@ def iter_events(path: str) -> Iterator[Dict[str, Any]]:
         }
 
 
+def _quantile(sorted_vals: List[float], q: float) -> float:
+    """Linear-interpolated quantile of an already sorted, non-empty list."""
+    pos = q * (len(sorted_vals) - 1)
+    lo = math.floor(pos)
+    hi = min(lo + 1, len(sorted_vals) - 1)
+    return sorted_vals[lo] + (sorted_vals[hi] - sorted_vals[lo]) * (pos - lo)
+
+
+def _mass(p: Dict[str, Any]) -> float:
+    """The particle's mass column, or its invariant mass if that is 0."""
+    if p["m"] > 0:
+        return p["m"]
+    m2 = p["e"] ** 2 - p["px"] ** 2 - p["py"] ** 2 - p["pz"] ** 2
+    return math.sqrt(max(m2, 0.0))
+
+
 def summarize(
     path: str, top: int = 8, max_events: Optional[int] = None
 ) -> Dict[str, Any]:
@@ -85,8 +101,15 @@ def summarize(
     Returns the event count and weights, the rate from <init>, the
     final-state compositions (|PDG id| multiplicities, most common first,
     with their fraction of events), the decayed intermediates (status 2) per
-    event by signed PDG id, and the median transverse momentum of final-state
-    particles by |PDG id|.
+    event by signed PDG id, the mass distribution of those intermediates by
+    |PDG id| (``intermediate_mass_gev``: median, the central 68% interval and
+    the count), and the median transverse momentum of final-state particles
+    by |PDG id|.
+
+    MadGraph writes each intermediate's generated (Breit-Wigner) mass in the
+    LHE mass column, so the median sits at the pole mass the sample was
+    generated with. A gridpack built with the model's default mass instead
+    of the one asked for shows up there, and nowhere else in this summary.
 
     A decay sample (one incoming particle: the second beam's id is 0, as
     MadGraph writes `generate X > ...`) is reported with ``kind: decay``, the
@@ -97,6 +120,7 @@ def summarize(
     comps: Counter = Counter()
     inters: Counter = Counter()
     pts: Dict[int, List[float]] = defaultdict(list)
+    masses: Dict[int, List[float]] = defaultdict(list)
     n = 0
     wsum = 0.0
     nneg = 0
@@ -111,6 +135,7 @@ def summarize(
         for p in ev["particles"]:
             if p["status"] == 2:
                 inters[p["id"]] += 1
+                masses[abs(p["id"])].append(_mass(p))
         for p in final:
             pts[abs(p["id"])].append(math.hypot(p["px"], p["py"]))
     init = read_init(path)
@@ -146,6 +171,14 @@ def summarize(
         }
         if n
         else {},
+        "intermediate_mass_gev": {
+            str(pid): {
+                "median": statistics.median(v),
+                "interval_68": [_quantile(v, 0.16), _quantile(v, 0.84)],
+                "n": len(v),
+            }
+            for pid, v in ((pid, sorted(v)) for pid, v in sorted(masses.items()))
+        },
         "median_pt_gev": {
             str(pid): statistics.median(v) for pid, v in sorted(pts.items())
         },

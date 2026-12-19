@@ -47,6 +47,15 @@ node, where the build's pid means nothing: the tool then reports `build`
 `run_build=True` alone blocks for the whole build, up to 12 h, longer than
 most agent harnesses wait for a tool call.
 
+The cards are `<process_name>_proc_card.dat`, `_run_card.dat` and, for model
+parameters, `_customizecards.dat`: the script skips a card under any other
+name without a message (pitfall P10), so the tool refuses one. A finished build
+reports `params_check`: the tarball's param_card compared with every `set
+param_card` line, plus `expect_params` if given, and the mass and width of each
+BSM particle. A mismatch is the first warning, `BUILD DOES NOT MATCH THE
+CARDS`; do not shower that gridpack. Changed cards are a new build: call again
+and it starts one.
+
 ## Step zero: search the card corpus
 
 Before building anything — and *especially* before concluding that a model
@@ -213,6 +222,9 @@ usually no matching published routine. Pick one:
    and Run 3 values, and the wrong tune module imports without complaint
    (pitfall P8). Leave `lhaid` as the `$DEFAULT_PDF_SETS` placeholder unless
    you mean to pin a PDF (P9).
+   Read `params_check` in the finished build, and the
+   `intermediate_mass_gev` from `SummarizeLHE` on the first test events: the
+   pipeline runs the same at the wrong mass (P10).
 8. **Interactive or batch?** Batch, by default — see the `condor` skill and
    its `CMSSWJobSubmitTool`. Anything past a few hundred events wants
    HTCondor: GEN-SIM dominates and splits cleanly by seed. Note the job sees

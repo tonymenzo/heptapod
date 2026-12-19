@@ -234,6 +234,299 @@ def _check_customizecards(cards_dir: str, process_name: str) -> Optional[str]:
     )
 
 
+# ---- card names: what gridpack_generation.sh reads ------------------------
+# The script reads each card by one fixed name, `$CARDSDIR/${name}_<suffix>`,
+# behind an `if [ -e ... ]`, so a card under any other name is skipped with no
+# message. Seen at LPC: `<name>_customize_card.dat` (the script wants
+# `<name>_customizecards.dat`) was never read, and the gridpack was built at
+# the model's default mass. The suffixes below are every one the script
+# names in genproductions a7fbf78a (2026-01-30); they are used only when the
+# script itself cannot be read.
+_KNOWN_CARD_SUFFIXES = frozenset({
+    "proc_card.dat", "run_card.dat", "customizecards.dat", "param_card.dat",
+    "madspin_card.dat", "reweight_card.dat", "extramodels.dat",
+    "externaltarball.dat", "cuts.f", "FKS_params.dat", "setscales.f",
+    "reweight_xsec.f", "patch_me.sh",
+})
+_CARD_REF_RE = re.compile(r"CARDSDIR\}?/\$\{?name\}?_([A-Za-z0-9_.]+)")
+# `cat $CARDSDIR/${name}*.patch | patch -p 1`: any <name>*.patch is applied.
+_PATCH_GLOB_RE = re.compile(r"CARDSDIR\}?/\$\{?name\}?\*\.patch")
+
+
+def _card_suffixes_read(script_path: str) -> Tuple[frozenset, bool, str]:
+    """
+    The card suffixes gridpack_generation.sh reads, from the script itself.
+
+    Returns (suffixes, patches_read, source). Read from the clone, the list
+    follows whatever genproductions version is checked out; if the script
+    cannot be read or names none, the built-in list is used.
+    """
+    try:
+        with open(script_path, errors="replace") as fh:
+            text = fh.read()
+    except OSError:
+        return _KNOWN_CARD_SUFFIXES, True, "built-in list"
+    found = frozenset(_CARD_REF_RE.findall(text))
+    if not found:
+        return _KNOWN_CARD_SUFFIXES, True, "built-in list"
+    return found, bool(_PATCH_GLOB_RE.search(text)), script_path
+
+
+def _check_card_names(
+    cards_dir: str, process_name: str, suffixes: frozenset, patches_read: bool,
+) -> Tuple[Optional[str], List[str]]:
+    """
+    Refuse a card the build would skip without saying so.
+
+    Returns (error, warnings). A `<process_name>_<suffix>` file whose suffix
+    the script does not read is an error, with the closest name it does
+    read. So is a file carrying a card suffix under another process's name.
+    Any other file (a README, notes) is only a warning: the build ignores it.
+    """
+    import difflib
+
+    prefix = process_name + "_"
+    unread: List[str] = []
+    other_name: List[str] = []
+    ignored: List[str] = []
+    for fname in sorted(os.listdir(cards_dir)):
+        if not os.path.isfile(os.path.join(cards_dir, fname)):
+            continue
+        if patches_read and fname.startswith(process_name) and fname.endswith(".patch"):
+            continue
+        if fname.startswith(prefix):
+            suffix = fname[len(prefix):]
+            if suffix in suffixes:
+                continue
+            close = difflib.get_close_matches(suffix, sorted(suffixes), n=1, cutoff=0.6)
+            unread.append(f"{fname} (did you mean {prefix}{close[0]}?)" if close
+                          else fname)
+        elif any(fname.endswith("_" + s) for s in suffixes):
+            other_name.append(fname)
+        else:
+            ignored.append(fname)
+    problems: List[str] = []
+    if unread:
+        problems.append(
+            "gridpack_generation.sh reads each card under one fixed name and "
+            "skips any other without a message, so these would not be used: "
+            + "; ".join(unread) + ".")
+    if other_name:
+        problems.append(
+            f"These are named for another process, not {process_name!r}, so "
+            "the build would skip them: " + ", ".join(other_name) + ".")
+    error = None
+    if problems:
+        error = " ".join(problems) + (
+            f" The names the script reads are {prefix}<card> with <card> one "
+            f"of: {', '.join(sorted(suffixes))}"
+            + (f", and {process_name}*.patch" if patches_read else "") + ".")
+    warnings: List[str] = []
+    if ignored:
+        warnings.append(
+            f"Not read by the build (no {prefix} prefix): {', '.join(ignored)}.")
+    return error, warnings
+
+
+def _cards_signature(cards_dir: str) -> str:
+    """A hash of the cards' names and contents: the build script names only
+    the cards directory, so this is what tells two card sets apart."""
+    import hashlib
+    h = hashlib.sha256()
+    for fname in sorted(os.listdir(cards_dir)):
+        path = os.path.join(cards_dir, fname)
+        if os.path.isfile(path):
+            h.update(fname.encode() + b"\0")
+            with open(path, "rb") as fh:
+                h.update(fh.read() + b"\0")
+    return h.hexdigest()[:16]
+
+
+# ---- what the gridpack was built with -------------------------------------
+
+def _slha_number(tok: str) -> Any:
+    """A param_card value: a float, or 'auto' for a width left to MG5."""
+    if tok.lower() == "auto":
+        return "auto"
+    return float(tok.replace("d", "e").replace("D", "E"))
+
+
+def _parse_slha(text: str) -> Dict[Tuple[str, Tuple[int, ...]], Tuple[Any, Optional[str]]]:
+    """
+    A param_card's values, keyed by (block, indices) with the block in lower
+    case, each with the parameter name MG5 writes in the comment. A width is
+    keyed ("decay", (pdg,)); the branching-ratio lines under it are skipped.
+    """
+    out: Dict[Tuple[str, Tuple[int, ...]], Tuple[Any, Optional[str]]] = {}
+    block: Optional[str] = None
+    for raw in (text or "").splitlines():
+        body, _, comment = raw.partition("#")
+        tokens = body.split()
+        if not tokens:
+            continue
+        name = comment.split()[0] if comment.split() else None
+        head = tokens[0].lower()
+        if head == "block":
+            block = tokens[1].lower() if len(tokens) > 1 else None
+            continue
+        if head == "decay":
+            block = None
+            try:
+                out[("decay", (int(tokens[1]),))] = (_slha_number(tokens[2]), name)
+            except (IndexError, ValueError):
+                pass
+            continue
+        if block is None or len(tokens) < 2:
+            continue
+        try:
+            ids = tuple(int(t) for t in tokens[:-1])
+            out[(block, ids)] = (_slha_number(tokens[-1]), name)
+        except ValueError:
+            continue
+    return out
+
+
+def _param_key(spec: str) -> Tuple[Optional[Tuple[str, Tuple[int, ...]]], Optional[str]]:
+    """'LQPARAM 1' -> (('lqparam', (1,)), None); 'MS1' -> (None, 'MS1')."""
+    tokens = spec.split()
+    if len(tokens) == 1:
+        return None, tokens[0]
+    try:
+        return (tokens[0].lower(), tuple(int(t) for t in tokens[1:])), None
+    except ValueError:
+        return None, None
+
+
+def _customize_requests(text: str) -> List[Tuple[str, Any]]:
+    """
+    The `set param_card ...` lines of a customizecards file, as
+    (parameter, value) pairs: parameter is 'LQPARAM 1', 'DECAY 9000005' or
+    a bare name such as 'MS1'. MG5 takes the same three spellings.
+    """
+    out: List[Tuple[str, Any]] = []
+    for raw in (text or "").splitlines():
+        tokens = raw.partition("#")[0].split()
+        if len(tokens) < 4 or tokens[0].lower() != "set" or tokens[1].lower() != "param_card":
+            continue
+        try:
+            out.append((" ".join(tokens[2:-1]), _slha_number(tokens[-1])))
+        except ValueError:
+            continue
+    return out
+
+
+_PARAM_CARD_MEMBERS = ("process/madevent/Cards/param_card.dat",   # LO
+                       "process/Cards/param_card.dat")            # NLO
+
+
+def _tarball_param_card(tarball: str) -> Tuple[Optional[str], Optional[str], Optional[str]]:
+    """
+    The param_card inside a gridpack: (member, text, error). Read by streaming
+    the xz archive: under a second for a 29 MB LO gridpack at LPC, though the
+    member comes after the MG5 tree, so most of the archive is read.
+    """
+    import tarfile
+    try:
+        with tarfile.open(tarball, "r|xz") as tf:
+            for member in tf:
+                name = member.name[2:] if member.name.startswith("./") else member.name
+                if name in _PARAM_CARD_MEMBERS and member.isfile():
+                    fh = tf.extractfile(member)
+                    if fh is None:
+                        break
+                    return name, fh.read().decode(errors="replace"), None
+    except (tarfile.TarError, OSError, EOFError) as e:
+        return None, None, f"could not read {tarball}: {e}"
+    return None, None, f"no {' or '.join(_PARAM_CARD_MEMBERS)} in {tarball}"
+
+
+# PDG ids of the SM particles a param_card lists; anything else is reported.
+_SM_PDG = frozenset(list(range(1, 7)) + list(range(11, 17)) + list(range(21, 26)))
+
+
+def _check_built_params(
+    tarball: str, cards_dir: str, process_name: str,
+    expect_params: Optional[Dict[str, float]] = None,
+) -> Tuple[Dict[str, Any], List[str]]:
+    """
+    Compare what was asked for with the param_card the gridpack carries.
+
+    The requests are the `set param_card` lines of <name>_customizecards.dat,
+    over the values of <name>_param_card.dat if there is one, then
+    expect_params. Each is looked up in the tarball's param_card by block and
+    index, or by the parameter name in its comment. A different value, or a
+    customizecards or expect_params entry the card does not have, is a
+    problem: MG5 did not apply it. A width set to Auto is reported as
+    computed. Returns (report, problems).
+    """
+    member, text, err = _tarball_param_card(tarball)
+    if err:
+        return {"error": err}, []
+    built = _parse_slha(text)
+    by_name = {nm.lower(): key for key, (_, nm) in built.items() if nm}
+
+    requests: List[Tuple[str, Any, str, bool]] = []    # param, value, source, required
+    pc = os.path.join(cards_dir, f"{process_name}_param_card.dat")
+    if os.path.isfile(pc):
+        with open(pc, errors="replace") as fh:
+            for (blk, ids), (val, _) in _parse_slha(fh.read()).items():
+                requests.append((" ".join([blk.upper()] + [str(i) for i in ids]),
+                                 val, os.path.basename(pc), False))
+    cc = os.path.join(cards_dir, f"{process_name}_customizecards.dat")
+    if os.path.isfile(cc):
+        with open(cc, errors="replace") as fh:
+            for param, val in _customize_requests(fh.read()):
+                requests.append((param, val, os.path.basename(cc), True))
+    for param, val in (expect_params or {}).items():
+        requests.append((param, float(val), "expect_params", True))
+
+    checked: Dict[str, Dict[str, Any]] = {}
+    problems: List[str] = []
+    for param, want, source, required in requests:
+        key, name = _param_key(param)
+        if key is None and name is not None:
+            key = by_name.get(name.lower())
+        entry: Dict[str, Any] = {"requested": want, "source": source}
+        if key is None or key not in built:
+            if not required:
+                continue
+            entry.update(built=None, ok=False)
+            problems.append(
+                f"{param} (from {source}) is not in the gridpack's param_card: "
+                "MG5 did not apply it. Check the block, index or name against "
+                "the model's param_card (InspectUFO lists them).")
+        else:
+            got, nm = built[key]
+            entry["built"] = got
+            if nm:
+                entry["name"] = nm
+            if want == "auto":
+                entry["ok"] = got != "auto"
+            elif got == "auto" or not isinstance(got, float):
+                entry["ok"] = False
+            else:
+                entry["ok"] = abs(got - want) <= 1e-4 * max(abs(want), abs(got)) + 1e-12
+            if not entry["ok"]:
+                label = f"{param} ({nm})" if nm and nm.lower() != param.lower() else param
+                problems.append(f"{label}: requested {want} in {source}, built with {got}")
+        checked[param] = entry      # a later source overrides an earlier one
+
+    bsm: Dict[str, Dict[str, Any]] = {}
+    for (blk, ids), (val, nm) in sorted(built.items()):
+        if blk == "mass" and len(ids) == 1 and abs(ids[0]) not in _SM_PDG:
+            width = built.get(("decay", ids), (None, None))[0]
+            bsm[str(ids[0])] = {"name": nm, "mass_gev": val, "width_gev": width}
+
+    report = {"param_card": member, "checked": checked, "bsm_particles": bsm,
+              "match": not problems}
+    if problems:
+        problems = [
+            "BUILD DOES NOT MATCH THE CARDS: " + "; ".join(problems) + ". Do "
+            "NOT shower this gridpack. If the cards were fixed after this "
+            "tarball was built, it is stale: rebuild."]
+    return report, problems
+
+
 def _verify_build(result: Dict[str, Any]) -> List[str]:
     """
     Decide whether a finished build actually produced anything usable.
@@ -346,7 +639,7 @@ def _build_launch_command(
 
 def _bg_paths(stem: str) -> Dict[str, str]:
     return {"pid": stem + ".pid", "rc": stem + ".rc", "log": stem + ".log",
-            "sig": stem + ".sig"}
+            "sig": stem + ".sig", "cards": stem + ".cards"}
 
 
 def _bg_signature(text: str) -> str:
@@ -364,6 +657,12 @@ def _bg_state(stem: str) -> Dict[str, Any]:
         sig = open(p["sig"]).read().strip()
     except OSError:
         sig = None
+    # Absent for a build started before the cards were hashed: treated as
+    # the same cards, so such a build is not started again.
+    try:
+        cards = open(p["cards"]).read().strip()
+    except OSError:
+        cards = None
     try:
         fields = open(p["pid"]).read().split()
         pid, host = int(fields[0]), (fields[1] if len(fields) > 1 else None)
@@ -374,23 +673,27 @@ def _bg_state(stem: str) -> Dict[str, Any]:
             rc = int(open(p["rc"]).read().strip())
         except (OSError, ValueError):
             rc = None
-        return {"state": "finished", "pid": pid, "returncode": rc, "sig": sig}
+        return {"state": "finished", "pid": pid, "returncode": rc, "sig": sig,
+                "cards": cards}
     if host and host != socket.gethostname():
-        return {"state": "elsewhere", "pid": pid, "host": host, "sig": sig}
+        return {"state": "elsewhere", "pid": pid, "host": host, "sig": sig,
+                "cards": cards}
     try:
         os.kill(pid, 0)
     except ProcessLookupError:
-        return {"state": "lost", "pid": pid, "sig": sig,
+        return {"state": "lost", "pid": pid, "sig": sig, "cards": cards,
                 "reason": "the process is gone and left no exit code (killed, or the node rebooted)"}
     except PermissionError:
         pass
-    return {"state": "running", "pid": pid, "sig": sig}
+    return {"state": "running", "pid": pid, "sig": sig, "cards": cards}
 
 
-def _bg_start(command: str, cwd: str, stem: str, sig: str) -> int:
+def _bg_start(command: str, cwd: str, stem: str, sig: str, cards_sig: str) -> int:
     p = _bg_paths(stem)
     with open(p["sig"], "w") as fh:
         fh.write(sig)
+    with open(p["cards"], "w") as fh:
+        fh.write(cards_sig)
     for k in ("rc",):
         if os.path.exists(p[k]):
             os.remove(p[k])
@@ -442,16 +745,29 @@ class GridpackBuildTool(BaseTool):
         proc card -- because only the cwd is bind-mounted;
       * picks the `cmssw-elN` wrapper matching SCRAM_ARCH, and refuses an arch
         it does not recognize rather than guessing;
+      * refuses a card the script would skip: it reads each card under one
+        fixed name (<process_name>_customizecards.dat, not
+        _customize_card.dat), and a misnamed one is ignored without a word;
       * after a build, verifies the tarball exists and reports its size and the
         integrated cross-section, ignoring the `0 +- 0 pb` grid-packing pass
-        that looks like a failure and is not.
+        that looks like a failure and is not;
+      * and reads the param_card out of the tarball, compares it with every
+        `set param_card` line of the customizecards (and expect_params), and
+        reports the mass and width of each BSM particle in `params_check`.
 
     Nothing runs unless run_build=True: a gridpack build is long, so the default
     writes the script and returns the command.
 
     Input:
         process_name: gridpack name, matching the card filename prefix.
-        cards_dir: directory holding <process_name>_{proc,run,customize}_card.dat.
+        cards_dir: directory holding <process_name>_proc_card.dat,
+            <process_name>_run_card.dat and, to set model parameters,
+            <process_name>_customizecards.dat (one word, plural). Other cards
+            the script reads: _param_card.dat, _madspin_card.dat,
+            _reweight_card.dat, _extramodels.dat, and a few more; a file
+            under any other <process_name>_ name is refused.
+        expect_params: optional {"LQPARAM 1": 1000.0} or {"MS1": 1000.0},
+            checked against the built param_card as well.
         genproductions_dir: clone root, or its bin/MadGraph5_aMCatNLO subdir.
         scram_arch: must match the release the gridpack will be showered in
             (pitfall P6) -- LHE generation is compiled, not portable.
@@ -465,8 +781,10 @@ class GridpackBuildTool(BaseTool):
     )
     cards_dir: Optional[str] = RuntimeField(
         default=None,
-        description="Directory containing <process_name>_proc_card.dat and "
-        "friends. Copied into the genproductions tree if not already there.",
+        description="Directory containing <process_name>_proc_card.dat, "
+        "<process_name>_run_card.dat and <process_name>_customizecards.dat "
+        "(that spelling: the script skips _customize_card.dat silently). "
+        "Copied into the genproductions tree if not already there.",
     )
     genproductions_dir: Optional[str] = RuntimeField(
         default=None,
@@ -503,6 +821,13 @@ class GridpackBuildTool(BaseTool):
         "refused; once it has finished, different cards start a new build. "
         "Follow it from the node that started it: from another node of a "
         "login alias it is reported 'elsewhere', with that host.",
+    )
+    expect_params: Optional[Dict[str, float]] = RuntimeField(
+        default=None,
+        description="Parameter values the finished gridpack must carry, "
+        "checked against the param_card inside the tarball alongside the "
+        "customizecards' `set param_card` lines: keys by block and index "
+        "('LQPARAM 1', 'MASS 9000005', 'DECAY 9000005') or by name ('MS1').",
     )
     verify_log: Optional[str] = RuntimeField(
         default=None,
@@ -577,6 +902,9 @@ class GridpackBuildTool(BaseTool):
 
         warnings: List[str] = []
 
+        # Every refusal below comes before the first write, so a refused call
+        # leaves the genproductions tree and build_dir as they were.
+
         # --- cards: must end up inside the tree, addressed relatively -----
         cards_src = self.cards_dir
         if not os.path.isabs(cards_src):
@@ -584,40 +912,27 @@ class GridpackBuildTool(BaseTool):
         rel, err = _relative_carddir(cards_src, mg5_dir)
         if err and err != "outside":
             return self.format_error(error="Bad cards directory", reason=err)
+        dest = None
         if err == "outside":
             dest = os.path.join(mg5_dir, "cards", self.process_name)
-            os.makedirs(dest, exist_ok=True)
-            wanted = {f for f in os.listdir(cards_src)
-                      if os.path.isfile(os.path.join(cards_src, f))}
-            # SYNC, not copy. A card deleted from the source must disappear
-            # here too: an orphaned _extramodels.dat left from a previous
-            # attempt is still honoured by gridpack_generation.sh, so the
-            # build silently uses a card the author believes they removed.
-            stale = [f for f in os.listdir(dest)
-                     if os.path.isfile(os.path.join(dest, f)) and f not in wanted]
-            for fname in stale:
-                os.remove(os.path.join(dest, fname))
-            if stale:
-                warnings.append(
-                    f"Removed stale card(s) from the genproductions tree that "
-                    f"are no longer in the source directory: "
-                    f"{', '.join(sorted(stale))}. They would otherwise still "
-                    "have been used by the build."
-                )
-            for fname in sorted(wanted):
-                shutil.copy2(os.path.join(cards_src, fname),
-                             os.path.join(dest, fname))
             rel = os.path.relpath(dest, mg5_dir)
-            warnings.append(
-                f"Cards copied into the genproductions tree at {dest} and "
-                f"passed as the relative path {rel!r}. The originals in "
-                f"{cards_src} remain authoritative -- edit those and re-run, "
-                "or the two copies drift."
+
+        # --- card names: a misnamed card is skipped without a message -----
+        suffixes, patches_read, names_from = _card_suffixes_read(
+            os.path.join(mg5_dir, "gridpack_generation.sh"))
+        name_error, name_warnings = _check_card_names(
+            cards_src, self.process_name, suffixes, patches_read)
+        if name_error:
+            return self.format_error(
+                error="Card the build would not read",
+                reason=name_error,
+                context=f"Card names read from {names_from}.",
+                suggestion=f"Rename the card in {cards_src} and call again.",
             )
+        warnings.extend(name_warnings)
 
         # --- customizecards: a literal in here can abort the build --------
-        card_error = _check_customizecards(os.path.join(mg5_dir, rel),
-                                           self.process_name)
+        card_error = _check_customizecards(cards_src, self.process_name)
         if card_error:
             return self.format_error(
                 error="customizecards would abort the build",
@@ -625,8 +940,7 @@ class GridpackBuildTool(BaseTool):
             )
 
         # --- proc card: does it import a model by absolute path? ----------
-        proc_card = os.path.join(mg5_dir, rel,
-                                 f"{self.process_name}_proc_card.dat")
+        proc_card = os.path.join(cards_src, f"{self.process_name}_proc_card.dat")
         model_path = None
         if os.path.isfile(proc_card):
             with open(proc_card) as fh:
@@ -668,9 +982,9 @@ class GridpackBuildTool(BaseTool):
         build_dir = self.build_dir or self.base_directory
         if not os.path.isabs(build_dir):
             build_dir = os.path.join(self.base_directory, build_dir)
-        os.makedirs(build_dir, exist_ok=True)
         # Resolved like launch_dir, so the script path in the command is
         # spelled the way the bound directory is (no symlink to cross).
+        # realpath resolves the part that exists; the rest is made below.
         build_dir = os.path.realpath(build_dir)
         # The script itself must be readable from inside the container, so
         # where we WRITE it constrains where we can launch from just as much
@@ -692,17 +1006,70 @@ class GridpackBuildTool(BaseTool):
 
         script_path = os.path.join(build_dir,
                                    f"build_{self.process_name}_gridpack.sh")
-        _write_if_changed(script_path, _build_gridpack_script(
+        script_text = _build_gridpack_script(
             process_name=self.process_name, rel_carddir=rel,
             genprod_mg5_dir=mg5_dir, scram_arch=self.scram_arch,
-            queue=self.queue, launch_dir=launch_dir, container=container))
-
+            queue=self.queue, launch_dir=launch_dir, container=container)
         command = _build_launch_command(script_path, launch_dir,
                                         container_cmd or container)
         if container_cmd is None:
             warnings.append(
                 f"{container} is neither on PATH nor in {CMS_COMMON} on this "
                 "host, so the command will not run here.")
+
+        # --- a background build: follow it, or refuse to disturb it -------
+        # The script names only the cards directory, so the cards are hashed
+        # separately: changed cards are a different build.
+        stem = os.path.join(build_dir, f"{self.process_name}_gridpack")
+        paths = _bg_paths(stem)
+        sig = _bg_signature(script_text + command)
+        cards_sig = _cards_signature(cards_src)
+        st = (_bg_state(stem) if self.run_build and self.background
+              else {"state": "none"})
+        same_cards = st.get("cards") in (None, cards_sig)
+        live = st["state"] in ("running", "elsewhere")
+        if live and not (st.get("sig") in (None, sig) and same_cards):
+            where = f" on {st['host']}" if st["state"] == "elsewhere" else ""
+            return self.format_error(
+                error="Another build is running",
+                reason=f"pid {st['pid']}{where} is building {self.process_name} with "
+                       "different cards or settings.",
+                suggestion=f"Wait for it, or stop it (kill {st['pid']}{where}) first; if it "
+                           f"is already gone, remove {paths['pid']}.")
+
+        # --- writes: none before this point --------------------------------
+        if dest and not live:          # a running build reads these cards
+            os.makedirs(dest, exist_ok=True)
+            wanted = {f for f in os.listdir(cards_src)
+                      if os.path.isfile(os.path.join(cards_src, f))}
+            # SYNC, not copy. A card deleted from the source must disappear
+            # here too: an orphaned _extramodels.dat left from a previous
+            # attempt is still honoured by gridpack_generation.sh, so the
+            # build silently uses a card the author believes they removed.
+            stale = [f for f in os.listdir(dest)
+                     if os.path.isfile(os.path.join(dest, f)) and f not in wanted]
+            for fname in stale:
+                os.remove(os.path.join(dest, fname))
+            if stale:
+                warnings.append(
+                    f"Removed stale card(s) from the genproductions tree that "
+                    f"are no longer in the source directory: "
+                    f"{', '.join(sorted(stale))}. They would otherwise still "
+                    "have been used by the build."
+                )
+            for fname in sorted(wanted):
+                shutil.copy2(os.path.join(cards_src, fname),
+                             os.path.join(dest, fname))
+            warnings.append(
+                f"Cards copied into the genproductions tree at {dest} and "
+                f"passed as the relative path {rel!r}. The originals in "
+                f"{cards_src} remain authoritative -- edit those and re-run, "
+                "or the two copies drift."
+            )
+        os.makedirs(build_dir, exist_ok=True)
+        _write_if_changed(script_path, script_text)
+        cards_in_tree = os.path.join(mg5_dir, rel)
+
         tarball = os.path.join(
             mg5_dir, f"{self.process_name}_{self.scram_arch}_*_tarball.tar.xz")
 
@@ -720,20 +1087,8 @@ class GridpackBuildTool(BaseTool):
         }
 
         if self.run_build and self.background:
-            stem = os.path.join(build_dir, f"{self.process_name}_gridpack")
-            with open(script_path) as fh:
-                sig = _bg_signature(fh.read() + command)
-            st = _bg_state(stem)
-            paths = _bg_paths(stem)
             result["log"] = paths["log"]
-            if st["state"] in ("running", "elsewhere") and st.get("sig") not in (None, sig):
-                where = f" on {st['host']}" if st["state"] == "elsewhere" else ""
-                return self.format_error(
-                    error="Another build is running",
-                    reason=f"pid {st['pid']}{where} is building {self.process_name} with "
-                           "different cards or settings.",
-                    suggestion=f"Wait for it, or stop it (kill {st['pid']}{where}) first; if it "
-                               f"is already gone, remove {paths['pid']}.")
+            same = st.get("sig") == sig and same_cards
             if st["state"] == "elsewhere":
                 result.update(build="elsewhere", pid=st["pid"], host=st["host"],
                               log_tail=_bg_tail(stem))
@@ -743,23 +1098,33 @@ class GridpackBuildTool(BaseTool):
             elif st["state"] == "running":
                 result.update(build="running", pid=st["pid"], log_tail=_bg_tail(stem))
                 result["note"] = "Still building: call again later with the same arguments."
-            elif st["state"] == "finished" and st.get("sig") == sig:
+            elif st["state"] == "finished" and same:
                 result.update(build="finished", executed=True, returncode=st["returncode"])
                 with open(paths["log"], errors="replace") as fh:
                     result.update(_parse_gridpack_log(fh.read()))
                 result.update(self._find_tarball(mg5_dir))
                 warnings.extend(_verify_build(result))
+                self._add_params_check(result, cards_in_tree, warnings)
+                if st.get("cards") is None and not result.get(
+                        "params_check", {}).get("match", True):
+                    warnings.append(
+                        "This build was recorded before the tool hashed the "
+                        "cards, so changed cards do not start a new one: "
+                        f"remove {paths['pid']} and call again to rebuild.")
                 if st["returncode"] not in (0, None):
                     warnings.append(f"The build exited with {st['returncode']}; "
                                     f"see {paths['log']}.")
-            elif st["state"] == "lost" and st.get("sig") == sig:
+            elif st["state"] == "lost" and same:
                 result.update(build="lost", pid=st.get("pid"), log_tail=_bg_tail(stem))
                 warnings.append(f"{st['reason']}. Remove {paths['pid']} to start again.")
             else:
-                pid = _bg_start(command, launch_dir, stem, sig)
+                pid = _bg_start(command, launch_dir, stem, sig, cards_sig)
                 result.update(build="started", pid=pid)
                 result["note"] = ("Building in the background (tens of minutes to "
                                   "hours); call again with the same arguments to follow it.")
+                if st["state"] == "finished" and not same_cards:
+                    result["note"] += (" The cards changed since the last build "
+                                       "here, so this is a new build.")
         elif self.run_build:
             log_path = os.path.join(build_dir,
                                     f"{self.process_name}_gridpack.log")
@@ -781,10 +1146,25 @@ class GridpackBuildTool(BaseTool):
                     result.update(_parse_gridpack_log(fh.read()))
                 result.update(self._find_tarball(mg5_dir))
                 warnings.extend(_verify_build(result))
+                self._add_params_check(result, cards_in_tree, warnings)
 
         if warnings:
             result["warnings"] = warnings
         return json.dumps(result, indent=2)
+
+    def _add_params_check(self, result: Dict[str, Any], cards_dir: str,
+                          warnings: List[str]) -> None:
+        """Compare the tarball's param_card with the cards; a mismatch goes
+        first among the warnings, since the gridpack must not be used."""
+        if not result.get("tarball"):
+            return
+        report, problems = _check_built_params(
+            result["tarball"], cards_dir, self.process_name, self.expect_params)
+        result["params_check"] = report
+        if "error" in report:
+            warnings.append(
+                f"The built parameters were not checked: {report['error']}.")
+        warnings[:0] = problems
 
     def _find_tarball(self, mg5_dir: str) -> Dict[str, Any]:
         """Locate the produced tarball and report its size."""

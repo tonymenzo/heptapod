@@ -396,3 +396,36 @@ copies your card through unchanged. Easy to miss in a long build log.
 **Fix**: use the placeholder unless you have a specific reason to pin a PDF,
 and keep `$DEFAULT_PDF_MEMBERS = reweight_PDF` with it (the script strips that
 line after substitution).
+
+## P10 — A card under the wrong name is skipped without a message, and the gridpack is built at the model's defaults
+
+`gridpack_generation.sh` reads each card by one fixed name, behind an
+existence test. The customize card (genproductions a7fbf78a, lines 529–530):
+
+```bash
+if [ -e $CARDSDIR/${name}_customizecards.dat ]; then
+        cat $CARDSDIR/${name}_customizecards.dat | sed '/^$/d;/^#.*$/d' >> makegrid.dat
+```
+
+Seen at LPC: a card set with `<name>_customize_card.dat` (the spelling of
+`_proc_card.dat` and `_run_card.dat`, which is the natural guess) built
+without a word. The tarball's `process/madevent/Cards/param_card.dat` had the
+UFO's defaults, `MS1 = 650` and both couplings 0.1, instead of the 1000, 0.5
+and 0.0 asked for. Every later step ran cleanly at the wrong mass, and the
+10-event pipeline test passed.
+
+```bash
+# the MASS block; a BSM mass is near its end, among the dependent masses
+tar -xJOf <name>_*_tarball.tar.xz process/madevent/Cards/param_card.dat \
+  | awk 'tolower($1)=="block"{p=(tolower($2)=="mass")} p && $1!~/^#/'
+```
+
+In this model the mass is set through `LQPARAM 1` (`MS1`), and the `MASS`
+entry `9000005 6.500000e+02 # s1m13 : MS1` follows from it.
+
+`GridpackBuildTool` now refuses a `<name>_` file the script does not read,
+naming the closest name it does (the list comes from the checked-out
+script), and after a build compares the tarball's param_card with every `set
+param_card` line. `SummarizeLHE` reports `intermediate_mass_gev`: MadGraph
+writes each intermediate's generated mass in the LHE, so its median is the
+pole mass the sample was made with.

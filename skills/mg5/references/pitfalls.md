@@ -77,6 +77,9 @@ the one composition should be `{"13": 5}` in every event, with 9000006 once and
 state, a composition short of particles or a fraction below one means the chain
 was not unfolded: fix the MG5 card before generating bulk. The cross section
 per subprocess and the negative-weight fraction are in the same output.
+`intermediate_mass_gev` gives each intermediate's mass distribution: its
+median is the pole mass the events were made with, the one check here that
+catches a parameter card that was never applied.
 
 ## P12. `compute_widths` after `output`/`launch` discards the generated process
 
