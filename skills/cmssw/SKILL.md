@@ -54,7 +54,11 @@ reports `params_check`: the tarball's param_card compared with every `set
 param_card` line, plus `expect_params` if given, and the mass and width of each
 BSM particle. A mismatch is the first warning, `BUILD DOES NOT MATCH THE
 CARDS`; do not shower that gridpack. Changed cards are a new build: call again
-and it starts one.
+and it starts one. It also checks the card against itself: a derived entry
+such as `9000005 6.500000e+02 # s1m13 : ms1` must equal the parameter it names.
+MG5 2.9.18 left that MASS line at the default after `set param_card LQPARAM 1
+1000.0`; the events were at 1000 GeV, and `bsm_particles` reports the
+parameter's value, with the stale line as `mass_line_gev`.
 
 ## Step zero: search the card corpus
 

@@ -121,27 +121,30 @@ def test_rewrite_chain_preserves_campaign_conditions():
     print("[OK] test_rewrite_chain_preserves_campaign_conditions")
 
 
-def test_nanoedm_eventcontent_is_warned_and_overridable():
-    """NANOEDMAODSIM yields an EDM file with no physics branches; say so."""
+def test_nanoedm_eventcontent_becomes_flat_nano_unless_kept():
+    """NANOEDMAODSIM yields an EDM file with no physics branches: the flat
+    tree is the default, and the campaign's format is kept on request."""
+    # McM's TOP-Run3Summer22EENanoAODv12-00001: --eventcontent NANOEDMAODSIM
+    # --datatier NANOAODSIM (tests/fixtures/nano_setup.sh).
     cfgs, warnings = _rewrite_chain(_real_steps(), prefix="MySig",
                                     events_per_job=100)
     nano = [c for c in cfgs if c["tier"] == "NanoAOD"][0]
-    if str(nano["flags"].get("eventcontent", "")).upper() == "NANOEDMAODSIM":
-        joined = " ".join(warnings)
-        assert "NANOEDMAODSIM" in joined
-        assert "no Jet_pt/Muon_pt" in joined
-        assert "eventcontent_overrides" in joined
+    assert nano["flags"]["eventcontent"] == "NANOAODSIM"
+    assert nano["flags"]["datatier"] == "NANOAODSIM"
+    joined = " ".join(warnings)
+    assert "NANOEDMAODSIM was replaced" in joined and "no Jet_pt/Muon_pt" in joined
+    assert "eventcontent_overrides={'NanoAOD': 'NANOEDMAODSIM'}" in joined
 
-    # Overriding replaces it and reports the change.
+    # Asking for the campaign's format keeps it, and says so.
     cfgs2, warnings2 = _rewrite_chain(
         _real_steps(), prefix="MySig", events_per_job=100,
-        eventcontent_overrides={"NanoAOD": "NANOAODSIM"})
+        eventcontent_overrides={"NanoAOD": "NANOEDMAODSIM"})
     nano2 = [c for c in cfgs2 if c["tier"] == "NanoAOD"][0]
-    assert nano2["flags"]["eventcontent"] == "NANOAODSIM"
+    assert nano2["flags"]["eventcontent"] == "NANOEDMAODSIM"
     assert any("overridden" in w for w in warnings2)
     # Conditions are still inherited -- only the format changed.
     assert nano2["flags"]["conditions"] == nano["flags"]["conditions"]
-    print("[OK] test_nanoedm_eventcontent_is_warned_and_overridable")
+    print("[OK] test_nanoedm_eventcontent_becomes_flat_nano_unless_kept")
 
 
 def test_group_by_release_splits_at_boundaries():
@@ -394,6 +397,8 @@ def test_run_and_background_write_the_cfgs(tmp_path: Path):
         r = json.loads(CMSDriverChainTool(base_directory=str(tmp_path)).execute(
             work_dir="w2", background=True, **args))
         assert r["run_state"] == "running", r
+        script = tmp_path / "w2" / "make_cfgs.sh"
+        script_text, script_mtime = script.read_text(), script.stat().st_mtime_ns
         pid_file = tmp_path / "w2" / "make_cfgs.pid"
         mine = pid_file.read_text()
         pid_file.write_text(f"{r['pid']} othernode.example\n")
@@ -404,6 +409,10 @@ def test_run_and_background_write_the_cfgs(tmp_path: Path):
         out = CMSDriverChainTool(base_directory=str(tmp_path)).execute(
             work_dir="w2", background=True, **other)
         assert out.startswith("Error") and "othernode.example" in out, out
+        # Refused before writing: the running script is untouched (seen at
+        # LPC: a refused call rewrote it and the run wrote one cfg of five).
+        assert script.read_text() == script_text
+        assert script.stat().st_mtime_ns == script_mtime
         pid_file.write_text(mine)
         (tmp_path / "go").touch()
         for _ in range(100):
@@ -420,6 +429,38 @@ def test_run_and_background_write_the_cfgs(tmp_path: Path):
             else:
                 os.environ[k] = v
     print("[OK] test_run_and_background_write_the_cfgs")
+
+
+def test_ended_run_is_not_reported_running(tmp_path: Path):
+    """
+    The server that starts a run never waits for it, so the ended process
+    stays a zombie, which os.kill(pid, 0) still finds. Seen at LPC: a run
+    read as running until its pid file was removed by hand.
+    """
+    import os, socket, subprocess, time
+    from tools.background import has_exited
+    from tools.central_production.cmsdriver_chain import _bg_state
+
+    proc = subprocess.Popen(["sleep", "30"])
+    assert not has_exited(proc.pid)
+    proc.kill()
+    time.sleep(0.2)
+    os.kill(proc.pid, 0)                    # a zombie: still "there" to kill()
+    stem = str(tmp_path / "make_cfgs")
+    Path(stem + ".pid").write_text(f"{proc.pid} {socket.gethostname()}\n")
+    Path(stem + ".sig").write_text("abc")
+    st = _bg_state(stem)
+    assert st["state"] == "lost", st         # ended without an exit code
+    proc.returncode = -9                     # reaped above: keep Popen quiet
+
+    proc = subprocess.Popen(["true"])
+    time.sleep(0.2)
+    Path(stem + ".pid").write_text(f"{proc.pid} {socket.gethostname()}\n")
+    Path(stem + ".rc").write_text("0\n")
+    assert _bg_state(stem)["state"] == "finished"
+    assert has_exited(proc.pid)
+    proc.returncode = 0
+    print("[OK] test_ended_run_is_not_reported_running")
 
 
 def test_mixed_os_groups_are_warned(tmp_path: Path):
@@ -475,7 +516,7 @@ def main():
         test_short_tier,
         test_rewrite_chain_repoints_every_input,
         test_rewrite_chain_preserves_campaign_conditions,
-        test_nanoedm_eventcontent_is_warned_and_overridable,
+        test_nanoedm_eventcontent_becomes_flat_nano_unless_kept,
         test_group_by_release_splits_at_boundaries,
         test_cmsdriver_command_shape,
     ]
@@ -490,6 +531,7 @@ def main():
         test_tool_rejects_fragment_chain_mismatch,
         test_final_tier_and_no_pileup,
         test_run_and_background_write_the_cfgs,
+        test_ended_run_is_not_reported_running,
         test_run_refused_without_the_wrapper,
         test_tool_rejects_bad_input,
     ]

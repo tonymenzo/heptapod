@@ -217,7 +217,9 @@ NanoAOD request will hand you `--eventcontent NANOEDMAODSIM --datatier
 NANOEDMAODSIM` by default — the EDM-wrapped variant, meant for further
 CMSSW-side processing. For analysis-ready flat ntuples (uproot/RDataFrame),
 swap both flags to `NANOAODSIM`, as `mc_prod.sh`'s own NanoAOD step already
-does:
+does. `CMSDriverChainTool` does this by default and says so in a warning; pass
+`eventcontent_overrides={'NanoAOD': 'NANOEDMAODSIM'}` to keep the campaign's
+EDM format:
 
 ```bash
 cmsDriver.py --eventcontent NANOAODSIM --datatier NANOAODSIM --step NANO ...

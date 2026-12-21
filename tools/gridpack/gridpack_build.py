@@ -33,6 +33,7 @@ from typing import Any, Dict, List, Optional, Tuple
 from orchestral.tools.base.tool import BaseTool
 from orchestral.tools.base.field_utils import RuntimeField, StateField
 
+from tools.background import has_exited
 from tools.cms_container import CMS_COMMON, container_command
 
 SCHEMA_VERSION = "gridpack-build-1.0"
@@ -386,6 +387,41 @@ def _parse_slha(text: str) -> Dict[Tuple[str, Tuple[int, ...]], Tuple[Any, Optio
     return out
 
 
+# "      9000005 6.500000e+02 # s1m13 : ms1": a value MG5 derives from the
+# parameters (here the S1 mass from LQPARAM 1), with its name and expression.
+_DERIVED_RE = re.compile(r"#\s*(\S+)\s*:\s*(.+?)\s*$")
+_IDENT_RE = re.compile(r"[A-Za-z_]\w*")
+
+
+def _slha_derived(text: str) -> Dict[Tuple[str, Tuple[int, ...]], str]:
+    """
+    The entries of a param_card that are derived from a single parameter, as
+    {(block, indices): parameter name}. MG5 writes them in a "Dependent
+    parameters" part of the block, with `name : expression` in the comment.
+    Only a bare parameter name is kept: other expressions need the model.
+    """
+    out: Dict[Tuple[str, Tuple[int, ...]], str] = {}
+    block: Optional[str] = None
+    for raw in (text or "").splitlines():
+        tokens = raw.partition("#")[0].split()
+        if not tokens:
+            continue
+        if tokens[0].lower() == "block":
+            block = tokens[1].lower() if len(tokens) > 1 else None
+            continue
+        if tokens[0].lower() == "decay":
+            block = None
+            continue
+        m = _DERIVED_RE.search(raw)
+        if block is None or not m or not _IDENT_RE.fullmatch(m.group(2)):
+            continue
+        try:
+            out[(block, tuple(int(t) for t in tokens[:-1]))] = m.group(2)
+        except ValueError:
+            continue
+    return out
+
+
 def _param_key(spec: str) -> Tuple[Optional[Tuple[str, Tuple[int, ...]]], Optional[str]]:
     """'LQPARAM 1' -> (('lqparam', (1,)), None); 'MS1' -> (None, 'MS1')."""
     tokens = spec.split()
@@ -511,14 +547,40 @@ def _check_built_params(
                 problems.append(f"{label}: requested {want} in {source}, built with {got}")
         checked[param] = entry      # a later source overrides an earlier one
 
+    # A derived entry must equal the parameter it is defined as. Seen at LPC
+    # (MG5 2.9.18): with `set param_card LQPARAM 1 1000.0`, the built card
+    # had LQPARAM 1 = 1000 but kept "9000005 6.500000e+02 # s1m13 : ms1" in
+    # its MASS block, though the log said "Update the dependent parameter".
+    # The events were generated at 1000; the stale line goes into the LHE
+    # header with the rest of the card, for any program that reads it there.
+    inconsistent: List[Dict[str, Any]] = []
+    stale: Dict[Tuple[str, Tuple[int, ...]], float] = {}
+    for key, param in _slha_derived(text).items():
+        src = by_name.get(param.lower())
+        if src is None or src == key or key not in built:
+            continue
+        line, source = built[key][0], built[src][0]
+        if not (isinstance(line, float) and isinstance(source, float)):
+            continue
+        if abs(line - source) > 1e-4 * max(abs(line), abs(source)) + 1e-12:
+            label = " ".join([key[0].upper()] + [str(i) for i in key[1]])
+            inconsistent.append({"entry": label, "value": line, "defined_as": param,
+                                 param: source})
+            stale[key] = source
+
     bsm: Dict[str, Dict[str, Any]] = {}
     for (blk, ids), (val, nm) in sorted(built.items()):
         if blk == "mass" and len(ids) == 1 and abs(ids[0]) not in _SM_PDG:
             width = built.get(("decay", ids), (None, None))[0]
-            bsm[str(ids[0])] = {"name": nm, "mass_gev": val, "width_gev": width}
+            bsm[str(ids[0])] = {"name": nm, "mass_gev": stale.get((blk, ids), val),
+                                "width_gev": width}
+            if (blk, ids) in stale:
+                bsm[str(ids[0])]["mass_line_gev"] = val
 
     report = {"param_card": member, "checked": checked, "bsm_particles": bsm,
               "match": not problems}
+    if inconsistent:
+        report["inconsistent"] = inconsistent
     if problems:
         problems = [
             "BUILD DOES NOT MATCH THE CARDS: " + "; ".join(problems) + ". Do "
@@ -678,13 +740,11 @@ def _bg_state(stem: str) -> Dict[str, Any]:
     if host and host != socket.gethostname():
         return {"state": "elsewhere", "pid": pid, "host": host, "sig": sig,
                 "cards": cards}
-    try:
-        os.kill(pid, 0)
-    except ProcessLookupError:
+    if has_exited(pid):
+        if os.path.exists(p["rc"]):         # it wrote its code as it ended
+            return _bg_state(stem)
         return {"state": "lost", "pid": pid, "sig": sig, "cards": cards,
                 "reason": "the process is gone and left no exit code (killed, or the node rebooted)"}
-    except PermissionError:
-        pass
     return {"state": "running", "pid": pid, "sig": sig, "cards": cards}
 
 
@@ -1164,6 +1224,16 @@ class GridpackBuildTool(BaseTool):
         if "error" in report:
             warnings.append(
                 f"The built parameters were not checked: {report['error']}.")
+        for bad in report.get("inconsistent", []):
+            param = bad["defined_as"]
+            warnings.append(
+                f"The gridpack's param_card is inconsistent: {bad['entry']} is "
+                f"{bad['value']}, but it is defined as {param}, which is "
+                f"{bad[param]}. MG5 generates with {param}, so the events "
+                "should be right -- check the intermediate mass in the LHE "
+                "(SummarizeLHE's intermediate_mass_gev). The stale line is "
+                "copied into the LHE header, where a program reading the "
+                "SLHA block there (Pythia can) sees the wrong value.")
         warnings[:0] = problems
 
     def _find_tarball(self, mg5_dir: str) -> Dict[str, Any]:

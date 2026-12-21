@@ -32,6 +32,7 @@ from orchestral.tools.base.tool import BaseTool
 from orchestral.tools.base.field_utils import RuntimeField, StateField
 
 from tools.central_production.mcm_chain import fragment_reads_lhe
+from tools.background import has_exited
 from tools.cms_container import CMS_COMMON, container_command
 
 SCHEMA_VERSION = "cmsdriver-chain-1.0"
@@ -226,14 +227,20 @@ def _rewrite_chain(
                 f"{was!r} -> {flags['eventcontent']!r} as requested."
             )
         elif str(flags.get("eventcontent", "")).upper() == "NANOEDMAODSIM":
+            # The flat tree is the default: a private sample is analysed
+            # with uproot or RDataFrame, which the EDM file defeats. Both
+            # flags change, as in the PPD exercise and mc_prod.sh.
+            flags["eventcontent"] = "NANOAODSIM"
+            if str(flags.get("datatier", "")).upper() == "NANOEDMAODSIM":
+                flags["datatier"] = "NANOAODSIM"
             warnings.append(
-                f"Step {idx + 1} ({tier}) uses --eventcontent NANOEDMAODSIM, "
-                "carried verbatim from the campaign. That writes an EDM file, "
-                "NOT the flat NanoAOD tree: it has no Jet_pt/Muon_pt branches, "
-                "yet opens cleanly and reports the correct event count, so the "
-                "failure only shows up when an analysis reads it. For an "
-                "analysable ntuple pass "
-                f"eventcontent_overrides={{'{tier}': 'NANOAODSIM'}}."
+                f"Step {idx + 1} ({tier}): the campaign's --eventcontent "
+                "NANOEDMAODSIM was replaced by NANOAODSIM, the flat NanoAOD "
+                "tree. NANOEDMAODSIM writes an EDM file with no Jet_pt/Muon_pt "
+                "branches, which opens cleanly and reports the right event "
+                "count, so it fails only when an analysis reads it. To keep "
+                "the campaign's format pass "
+                f"eventcontent_overrides={{'{tier}': 'NANOEDMAODSIM'}}."
             )
 
         original_filein = step.get("filein")
@@ -462,13 +469,11 @@ def _bg_state(stem: str) -> Dict[str, Any]:
         return {"state": "finished", "pid": pid, "returncode": rc, "sig": sig}
     if host and host != socket.gethostname():
         return {"state": "elsewhere", "pid": pid, "host": host, "sig": sig}
-    try:
-        os.kill(pid, 0)
-    except ProcessLookupError:
+    if has_exited(pid):
+        if os.path.exists(p["rc"]):         # it wrote its code as it ended
+            return _bg_state(stem)
         return {"state": "lost", "pid": pid, "sig": sig,
                 "reason": "the process is gone and left no exit code (killed, or the node rebooted)"}
-    except PermissionError:
-        pass
     return {"state": "running", "pid": pid, "sig": sig}
 
 
@@ -566,10 +571,11 @@ class CMSDriverChainTool(BaseTool):
     )
     eventcontent_overrides: Optional[Dict[str, str]] = RuntimeField(
         default=None,
-        description="Per-tier --eventcontent overrides, e.g. "
-        "{'NanoAOD': 'NANOAODSIM'} to get a flat analysable tree instead of "
-        "the campaign's NANOEDMAODSIM. Output FORMAT is the one cmsDriver "
-        "setting you usually should NOT inherit; conditions still are.",
+        description="Per-tier --eventcontent overrides. A campaign's "
+        "NANOEDMAODSIM (an EDM file with no physics branches) is replaced by "
+        "the flat NANOAODSIM by default; pass {'NanoAOD': 'NANOEDMAODSIM'} to "
+        "keep it. Output FORMAT is the one cmsDriver setting you usually "
+        "should NOT inherit; conditions still are.",
     )
     events: int = RuntimeField(
         default=100,
@@ -639,7 +645,6 @@ class CMSDriverChainTool(BaseTool):
         if not os.path.isabs(work_dir):
             work_dir = os.path.join(self.base_directory, work_dir)
         work_dir = os.path.abspath(work_dir)
-        os.makedirs(work_dir, exist_ok=True)
 
         # The script cd's into work_dir before copying the fragment, so a
         # relative fragment path (which is what the sandbox hands us since
@@ -701,8 +706,7 @@ class CMSDriverChainTool(BaseTool):
                 )
 
         script_path = os.path.join(work_dir, self.script_name)
-        _write_if_changed(script_path, _build_make_cfgs_script(
-            groups, fragment_path, work_dir))
+        script_text = _build_make_cfgs_script(groups, fragment_path, work_dir)
 
         # The script runs every release group in one shell, so it gets one
         # container. Groups needing different OSes cannot share it.
@@ -752,6 +756,27 @@ class CMSDriverChainTool(BaseTool):
                 "hide the fragment."
             )
 
+        # --- a background run: refuse to disturb one in progress ----------
+        # Before anything is written: bash reads a script as it runs, so
+        # rewriting make_cfgs.sh under a running one changes what it does.
+        # Seen at LPC: a refused call rewrote it, and the run then in
+        # progress wrote only the GS cfg of five.
+        stem = os.path.join(work_dir, os.path.splitext(self.script_name)[0])
+        sig = _bg_signature(script_text + command)
+        st = _bg_state(stem) if self.background else {"state": "none"}
+        if st["state"] in ("running", "elsewhere") and st.get("sig") not in (None, sig):
+            where = f" on {st['host']}" if st["state"] == "elsewhere" else ""
+            return self.format_error(
+                error="Another cfg run is in progress",
+                reason=f"pid {st['pid']}{where} is writing cfgs for a different chain "
+                       "in this work_dir.",
+                context="Nothing was written.",
+                suggestion=f"Wait for it, or stop it (kill {st['pid']}{where}) first; if "
+                           f"it is already gone, remove {_bg_paths(stem)['pid']}.")
+
+        os.makedirs(work_dir, exist_ok=True)
+        _write_if_changed(script_path, script_text)
+
         result: Dict[str, Any] = {
             "status": "ok",
             "schema": SCHEMA_VERSION,
@@ -788,9 +813,6 @@ class CMSDriverChainTool(BaseTool):
         if self.run or self.background:
             expected = [os.path.join(work_dir, g["cmssw_release"], "src", c["python_filename"])
                         for g in groups for c in g["cfgs"]]
-            stem = os.path.join(work_dir, os.path.splitext(self.script_name)[0])
-            with open(script_path) as fh:
-                sig = _bg_signature(fh.read() + command)
 
             def _report(returncode):
                 missing = [os.path.relpath(x, work_dir) for x in expected if not os.path.isfile(x)]
@@ -803,15 +825,6 @@ class CMSDriverChainTool(BaseTool):
                     warnings.append("cfg writing failed: see log_tail and the log.")
 
             if self.background:
-                st = _bg_state(stem)
-                if st["state"] in ("running", "elsewhere") and st.get("sig") not in (None, sig):
-                    where = f" on {st['host']}" if st["state"] == "elsewhere" else ""
-                    return self.format_error(
-                        error="Another cfg run is in progress",
-                        reason=f"pid {st['pid']}{where} is writing cfgs for a different chain "
-                               "in this work_dir.",
-                        suggestion=f"Wait for it, or stop it (kill {st['pid']}{where}) first; if "
-                                   f"it is already gone, remove {_bg_paths(stem)['pid']}.")
                 if st["state"] == "elsewhere":
                     result.update(run_state="elsewhere", pid=st["pid"], host=st["host"],
                                   log_tail=_bg_tail(stem))

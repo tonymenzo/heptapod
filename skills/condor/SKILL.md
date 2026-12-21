@@ -146,6 +146,10 @@ negligible. Therefore:
 - **Chain the cheap steps inside one job** rather than paying `cmsrel` and file
   transfer five times over. One wrapper running GEN-SIM → … → NanoAOD on its
   own slice, emitting only the NanoAOD, is usually the right granularity.
+  In `steps` mode each step's input is deleted once the step succeeds; one
+  named in `output_files` (the AOD, say) is kept and returned with the rest.
+  An `ExternalLHEProducer` gridpack under a path the worker cannot see is
+  added to `transfer_input_files` in this mode as in `cfg_files` mode.
 - **Premix DIGI needs the network.** The pileup library is read over xrootd, so
   those jobs need a valid proxy and show wide wall-time scatter. Start at
   `request_memory_mb=8000`.
@@ -257,6 +261,19 @@ matters at LPC, whose `condor_history` and `condor_tail` refuse to run without
 `history_error` or in `live_stdout_missing`, never as the job's output. It also
 passes the cluster's job count as `condor_history -limit`, which took a query
 at LPC from 22 s to 0.3 s.
+
+`wait_seconds` is cut to fit `call_budget_seconds` (default 55, under
+toolbase's 60 s), leaving room for `condor_history` and the tails; the result
+then has `wait_capped`. Call again to keep waiting. `running_for_s` gives each
+running job's time since it started (`JobCurrentStartDate`):
+`RemoteWallClockTime` stays 0 until a run ends.
+
+**A quiet job log is not a hung job.** HTCondor writes an image-size or
+memory update to the job log only now and then, so a running job can go quiet
+there for most of its run. Seen at LPC: a 10-event test chain showed nothing
+new for 33 minutes and was still running. Read its live stdout first
+(`tail_running=20`, which shows the step it is on) before concluding it is
+stuck, and call it hung only once that stdout stops moving.
 
 ### From a laptop: `remote_host`
 

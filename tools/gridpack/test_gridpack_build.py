@@ -640,7 +640,8 @@ BLOCK LQPARAM #
       1 6.500000e+02 # MS1
 BLOCK MASS #
       6 1.720000e+02 # MT
-      9000005 6.500000e+02 # MS1
+## Dependent parameters, given by model restrictions.
+      9000005 6.500000e+02 # s1m13 : ms1
 BLOCK YUKS1LL #
     1 1 1.000000e-01 # yLL1x1
 BLOCK YUKS1RR #
@@ -754,7 +755,8 @@ def test_built_params_are_compared_with_the_cards(tmp_path: Path):
     assert "LQPARAM 1 (MS1): requested 1000.0" in problems[0] and "built with 650.0" in problems[0]
     assert report["checked"]["decay 9000005"]["ok"] is True       # Auto: computed
     assert report["bsm_particles"] == {
-        "9000005": {"name": "MS1", "mass_gev": 650.0, "width_gev": 0.3879402}}
+        "9000005": {"name": "s1m13", "mass_gev": 650.0, "width_gev": 0.3879402}}
+    assert "inconsistent" not in report
 
     # Cards that match, a parameter by name, and expect_params.
     (cards / "MyProc_customizecards.dat").write_text(
@@ -775,6 +777,38 @@ def test_built_params_are_compared_with_the_cards(tmp_path: Path):
     report, problems = _check_built_params(str(bad), str(cards), "MyProc")
     assert "error" in report and problems == []
     print("[OK] test_built_params_are_compared_with_the_cards")
+
+
+def test_stale_derived_mass_is_reported(tmp_path: Path):
+    """
+    LPC, the rebuilt gridpack (MG5 2.9.18): LQPARAM 1 = 1000 as asked, but the
+    MASS line derived from it still said 650. The check passed and reported
+    the mass as 650.
+    """
+    card = BUILT_PARAM_CARD.replace(
+        "      1 6.500000e+02 # MS1", "      1 1.000000e+03 # ms1").replace(
+        "    1 1 1.000000e-01 # yLL1x1", "    1 1 0.000000e+00 # yLL1x1").replace(
+        "    1 1 1.000000e-01 # yRR1x1", "    1 1 5.000000e-01 # yRR1x1")
+    assert "1.000000e+03 # ms1" in card
+    tb = _gridpack_tarball(tmp_path / "MyProc_tarball.tar.xz", card)
+    cards = tmp_path / "cards"
+    cards.mkdir()
+    (cards / "MyProc_customizecards.dat").write_text(CUSTOMIZE_1TEV)
+    report, problems = _check_built_params(str(tb), str(cards), "MyProc")
+    assert problems == [] and report["match"] is True        # the cards were applied
+    assert report["inconsistent"] == [
+        {"entry": "MASS 9000005", "value": 650.0, "defined_as": "ms1", "ms1": 1000.0}]
+    lq = report["bsm_particles"]["9000005"]
+    assert lq["mass_gev"] == 1000.0 and lq["mass_line_gev"] == 650.0
+
+    # Through the tool: a warning that names both values.
+    tool = GridpackBuildTool(base_directory=str(tmp_path))
+    tool.process_name, tool.expect_params = "MyProc", None
+    result, warnings = {"tarball": str(tb)}, []
+    tool._add_params_check(result, str(cards), warnings)
+    assert len(warnings) == 1 and "inconsistent" in warnings[0]
+    assert "MASS 9000005 is 650.0" in warnings[0] and "ms1, which is 1000.0" in warnings[0]
+    print("[OK] test_stale_derived_mass_is_reported")
 
 
 def _fake_build_container(tmp_path: Path, mg5: Path, tarball_src: Path) -> dict:
@@ -902,6 +936,7 @@ def main():
         test_misnamed_card_is_named_with_the_fix,
         test_tool_refuses_a_misnamed_card_before_writing,
         test_built_params_are_compared_with_the_cards,
+        test_stale_derived_mass_is_reported,
         test_finished_build_reports_a_param_mismatch,
         test_changed_cards_are_a_new_background_build,
     ]

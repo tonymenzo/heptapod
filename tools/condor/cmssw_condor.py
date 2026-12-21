@@ -684,7 +684,11 @@ def _build_chain_wrapper(
             "# The step's log stays on the worker: copy GenXSecAnalyzer's summary out.",
             f"grep -hE '{_GENXSEC_GREP}' step{idx + 1}.log | sort -u || true",
         ]
-        if st.get("input"):
+        if st.get("input") and st["input"] in (keep_outputs or []):
+            # Asked for back (e.g. the AOD of an AOD -> NanoAOD chain): an
+            # input deleted here is missing when HTCondor transfers it.
+            lines.append(f"# {st['input']} is kept: it is in output_files")
+        elif st.get("input"):
             lines.append(f"rm -f {shlex.quote(st['input'])}")
     lines.append("")
     names = []
@@ -1034,9 +1038,11 @@ class CMSSWJobSubmitTool(BaseTool):
         "cfg_files. List of {cfg, cmssw_release, scram_arch, input?, output?} "
         "in order, each step in its own release and its own subshell "
         "(a clean environment per release). `input` is deleted once its step "
-        "succeeds, bounding scratch use. cmssw_release/scram_arch/cfg_file(s) "
-        "are not needed in this mode; output_files names the files to return "
-        "(normally the last step's). All steps must share one OS "
+        "succeeds, bounding scratch use, unless output_files names it. "
+        "cmssw_release/scram_arch/cfg_file(s) are not needed in this mode; "
+        "output_files names the files to return (normally the last step's; "
+        "add an intermediate such as the AOD to get it back too). All steps "
+        "must share one OS "
         "(e.g. all slc7) unless use_apptainer_image=False.",
     )
     premix_list: Optional[str] = RuntimeField(
@@ -1946,9 +1952,12 @@ class CondorJobStatusTool(BaseTool):
     fit under the server's per-call timeout: `toolbase serve` stops a call
     after 60 s unless started with --call-timeout. On top of the wait, a call
     spends time on condor_history, the remote log copy and condor_tail (at
-    most TAIL_BUDGET_S for all tails together), so time one call with
-    wait_seconds=0 first and keep the wait below the limit minus that. Call
-    again to keep waiting.
+    most TAIL_BUDGET_S for all tails together), so the wait is cut to fit
+    call_budget_seconds (default 55) with room for those, and the result says
+    so in `wait_capped`. Call again to keep waiting; with a longer
+    --call-timeout, raise call_budget_seconds to match.
+    Running jobs: `running_for_s` gives how long each has been running
+    (from JobCurrentStartDate).
     The result's `done` flag says whether every job has left the queue, and
     `all_succeeded` whether each exited 0 (from condor_history).
 
@@ -2007,6 +2016,12 @@ class CondorJobStatusTool(BaseTool):
         "with --call-timeout.")
     poll_seconds: int = RuntimeField(
         default=30, description="Seconds between polls when waiting.")
+    call_budget_seconds: int = RuntimeField(
+        default=55,
+        description="The most this call may take. The wait ends early enough "
+        f"to leave room for the rest (condor_history, the {TAIL_BUDGET_S} s of "
+        "tails), and the tails stop at it. Default 55, under toolbase "
+        "serve's 60 s; raise it with the server's --call-timeout.")
     include_history: bool = RuntimeField(
         default=True,
         description="Add finished jobs from condor_history: exit code, wall "
@@ -2049,8 +2064,9 @@ class CondorJobStatusTool(BaseTool):
         cmd = ["condor_q"]
         if self.schedd_name:
             cmd += ["-name", self.schedd_name]
+        # HoldReason last: it is the one attribute that holds spaces.
         cmd += [str(self.cluster_id), "-af", "ProcId", "JobStatus",
-                "HoldReason"]
+                "JobCurrentStartDate", "HoldReason"]
         try:
             completed = self._exec(cmd)
         except FileNotFoundError:
@@ -2071,17 +2087,21 @@ class CondorJobStatusTool(BaseTool):
         counts: Dict[str, int] = {}
         holds: List[Dict[str, str]] = []
         per_job: Dict[str, str] = {}
+        self._started: Dict[str, int] = {}
         for line in completed.stdout.splitlines():
             if not line.strip():
                 continue
-            parts = line.split(None, 2)
+            parts = line.split(None, 3)
             if len(parts) < 2:
                 continue
             proc, status = parts[0], parts[1]
-            reason = parts[2].strip() if len(parts) > 2 else ""
+            start = parts[2] if len(parts) > 2 else ""
+            reason = parts[3].strip() if len(parts) > 3 else ""
             name = self._STATUS_NAMES.get(status, f"unknown({status})")
             counts[name] = counts.get(name, 0) + 1
             per_job[proc] = name
+            if name == "running" and start.isdigit():
+                self._started[proc] = int(start)
             if name == "held" and reason and reason != "undefined":
                 holds.append({"proc": proc, "reason": reason})
         return counts, holds, per_job, None
@@ -2227,8 +2247,16 @@ class CondorJobStatusTool(BaseTool):
                        "CMSSWJobSubmitTool submitted from).",
             )
 
-        # Bounded wait: poll until nothing is left in the queue.
-        deadline = time.time() + max(0, int(self.wait_seconds))
+        # Bounded wait: poll until nothing is left in the queue. The wait
+        # leaves room for the rest of the call. Seen at LPC: wait_seconds=40
+        # plus condor_history and the tails passed toolbase's 60 s limit.
+        t0 = time.time()
+        budget = max(1, int(self.call_budget_seconds or 55))
+        reserve = 10 + (TAIL_BUDGET_S if self.tail_running else 0) + (
+            10 if self.remote_host else 0)
+        wait = max(0, int(self.wait_seconds))
+        allowed = max(0, budget - reserve)
+        deadline = t0 + min(wait, allowed)
         polls = 0
         while True:
             counts, holds, per_job, err = self._queue()
@@ -2250,6 +2278,19 @@ class CondorJobStatusTool(BaseTool):
         }
         if self.wait_seconds:
             result["polls"] = polls
+            if wait > allowed:
+                result["wait_capped"] = (
+                    f"waited at most {allowed} s, not {wait}: the call must "
+                    f"fit in call_budget_seconds={budget} with {reserve} s left "
+                    "for the rest. Call again to keep waiting.")
+        started = getattr(self, "_started", {})
+        if started:
+            # JobCurrentStartDate is when the job last began running;
+            # RemoteWallClockTime stays 0 until a run ends, so it is no use here.
+            now = int(time.time())
+            result["running_for_s"] = {
+                p: max(0, now - started[p])
+                for p in sorted(started, key=lambda x: int(x) if x.isdigit() else 0)[:50]}
         if not counts:
             result["note"] = (
                 "No jobs in the queue for this cluster: it either finished "
@@ -2362,11 +2403,12 @@ class CondorJobStatusTool(BaseTool):
             # call past the server's per-call timeout (60 s by default).
             tails: Dict[str, str] = {}
             missing: Dict[str, str] = {}
-            deadline = time.time() + TAIL_BUDGET_S
+            deadline = min(time.time() + TAIL_BUDGET_S, t0 + budget - 2)
             for p in running:
                 left = int(deadline - time.time())
                 if left < TAIL_MIN_S:
-                    missing[p] = f"not tried: the {TAIL_BUDGET_S} s tail budget was used up"
+                    missing[p] = (f"not tried: the {TAIL_BUDGET_S} s tail budget "
+                                  "(or the call budget) was used up")
                     continue
                 text, why = self._tail(p, int(self.tail_running), left)
                 if why:

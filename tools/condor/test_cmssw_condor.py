@@ -1303,10 +1303,10 @@ def test_status_tool_parses_condor_q(tmp_path: Path):
     class _Completed:
         returncode = 0
         stdout = (
-            "0 2 undefined\n"
-            "1 5 Transfer input files failure at access point lpcschedd5\n"
-            "2 1 undefined\n"
-            "3 5 Error from slot1: memory limit exceeded\n"
+            "0 2 1766190000 undefined\n"
+            "1 5 undefined Transfer input files failure at access point lpcschedd5\n"
+            "2 1 undefined undefined\n"
+            "3 5 1766180000 Error from slot1: memory limit exceeded\n"
         )
         stderr = ""
 
@@ -1320,8 +1320,38 @@ def test_status_tool_parses_condor_q(tmp_path: Path):
 
     assert result["counts"] == {"running": 1, "held": 2, "idle": 1}
     assert len(result["held_jobs"]) == 2
-    assert "lpcschedd5" in result["held_jobs"][0]["reason"]
+    assert result["held_jobs"][0]["reason"].startswith("Transfer input files")
+    assert result["held_jobs"][1]["reason"] == "Error from slot1: memory limit exceeded"
+    # Only the running job has a running time, from JobCurrentStartDate.
+    assert list(result["running_for_s"]) == ["0"]
     print("[OK] test_status_tool_parses_condor_q")
+
+
+def test_status_tool_wait_fits_the_call_budget(tmp_path: Path):
+    """
+    LPC: wait_seconds=40 with tails ran past toolbase's 60 s per-call limit.
+    The wait is cut so the rest of the call still fits, and says so.
+    """
+    original, orig_sleep, orig_time = mod.subprocess.run, mod.time.sleep, mod.time.time
+    mod.subprocess.run = _fake_condor(["0 2 1000 undefined\n"])
+    clock = {"t": 1000.0}
+    mod.time.time = lambda: clock["t"]
+    mod.time.sleep = lambda s: clock.__setitem__("t", clock["t"] + s)
+    try:
+        result = json.loads(CondorJobStatusTool(base_directory=str(tmp_path)).execute(
+            cluster_id="9", wait_seconds=40, poll_seconds=5, tail_running=5))
+        spent = clock["t"] - 1000.0
+        long = json.loads(CondorJobStatusTool(base_directory=str(tmp_path)).execute(
+            cluster_id="9", wait_seconds=40, poll_seconds=5, tail_running=5,
+            call_budget_seconds=900))
+    finally:
+        mod.subprocess.run, mod.time.sleep, mod.time.time = (
+            original, orig_sleep, orig_time)
+    # 55 s budget - 10 s (history) - 15 s (tails) = 30 s of waiting at most.
+    assert spent <= 30 and "wait_capped" in result, (spent, result)
+    assert result["running_for_s"]["0"] >= 0
+    assert "wait_capped" not in long
+    print("[OK] test_status_tool_wait_fits_the_call_budget")
 
 
 def test_status_tool_empty_queue_explains_schedd(tmp_path: Path):
@@ -1812,6 +1842,41 @@ def test_tool_chain_mode_writes_one_job(tmp_path: Path):
     wrapper = Path(result["written"]["wrapper"]).read_text()
     assert wrapper.count("run_step CMSSW_") == 3
     print("[OK] test_tool_chain_mode_writes_one_job")
+
+
+def test_tool_chain_mode_transfers_gridpack_and_keeps_asked_outputs(tmp_path: Path):
+    """
+    Seen at LPC: steps mode, a GS cfg reading a gridpack under /uscms_data.
+    The gridpack must reach transfer_input_files as in cfg_files mode, and an
+    intermediate named in output_files must not be deleted before transfer.
+    """
+    gp_dir = tmp_path / "uscms_data" / "gridpacks"
+    gp_dir.mkdir(parents=True)
+    gp = gp_dir / "S1LQpair_noTch_M1000_el8_amd64_gcc10_CMSSW_12_4_8_tarball.tar.xz"  # _LHE_CFG's
+    gp.write_text("x")
+    _write_cfg(tmp_path, text=_LHE_CFG.format(dir=gp_dir), name="gen_cfg.py")
+    for name in ("sim_cfg.py", "nano_cfg.py"):
+        _write_cfg(tmp_path, name=name)
+    saved = mod._WORKER_INVISIBLE_PREFIXES
+    mod._WORKER_INVISIBLE_PREFIXES = (str(tmp_path / "uscms_data") + "/",)
+    try:
+        r = json.loads(CMSSWJobSubmitTool(base_directory=str(tmp_path)).execute(
+            steps=[dict(st, cfg=str(tmp_path / st["cfg"])) for st in CHAIN_STEPS],
+            n_jobs=2, output_files=["sim.root", "nano.root"], job_dir="jobs/chain",
+            use_apptainer_image=False, allow_nonshared_submit_dir=True, submit=False))
+    finally:
+        mod._WORKER_INVISIBLE_PREFIXES = saved
+    assert r["status"] == "ok", r
+    jdl = Path(r["written"]["jdl"]).read_text()
+    line = next(l for l in jdl.splitlines() if l.startswith("transfer_input_files"))
+    assert str(gp) in [e.strip() for e in line.split("=", 1)[1].split(",")], line
+    assert "does not exist on the worker" not in " ".join(r.get("warnings", []))
+    wrapper = Path(r["written"]["wrapper"]).read_text()
+    assert "rm -f gen.root" in wrapper and "rm -f sim.root" not in wrapper
+    assert "sim.root is kept" in wrapper
+    out_line = next(l for l in jdl.splitlines() if l.startswith("transfer_output_files"))
+    assert "sim_$(Process).root" in out_line and "nano_$(Process).root" in out_line
+    print("[OK] test_tool_chain_mode_transfers_gridpack_and_keeps_asked_outputs")
 
 
 def test_tool_chain_rejects_mixed_os_and_conflicts(tmp_path: Path):
@@ -2331,6 +2396,7 @@ def main():
         test_status_tool_reads_the_cluster_from_job_dir,
         test_tool_reports_missing_condor_binary,
         test_status_tool_parses_condor_q,
+        test_status_tool_wait_fits_the_call_budget,
         test_status_tool_empty_queue_explains_schedd,
         test_status_tool_tails_error_logs,
         test_status_tool_wait_polls_until_queue_empty,
@@ -2345,6 +2411,7 @@ def main():
         test_chain_wrapper_is_valid_bash_and_python,
         test_premix_patch_picks_distinct_files_per_job,
         test_tool_chain_mode_writes_one_job,
+        test_tool_chain_mode_transfers_gridpack_and_keeps_asked_outputs,
         test_tool_chain_rejects_mixed_os_and_conflicts,
         test_remote_submit_rsyncs_flat_and_exports_proxy,
         test_probe_proxy_openssl_fallback,
