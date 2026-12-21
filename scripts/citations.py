@@ -12,7 +12,8 @@ the quote is in and that file's SHA-256. Files HEPTAPOD may not redistribute
 (arXiv submissions, journal and preprint material) are not in the repository.
 This script lists the references and gets those files back.
 
-    python scripts/citations.py build     # write CITATIONS.md (BibTeX cached in data/citations.bib)
+    python scripts/citations.py build     # write CITATIONS.md (BibTeX cached in data/citations.bib and,
+                                          # for the software the tools run, data/software.bib)
     python scripts/citations.py fetch     # download the cited arXiv files and check their SHA-256
     python scripts/citations.py check     # fail if a file that may not be redistributed is tracked by git
 
@@ -38,6 +39,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 BIB = DATA / "citations.bib"
+SOFTWARE = DATA / "software.yaml"
+SOFTWARE_BIB = DATA / "software.bib"
 OUT = ROOT / "CITATIONS.md"
 UA = {"User-Agent": "heptapod-citations/1.0"}
 
@@ -141,6 +144,78 @@ def _bib_entries(text):
     return out
 
 
+def software_spec():
+    import yaml
+
+    return yaml.safe_load(SOFTWARE.read_text(encoding="utf-8"))
+
+
+def _software_lookup(ref):
+    return ref.get("arxiv") or ref.get("doi") or ref.get("inspire")
+
+
+def software_cache():
+    """{lookup: (key, entry)} of data/software.bib: each entry follows a line naming what it was looked up by."""
+    if not SOFTWARE_BIB.exists():
+        return {}
+    text = SOFTWARE_BIB.read_text(encoding="utf-8")
+    return {m.group(1).strip(): (m.group(3).strip(), m.group(2))
+            for m in re.finditer(r"^% lookup: ([^\n]+)\n(@\w+\{([^,]+),.*?\n\})", text, re.S | re.M)}
+
+
+def build_software():
+    """Fetch the BibTeX of every reference in data/software.yaml that is not cached yet; write data/software.bib."""
+    spec, cache = software_spec(), software_cache()
+    for pid, pkg in spec["packages"].items():
+        for ref in pkg.get("cite") or []:
+            look = _software_lookup(ref)
+            if look in cache:
+                continue
+            q = f"arxiv:{ref['arxiv']}" if "arxiv" in ref else f"doi:{ref['doi']}" if "doi" in ref else ref["inspire"]
+            url = "https://inspirehep.net/api/literature?" + urllib.parse.urlencode({"q": q, "format": "bibtex", "size": 1})
+            try:
+                found = _bib_entries(_get(url).decode().strip())
+            except OSError as exc:
+                print(f"  {pid}: INSPIRE unreachable ({exc})", file=sys.stderr)
+                continue
+            if not found:
+                print(f"  {pid}: {look} not found on INSPIRE", file=sys.stderr)
+                continue
+            cache[look] = next(iter(found.items()))
+            time.sleep(0.4)
+    order = [_software_lookup(r) for pkg in spec["packages"].values() for r in pkg.get("cite") or []]
+    blocks = [f"% lookup: {look}\n{cache[look][1]}" for look in dict.fromkeys(order) if look in cache]
+    SOFTWARE_BIB.write_text("% The references of the software HEPTAPOD's tools run (data/software.yaml), as INSPIRE gives them.\n"
+                            "% Written by scripts/citations.py build; not edited by hand.\n\n" + "\n\n".join(blocks) + "\n")
+    return spec, cache
+
+
+def render_software(spec, cache):
+    lines = ["## Software", "",
+             "The software HEPTAPOD's tools run, and the references each asks to be cited (`data/software.yaml`, "
+             "BibTeX in `data/software.bib`).",
+             "`SoftwareCitationsTool` returns the entries owed for a given set of tool calls.",
+             "A reference with a condition is owed only when that use applies.", ""]
+    always = spec.get("always") or []
+    for pid, pkg in spec["packages"].items():
+        lines += [f"### {pkg['name']}", ""]
+        if pkg.get("url"):
+            lines.append(f"- Source: <{pkg['url']}>")
+        if pid in always:
+            lines.append("- Cited whenever any tool is used.")
+        elif pkg.get("tools"):
+            lines.append("- Run by: " + ", ".join(f"`{t}`" for t in pkg["tools"]))
+        for ref in pkg.get("cite") or []:
+            key, _ = cache.get(_software_lookup(ref), (None, None))
+            where = f"arXiv:{ref['arxiv']}" if "arxiv" in ref else f"doi:{ref['doi']}" if "doi" in ref else "INSPIRE"
+            lines.append(f"- Cite: `{key or '(not fetched)'}` ({where})" + (f", when {ref['when']}" if ref.get("when") else ""))
+        lines.append("")
+        entries = [cache[_software_lookup(r)][1] for r in pkg.get("cite") or [] if _software_lookup(r) in cache]
+        if entries:
+            lines += ["```bibtex", "\n\n".join(entries), "```", ""]
+    return "\n".join(lines)
+
+
 def build(args):
     refs = collect()
     cache = _bib_entries(BIB.read_text()) if BIB.exists() else {}
@@ -168,8 +243,10 @@ def build(args):
         for ref in refs.values():
             if ref.get("arxiv") and f"{ref['arxiv']}" in entry:
                 bykey.setdefault(ref["key"], entry)
-    OUT.write_text(render(refs, bykey))
-    print(f"wrote {OUT.relative_to(ROOT)} ({len(refs)} references) and {BIB.relative_to(ROOT)} ({len(cache)} entries)")
+    spec, software = build_software()
+    OUT.write_text(render(refs, bykey).rstrip("\n") + "\n\n" + render_software(spec, software))
+    print(f"wrote {OUT.relative_to(ROOT)} ({len(refs)} references) and {BIB.relative_to(ROOT)} ({len(cache)} entries); "
+          f"{SOFTWARE_BIB.relative_to(ROOT)} ({len(software)} entries)")
 
 
 def _links(ref):
@@ -197,7 +274,7 @@ def _title(bib):
 def render(refs, bib):
     lines = ["# Citations", "",
              "The references HEPTAPOD's experiment entries, background libraries and hadronic records cite, "
-             "with the full BibTeX of each.",
+             "with the full BibTeX of each, and at the end the references of the software its tools run.",
              "Every citation in the data keeps its source, locator, quote, and the path and SHA-256 of the file the "
              "quote is in.",
              "Files HEPTAPOD may not redistribute (arXiv submissions, journal and preprint material) are not in the "
