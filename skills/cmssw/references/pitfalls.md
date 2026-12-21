@@ -428,4 +428,5 @@ naming the closest name it does (the list comes from the checked-out
 script), and after a build compares the tarball's param_card with every `set
 param_card` line. `SummarizeLHE` reports `intermediate_mass_gev`: MadGraph
 writes each intermediate's generated mass in the LHE, so its median is the
-pole mass the sample was made with.
+pole mass the sample was made with. `GridpackTestEventsTool` makes those
+events from the tarball and checks the median against `expect_mass`.

@@ -60,6 +60,16 @@ MG5 2.9.18 left that MASS line at the default after `set param_card LQPARAM 1
 1000.0`; the events were at 1000 GeV, and `bsm_particles` reports the
 parameter's value, with the stale line as `mass_line_gev`.
 
+`GridpackTestEventsTool` makes test events from the tarball before anything
+else uses it: it unpacks it into a fresh `gridpack_tests/<name>_n<N>_s<seed>`,
+runs its `runcmsgrid.sh <N> <seed> <ncpu>` (what `ExternalLHEProducer` runs on
+the worker) in the `cmssw-elN` container of the arch in the tarball's name,
+and returns SummarizeLHE's result for `cmsgrid_final.lhe`. Like the build it
+runs detached: call again with the same arguments until `run_state` is
+`finished`. With `expect_mass`, a median intermediate mass outside the
+tolerance is the first warning, `MASS CHECK FAILED`. On success the unpacked
+gridpack (hundreds of MB) is removed and the events kept; on failure it is kept.
+
 ## Step zero: search the card corpus
 
 Before building anything — and *especially* before concluding that a model
@@ -226,9 +236,10 @@ usually no matching published routine. Pick one:
    and Run 3 values, and the wrong tune module imports without complaint
    (pitfall P8). Leave `lhaid` as the `$DEFAULT_PDF_SETS` placeholder unless
    you mean to pin a PDF (P9).
-   Read `params_check` in the finished build, and the
-   `intermediate_mass_gev` from `SummarizeLHE` on the first test events: the
-   pipeline runs the same at the wrong mass (P10).
+   Read `params_check` in the finished build, then make test events with
+   `GridpackTestEventsTool(tarball=..., expect_mass={"<pdg>": [<mass>, 0.02]})`
+   and read its `mass_check`: the pipeline runs the same at the wrong mass
+   (P10).
 8. **Interactive or batch?** Batch, by default — see the `condor` skill and
    its `CMSSWJobSubmitTool`. Anything past a few hundred events wants
    HTCondor: GEN-SIM dominates and splits cleanly by seed. Note the job sees

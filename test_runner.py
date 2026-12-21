@@ -505,8 +505,11 @@ def main():
             "description": "Central-production McM chain resolution, cmsDriver chain generation, premix file lists, generator fragments and a Pythia-only chain"
         },
         "gridpack": {
-            "script": REPO_ROOT / "tools" / "gridpack" / "test_gridpack_build.py",
-            "description": "Gridpack builds via genproductions (carddir, bind mounts, arch, log parsing)"
+            "scripts": [
+                REPO_ROOT / "tools" / "gridpack" / "test_gridpack_build.py",
+                REPO_ROOT / "tools" / "gridpack" / "test_gridpack_test.py",
+            ],
+            "description": "Gridpack builds via genproductions (carddir, bind mounts, arch, log parsing) and test events from a gridpack"
         },
         "nano_analysis": {
             "scripts": [

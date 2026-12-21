@@ -414,11 +414,13 @@ bundles:
     deps: [numpy>=2.3.5, awkward>=2.8.0, uproot>=5.7.0, pyhepmc>=2.13, pyhf==0.7.6, iminuit>=2.33.0, scipy>=1.16.3]
 
   # ── MadGraph gridpack builds via CMS genproductions ──────────────
-  # No pip deps: drives genproductions' own gridpack_generation.sh, which
-  # downloads and runs its own pinned MG5 (so mg5_path is NOT required, and
-  # deliberately not used -- the sandboxed MG5 is the one that matters).
+  # Drives genproductions' own gridpack_generation.sh, which downloads and
+  # runs its own pinned MG5 (so mg5_path is NOT required, and deliberately
+  # not used -- the sandboxed MG5 is the one that matters). pylhe is for
+  # GridpackTestEventsTool's summary of the events a gridpack makes.
   gridpack:
-    description: "Build MadGraph gridpacks through CMS genproductions."
+    description: "Build MadGraph gridpacks through CMS genproductions, and test the events they make."
+    deps: [pylhe>=1.0.2]
 
   # ── batch execution of CMSSW jobs via HTCondor ───────────────────
   # No pip deps: shells out to the HTCondor client tools (condor_submit,
@@ -561,6 +563,15 @@ tools:
       obscurely - relative carddir, the container binding only the cwd, and
       SCRAM_ARCH matching the showering release. Verifies the tarball and
       cross-section afterwards.
+    bundle: gridpack
+  - module: tools.gridpack.gridpack_test
+    name: GridpackTestEventsTool
+    description: Generate test LHE events from a built gridpack - runs its
+      runcmsgrid.sh in the cmssw-elN container of its SCRAM_ARCH, in the
+      background - and summarise them (final states, decayed intermediates
+      and their mass peaks, cross section), optionally checking each
+      intermediate's mass against the one expected. The check that a gridpack
+      makes the sample it was meant to, before CMSSW or HTCondor.
     bundle: gridpack
   - module: tools.condor.cmssw_condor
     name: CMSSWJobSubmitTool
