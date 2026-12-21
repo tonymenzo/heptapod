@@ -1,5 +1,5 @@
 name: heptapod
-version: 3.18.0
+version: 3.19.0
 description: An open-source agentic toolkit for high-energy physics.
 author: Tony Menzo
 license: GPL-3.0
@@ -145,7 +145,7 @@ bundles:
   units:
     description: "Convert between natural and SI units and between metric prefixes."
   inspire:
-    description: "Search INSPIRE for papers, citations, authors and experiments; fetch BibTeX."
+    description: "Search INSPIRE for papers, citations, authors and experiments; fetch BibTeX; list the references owed for the software the tools ran."
   hepdata:
     description: "Find HEPData records and fetch their tables (limits, yields, efficiencies)."
     deps: [pyyaml>=6.0]
@@ -945,6 +945,11 @@ tools:
       axis, in a JSON file with the figure's sha256. Refuses raster figures.
     bundle: [literature, figures]
     cite_args: [figure_path, page, region, curves, color, dash, x_ticks, y_ticks]
+  - module: tools.citations.tool
+    name: SoftwareCitationsTool
+    description: The references to cite for the software behind the tools
+      that were used, with BibTeX.
+    bundle: inspire
   - module: tools.inspire.inspire_tools
     name: InspireAuthorTool
     description: Get information about a physicist and their publication

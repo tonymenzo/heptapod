@@ -1,0 +1,176 @@
+# The software HEPTAPOD's tools run, and what each asks to be cited.
+#
+# packages   by id: name, the address of its repository (its home page when it
+#            has none), and its references. A
+#            reference is looked up on INSPIRE by arXiv number or DOI (never
+#            typed in by hand); `when` says when one applies if not always.
+#            `tools` are the tools that run the package (names as in
+#            toolkit.yaml, without the Tool suffix).
+# always     packages cited whenever any tool here is used.
+#
+# `python scripts/citations.py build` fetches the BibTeX into
+# data/software.bib and writes the Software section of CITATIONS.md.
+# tools/citations reads both to answer which references a set of tool calls owes.
+always: [heptapod]
+packages:
+  heptapod:
+    name: HEPTAPOD
+    url: https://github.com/tonymenzo/heptapod
+    cite:
+      - arxiv: "2512.15867"
+      - arxiv: "2603.26990"
+        when: the symbolic tools (diagram enumeration, tree-level and one-loop amplitudes)
+    tools: []
+  madgraph:
+    name: MadGraph5_aMC@NLO
+    url: https://github.com/mg5amcnlo/mg5amcnlo
+    cite:
+      - arxiv: "1405.0301"
+    tools: [MadGraphFromRunCard, ValidateProcess, ValidateProcessCatalogue]
+  lhapdf:
+    name: LHAPDF
+    url: https://gitlab.com/hepcedar/lhapdf
+    cite:
+      - arxiv: "1412.7420"
+        when: a hadron-collider run that takes its parton densities from LHAPDF; cite the PDF set as well
+    tools: [MadGraphFromRunCard]
+  pythia:
+    name: Pythia 8
+    url: https://gitlab.com/Pythia8/releases
+    cite:
+      - arxiv: "2203.11601"
+    tools: [PythiaFromRunCard, PythiaCPPFromRunCard, PythiaCPPFromProgram, JetClusterSlowJet]
+  sherpa:
+    name: Sherpa 3
+    url: https://gitlab.com/sherpa-team/sherpa
+    cite:
+      - arxiv: "2410.22148"
+    tools: [SherpaFromRunCard, SherpaCPPFromRunCard, SherpaCPPFromProgram]
+  delphes:
+    name: Delphes 3
+    url: https://github.com/delphes/delphes
+    cite:
+      - arxiv: "1307.6346"
+    tools: [DelphesFromHepMC]
+  fastjet:
+    name: FastJet
+    url: https://gitlab.com/fastjet/fastjet
+    cite:
+      - arxiv: "1111.6097"
+      - arxiv: "0802.1189"
+        when: jets clustered with the anti-kt algorithm (the default of the Delphes cards)
+    tools: [DelphesFromHepMC]
+  rivet:
+    name: Rivet 4
+    url: https://gitlab.com/hepcedar/rivet
+    cite:
+      - arxiv: "2404.15984"
+    tools: [RunRivet, RivetCompare, RivetPlot, RivetMerge, RivetFindAnalyses]
+  hepmc:
+    name: HepMC3
+    url: https://gitlab.cern.ch/hepmc/HepMC3
+    cite:
+      - arxiv: "1912.08005"
+    tools: [ConvertEvents, PythiaFromRunCard, PythiaCPPFromRunCard, SherpaFromRunCard, SherpaCPPFromRunCard, DelphesFromHepMC, RunRivet]
+  feynrules:
+    name: FeynRules
+    url: https://github.com/FeynRules/FeynRules
+    cite:
+      - arxiv: "1310.1921"
+    tools: [FeynRulesToUFO, ValidateLagrangian, WriteFeynArtsModel]
+  ufo:
+    name: UFO
+    cite:
+      - arxiv: "1108.2040"
+      - arxiv: "2304.09883"
+    tools: [FeynRulesToUFO]
+  feyncalc:
+    name: FeynCalc
+    url: https://github.com/FeynCalc/feyncalc
+    cite:
+      - arxiv: "2312.14089"
+      - arxiv: "2001.04407"
+      - arxiv: "1601.01167"
+      - doi: "10.1016/0010-4655(91)90130-D"
+    tools: [ComputeDecayRate, ComputeCrossSection, ComputeSymbolicAmplitude, SimplifyResult, SimplifyResultBatch,
+            OneLoopAmplitude, GeneraliseCouplings, ProjectFormFactors, CheckOneLoop, VerifyResult, CompareWithMartin]
+  feynarts:
+    name: FeynArts
+    url: https://feynarts.de
+    cite:
+      - arxiv: "hep-ph/0012260"
+    tools: [OneLoopAmplitude, GeneraliseCouplings, ObliqueParameters, WriteFeynArtsModel, CompareWithMartin]
+  form:
+    name: FORM
+    url: https://github.com/form-dev/form
+    cite:
+      - arxiv: "math-ph/0010025"
+      - arxiv: "1203.6543"
+      - arxiv: "1707.06453"
+    tools: [RunFormScript, RunFormScriptBatch, ComputeColorFactor, ComputeDiracTrace, ComputeUFOSquaredAmplitude,
+            ComputeUFORate, ComputeUFODecayTable, CheckUFOGaugeInvariance, RunMartin, RenormaliseMartin]
+  qgraf:
+    name: QGRAF
+    url: http://cefema-gt.tecnico.ulisboa.pt/~paulo/qgraf.html
+    cite:
+      - doi: "10.1006/jcph.1993.1074"
+    tools: [GenerateDiagrams, CountDiagrams, DrawDiagrams, RandomDiagram, RunMartin]
+  martin:
+    name: MaRTIn
+    url: https://gitlab.com/manstam/martin
+    cite:
+      - arxiv: "2401.04033"
+    tools: [RunMartin, CompareMartinResults, DecomposeMartinResult, RenormaliseMartin, WriteMartinModel, LintMartinModel,
+            CompareWithMartin]
+  looptools:
+    name: LoopTools
+    url: https://feynarts.de/looptools
+    cite:
+      - arxiv: "hep-ph/9807565"
+    tools: [EvaluateLoopIntegrals, EvaluateOneLoopNumeric, EvaluateOneLoop]
+  packagex:
+    name: Package-X
+    url: https://packagex.hepforge.org
+    cite:
+      - arxiv: "1503.01469"
+      - arxiv: "1612.00009"
+    tools: [ComputeLoopIntegral]
+  tikzfeynman:
+    name: TikZ-Feynman
+    url: https://github.com/JP-Ellis/tikz-feynman
+    cite:
+      - arxiv: "1601.05437"
+    tools: [DrawDiagrams, RandomDiagram, SketchDiagram]
+  pyhf:
+    name: pyhf
+    url: https://github.com/scikit-hep/pyhf
+    cite:
+      - doi: "10.21105/joss.02823"
+      - arxiv: "1007.1727"
+    tools: [LimitFromYields, ScreenExperiment, BuildRateLimitTable]
+  wilson:
+    name: wilson and WCxf
+    url: https://github.com/wilson-eft/wilson
+    cite:
+      - arxiv: "1804.05033"
+      - arxiv: "1712.05298"
+    tools: [InspectWCxf, WriteWCxf, TranslateWCxf, RunWCxf, WCxfToSMEFTsimCard, SMEFTsimCardToWCxf, CompareSMEFTsimCardWCxf]
+  smeftsim:
+    name: SMEFTsim
+    url: https://github.com/SMEFTsim/SMEFTsim
+    cite:
+      - arxiv: "2012.11343"
+      - arxiv: "1709.06492"
+    tools: [WCxfToSMEFTsimCard, SMEFTsimCardToWCxf, CompareSMEFTsimCardWCxf]
+  pdg:
+    name: Particle Data Group
+    url: https://pdg.lbl.gov
+    cite:
+      - inspire: 'collaboration:"Particle Data Group" and t "Review of particle physics" and date 2026'
+    tools: [PDGDatabase, PDGProperty, PDGSearch]
+  hepdata:
+    name: HEPData
+    url: https://github.com/HEPData/hepdata
+    cite:
+      - arxiv: "1704.05473"
+    tools: [HEPDataSearch, HEPDataRecord, HEPDataTable]
