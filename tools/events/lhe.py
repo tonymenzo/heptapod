@@ -16,6 +16,8 @@ intermediates left undecayed, shows up here as the wrong final state.
 
 from __future__ import annotations
 
+import gzip
+import io
 import math
 import statistics
 from collections import Counter, defaultdict
@@ -28,9 +30,46 @@ def _pylhe() -> Any:
     return pylhe
 
 
+# Bytes XML forbids. MadGraph can leave terminal colour codes (ESC) in the
+# banner it copies into <header>, and the XML parser then rejects the file.
+_CONTROL = bytes(b for b in range(32) if b not in (9, 10, 13))
+
+
+class _NoControl(io.RawIOBase):
+    """A file read with the bytes XML forbids dropped, as a stream."""
+
+    def __init__(self, raw: Any) -> None:
+        self._raw = raw
+
+    def readable(self) -> bool:
+        return True
+
+    def read(self, size: int = -1) -> bytes:
+        while True:
+            chunk = self._raw.read(size)
+            clean = chunk.translate(None, _CONTROL)
+            if clean or not chunk:
+                return clean
+
+    def close(self) -> None:
+        self._raw.close()
+        super().close()
+
+
+def _open(path: str) -> Any:
+    """The file as pylhe reads it. Through ``frombuffer`` where pylhe has it
+    (2.x), so control bytes can be dropped; else pylhe's own reader."""
+    lhe = _pylhe().LHEFile
+    if not hasattr(lhe, "frombuffer"):
+        return lhe.fromfile(path)
+    with open(path, "rb") as f:
+        zipped = f.read(2) == b"\x1f\x8b"
+    return lhe.frombuffer(_NoControl(gzip.open(path, "rb") if zipped else open(path, "rb")))
+
+
 def read_init(path: str) -> Dict[str, Any]:
     """The <init> block: the beams and each subprocess's cross section (pb)."""
-    init = _pylhe().LHEFile.fromfile(path).init
+    init = _open(path).init
     info = init.initInfo
     return {
         "beams": [
@@ -55,7 +94,7 @@ def iter_events(path: str) -> Iterator[Dict[str, Any]]:
     Particles are dicts with id, status, mother1 and mother2 (1-based, 0 for
     none), px, py, pz, e and m.
     """
-    for ev in _pylhe().LHEFile.fromfile(path).events:
+    for ev in _open(path).events:
         info = ev.eventinfo
         yield {
             "weight": float(info.weight),

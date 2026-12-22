@@ -159,6 +159,42 @@ class TestRunContract(_Tmp):
         out = self._tool(self.install, hepmc_path="nope.hepmc")._run()
         self.assertIn("File Not Found", out)
 
+    def _card_seen(self, card_text=None, **runtime):
+        """Run with a stub that keeps the card it was given; returns (result, card text)."""
+        stub = self.install / "DelphesHepMC3"
+        stub.write_text(stub.read_text() + 'cp "$1" "$2.card"\n')
+        if card_text is not None:
+            (self.install / "cards" / "delphes_card_CMS.tcl").write_text(card_text)
+        out = json.loads(self._tool(self.install, **runtime)._run())
+        return out, (self.base / "out" / "d.root.card").read_text()
+
+    def test_a_card_without_a_seed_runs_with_seed_1(self):
+        out, card = self._card_seen()
+        self.assertEqual(out["seed"], 1)
+        self.assertEqual(out["card"], "delphes_card_CMS.tcl")
+        self.assertTrue(card.startswith("set RandomSeed 1\n"))
+        left = [f for f in os.listdir(self.base / "out") if f.startswith(".delphes_card_")]
+        self.assertEqual(left, [])                   # the seeded copy is removed
+
+    def test_the_card_keeps_its_own_seed(self):
+        out, card = self._card_seen("set RandomSeed 7\n# fake card\n")
+        self.assertEqual(out["seed"], 7)
+        self.assertEqual(card, "set RandomSeed 7\n# fake card\n")
+
+    def test_a_seed_asked_for_replaces_the_cards(self):
+        out, card = self._card_seen("set RandomSeed 7\n# fake card\n", seed=42)
+        self.assertEqual(out["seed"], 42)
+        self.assertEqual(card, "set RandomSeed 42\n# fake card\n")
+
+    def test_a_clock_seed_in_the_card_is_replaced(self):
+        out, card = self._card_seen("set RandomSeed 0\n# fake card\n")
+        self.assertEqual(out["seed"], 1)
+        self.assertEqual(card, "set RandomSeed 1\n# fake card\n")
+
+    def test_seed_zero_is_refused(self):
+        out = self._tool(self.install, seed=0)._run()
+        self.assertIn("Invalid Seed", out)
+
     def test_env_var_fallback(self):
         old = os.environ.get("DELPHES_DIR")
         os.environ["DELPHES_DIR"] = str(self.install)

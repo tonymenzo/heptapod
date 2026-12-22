@@ -31,6 +31,7 @@ import math
 import os
 import re
 import subprocess
+import tempfile
 import time
 from typing import Optional
 
@@ -51,6 +52,9 @@ _COLLECTIONS = {
 
 # "** 1000 events processed" progress lines in DelphesHepMC3 stdout.
 _PROGRESS_RE = re.compile(r"\*\*\s+(\d+)\s+events processed")
+# A card's own seed, set at its top level.
+_CARD_SEED_RE = re.compile(r"^[ \t]*set[ \t]+RandomSeed[ \t]+(\d+)[ \t]*$", re.M)
+_CARD_SEED_LINE_RE = re.compile(r"^[ \t]*set[ \t]+RandomSeed\b[^\n]*\n?", re.M)
 
 
 def _resolve_delphes_dir(delphes_path: str) -> str:
@@ -127,12 +131,15 @@ class DelphesFromHepMCTool(_SandboxedTool):
         the default, or "delphes_card_ATLAS.tcl") resolves against the
         Delphes install's cards/; a path resolves inside the sandbox
         for custom cards.
+      - seed: Delphes random seed. The same events, card and seed give
+        the same output. Left out, a seed the card sets is kept, and a
+        card that sets none runs with seed 1.
       - overwrite: replace an existing output file (default False —
         Delphes itself refuses to overwrite).
       - timeout_s: subprocess wall-clock bound (default 3600).
 
     Output:
-      JSON string: {"status": "ok", "output_root", "card",
+      JSON string: {"status": "ok", "output_root", "card", "seed",
                     "n_events": <int|null>, "runtime_s": <float>}
     """
 
@@ -142,6 +149,9 @@ class DelphesFromHepMCTool(_SandboxedTool):
     card: str = RuntimeField(default="delphes_card_CMS.tcl",
                              description="Detector card: bare name from the Delphes "
                                          "cards/ dir, or a sandbox-relative custom card")
+    seed: Optional[int] = RuntimeField(default=None,
+                                       description="Delphes random seed, a whole number from 1. "
+                                                   "Left out: the card's own, or 1 if it sets none")
     overwrite: bool = RuntimeField(default=False,
                                    description="Replace an existing output file")
     timeout_s: int = RuntimeField(default=3600,
@@ -171,6 +181,26 @@ class DelphesFromHepMCTool(_SandboxedTool):
                 f"Available: {available}"
             )
         return stock
+
+    def _seeded_card(self, card: str, folder: str) -> tuple:
+        """The card to run and the seed it runs with. Delphes takes its
+        seed from ``set RandomSeed`` in the card and draws one from the
+        clock when the card sets none (or 0), so a run is repeatable only
+        if the card names one. Returns the card unchanged when it already
+        does and no seed was asked for; else a copy in ``folder`` with the
+        seed set, for the caller to delete."""
+        with open(card, encoding="utf-8", errors="replace") as f:
+            text = f.read()
+        own = _CARD_SEED_RE.findall(text)
+        if self.seed is None and own and int(own[-1]) > 0:
+            return card, int(own[-1]), None
+        seed = 1 if self.seed is None else int(self.seed)
+        if seed < 1:
+            raise ValueError("seed must be a whole number from 1 (Delphes reads 0 as a seed from the clock)")
+        fd, tmp = tempfile.mkstemp(prefix=".delphes_card_", suffix=".tcl", dir=folder)
+        with os.fdopen(fd, "w", encoding="utf-8") as f:
+            f.write(f"set RandomSeed {seed}\n" + _CARD_SEED_LINE_RE.sub("", text))
+        return tmp, seed, tmp
 
     def _run(self) -> str:
         try:
@@ -205,6 +235,11 @@ class DelphesFromHepMCTool(_SandboxedTool):
                     suggestion="Pass overwrite=True or choose another output_root")
             os.remove(dst)
         os.makedirs(os.path.dirname(dst) or self.base_directory, exist_ok=True)
+        card_name = os.path.basename(card)
+        try:
+            card, seed, seeded = self._seeded_card(card, os.path.dirname(dst) or self.base_directory)
+        except ValueError as e:
+            return self.format_error(error="Invalid Seed", reason=str(e), context=str(self.seed))
 
         binary = os.path.join(delphes_dir, "DelphesHepMC3")
         t0 = time.time()
@@ -245,6 +280,8 @@ class DelphesFromHepMCTool(_SandboxedTool):
                 if gz.poll() is None:
                     gz.kill()
                 gz.wait()
+            if seeded is not None and os.path.exists(seeded):
+                os.remove(seeded)
         if proc.returncode != 0 or not os.path.exists(dst):
             # Surface Delphes' own diagnostic: prefer error-looking lines over
             # progress chatter ("** N events processed"), across both streams.
@@ -276,7 +313,7 @@ class DelphesFromHepMCTool(_SandboxedTool):
                 fix = ("Delphes ran but wrote no ROOT file — almost always an "
                        "empty/zero-event HepMC input (nothing to simulate). Verify "
                        "the HepMC file is non-empty and contains events.")
-            cmd = (f"DelphesHepMC3 {os.path.basename(card)} "
+            cmd = (f"DelphesHepMC3 {card_name} "
                    f"{os.path.relpath(dst, self.base_directory)} "
                    f"{os.path.relpath(src, self.base_directory)}")
             return self.format_error(
@@ -291,7 +328,8 @@ class DelphesFromHepMCTool(_SandboxedTool):
         return json.dumps({
             "status": "ok",
             "output_root": os.path.relpath(dst, self.base_directory),
-            "card": os.path.basename(card),
+            "card": card_name,
+            "seed": seed,
             "n_events": n_events,
             "runtime_s": round(time.time() - t0, 2),
         })

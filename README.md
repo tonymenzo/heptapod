@@ -269,7 +269,9 @@ If you use HEPTAPOD in your research, please cite:
 
 BibTeX entries are available in [CITATION.bib](CITATION.bib).
 
-HEPTAPOD's tools run other people's software, and that software should be cited too. [CITATIONS.md](CITATIONS.md#software) lists each package (MadGraph5_aMC@NLO, Pythia, Delphes, FeynRules, FeynCalc, FORM and the rest) with the references it asks for, and [data/software.bib](data/software.bib) holds their BibTeX as INSPIRE gives it. `SoftwareCitationsTool` (in the `inspire` bundle) returns the entries owed for the tools a piece of work called.
+Many of the tools in HEPTAPOD run open-source software written and maintained by others. Just as early FORTRAN and C routines still form the backbone of modern computing, these packages form the bedrock of agentic phenomenology. If you (or your agent) use a tool that runs one of these, please cite that package along with HEPTAPOD. See [CITATIONS.md](CITATIONS.md#software) for the list and the references.
+
+The BibTeX of those references is in [data/software.bib](data/software.bib), as INSPIRE gives it, and `SoftwareCitationsTool` (in the `inspire` bundle) returns the entries owed for the tools a piece of work called.
 
 ## License
 

@@ -72,6 +72,19 @@ def test_reader(lhe):
     )
 
 
+@pytest.mark.parametrize("zipped", [True, False])
+def test_colour_codes_in_the_header_are_read_past(tmp_path, zipped):
+    """MadGraph can copy a coloured banner line into <header>; the escape
+    byte is not XML, and the file is otherwise whole."""
+    banner = "<header>\n<!--\n\x1b[1;31m#* WARNING: DO NOT USE FOR PRODUCTION *\x1b[1;0m\n-->\n</header>"
+    text = HEAD.replace("<header>\n</header>", banner) + ZP + STABLE + "</LesHouchesEvents>\n"
+    p = tmp_path / ("events.lhe.gz" if zipped else "events.lhe")
+    with (gzip.open if zipped else open)(p, "wt") as fh:
+        fh.write(text)
+    assert [q["xsec_pb"] for q in read_init(str(p))["processes"]] == [0.5, 0.25]
+    assert len(list(iter_events(str(p)))) == 2
+
+
 def test_summary(lhe):
     s = summarize(str(lhe))
     assert s["n_events"] == 4 and s["xsec_pb"] == pytest.approx(0.75)
