@@ -19,7 +19,6 @@ that showed it.
 
 import json
 import os
-import re
 import shlex
 from typing import Any, Dict, List, Optional
 
@@ -27,6 +26,13 @@ from orchestral.tools.base.tool import BaseTool
 from orchestral.tools.base.field_utils import RuntimeField, StateField
 
 from tools.cms_container import CMS_COMMON, container_command
+from tools.gridpack_records import (
+    TEST_LOG,
+    append_test_record,
+    arch_from_name,
+    identity,
+    release_from_name,
+)
 from tools.gridpack.gridpack_build import (
     ENV_SCRUB_LINES,
     _ARCH_CONTAINER,
@@ -40,19 +46,19 @@ from tools.gridpack.gridpack_build import (
 
 SCHEMA_VERSION = "gridpack-test-1.0"
 
-# <name>_<arch>_<release>_tarball.tar.xz, as gridpack_generation.sh names it.
-_ARCH_IN_NAME_RE = re.compile(r"_((?:slc\d|el\d+)_amd64_gcc\d+)_")
 _TARBALL_SUFFIXES = (".tar.xz", ".tar.gz", ".tgz", ".tar")
 # The tool's own files in work_dir: kept when the unpacked gridpack is removed.
 _STEM = "gridpack_test"
 _MARKER = ".heptapod_gridpack_test"
 _LHE = "cmsgrid_final.lhe"
+# The finished run's verdict, kept in work_dir; also appended to TEST_LOG in
+# base_directory, where GenFragmentTool looks a tarball up.
+_RESULT = _STEM + "_result.json"
 
 
 def arch_from_tarball_name(path: str) -> Optional[str]:
     """el8_amd64_gcc10 from S1LQ_el8_amd64_gcc10_CMSSW_12_4_8_tarball.tar.xz."""
-    m = _ARCH_IN_NAME_RE.search(os.path.basename(path))
-    return m.group(1) if m else None
+    return arch_from_name(path)
 
 
 def _tarball_stem(path: str) -> str:
@@ -161,7 +167,10 @@ class GridpackTestEventsTool(BaseTool):
             (2% if only the mass is given). A miss is the first warning.
 
     Returns JSON with run_state, work_dir, log, and once finished lhe_path,
-    summary (as SummarizeLHE) and mass_check.
+    summary (as SummarizeLHE), mass_check and test_record: the verdict
+    (passed, and why not), also appended to gridpack_tests.jsonl in
+    base_directory. GenFragmentTool reads that log and refuses a gridpack
+    with no passing test, or one changed since its test.
     """
 
     # ======================== Runtime fields ======================== #
@@ -300,7 +309,8 @@ class GridpackTestEventsTool(BaseTool):
         warnings: List[str] = []
         result: Dict[str, Any] = {
             "status": "ok", "schema": SCHEMA_VERSION, "tarball": tarball,
-            "scram_arch": arch, "container": container, "work_dir": work_dir,
+            "scram_arch": arch, "cmssw_release": release_from_name(tarball),
+            "container": container, "work_dir": work_dir,
             "command": command, "log": paths["log"],
         }
         if not self.scram_arch:
@@ -320,7 +330,8 @@ class GridpackTestEventsTool(BaseTool):
                 warnings.append(f"{st['reason']}. Pass rerun=True to start again.")
             else:
                 result.update(run_state="finished", returncode=st["returncode"])
-                self._report(result, work_dir, stem, expect, warnings)
+                verdict = self._report(result, work_dir, stem, expect, warnings)
+                self._record(result, tarball, sig, expect, verdict, warnings)
         else:
             # --- writes ------------------------------------------------------
             if ours and os.listdir(work_dir):
@@ -350,10 +361,15 @@ class GridpackTestEventsTool(BaseTool):
         return json.dumps(result, indent=2)
 
     def _report(self, result: Dict[str, Any], work_dir: str, stem: str,
-                expect: Dict[str, Any], warnings: List[str]) -> None:
-        """A finished run: the events, their summary and the mass check."""
+                expect: Dict[str, Any], warnings: List[str]) -> Dict[str, Any]:
+        """
+        A finished run: the events, their summary and the mass check.
+        Returns the verdict: {"passed", "mass_checked", "n_events", "reason"}.
+        """
         lhe = os.path.join(work_dir, _LHE)
         rc = result.get("returncode")
+        verdict: Dict[str, Any] = {"passed": False, "mass_checked": False,
+                                   "n_events": None, "reason": None}
         if rc not in (0, None) or not os.path.isfile(lhe):
             result["log_tail"] = _bg_tail(stem, 40)
             warnings.append(
@@ -361,7 +377,8 @@ class GridpackTestEventsTool(BaseTool):
                 f"{'' if os.path.isfile(lhe) else ', no ' + _LHE}); see the log."
                 + (" The unpacked gridpack was kept for inspection."
                    if self.cleanup else ""))
-            return
+            verdict["reason"] = f"no events (runcmsgrid.sh exit {rc})"
+            return verdict
         result["lhe_path"] = lhe
         result["lhe_path_relative"] = os.path.relpath(lhe, self.base_directory)
         try:
@@ -370,17 +387,28 @@ class GridpackTestEventsTool(BaseTool):
         except ImportError as e:
             warnings.append(f"The events were not summarised (pylhe is not "
                             f"importable: {e}); mass_check was not done.")
-            return
+            # Events exist; without an expectation that is all a test asks.
+            if expect:
+                verdict["reason"] = "expect_mass given but the events could not be read (pylhe)"
+            else:
+                verdict.update(passed=True, reason="events made, not summarised (pylhe)")
+            return verdict
         except Exception as e:  # a truncated or malformed file
             warnings.append(f"Could not read {lhe}: {e}.")
-            return
+            verdict["reason"] = f"unreadable {_LHE}: {e}"
+            return verdict
         result["summary"] = summary
         n = summary.get("n_events", 0)
+        verdict["n_events"] = n
         if n < int(self.nevents):
             warnings.append(f"{n} events in {_LHE}, {int(self.nevents)} asked for.")
+        if not n:
+            verdict["reason"] = f"no events in {_LHE}"
+            return verdict
         if expect:
             check = _mass_check(summary, expect)
             result["mass_check"] = check
+            verdict["mass_checked"] = True
             bad = [f"{pdg}: median {c['median_gev']} GeV, expected {c['expected_gev']}"
                    + (f" ({c['reason']})" if c.get("reason") else "")
                    for pdg, c in check.items() if not c["ok"]]
@@ -389,7 +417,63 @@ class GridpackTestEventsTool(BaseTool):
                                 "The gridpack does not make the sample asked for: "
                                 "check the param_card in the tarball "
                                 "(GridpackBuildTool's params_check) before using it.")
+                verdict["reason"] = "mass check failed: " + "; ".join(bad)
+                return verdict
         elif summary.get("intermediate_mass_gev"):
             warnings.append(
                 "Compare intermediate_mass_gev with the masses you set, or pass "
                 "expect_mass to have it checked.")
+        verdict["passed"] = True
+        return verdict
+
+    def _record(self, result: Dict[str, Any], tarball: str, sig: str,
+                expect: Dict[str, Any], verdict: Dict[str, Any],
+                warnings: List[str]) -> None:
+        """
+        Keep the verdict: in work_dir, and once per (run, expectation) in
+        base_directory's TEST_LOG. A later call with another expect_mass
+        reuses the events and adds its own record; the latest one counts.
+        """
+        key = sig + ":" + json.dumps(expect, sort_keys=True)
+        try:
+            ident = identity(tarball)
+        except OSError as e:
+            warnings.append(f"The test result was not recorded: the tarball is gone "
+                            f"({e.strerror}).")
+            return
+        rec: Dict[str, Any] = {
+            **ident,
+            "scram_arch": result.get("scram_arch"),
+            "cmssw_release": result.get("cmssw_release"),
+            "nevents": int(self.nevents), "seed": int(self.seed),
+            "expect_mass": expect or None,
+            "mass_check": result.get("mass_check"),
+            "work_dir": result.get("work_dir"),
+            "key": key,
+            **verdict,
+        }
+        path = os.path.join(result["work_dir"], _RESULT)
+        try:
+            with open(path) as fh:
+                old = json.load(fh)
+        except (OSError, ValueError):
+            old = {}
+        if old.get("key") == key:
+            rec = old                              # reported before: not logged twice
+        else:
+            try:
+                log = append_test_record(self.base_directory, rec)
+                rec = dict(rec, log=log)
+                tmp = path + ".tmp"
+                with open(tmp, "w") as fh:
+                    json.dump(rec, fh, indent=2, sort_keys=True)
+                os.replace(tmp, path)
+            except OSError as e:
+                warnings.append(f"The test result was not recorded ({e}): "
+                                "GenFragmentTool will not find it.")
+        result["test_record"] = {k: rec.get(k) for k in
+                                 ("passed", "reason", "mass_checked", "time", "log")}
+        if not verdict["passed"]:
+            result["test_record"]["note"] = (
+                "Recorded as FAILED: GenFragmentTool refuses this tarball until a "
+                "later test of it passes.")

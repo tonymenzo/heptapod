@@ -424,6 +424,10 @@ class MCMChainTool(BaseTool):
             is read from it.
 
     Exactly one of dataset / request_prepid / run_period must be given.
+
+    The result is also written to a file (output_path, default
+    chains/<first request>.json), returned as chain_file: pass that to
+    CMSDriverChainTool(chain_file=...) instead of copying the steps.
     """
 
     # ======================== Runtime fields ======================== #
@@ -467,6 +471,12 @@ class MCMChainTool(BaseTool):
         description="Grid proxy for dasgoclient; with remote_host, a path on "
         "that host. Default: the environment's."
     )
+    output_path: Optional[str] = RuntimeField(
+        default=None,
+        description="Where to write the result, relative to base_directory. "
+        "Default chains/<request the walk started from>.json. Pass the path "
+        "it reports (chain_file) to CMSDriverChainTool."
+    )
     # ================================================================ #
 
     # ========================= State fields ========================= #
@@ -487,6 +497,12 @@ class MCMChainTool(BaseTool):
         if len(given) != 1:
             return error("Provide exactly one of 'dataset', 'request_prepid' or "
                          f"'run_period' (got {given or 'none'}).")
+        base = os.path.realpath(self.base_directory)
+        if self.output_path is not None:
+            out = self._inside(base, self.output_path)
+            if out is None or not self.output_path.endswith(".json"):
+                return error(f"output_path {self.output_path!r} must be a .json file "
+                             "inside base_directory.")
 
         period_info: Dict[str, Any] = {}
         if self.run_period:
@@ -573,7 +589,26 @@ class MCMChainTool(BaseTool):
                     "table needs updating.")
         if warnings:
             result["warnings"] = warnings
+        name = self.output_path or os.path.join(
+            "chains", re.sub(r"[^A-Za-z0-9_.-]", "_", start_prepid) + ".json")
+        out = self._inside(base, name)
+        result["chain_file"] = os.path.relpath(out, base)
+        try:
+            os.makedirs(os.path.dirname(out), exist_ok=True)
+            tmp = out + ".tmp"
+            with open(tmp, "w") as fh:
+                json.dump(result, fh, indent=2)
+            os.replace(tmp, out)
+        except OSError as e:
+            result.pop("chain_file")
+            result.setdefault("warnings", []).append(
+                f"The chain was not written to {out} ({e}); pass `steps` instead.")
         return json.dumps(result, indent=2)
+
+    @staticmethod
+    def _inside(base: str, path: str) -> Optional[str]:
+        full = os.path.realpath(os.path.join(base, path))
+        return full if full.startswith(base + os.sep) else None
 
 
 def _walk_and_parse_chain(

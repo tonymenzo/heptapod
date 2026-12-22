@@ -511,6 +511,84 @@ def test_tool_rejects_bad_input(tmp_path: Path):
     print("[OK] test_tool_rejects_bad_input")
 
 
+def _lhe_fragment(gridpack: str) -> str:
+    return LHE_FRAGMENT.replace("/cvmfs/some/gridpack.tar.xz", gridpack)
+
+
+def test_chain_file_replaces_copied_steps(tmp_path: Path):
+    """The file MCMChainTool writes is read by path; copying steps stays possible."""
+    (tmp_path / "lhe.py").write_text(LHE_FRAGMENT)
+    chains = tmp_path / "chains"
+    chains.mkdir()
+    full = {"status": "ok", "schema": "mcm-chain-1.0", "steps": _real_steps()}
+    (chains / "c.json").write_text(json.dumps(full))
+    tool = CMSDriverChainTool(base_directory=str(tmp_path))
+    r = json.loads(tool.execute(chain_file="chains/c.json", prefix="X", work_dir="w",
+                                fragment_path="lhe.py"))
+    by_steps = json.loads(tool.execute(steps=_real_steps(), prefix="X", work_dir="w",
+                                       fragment_path="lhe.py"))
+    assert r["status"] == "ok" and r["cfgs"] == by_steps["cfgs"], r
+
+    (chains / "err.json").write_text(json.dumps({"status": "error", "schema": "mcm-chain-1.0"}))
+    (chains / "other.json").write_text(json.dumps({"status": "ok", "steps": []}))
+    (chains / "bad.json").write_text("{not json")
+    for kw, words in ((dict(chain_file="chains/c.json", steps=_real_steps()), "not both"),
+                      (dict(chain_file="chains/none.json"), "cannot read"),
+                      (dict(chain_file="../c.json"), "outside base_directory"),
+                      (dict(chain_file="chains/err.json"), "not a successful MCMChainTool"),
+                      (dict(chain_file="chains/other.json"), "not a successful MCMChainTool"),
+                      (dict(chain_file="chains/bad.json"), "is not JSON"),
+                      (dict(steps='{"steps": [ {"step": "GEN"'), "chain_file=")):
+        out = tool.execute(prefix="Y", work_dir="w2", **kw)
+        assert out.startswith("Error") and words in out, (kw, out[:300])
+    assert not (tmp_path / "w2").exists()
+    print("[OK] test_chain_file_replaces_copied_steps")
+
+
+def test_gridpack_os_is_checked_against_the_chain(tmp_path: Path):
+    """A gridpack built for a newer OS than the chain's first step is refused."""
+    first_arch = _real_steps()[0]["scram_arch"]
+    assert first_arch.startswith("el8_"), first_arch
+    tool = CMSDriverChainTool(base_directory=str(tmp_path))
+    el9 = "/g/S1_v2_el9_amd64_gcc11_CMSSW_13_2_9_tarball.tar.xz"
+    (tmp_path / "el9.py").write_text(_lhe_fragment(el9))
+    out = tool.execute(steps=_real_steps(), prefix="X", work_dir="w", fragment_path="el9.py")
+    assert out.startswith("Error") and "will not run in this chain" in out, out[:300]
+    assert "el9_amd64_gcc11" in out and first_arch in out
+    assert "scram_arch=" in out and "allow_gridpack_arch_mismatch" in out
+    assert not (tmp_path / "w").exists()                          # nothing written
+    r = json.loads(tool.execute(steps=_real_steps(), prefix="X", work_dir="w",
+                                fragment_path="el9.py", allow_gridpack_arch_mismatch=True))
+    assert r["status"] == "ok"
+    assert r["warnings"][0].startswith("allow_gridpack_arch_mismatch=True: "), r["warnings"]
+
+    def arch_warnings(gridpack):
+        (tmp_path / "f.py").write_text(_lhe_fragment(gridpack))
+        r = json.loads(tool.execute(steps=_real_steps(), prefix="X", work_dir="w",
+                                    fragment_path="f.py"))
+        assert r["status"] == "ok", r
+        return [w for w in r.get("warnings", []) if w.startswith(
+            ("The gridpack ", "The OS of the gridpack", "The fragment's gridpack",
+             "The fragment's ExternalLHEProducer"))]
+
+    w = arch_warnings("/g/S1_slc7_amd64_gcc700_CMSSW_10_6_19_tarball.tar.xz")
+    assert any("older OS" in x for x in w), w
+    w = arch_warnings("/g/S1_el8_amd64_gcc10_CMSSW_12_4_8_tarball.tar.xz")
+    assert w == [], w                                          # same OS, not local
+    w = arch_warnings("/g/mygridpack.tar.xz")
+    assert any("not in its name" in x for x in w), w
+
+    # A local gridpack with no passing test record: a warning, not a refusal.
+    local = tmp_path / "S1_el8_amd64_gcc10_CMSSW_12_4_8_tarball.tar.xz"
+    local.write_bytes(b"x")
+    w = arch_warnings(str(local))
+    assert any("no passing GridpackTestEventsTool record" in x for x in w), w
+    from tools.gridpack_records import append_test_record, identity
+    append_test_record(str(tmp_path), dict(identity(str(local)), passed=True))
+    assert arch_warnings(str(local)) == []
+    print("[OK] test_gridpack_os_is_checked_against_the_chain")
+
+
 def main():
     simple = [
         test_short_tier,
@@ -534,6 +612,8 @@ def main():
         test_ended_run_is_not_reported_running,
         test_run_refused_without_the_wrapper,
         test_tool_rejects_bad_input,
+        test_chain_file_replaces_copied_steps,
+        test_gridpack_os_is_checked_against_the_chain,
     ]
 
     print("=" * 70)

@@ -28,6 +28,8 @@ import requests
 from orchestral.tools.base.tool import BaseTool
 from orchestral.tools.base.field_utils import RuntimeField, StateField
 
+from tools.gridpack_records import TEST_LOG, latest_test_record, same_file
+
 SCHEMA_VERSION = "gen-fragment-1.0"
 
 MCM_FRAGMENT_URL = ("https://cms-pdmv-prod.web.cern.ch/mcm/public/restapi/"
@@ -263,7 +265,13 @@ class GenFragmentTool(BaseTool):
     ExternalLHEProducer); MCMChainTool(run_period=..., fragment_path=...)
     picks the chain from it.
 
-    Returns {"status", "fragment_path", "lhe", "generator", "source", "text"}.
+    A gridpack on this filesystem must have passed GridpackTestEventsTool
+    (its record in gridpack_tests.jsonl, for this very file: a tarball
+    rebuilt since its test does not count). Pass the tarball that test
+    reported. untested_gridpack=True skips the check, with a warning.
+
+    Returns {"status", "fragment_path", "lhe", "generator", "source", "text",
+    and with a gridpack "gridpack_test"}.
     """
 
     # ======================== Runtime fields ======================== #
@@ -299,6 +307,11 @@ class GenFragmentTool(BaseTool):
     ps_weights: bool = RuntimeField(
         default=True,
         description="Include the parton-shower weights, as central fragments do.")
+    untested_gridpack: bool = RuntimeField(
+        default=False,
+        description="Write the fragment even though the gridpack has no "
+        "passing GridpackTestEventsTool record (or changed since it). Only "
+        "for a gridpack known good by other means.")
     concurrent: bool = RuntimeField(
         default=True,
         description="Use the Concurrent Pythia 8 filters (Run 3 releases); "
@@ -320,6 +333,23 @@ class GenFragmentTool(BaseTool):
             return None
         return full
 
+    def _check_tested(self, gridpack: str):
+        """(record, problem): the gridpack's latest test record, and why it
+        does not vouch for this file (None when it does)."""
+        rec = latest_test_record(self.base_directory, gridpack)
+        name = os.path.basename(gridpack)
+        log = os.path.join(self.base_directory, TEST_LOG)
+        if rec is None:
+            return None, (f"no GridpackTestEventsTool run of {name} is recorded in "
+                          f"{log}.")
+        if not same_file(rec, gridpack):
+            return rec, (f"{name} changed after its test of {rec.get('time')} "
+                         "(size or modification time differ): rebuilt or replaced.")
+        if not rec.get("passed"):
+            return rec, (f"its latest test ({rec.get('time')}) FAILED: "
+                         f"{rec.get('reason')}.")
+        return rec, None
+
     def _run(self) -> str:
         try:
             self._setup()
@@ -333,14 +363,33 @@ class GenFragmentTool(BaseTool):
                 reason=f"{self.output_path!r} is empty or outside base_directory.")
         warnings: List[str] = []
         gridpack = None
-        if self.gridpack:
+        gridpack_test = None
+        if self.gridpack and not self.mcm_prepid:
             gridpack = os.path.abspath(self.gridpack if os.path.isabs(self.gridpack)
                                        else os.path.join(self.base_directory, self.gridpack))
             if not os.path.isfile(gridpack):
                 warnings.append(
-                    f"gridpack {gridpack} does not exist here. Fine if it is a path "
+                    f"gridpack {gridpack} does not exist here, so it was not checked "
+                    "against a GridpackTestEventsTool record. Fine if it is a path "
                     "the jobs see (e.g. /cvmfs); otherwise transfer it "
                     "(CMSSWJobSubmitTool transfer_input_files).")
+            else:
+                gridpack_test, problem = self._check_tested(gridpack)
+                if problem and not self.untested_gridpack:
+                    return self.format_error(
+                        error="Gridpack not tested", reason=problem,
+                        context="Nothing was written.",
+                        suggestion=(f"Run GridpackTestEventsTool(tarball={self.gridpack!r}, "
+                                    "expect_mass={...}) and pass the tarball it reports; "
+                                    "or, for a gridpack known good by other means, "
+                                    "untested_gridpack=True."))
+                if problem:
+                    warnings.insert(0, f"untested_gridpack=True: {problem}")
+                elif not gridpack_test.get("mass_checked"):
+                    warnings.append(
+                        "The gridpack's test had no expect_mass, so its masses were "
+                        "not checked: run GridpackTestEventsTool with expect_mass "
+                        "before a long production.")
         try:
             if self.mcm_prepid:
                 if self.pythia8_settings or self.gridpack or self.filters:
@@ -388,6 +437,10 @@ class GenFragmentTool(BaseTool):
         }
         if self.pythia8_settings and not self.mcm_prepid:
             result["settings_checked_against"] = checked["checked_against"]
+        if gridpack_test:
+            result["gridpack_test"] = {k: gridpack_test.get(k) for k in (
+                "passed", "reason", "time", "scram_arch", "cmssw_release",
+                "mass_check", "n_events", "work_dir")}
         if warnings:
             result["warnings"] = warnings
         return json.dumps(result, indent=2)

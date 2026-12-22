@@ -34,6 +34,13 @@ from orchestral.tools.base.field_utils import RuntimeField, StateField
 from tools.central_production.mcm_chain import fragment_reads_lhe
 from tools.background import has_exited
 from tools.cms_container import CMS_COMMON, container_command
+from tools.gridpack_records import (
+    arch_from_name,
+    gridpack_in_fragment,
+    latest_test_record,
+    os_generation,
+    same_file,
+)
 
 SCHEMA_VERSION = "cmsdriver-chain-1.0"
 
@@ -341,6 +348,52 @@ def _container_for_arch(scram_arch: Optional[str]) -> Optional[str]:
     return _ARCH_CONTAINER.get(scram_arch.split("_", 1)[0])
 
 
+def _check_gridpack(gridpack: Optional[str], first: Dict[str, Any],
+                    base_directory: str, warnings: List[str]) -> Optional[str]:
+    """
+    Whether the fragment's gridpack can run in the chain's first step.
+
+    The job runs the gridpack's runcmsgrid.sh, which (genproductions
+    runcmsgrid_LO.sh, use_gridpack_env=true by default) does
+        export SCRAM_ARCH=${scram_arch_version}
+        scramv1 project CMSSW ${cmssw_version}
+    with the arch and release it was built with, on the job's OS. Seen at LPC
+    (2026-12-22): an el9_amd64_gcc11 / CMSSW_13_2_9 gridpack in a cmssw-el8
+    job, through run_generic_tarball_cvmfs.sh of CMSSW_12_4_19, made no
+    events: "python3: error while loading shared libraries: libcrypt.so.2"
+    and exit 102. A newer OS than the job's is the refusal returned; an
+    older one, an unknown arch, or no passing GridpackTestEventsTool record
+    are warnings appended to `warnings`.
+    """
+    if not gridpack:
+        warnings.append("The fragment's ExternalLHEProducer names no tarball "
+                        "that could be read; its OS was not checked.")
+        return None
+    name = os.path.basename(gridpack)
+    arch, job_arch = arch_from_name(gridpack), first.get("scram_arch")
+    built, runs = os_generation(arch), os_generation(job_arch)
+    if built is None or runs is None:
+        warnings.append(f"The OS of the gridpack {name} ({arch or 'not in its name'}) "
+                        f"or of the first step ({job_arch}) is unknown: not checked.")
+    elif built > runs:
+        return (f"the gridpack {name} was built for {arch}, but the chain's first step "
+                f"runs {job_arch}; the gridpack sets up its own release for its arch "
+                "inside the job, and an EL9 release does not run on EL8 (no events, "
+                "libcrypt.so.2 missing).")
+    elif built < runs:
+        warnings.append(f"The gridpack {name} was built for {arch} and runs in a "
+                        f"{job_arch} job: an older OS than the job's. Run the chain's "
+                        "test (a few events) before submitting.")
+    path = gridpack if os.path.isabs(gridpack) else os.path.join(base_directory, gridpack)
+    if os.path.isfile(path):
+        rec = latest_test_record(base_directory, path)
+        if rec is None or not rec.get("passed") or not same_file(rec, path):
+            warnings.append(f"The fragment's gridpack {name} has no passing "
+                            "GridpackTestEventsTool record for this file; "
+                            "GenFragmentTool would have refused it.")
+    return None
+
+
 def _launch_dir(paths: List[str]) -> str:
     """
     Deepest directory containing every path the script must be able to read.
@@ -542,8 +595,15 @@ class CMSDriverChainTool(BaseTool):
       * **`--no_exec` always**, since running is the condor bundle's job, and
         McM's own `-n`/`--number_out` are dropped in favour of your event count.
 
+      * **A gridpack the jobs can run.** ExternalLHEProducer runs the
+        gridpack's runcmsgrid.sh inside the job, and that sets up the
+        gridpack's own release under the gridpack's SCRAM_ARCH. A gridpack
+        built for a newer OS than the chain's (el9 in an el8 job) fails there:
+        refused (allow_gridpack_arch_mismatch=True to override).
+
     Input:
-        steps: the `steps` list from MCMChainTool (or the whole JSON).
+        chain_file: the file MCMChainTool wrote (its `chain_file`). Preferred.
+        steps: instead, the `steps` list from MCMChainTool (or the whole JSON).
         prefix: name stem for the generated cfgs and files, e.g. MySignal.
         fragment_path: GEN fragment for the root step. For an unfiltered
             reproduction this is your edited fragment, not McM's.
@@ -556,9 +616,16 @@ class CMSDriverChainTool(BaseTool):
     """
 
     # ======================== Runtime fields ======================== #
+    chain_file: Optional[str] = RuntimeField(
+        default=None,
+        description="The chain file MCMChainTool wrote (its `chain_file`, "
+        "e.g. chains/<prepid>.json), relative to base_directory. Use this "
+        "rather than copying the steps.",
+    )
     steps: Optional[Any] = RuntimeField(
         default=None,
-        description="MCMChainTool's `steps` list, or its full JSON output.",
+        description="Instead of chain_file: MCMChainTool's `steps` list, or "
+        "its full JSON output.",
     )
     prefix: str = RuntimeField(
         default="chain",
@@ -607,6 +674,11 @@ class CMSDriverChainTool(BaseTool):
         "same arguments to see 'running' or 'finished' with the cfgs checked "
         "('elsewhere' when it was started on another node).",
     )
+    allow_gridpack_arch_mismatch: bool = RuntimeField(
+        default=False,
+        description="Use the fragment's gridpack even though it was built for "
+        "a newer OS than the chain's first step runs on.",
+    )
     pileup: str = RuntimeField(
         default="premix",
         description="'premix' keeps the campaign's premixed pileup, as the "
@@ -624,21 +696,54 @@ class CMSDriverChainTool(BaseTool):
     def _setup(self):
         self.base_directory = os.path.abspath(self.base_directory)
 
+    def _read_chain_file(self):
+        """(steps, error): the steps of the file MCMChainTool wrote."""
+        base = os.path.realpath(self.base_directory)
+        path = os.path.realpath(os.path.join(base, self.chain_file))
+        if not path.startswith(base + os.sep):
+            return None, f"chain_file {self.chain_file!r} is outside base_directory."
+        try:
+            with open(path) as fh:
+                data = json.load(fh)
+        except OSError as e:
+            return None, f"cannot read chain_file {self.chain_file!r}: {e.strerror}."
+        except ValueError as e:
+            return None, f"chain_file {self.chain_file!r} is not JSON: {e}."
+        if not (isinstance(data, dict) and str(data.get("schema", "")).startswith("mcm-chain")
+                and data.get("status") == "ok" and isinstance(data.get("steps"), list)):
+            return None, (f"chain_file {self.chain_file!r} is not a successful "
+                          "MCMChainTool result.")
+        return data["steps"], None
+
     def _run(self) -> str:
-        raw = self.steps
+        if self.chain_file and self.steps:
+            return self.format_error(
+                error="Conflicting inputs",
+                reason="give chain_file or steps, not both.",
+                suggestion="Pass only chain_file, the file MCMChainTool wrote.")
+        if self.chain_file:
+            raw, problem = self._read_chain_file()
+            if problem:
+                return self.format_error(
+                    error="Bad chain_file", reason=problem,
+                    suggestion="Pass the chain_file MCMChainTool returned.")
+        else:
+            raw = self.steps
         if isinstance(raw, str):
             try:
                 raw = json.loads(raw)
             except json.JSONDecodeError as e:
                 return self.format_error(
-                    error="steps is not valid JSON", reason=str(e))
+                    error="steps is not valid JSON", reason=str(e),
+                    suggestion="Pass chain_file=<the chain_file MCMChainTool "
+                               "returned> instead of copying the steps.")
         if isinstance(raw, dict):
             raw = raw.get("steps")
         if not raw or not isinstance(raw, list):
             return self.format_error(
                 error="Missing required input",
-                reason="steps must be MCMChainTool's steps list (or its JSON).",
-                suggestion="Run MCMChainTool on the dataset first.",
+                reason="chain_file (or steps) must be given: MCMChainTool's result.",
+                suggestion="Run MCMChainTool first and pass its chain_file.",
             )
 
         work_dir = self.work_dir or self.base_directory
@@ -694,7 +799,8 @@ class CMSDriverChainTool(BaseTool):
             # A gridpack fragment needs a chain whose first step is LHE, and a
             # fragment without one must not get an LHE step: cmsDriver or
             # cmsRun would fail later, inside the container, without saying why.
-            reads_lhe = fragment_reads_lhe(open(fragment_path, errors="replace").read())
+            fragment_text = open(fragment_path, errors="replace").read()
+            reads_lhe = fragment_reads_lhe(fragment_text)
             first = str(cfgs[0]["flags"].get("step") or "")
             if reads_lhe != ("LHE" in first.split(",")):
                 return self.format_error(
@@ -704,6 +810,19 @@ class CMSDriverChainTool(BaseTool):
                     suggestion=("Use a chain of the other type: MCMChainTool(run_period=..., "
                                 "fragment_path=...) picks it from the fragment."),
                 )
+            if reads_lhe:
+                problem = _check_gridpack(gridpack_in_fragment(fragment_text),
+                                          cfgs[0], self.base_directory, warnings)
+                if problem and not self.allow_gridpack_arch_mismatch:
+                    return self.format_error(
+                        error="Gridpack will not run in this chain",
+                        reason=problem, context="Nothing was written.",
+                        suggestion=(f"Rebuild the gridpack with GridpackBuildTool("
+                                    f"scram_arch={cfgs[0]['scram_arch']!r}), test it, "
+                                    "and remake the fragment; allow_gridpack_arch_mismatch"
+                                    "=True only if you know it runs."))
+                if problem:
+                    warnings.insert(0, f"allow_gridpack_arch_mismatch=True: {problem}")
 
         script_path = os.path.join(work_dir, self.script_name)
         script_text = _build_make_cfgs_script(groups, fragment_path, work_dir)

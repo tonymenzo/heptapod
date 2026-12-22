@@ -148,10 +148,63 @@ def test_settings_checked_against_pythia():
     print("[OK] test_settings_checked_against_pythia")
 
 
+def test_gridpack_must_have_passed_its_test():
+    """A local gridpack needs a passing GridpackTestEventsTool record for this file."""
+    import os
+    import time
+    from tools.gridpack_records import append_test_record, identity
+    name = "S1_v2_el8_amd64_gcc10_CMSSW_12_4_8_tarball.tar.xz"
+    with tempfile.TemporaryDirectory() as d:
+        d = str(Path(d).resolve())
+        gp = Path(d) / name
+        gp.write_bytes(b"x" * 10)
+        tool = GenFragmentTool(base_directory=d)
+        kw = dict(output_path="frag/gp_cff.py", gridpack=name)
+
+        out = tool.execute(**kw)                              # never tested
+        assert out.startswith("Error") and "Gridpack not tested" in out, out[:300]
+        assert "no GridpackTestEventsTool run" in out and "untested_gridpack=True" in out
+        assert not (Path(d) / "frag").exists()
+
+        rec = dict(identity(str(gp)), scram_arch="el8_amd64_gcc10",
+                   cmssw_release="CMSSW_12_4_8", n_events=100)
+        append_test_record(d, dict(rec, passed=False, mass_checked=True,
+                                   reason="mass check failed: 9000005: median 650.0 GeV"))
+        out = tool.execute(**kw)                              # latest test failed
+        assert out.startswith("Error") and "FAILED" in out and "650.0" in out, out[:300]
+        assert not (Path(d) / "frag").exists()
+
+        append_test_record(d, dict(rec, passed=True, mass_checked=True,
+                                   mass_check={"9000005": {"ok": True}}))
+        r = json.loads(tool.execute(**kw))                    # now it passed
+        assert r["status"] == "ok" and r["gridpack_test"]["passed"] is True, r
+        assert r["gridpack_test"]["scram_arch"] == "el8_amd64_gcc10"
+        assert not any("expect_mass" in w for w in r.get("warnings", []))
+
+        # Rebuilt under the same name after the test: refused again.
+        os.utime(gp, ns=(time.time_ns(), time.time_ns() + 10**9))
+        out = tool.execute(**kw)
+        assert out.startswith("Error") and "changed after its test" in out, out[:300]
+        r = json.loads(tool.execute(untested_gridpack=True, **kw))
+        assert r["status"] == "ok" and r["warnings"][0].startswith("untested_gridpack=True: ")
+
+        # Passed without a mass check: written, with a warning.
+        append_test_record(d, dict(identity(str(gp)), passed=True, mass_checked=False))
+        r = json.loads(tool.execute(**kw))
+        assert r["status"] == "ok" and any("expect_mass" in w for w in r["warnings"]), r
+
+        # A symlink to the tested file is the same file.
+        os.symlink(gp, Path(d) / "link.tar.xz")
+        r = json.loads(tool.execute(output_path="frag/l_cff.py", gridpack="link.tar.xz"))
+        assert r["status"] == "ok", r
+    print("[OK] test_gridpack_must_have_passed_its_test")
+
+
 def main():
     tests = [test_pythia_alone, test_gridpack_plain_and_powheg,
              test_filters_replace_the_default_sequence, test_tool_writes_and_fetches,
-             test_settings_checked_against_pythia]
+             test_settings_checked_against_pythia,
+             test_gridpack_must_have_passed_its_test]
     ok = True
     for t in tests:
         try:

@@ -264,10 +264,32 @@ def test_mcm_chain_tool_end_to_end(tmp_path):
         ]
         assert len(result["steps"]) == 5
 
+        # The result is also a file, named for the request the walk started from,
+        # and CMSDriverChainTool reads it by path: no steps copied by hand.
+        assert result["chain_file"] == f"chains/{NANO_PREPID}.json"
+        written = json.loads((tmp_path / result["chain_file"]).read_text())
+        assert written == result
+        from tools.central_production.cmsdriver_chain import CMSDriverChainTool
+        cfgs = json.loads(CMSDriverChainTool(base_directory=str(tmp_path)).execute(
+            chain_file=result["chain_file"], prefix="T", work_dir="w"))
+        assert cfgs["status"] == "ok" and cfgs["n_steps"] == 5, cfgs
+
+        r = json.loads(tool.execute(dataset="/TTto2L2Nu_HT-500_NJet-7_.../NANOAODSIM",
+                                    output_path="mine/tt.json"))
+        assert r["chain_file"] == "mine/tt.json" and (tmp_path / "mine/tt.json").is_file()
+
+        # A bad output_path is refused before McM is asked.
+        mcm_chain_module._mcm_get_setup = lambda prepid, timeout=30.0: 1 / 0
+        for bad in ("../tt.json", "tt.txt"):
+            r = json.loads(tool.execute(dataset="/TTto2L2Nu_HT-500_NJet-7_.../NANOAODSIM",
+                                        output_path=bad))
+            assert r["status"] == "error" and "output_path" in r["reason"], r
+
         # No dataset and no request_prepid -> a clean error, not a crash.
         tool2 = MCMChainTool(base_directory=str(tmp_path))
         error_result = json.loads(tool2.execute())
         assert error_result["status"] == "error"
+        assert sorted(p.name for p in (tmp_path / "chains").iterdir()) == [f"{NANO_PREPID}.json"]
     finally:
         mcm_chain_module._mcm_get_setup = original_get_setup
         mcm_chain_module._dasgoclient_mcm_prepid = original_dasgoclient

@@ -69,6 +69,12 @@ runs detached: call again with the same arguments until `run_state` is
 `finished`. With `expect_mass`, a median intermediate mass outside the
 tolerance is the first warning, `MASS CHECK FAILED`. On success the unpacked
 gridpack (hundreds of MB) is removed and the events kept; on failure it is kept.
+Each finished test is recorded, passed or failed, in `gridpack_tests.jsonl`
+under the work directory, by the tarball's path, size and mtime;
+`GenFragmentTool` refuses a gridpack without a passing record for that file.
+Two tarballs of one process (`..._M1000_el8_...` from an old build and
+`..._M1000_v2_el8_...`) differ only in the name: the record is what tells them
+apart.
 
 ## Step zero: search the card corpus
 

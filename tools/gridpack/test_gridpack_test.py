@@ -262,11 +262,62 @@ def test_failed_run_keeps_the_gridpack(tmp_path: Path):
     print("[OK] test_failed_run_keeps_the_gridpack")
 
 
+def test_verdicts_are_recorded(tmp_path: Path):
+    """Each finished run's verdict goes to gridpack_tests.jsonl, once per expectation."""
+    from tools.gridpack_records import latest_test_record, same_file, TEST_LOG
+    _gridpack(tmp_path / NAME, mass=1000.0)
+    b = _fake_container(tmp_path)
+    log = tmp_path / TEST_LOG
+    args = dict(tarball=NAME, nevents=5, seed=9, expect_mass={"9000005": [1000.0, 0.02]})
+    with _Env(PATH=f"{b}:{os.environ['PATH']}", FAKE_RUNS=str(tmp_path / "runs"),
+              FAKE_GO=None, FAKE_FAIL=None):
+        r = json.loads(GridpackTestEventsTool(base_directory=str(tmp_path)).execute(**args))
+        assert r["run_state"] == "started" and "test_record" not in r
+        assert not log.exists()                      # nothing until it finishes
+        r = _follow(args, tmp_path)
+        assert r["test_record"]["passed"] is True and r["test_record"]["mass_checked"] is True, r
+        rec = latest_test_record(str(tmp_path), str(tmp_path / NAME))
+        assert rec["passed"] and rec["scram_arch"] == "el8_amd64_gcc10"
+        assert rec["cmssw_release"] == "CMSSW_12_4_8" and rec["n_events"] == 5
+        assert rec["tarball"] == str((tmp_path / NAME).resolve())
+        assert same_file(rec, str(tmp_path / NAME))
+        # Followed again: reported, not logged twice.
+        GridpackTestEventsTool(base_directory=str(tmp_path)).execute(**args)
+        assert len(log.read_text().splitlines()) == 1
+        # Another expectation on the same events: its own record, and the latest counts.
+        r = json.loads(GridpackTestEventsTool(base_directory=str(tmp_path)).execute(
+            **dict(args, expect_mass={"9000005": 650.0})))
+        assert r["test_record"]["passed"] is False and "Recorded as FAILED" in r["test_record"]["note"]
+        assert len(log.read_text().splitlines()) == 2
+        rec = latest_test_record(str(tmp_path), str(tmp_path / NAME))
+        assert rec["passed"] is False and rec["reason"].startswith("mass check failed: 9000005")
+        # No expectation: passed, but not mass-checked.
+        r = json.loads(GridpackTestEventsTool(base_directory=str(tmp_path)).execute(
+            **dict(args, expect_mass=None)))
+        assert r["test_record"]["passed"] is True and r["test_record"]["mass_checked"] is False
+        # Rebuilt after the test: the record no longer describes the file.
+        os.utime(tmp_path / NAME, ns=(time.time_ns(), time.time_ns() + 10**9))
+        assert not same_file(latest_test_record(str(tmp_path), str(tmp_path / NAME)),
+                             str(tmp_path / NAME))
+        # A failed run is recorded as failed.
+        args2 = dict(tarball=NAME, nevents=5, seed=10)
+        with _Env(FAKE_FAIL="1"):
+            GridpackTestEventsTool(base_directory=str(tmp_path)).execute(**args2)
+            r = _follow(args2, tmp_path)
+        assert r["test_record"]["passed"] is False and "no events" in r["test_record"]["reason"]
+    # A corrupt line, or a record of another kind, is skipped.
+    with open(log, "a") as fh:
+        fh.write("not json\n" + json.dumps({"tarball": rec["tarball"]}) + "\n")
+    assert latest_test_record(str(tmp_path), str(tmp_path / NAME))["seed"] == 10
+    print("[OK] test_verdicts_are_recorded")
+
+
 def main():
     simple = [test_names, test_scripts, test_mass_check]
     tmp_tests = [test_refusals_write_nothing,
                  test_events_are_made_followed_and_checked,
-                 test_failed_run_keeps_the_gridpack]
+                 test_failed_run_keeps_the_gridpack,
+                 test_verdicts_are_recorded]
     print("=" * 70)
     print("  GridpackTestEventsTool test suite")
     print("=" * 70)

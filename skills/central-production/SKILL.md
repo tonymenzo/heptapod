@@ -86,6 +86,20 @@ in 12_4_14_patch3, the LHE chain in 12_4_11_patch3). `CMSDriverChainTool`
 refuses a fragment whose type does not match the chain's first step: cmsDriver
 would otherwise fail later, inside the container, without saying why.
 
+`MCMChainTool` also writes its result to `chains/<request>.json` and returns
+the path as `chain_file`. Pass that, `CMSDriverChainTool(chain_file=...)`,
+rather than copying the `steps` list: the list runs to hundreds of lines, and a
+mistyped copy fails as invalid JSON or, worse, as a quietly different chain.
+
+`CMSDriverChainTool` also refuses a gridpack built for a newer OS than the
+chain's first step. The job runs the gridpack's `runcmsgrid.sh`, which sets up
+the gridpack's own release under its own SCRAM_ARCH (genproductions
+`runcmsgrid_LO.sh`: `export SCRAM_ARCH=${scram_arch_version}`, `scramv1
+project CMSSW ${cmssw_version}`). At LPC an `el9_amd64_gcc11` / `CMSSW_13_2_9`
+gridpack in a 2022EE (`el8`) job made no events: `python3: error while loading
+shared libraries: libcrypt.so.2`, exit 102. Build the gridpack with the arch of
+the chain's first step (2022EE: `el8_amd64_gcc10`).
+
 ### Writing the fragment, trimming the chain, running it
 
 - **`GenFragmentTool`** writes the first step's fragment: from Pythia 8
@@ -99,6 +113,10 @@ would otherwise fail later, inside the container, without saying why.
   With a gridpack, an unknown particle id is only a warning (BSM particles come
   with the events). MLM/FxFx matching is not written: fetch a matched sample's
   fragment and edit it. Show the fragment to the user before a production.
+  A gridpack on this filesystem must have passed `GridpackTestEventsTool`
+  (its record in `gridpack_tests.jsonl`, for that very file): pass the tarball
+  the test reported, not one typed from memory. A tarball rebuilt after its
+  test, or whose latest test failed, is refused.
 - **Pythia alone, BSM process:** before writing the settings, look the process
   up with **`PythiaSettingsSearchTool`** ("leptoquark", "Z prime", "hidden
   valley"). Besides the switches it returns the particle ids the process
