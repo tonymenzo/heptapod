@@ -137,7 +137,9 @@ ARG FLAVOR
 # Python extension. It is the Pythia heptapod uses (pythia_path, PYTHIA8DATA,
 # pythia8-config first on PATH, its library first for the loader). The full
 # image also holds conda-forge's older Pythia, which its ROOT links; nothing
-# else should reach it.
+# else should reach it. The extension is linked with /opt/conda/lib ahead of
+# its own lib/ in its search path, which would bind it to that older library,
+# so the path is set again after the install.
 ARG PYTHIA_VERSION=8318
 ARG PYTHIA_SHA256=a7fe2c2343b911376b1590b71a0125dd562aac267daa5c75d61cf6f7a77fe515
 RUN fetch "https://gitlab.com/Pythia8/releases/-/archive/pythia${PYTHIA_VERSION}/releases-pythia${PYTHIA_VERSION}.tar.gz" \
@@ -152,6 +154,8 @@ RUN fetch "https://gitlab.com/Pythia8/releases/-/archive/pythia${PYTHIA_VERSION}
  && rm -rf "/tmp/releases-pythia${PYTHIA_VERSION}" \
  && test -x /opt/pythia8/bin/pythia8-config \
  && ls /opt/pythia8/lib/pythia8*.so >/dev/null \
+ && for ext in /opt/pythia8/lib/pythia8*.so; do \
+      patchelf --set-rpath /opt/pythia8/lib:/opt/conda/lib "${ext}"; done \
  && echo /opt/pythia8/lib > /etc/ld.so.conf.d/00-00-pythia8.conf \
  && ldconfig
 

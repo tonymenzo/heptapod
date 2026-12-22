@@ -24,6 +24,8 @@ dependencies:
   - binutils
   # Pythia's `make install` copies with rsync.
   - rsync
+  # Sets where Pythia's Python extension looks for libpythia8 (container/Dockerfile).
+  - patchelf
   # Pythia 8 is built from source (container/Dockerfile): conda-forge's ROOT
   # is tied to an older one, which the full image then carries only for ROOT.
   - lhapdf=6.5.6

@@ -62,6 +62,30 @@ if missing:
 print("  Python", sys.version.split()[0])
 PY
 
+step "Pythia's Python interface"
+# PythiaFromRunCard needs the batch interface, from the Pythia built here and not ROOT's older one.
+python - <<'PY'
+import glob
+import importlib.util
+import subprocess
+import sys
+
+built = sorted(glob.glob("/opt/pythia8/lib/pythia8*.so"))
+if built:
+    linked = subprocess.run(["ldd", built[0]], capture_output=True, text=True).stdout
+    if "/opt/pythia8/lib/libpythia8" not in linked:
+        sys.exit(f"{built[0]} does not load /opt/pythia8/lib/libpythia8")
+    sys.path.insert(0, "/opt/pythia8/lib")
+    import pythia8 as module
+elif importlib.util.find_spec("pythia8mc"):
+    import pythia8mc as module
+else:
+    sys.exit("no Python interface to Pythia 8")
+if not hasattr(module.Pythia, "nextBatch"):
+    sys.exit(f"{module.__file__} has no Pythia.nextBatch")
+print("  ", module.__file__)
+PY
+
 step "compilers and generator libraries"
 for tool in gcc g++ gfortran make; do command -v "${tool}" >/dev/null; done
 [[ "$(command -v pythia8-config)" == /opt/pythia8/bin/pythia8-config ]]

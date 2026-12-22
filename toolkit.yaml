@@ -1,5 +1,5 @@
 name: heptapod
-version: 3.19.0
+version: 3.20.0
 description: An open-source agentic toolkit for high-energy physics.
 author: Tony Menzo
 license: GPL-3.0
@@ -11,7 +11,7 @@ python_version: '>=3.12,<3.14'
 # Its tag follows `version` above and is bumped with it (container/README.md).
 environment:
   container:
-    image: ghcr.io/tonymenzo/heptapod:3.16.0
+    image: ghcr.io/tonymenzo/heptapod:3.20.0
 keywords: []
 config:
   - name: base_directory
