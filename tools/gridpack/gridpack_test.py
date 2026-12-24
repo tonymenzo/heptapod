@@ -38,13 +38,26 @@ from tools.gridpack.gridpack_build import (
     _ARCH_CONTAINER,
     _bg_paths,
     _bg_signature,
+    _bg_elapsed,
     _bg_start,
     _bg_state,
     _bg_tail,
     _container_for_arch,
+    _poll_after,
+    FOLLOW_UP_RULE,
 )
 
 SCHEMA_VERSION = "gridpack-test-1.0"
+
+_NO_VERDICT_YET = (
+    "No verdict is recorded until a call answers run_state='finished', and "
+    "GenFragmentTool refuses this tarball until then; reading the log or the "
+    "LHE file yourself records nothing.")
+_NO_EXPECT_MASS = (
+    "No expect_mass: this test will show that events are made, not that the "
+    "masses are the ones you set (a gridpack built at the wrong mass passes). "
+    "Add expect_mass, e.g. {\"9000005\": [1000.0, 0.02]}, to the next call; "
+    "it does not restart the run, and the same events are checked.")
 
 _TARBALL_SUFFIXES = (".tar.xz", ".tar.gz", ".tgz", ".tar")
 # The tool's own files in work_dir: kept when the unpacked gridpack is removed.
@@ -322,8 +335,15 @@ class GridpackTestEventsTool(BaseTool):
             result["note"] = (f"Started on {st['host']}: follow it from there "
                               "(the pid means nothing on this node).")
         elif st["state"] == "running":
-            result.update(run_state="running", pid=st["pid"], log_tail=_bg_tail(stem))
-            result["note"] = "Still generating: call again with the same arguments."
+            elapsed = _bg_elapsed(stem)
+            poll = _poll_after(elapsed, 30, 120)
+            result.update(run_state="running", pid=st["pid"], log_tail=_bg_tail(stem),
+                          elapsed_seconds=elapsed, poll_after_seconds=poll)
+            result["note"] = ("Still generating. "
+                              + FOLLOW_UP_RULE.format(poll=poll, tool="GridpackTestEvents")
+                              + " " + _NO_VERDICT_YET)
+            if not expect:
+                warnings.append(_NO_EXPECT_MASS)
         elif same and st["state"] in ("finished", "lost") and not self.rerun:
             if st["state"] == "lost":
                 result.update(run_state="lost", log_tail=_bg_tail(stem, 25))
@@ -352,10 +372,14 @@ class GridpackTestEventsTool(BaseTool):
                     fh.write(scripts[key])
                 os.chmod(path, 0o755)
             pid = _bg_start(f"bash {shlex.quote(stem + '.sh')}", work_dir, stem, sig, "")
-            result.update(run_state="started", pid=pid)
+            poll = _poll_after(0, 30, 120)
+            result.update(run_state="started", pid=pid, poll_after_seconds=poll)
             result["note"] = ("Generating in the background (a few minutes: the "
-                              "container sets up a CMSSW release first); call again "
-                              "with the same arguments to follow it.")
+                              "container sets up a CMSSW release first). "
+                              + FOLLOW_UP_RULE.format(poll=poll, tool="GridpackTestEvents")
+                              + " " + _NO_VERDICT_YET)
+            if not expect:
+                warnings.append(_NO_EXPECT_MASS)
         if warnings:
             result["warnings"] = warnings
         return json.dumps(result, indent=2)
@@ -421,8 +445,10 @@ class GridpackTestEventsTool(BaseTool):
                 return verdict
         elif summary.get("intermediate_mass_gev"):
             warnings.append(
-                "Compare intermediate_mass_gev with the masses you set, or pass "
-                "expect_mass to have it checked.")
+                "No expect_mass, so the masses were not checked: compare "
+                "intermediate_mass_gev with the masses you set, or call again with "
+                "the same arguments plus expect_mass. That reuses these events and "
+                "records a checked verdict.")
         verdict["passed"] = True
         return verdict
 

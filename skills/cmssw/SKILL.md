@@ -47,6 +47,13 @@ node, where the build's pid means nothing: the tool then reports `build`
 `run_build=True` alone blocks for the whole build, up to 12 h, longer than
 most agent harnesses wait for a tool call.
 
+Follow a background build only by calling `GridpackBuildTool` again. A
+`running` answer gives `poll_after_seconds`: wait that long (`sleep` in the
+shell), then call again. Do not look for the tarball or read cards in the
+genproductions tree while it runs: the answer with `build` `finished` names
+the tarball and carries `params_check`, and nothing else does. `JobStatus`
+does not know these runs; it tracks only the jobs under `.jobs/`.
+
 Pass `run_period` (`2022EE`, `2023`, ...) and leave `scram_arch` out: every
 Run 3 chain starts on EL8 (read from McM: CMSSW_12_4 to 14_0, all
 `el8_*`), and the tool builds with genproductions' own EL8 arch,
@@ -75,14 +82,27 @@ MG5 2.9.18 left that MASS line at the default after `set param_card LQPARAM 1
 1000.0`; the events were at 1000 GeV, and `bsm_particles` reports the
 parameter's value, with the stale line as `mass_line_gev`.
 
+The param_card that counts is the one inside the tarball,
+`process/madevent/Cards/param_card.dat`, which `params_check` reads. The
+`<name>/<name>_gridpack/work/<name>/Cards/param_card.dat` left in the
+genproductions tree is the model's default, written before
+`_customizecards.dat` is applied. At LPC it said MS1 = 650 GeV and couplings
+0.1 for a gridpack whose tarball had 1000 GeV and 0.5. Reading it is how an
+agent concluded that a correct build was wrong.
+
 `GridpackTestEventsTool` makes test events from the tarball before anything
 else uses it: it unpacks it into a fresh `gridpack_tests/<name>_n<N>_s<seed>`,
 runs its `runcmsgrid.sh <N> <seed> <ncpu>` (what `ExternalLHEProducer` runs on
 the worker) in the `cmssw-elN` container of the arch in the tarball's name,
 and returns SummarizeLHE's result for `cmsgrid_final.lhe`. Like the build it
-runs detached: call again with the same arguments until `run_state` is
-`finished`. With `expect_mass`, a median intermediate mass outside the
-tolerance is the first warning, `MASS CHECK FAILED`. On success the unpacked
+runs detached: wait `poll_after_seconds`, then call `GridpackTestEventsTool`
+again with the same arguments (not `JobStatus`) until `run_state` is
+`finished`. Only that call records the verdict; reading the log or the LHE
+file yourself records nothing, and `GenFragmentTool` will refuse the tarball.
+With `expect_mass`, a median intermediate mass outside the tolerance is the
+first warning, `MASS CHECK FAILED`. Always pass `expect_mass`: without it a
+gridpack built at the wrong mass passes, and the tool warns. It can be added
+on a later call: the events are reused, not made again. On success the unpacked
 gridpack (hundreds of MB) is removed and the events kept; on failure it is kept.
 Each finished test is recorded, passed or failed, in `gridpack_tests.jsonl`
 under the work directory, by the tarball's path, size and mtime;

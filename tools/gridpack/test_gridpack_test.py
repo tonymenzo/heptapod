@@ -211,8 +211,14 @@ def test_events_are_made_followed_and_checked(tmp_path: Path):
         r = json.loads(GridpackTestEventsTool(base_directory=str(tmp_path)).execute(**args))
         assert r["run_state"] == "started" and r["scram_arch"] == "el8_amd64_gcc10", r
         assert r["scram_arch_from"] == "tarball name"
+        assert r["poll_after_seconds"] == 30 and "sleep 30" in r["note"], r
+        assert "call GridpackTestEvents again" in r["note"] and "JobStatus" in r["note"]
+        assert "No verdict is recorded" in r["note"]
+        assert "warnings" not in r, r                 # expect_mass was given
         r = json.loads(GridpackTestEventsTool(base_directory=str(tmp_path)).execute(**args))
         assert r["run_state"] == "running", r
+        assert r["elapsed_seconds"] >= 0 and r["poll_after_seconds"] == 30, r
+        assert "warnings" not in r, r
         (tmp_path / "go").touch()
         r = _follow(args, tmp_path)
         assert r["run_state"] == "finished" and r["returncode"] == 0, r
@@ -246,6 +252,40 @@ def test_events_are_made_followed_and_checked(tmp_path: Path):
         assert r["warnings"][0].startswith("MASS CHECK FAILED"), r["warnings"]
         assert (tmp_path / "runs").read_text().count("run") == 2
     print("[OK] test_events_are_made_followed_and_checked")
+
+
+def test_no_expect_mass_warns_and_can_be_added_later(tmp_path: Path):
+    """
+    Started without expect_mass: said at once, while it runs, and when it
+    finishes. Adding expect_mass to the follow-up does not restart the run:
+    the same events are checked and a mass-checked verdict is recorded.
+    """
+    _gridpack(tmp_path / NAME, mass=1000.0)
+    b = _fake_container(tmp_path)
+    args = dict(tarball=NAME, nevents=5, seed=4)
+    with _Env(PATH=f"{b}:{os.environ['PATH']}", FAKE_RUNS=str(tmp_path / "runs"),
+              FAKE_GO=str(tmp_path / "go"), FAKE_FAIL=None):
+        r = json.loads(GridpackTestEventsTool(base_directory=str(tmp_path)).execute(**args))
+        assert r["run_state"] == "started", r
+        assert any(w.startswith("No expect_mass: this test will show") for w in r["warnings"]), r
+        r = json.loads(GridpackTestEventsTool(base_directory=str(tmp_path)).execute(**args))
+        assert r["run_state"] == "running", r
+        assert any(w.startswith("No expect_mass") for w in r["warnings"]), r
+        # Given on a follow-up while it runs: no warning, nothing restarted.
+        checked = dict(args, expect_mass={"9000005": [1000.0, 0.02]})
+        r = json.loads(GridpackTestEventsTool(base_directory=str(tmp_path)).execute(**checked))
+        assert r["run_state"] == "running" and "warnings" not in r, r
+        (tmp_path / "go").touch()
+        r = _follow(args, tmp_path)
+        assert r["run_state"] == "finished", r
+        assert r["test_record"]["mass_checked"] is False
+        assert any("call again with the same arguments plus expect_mass" in w
+                   for w in r["warnings"]), r
+        r = json.loads(GridpackTestEventsTool(base_directory=str(tmp_path)).execute(**checked))
+        assert r["run_state"] == "finished" and r["mass_check"]["9000005"]["ok"], r
+        assert r["test_record"]["passed"] and r["test_record"]["mass_checked"], r
+        assert (tmp_path / "runs").read_text().count("run") == 1
+    print("[OK] test_no_expect_mass_warns_and_can_be_added_later")
 
 
 def test_failed_run_keeps_the_gridpack(tmp_path: Path):
@@ -316,6 +356,7 @@ def main():
     simple = [test_names, test_scripts, test_mass_check]
     tmp_tests = [test_refusals_write_nothing,
                  test_events_are_made_followed_and_checked,
+                 test_no_expect_mass_warns_and_can_be_added_later,
                  test_failed_run_keeps_the_gridpack,
                  test_verdicts_are_recorded]
     print("=" * 70)

@@ -29,6 +29,7 @@ import tools.gridpack.gridpack_build as gridpack_build
 from tools.gridpack.gridpack_build import (
     GridpackBuildTool,
     _os_defaults,
+    _poll_after,
     _build_gridpack_script,
     _build_launch_command,
     _common_launch_dir,
@@ -444,9 +445,18 @@ def test_background_build_is_followed_not_repeated(tmp_path: Path):
     try:
         r = json.loads(GridpackBuildTool(base_directory=str(tmp_path)).execute(**args))
         assert r["build"] == "started" and r["pid"] > 0, r
+        # How to follow it, said in the answer: wait, call again, not JobStatus,
+        # and do not look for the tarball or read the process card meanwhile.
+        assert r["poll_after_seconds"] == 60, r
+        assert "sleep 60" in r["note"] and "call GridpackBuild again" in r["note"]
+        assert "JobStatus does not track this run" in r["note"]
+        assert "do not search genproductions" in r["note"]
+        assert "model's default" in r["note"]
         script_mtime = os.stat(r["script"]).st_mtime_ns
         r = json.loads(GridpackBuildTool(base_directory=str(tmp_path)).execute(**args))
         assert r["build"] == "running", r
+        assert r["elapsed_seconds"] >= 0 and r["poll_after_seconds"] == 60, r
+        assert "JobStatus" in r["note"] and "params_check" in r["note"]
         # a follow-up call must not rewrite the script the build is executing
         assert os.stat(r["script"]).st_mtime_ns == script_mtime
         # started on another node of a login alias: its pid means nothing here
@@ -870,6 +880,15 @@ def test_finished_build_reports_a_param_mismatch(tmp_path: Path):
     print("[OK] test_finished_build_reports_a_param_mismatch")
 
 
+def test_poll_after_grows_with_the_run():
+    """A quarter of the time so far, within the floor and the ceiling."""
+    assert _poll_after(None, 60, 600) == 60
+    assert _poll_after(0, 60, 600) == 60
+    assert _poll_after(400, 60, 600) == 100
+    assert _poll_after(36000, 60, 600) == 600
+    print("[OK] test_poll_after_grows_with_the_run")
+
+
 def test_changed_cards_are_a_new_background_build(tmp_path: Path):
     """
     The build script names only the cards directory, so before the cards were
@@ -1108,6 +1127,7 @@ def test_earlier_build_is_moved_aside_not_deleted(tmp_path: Path):
 
 def main():
     simple = [
+        test_poll_after_grows_with_the_run,
         test_container_for_arch,
         test_old_toolchain_arch_warns_about_python,
         test_proc_card_model_path,

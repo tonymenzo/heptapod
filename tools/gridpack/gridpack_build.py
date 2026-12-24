@@ -857,6 +857,39 @@ def _bg_tail(stem: str, n: int = 15) -> str:
         return ""
 
 
+def _bg_elapsed(stem: str) -> Optional[int]:
+    """Seconds since the background run was started (its pid file was written)."""
+    try:
+        return max(0, int(time.time() - os.path.getmtime(_bg_paths(stem)["pid"])))
+    except OSError:
+        return None
+
+
+def _poll_after(elapsed: Optional[int], floor: int, ceiling: int) -> int:
+    """
+    How long to wait before the next follow-up call: a quarter of the time
+    the run has taken so far, within [floor, ceiling]. An agent that calls
+    every few seconds sees "running" again and again and turns to searching
+    the output tree itself (gpt-oss-120b did: 7 calls in 50 s, then ls/find,
+    while the build finished 3 minutes later).
+    """
+    return int(min(ceiling, max(floor, (elapsed or 0) // 4)))
+
+
+_NOTHING_TO_LOOK_FOR = (
+    "Until a call answers build='finished' there is no tarball and no "
+    "params_check: do not search genproductions for them. That call reports "
+    "the tarball, its cross section and params_check, which reads the "
+    "param_card inside the tarball. The Cards/param_card.dat in the process "
+    "directory is the model's default, from before <name>_customizecards.dat "
+    "is applied; it is not what the gridpack generates with.")
+
+# Said with every "started" and "running" answer of the background tools.
+FOLLOW_UP_RULE = ("Wait about {poll} s (e.g. run `sleep {poll}` in your shell), then "
+                  "call {tool} again with the same arguments. JobStatus does not "
+                  "track this run: it knows only the jobs under .jobs/.")
+
+
 class GridpackBuildTool(BaseTool):
     """
     Build a MadGraph gridpack from a cards directory via CMS genproductions,
@@ -1475,8 +1508,13 @@ class GridpackBuildTool(BaseTool):
                                   "(the pid means nothing on this node) and call again to "
                                   f"follow it. If it was killed, remove {paths['pid']}.")
             elif st["state"] == "running":
-                result.update(build="running", pid=st["pid"], log_tail=_bg_tail(stem))
-                result["note"] = "Still building: call again later with the same arguments."
+                elapsed = _bg_elapsed(stem)
+                poll = _poll_after(elapsed, 60, 600)
+                result.update(build="running", pid=st["pid"], log_tail=_bg_tail(stem),
+                              elapsed_seconds=elapsed, poll_after_seconds=poll)
+                result["note"] = ("Still building. "
+                                  + FOLLOW_UP_RULE.format(poll=poll, tool="GridpackBuild")
+                                  + " " + _NOTHING_TO_LOOK_FOR)
             elif st["state"] == "finished" and same:
                 result.update(build="finished", executed=True, returncode=st["returncode"])
                 with open(paths["log"], errors="replace") as fh:
@@ -1498,9 +1536,12 @@ class GridpackBuildTool(BaseTool):
                 warnings.append(f"{st['reason']}. Remove {paths['pid']} to start again.")
             else:
                 pid = _bg_start(command, launch_dir, stem, sig, cards_sig)
-                result.update(build="started", pid=pid)
-                result["note"] = ("Building in the background (tens of minutes to "
-                                  "hours); call again with the same arguments to follow it.")
+                poll = _poll_after(0, 60, 600)
+                result.update(build="started", pid=pid, poll_after_seconds=poll)
+                result["note"] = ("Building in the background (minutes for a simple "
+                                  "process, hours for a large one). "
+                                  + FOLLOW_UP_RULE.format(poll=poll, tool="GridpackBuild")
+                                  + " " + _NOTHING_TO_LOOK_FOR)
                 if st["state"] == "finished" and not same_cards:
                     result["note"] += (" The cards changed since the last build "
                                        "here, so this is a new build.")
