@@ -21,7 +21,7 @@ sanity check or when debugging the cfg itself.
 cmsDriver.py --no_exec --python_filename step1_cfg.py ...
         │
         ▼
-CMSSWJobSubmitTool ──▶ submit.jdl + run_cmssw.sh   (+ optional condor_submit)
+CMSSWJobSubmitTool ──▶ submit.jdl + run_cmssw.sh   (condor_submit with submit=True)
         │
         ▼
 CondorJobStatusTool ──▶ counts, hold reasons, error-log tails
@@ -146,6 +146,14 @@ negligible. Therefore:
 - **Chain the cheap steps inside one job** rather than paying `cmsrel` and file
   transfer five times over. One wrapper running GEN-SIM → … → NanoAOD on its
   own slice, emitting only the NanoAOD, is usually the right granularity.
+  **Steps in different releases go in that one job too**, with `steps=[...]`
+  (each step in its own release, in a subshell), not one cluster per release:
+  a job starts in an empty scratch directory, and clusters pass no files to
+  each other. Seen at LPC: a GS→AOD cluster and a MiniAOD→NanoAOD cluster,
+  whose every job failed on the missing AOD. The tool now refuses a cfg whose
+  source reads a relative `file:` that no earlier cfg in the job writes and
+  that is not transferred in. `CMSDriverChainTool`'s `job_submit` gives the
+  `steps` and `output_files` for its chain.
   In `steps` mode each step's input is deleted once the step succeeds; one
   named in `output_files` (the AOD, say) is kept and returned with the rest.
   An `ExternalLHEProducer` gridpack under a path the worker cannot see is
@@ -189,7 +197,12 @@ negligible. Therefore:
    start-up, so an auth failure partway through can be matched against expiry.
 5. **Where does output go?** Small outputs come back through the schedd;
    anything large should `xrdcp` to EOS via `output_eos_dir`, which also
-   empties `transfer_output_files`.
+   empties `transfer_output_files`. `output_files` defaults to what the last
+   cfg's output modules write (`fileName` in each `cms.OutputModule`); a name
+   no cfg in the job writes is refused. HTCondor would run each job to the
+   end and then hold it ("Transfer output files failure ... No such file").
+   Seen at LPC: a test job with the old `step1.root` default, and a cluster
+   asking for the NanoAOD from cfgs that stopped at AOD.
 6. **Do the seeds differ?** Automatic here, but verify if you hand-edit the
    wrapper. Also avoid seed 0, which Pythia8 reads as "seed from the clock".
 7. **How many events does each job make?** Pass `events_per_job`: each job
@@ -226,22 +239,29 @@ CMSSWJobSubmitTool(
     scram_arch="el8_amd64_gcc10",     # -> cms:rhel8 image
     n_jobs=50,
     first_seed=1000,                  # jobs get 1000..1049
-    output_files=["step1.root"],
+    # output_files: default, the files step1_cfg.py's output modules write
     transfer_input_files=["model_gridpack.tar.xz"],
     job_dir="condor_jobs/gensim",     # must be on shared storage
     request_memory_mb=4000,
 )
 ```
 
-Then submit, either by passing `submit=True` or by running the returned
-command yourself. Submission is left explicit by default because it is the
-step that consumes shared resources.
+Then check the files and call again with the same arguments and
+`submit=True`. Submission is left explicit because it is the step that
+consumes shared resources. **Do not run `condor_submit` yourself.** Each job
+takes `heptapod_submission.json` with it, and exits at once (code 87, "not
+submitted by CMSSWJobSubmitTool") unless that record names its cluster. A
+cluster submitted by hand would skip the seed and one-cluster-per-job_dir
+checks and leave no record. Seen at LPC: an agent wrote two job directories
+with `submit=False` and submitted both by hand.
 
 A job_dir holds one cluster. Submitting leaves `heptapod_submission.json` in it,
 written before `condor_submit` runs, and the tool then refuses that job_dir.
 If a submit call times out or its answer is lost, do not call it again:
 `CondorJobStatusTool(job_dir=...)` reads the cluster id from the record. Pass
-`resubmit=True` only after `condor_q` shows the old cluster is gone.
+`resubmit=True` only after `condor_q` shows the old cluster is gone. The
+record also keeps the schedd that `condor_submit` names ("Attempting to
+submit jobs to lpcschedd6.fnal.gov" at LPC) as `schedd_name`.
 
 ```python
 CondorJobStatusTool(cluster_id="30052257", job_dir="condor_jobs/gensim")
@@ -253,9 +273,14 @@ schedd. With `job_dir`, the tool also reads HTCondor's own job log
 `job_log` counts, the hold reasons, and each finished job's exit code even
 after the jobs have left the queue. If `condor_q` sees nothing but the log has
 jobs that never ended, `done` stays false and the note says the cluster is on
-another schedd. Pass `schedd_name` (reported by `condor_submit`) to query it.
-Without it, the tool takes the schedd from the job log's submit event
-(`alias=lpcschedd5.fnal.gov`) and reports `schedd_name_from: "job log"`. This
+another schedd. Leave `schedd_name` out: with `job_dir`, or with only the
+`cluster_id` of a cluster in `condor_submissions.jsonl`, the tool takes it
+from the submission record, else from the job log's submit event
+(`alias=lpcschedd5.fnal.gov`), and reports `schedd_name_from`. Either wins
+over a `schedd_name` passed in, with a warning. The schedd is not the worker
+node that `condor_q`'s `RemoteHost` names (`slot1_23@cmswn2204.fnal.gov`).
+Given that name, LPC's `condor_q` says "All queues are empty" and exits 0. The
+tool shows that as `condor_q_said` and says the name is probably a worker. This
 matters at LPC, whose `condor_history` and `condor_tail` refuse to run without
 `-name`: they print the refusal on stdout and exit 1. The tool reports that as
 `history_error` or in `live_stdout_missing`, never as the job's output. It also
@@ -335,5 +360,5 @@ use `condor_tail` for live stdout or the probe job in
   produce the cfg submitted here, plus the pitfalls that make a cfg wrong
   before batch is even involved.
 - **`central-production`** — reproducing an official dataset's chain; its
-  per-step `cmsDriver` commands are the natural input to this skill, one
-  cluster per step.
+  per-step `cmsDriver` commands are the natural input to this skill, as one
+  job of `steps` (its `job_submit`), not one cluster per step.

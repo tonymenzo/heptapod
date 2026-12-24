@@ -248,7 +248,7 @@ def test_tool_warns_without_fragment(tmp_path: Path):
     assert "ProductionFilterSequence" in joined      # says WHY editing matters
     for mode in ({"run": True}, {"background": True}):
         out = CMSDriverChainTool(base_directory=str(tmp_path)).execute(
-            steps=_real_steps(), prefix="MySig", work_dir="wf", **mode)
+            steps=_real_steps(), prefix="MySig", work_dir="wf", pileup="premix", **mode)
         assert out.startswith("Error") and "No fragment for the root step" in out, out
         assert "Nothing was written" in out and "fragment_path=" in out
         assert not (tmp_path / "wf").exists()
@@ -397,7 +397,8 @@ def test_run_and_background_write_the_cfgs(tmp_path: Path):
     os.environ["PATH"] = f"{b}:{os.environ['PATH']}"
     os.environ.pop("FAKE_GO", None)
     try:
-        args = dict(steps=_real_steps(), prefix="X", fragment_path="lhe.py", final_tier="AOD")
+        args = dict(steps=_real_steps(), prefix="X", fragment_path="lhe.py", final_tier="AOD",
+                    pileup="premix")
         r = json.loads(CMSDriverChainTool(base_directory=str(tmp_path)).execute(
             work_dir="w1", run=True, **args))
         assert r["executed"] and r["returncode"] == 0 and r["cfgs_written"] == 3, r
@@ -477,7 +478,7 @@ def test_failed_run_is_rerun_once_reported(tmp_path: Path):
     os.environ.pop("FAKE_GO", None)
     os.environ["FAKE_FAIL"] = str(fail)
     args = dict(steps=_real_steps(), prefix="X", fragment_path="lhe.py", final_tier="AOD",
-                work_dir="w", background=True)
+                work_dir="w", background=True, pileup="premix")
 
     def call(**kw):
         return json.loads(CMSDriverChainTool(base_directory=str(tmp_path)).execute(
@@ -579,7 +580,7 @@ def test_run_refused_without_the_wrapper(tmp_path: Path):
         os.environ["PATH"] = "/usr/bin:/bin"
         cc.CMS_COMMON = str(tmp_path / "no_cvmfs")
         args = dict(steps=_real_steps(), prefix="X", fragment_path="lhe.py",
-                    final_tier="AOD", work_dir="w")
+                    final_tier="AOD", work_dir="w", pileup="premix")
         for how in (dict(run=True), dict(background=True)):
             out = CMSDriverChainTool(base_directory=str(tmp_path)).execute(**args, **how)
             assert "Container wrapper not found" in out, out
@@ -679,6 +680,128 @@ def test_gridpack_os_is_checked_against_the_chain(tmp_path: Path):
     print("[OK] test_gridpack_os_is_checked_against_the_chain")
 
 
+def test_pileup_is_required_to_run(tmp_path: Path):
+    """
+    No default pileup: run and background are refused without it, before
+    anything is written; a call that only writes the script warns. (Seen at
+    LPC: an agent rebuilt a no-pileup chain without pileup='none', and the
+    default premix went into the cfgs the production ran.)
+    """
+    (tmp_path / "lhe.py").write_text(LHE_FRAGMENT)
+    args = dict(steps=_real_steps(), prefix="X", fragment_path="lhe.py", work_dir="wp")
+    for how in (dict(run=True), dict(background=True)):
+        out = CMSDriverChainTool(base_directory=str(tmp_path)).execute(**args, **how)
+        assert out.startswith("Error") and "pileup not given" in out, out
+        assert "Nothing was written" in out and "pileup='none'" in out
+        assert not (tmp_path / "wp").exists()
+    r = json.loads(CMSDriverChainTool(base_directory=str(tmp_path)).execute(**args))
+    assert r["status"] == "ok"
+    assert any(w.startswith("pileup was not given") for w in r["warnings"]), r
+    print("[OK] test_pileup_is_required_to_run")
+
+
+def test_cfgs_from_other_settings_are_not_replaced(tmp_path: Path):
+    """
+    Cfgs already written with other settings (pileup, fragment, ...) are not
+    replaced unless replace_cfgs=True, and the refusal says what differs.
+    Runs before settings were recorded are compared by signature.
+    """
+    import os
+    (tmp_path / "lhe.py").write_text(LHE_FRAGMENT)
+    (tmp_path / "lhe2.py").write_text(LHE_FRAGMENT + "# edited\n")
+    b = _fake_cms_bin(tmp_path)
+    saved = os.environ["PATH"]
+    os.environ["PATH"] = f"{b}:{saved}"
+    try:
+        args = dict(steps=_real_steps(), prefix="X", fragment_path="lhe.py",
+                    final_tier="AOD", work_dir="w", run=True)
+
+        def call(**kw):
+            return CMSDriverChainTool(base_directory=str(tmp_path)).execute(**dict(args, **kw))
+
+        r = json.loads(call(pileup="none"))
+        assert r["cfgs_written"] == 3, r
+        script = tmp_path / "w" / "make_cfgs.sh"
+        before = script.read_text()
+        settings = json.loads((tmp_path / "w" / "make_cfgs.settings.json").read_text())
+        assert settings["pileup"] == "none"
+
+        out = call(pileup="premix")
+        assert out.startswith("Error") and "cfgs made with other settings" in out, out
+        assert "pileup: 'none' -> 'premix'" in out and "replace_cfgs=True" in out, out
+        assert script.read_text() == before          # nothing written
+        out = call(pileup="none", fragment_path="lhe2.py")
+        assert "fragment_path:" in out and "the fragment's content" in out, out
+        r = json.loads(call(pileup="none"))           # the same settings: runs
+        assert r["returncode"] == 0, r
+        r = json.loads(call(pileup="premix", replace_cfgs=True))
+        assert r["returncode"] == 0 and script.read_text() != before, r
+        settings = json.loads((tmp_path / "w" / "make_cfgs.settings.json").read_text())
+        assert settings["pileup"] == "premix"
+
+        # A run from before settings were recorded: its signature is compared.
+        bg = dict(args, run=False, background=True)
+        r = json.loads(CMSDriverChainTool(base_directory=str(tmp_path)).execute(
+            **dict(bg, work_dir="w3", pileup="premix")))
+        for _ in range(100):
+            r = json.loads(CMSDriverChainTool(base_directory=str(tmp_path)).execute(
+                **dict(bg, work_dir="w3", pileup="premix")))
+            if r["run_state"] != "running":
+                break
+            import time; time.sleep(0.1)
+        assert r["run_state"] == "finished" and r["cfgs_written"] == 3, r
+        os.replace(tmp_path / "w3" / "make_cfgs.settings.json",
+                   tmp_path / "w3" / "old.settings.json")
+        out = CMSDriverChainTool(base_directory=str(tmp_path)).execute(
+            **dict(bg, work_dir="w3", pileup="none", rerun=True))
+        assert "cfgs made with other settings" in out and "not recorded" in out, out
+    finally:
+        os.environ["PATH"] = saved
+    print("[OK] test_cfgs_from_other_settings_are_not_replaced")
+
+
+def test_job_submit_is_the_whole_chain_in_one_job(tmp_path: Path):
+    """
+    job_submit gives CMSSWJobSubmitTool's steps for every release group, each
+    reading the step before from scratch, and the last step's output; the
+    submit tool accepts them as they are. (Seen at LPC: next_step said one
+    cluster per release group, and the second cluster had nothing to read.)
+    """
+    import os
+    from tools.condor.cmssw_condor import CMSSWJobSubmitTool
+    (tmp_path / "lhe.py").write_text(LHE_FRAGMENT)
+    r = json.loads(CMSDriverChainTool(base_directory=str(tmp_path)).execute(
+        steps=_real_steps(), prefix="X", fragment_path="lhe.py", work_dir="w",
+        pileup="none"))
+    js = r["job_submit"]
+    names = [os.path.basename(st["cfg"]) for st in js["steps"]]
+    assert names == [c["python_filename"] for c in r["cfgs"]], js
+    assert len({st["cmssw_release"] for st in js["steps"]}) == len(r["release_groups"]) > 1
+    assert "input" not in js["steps"][0]
+    assert js["steps"][1]["input"] == r["cfgs"][0]["fileout"]
+    assert js["steps"][-1]["input"] == r["cfgs"][-2]["fileout"]
+    assert js["output_files"] == [r["cfgs"][-1]["fileout"]]
+    assert all(not os.path.isabs(st["cfg"]) for st in js["steps"])
+    assert "ONE job" in r["next_step"] and "test_events" in r["next_step"]
+    assert "each release group as" not in r["next_step"]
+
+    # The cfgs as cmsDriver would leave them: each reads the one before.
+    for c, st in zip(r["cfgs"], js["steps"]):
+        path = tmp_path / st["cfg"]
+        path.parent.mkdir(parents=True, exist_ok=True)
+        src = (f"process.source = cms.Source(\"PoolSource\",\n"
+               f"    fileNames = cms.untracked.vstring('{c['filein']}'),\n)\n"
+               if st.get("input") else 'process.source = cms.Source("EmptySource")\n')
+        path.write_text("import FWCore.ParameterSet.Config as cms\n" + src +
+                        "process.out = cms.OutputModule(\"PoolOutputModule\",\n"
+                        f"    fileName = cms.untracked.string('file:{c['fileout']}'),\n)\n")
+    out = json.loads(CMSSWJobSubmitTool(base_directory=str(tmp_path)).execute(
+        steps=js["steps"], output_files=js["output_files"], job_dir="jobs",
+        test_events=10, allow_nonshared_submit_dir=True))
+    assert out["status"] == "ok" and out["test"], out
+    print("[OK] test_job_submit_is_the_whole_chain_in_one_job")
+
+
 def main():
     simple = [
         test_short_tier,
@@ -705,6 +828,9 @@ def main():
         test_tool_rejects_bad_input,
         test_chain_file_replaces_copied_steps,
         test_gridpack_os_is_checked_against_the_chain,
+        test_pileup_is_required_to_run,
+        test_cfgs_from_other_settings_are_not_replaced,
+        test_job_submit_is_the_whole_chain_in_one_job,
     ]
 
     print("=" * 70)

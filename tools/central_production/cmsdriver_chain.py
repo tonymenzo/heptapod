@@ -562,6 +562,14 @@ def _write_if_changed(path: str, text: str) -> None:
     os.chmod(path, 0o755)
 
 
+def _write_settings(path: str, settings: Dict[str, Any]) -> None:
+    """The settings a cfg run was started with, for the next call to compare."""
+    tmp = path + ".tmp"
+    with open(tmp, "w") as fh:
+        json.dump(settings, fh, indent=1)
+    os.replace(tmp, path)
+
+
 def _bg_tail(stem: str, n: int = 15) -> str:
     try:
         with open(_bg_paths(stem)["log"], errors="replace") as fh:
@@ -577,7 +585,8 @@ class CMSDriverChainTool(BaseTool):
 
     Consumes `MCMChainTool` output directly (pass its `steps` list, or the
     JSON it returned), and produces cfg specifications that feed
-    `CMSSWJobSubmitTool` -- one condor cluster per release group.
+    `CMSSWJobSubmitTool`: `job_submit` gives its `steps` and `output_files`,
+    the whole chain in one job, each step in its own release.
 
     What it handles that hand-written shell keeps getting wrong:
 
@@ -586,8 +595,14 @@ class CMSDriverChainTool(BaseTool):
         becomes the previous step's local output; a `dbs:` input that is being
         replaced is reported, since that upstream dataset is not downloaded.
       * **Release boundaries.** The chain is split wherever the release or arch
-        changes, because one job sets up one CMSSW environment. Each group is
-        a separate cluster.
+        changes, because one CMSSW area sets up one environment. The groups
+        still run in one job (CMSSWJobSubmitTool's steps, each in a subshell):
+        a cluster per group would start with an empty scratch dir and nothing
+        to read.
+      * **Settings that make a different sample.** pileup has no default and
+        is required to run. Cfgs already in work_dir that were made with
+        other settings (pileup, fragment, final_tier, events, chain) are not
+        replaced unless replace_cfgs=True; <script>.settings.json records them.
       * **Campaign conditions carried verbatim.** Conditions, beamspot, era,
         eventcontent, datatier, geometry, datamix, procModifiers and
         pileup_input are passed through unmodified -- retyping them by hand is
@@ -685,11 +700,19 @@ class CMSDriverChainTool(BaseTool):
         description="Use the fragment's gridpack even though it was built for "
         "a newer OS than the chain's first step runs on.",
     )
-    pileup: str = RuntimeField(
-        default="premix",
-        description="'premix' keeps the campaign's premixed pileup, as the "
-        "official samples have; 'none' drops it from the DIGI step (faster, no "
-        "grid proxy, not comparable to data where pileup matters).",
+    pileup: Optional[str] = RuntimeField(
+        default=None,
+        description="Required with run or background: 'premix' keeps the "
+        "campaign's premixed pileup, as the official samples have; 'none' "
+        "drops it from the DIGI step (faster, no grid proxy, not comparable to "
+        "data where pileup matters). Pass it on every call, also when only "
+        "following or re-running a chain.",
+    )
+    replace_cfgs: bool = RuntimeField(
+        default=False,
+        description="With run or background: write the cfgs although work_dir "
+        "holds cfgs made with other settings (pileup, fragment, final_tier, "
+        "events, chain). Only when replacing them is the point.",
     )
     # ================================================================ #
 
@@ -770,11 +793,30 @@ class CMSDriverChainTool(BaseTool):
             return self.format_error(
                 error="Unknown final_tier",
                 reason=f"{self.final_tier!r}; one of {', '.join(FINAL_TIERS)}.")
-        if self.pileup not in ("premix", "none"):
+        pileup = self.pileup
+        pileup_warning = None
+        if pileup is None:
+            # Seen at LPC (2026-12-24): an agent rebuilding the cfgs of a
+            # no-pileup chain left pileup out, and the default (premix) put
+            # the campaign's pileup back into the cfgs the production then ran.
+            why = ("pileup was not given: 'premix' keeps the campaign's premixed "
+                   "pileup, 'none' drops it. There is no default, because the two "
+                   "make different samples.")
+            if self.run or self.background:
+                return self.format_error(
+                    error="pileup not given", reason=why,
+                    context="Nothing was written.",
+                    suggestion="Pass pileup='none' or pileup='premix', as the task says.")
+            pileup = "premix"
+            pileup_warning = why + " The script written keeps the premix."
+        if pileup not in ("premix", "none"):
             return self.format_error(
                 error="Unknown pileup",
-                reason=f"{self.pileup!r}; 'premix' or 'none'.")
-        raw, trim_warnings = _trim_chain(raw, self.final_tier, self.pileup)
+                reason=f"{pileup!r}; 'premix' or 'none'.")
+        chain_sig = _bg_signature(json.dumps(raw, sort_keys=True, default=str))
+        raw, trim_warnings = _trim_chain(raw, self.final_tier, pileup)
+        if pileup_warning:
+            trim_warnings.insert(0, pileup_warning)
         cfgs, warnings = _rewrite_chain(raw, self.prefix, self.events,
                                         self.eventcontent_overrides)
         warnings = trim_warnings + warnings
@@ -929,6 +971,56 @@ class CMSDriverChainTool(BaseTool):
                 suggestion=f"Wait for it, or stop it (kill {st['pid']}{where}) first; if "
                            f"it is already gone, remove {_bg_paths(stem)['pid']}.")
 
+        # --- cfgs already here, made with other settings ------------------
+        # Seen at LPC (2026-12-24): an agent re-ran the chain without
+        # pileup='none' and with another copy of the fragment, and the
+        # production then ran on the new premix cfgs that replaced the
+        # no-pileup ones it had tested. Checked before anything is written.
+        expected = [os.path.join(work_dir, g["cmssw_release"], "src", c["python_filename"])
+                    for g in groups for c in g["cfgs"]]
+        settings = {
+            "chain": chain_sig, "pileup": pileup, "final_tier": self.final_tier,
+            "events": self.events, "prefix": self.prefix,
+            "fragment_path": fragment_path,
+            "fragment": (_bg_signature(open(fragment_path, errors="replace").read())
+                         if fragment_path and os.path.isfile(fragment_path) else None),
+            "eventcontent_overrides": self.eventcontent_overrides or None,
+        }
+        settings_path = stem + ".settings.json"
+        existing = [x for x in expected if os.path.isfile(x)]
+        if (self.run or self.background) and existing and not self.replace_cfgs:
+            try:
+                with open(settings_path) as fh:
+                    old = json.load(fh)
+            except (OSError, ValueError):
+                old = None
+            if old is not None:
+                changed = [k for k in settings if old.get(k) != settings[k]]
+            else:
+                # Runs before the settings were recorded: only the signature.
+                changed = ([] if st.get("sig") in (None, sig) else ["(not recorded)"])
+            if changed:
+                show = {"chain": "the chain (MCMChainTool's steps)",
+                        "fragment": "the fragment's content"}
+                diffs = []
+                for k in changed:
+                    if k in ("chain", "fragment", "(not recorded)"):
+                        diffs.append(show.get(k, "the arguments (earlier run, settings "
+                                                 "not recorded)"))
+                    else:
+                        diffs.append(f"{k}: {old.get(k)!r} -> {settings[k]!r}")
+                return self.format_error(
+                    error="cfgs made with other settings are here",
+                    reason=(f"{len(existing)} cfg(s) in {work_dir} were written with "
+                            "other settings than this call's: " + "; ".join(diffs)
+                            + ". Running would replace them."),
+                    context="Nothing was written.",
+                    suggestion=("If this call's settings are the ones the task asks "
+                                "for, and the old cfgs are wrong, pass replace_cfgs=True. "
+                                "Otherwise call with the settings the cfgs were made "
+                                "with. Any job directory written from the old cfgs "
+                                "must be written again."))
+
         os.makedirs(work_dir, exist_ok=True)
         _write_if_changed(script_path, script_text)
 
@@ -958,17 +1050,49 @@ class CMSDriverChainTool(BaseTool):
             ],
             "next_step": (
                 "Run `command` exactly as given (shell=True); the cd matters, "
-                "because the container binds only the cwd. The cfgs land in "
-                "<work_dir>/<release>/src/. Then submit each release group as "
-                "one CMSSWJobSubmitTool cluster, passing that group's cfgs as "
-                "cfg_files so intermediates stay on the worker's scratch."
+                "because the container binds only the cwd (or call with "
+                "background=True). The cfgs land in <work_dir>/<release>/src/. "
+                "Then run the WHOLE chain in ONE job: CMSSWJobSubmitTool with "
+                "job_submit's steps and output_files, first as a test "
+                "(test_events=10, submit=True), followed with "
+                "CondorJobStatusTool(job_dir=<job_dir>/test) until it succeeded "
+                "and the output file is there; then the production, with the "
+                "same steps and no test_events. Not one cluster per release "
+                "group: a job starts in an empty scratch dir, so a later "
+                "group's cluster has nothing to read."
             ),
         }
+        # The chain as CMSSWJobSubmitTool's steps: every release group in one
+        # job, each step reading the one before it from the worker's scratch.
+        submit_steps: List[Dict[str, str]] = []
+        for g in groups:
+            for c in g["cfgs"]:
+                path = os.path.join(work_dir, g["cmssw_release"], "src", c["python_filename"])
+                rel = os.path.relpath(path, self.base_directory)
+                step = {"cfg": path if rel.startswith("..") else rel,
+                        "cmssw_release": g["cmssw_release"], "scram_arch": g["scram_arch"]}
+                filein = str(c.get("filein") or "")
+                if submit_steps and filein.startswith("file:"):
+                    step["input"] = filein[len("file:"):]
+                submit_steps.append(step)
+        if submit_steps:
+            last_out = str(cfgs[-1].get("fileout") or "")
+            result["job_submit"] = {
+                "steps": submit_steps,
+                "output_files": [last_out[len("file:"):] if last_out.startswith("file:")
+                                 else last_out] if last_out else [],
+            }
+            oses = {os_generation(g["scram_arch"]) for g in groups}
+            if len(oses) > 1:
+                warnings.append(
+                    "The release groups need different OSes "
+                    f"(EL{', EL'.join(str(o) for o in sorted(oses, key=str))}), and one "
+                    "job runs in one container: CMSSWJobSubmitTool refuses "
+                    "job_submit's steps as they are. Such a chain needs one cluster "
+                    "per OS with the intermediate file staged out (output_eos_dir) and "
+                    "read back, which no tool here does yet.")
 
         if self.run or self.background:
-            expected = [os.path.join(work_dir, g["cmssw_release"], "src", c["python_filename"])
-                        for g in groups for c in g["cfgs"]]
-
             # A failure is reported once before rerun=True may start the chain
             # again: an agent that keeps rerun=True in "the same arguments"
             # would otherwise restart a failing run each time it ended
@@ -1020,8 +1144,10 @@ class CMSDriverChainTool(BaseTool):
                                         "earlier run's log is replaced.")
                     if os.path.exists(seen_marker):
                         os.remove(seen_marker)
+                    _write_settings(settings_path, settings)
                     result.update(run_state="started", pid=_bg_start(command, launch_dir, stem, sig))
             else:
+                _write_settings(settings_path, settings)
                 with open(_bg_paths(stem)["log"], "w") as log:
                     try:
                         done = subprocess.run(command, shell=True, cwd=launch_dir, stdout=log,

@@ -137,7 +137,27 @@ CMSSW_12_4_8, a release that does not exist for it.
   DATAMIX, `--datamix`, the `premix_stage2` modifier, and `--pileup_input`,
   which cmsDriver would otherwise read as CLASSIC-mixing input once DATAMIX is
   gone (ConfigBuilder); it writes `--pileup NoPileUp`. Faster and needs no
-  proxy, but not comparable to data where pileup matters.
+  proxy, but not comparable to data where pileup matters. **`pileup` has no
+  default:** `run` and `background` are refused without it. Pass it on every
+  call, following a run included. Seen at LPC: an agent rebuilt a no-pileup
+  chain without it, and the old default (`premix`) went into the cfgs the
+  production then ran.
+- **Cfgs made with other settings are not replaced.** A run records its
+  settings (pileup, fragment and its content, final_tier, events, prefix,
+  the chain) in `make_cfgs.settings.json`. A later `run`/`background` call
+  whose settings differ, while that run's cfgs are in `work_dir`, is refused
+  and says what differs ("pileup: 'none' -> 'premix'"). Runs from before the
+  record existed are compared by signature. Pass `replace_cfgs=True` only when
+  replacing them is the point; then write any job directory made from the old
+  cfgs again.
+- **Submit the chain as one job.** The result's `job_submit` holds
+  `CMSSWJobSubmitTool`'s `steps` (one per cfg, each with its release and
+  arch, and the file it reads) and `output_files` (the last step's). Pass both
+  as they are, first with `test_events=10, submit=True`, then for the
+  production without `test_events`. Do not submit one cluster per release
+  group: each job starts in an empty scratch directory, so the later group's
+  jobs have no input. Chains whose groups need different OSes are the
+  exception, and no tool here runs them yet.
 - **`run=True`** writes the cfgs and waits; **`background=True`** starts the
   same detached and returns. Call again with the same arguments to get
   `run_state` running or finished (with the cfgs counted); a different chain

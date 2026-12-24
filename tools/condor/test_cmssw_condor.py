@@ -64,6 +64,24 @@ process.source = cms.Source("EmptySource")
 """
 
 
+# cmsDriver cfgs of the 2022EE chain, recorded unedited at LPC on 2026-12-24
+# (CMSDriverChainTool: CMSSW_12_4_11_patch3 for AOD, CMSSW_13_0_13 for the rest).
+FIXTURES = CONDOR_DIR / "tests" / "fixtures"
+
+
+def _stub_cfg(reads=None, writes=None) -> str:
+    """A cfg with cmsDriver's source and output-module shape."""
+    src = (f'process.source = cms.Source("PoolSource",\n'
+           f"    fileNames = cms.untracked.vstring('file:{reads}'),\n"
+           f"    secondaryFileNames = cms.untracked.vstring()\n)\n"
+           if reads else 'process.source = cms.Source("EmptySource")\n')
+    out = (f'process.OUToutput = cms.OutputModule("PoolOutputModule",\n'
+           f"    fileName = cms.untracked.string('file:{writes}'),\n)\n"
+           if writes else "")
+    return ("import FWCore.ParameterSet.Config as cms\nprocess = cms.Process('X')\n"
+            + src + out)
+
+
 def _write_cfg(tmp: Path, text: str = CFG_CLEAN, name: str = "step1_cfg.py") -> Path:
     path = tmp / name
     path.write_text(text)
@@ -517,9 +535,10 @@ def test_chain_wrapper_stages_out_to_eos(tmp_path: Path):
         for cfg in ("gs_cfg.py", "nano_cfg.py"):
             (work / cfg).write_text("process = None\n")
         (work / "run.sh").write_text(text)
+        mod._write_record(str(work / mod.SUBMISSION_RECORD), {"cluster_id": "4242"})
         env = dict(os.environ, PATH=f"{bin_dir}:{os.environ['PATH']}",
                    XRDCP_LOG=str(work / "xrdcp.log"), XRDCP_RC=str(rc))
-        done = subprocess.run(["bash", "run.sh", "7"], cwd=work, env=env,
+        done = subprocess.run(["bash", "run.sh", "7", "4242"], cwd=work, env=env,
                               capture_output=True, text=True)
         log = (work / "xrdcp.log").read_text() if (work / "xrdcp.log").exists() else ""
         return done, log
@@ -936,7 +955,10 @@ def test_tool_defaults_to_condor(tmp_path: Path):
     assert Path(result["written"]["jdl"]).is_file()
     assert Path(result["written"]["wrapper"]).is_file()
     assert os.access(result["written"]["wrapper"], os.X_OK)
-    assert "condor_submit submit.jdl" in result["submit_command"]
+    # No command to run by hand: the jobs would refuse to run unrecorded.
+    assert "submit_command" not in result
+    assert "submit=True" in result["next_step"]
+    assert "Do not run condor_submit" in result["next_step"]
     print("[OK] test_tool_defaults_to_condor")
 
 
@@ -2347,6 +2369,192 @@ def test_tool_anchors_relative_proxy_path(tmp_path: Path):
     print("[OK] test_tool_anchors_relative_proxy_path")
 
 
+def test_cfg_inputs_and_outputs_are_read():
+    """The real cfgs: the source's file: input, the output modules' files."""
+    assert mod._cfg_local_inputs((FIXTURES / "chain_MiniAOD_cfg.py").read_text()) == ["chain_AOD.root"]
+    assert mod._cfg_outputs((FIXTURES / "chain_NanoAOD_cfg.py").read_text()) == ["chain_NanoAOD.root"]
+    assert mod._cfg_outputs((FIXTURES / "chain_AOD_cfg.py").read_text()) == ["chain_AOD.root"]
+    # Pileup is not an input; absolute and dbs inputs are left to other checks.
+    mix = ("process.source = cms.Source(\"PoolSource\",\n    fileNames = cms.untracked."
+           "vstring('file:/abs/in.root', 'dbs:/X/Y/Z'),\n)\n"
+           "process.mixData.input.fileNames = cms.untracked.vstring(['file:pu.root'])\n")
+    assert mod._cfg_local_inputs(mix) == []
+    assert mod._cfg_local_inputs(CFG_CLEAN) == [] and mod._cfg_outputs(CFG_CLEAN) == []
+    print("[OK] test_cfg_inputs_and_outputs_are_read")
+
+
+def test_cfg_reading_a_file_the_job_lacks_is_refused(tmp_path: Path):
+    """
+    Seen at LPC (2026-12-24): MiniAOD and NanoAOD as their own cluster, after
+    a GS-to-AOD cluster: each job started without the AOD, failed and was
+    held. Refused before anything is written, pointing at steps.
+    """
+    import shutil
+    for f in ("chain_MiniAOD_cfg.py", "chain_NanoAOD_cfg.py"):
+        shutil.copy(FIXTURES / f, tmp_path / f)
+    args = dict(cfg_files=["chain_MiniAOD_cfg.py", "chain_NanoAOD_cfg.py"],
+                cmssw_release="CMSSW_13_0_13", scram_arch="el8_amd64_gcc11",
+                n_jobs=40, job_dir="job_full_13", allow_nonshared_submit_dir=True)
+    out = CMSSWJobSubmitTool(base_directory=str(tmp_path)).execute(**args)
+    assert out.startswith("Error") and "will not have" in out, out
+    assert "chain_MiniAOD_cfg.py reads file:chain_AOD.root" in out
+    assert "steps=" in out and "Nothing was written" in out
+    assert not (tmp_path / "job_full_13").exists()
+    # Given the file, the job can run; NanoAOD's output is the default.
+    (tmp_path / "chain_AOD.root").write_text("")
+    r = json.loads(CMSSWJobSubmitTool(base_directory=str(tmp_path)).execute(
+        transfer_input_files=["chain_AOD.root"], **args))
+    assert r["status"] == "ok", r
+    jdl = (tmp_path / "job_full_13" / "submit.jdl").read_text()
+    assert "transfer_output_files   = chain_NanoAOD_$(Process).root" in jdl
+    print("[OK] test_cfg_reading_a_file_the_job_lacks_is_refused")
+
+
+def test_output_files_are_the_cfgs_own(tmp_path: Path):
+    """
+    Seen at LPC (2026-12-24): a test job with the default step1.root and a
+    production asking for chain_NanoAOD.root from cfgs that stop at AOD; every
+    job ran to the end and was held at output transfer. The default is now the
+    last cfg's output, and a name no cfg writes is refused.
+    """
+    import shutil
+    (tmp_path / "chain_GS_cfg.py").write_text(_stub_cfg(None, "chain_GS.root"))
+    (tmp_path / "chain_DR_cfg.py").write_text(_stub_cfg("chain_GS.root", "chain_DR.root"))
+    shutil.copy(FIXTURES / "chain_AOD_cfg.py", tmp_path / "chain_AOD_cfg.py")
+    args = dict(cfg_files=["chain_GS_cfg.py", "chain_DR_cfg.py", "chain_AOD_cfg.py"],
+                cmssw_release="CMSSW_12_4_11_patch3", scram_arch="el8_amd64_gcc10",
+                allow_nonshared_submit_dir=True)
+    out = CMSSWJobSubmitTool(base_directory=str(tmp_path)).execute(
+        output_files=["chain_NanoAOD.root"], n_jobs=40, job_dir="job_full_12", **args)
+    assert out.startswith("Error") and "no cfg writes" in out, out
+    assert "chain_GS.root, chain_DR.root, chain_AOD.root" in out and "steps=" in out
+    assert not (tmp_path / "job_full_12").exists()
+    r = json.loads(CMSSWJobSubmitTool(base_directory=str(tmp_path)).execute(
+        test_events=10, job_dir="job_test", **args))
+    assert r["status"] == "ok" and "warnings" not in r or not any(
+        "step1.root" in w for w in r["warnings"]), r
+    jdl = (tmp_path / "job_test" / "test" / "submit.jdl").read_text()
+    assert "transfer_output_files   = chain_AOD.root\n" in jdl, jdl
+    # An intermediate may be asked for too.
+    r = json.loads(CMSSWJobSubmitTool(base_directory=str(tmp_path)).execute(
+        output_files=["chain_DR.root", "chain_AOD.root"], job_dir="j2", **args))
+    assert r["status"] == "ok", r
+    # No output module to read: step1.root, with a warning saying so.
+    cfg = _write_cfg(tmp_path)
+    r = json.loads(CMSSWJobSubmitTool(base_directory=str(tmp_path)).execute(
+        cfg_file=str(cfg), cmssw_release="CMSSW_12_4_8", scram_arch="el8_amd64_gcc10",
+        job_dir="j3", allow_nonshared_submit_dir=True))
+    assert any("defaults to step1.root" in w for w in r["warnings"]), r
+    print("[OK] test_output_files_are_the_cfgs_own")
+
+
+def test_hand_submitted_jobs_run_nothing(tmp_path: Path):
+    """
+    Seen at LPC (2026-12-24): files written with submit=False were submitted
+    with condor_submit by hand, unrecorded. The job now takes the record with
+    it and runs only if the record names its cluster.
+    """
+    (tmp_path / "gs_cfg.py").write_text(_stub_cfg(None, "gs.root"))
+    (tmp_path / "nano_cfg.py").write_text(_stub_cfg("gs.root", "nano.root"))
+    single = dict(cfg_file="gs_cfg.py", cmssw_release="CMSSW_12_4_8",
+                  scram_arch="el8_amd64_gcc10")
+    chain = dict(steps=[{"cfg": "gs_cfg.py", "cmssw_release": "CMSSW_A",
+                         "scram_arch": "el8_amd64_gcc10"},
+                        {"cfg": "nano_cfg.py", "cmssw_release": "CMSSW_B",
+                         "scram_arch": "el8_amd64_gcc11", "input": "gs.root"}])
+    for name, how in (("single", single), ("chain", chain)):
+        r = json.loads(CMSSWJobSubmitTool(base_directory=str(tmp_path)).execute(
+            job_dir=name, allow_nonshared_submit_dir=True, **how))
+        assert "submit_command" not in r and "Do not run condor_submit" in r["next_step"]
+        jd = tmp_path / name
+        jdl = (jd / "submit.jdl").read_text()
+        assert "arguments               = $(Process) $(Cluster)" in jdl
+        assert str(jd / mod.SUBMISSION_RECORD) in jdl
+        rec = jd / mod.SUBMISSION_RECORD
+
+        def run(*argv):
+            done = subprocess.run(["bash", "run_cmssw.sh", *argv], cwd=jd,
+                                  capture_output=True, text=True,
+                                  env=dict(os.environ, PATH="/usr/bin:/bin"))
+            return done.returncode, done.stderr
+        rc, err = run("0", "77")                       # no record: by hand
+        assert rc == mod._NOT_SUBMITTED_RC and "not submitted by" in err, (name, rc, err)
+        mod._write_record(str(rec), {"state": "submitted", "cluster_id": "76"})
+        rc, err = run("0", "77")                       # another cluster's record
+        assert rc == mod._NOT_SUBMITTED_RC and "cluster 76" in err, (name, rc, err)
+        mod._write_record(str(rec), {"state": "submitted", "cluster_id": "77"})
+        rc, err = run("0", "77")                       # its own: past the guard
+        assert rc != mod._NOT_SUBMITTED_RC, (name, rc, err)
+        mod._write_record(str(rec), {"state": "submitting", "cluster_id": None})
+        rc, err = run("0", "77")                       # id not reported yet: runs
+        assert rc != mod._NOT_SUBMITTED_RC, (name, rc, err)
+        rec.unlink()
+    print("[OK] test_hand_submitted_jobs_run_nothing")
+
+
+def test_schedd_is_recorded_and_found_again(tmp_path: Path):
+    """
+    Seen at LPC (2026-12-24): the agent passed the worker node from RemoteHost
+    as schedd_name; condor_q said "All queues are empty" and the tool crashed
+    on it. The schedd condor_submit names is now recorded, found from the
+    cluster id alone, and preferred over a wrong one.
+    """
+    calls = []
+
+    class _P:
+        def __init__(self, out="", rc=0):
+            self.stdout, self.stderr, self.returncode = out, "", rc
+
+    def fake(cmd, **kw):
+        calls.append(list(cmd))
+        if cmd[0] == "condor_submit":
+            return _P("Querying the CMS LPC pool and trying to find an available schedd...\n\n"
+                      "Attempting to submit jobs to lpcschedd6.fnal.gov\n"
+                      "Submitting job(s).\n1 job(s) submitted to cluster 4242.\n")
+        if cmd[0] == "condor_q":
+            if "-name" in cmd and cmd[cmd.index("-name") + 1] != "lpcschedd6.fnal.gov":
+                return _P("All queues are empty\n")
+            return _P("0 5 1700000000 Transfer output files failure\n")
+        return _P()
+
+    (tmp_path / "gs_cfg.py").write_text(_stub_cfg(None, "gs.root"))
+    saved = os.environ.pop("X509_USER_PROXY", None)
+    original = mod.subprocess.run
+    mod.subprocess.run = fake
+    try:
+        r = json.loads(CMSSWJobSubmitTool(base_directory=str(tmp_path)).execute(
+            cfg_file="gs_cfg.py", cmssw_release="CMSSW_12_4_8", scram_arch="el8_amd64_gcc10",
+            job_dir="jobs", submit=True, allow_nonshared_submit_dir=True))
+        assert r["cluster_id"] == "4242" and r["schedd_name"] == "lpcschedd6.fnal.gov", r
+        rec = json.loads((tmp_path / "jobs" / mod.SUBMISSION_RECORD).read_text())
+        assert rec["schedd_name"] == "lpcschedd6.fnal.gov"
+        assert "CondorJobStatusTool(job_dir=" in r["next_step"]
+
+        calls.clear()                                   # the cluster id alone
+        s = json.loads(CondorJobStatusTool(base_directory=str(tmp_path)).execute(
+            cluster_id="4242"))
+        assert s["job_dir"] == "jobs" and s["schedd_name"] == "lpcschedd6.fnal.gov", s
+        q = [c for c in calls if c[0] == "condor_q"][0]
+        assert q[q.index("-name") + 1] == "lpcschedd6.fnal.gov", q
+        assert s["counts"] == {"held": 1}, s
+
+        s = json.loads(CondorJobStatusTool(base_directory=str(tmp_path)).execute(
+            cluster_id="4242", schedd_name="cmswn2204.fnal.gov"))
+        assert s["counts"] == {"held": 1}, s            # the record's schedd was used
+        assert any("cmswn2204.fnal.gov is not the schedd" in w for w in s["warnings"]), s
+
+        # A cluster nothing records, on a worker name: no crash, and why.
+        s = json.loads(CondorJobStatusTool(base_directory=str(tmp_path)).execute(
+            cluster_id="999", schedd_name="cmswn2204.fnal.gov"))
+        assert s["counts"] == {} and s["condor_q_said"] == "All queues are empty", s
+        assert any("not the worker node" in w for w in s["warnings"]), s
+    finally:
+        mod.subprocess.run = original
+        if saved is not None:
+            os.environ["X509_USER_PROXY"] = saved
+    print("[OK] test_schedd_is_recorded_and_found_again")
+
+
 def main():
     simple_tests = [
         test_image_for_arch,
@@ -2426,12 +2634,17 @@ def main():
         test_remote_dir_unchecked_is_refused_before_writing,
         test_status_tool_fetches_remote_logs_from_record,
         test_status_tool_remote_log_copy_failures,
+        test_cfg_reading_a_file_the_job_lacks_is_refused,
+        test_output_files_are_the_cfgs_own,
+        test_hand_submitted_jobs_run_nothing,
+        test_schedd_is_recorded_and_found_again,
     ]
 
     print("=" * 70)
     print("  CMSSW/HTCondor tool test suite")
     print("=" * 70)
 
+    simple_tests = list(simple_tests) + [test_cfg_inputs_and_outputs_are_read]
     all_passed = True
     for test in simple_tests:
         try:
