@@ -380,7 +380,9 @@ def _fake_cms_bin(root: Path) -> Path:
         "scram": '[ "$1" = runtime ] && echo true; exit 0\n',
         "cmsDriver.py": '[ -n "${FAKE_FAIL:-}" ] && [ -e "$FAKE_FAIL" ] && exit 1\n'
                         'while [ $# -gt 0 ]; do [ "$1" = --python_filename ] && f=$2; shift; done\n'
-                        'echo "import FWCore.ParameterSet.Config as cms" > "$f"\n',
+                        'echo "import FWCore.ParameterSet.Config as cms" > "$f"\n'
+                        '[ -n "${FAKE_PREMIX:-}" ] && echo "process.mixData = 1" >> "$f"\n'
+                        'exit 0\n',
     }
     for name, body in stubs.items():
         f = b / name
@@ -760,6 +762,87 @@ def test_cfgs_from_other_settings_are_not_replaced(tmp_path: Path):
     print("[OK] test_cfgs_from_other_settings_are_not_replaced")
 
 
+def test_cfgs_rewritten_after_the_recorded_run_are_not_its(tmp_path: Path):
+    """
+    cfgs changed after the recorded run ended are not reported as its output,
+    even when this call's script is byte for byte that run's. Seen at LPC
+    (2026-12-24): a no-pileup background run finished, another run replaced
+    its cfgs with premix ones without touching .sig/.rc, and the next calls
+    (pileup='none', then replace_cfgs=True) reported "finished, 5 cfgs" and
+    ran nothing. A foreground run now records .sig/.rc as well.
+    """
+    import os, time
+    (tmp_path / "lhe.py").write_text(LHE_FRAGMENT)
+    b = _fake_cms_bin(tmp_path)
+    saved = os.environ["PATH"]
+    os.environ["PATH"] = f"{b}:{saved}"
+    try:
+        bg = dict(steps=_real_steps(), prefix="X", fragment_path="lhe.py",
+                  final_tier="AOD", work_dir="w", background=True, pileup="none")
+
+        def call(**kw):
+            return CMSDriverChainTool(base_directory=str(tmp_path)).execute(**dict(bg, **kw))
+
+        def follow(**kw):
+            r = json.loads(call(**kw))
+            for _ in range(100):
+                if r["run_state"] not in ("started", "running"):
+                    break
+                time.sleep(0.1)
+                r = json.loads(call(**{k: v for k, v in kw.items() if k != "replace_cfgs"}))
+            return r
+
+        r = follow()
+        assert r["run_state"] == "finished" and r["cfgs_written"] == 3, r
+        w = tmp_path / "w"
+        cfgs = sorted(w.glob("*/src/*_cfg.py"))
+        assert len(cfgs) == 3, cfgs
+        # Another run rewrites one cfg after this one ended, as at LPC.
+        later = os.path.getmtime(w / "make_cfgs.rc") + 60
+        cfgs[1].write_text("# premix\n")
+        os.utime(cfgs[1], (later, later))
+        for keep_settings in (True, False):
+            if not keep_settings:      # as at LPC: no settings recorded
+                os.replace(w / "make_cfgs.settings.json", w / "old.settings.json")
+            out = call()
+            assert out.startswith("Error") and "cfgs made with other settings" in out, out
+            assert cfgs[1].name in out and "after the recorded run ended" in out, out
+            assert "replace_cfgs=True" in out, out
+            assert cfgs[1].read_text() == "# premix\n"      # nothing replaced
+        r = json.loads(call(replace_cfgs=True))
+        assert r["run_state"] == "started", r
+        assert any("not written by the recorded run" in x for x in r["warnings"]), r
+        r = follow()
+        assert r["run_state"] == "finished" and r["cfgs_written"] == 3, r
+        assert cfgs[1].read_text() != "# premix\n"
+        assert "cfgs made with other settings" not in call()   # its own cfgs now
+
+        # A foreground run records its state, so the next call describes it.
+        fg = dict(bg, work_dir="f", background=False, run=True)
+        r = json.loads(CMSDriverChainTool(base_directory=str(tmp_path)).execute(**fg))
+        assert r["returncode"] == 0, r
+        f = tmp_path / "f"
+        assert (f / "make_cfgs.rc").read_text().strip() == "0"
+        assert (f / "make_cfgs.sig").exists() and (f / "make_cfgs.pid").exists()
+        r = json.loads(CMSDriverChainTool(base_directory=str(tmp_path)).execute(
+            **dict(fg, run=False, background=True)))
+        assert r["run_state"] == "finished" and r["cfgs_written"] == 3, r
+        assert "cfgs_with_premix" not in r, r
+
+        # A no-pileup run whose cfgs still mix premix says so.
+        os.environ["FAKE_PREMIX"] = "1"
+        try:
+            r = json.loads(CMSDriverChainTool(base_directory=str(tmp_path)).execute(
+                **dict(fg, work_dir="p")))
+        finally:
+            del os.environ["FAKE_PREMIX"]
+        assert r["returncode"] == 0 and len(r["cfgs_with_premix"]) == 3, r
+        assert any("not no-pileup cfgs" in x for x in r["warnings"]), r
+    finally:
+        os.environ["PATH"] = saved
+    print("[OK] test_cfgs_rewritten_after_the_recorded_run_are_not_its")
+
+
 def test_job_submit_is_the_whole_chain_in_one_job(tmp_path: Path):
     """
     job_submit gives CMSSWJobSubmitTool's steps for every release group, each
@@ -830,6 +913,7 @@ def main():
         test_gridpack_os_is_checked_against_the_chain,
         test_pileup_is_required_to_run,
         test_cfgs_from_other_settings_are_not_replaced,
+        test_cfgs_rewritten_after_the_recorded_run_are_not_its,
         test_job_submit_is_the_whole_chain_in_one_job,
     ]
 

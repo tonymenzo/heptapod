@@ -547,6 +547,26 @@ def _bg_start(command: str, cwd: str, stem: str, sig: str) -> int:
     return proc.pid
 
 
+def _cfgs_not_from_run(stem: str, paths: List[str], st: Dict[str, Any]) -> List[str]:
+    """The cfgs on disk changed after the recorded finished run ended (.rc
+    is written as it ends): something else wrote them, so neither that run's
+    settings nor its signature describe them. Seen at LPC (2026-12-24): a
+    background run with pileup='none' finished at 00:01; at 04:25 another
+    run, not through the background path, replaced its cfgs with premix ones
+    and left .sig and .rc as they were. A later call with the no-pileup
+    script, byte for byte the first run's, matched the signature and
+    reported the premix cfgs as written by it, so replace_cfgs=True ran
+    nothing. (cfgs older than the run are left from an earlier one after a
+    failure, which the failure report already covers.)"""
+    if st.get("state") != "finished":
+        return []
+    try:
+        end = os.path.getmtime(_bg_paths(stem)["rc"])
+    except OSError:
+        return []
+    return [x for x in paths if os.path.isfile(x) and os.path.getmtime(x) > end + 2.0]
+
+
 def _write_if_changed(path: str, text: str) -> None:
     """Write a script only when its text changes: a background run may be
     executing it, and bash reads a script as it goes, so truncating it under a
@@ -712,7 +732,8 @@ class CMSDriverChainTool(BaseTool):
         default=False,
         description="With run or background: write the cfgs although work_dir "
         "holds cfgs made with other settings (pileup, fragment, final_tier, "
-        "events, chain). Only when replacing them is the point.",
+        "events, chain), or cfgs changed after the recorded run ended. Only "
+        "when replacing them is the point.",
     )
     # ================================================================ #
 
@@ -988,6 +1009,9 @@ class CMSDriverChainTool(BaseTool):
         }
         settings_path = stem + ".settings.json"
         existing = [x for x in expected if os.path.isfile(x)]
+        # cfgs changed after the recorded run ended: neither its settings
+        # nor its signature describe them.
+        not_from_run = _cfgs_not_from_run(stem, existing, st)
         if (self.run or self.background) and existing and not self.replace_cfgs:
             try:
                 with open(settings_path) as fh:
@@ -999,12 +1023,19 @@ class CMSDriverChainTool(BaseTool):
             else:
                 # Runs before the settings were recorded: only the signature.
                 changed = ([] if st.get("sig") in (None, sig) else ["(not recorded)"])
+            if not_from_run and not changed:
+                changed = ["(rewritten)"]
             if changed:
                 show = {"chain": "the chain (MCMChainTool's steps)",
-                        "fragment": "the fragment's content"}
+                        "fragment": "the fragment's content",
+                        "(rewritten)": (
+                            f"{', '.join(os.path.basename(x) for x in not_from_run)} "
+                            "changed after the recorded run ended (the command run "
+                            "by hand, or a call of an earlier version), so what made "
+                            "them is not known")}
                 diffs = []
                 for k in changed:
-                    if k in ("chain", "fragment", "(not recorded)"):
+                    if k in ("chain", "fragment", "(not recorded)", "(rewritten)"):
                         diffs.append(show.get(k, "the arguments (earlier run, settings "
                                                  "not recorded)"))
                     else:
@@ -1108,6 +1139,25 @@ class CMSDriverChainTool(BaseTool):
                               cfgs_written=len(expected) - len(missing))
                 if missing:
                     result["cfgs_missing"] = missing
+                if pileup == "none":
+                    # The cfgs themselves, not the flags: a no-pileup chain
+                    # whose DR cfg still mixes premix reads the premix library
+                    # over xrootd in every job and is not what was asked for.
+                    mixed = []
+                    for x in expected:
+                        try:
+                            with open(x, errors="replace") as fh:
+                                if re.search(r"\bmixData\b|premix_stage2", fh.read()):
+                                    mixed.append(os.path.relpath(x, work_dir))
+                        except OSError:
+                            pass
+                    if mixed:
+                        result["cfgs_with_premix"] = mixed
+                        warnings.append(
+                            f"pileup='none', but {', '.join(mixed)} mix premix pileup "
+                            "(mixData or premix_stage2): these are not no-pileup cfgs. "
+                            "Do not submit them; call again with replace_cfgs=True "
+                            "and rerun=True.")
                 if returncode not in (0, None) or missing:
                     if self.background:
                         with open(seen_marker, "w") as fh:
@@ -1128,6 +1178,7 @@ class CMSDriverChainTool(BaseTool):
                 elif st["state"] == "running":
                     result.update(run_state="running", pid=st["pid"], log_tail=_bg_tail(stem))
                 elif st["state"] == "finished" and st.get("sig") == sig and not (
+                        not_from_run) and not (
                         self.rerun and ended_failed and os.path.exists(seen_marker)):
                     result["run_state"] = "finished"
                     _report(st["returncode"])
@@ -1139,7 +1190,12 @@ class CMSDriverChainTool(BaseTool):
                     warnings.append(f"{st['reason']}. Call again with rerun=True to "
                                     "run it again.")
                 else:
-                    if st["state"] in ("finished", "lost") and st.get("sig") == sig:
+                    if not_from_run:
+                        warnings.append(
+                            "The cfgs here were not written by the recorded run ("
+                            + ", ".join(os.path.basename(x) for x in not_from_run)
+                            + " changed after it ended): running the chain again.")
+                    elif st["state"] in ("finished", "lost") and st.get("sig") == sig:
                         warnings.append("rerun=True: running the chain again; the "
                                         "earlier run's log is replaced.")
                     if os.path.exists(seen_marker):
@@ -1148,7 +1204,16 @@ class CMSDriverChainTool(BaseTool):
                     result.update(run_state="started", pid=_bg_start(command, launch_dir, stem, sig))
             else:
                 _write_settings(settings_path, settings)
-                with open(_bg_paths(stem)["log"], "w") as log:
+                # Recorded as a background run is, so the next call's state
+                # (and its signature) describes these cfgs, not an older run's.
+                p = _bg_paths(stem)
+                with open(p["sig"], "w") as fh:
+                    fh.write(sig)
+                if os.path.exists(p["rc"]):
+                    os.remove(p["rc"])
+                with open(p["pid"], "w") as fh:
+                    fh.write(f"{os.getpid()} {socket.gethostname()}\n")
+                with open(p["log"], "w") as log:
                     try:
                         done = subprocess.run(command, shell=True, cwd=launch_dir, stdout=log,
                                               stderr=subprocess.STDOUT, timeout=2 * 3600)
@@ -1156,6 +1221,8 @@ class CMSDriverChainTool(BaseTool):
                     except subprocess.TimeoutExpired:
                         rc = None
                         warnings.append("cfg writing exceeded 2 h and was stopped.")
+                with open(p["rc"], "w") as fh:
+                    fh.write(f"{-1 if rc is None else rc}\n")
                 _report(rc)
         if warnings:
             result["warnings"] = warnings

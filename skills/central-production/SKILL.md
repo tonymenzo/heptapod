@@ -147,9 +147,19 @@ CMSSW_12_4_8, a release that does not exist for it.
   the chain) in `make_cfgs.settings.json`. A later `run`/`background` call
   whose settings differ, while that run's cfgs are in `work_dir`, is refused
   and says what differs ("pileup: 'none' -> 'premix'"). Runs from before the
-  record existed are compared by signature. Pass `replace_cfgs=True` only when
-  replacing them is the point; then write any job directory made from the old
-  cfgs again.
+  record existed are compared by signature. Cfgs changed after the recorded
+  run ended (the command run by hand, or a call of an earlier version) are
+  refused the same way: what made them is not known. Pass `replace_cfgs=True`
+  only when replacing them is the point; then write any job directory made
+  from the old cfgs again. Seen at LPC: a premix run overwrote a no-pileup
+  run's cfgs without updating its record, and later calls reported the
+  premix cfgs as the no-pileup run's, so `replace_cfgs=True` ran nothing.
+- **A no-pileup chain is checked in the cfgs.** With `pileup="none"`, a
+  finished run whose cfgs still contain `mixData` or `premix_stage2` lists
+  them in `cfgs_with_premix`, with a warning. Do not submit such cfgs.
+  `run_state: "finished"` straight after a call means no new run: the cfgs
+  are those of the recorded run with this exact script. A new run reports
+  `started`, then `running`; grep its cfgs only after `finished`.
 - **Submit the chain as one job.** The result's `job_submit` holds
   `CMSSWJobSubmitTool`'s `steps` (one per cfg, each with its release and
   arch, and the file it reads) and `output_files` (the last step's). Pass both
