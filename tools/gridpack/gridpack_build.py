@@ -511,6 +511,121 @@ def _customize_requests(text: str) -> List[Tuple[str, Any]]:
     return out
 
 
+# ---- mass lines MG5 does not update ----------------------------------------
+#
+# A UFO may define a particle's mass as an external parameter in its own
+# block (LO_LQ_S1: `mass = Param.MS1`, MS1 in block LQPARAM). MG5 then also
+# writes a MASS line for it, "9000005 6.500000e+02 # s1m13 : ms1", with the
+# value the parameter had when the process directory was made, and never
+# updates it: its `update dependent` step skips masses that are external
+# parameters (models/check_param_card.py, ParamCard.update_dependent, MG5
+# 2.9.18). `set param_card LQPARAM 1 1000.0` therefore left MASS 9000005 at
+# 650 in the gridpack. MG5 generates with MS1, so the events are at 1000, but
+# CMSSW passes the LHE header's SLHA block to Pythia (LHAupLesHouches.cc),
+# which sets m0 = 650 for the particle (checked with CMSSW_12_4's Pythia
+# 8.306). The MASS line can be set like any entry: with
+# `set param_card mass 9000005 1000.0` MG5 2.9.18 notes that it ignores that
+# parameter, writes 1000 there, and the cross section is unchanged (checked
+# at LPC, 2026-12-23). So the tool adds that line.
+
+def _ufo_mass_parameters(model_dir: str) -> Tuple[Dict[Any, Dict[str, Any]], Optional[str]]:
+    """
+    The model's particles whose mass is an external parameter outside the
+    MASS block: {key: {"param", "block", "code", "pdgs"}}, with each
+    parameter under two keys, ("name", <lower name>) and (<lower block>,
+    <codes>). Read with ast from parameters.py and particles.py, without
+    importing the model. Returns ({}, reason) when they cannot be read.
+    """
+    import ast
+
+    def parse(fname: str):
+        path = os.path.join(model_dir, fname)
+        try:
+            with open(path, errors="replace") as fh:
+                return ast.parse(fh.read(), filename=path), None
+        except OSError as e:
+            return None, f"cannot read {path}: {e}"
+        except SyntaxError as e:
+            return None, f"cannot parse {path}: {e}"
+
+    def calls(tree, func):
+        for node in ast.walk(tree):
+            if (isinstance(node, ast.Call) and isinstance(node.func, ast.Name)
+                    and node.func.id == func):
+                yield {k.arg: k.value for k in node.keywords if k.arg}
+
+    def literal(node):
+        try:
+            return ast.literal_eval(node)
+        except (ValueError, TypeError, SyntaxError):
+            return None
+
+    params_tree, err = parse("parameters.py")
+    if err:
+        return {}, err
+    particles_tree, err = parse("particles.py")
+    if err:
+        return {}, err
+    external: Dict[str, Tuple[str, Tuple[int, ...]]] = {}
+    for kw in calls(params_tree, "Parameter"):
+        name, nature, block = (literal(kw.get(k)) for k in ("name", "nature", "lhablock"))
+        code = literal(kw.get("lhacode"))
+        if (isinstance(name, str) and nature == "external" and isinstance(block, str)
+                and isinstance(code, (list, tuple))):
+            try:
+                external[name] = (block.lower(), tuple(int(c) for c in code))
+            except (TypeError, ValueError):
+                continue
+    out: Dict[Any, Dict[str, Any]] = {}
+    for kw in calls(particles_tree, "Particle"):
+        pdg, mass = literal(kw.get("pdg_code")), kw.get("mass")
+        if not (isinstance(pdg, int) and isinstance(mass, ast.Attribute)):
+            continue
+        name = mass.attr
+        if name not in external or external[name][0] == "mass":
+            continue
+        block, code = external[name]
+        entry = out.setdefault((block, code), {"param": name, "block": block,
+                                               "code": code, "pdgs": []})
+        if abs(pdg) not in entry["pdgs"]:
+            entry["pdgs"].append(abs(pdg))
+        out[("name", name.lower())] = entry
+    return out, None
+
+
+def _mass_lines_to_add(customize_text: str,
+                       mass_params: Dict[Any, Dict[str, Any]]) -> Tuple[List[str], List[str]]:
+    """
+    (lines, conflicts): the `set param_card mass <pdg> <value>` lines that
+    make the MASS block follow the mass parameters the customizecards sets,
+    and the MASS entries it already sets to a different value. The last
+    `set` of a parameter counts, as in MG5.
+    """
+    wanted: Dict[int, Tuple[float, str]] = {}     # pdg -> (value, what set it)
+    set_mass: Dict[int, float] = {}
+    for param, value in _customize_requests(customize_text):
+        key, name = _param_key(param)
+        if key is not None and key[0] == "mass" and len(key[1]) == 1:
+            if isinstance(value, float):
+                set_mass[abs(key[1][0])] = value
+            continue
+        entry = mass_params.get(key) if key is not None else mass_params.get(
+            ("name", (name or "").lower()))
+        if entry is None or not isinstance(value, float):
+            continue
+        label = " ".join([entry["block"].upper()] + [str(c) for c in entry["code"]])
+        for pdg in entry["pdgs"]:
+            wanted[pdg] = (value, f"{label} ({entry['param']})")
+    lines, conflicts = [], []
+    for pdg, (value, label) in sorted(wanted.items()):
+        if pdg not in set_mass:
+            lines.append(f"set param_card mass {pdg} {value!r}")
+        elif abs(set_mass[pdg] - value) > 1e-4 * max(abs(value), abs(set_mass[pdg])) + 1e-12:
+            conflicts.append(f"MASS {pdg} is set to {set_mass[pdg]!r}, but {label}, "
+                             f"which MG5 generates with, is set to {value!r}")
+    return lines, conflicts
+
+
 _PARAM_CARD_MEMBERS = ("process/madevent/Cards/param_card.dat",   # LO
                        "process/Cards/param_card.dat")            # NLO
 
@@ -610,9 +725,10 @@ def _check_built_params(
     # A derived entry must equal the parameter it is defined as. Seen at LPC
     # (MG5 2.9.18): with `set param_card LQPARAM 1 1000.0`, the built card
     # had LQPARAM 1 = 1000 but kept "9000005 6.500000e+02 # s1m13 : ms1" in
-    # its MASS block, though the log said "Update the dependent parameter".
-    # The events were generated at 1000; the stale line goes into the LHE
-    # header with the rest of the card, for any program that reads it there.
+    # its MASS block: MG5's "Update the dependent parameter" skips masses
+    # that are external parameters (see _ufo_mass_parameters). The events
+    # were generated at 1000; the stale line goes into the LHE header, which
+    # CMSSW hands to Pythia.
     inconsistent: List[Dict[str, Any]] = []
     stale: Dict[Tuple[str, Tuple[int, ...]], float] = {}
     for key, param in _slha_derived(text).items():
@@ -916,6 +1032,11 @@ class GridpackBuildTool(BaseTool):
       * refuses a card the script would skip: it reads each card under one
         fixed name (<process_name>_customizecards.dat, not
         _customize_card.dat), and a misnamed one is ignored without a word;
+      * when the customizecards sets a parameter that is a particle's mass
+        outside the MASS block (LQPARAM 1 = MS1 for 9000005), adds `set
+        param_card mass <pdg> <value>` to its copy of the card: MG5 would
+        leave that MASS line at the model default, and Pythia reads it from
+        the LHE header;
       * after a build, verifies the tarball exists and reports its size and the
         integrated cross-section, ignoring the `0 +- 0 pb` grid-packing pass
         that looks like a failure and is not;
@@ -942,6 +1063,8 @@ class GridpackBuildTool(BaseTool):
         scram_arch: must match the release the gridpack will be showered in
             (pitfall P6) -- LHE generation is compiled, not portable.
         rebuild: move an earlier build of the process aside and start again.
+        allow_stale_mass_line: build although a MASS line would keep the
+            model default (leave False).
     """
 
     # ======================== Runtime fields ======================== #
@@ -984,6 +1107,17 @@ class GridpackBuildTool(BaseTool):
         description="Build for a newer OS than run_period's chain anyway. The "
         "gridpack sets up its own build arch inside the job, and an el9 one "
         "failed in an el8 job at LPC (libcrypt.so.2 missing): leave False.",
+    )
+    allow_stale_mass_line: bool = RuntimeField(
+        default=False,
+        description="Build even though a MASS line of the gridpack's "
+        "param_card would keep the model's default. When the customizecards "
+        "sets a parameter that is a particle's mass outside the MASS block "
+        "(LQPARAM 1 = MS1 for 9000005), MG5 leaves MASS <pdg> at the default, "
+        "and Pythia reads it from the LHE header. The tool adds `set "
+        "param_card mass <pdg> <value>` to its copy of the cards; it refuses "
+        "only when it cannot (cards already inside genproductions) or when "
+        "the card sets that MASS entry to another value. Leave False.",
     )
     rebuild: bool = RuntimeField(
         default=False,
@@ -1266,6 +1400,53 @@ class GridpackBuildTool(BaseTool):
                 "the build will fail unless the name matches process_name."
             )
 
+        # --- MASS lines MG5 would leave at the model default --------------
+        mass_fix_lines: List[str] = []
+        cc_name = f"{self.process_name}_customizecards.dat"
+        cc_src = os.path.join(cards_src, cc_name)
+        if model_path and os.path.isdir(model_path) and os.path.isfile(cc_src):
+            mass_params, ufo_err = _ufo_mass_parameters(model_path)
+            if ufo_err:
+                warnings.append(
+                    f"Could not read the model's mass parameters ({ufo_err}), so "
+                    "MASS lines that MG5 leaves at the default are not fixed "
+                    "before the build; params_check reports them afterwards.")
+            else:
+                with open(cc_src, errors="replace") as fh:
+                    mass_fix_lines, conflicts = _mass_lines_to_add(fh.read(), mass_params)
+                if conflicts and not self.allow_stale_mass_line:
+                    return self.format_error(
+                        error="customizecards sets two different masses for one particle",
+                        reason="; ".join(conflicts) + ". The events would be at "
+                               "one mass and the param_card in the LHE header, "
+                               "which Pythia reads, would give the other.",
+                        context="Nothing was written.",
+                        suggestion=f"Make the `set param_card mass` line in {cc_src} "
+                                   "match the parameter, or remove it (the tool then "
+                                   "adds the right one), and call again.")
+                if conflicts:
+                    warnings.append("allow_stale_mass_line=True: " + "; ".join(conflicts))
+                if mass_fix_lines and dest is None and not self.allow_stale_mass_line:
+                    return self.format_error(
+                        error="The gridpack's MASS block would keep the model default",
+                        reason=(f"{cc_name} sets a parameter that is a particle's "
+                                "mass outside the MASS block. MG5 builds with it but "
+                                "leaves the MASS line at the model default, and "
+                                "Pythia reads that line from the LHE header. The "
+                                "cards are inside genproductions, so the tool does "
+                                "not add the line itself."),
+                        context="Nothing was written.",
+                        suggestion=f"Add these lines to {cc_src} and call again: "
+                                   + "; ".join(f"`{ln}`" for ln in mass_fix_lines)
+                                   + ". Or pass cards from outside genproductions: "
+                                   "the tool adds them to its copy.")
+                if mass_fix_lines and dest is None:
+                    warnings.append(
+                        "allow_stale_mass_line=True: the gridpack's MASS block will "
+                        "keep the model default where these lines would fix it: "
+                        + "; ".join(mass_fix_lines))
+                    mass_fix_lines = []
+
         # --- where the container must be launched from --------------------
         # The genproductions ROOT, not the MG5 subdir: gridpack_generation.sh
         # resolves its helpers as
@@ -1339,6 +1520,10 @@ class GridpackBuildTool(BaseTool):
         paths = _bg_paths(stem)
         sig = _bg_signature(script_text + command)
         cards_sig = _cards_signature(cards_src)
+        if mass_fix_lines:
+            # The copy MG5 reads has these lines too: a build made without
+            # them is not this build.
+            cards_sig = _bg_signature(cards_sig + "\n" + "\n".join(mass_fix_lines))
         st = (_bg_state(stem) if self.run_build and self.background
               else {"state": "none"})
         same_cards = st.get("cards") in (None, cards_sig)
@@ -1460,6 +1645,18 @@ class GridpackBuildTool(BaseTool):
             for fname in sorted(wanted):
                 shutil.copy2(os.path.join(cards_src, fname),
                              os.path.join(dest, fname))
+            if mass_fix_lines:
+                with open(os.path.join(dest, cc_name), "a") as fh:
+                    fh.write("\n# Added by heptapod GridpackBuildTool: MG5 does not "
+                             "update a MASS line\n# defined by another block's "
+                             "parameter, and Pythia reads it from the LHE header.\n"
+                             + "".join(ln + "\n" for ln in mass_fix_lines))
+                warnings.append(
+                    f"Added to the copy of {cc_name}: "
+                    + "; ".join(mass_fix_lines) + ". The customizecards sets the "
+                    "parameter that is this particle's mass, and MG5 would "
+                    "leave its MASS line at the model default, which Pythia "
+                    "reads from the LHE header. Your original card is unchanged.")
             warnings.append(
                 f"Cards copied into the genproductions tree at {dest} and "
                 f"passed as the relative path {rel!r}. The originals in "
@@ -1497,6 +1694,8 @@ class GridpackBuildTool(BaseTool):
                 mg5_dir, f"{self.process_name}_{arch}_{cmssw_release}_tarball.tar.xz")
         if moved_aside:
             result["moved_aside"] = moved_aside
+        if mass_fix_lines and dest:
+            result["customizecards_added"] = mass_fix_lines
 
         if self.run_build and self.background:
             result["log"] = paths["log"]
@@ -1586,14 +1785,19 @@ class GridpackBuildTool(BaseTool):
                 f"The built parameters were not checked: {report['error']}.")
         for bad in report.get("inconsistent", []):
             param = bad["defined_as"]
+            pdg = bad["entry"].split()[-1]
             warnings.append(
                 f"The gridpack's param_card is inconsistent: {bad['entry']} is "
                 f"{bad['value']}, but it is defined as {param}, which is "
-                f"{bad[param]}. MG5 generates with {param}, so the events "
-                "should be right -- check the intermediate mass in the LHE "
-                "(SummarizeLHE's intermediate_mass_gev). The stale line is "
-                "copied into the LHE header, where a program reading the "
-                "SLHA block there (Pythia can) sees the wrong value.")
+                f"{bad[param]}. MG5 generates with {param}, so the LHE events "
+                "are right, but the stale line goes into the LHE header, and "
+                "CMSSW's Pythia reads it: it sets m0 to the stale value. The "
+                "events keep their LHE masses (checked, CMSSW_12_4 Pythia "
+                "8.306); a particle Pythia makes or decays itself would not. "
+                f"Fix: add `set param_card mass {pdg} {bad[param]!r}` to the "
+                "customizecards and rebuild with rebuild=True. This tool adds "
+                "it itself when it can read the model (an absolute `import "
+                "model` path) and copies the cards.")
         warnings[:0] = problems
 
     def _old_tarballs(self, mg5_dir: str, arch: str) -> List[str]:

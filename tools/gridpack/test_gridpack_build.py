@@ -15,6 +15,7 @@ Run with:
 """
 
 import json
+import shutil
 import os
 import subprocess
 import sys
@@ -30,6 +31,8 @@ from tools.gridpack.gridpack_build import (
     GridpackBuildTool,
     _os_defaults,
     _poll_after,
+    _ufo_mass_parameters,
+    _mass_lines_to_add,
     _build_gridpack_script,
     _build_launch_command,
     _common_launch_dir,
@@ -110,6 +113,43 @@ def _cards(root: Path, name: str = "MyProc",
 # ====================================================================== #
 # ======================= Helper-level tests =========================== #
 # ====================================================================== #
+
+# Unedited excerpts of LO_LQ_S1's parameters.py and particles.py (the UFO the
+# LPC leptoquark gridpacks import): MS1 (external, block LQPARAM), MT (block
+# MASS), WS1 (internal), and the particles t and S1m13.
+LQ_UFO = FIXTURES / "LO_LQ_S1_excerpt"
+LQ_CUSTOMIZE = """set param_card LQPARAM 1 1000.0
+set param_card YUKS1RR 1 1 0.5
+set param_card YUKS1LL 1 1 0.0
+set param_card decay 9000005 Auto
+"""
+
+
+def test_mass_parameters_are_read_from_the_ufo():
+    """
+    S1's mass is MS1, in block LQPARAM: setting it needs a MASS 9000005 line
+    too, which MG5 would leave at the default. The top's mass is in MASS
+    already; widths and couplings are not masses.
+    """
+    m, err = _ufo_mass_parameters(str(LQ_UFO))
+    assert err is None and set(m) == {("lqparam", (1,)), ("name", "ms1")}, (err, m)
+    assert m[("lqparam", (1,))]["pdgs"] == [9000005]
+    assert _mass_lines_to_add(LQ_CUSTOMIZE, m) == (["set param_card mass 9000005 1000.0"], [])
+    # by name, and the last set counts
+    assert _mass_lines_to_add("set param_card MS1 900\nset param_card MS1 1200\n", m) == (
+        ["set param_card mass 9000005 1200.0"], [])
+    # already there with the same value: nothing to add; another value: a conflict
+    assert _mass_lines_to_add(LQ_CUSTOMIZE + "set param_card mass 9000005 1000\n", m) == ([], [])
+    lines, conflicts = _mass_lines_to_add(LQ_CUSTOMIZE + "set param_card mass 9000005 900\n", m)
+    assert lines == [] and "MASS 9000005 is set to 900.0" in conflicts[0], conflicts
+    assert "LQPARAM 1 (MS1)" in conflicts[0]
+    # a mass in the MASS block, a coupling, a commented line: nothing
+    assert _mass_lines_to_add("set param_card MASS 6 173.0\nset param_card YUKS1RR 1 1 1.0\n"
+                              "# set param_card LQPARAM 1 2000\n", m) == ([], [])
+    # an unreadable model says why
+    assert _ufo_mass_parameters(str(FIXTURES))[1].startswith("cannot read")
+    print("[OK] test_mass_parameters_are_read_from_the_ufo")
+
 
 def test_container_for_arch():
     """Arch selects the cmssw-elN wrapper; unknown is refused, not guessed."""
@@ -308,6 +348,73 @@ def test_tool_copies_outside_cards_and_goes_relative(tmp_path: Path):
                for w in r["warnings"])
     assert r["container"] == "cmssw-el8"
     print("[OK] test_tool_copies_outside_cards_and_goes_relative")
+
+
+def _lq_cards(tmp_path: Path, root: Path, customize: str = LQ_CUSTOMIZE) -> Path:
+    model = tmp_path / "models" / "LO_LQ_S1"
+    if not model.exists():
+        shutil.copytree(LQ_UFO, model)
+    cards = _cards(root, proc_text=PROC_CARD_LOCAL_MODEL.replace("/models/MyBSM_UFO", str(model)))
+    (cards / "MyProc_customizecards.dat").write_text(customize)
+    return cards
+
+
+def test_stale_mass_line_is_fixed_in_the_copy(tmp_path: Path):
+    """
+    Cards from outside genproductions: the tool adds the MASS line to its
+    copy, says so, and leaves the original alone. A second call does not add
+    it twice.
+    """
+    mg5 = _fake_genproductions(tmp_path)
+    cards = _lq_cards(tmp_path, tmp_path / "work")
+    args = dict(process_name="MyProc", cards_dir=str(cards),
+                genproductions_dir=str(tmp_path / "genproductions"),
+                scram_arch="el8_amd64_gcc10")
+    for _ in range(2):
+        r = json.loads(GridpackBuildTool(base_directory=str(tmp_path)).execute(**args))
+        assert r["status"] == "ok", r
+        assert r["customizecards_added"] == ["set param_card mass 9000005 1000.0"], r
+        copy = (mg5 / "cards" / "MyProc" / "MyProc_customizecards.dat").read_text()
+        assert copy.startswith(LQ_CUSTOMIZE)
+        assert copy.count("set param_card mass 9000005 1000.0") == 1, copy
+        assert "compute" + "_widths" not in copy     # the literal that aborts the build
+        assert any(w.startswith("Added to the copy of MyProc_customizecards.dat")
+                   for w in r["warnings"]), r["warnings"]
+    assert (cards / "MyProc_customizecards.dat").read_text() == LQ_CUSTOMIZE
+    print("[OK] test_stale_mass_line_is_fixed_in_the_copy")
+
+
+def test_stale_mass_line_refusals_write_nothing(tmp_path: Path):
+    """
+    Cards inside genproductions cannot be changed by the tool: refused, with
+    the line to add, unless allow_stale_mass_line. A card that sets the MASS
+    entry to another value than the parameter is refused either way.
+    """
+    mg5 = _fake_genproductions(tmp_path)
+    cards = _lq_cards(tmp_path, mg5)               # inside the tree
+    args = dict(process_name="MyProc", cards_dir=str(cards),
+                genproductions_dir=str(tmp_path / "genproductions"),
+                scram_arch="el8_amd64_gcc10", build_dir=str(tmp_path / "build"))
+    out = GridpackBuildTool(base_directory=str(tmp_path)).execute(**args)
+    assert "MASS block would keep the model default" in out, out
+    assert "`set param_card mass 9000005 1000.0`" in out and "Nothing was written" in out
+    assert (cards / "MyProc_customizecards.dat").read_text() == LQ_CUSTOMIZE
+    assert not (tmp_path / "build").exists()
+    r = json.loads(GridpackBuildTool(base_directory=str(tmp_path)).execute(
+        **dict(args, allow_stale_mass_line=True)))
+    assert r["status"] == "ok" and "customizecards_added" not in r, r
+    assert any(w.startswith("allow_stale_mass_line=True") for w in r["warnings"])
+
+    other = _lq_cards(tmp_path, tmp_path / "work",
+                      LQ_CUSTOMIZE + "set param_card mass 9000005 900.0\n")
+    args2 = dict(args, cards_dir=str(other), build_dir=str(tmp_path / "build2"))
+    out = GridpackBuildTool(base_directory=str(tmp_path)).execute(**args2)
+    assert "two different masses for one particle" in out, out
+    assert "MASS 9000005 is set to 900.0" in out and "Nothing was written" in out
+    assert not (tmp_path / "build2").exists()
+    # its copy would go to genproductions/.../cards/MyProc: still the first card set
+    assert (cards / "MyProc_customizecards.dat").read_text() == LQ_CUSTOMIZE
+    print("[OK] test_stale_mass_line_refusals_write_nothing")
 
 
 def test_tool_launch_dir_covers_local_model(tmp_path: Path):
@@ -833,6 +940,7 @@ def test_stale_derived_mass_is_reported(tmp_path: Path):
     tool._add_params_check(result, str(cards), warnings)
     assert len(warnings) == 1 and "inconsistent" in warnings[0]
     assert "MASS 9000005 is 650.0" in warnings[0] and "ms1, which is 1000.0" in warnings[0]
+    assert "Fix: add `set param_card mass 9000005 1000.0`" in warnings[0], warnings[0]
     print("[OK] test_stale_derived_mass_is_reported")
 
 
@@ -854,6 +962,61 @@ def _fake_build_container(tmp_path: Path, mg5: Path, tarball_src: Path) -> dict:
             # what the real script leaves behind: <name>/<name>_gridpack
             "FAKE_PROCDIR": str(mg5 / "MyProc" / "MyProc_gridpack"),
             "FAKE_TARBALL": str(mg5 / "MyProc_el8_amd64_gcc10_CMSSW_12_4_8_tarball.tar.xz")}
+
+
+def test_a_build_without_the_mass_line_is_not_reused(tmp_path: Path):
+    """
+    The LPC case: a finished build whose card copy lacked the MASS line (here
+    because the model could not be read then). Once the tool adds the line,
+    the cards MG5 reads differ, so that build is not reported as this one:
+    the call is refused as an earlier build in the way, and rebuild=True
+    starts a new one.
+    """
+    import time
+    mg5 = _fake_genproductions(tmp_path)
+    cards = _lq_cards(tmp_path, tmp_path / "work")
+    particles = tmp_path / "models" / "LO_LQ_S1" / "particles.py"
+    kept = particles.read_text()
+    particles.unlink()
+    src = _gridpack_tarball(tmp_path / "prepared.tar.xz", BUILT_PARAM_CARD)
+    env = _fake_build_container(tmp_path, mg5, src)
+    saved = {k: os.environ.get(k) for k in env}
+    os.environ.update(env)
+    args = dict(process_name="MyProc", cards_dir=str(cards),
+                genproductions_dir=str(tmp_path / "genproductions"),
+                scram_arch="el8_amd64_gcc10", run_build=True, background=True,
+                build_dir=str(tmp_path / "build"))
+
+    def call(**extra):
+        return GridpackBuildTool(base_directory=str(tmp_path)).execute(**dict(args, **extra))
+
+    try:
+        r = json.loads(call())
+        assert r["build"] == "started" and "customizecards_added" not in r, r
+        assert any("Could not read the model's mass parameters" in w for w in r["warnings"])
+        for _ in range(100):
+            r = json.loads(call())
+            if r["build"] != "running":
+                break
+            time.sleep(0.1)
+        assert r["build"] == "finished", r
+        particles.write_text(kept)
+        out = call()
+        assert out.startswith("Error") and "earlier build is in the way" in out, out
+        r = json.loads(call(rebuild=True))
+        assert r["build"] == "started" and "cards changed" in r["note"], r
+        assert r["customizecards_added"] == ["set param_card mass 9000005 1000.0"]
+        for _ in range(100):
+            r = json.loads(call(rebuild=True))
+            if r["build"] != "running":
+                break
+            time.sleep(0.1)
+        assert r["build"] == "finished", r
+        assert (tmp_path / "runs").read_text().count("started") == 2
+    finally:
+        for k, v in saved.items():
+            os.environ.pop(k, None) if v is None else os.environ.__setitem__(k, v)
+    print("[OK] test_a_build_without_the_mass_line_is_not_reused")
 
 
 def test_finished_build_reports_a_param_mismatch(tmp_path: Path):
@@ -1128,6 +1291,7 @@ def test_earlier_build_is_moved_aside_not_deleted(tmp_path: Path):
 def main():
     simple = [
         test_poll_after_grows_with_the_run,
+        test_mass_parameters_are_read_from_the_ufo,
         test_container_for_arch,
         test_old_toolchain_arch_warns_about_python,
         test_proc_card_model_path,
@@ -1146,6 +1310,9 @@ def main():
         test_cards_are_synced_not_merely_copied,
         test_tool_copies_outside_cards_and_goes_relative,
         test_tool_launch_dir_covers_local_model,
+        test_stale_mass_line_is_fixed_in_the_copy,
+        test_stale_mass_line_refusals_write_nothing,
+        test_a_build_without_the_mass_line_is_not_reused,
         test_tool_warns_on_missing_model,
         test_restriction_suffix_is_not_part_of_the_path,
         test_launch_dir_includes_genproductions_root,

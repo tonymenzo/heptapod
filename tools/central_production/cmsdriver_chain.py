@@ -674,6 +674,12 @@ class CMSDriverChainTool(BaseTool):
         "same arguments to see 'running' or 'finished' with the cfgs checked "
         "('elsewhere' when it was started on another node).",
     )
+    rerun: bool = RuntimeField(
+        default=False,
+        description="With background=True: run again a chain whose earlier run "
+        "here ended (finished, failed or lost), after fixing what made it fail. "
+        "Without it that run is only reported. Never needed to follow a live run.",
+    )
     allow_gridpack_arch_mismatch: bool = RuntimeField(
         default=False,
         description="Use the fragment's gridpack even though it was built for "
@@ -774,14 +780,27 @@ class CMSDriverChainTool(BaseTool):
         warnings = trim_warnings + warnings
         groups = _group_by_release(cfgs)
 
-        if any(c["needs_fragment"] for c in cfgs) and not fragment_path:
-            warnings.append(
-                "The root step needs a fragment but fragment_path was not "
-                "given; the generated command has a FRAGMENT.py placeholder. "
-                "Fetch McM's with get_fragment and edit it -- an unfiltered "
-                "reproduction means removing its ProductionFilterSequence "
-                "filters, not just its cuts."
-            )
+        root = next((c for c in cfgs if c["needs_fragment"]), None)
+        if root is not None and not fragment_path:
+            # The command then names the chain's own fragment, McM's file name
+            # (Configuration/GenProduction/python/<prepid>-fragment.py), which
+            # is not in the release area: cmsDriver stops on it. Seen at LPC:
+            # the agent read that error as a problem with the hyphens.
+            named = root.get("fragment_path") or "FRAGMENT.py"
+            why = (f"The root step ({root['tier']}) needs a generator fragment, and "
+                   "fragment_path was not given, so its cmsDriver command would "
+                   f"name {named}: the chain's fragment from McM, which this tool "
+                   "does not fetch or copy, so cmsDriver cannot load it.")
+            fix = ("Pass fragment_path=<the file GenFragmentTool wrote> (its "
+                   "output_path), with the same other arguments. To reproduce "
+                   "the official sample, GenFragmentTool(mcm_prepid=...) fetches "
+                   "McM's fragment; an unfiltered reproduction then means removing "
+                   "its ProductionFilterSequence filters, not just its cuts.")
+            if self.run or self.background:
+                return self.format_error(
+                    error="No fragment for the root step",
+                    reason=why, context="Nothing was written.", suggestion=fix)
+            warnings.append(why + " " + fix)
 
         missing_release = [c["tier"] for c in cfgs if not c["cmssw_release"]]
         if missing_release:
@@ -883,11 +902,24 @@ class CMSDriverChainTool(BaseTool):
         # Before anything is written: bash reads a script as it runs, so
         # rewriting make_cfgs.sh under a running one changes what it does.
         # Seen at LPC: a refused call rewrote it, and the run then in
-        # progress wrote only the GS cfg of five.
+        # progress wrote only the GS cfg of five. Checked in every mode: a
+        # later call without background=True (only writing the script) also
+        # rewrote it under a running one, which died after two cfgs of five
+        # with "ded: command not found", a fragment of the new script.
         stem = os.path.join(work_dir, os.path.splitext(self.script_name)[0])
         sig = _bg_signature(script_text + command)
-        st = _bg_state(stem) if self.background else {"state": "none"}
-        if st["state"] in ("running", "elsewhere") and st.get("sig") not in (None, sig):
+        st = _bg_state(stem)
+        live = st["state"] in ("running", "elsewhere")
+        if live and self.run and not self.background:
+            where = f" on {st['host']}" if st["state"] == "elsewhere" else ""
+            return self.format_error(
+                error="A cfg run is in progress",
+                reason=f"pid {st['pid']}{where} is writing cfgs in this work_dir; "
+                       "run=True would start a second one beside it.",
+                context="Nothing was written.",
+                suggestion="Follow it with background=True and the arguments it was "
+                           "started with.")
+        if live and st.get("sig") not in (None, sig):
             where = f" on {st['host']}" if st["state"] == "elsewhere" else ""
             return self.format_error(
                 error="Another cfg run is in progress",
@@ -937,6 +969,15 @@ class CMSDriverChainTool(BaseTool):
             expected = [os.path.join(work_dir, g["cmssw_release"], "src", c["python_filename"])
                         for g in groups for c in g["cfgs"]]
 
+            # A failure is reported once before rerun=True may start the chain
+            # again: an agent that keeps rerun=True in "the same arguments"
+            # would otherwise restart a failing run each time it ended
+            # without ever seeing why.
+            seen_marker = stem + ".failure_reported"
+            ended_failed = (st["state"] == "finished" and st.get("sig") == sig and (
+                st.get("returncode") not in (0, None)
+                or any(not os.path.isfile(x) for x in expected)))
+
             def _report(returncode):
                 missing = [os.path.relpath(x, work_dir) for x in expected if not os.path.isfile(x)]
                 result.update(executed=True, returncode=returncode, log=_bg_paths(stem)["log"],
@@ -944,8 +985,14 @@ class CMSDriverChainTool(BaseTool):
                 if missing:
                     result["cfgs_missing"] = missing
                 if returncode not in (0, None) or missing:
+                    if self.background:
+                        with open(seen_marker, "w") as fh:
+                            fh.write(sig + "\n")
                     result["log_tail"] = _bg_tail(stem, 25)
-                    warnings.append("cfg writing failed: see log_tail and the log.")
+                    warnings.append(
+                        "cfg writing failed: see log_tail and the log. Fix the cause, "
+                        "then call again with the same arguments and rerun=True "
+                        "(with background=True) to run it again.")
 
             if self.background:
                 if st["state"] == "elsewhere":
@@ -956,13 +1003,23 @@ class CMSDriverChainTool(BaseTool):
                                     f"{_bg_paths(stem)['pid']}.")
                 elif st["state"] == "running":
                     result.update(run_state="running", pid=st["pid"], log_tail=_bg_tail(stem))
-                elif st["state"] == "finished" and st.get("sig") == sig:
+                elif st["state"] == "finished" and st.get("sig") == sig and not (
+                        self.rerun and ended_failed and os.path.exists(seen_marker)):
                     result["run_state"] = "finished"
                     _report(st["returncode"])
-                elif st["state"] == "lost" and st.get("sig") == sig:
+                    if self.rerun and not ended_failed:
+                        warnings.append("rerun=True had nothing to do: this run "
+                                        "succeeded. Drop rerun.")
+                elif st["state"] == "lost" and st.get("sig") == sig and not self.rerun:
                     result.update(run_state="lost", log_tail=_bg_tail(stem))
-                    warnings.append(f"{st['reason']}. Remove {_bg_paths(stem)['pid']} to run again.")
+                    warnings.append(f"{st['reason']}. Call again with rerun=True to "
+                                    "run it again.")
                 else:
+                    if st["state"] in ("finished", "lost") and st.get("sig") == sig:
+                        warnings.append("rerun=True: running the chain again; the "
+                                        "earlier run's log is replaced.")
+                    if os.path.exists(seen_marker):
+                        os.remove(seen_marker)
                     result.update(run_state="started", pid=_bg_start(command, launch_dir, stem, sig))
             else:
                 with open(_bg_paths(stem)["log"], "w") as log:

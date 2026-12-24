@@ -79,8 +79,20 @@ CARDS`; do not shower that gridpack. Changed cards are a new build: call again
 with `rebuild=True` and it starts one. It also checks the card against itself: a derived entry
 such as `9000005 6.500000e+02 # s1m13 : ms1` must equal the parameter it names.
 MG5 2.9.18 left that MASS line at the default after `set param_card LQPARAM 1
-1000.0`; the events were at 1000 GeV, and `bsm_particles` reports the
-parameter's value, with the stale line as `mass_line_gev`.
+1000.0`: its "Update the dependent parameter" step skips a mass that is an
+external parameter of another block. The events were at 1000 GeV, but CMSSW
+hands the LHE header's SLHA block to Pythia (`LHAupLesHouches.cc`), and
+Pythia set m0 = 650 GeV for the S1. The S1s kept their LHE masses (CMSSW_12_4's
+Pythia 8.306 on 200 events); a particle Pythia makes or decays itself would
+not. `SLHA:readFrom = 0` is no way out: Pythia then does not know 9000005 and
+every event fails. So before a build the tool reads the model (an absolute
+`import model` path) and, when the customizecards sets such a parameter, adds
+`set param_card mass <pdg> <value>` to its copy of the card. MG5 accepts it,
+noting that it ignores that entry, and writes the value. It refuses a card
+that sets that MASS entry to another value, and cards inside genproductions,
+which it does not change (`allow_stale_mass_line` overrides). A model it
+cannot read leaves the check to `params_check` after the build, whose
+`inconsistent` names the line to add.
 
 The param_card that counts is the one inside the tarball,
 `process/madevent/Cards/param_card.dat`, which `params_check` reads. The

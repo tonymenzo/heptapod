@@ -234,12 +234,24 @@ def test_tool_accepts_full_mcm_json(tmp_path: Path):
 
 
 def test_tool_warns_without_fragment(tmp_path: Path):
-    """A root step needing a fragment must not silently emit a placeholder."""
+    """
+    A root step needing a fragment must not silently name one that is not
+    there. Writing the script only: a warning naming the file the command
+    would load. Running it: refused before anything is written (seen at LPC:
+    cmsDriver stopped on McM's fragment name and the agent blamed its
+    hyphens).
+    """
     tool = CMSDriverChainTool(base_directory=str(tmp_path))
     r = json.loads(tool.execute(steps=_real_steps(), prefix="MySig"))
     joined = " ".join(r["warnings"])
-    assert "fragment" in joined.lower()
+    assert "fragment_path was not given" in joined and "GenFragmentTool" in joined
     assert "ProductionFilterSequence" in joined      # says WHY editing matters
+    for mode in ({"run": True}, {"background": True}):
+        out = CMSDriverChainTool(base_directory=str(tmp_path)).execute(
+            steps=_real_steps(), prefix="MySig", work_dir="wf", **mode)
+        assert out.startswith("Error") and "No fragment for the root step" in out, out
+        assert "Nothing was written" in out and "fragment_path=" in out
+        assert not (tmp_path / "wf").exists()
     print("[OK] test_tool_warns_without_fragment")
 
 
@@ -366,7 +378,8 @@ def _fake_cms_bin(root: Path) -> Path:
                      's=$2; shift 2; exec bash <(sed "s#^source /cvmfs/.*#:#" "$s") "$@"\n',
         "cmsrel": 'mkdir -p "$1/src"\n',
         "scram": '[ "$1" = runtime ] && echo true; exit 0\n',
-        "cmsDriver.py": 'while [ $# -gt 0 ]; do [ "$1" = --python_filename ] && f=$2; shift; done\n'
+        "cmsDriver.py": '[ -n "${FAKE_FAIL:-}" ] && [ -e "$FAKE_FAIL" ] && exit 1\n'
+                        'while [ $# -gt 0 ]; do [ "$1" = --python_filename ] && f=$2; shift; done\n'
                         'echo "import FWCore.ParameterSet.Config as cms" > "$f"\n',
     }
     for name, body in stubs.items():
@@ -414,6 +427,22 @@ def test_run_and_background_write_the_cfgs(tmp_path: Path):
         assert script.read_text() == script_text
         assert script.stat().st_mtime_ns == script_mtime
         pid_file.write_text(mine)
+        # Without background=True too: a call that only writes the script, or
+        # runs it in the foreground, must not touch a running one (seen at
+        # LPC: such a call rewrote it and the run died after two cfgs).
+        out = CMSDriverChainTool(base_directory=str(tmp_path)).execute(
+            work_dir="w2", **other)
+        assert out.startswith("Error") and "Another cfg run is in progress" in out, out
+        out = CMSDriverChainTool(base_directory=str(tmp_path)).execute(
+            work_dir="w2", run=True, **args)
+        assert out.startswith("Error") and "second one beside it" in out, out
+        assert script.read_text() == script_text
+        assert script.stat().st_mtime_ns == script_mtime
+        # The same chain, only writing: allowed, and nothing changes.
+        r = json.loads(CMSDriverChainTool(base_directory=str(tmp_path)).execute(
+            work_dir="w2", **args))
+        assert r["status"] == "ok" and script.stat().st_mtime_ns == script_mtime, r
+        pid_file.write_text(mine)
         (tmp_path / "go").touch()
         for _ in range(100):
             r = json.loads(CMSDriverChainTool(base_directory=str(tmp_path)).execute(
@@ -429,6 +458,67 @@ def test_run_and_background_write_the_cfgs(tmp_path: Path):
             else:
                 os.environ[k] = v
     print("[OK] test_run_and_background_write_the_cfgs")
+
+
+def test_failed_run_is_rerun_once_reported(tmp_path: Path):
+    """
+    A background run that failed is reported; rerun=True then runs it again.
+    Kept in the follow-up calls, rerun=True does not restart a failing run
+    before its failure has been reported, and does nothing to one that
+    succeeded. (At LPC a failed run could only be retried by deleting its
+    pid file by hand.)
+    """
+    import os, time
+    (tmp_path / "lhe.py").write_text(LHE_FRAGMENT)
+    b = _fake_cms_bin(tmp_path)
+    fail = tmp_path / "fail"
+    saved = {k: os.environ.get(k) for k in ("PATH", "FAKE_GO", "FAKE_FAIL")}
+    os.environ["PATH"] = f"{b}:{os.environ['PATH']}"
+    os.environ.pop("FAKE_GO", None)
+    os.environ["FAKE_FAIL"] = str(fail)
+    args = dict(steps=_real_steps(), prefix="X", fragment_path="lhe.py", final_tier="AOD",
+                work_dir="w", background=True)
+
+    def call(**kw):
+        return json.loads(CMSDriverChainTool(base_directory=str(tmp_path)).execute(
+            **dict(args, **kw)))
+
+    def follow(**kw):
+        for _ in range(100):
+            r = call(**kw)
+            if r["run_state"] != "running":
+                return r
+            time.sleep(0.1)
+        return r
+
+    try:
+        fail.touch()
+        assert call()["run_state"] == "started"
+        r = follow()
+        assert r["run_state"] == "finished" and r["returncode"] != 0, r
+        assert any("rerun=True" in w for w in r["warnings"]), r
+        r = follow()                          # without rerun: reported again
+        assert r["run_state"] == "finished" and r["returncode"] != 0, r
+        r = call(rerun=True)                  # still failing: started again
+        assert r["run_state"] == "started", r
+        assert any(w.startswith("rerun=True: running the chain again") for w in r["warnings"])
+        r = follow(rerun=True)                # its failure is shown, not restarted
+        assert r["run_state"] == "finished" and r["returncode"] != 0, r
+        fail.unlink()                         # the cause fixed
+        r = call(rerun=True)
+        assert r["run_state"] == "started", r
+        r = follow(rerun=True)
+        assert r["run_state"] == "finished" and r["returncode"] == 0 and r["cfgs_written"] == 3, r
+        r = call(rerun=True)                  # succeeded: nothing to rerun
+        assert r["run_state"] == "finished", r
+        assert any(w.startswith("rerun=True had nothing to do") for w in r["warnings"]), r
+    finally:
+        for k, v in saved.items():
+            if v is None:
+                os.environ.pop(k, None)
+            else:
+                os.environ[k] = v
+    print("[OK] test_failed_run_is_rerun_once_reported")
 
 
 def test_ended_run_is_not_reported_running(tmp_path: Path):
@@ -610,6 +700,7 @@ def main():
         test_final_tier_and_no_pileup,
         test_run_and_background_write_the_cfgs,
         test_ended_run_is_not_reported_running,
+        test_failed_run_is_rerun_once_reported,
         test_run_refused_without_the_wrapper,
         test_tool_rejects_bad_input,
         test_chain_file_replaces_copied_steps,

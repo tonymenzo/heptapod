@@ -144,6 +144,21 @@ CMSSW_12_4_8, a release that does not exist for it.
   while one runs is refused. Follow it from the node that started it: the
   pid file records the host, and from another node (`cmslpc-el8` and
   `lxplus` are aliases over many) the state is `elsewhere`, with that host.
+  While a run is live, every call with other arguments is refused, with or
+  without `background`: bash reads `make_cfgs.sh` as it runs, and at LPC a
+  call that only rewrote the script (no `background`, no `fragment_path`)
+  killed the run after two cfgs of five (`ded: command not found`). Follow a
+  run with exactly the arguments that started it, `fragment_path` included.
+  A run that ended with cfgs missing is reported, with the log's tail, each
+  time it is followed; fix the cause and call again with `rerun=True` to run
+  it again. Never delete the pid file by hand.
+- **`fragment_path`** is required to run a chain whose root step needs a
+  fragment (`LHE,GEN,SIM` or `GEN,SIM`): pass GenFragmentTool's
+  `output_path`. Without it the command would name McM's own fragment file,
+  `Configuration/GenProduction/python/<prepid>-fragment.py`, which is not in
+  the release area, so `run` and `background` are refused. An import error
+  from cmsDriver naming `Configuration.GenProduction.<prepid>-fragment` means
+  that file is missing; the hyphens in the name are not the problem.
 
 ## 2. One chained request is not one cmsDriver call
 
