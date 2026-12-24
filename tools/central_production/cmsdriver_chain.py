@@ -817,8 +817,12 @@ class CMSDriverChainTool(BaseTool):
                     return self.format_error(
                         error="Gridpack will not run in this chain",
                         reason=problem, context="Nothing was written.",
-                        suggestion=(f"Rebuild the gridpack with GridpackBuildTool("
-                                    f"scram_arch={cfgs[0]['scram_arch']!r}), test it, "
+                        suggestion=("Rebuild the gridpack with GridpackBuildTool("
+                                    "run_period=<this chain's period>, rebuild=True), "
+                                    "leaving scram_arch out: it builds with "
+                                    "genproductions' own arch for "
+                                    f"EL{os_generation(cfgs[0]['scram_arch'])}, not "
+                                    f"necessarily {cfgs[0]['scram_arch']}. Test it "
                                     "and remake the fragment; allow_gridpack_arch_mismatch"
                                     "=True only if you know it runs."))
                 if problem:

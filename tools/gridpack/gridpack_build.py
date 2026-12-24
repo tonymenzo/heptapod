@@ -28,6 +28,7 @@ import shlex
 import socket
 import shutil
 import subprocess
+import time
 from typing import Any, Dict, List, Optional, Tuple
 
 from orchestral.tools.base.tool import BaseTool
@@ -35,6 +36,8 @@ from orchestral.tools.base.field_utils import RuntimeField, StateField
 
 from tools.background import has_exited
 from tools.cms_container import CMS_COMMON, container_command
+from tools.gridpack_records import os_generation
+from tools.run_periods import RUN_PERIODS, describe_run_periods, resolve_run_period
 
 SCHEMA_VERSION = "gridpack-build-1.0"
 
@@ -99,6 +102,63 @@ def _container_for_arch(scram_arch: str) -> Optional[str]:
     if not scram_arch:
         return None
     return _ARCH_CONTAINER.get(scram_arch.split("_", 1)[0])
+
+
+# ---- what the genproductions checkout does on each OS ---------------------
+# gridpack_generation.sh takes the CMSSW release (and, without $5, the
+# SCRAM_ARCH) from the OS it runs on, which inside the container is the OS of
+# the arch. From genproductions a7fbf78a (2026-01-30):
+#
+#     export SYSTEM_RELEASE=`cat /etc/redhat-release`
+#     ...
+#     if [ -n "$6" ]; then
+#         cmssw_version=${6}
+#     else
+#         if [[ $SYSTEM_RELEASE == *"release 7"* ]]; then
+#             cmssw_version=CMSSW_12_4_8
+#         elif [[ $SYSTEM_RELEASE == *"release 8"* ]]; then
+#             cmssw_version=CMSSW_12_4_8
+#         elif [[ $SYSTEM_RELEASE == *"release 9"* ]]; then
+#             cmssw_version=CMSSW_13_2_9
+#         else
+#             echo "No default CMSSW for current OS!"
+#
+# and the same shape for scram_arch (el8 -> el8_amd64_gcc10, el9 ->
+# el9_amd64_gcc11). The tool passes the arch as $5 and no $6, so the release
+# always comes from this table. A checkout of 2023-08-02 (21a9fc70d) knows
+# only release 6 and 7: under cmssw-el8 it stops with "No default CMSSW for
+# current OS!", which is how a build at LPC ended up switched to el9.
+_OS_DEFAULT_RE = re.compile(
+    r'\*"release\s+(\d+)"\*\s*\]\]\s*;?\s*then\s*\n\s*(scram_arch|cmssw_version)=(\S+)')
+
+# a7fbf78a's per-OS default arch, used only when the script cannot be read.
+_DEFAULT_ARCH_FOR_OS: Dict[int, str] = {
+    7: "slc7_amd64_gcc10", 8: "el8_amd64_gcc10", 9: "el9_amd64_gcc11"}
+
+
+def _os_defaults(script_text: str) -> Dict[str, Dict[int, str]]:
+    """
+    The per-OS defaults gridpack_generation.sh sets, read from the script:
+    {"scram_arch": {8: "el8_amd64_gcc10", ...}, "cmssw_version": {8:
+    "CMSSW_12_4_8", ...}}. An empty dict where the script has no such table.
+    """
+    out: Dict[str, Dict[int, str]] = {"scram_arch": {}, "cmssw_version": {}}
+    for release, var, value in _OS_DEFAULT_RE.findall(script_text or ""):
+        out[var].setdefault(int(release), value)
+    return out
+
+
+CVMFS_CMS = "/cvmfs/cms.cern.ch"
+
+
+def _release_on_cvmfs(scram_arch: str, release: str,
+                      cvmfs: Optional[str] = None) -> Optional[bool]:
+    """Whether /cvmfs has `release` for `scram_arch`; None without /cvmfs."""
+    cvmfs = cvmfs or CVMFS_CMS
+    if not os.path.isdir(cvmfs):
+        return None
+    return any(os.path.isdir(os.path.join(cvmfs, scram_arch, "cms", kind, release))
+               for kind in ("cmssw", "cmssw-patch"))
 
 
 def _proc_card_model_path(proc_card_text: str) -> Optional[str]:
@@ -812,6 +872,14 @@ class GridpackBuildTool(BaseTool):
         proc card -- because only the cwd is bind-mounted;
       * picks the `cmssw-elN` wrapper matching SCRAM_ARCH, and refuses an arch
         it does not recognize rather than guessing;
+      * takes SCRAM_ARCH from run_period when it is not given, and refuses
+        one for a newer OS than that period's chain starts on;
+      * reads the per-OS default CMSSW release from the checkout's own
+        gridpack_generation.sh, and refuses a checkout that has none for the
+        arch's OS (it would stop with "No default CMSSW for current OS!");
+      * refuses to start next to an earlier build of the process (its process
+        directory stops the script, its tarball would be overwritten) and,
+        with rebuild=True, moves that build aside instead of deleting it;
       * refuses a card the script would skip: it reads each card under one
         fixed name (<process_name>_customizecards.dat, not
         _customize_card.dat), and a misnamed one is ignored without a word;
@@ -835,9 +903,12 @@ class GridpackBuildTool(BaseTool):
             under any other <process_name>_ name is refused.
         expect_params: optional {"LQPARAM 1": 1000.0} or {"MS1": 1000.0},
             checked against the built param_card as well.
-        genproductions_dir: clone root, or its bin/MadGraph5_aMCatNLO subdir.
+        genproductions_dir: clone root, or its bin/MadGraph5_aMCatNLO subdir;
+            default the genproductions_path config.
+        run_period: the Run 3 period the gridpack is for; sets scram_arch.
         scram_arch: must match the release the gridpack will be showered in
             (pitfall P6) -- LHE generation is compiled, not portable.
+        rebuild: move an earlier build of the process aside and start again.
     """
 
     # ======================== Runtime fields ======================== #
@@ -856,12 +927,40 @@ class GridpackBuildTool(BaseTool):
     genproductions_dir: Optional[str] = RuntimeField(
         default=None,
         description="genproductions clone root, or its "
-        "bin/MadGraph5_aMCatNLO subdirectory.",
+        "bin/MadGraph5_aMCatNLO subdirectory. Default: the configured "
+        "genproductions_path. A checkout whose gridpack_generation.sh has no "
+        "default CMSSW for the arch's OS is refused.",
     )
-    scram_arch: str = RuntimeField(
-        default="el8_amd64_gcc10",
+    scram_arch: Optional[str] = RuntimeField(
+        default=None,
         description="SCRAM_ARCH to build under; selects the cmssw-elN "
-        "container. Must match the showering release.",
+        "container. Default: genproductions' own arch for the OS run_period's "
+        "chain starts on (el8_amd64_gcc10 for every Run 3 period), else "
+        "el8_amd64_gcc10. Pass run_period rather than an arch: a gridpack "
+        "built for a newer OS than the chain does not run in it.",
+    )
+    run_period: Optional[str] = RuntimeField(
+        default=None,
+        description="Run 3 period the gridpack is for: 2022, 2022EE, 2023, "
+        "2023BPix or 2024 (or the campaign, e.g. Run3Summer22EE). Sets the "
+        "default scram_arch, and a scram_arch for a newer OS than that "
+        "period's chain is refused.",
+    )
+    allow_gridpack_arch_mismatch: bool = RuntimeField(
+        default=False,
+        description="Build for a newer OS than run_period's chain anyway. The "
+        "gridpack sets up its own build arch inside the job, and an el9 one "
+        "failed in an el8 job at LPC (libcrypt.so.2 missing): leave False.",
+    )
+    rebuild: bool = RuntimeField(
+        default=False,
+        description="Start over when an earlier build of this process is in "
+        "the way: its process directory, log and tarball for this arch are "
+        "moved into <process_name>.previous-<time>/ next to them (nothing is "
+        "deleted) before the build starts. Without it such a build is "
+        "refused: gridpack_generation.sh stops on an existing process "
+        "directory, and would overwrite the tarball. Following a running or "
+        "finished background build is not affected.",
     )
     queue: str = RuntimeField(
         default="local",
@@ -907,6 +1006,12 @@ class GridpackBuildTool(BaseTool):
     base_directory: str = StateField(
         description="Base sandbox directory for file operations"
     )
+    genproductions_path: Optional[str] = StateField(
+        default=None,
+        description="genproductions clone from the toolkit config "
+        "(tb config set heptapod genproductions_path <dir>); "
+        "genproductions_dir overrides it.",
+    )
     # ================================================================ #
 
     def _setup(self):
@@ -917,19 +1022,119 @@ class GridpackBuildTool(BaseTool):
         if self.verify_log:
             return self._verify_only()
 
-        missing = [n for n in ("process_name", "cards_dir", "genproductions_dir")
-                   if not getattr(self, n)]
+        warnings: List[str] = []
+        genprod_in = self.genproductions_dir or self.genproductions_path
+        missing = [n for n in ("process_name", "cards_dir") if not getattr(self, n)]
+        if not genprod_in:
+            missing.append("genproductions_dir (or the genproductions_path "
+                           "config: tb config set heptapod genproductions_path "
+                           "<clone>)")
         if missing:
             return self.format_error(
                 error="Missing required input",
                 reason=f"{', '.join(missing)} must be provided.",
             )
 
-        container = _container_for_arch(self.scram_arch)
+        # A relative path is under the sandbox: since 3.15 heptapod passes an
+        # absolute path inside base_directory to the tool as a relative one.
+        genprod = os.path.realpath(os.path.join(self.base_directory, genprod_in))
+        genprod_from = ("genproductions_dir" if self.genproductions_dir
+                        else "the genproductions_path config")
+        if self.genproductions_dir and self.genproductions_path:
+            configured = os.path.realpath(os.path.join(self.base_directory,
+                                                       self.genproductions_path))
+            sub = os.sep + os.path.join("bin", "MadGraph5_aMCatNLO")
+
+            def root(p: str) -> str:
+                return p[:-len(sub)] if p.endswith(sub) else p
+            if root(configured) != root(genprod):
+                warnings.append(
+                    f"genproductions_dir {genprod} is used, not the configured "
+                    f"genproductions_path {configured}. Leave genproductions_dir "
+                    "out to use the configured checkout.")
+        genprod_root = genprod
+        mg5_dir = os.path.join(genprod, "bin", "MadGraph5_aMCatNLO")
+        if not os.path.isdir(mg5_dir):
+            # Caller may have passed the MG5 subdir directly; recover the root,
+            # which is what has to be visible inside the container.
+            if os.path.isfile(os.path.join(genprod, "gridpack_generation.sh")):
+                mg5_dir = genprod
+                parent = os.path.dirname(os.path.dirname(genprod))
+                if os.path.isdir(os.path.join(parent, "Utilities")):
+                    genprod_root = parent
+            else:
+                return self.format_error(
+                    error="genproductions not found",
+                    reason=f"No gridpack_generation.sh under {genprod!r} "
+                           f"(from {genprod_from}).",
+                    suggestion="Pass the clone root or its "
+                               "bin/MadGraph5_aMCatNLO subdirectory.",
+                )
+        gen_script = os.path.join(mg5_dir, "gridpack_generation.sh")
+        try:
+            with open(gen_script, errors="replace") as fh:
+                gen_text = fh.read()
+        except OSError:
+            gen_text = ""
+        os_defaults = _os_defaults(gen_text)
+
+        # --- SCRAM_ARCH: from run_period, checked against its chain --------
+        period = None
+        if self.run_period:
+            period = resolve_run_period(self.run_period)
+            if period is None:
+                return self.format_error(
+                    error="Unknown run_period",
+                    reason=f"{self.run_period!r} is not a known Run 3 period.",
+                    context=f"Known: {describe_run_periods()}.",
+                    suggestion="Pass one of these, or leave run_period out "
+                               "and give scram_arch.")
+        chain_arch = RUN_PERIODS[period]["first_step_scram_arch"] if period else None
+        chain_os = os_generation(chain_arch)
+        if self.scram_arch:
+            arch, arch_from = self.scram_arch, "scram_arch"
+        elif period:
+            arch = (os_defaults["scram_arch"].get(chain_os)
+                    or _DEFAULT_ARCH_FOR_OS[chain_os])
+            arch_from = (f"run_period {period}: its chain starts on {chain_arch}, "
+                         f"and this is genproductions' arch for EL{chain_os}")
+        else:
+            arch, arch_from = "el8_amd64_gcc10", "default"
+        arch_os = os_generation(arch)
+        if period and arch_os is not None and arch_os > chain_os:
+            mismatch = (
+                f"scram_arch {arch} is for EL{arch_os}, but the {period} chain "
+                f"starts on {chain_arch}. The gridpack's runcmsgrid.sh sets up "
+                f"{arch} inside the job, and at LPC an el9 gridpack in an el8 "
+                "job stopped with 'python3: error while loading shared "
+                "libraries: libcrypt.so.2' and no events.")
+            if not self.allow_gridpack_arch_mismatch:
+                return self.format_error(
+                    error="Gridpack would not run in this run period",
+                    reason=mismatch,
+                    context="Nothing was written.",
+                    suggestion=f"Leave scram_arch out (run_period gives "
+                               f"{os_defaults['scram_arch'].get(chain_os) or _DEFAULT_ARCH_FOR_OS[chain_os]}), "
+                               "or pass allow_gridpack_arch_mismatch=True to "
+                               "build it anyway.")
+            warnings.append("allow_gridpack_arch_mismatch=True: " + mismatch)
+        elif period and arch_os is not None and arch_os < chain_os:
+            warnings.append(
+                f"scram_arch {arch} is for an older OS than the {period} chain "
+                f"({chain_arch}). Leave scram_arch out to build for EL{chain_os}.")
+        elif not period and arch_os is not None and arch_os > max(
+                os_generation(i["first_step_scram_arch"]) for i in RUN_PERIODS.values()):
+            warnings.append(
+                f"No Run 3 production chain starts on EL{arch_os} (all of "
+                f"{', '.join(RUN_PERIODS)} start on EL8), so a gridpack built "
+                f"for {arch} will not run in them. Pass run_period to build "
+                "for the chain.")
+
+        container = _container_for_arch(arch)
         if container is None:
             return self.format_error(
                 error="Unrecognized SCRAM_ARCH",
-                reason=f"No container known for {self.scram_arch!r}.",
+                reason=f"No container known for {arch!r}.",
                 context=f"Known prefixes: {', '.join(sorted(_ARCH_CONTAINER))}.",
                 suggestion="A mismatched arch fails at showering time, not "
                            "build time, so it is not guessed here.",
@@ -945,29 +1150,39 @@ class GridpackBuildTool(BaseTool):
                            "LPC or lxplus login node).",
             )
 
-        # A relative path is under the sandbox: since 3.15 heptapod passes an
-        # absolute path inside base_directory to the tool as a relative one.
-        genprod = os.path.realpath(os.path.join(self.base_directory,
-                                                self.genproductions_dir))
-        genprod_root = genprod
-        mg5_dir = os.path.join(genprod, "bin", "MadGraph5_aMCatNLO")
-        if not os.path.isdir(mg5_dir):
-            # Caller may have passed the MG5 subdir directly; recover the root,
-            # which is what has to be visible inside the container.
-            if os.path.isfile(os.path.join(genprod, "gridpack_generation.sh")):
-                mg5_dir = genprod
-                parent = os.path.dirname(os.path.dirname(genprod))
-                if os.path.isdir(os.path.join(parent, "Utilities")):
-                    genprod_root = parent
-            else:
-                return self.format_error(
-                    error="genproductions not found",
-                    reason=f"No gridpack_generation.sh under {genprod!r}.",
-                    suggestion="Pass the clone root or its "
-                               "bin/MadGraph5_aMCatNLO subdirectory.",
-                )
-
-        warnings: List[str] = []
+        # --- does this checkout know the container's OS? ------------------
+        known_os = os_defaults["cmssw_version"]
+        cmssw_release = known_os.get(arch_os) if arch_os is not None else None
+        if known_os and arch_os is not None and cmssw_release is None:
+            return self.format_error(
+                error="genproductions checkout does not support this OS",
+                reason=f"{gen_script} has a default CMSSW release only for OS "
+                       f"releases {', '.join(str(k) for k in sorted(known_os))}; "
+                       f"under {container} (EL{arch_os}) it stops with 'No "
+                       "default CMSSW for current OS!'.",
+                context=f"The checkout is from {genprod_from}. Nothing was written.",
+                suggestion="Use a current genproductions clone "
+                           "(https://github.com/cms-sw/genproductions) and set "
+                           "it once with tb config set heptapod "
+                           "genproductions_path <clone>. Do not change "
+                           "scram_arch to get past this.")
+        if not known_os:
+            warnings.append(
+                f"Could not read the per-OS default CMSSW release from "
+                f"{gen_script}, so whether it supports EL{arch_os} was not "
+                "checked.")
+        if cmssw_release and _release_on_cvmfs(arch, cmssw_release) is False:
+            paired = os_defaults["scram_arch"].get(arch_os)
+            return self.format_error(
+                error="CMSSW release not available for this arch",
+                reason=f"Under {container} gridpack_generation.sh runs `scram "
+                       f"project CMSSW {cmssw_release}` with SCRAM_ARCH={arch}, "
+                       f"and /cvmfs/cms.cern.ch/{arch} has no {cmssw_release}.",
+                context="Nothing was written.",
+                suggestion=(f"Use {paired}, the arch this checkout pairs with "
+                            f"{cmssw_release}, or pass run_period and leave "
+                            "scram_arch out." if paired and paired != arch else
+                            "Pass run_period and leave scram_arch out."))
 
         # Every refusal below comes before the first write, so a refused call
         # leaves the genproductions tree and build_dir as they were.
@@ -1067,7 +1282,7 @@ class GridpackBuildTool(BaseTool):
                 "launching from either directory alone hides the other."
             )
 
-        py_warn = _old_python_arch_warning(self.scram_arch)
+        py_warn = _old_python_arch_warning(arch)
         if py_warn:
             warnings.append(py_warn)
 
@@ -1075,7 +1290,7 @@ class GridpackBuildTool(BaseTool):
                                    f"build_{self.process_name}_gridpack.sh")
         script_text = _build_gridpack_script(
             process_name=self.process_name, rel_carddir=rel,
-            genprod_mg5_dir=mg5_dir, scram_arch=self.scram_arch,
+            genprod_mg5_dir=mg5_dir, scram_arch=arch,
             queue=self.queue, launch_dir=launch_dir, container=container)
         command = _build_launch_command(script_path, launch_dir,
                                         container_cmd or container)
@@ -1104,7 +1319,92 @@ class GridpackBuildTool(BaseTool):
                 suggestion=f"Wait for it, or stop it (kill {st['pid']}{where}) first; if it "
                            f"is already gone, remove {paths['pid']}.")
 
+        # --- an earlier build of this process in the way -------------------
+        # gridpack_generation.sh works in <mg5_dir>/<name> and stops when an
+        # earlier build left <name>/<name>_gridpack there:
+        #     echo "Reusing an existing process directory ${name} is not
+        #     actually supported in production at the moment.  Please clean or
+        #     move the directory and start from scratch."
+        # and it writes the tarball over one of the same name. An agent told to
+        # "clean" ran rm -rf in genproductions; rebuild=True moves them instead.
+        same = st.get("sig") == sig and same_cards
+        if self.run_build and self.background:
+            # Mirrors the branches below: only the last one starts a build.
+            will_start = not (live or (st["state"] in ("finished", "lost") and same))
+        else:
+            will_start = self.run_build
+        proc_dir = os.path.join(mg5_dir, self.process_name)
+        old_tarballs = self._old_tarballs(mg5_dir, arch)
+        blocking = ([proc_dir] if os.path.isdir(os.path.join(
+            proc_dir, f"{self.process_name}_gridpack")) else []) + old_tarballs
+        if blocking and not self.rebuild:
+            why = []
+            if proc_dir in blocking:
+                why.append(f"gridpack_generation.sh stops on the existing "
+                           f"process directory {proc_dir} ('Reusing an "
+                           "existing process directory ... is not actually "
+                           "supported in production')")
+            if old_tarballs:
+                why.append("the build would overwrite "
+                           + ", ".join(os.path.basename(t) for t in old_tarballs))
+            if will_start:
+                return self.format_error(
+                    error="An earlier build is in the way",
+                    reason="; ".join(why) + ".",
+                    context="Nothing was written.",
+                    suggestion="Call again with rebuild=True: the tool moves the "
+                               f"earlier build into {self.process_name}.previous-"
+                               "<time>/ in the same directory. Do not delete "
+                               "anything in genproductions by hand.")
+            if not self.run_build:
+                warnings.append(
+                    "A build started now would be refused: " + "; ".join(why)
+                    + ". Pass rebuild=True with run_build=True to move the "
+                    "earlier build aside first.")
+        if self.rebuild and not will_start and self.run_build and st["state"] in (
+                "finished", "lost"):
+            ended = "finished" if st["state"] == "finished" else "ended"
+            warnings.append(
+                "rebuild=True had nothing to do: a build of these cards and "
+                f"settings has already {ended} here, and calling again follows "
+                f"it. To build them again, remove {paths['pid']} and call again "
+                "with rebuild=True.")
+
         # --- writes: none before this point --------------------------------
+        moved_aside = None
+        if will_start and self.rebuild:
+            items = [proc_dir] if os.path.isdir(proc_dir) else []
+            items += old_tarballs
+            old_log = os.path.join(mg5_dir, f"{self.process_name}.log")
+            if os.path.isfile(old_log):
+                items.append(old_log)
+            if items:
+                aside = os.path.join(mg5_dir, f"{self.process_name}.previous-"
+                                     + time.strftime("%Y%m%d-%H%M%S"))
+                n = 1
+                while os.path.exists(aside + ("" if n == 1 else f"-{n}")):
+                    n += 1
+                aside += "" if n == 1 else f"-{n}"
+                moved: List[str] = []
+                try:
+                    os.makedirs(aside)
+                    for item in items:
+                        os.rename(item, os.path.join(aside, os.path.basename(item)))
+                        moved.append(os.path.basename(item))
+                except OSError as e:
+                    return self.format_error(
+                        error="Could not move the earlier build aside",
+                        reason=str(e),
+                        context=f"Moved into {aside} so far: "
+                                f"{', '.join(moved) or 'nothing'}. Nothing else "
+                                "was written and no build was started.")
+                moved_aside = {"directory": aside, "moved": moved}
+                warnings.append(
+                    f"rebuild=True: moved the earlier build into {aside} "
+                    f"({', '.join(moved)}). A fragment or job naming the old "
+                    "tarball needs the new one once it is built; a "
+                    "GridpackTestEvents record of the old file does not apply "
+                    "to it.")
         if dest and not live:          # a running build reads these cards
             os.makedirs(dest, exist_ok=True)
             wanted = {f for f in os.listdir(cards_src)
@@ -1138,11 +1438,16 @@ class GridpackBuildTool(BaseTool):
         cards_in_tree = os.path.join(mg5_dir, rel)
 
         tarball = os.path.join(
-            mg5_dir, f"{self.process_name}_{self.scram_arch}_*_tarball.tar.xz")
+            mg5_dir, f"{self.process_name}_{arch}_*_tarball.tar.xz")
 
         result: Dict[str, Any] = {
             "status": "ok",
             "schema": SCHEMA_VERSION,
+            "genproductions": mg5_dir,
+            "genproductions_from": genprod_from,
+            "scram_arch": arch,
+            "scram_arch_from": arch_from,
+            "cmssw_release": cmssw_release,
             "script": script_path,
             "launch_dir": launch_dir,
             "container": container,
@@ -1152,6 +1457,13 @@ class GridpackBuildTool(BaseTool):
             "command": command,
             "executed": False,
         }
+        if period:
+            result["run_period"] = period
+        if cmssw_release:
+            result["expected_tarball"] = os.path.join(
+                mg5_dir, f"{self.process_name}_{arch}_{cmssw_release}_tarball.tar.xz")
+        if moved_aside:
+            result["moved_aside"] = moved_aside
 
         if self.run_build and self.background:
             result["log"] = paths["log"]
@@ -1169,7 +1481,7 @@ class GridpackBuildTool(BaseTool):
                 result.update(build="finished", executed=True, returncode=st["returncode"])
                 with open(paths["log"], errors="replace") as fh:
                     result.update(_parse_gridpack_log(fh.read()))
-                result.update(self._find_tarball(mg5_dir))
+                result.update(self._find_tarball(mg5_dir, arch))
                 warnings.extend(_verify_build(result))
                 self._add_params_check(result, cards_in_tree, warnings)
                 if st.get("cards") is None and not result.get(
@@ -1211,7 +1523,7 @@ class GridpackBuildTool(BaseTool):
                 result["log"] = log_path
                 with open(log_path, errors="replace") as fh:
                     result.update(_parse_gridpack_log(fh.read()))
-                result.update(self._find_tarball(mg5_dir))
+                result.update(self._find_tarball(mg5_dir, arch))
                 warnings.extend(_verify_build(result))
                 self._add_params_check(result, cards_in_tree, warnings)
 
@@ -1243,9 +1555,15 @@ class GridpackBuildTool(BaseTool):
                 "SLHA block there (Pythia can) sees the wrong value.")
         warnings[:0] = problems
 
-    def _find_tarball(self, mg5_dir: str) -> Dict[str, Any]:
+    def _old_tarballs(self, mg5_dir: str, arch: str) -> List[str]:
+        """Tarballs of this process and arch already in the tree."""
+        prefix = f"{self.process_name}_{arch}_"
+        return [os.path.join(mg5_dir, f) for f in sorted(os.listdir(mg5_dir))
+                if f.startswith(prefix) and f.endswith("_tarball.tar.xz")]
+
+    def _find_tarball(self, mg5_dir: str, arch: str) -> Dict[str, Any]:
         """Locate the produced tarball and report its size."""
-        prefix = f"{self.process_name}_{self.scram_arch}_"
+        prefix = f"{self.process_name}_{arch}_"
         for fname in sorted(os.listdir(mg5_dir)):
             if fname.startswith(prefix) and fname.endswith("_tarball.tar.xz"):
                 path = os.path.join(mg5_dir, fname)

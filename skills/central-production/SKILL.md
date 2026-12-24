@@ -97,8 +97,12 @@ the gridpack's own release under its own SCRAM_ARCH (genproductions
 `runcmsgrid_LO.sh`: `export SCRAM_ARCH=${scram_arch_version}`, `scramv1
 project CMSSW ${cmssw_version}`). At LPC an `el9_amd64_gcc11` / `CMSSW_13_2_9`
 gridpack in a 2022EE (`el8`) job made no events: `python3: error while loading
-shared libraries: libcrypt.so.2`, exit 102. Build the gridpack with the arch of
-the chain's first step (2022EE: `el8_amd64_gcc10`).
+shared libraries: libcrypt.so.2`, exit 102. Build the gridpack for the OS of
+the chain's first step: `GridpackBuildTool(run_period=...)` with `scram_arch`
+left out builds with genproductions' own arch for that OS (`el8_amd64_gcc10`
+for every Run 3 period). The first step's exact arch is not always buildable:
+2023 starts on `el8_amd64_gcc11`, which genproductions would pair with
+CMSSW_12_4_8, a release that does not exist for it.
 
 ### Writing the fragment, trimming the chain, running it
 

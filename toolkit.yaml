@@ -113,6 +113,16 @@ config:
       only to direct in-process use.
     type: path
     required: false
+  - name: genproductions_path
+    description: A CMS genproductions clone
+      (https://github.com/cms-sw/genproductions), its root or its
+      bin/MadGraph5_aMCatNLO directory, for the gridpack bundle's
+      GridpackBuildTool; a call's genproductions_dir overrides it. The
+      bundle is not gated on it. Use a current clone - one whose
+      gridpack_generation.sh has no default CMSSW release for EL8 is
+      refused.
+    type: path
+    required: false
   - name: cache_enabled
     description: Enable INSPIRE query caching.
     type: boolean

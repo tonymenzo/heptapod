@@ -23,41 +23,15 @@ from orchestral.tools.base.field_utils import RuntimeField, StateField
 
 from tools.remote_exec import run as _run_cmd
 from tools.central_production.premix_files import CMSSET_DEFAULT
+from tools.run_periods import RUN_PERIODS, resolve_run_period  # noqa: F401 (re-exported)
 
 SCHEMA_VERSION = "mcm-chain-1.0"
 
 MCM_BASE_URL = "https://cms-pdmv-prod.web.cern.ch/mcm/public/restapi"
 MAX_CHAIN_LENGTH = 12  # sanity bound against a malformed/looping chain
 
-# One finished NanoAOD request per Run 3 run period and chain type, for the
-# `run_period` input. Within a period every request of a type follows the same
-# chained campaign (e.g. chain_Run3Summer22EEwmLHEGS_flowRun3Summer22EEDRPremix
-# _flowRun3Summer22EEMiniAODv4_flowRun3Summer22EENanoAODv12), so one request
-# gives the period's conditions, era, beamspot, pileup and HLT menu; the chain
-# is still read live from McM, not copied here. "lhe": the first step is
-# LHE,GEN,SIM, for a fragment that reads a gridpack through ExternalLHEProducer
-# (MadGraph, Powheg). "gen": GEN,SIM, for generators that run inside CMSSW
-# (Pythia 8 alone, Sherpa, Herwig). Chosen 2026-12-14 from McM's public API;
-# all status "done", and each walked to the expected first step. The CMSSW
-# release is set per request, so another request of the same campaign can use
-# a different patch release.
-RUN_PERIODS: Dict[str, Dict[str, str]] = {
-    "2022": {"campaign": "Run3Summer22",
-             "lhe": "TOP-Run3Summer22NanoAODv12-00001",
-             "gen": "BPH-Run3Summer22NanoAODv12-00001"},
-    "2022EE": {"campaign": "Run3Summer22EE",
-               "lhe": "TOP-Run3Summer22EENanoAODv12-00001",
-               "gen": "BPH-Run3Summer22EENanoAODv12-00001"},
-    "2023": {"campaign": "Run3Summer23",
-             "lhe": "TOP-Run3Summer23NanoAODv12-00001",
-             "gen": "BPH-Run3Summer23NanoAODv12-00001"},
-    "2023BPix": {"campaign": "Run3Summer23BPix",
-                 "lhe": "TOP-Run3Summer23BPixNanoAODv12-00001",
-                 "gen": "BPH-Run3Summer23BPixNanoAODv12-00001"},
-    "2024": {"campaign": "RunIII2024Summer24",
-             "lhe": "TOP-RunIII2024Summer24NanoAODv15-00001",
-             "gen": "BPH-RunIII2024Summer24NanoAODv15-00001"},
-}
+# RUN_PERIODS: one finished NanoAOD request per Run 3 period and chain type
+# ("lhe", "gen"), shared with the gridpack bundle; see tools/run_periods.py.
 
 # A fragment that makes an ExternalLHEProducer reads a gridpack: its chain
 # must start with an LHE step. Matched on the module definition, not the bare
@@ -69,14 +43,6 @@ def fragment_reads_lhe(text: str) -> bool:
     """Whether a CMSSW generator fragment defines an ExternalLHEProducer."""
     return bool(_EXTERNAL_LHE_RE.search(text))
 
-
-def resolve_run_period(name: str) -> Optional[str]:
-    """'2022EE', '2022ee' or 'Run3Summer22EE' -> '2022EE'; None if unknown."""
-    key = (name or "").strip().lower()
-    for period, info in RUN_PERIODS.items():
-        if key in (period.lower(), info["campaign"].lower()):
-            return period
-    return None
 
 # Flags that take no value (next token, if any, is itself a flag or absent).
 _BOOLEAN_FLAGS = {

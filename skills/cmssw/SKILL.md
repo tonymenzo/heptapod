@@ -47,6 +47,21 @@ node, where the build's pid means nothing: the tool then reports `build`
 `run_build=True` alone blocks for the whole build, up to 12 h, longer than
 most agent harnesses wait for a tool call.
 
+Pass `run_period` (`2022EE`, `2023`, ...) and leave `scram_arch` out: every
+Run 3 chain starts on EL8 (read from McM: CMSSW_12_4 to 14_0, all
+`el8_*`), and the tool builds with genproductions' own EL8 arch,
+`el8_amd64_gcc10` with CMSSW_12_4_8. It refuses a `scram_arch` for a newer
+OS than the period's chain, since an el9 gridpack failed in an el8 job at
+LPC. The CMSSW release comes from the OS table in the checkout's
+`gridpack_generation.sh`; a checkout without an entry for the OS (one from
+2023 knows only SLC6 and SLC7) would stop with `No default CMSSW for current
+OS!`, so the tool refuses it. The fix is a current clone, set once with `tb
+config set heptapod genproductions_path <clone>`, not another arch. An
+earlier build of the process stops the script (`Reusing an existing process
+directory ... Please clean or move the directory`): the tool refuses to
+start, and `rebuild=True` moves the process directory, log and tarball into
+`<name>.previous-<time>/`. Never `rm -rf` in genproductions.
+
 The cards are `<process_name>_proc_card.dat`, `_run_card.dat` and, for model
 parameters, `_customizecards.dat`: the script skips a card under any other
 name without a message (pitfall P10), so the tool refuses one. A finished build
@@ -54,7 +69,7 @@ reports `params_check`: the tarball's param_card compared with every `set
 param_card` line, plus `expect_params` if given, and the mass and width of each
 BSM particle. A mismatch is the first warning, `BUILD DOES NOT MATCH THE
 CARDS`; do not shower that gridpack. Changed cards are a new build: call again
-and it starts one. It also checks the card against itself: a derived entry
+with `rebuild=True` and it starts one. It also checks the card against itself: a derived entry
 such as `9000005 6.500000e+02 # s1m13 : ms1` must equal the parameter it names.
 MG5 2.9.18 left that MASS line at the default after `set param_card LQPARAM 1
 1000.0`; the events were at 1000 GeV, and `bsm_particles` reports the

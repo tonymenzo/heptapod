@@ -555,7 +555,7 @@ def test_gridpack_os_is_checked_against_the_chain(tmp_path: Path):
     out = tool.execute(steps=_real_steps(), prefix="X", work_dir="w", fragment_path="el9.py")
     assert out.startswith("Error") and "will not run in this chain" in out, out[:300]
     assert "el9_amd64_gcc11" in out and first_arch in out
-    assert "scram_arch=" in out and "allow_gridpack_arch_mismatch" in out
+    assert "run_period=" in out and "allow_gridpack_arch_mismatch" in out
     assert not (tmp_path / "w").exists()                          # nothing written
     r = json.loads(tool.execute(steps=_real_steps(), prefix="X", work_dir="w",
                                 fragment_path="el9.py", allow_gridpack_arch_mismatch=True))

@@ -25,8 +25,10 @@ SCRIPT_PATH = Path(__file__).resolve()
 REPO_ROOT = SCRIPT_PATH.parent.parent.parent
 sys.path.insert(0, str(REPO_ROOT))
 
+import tools.gridpack.gridpack_build as gridpack_build
 from tools.gridpack.gridpack_build import (
     GridpackBuildTool,
+    _os_defaults,
     _build_gridpack_script,
     _build_launch_command,
     _common_launch_dir,
@@ -74,11 +76,24 @@ Creating tarball
 """
 
 
-def _fake_genproductions(root: Path) -> Path:
-    """Minimal tree with the one file the tool probes for."""
+# The per-OS default blocks of gridpack_generation.sh, cut unedited from two
+# checkouts at LPC (2026-12-23): genproductions a7fbf78a (2026-01-30) knows
+# EL7, EL8 and EL9; 21a9fc70d (2023-08-02) only SLC6 and SLC7.
+FIXTURES = SCRIPT_PATH.parent / "tests" / "fixtures"
+OS_DEFAULTS_NEW = (FIXTURES / "gridpack_generation_a7fbf78a_os_defaults.sh").read_text()
+OS_DEFAULTS_OLD = (FIXTURES / "gridpack_generation_21a9fc70d_os_defaults.sh").read_text()
+
+# Tests must not depend on the host's /cvmfs; one test patches it back.
+gridpack_build.CVMFS_CMS = str(SCRIPT_PATH.parent / "no-cvmfs-in-tests")
+
+
+def _fake_genproductions(root: Path, os_block: str = OS_DEFAULTS_NEW) -> Path:
+    """Minimal tree with the one file the tool probes for, carrying the
+    per-OS defaults of a current checkout."""
     mg5 = root / "genproductions" / "bin" / "MadGraph5_aMCatNLO"
     mg5.mkdir(parents=True)
-    (mg5 / "gridpack_generation.sh").write_text("#!/bin/bash\necho fake\n")
+    (mg5 / "gridpack_generation.sh").write_text("#!/bin/bash\n" + os_block
+                                                + "echo fake\n")
     return mg5
 
 
@@ -821,10 +836,13 @@ def _fake_build_container(tmp_path: Path, mg5: Path, tarball_src: Path) -> dict:
         "#!/bin/bash\n"
         "echo started >> \"$FAKE_RUNS\"\n"
         "echo 'INFO: Cross-section :   1.2e-02 +- 1.0e-04 pb'\n"
+        "mkdir -p \"$FAKE_PROCDIR\"\n"
         "cp \"$FAKE_SRC\" \"$FAKE_TARBALL\"\n")
     fake.chmod(fake.stat().st_mode | stat.S_IEXEC)
     return {"PATH": f"{bin_dir}:{os.environ['PATH']}",
             "FAKE_RUNS": str(tmp_path / "runs"), "FAKE_SRC": str(tarball_src),
+            # what the real script leaves behind: <name>/<name>_gridpack
+            "FAKE_PROCDIR": str(mg5 / "MyProc" / "MyProc_gridpack"),
             "FAKE_TARBALL": str(mg5 / "MyProc_el8_amd64_gcc10_CMSSW_12_4_8_tarball.tar.xz")}
 
 
@@ -883,10 +901,26 @@ def test_changed_cards_are_a_new_background_build(tmp_path: Path):
         r = follow()
         assert r["build"] == "finished" and r["params_check"]["match"] is True, r
         (cards / "MyProc_customizecards.dat").write_text(CUSTOMIZE_1TEV)
+        # The first build's process directory and tarball are in the way:
+        # gridpack_generation.sh would stop on the one and overwrite the other.
+        before = sorted(os.listdir(mg5))
+        out = GridpackBuildTool(base_directory=str(tmp_path)).execute(**args)
+        assert out.startswith("Error") and "earlier build is in the way" in out, out
+        assert "rebuild=True" in out and "Nothing was written" in out
+        assert sorted(os.listdir(mg5)) == before
+        assert (tmp_path / "runs").read_text().count("started") == 1
+        args["rebuild"] = True
         r = json.loads(GridpackBuildTool(base_directory=str(tmp_path)).execute(**args))
         assert r["build"] == "started" and "cards changed" in r["note"], r
-        r = follow()
+        aside = Path(r["moved_aside"]["directory"])
+        assert aside.parent == mg5 and aside.name.startswith("MyProc.previous-")
+        assert sorted(r["moved_aside"]["moved"]) == [
+            "MyProc", "MyProc_el8_amd64_gcc10_CMSSW_12_4_8_tarball.tar.xz"], r
+        assert (aside / "MyProc" / "MyProc_gridpack").is_dir()
+        r = follow()            # still rebuild=True: following moves nothing
         assert r["build"] == "finished", r
+        assert [d for d in os.listdir(mg5) if ".previous-" in d] == [aside.name]
+        assert any(w.startswith("rebuild=True had nothing to do") for w in r["warnings"])
         assert r["warnings"][0].startswith("BUILD DOES NOT MATCH THE CARDS")   # the fake ignores cards
         assert (tmp_path / "runs").read_text().count("started") == 2
         # A build recorded before the cards were hashed is still followed,
@@ -902,6 +936,176 @@ def test_changed_cards_are_a_new_background_build(tmp_path: Path):
     print("[OK] test_changed_cards_are_a_new_background_build")
 
 
+def test_os_defaults_are_read_from_the_script():
+    """The per-OS release table comes from the checkout's own script."""
+    new = _os_defaults(OS_DEFAULTS_NEW)
+    assert new["cmssw_version"] == {7: "CMSSW_12_4_8", 8: "CMSSW_12_4_8", 9: "CMSSW_13_2_9"}
+    assert new["scram_arch"] == {7: "slc7_amd64_gcc10", 8: "el8_amd64_gcc10",
+                                 9: "el9_amd64_gcc11"}
+    old = _os_defaults(OS_DEFAULTS_OLD)
+    assert sorted(old["cmssw_version"]) == [6, 7]
+    assert _os_defaults("#!/bin/bash\necho fake\n") == {"scram_arch": {}, "cmssw_version": {}}
+    print("[OK] test_os_defaults_are_read_from_the_script")
+
+
+def test_checkout_without_the_os_is_refused(tmp_path: Path):
+    """An old checkout under cmssw-el8 stops with 'No default CMSSW for current
+    OS!': refused before anything is written, and not by switching arch."""
+    _fake_genproductions(tmp_path, OS_DEFAULTS_OLD)
+    cards = _cards(tmp_path)
+    build = tmp_path / "build"
+    args = dict(process_name="MyProc", cards_dir=str(cards),
+                genproductions_dir=str(tmp_path / "genproductions"),
+                build_dir=str(build))
+    out = GridpackBuildTool(base_directory=str(tmp_path)).execute(**args)
+    assert out.startswith("Error") and "does not support this OS" in out, out
+    assert "only for OS releases 6, 7" in out and "No default CMSSW for current OS!" in out
+    assert "Do not change scram_arch" in out and "Nothing was written" in out
+    assert not build.exists()
+    out = GridpackBuildTool(base_directory=str(tmp_path)).execute(
+        **dict(args, run_period="2022EE"))
+    assert "does not support this OS" in out, out
+    # EL7 is in that checkout's table
+    r = json.loads(GridpackBuildTool(base_directory=str(tmp_path)).execute(
+        **dict(args, scram_arch="slc7_amd64_gcc700")))
+    assert r["cmssw_release"] == "CMSSW_10_6_19", r
+    print("[OK] test_checkout_without_the_os_is_refused")
+
+
+def test_run_period_sets_the_arch(tmp_path: Path):
+    mg5 = _fake_genproductions(tmp_path)
+    cards = _cards(tmp_path)
+    args = dict(process_name="MyProc", cards_dir=str(cards),
+                genproductions_dir=str(tmp_path / "genproductions"))
+
+    def run(**kw):
+        return GridpackBuildTool(base_directory=str(tmp_path)).execute(**dict(args, **kw))
+
+    for period in ("2022EE", "Run3Summer23", "2024"):
+        r = json.loads(run(run_period=period))
+        assert r["scram_arch"] == "el8_amd64_gcc10", r
+        assert r["run_period"] in ("2022EE", "2023", "2024")
+        assert "run_period" in r["scram_arch_from"]
+    assert r["cmssw_release"] == "CMSSW_12_4_8" and r["expected_tarball"] == str(
+        mg5 / "MyProc_el8_amd64_gcc10_CMSSW_12_4_8_tarball.tar.xz")
+    assert " local ALL el8_amd64_gcc10\n" in Path(r["script"]).read_text()
+
+    # the run at LPC: el9 asked for, for a 2022EE chain
+    script = tmp_path / "build_MyProc_gridpack.sh"
+    script.unlink()
+    out = run(run_period="2022EE", scram_arch="el9_amd64_gcc11")
+    assert out.startswith("Error") and "would not run in this run period" in out, out
+    assert "libcrypt.so.2" in out and "allow_gridpack_arch_mismatch=True" in out
+    assert "el8_amd64_gcc10" in out and not script.exists()
+    r = json.loads(run(run_period="2022EE", scram_arch="el9_amd64_gcc11",
+                       allow_gridpack_arch_mismatch=True))
+    assert r["scram_arch"] == "el9_amd64_gcc11" and r["cmssw_release"] == "CMSSW_13_2_9"
+    assert r["warnings"][0].startswith("allow_gridpack_arch_mismatch=True: "), r["warnings"]
+    # older OS than the chain: built, with a warning
+    r = json.loads(run(run_period="2022", scram_arch="slc7_amd64_gcc10"))
+    assert any("older OS" in w for w in r["warnings"]), r
+    # no run period: el9 is not refused, but no Run 3 chain can use it
+    r = json.loads(run(scram_arch="el9_amd64_gcc11"))
+    assert any(w.startswith("No Run 3 production chain starts on EL9") for w in r["warnings"]), r
+    r = json.loads(run())
+    assert r["scram_arch"] == "el8_amd64_gcc10" and r["scram_arch_from"] == "default"
+    out = run(run_period="2019")
+    assert out.startswith("Error") and "Unknown run_period" in out and "Run3Summer22EE" in out
+    print("[OK] test_run_period_sets_the_arch")
+
+
+def test_genproductions_path_from_config(tmp_path: Path):
+    """genproductions_path (toolbase config) is the default checkout."""
+    _fake_genproductions(tmp_path)
+    other = _fake_genproductions(tmp_path / "other")
+    cards = _cards(tmp_path)
+    configured = str(tmp_path / "genproductions")
+    tool = GridpackBuildTool(base_directory=str(tmp_path), genproductions_path=configured)
+    r = json.loads(tool.execute(process_name="MyProc", cards_dir=str(cards)))
+    assert r["genproductions_from"] == "the genproductions_path config", r
+    assert r["genproductions"] == str(Path(configured) / "bin" / "MadGraph5_aMCatNLO")
+    r = json.loads(tool.execute(process_name="MyProc", cards_dir=str(cards),
+                                genproductions_dir=str(other.parent.parent)))
+    assert r["genproductions"] == str(other)
+    assert any("not the configured genproductions_path" in w for w in r["warnings"]), r
+    r = json.loads(tool.execute(process_name="MyProc", cards_dir=str(cards),
+                                genproductions_dir=configured + "/bin/MadGraph5_aMCatNLO"))
+    assert not any("not the configured" in w for w in r.get("warnings", [])), r
+    out = GridpackBuildTool(base_directory=str(tmp_path)).execute(
+        process_name="MyProc", cards_dir=str(cards))
+    assert "Missing required input" in out and "tb config set heptapod genproductions_path" in out
+    print("[OK] test_genproductions_path_from_config")
+
+
+def test_release_missing_from_cvmfs_is_refused(tmp_path: Path):
+    """el8_amd64_gcc11 with this checkout means `scram project CMSSW_12_4_8`
+    under an arch /cvmfs has no CMSSW_12_4_8 for."""
+    _fake_genproductions(tmp_path)
+    cards = _cards(tmp_path)
+    cvmfs = tmp_path / "cvmfs"
+    (cvmfs / "el8_amd64_gcc10" / "cms" / "cmssw" / "CMSSW_12_4_8").mkdir(parents=True)
+    (cvmfs / "el8_amd64_gcc11" / "cms" / "cmssw" / "CMSSW_13_0_13").mkdir(parents=True)
+    saved = gridpack_build.CVMFS_CMS
+    gridpack_build.CVMFS_CMS = str(cvmfs)
+    try:
+        args = dict(process_name="MyProc", cards_dir=str(cards),
+                    genproductions_dir=str(tmp_path / "genproductions"))
+        out = GridpackBuildTool(base_directory=str(tmp_path)).execute(
+            **dict(args, scram_arch="el8_amd64_gcc11"))
+        assert out.startswith("Error") and "not available for this arch" in out, out
+        assert "Use el8_amd64_gcc10" in out
+        r = json.loads(GridpackBuildTool(base_directory=str(tmp_path)).execute(**args))
+        assert r["scram_arch"] == "el8_amd64_gcc10", r
+    finally:
+        gridpack_build.CVMFS_CMS = saved
+    print("[OK] test_release_missing_from_cvmfs_is_refused")
+
+
+def test_earlier_build_is_moved_aside_not_deleted(tmp_path: Path):
+    """A foreground build next to an earlier one: refused, then rebuild=True
+    moves the earlier build aside (nothing deleted) and builds."""
+    mg5 = _fake_genproductions(tmp_path)
+    cards = _cards(tmp_path)
+    (cards / "MyProc_customizecards.dat").write_text(CUSTOMIZE_1TEV)
+    old_tar = mg5 / "MyProc_el8_amd64_gcc10_CMSSW_12_4_8_tarball.tar.xz"
+    old_tar.write_bytes(b"old gridpack")
+    (mg5 / "MyProc" / "MyProc_gridpack" / "work").mkdir(parents=True)
+    (mg5 / "MyProc.log").write_text("old log\n")
+    (mg5 / "Other_el8_amd64_gcc10_CMSSW_12_4_8_tarball.tar.xz").write_bytes(b"x")
+    src = _gridpack_tarball(tmp_path / "prepared.tar.xz", BUILT_PARAM_CARD)
+    env = _fake_build_container(tmp_path, mg5, src)
+    saved = {k: os.environ.get(k) for k in env}
+    os.environ.update(env)
+    args = dict(process_name="MyProc", cards_dir=str(cards),
+                genproductions_dir=str(tmp_path / "genproductions"),
+                run_period="2022EE", build_dir=str(tmp_path / "build"))
+    try:
+        r = json.loads(GridpackBuildTool(base_directory=str(tmp_path)).execute(**args))
+        assert any(w.startswith("A build started now would be refused") for w in r["warnings"]), r
+        before = sorted(os.listdir(mg5))
+        out = GridpackBuildTool(base_directory=str(tmp_path)).execute(
+            **dict(args, run_build=True))
+        assert "earlier build is in the way" in out and "Reusing an existing process directory" in out, out
+        assert "MyProc_el8_amd64_gcc10_CMSSW_12_4_8_tarball.tar.xz" in out
+        assert sorted(os.listdir(mg5)) == before and not (tmp_path / "runs").exists()
+        r = json.loads(GridpackBuildTool(base_directory=str(tmp_path)).execute(
+            **dict(args, run_build=True, rebuild=True)))
+    finally:
+        for k, v in saved.items():
+            os.environ.pop(k, None) if v is None else os.environ.__setitem__(k, v)
+    assert r["executed"] and (tmp_path / "runs").read_text().count("started") == 1, r
+    aside = Path(r["moved_aside"]["directory"])
+    assert sorted(r["moved_aside"]["moved"]) == [
+        "MyProc", "MyProc.log", "MyProc_el8_amd64_gcc10_CMSSW_12_4_8_tarball.tar.xz"]
+    assert (aside / old_tar.name).read_bytes() == b"old gridpack"
+    assert (aside / "MyProc.log").read_text() == "old log\n"
+    assert (aside / "MyProc" / "MyProc_gridpack" / "work").is_dir()
+    assert (mg5 / "Other_el8_amd64_gcc10_CMSSW_12_4_8_tarball.tar.xz").exists()
+    assert r["tarball"] == str(old_tar) and old_tar.read_bytes() != b"old gridpack"
+    assert any(w.startswith("rebuild=True: moved the earlier build") for w in r["warnings"])
+    print("[OK] test_earlier_build_is_moved_aside_not_deleted")
+
+
 def main():
     simple = [
         test_container_for_arch,
@@ -913,6 +1117,7 @@ def main():
         test_build_script_uses_relative_carddir,
         test_launch_command_cds_to_common_ancestor,
         test_param_card_parsing,
+        test_os_defaults_are_read_from_the_script,
     ]
     tmp_tests = [
         test_relative_carddir,
@@ -939,6 +1144,11 @@ def main():
         test_stale_derived_mass_is_reported,
         test_finished_build_reports_a_param_mismatch,
         test_changed_cards_are_a_new_background_build,
+        test_checkout_without_the_os_is_refused,
+        test_run_period_sets_the_arch,
+        test_genproductions_path_from_config,
+        test_release_missing_from_cvmfs_is_refused,
+        test_earlier_build_is_moved_aside_not_deleted,
     ]
 
     print("=" * 70)
