@@ -11,6 +11,7 @@ from tqdm import tqdm
 import sys
 from orchestral.tools.base.tool import BaseTool
 from orchestral.tools.base.field_utils import RuntimeField, StateField
+from tools.analysis.mass_summary import mass_summary
 
 # Configure tqdm to prevent multiple line printing
 TQDM_CONFIG = {
@@ -66,6 +67,16 @@ class CalculateInvariantMassTool(BaseTool):
     event_index: Optional[int] = RuntimeField(
         default=None,
         description="Process only this event index (for multi-event input)"
+    )
+    reference_mass: Optional[float] = RuntimeField(
+        default=None,
+        description="Optional mass (GeV): summary then gives the fraction of "
+        "events within window*reference_mass of it."
+    )
+    window: float = RuntimeField(
+        default=0.1,
+        description="Relative half-width of the window around reference_mass "
+        "(0.1 = within 10%)."
     )
     # Legacy support (deprecated)
     particles: Optional[List[List[float]]] = RuntimeField(
@@ -266,6 +277,11 @@ class CalculateInvariantMassTool(BaseTool):
                 "masses_shape": list(masses_array.shape),
                 "n_particles_per_event": n_particles
             }
+            if masses_array.ndim == 1 and masses_array.size > 1:
+                # median, 68% width and the in-window fraction, computed as
+                # ResonanceReconstructionTool's summary is; 0 = no particles.
+                result["summary"] = mass_summary(masses_array, self.reference_mass,
+                                                 self.window)
 
             return json.dumps(result, separators=(",", ":"), ensure_ascii=False)
 
@@ -1340,6 +1356,8 @@ class GetHardestNTool(BaseTool):
                     ev_copy["data"] = ev["data"].copy()
                     ev_copy["data"]["particles"] = hardest
                     ev_copy["data"]["n_particles"] = len(hardest)
+                    # Only these particles, not the input's jets as well.
+                    ev_copy["data"].pop("jets", None)
                     selected_events.append(ev_copy)
 
                 # Save
@@ -1503,7 +1521,9 @@ class GetHardestNJetsTool(BaseTool):
 
                 # Jets are already sorted by pT from JetClusterSlowJetTool
                 # But let's re-sort to be safe
-                jets_with_pt = [(jet, jet["pT"]) for jet in jets]
+                # "pT" from the jet clustering tools, "pt" from NanoAODToJSONLTool
+                jets_with_pt = [(jet, jet.get("pT", jet.get("pt", float(np.hypot(
+                    jet.get("px", 0.0), jet.get("py", 0.0)))))) for jet in jets]
                 jets_with_pt.sort(key=lambda x: x[1], reverse=True)
 
                 # Keep top N
@@ -1514,6 +1534,11 @@ class GetHardestNJetsTool(BaseTool):
                 ev_copy["data"] = ev["data"].copy()
                 ev_copy["data"]["jets"] = hardest
                 ev_copy["data"]["n_jets"] = len(hardest)
+                # A jets file holds only these jets: ResonanceReconstructionTool
+                # and others read data.particles first, so particles copied from
+                # the input (NanoAODToJSONLTool's leptons) would be read in place
+                # of the jets, and pair each lepton with itself.
+                ev_copy["data"].pop("particles", None)
                 selected_events.append(ev_copy)
 
             # Save

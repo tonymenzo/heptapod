@@ -71,7 +71,14 @@ def _resolve_mg5_exec(mg5_root: str) -> str:
     exe_path = os.path.join(mg5_root_abs, "bin", "mg5_aMC")
 
     if not os.path.isfile(exe_path):
-        raise ValueError(f"mg5_aMC not found at {exe_path}")
+        # toolbase passes a config path through as written, so a relative
+        # mg5_path resolves against the server's cwd: the project directory,
+        # which differs from project to project.
+        where = "" if os.path.isabs(mg5_root) else (
+            f" (mg5_path {mg5_root!r} is relative, so it was resolved "
+            f"against the working directory {os.getcwd()}; set an absolute "
+            "path: tb config set heptapod mg5_path <dir>)")
+        raise ValueError(f"mg5_aMC not found at {exe_path}{where}")
     if not os.access(exe_path, os.X_OK):
         raise ValueError(f"mg5_aMC is not executable at {exe_path}")
 
@@ -879,6 +886,9 @@ class MadGraphFromRunCardTool(BaseTool):
                 result.update(summary)
                 return json.dumps(result, separators=(",", ":"), ensure_ascii=False)
 
+            py2 = _py2_ufo_error(_read_text(log_local_path))
+            if py2:
+                return self.format_error(**py2, context=f"log={os.path.relpath(log_local_path, self.base_directory)}")
             return self.format_error(
                 error="MadGraph Error",
                 reason="mg5_aMC exited nonzero",
@@ -912,6 +922,11 @@ class MadGraphFromRunCardTool(BaseTool):
                     )
                 return json.dumps(result, separators=(",", ":"), ensure_ascii=False)
 
+            # MG5 exits 0 after refusing a model: every later command is
+            # "not executed", so this is the first place the run looks failed.
+            py2 = _py2_ufo_error(_read_text(log_local_path))
+            if py2:
+                return self.format_error(**py2, context=f"log={os.path.relpath(log_local_path, self.base_directory)}")
             launched = any(ln.strip().split()[:1] == ["launch"] for ln in card_text.splitlines())
             if not launched:
                 return self.format_error(
@@ -1146,6 +1161,12 @@ def _distill_mg5_log(log_path: str, max_lines: int = 8, max_chars: int = 700) ->
 # retrying the same rejected generate. Task-agnostic: these are MG5's markers and
 # the guidance is generic generator usage, never a process's physics values.
 _NO_PARTICLE_RE = re.compile(r"No particle\s+(\S+)", re.I)
+# MG5 2.9 under Python 3 refuses a Python 2 UFO (auto_convert_model is off by
+# default) with "InvalidCmd : UFO model not python3 compatible. You can
+# convert it via the command\n\tconvert model <path>\n...". The path is on its
+# own line, which _distill_mg5_log drops.
+_PY2_UFO_RE = re.compile(
+    r"not python3 compatible.*?\n\s*convert model\s+(\S+)", re.I | re.S)
 _NO_DIAGRAM_RE = re.compile(r"NoDiagramException|no diagrams? for (?:this )?process", re.I)
 # A run-card 'set' issued out of place (e.g. top-level 'set nevents'): MG5 emits
 # "InvalidCmd: Possible options for set are [...]".
@@ -1253,6 +1274,39 @@ def _missing_output_error(card_text: str, log_path: str) -> Optional[dict]:
                           "against the generate line). See mg5_run.log"}
 
 
+def _read_text(path: str) -> str:
+    """A log's text, or "" when it cannot be read."""
+    try:
+        with open(path, "r", encoding="utf-8", errors="replace") as fp:
+            return fp.read()
+    except OSError:
+        return ""
+
+
+def _py2_ufo_error(log_text: str) -> Optional[dict]:
+    """The error for MG5 refusing a Python 2 UFO, with the model path, or None.
+
+    MG5's own remedy, `convert model <path>`, rewrites the model directory in
+    place (madgraph_interface.do_convert: "modify (in place) the UFO model"),
+    as does `set auto_convert_model T`, so the suggestion converts a copy."""
+    m = _PY2_UFO_RE.search(_ANSI_RE.sub("", log_text or ""))
+    if not m:
+        return None
+    path = m.group(1)
+    return {
+        "error": "UFO Model Is Python 2",
+        "reason": f"MadGraph refused the model at {path}: it is not Python 3 "
+                  "compatible, and this MG5 runs under Python 3.",
+        "suggestion": (
+            f"Convert a copy, not the original: MG5's `convert model` rewrites "
+            f"the directory in place. Copy {path} to a new directory in the "
+            "sandbox, run `convert model <copy>` in mg5_aMC on the copy, and "
+            "import the copy in the card. MG5's other remedy, `set "
+            "auto_convert_model T`, also converts in place, every Python 2 "
+            "model it meets."),
+    }
+
+
 def _classify_mg5_log(log_path: str) -> Optional[dict]:
     """Detect a known MG5 generate/process failure class in the log.
 
@@ -1270,6 +1324,12 @@ def _classify_mg5_log(log_path: str) -> Optional[dict]:
             raw = _ANSI_RE.sub("", fp.read())
     except Exception:
         return None
+
+    # 0. A Python 2 UFO. First: the refusal mentions `set auto_convert_model`,
+    #    which must not be read as a misplaced 'set' command.
+    py2 = _py2_ufo_error(raw)
+    if py2:
+        return py2
 
     # 1. Unknown particle name(s) in the generate/process line.
     bad = []

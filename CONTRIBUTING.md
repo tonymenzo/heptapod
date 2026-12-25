@@ -438,6 +438,8 @@ pytest tools/your_area/                             # run your tool's unit tests
 tb install -e . && tb activate heptapod/your_area   # serve it live to an agent to try by hand
 ```
 
+Run the tests in the environment `environment.yml` builds (`conda env create -f environment.yml`), which installs `orchestral-ai` from PyPI at the version the tools are written against. Check that `python -c "import orchestral; print(orchestral.__file__)"` points into that environment's `site-packages`: a local orchestral checkout on `PYTHONPATH`, or installed editable into another environment that `python3` resolves to, shadows it and fails in ways that look like tool bugs.
+
 Most tool suites in the repo are plain **pytest** files (`def test_*(): assert ...`) that live next to the tool as `tools/<area>/test_<tool>.py`; run them with `pytest tools/<area>/`. The self-contained runnable harness shown below is an equally valid alternative and is what the aggregate [`test_runner.py`](test_runner.py) drives. Either way, run `tb validate` first, since a tool that does not import cannot be served.
 
 ### Test File Structure

@@ -39,7 +39,24 @@ import os
 from dataclasses import dataclass, field
 from typing import Any, Callable, Dict, List, Optional
 
-from tqdm import tqdm
+try:
+    from tqdm import tqdm
+except ImportError:  # only a progress bar; generation runs the same without it
+    class tqdm:  # noqa: N801 -- stands in for tqdm.tqdm
+        def __init__(self, iterable=None, **kwargs):
+            self._iterable = iterable
+
+        def __iter__(self):
+            return iter(self._iterable or ())
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *exc):
+            return False
+
+        def update(self, n=1):
+            pass
 
 from tools import event_io
 

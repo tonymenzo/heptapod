@@ -112,6 +112,7 @@ Tools are grouped into bundles so you can install only what a workflow needs.
 | Pythia or Sherpa alone, event datasets, detector simulation, comparison with measurements | `pythia`, `sherpa`\*, `events`, `delphes`\*, `rivet`\* |
 | Your own Pythia 8 or Sherpa build, driven from C++ | `pythia_cpp`\*, `sherpa_cpp`\* |
 | Experiment descriptions (ATLAS, CMS, LHCb, Belle II, FASER, NA62) with their background libraries, a crude screen of a signal, published or designed analyses applied to events, and limits from yields | `experiment`, `screen`, `selection` |
+| CMS production: gridpacks, central-dataset chains, CMSSW batch jobs on HTCondor | `gridpack`, `central_production`, `condor` |
 | Process catalogues: model inspection, 1→N decay census, independent MG5 graph checks | `processes`, `process_validation`\* |
 | Background jobs, provenance ledgers, independent model review | `jobs`, `logging`, `reverse`\* |
 
@@ -253,7 +254,7 @@ See the [source installation guide](docs/usage.md#installing-from-source) for mo
 - **Examples:** [API setup and demo guide](examples/README.md), [symbolic calculations](examples/eda/), [diagram enumeration and NDA](examples/nda/), [leptoquark simulation](examples/sim/s1_lq_rr/), [Lagrangian extraction from a paper](examples/lagrangian_extraction/).
 - **Tools:** [tool reference](tools/README.md) and [advanced setup](docs/usage.md).
 - **Process catalogues:** [workflow and portable installation guide](docs/PROCESS_CATALOGUE.md) and [validation record](docs/PROCESS_CATALOGUE_TESTING.md).
-- **Skills:** [agent guides](skills/) for setting up external software, FeynRules model building, MadGraph workflows, Pythia run cards and main programs, Sherpa run cards, Rivet comparisons with measurements, and one-loop calculations with MaRTIn and the `oneloop` bundle, including common pitfalls and worked templates. The [skills guide](docs/usage.md#skills) explains how each harness surfaces them.
+- **Skills:** [agent guides](skills/) for setting up external software, FeynRules model building, MadGraph workflows, Pythia run cards and main programs, Sherpa run cards, Rivet comparisons with measurements, one-loop calculations with MaRTIn and the `oneloop` bundle, and CMS production (CMSSW samples from a UFO, reproducing central datasets, HTCondor and CMS Connect batch jobs), including common pitfalls and worked templates. The [skills guide](docs/usage.md#skills) explains how each harness surfaces them.
 
 ## Contributing
 

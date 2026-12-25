@@ -25,11 +25,14 @@ class SummarizeLHETool(BaseTool):
     Summarise an LHE file: the event count and weights, the cross section of
     each subprocess (for a decay sample, the partial width in GeV), the
     final-state compositions with their fraction of events, the decayed
-    intermediates per event, and the median transverse momentum of each
-    final-state species.
+    intermediates per event and their masses, and the median transverse
+    momentum of each final-state species.
 
     Read it before showering or analysing a sample, to confirm the sample is
-    what the process asked for. A decay chain MadGraph wrote only partly shows
+    what the process asked for. The median mass of each intermediate is the
+    pole mass the sample was generated at: compare it with the mass you set,
+    since a parameter card that was never applied changes nothing else here.
+    A decay chain MadGraph wrote only partly shows
     up as intermediates left in the final state and the wrong compositions; a
     sample with negative weights shows up in the weights; a wrong beam or
     energy shows up in the beams.
@@ -49,6 +52,8 @@ class SummarizeLHETool(BaseTool):
          "processes": [{"proc_id", "xsec_pb", "error_pb"}], "beams",
          "n_compositions", "final_states": [{"multiplicity": {"|PDG id|": n},
          "events", "fraction"}], "intermediates_per_event": {"PDG id": rate},
+         "intermediate_mass_gev": {"|PDG id|": {"median", "interval_68":
+         [16th, 84th percentile], "n"}},
          "median_pt_gev": {"|PDG id|": pT}}
     """
 

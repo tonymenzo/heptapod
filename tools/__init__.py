@@ -16,7 +16,7 @@ like pythia8mc, sherpa-mc, sympy, feyngraph can still load this package.
 # sub-package fails to import and we keep going. Toolbase's per-tool import
 # skip handles the per-tool surfacing.
 _SUBPACKAGES = (
-    "algebra", "analysis", "eda", "eft", "feyngraph", "feynrules", "form", "inspire",
+    "algebra", "analysis", "central_production", "eda", "eft", "feyngraph", "feynrules", "form", "inspire",
     "literature", "llp", "logging", "martin", "mg5", "nda", "oneloop", "pdg", "pythia",
     "sherpa", "ufoform", "units", "wolfram",
 )

@@ -97,6 +97,9 @@ def test_summary(lhe):
     }
     assert s["final_states"][1]["multiplicity"] == {"9900032": 1}
     assert s["intermediates_per_event"] == {"9900032": 0.75}
+    assert s["intermediate_mass_gev"] == {
+        "9900032": {"median": 500.0, "interval_68": [500.0, 500.0], "n": 3}
+    }
     assert s["median_pt_gev"]["13"] == pytest.approx(50.0)
     assert summarize(str(lhe), max_events=1)["n_events"] == 1
 
@@ -127,6 +130,12 @@ def test_known_answers_on_a_madgraph_sample():
     assert s["n_events"] == 20 and len(s["processes"]) == 2
     assert s["intermediates_per_event"]["9000025"] == 1.0
     assert s["intermediates_per_event"]["9000036"] == 2.0
+    # the param_card in the header: mphl = 30, maxl = 10 (GeV)
+    phi, a = (s["intermediate_mass_gev"][k] for k in ("9000025", "9000036"))
+    assert phi["n"] == 20 and a["n"] == 40
+    assert phi["median"] == pytest.approx(30.0, rel=1e-3)
+    assert a["median"] == pytest.approx(10.0, rel=1e-3)
+    assert phi["interval_68"][0] <= phi["median"] <= phi["interval_68"][1]
     assert all(c["multiplicity"]["21"] == 4 for c in s["final_states"])
     assert s["xsec_pb"] == pytest.approx(2.2375e-4, rel=1e-3)
 
@@ -144,6 +153,17 @@ DECAY = """<LesHouchesEvents version="3.0">
 </event>
 </LesHouchesEvents>
 """
+
+
+def test_mass_falls_back_to_the_four_momentum(tmp_path):
+    """An intermediate written with m = 0 gets its invariant mass."""
+    ev = ZP.replace(" 9900032 2 1 2 0 0 0 0 0 5.0e2 5.0e2 0 0",
+                    " 9900032 2 1 2 0 0 0 0 3.0e2 5.0e2 0 0 0")
+    p = tmp_path / "m0.lhe"
+    p.write_text(HEAD + ev + "</LesHouchesEvents>\n")
+    assert summarize(str(p))["intermediate_mass_gev"]["9900032"][
+        "median"
+    ] == pytest.approx(400.0)
 
 
 def test_a_decay_sample_reports_a_width(tmp_path, lhe):

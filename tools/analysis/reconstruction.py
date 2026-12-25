@@ -12,6 +12,7 @@ from tqdm import tqdm
 import sys
 from orchestral.tools.base.tool import BaseTool
 from orchestral.tools.base.field_utils import RuntimeField, StateField
+from tools.analysis.mass_summary import mass_summary
 
 # Configure tqdm to prevent multiple line printing
 TQDM_CONFIG = {
@@ -45,11 +46,25 @@ class ResonanceReconstructionTool(BaseTool):
       * Each file must use evtjsonl-1.0 schema with "particles" or "jets" key
       * All files must have the same number of events
     - template: Analysis pattern to use
-      * "two_body_symmetric": Pair-produced resonances (X -> ab, minimize |m1-m2|)
+      * "two_body_symmetric": Pair-produced resonances (X -> ab), two candidates
+        per event, chosen by `pairing`
       * "n_body_all_pairs": General k-body combinatorics (2 <= k <= max_k)
 
     Optional:
     - max_k: Maximum k-body multiplicity (for n_body_all_pairs, default: 2)
+    - pairing (two_body_symmetric): how the two candidates are formed
+      * "balanced" (default): of all disjoint pairings of the 2 or 4 objects,
+        the one minimising |m1-m2|. Without min_delta_r this includes
+        lepton+lepton / jet+jet pairings; set min_delta_r to exclude them.
+      * "leading": exactly two arrays (e.g. leptons, jets); the two leading
+        (highest-pT) objects of each, leading with leading and second with
+        second: (a1,b1), (a2,b2).
+      * "min_delta_r": exactly two arrays; of (a1,b1)+(a2,b2) and
+        (a1,b2)+(a2,b1), the pairing with the smaller sum of Delta R.
+      m1 is the candidate holding the first array's leading object (for
+      "leading" and "min_delta_r").
+    - reference_mass, window: with reference_mass, `summary` also gives the
+      fraction of candidates within window*reference_mass of it.
     - output_prefix: Prefix for output files (default: auto-generated)
     - hist_bins: Number of histogram bins (default: 50)
     - hist_range: [min, max] for histogram range (default: auto)
@@ -74,8 +89,12 @@ class ResonanceReconstructionTool(BaseTool):
       "n_events_failed": ...,
       "observables": [{"name": "m1", "kind": "per_event"}, ...],
       "histograms": [{"observable": "m1", "bins": [...], "counts": [...]}, ...],
-      "data_paths": {"m1": "path/to/m1.npy", ...}
+      "data_paths": {"m1": "path/to/m1.npy", ...},
+      "summary": {"m1": {...}, "m2": {...}, "both": {...}}   # two_body_symmetric
     }
+    summary entries: n, n_failed (events with no candidate), median, p16, p84,
+    width_68 (half the 16-84% range), mean, std, and with reference_mass
+    n_in_window and fraction_in_window. "both" pools m1 and m2.
 
     **Units:** All momenta and masses in GeV.
 
@@ -179,6 +198,23 @@ class ResonanceReconstructionTool(BaseTool):
     hist_range: Optional[List[float]] = RuntimeField(
         default=None,
         description="[min, max] for histogram range (default: auto)"
+    )
+    pairing: str = RuntimeField(
+        default="balanced",
+        description="two_body_symmetric only: 'balanced' (minimise |m1-m2|, the "
+        "default), 'leading' (two arrays: leading with leading, second with "
+        "second) or 'min_delta_r' (two arrays: the lepton-jet pairing with the "
+        "smaller sum of Delta R)."
+    )
+    reference_mass: Optional[float] = RuntimeField(
+        default=None,
+        description="Optional mass (GeV) for summary.fraction_in_window, e.g. the "
+        "generated resonance mass."
+    )
+    window: float = RuntimeField(
+        default=0.1,
+        description="Relative half-width of the window around reference_mass "
+        "(0.1 = within 10%)."
     )
     min_delta_r: Optional[float] = RuntimeField(
         default=None,
@@ -353,6 +389,38 @@ class ResonanceReconstructionTool(BaseTool):
 
     # ====================== Template Implementations ==================== #
 
+    def _two_array_pairing(self, ev: Dict) -> Optional[List[float]]:
+        """
+        'leading' or 'min_delta_r' pairing of the two leading objects of each
+        of two arrays. Returns [m1, m2] (m1 holds the first array's leading
+        object), or None when an array has fewer than two objects or no
+        allowed pairing passes min_delta_r.
+        """
+        objects, idx = ev["objects"], ev["array_indices"]
+
+        def pt(k):
+            return float(np.hypot(objects[k][0], objects[k][1]))
+
+        a = sorted([k for k in range(len(objects)) if idx[k] == 0], key=pt, reverse=True)[:2]
+        b = sorted([k for k in range(len(objects)) if idx[k] == 1], key=pt, reverse=True)[:2]
+        if len(a) < 2 or len(b) < 2:
+            return None
+        straight = [(a[0], b[0]), (a[1], b[1])]
+        crossed = [(a[0], b[1]), (a[1], b[0])]
+        if self.pairing == "leading":
+            candidates = [straight]
+        else:
+            candidates = sorted(
+                [straight, crossed],
+                key=lambda p: sum(self._calculate_delta_r(objects[i], objects[j]) for i, j in p))
+        for pairing in candidates:
+            if self.min_delta_r is not None and any(
+                    self._calculate_delta_r(objects[i], objects[j]) < self.min_delta_r
+                    for i, j in pairing):
+                continue
+            return [self._calculate_invariant_mass(objects[list(pair)]) for pair in pairing]
+        return None
+
     def _template_two_body_symmetric(self, events: List[Dict]) -> Dict[str, Any]:
         """
         Two-body symmetric template for pair-produced resonances.
@@ -370,11 +438,23 @@ class ResonanceReconstructionTool(BaseTool):
         m2_list = []
         m_min_list = []
         m_max_list = []
+        n_wrong_count = 0
 
         for ev in tqdm(events, desc="Analyzing events (two_body_symmetric)", unit="evt", **TQDM_CONFIG):
             objects = ev["objects"]
             array_indices = ev["array_indices"]
             n_objects = len(objects)
+
+            if self.pairing != "balanced":
+                masses = self._two_array_pairing(ev)
+                if masses is None:
+                    masses = [0.0, 0.0]
+                m1_list.append(masses[0])
+                m2_list.append(masses[1])
+                good = [m for m in masses if m > 0]
+                m_min_list.append(min(masses) if len(good) == 2 else 0.0)
+                m_max_list.append(max(masses) if len(good) == 2 else 0.0)
+                continue
 
             # Check if we have enough objects
             if n_objects < 2:
@@ -396,9 +476,16 @@ class ResonanceReconstructionTool(BaseTool):
             elif n_objects == 2:
                 pairings = [[(0, 1)]]
             else:
-                # For general n, this becomes more complex
-                # For now, handle n=4 and n=2 explicitly
-                raise ValueError(f"two_body_symmetric template requires 2 or 4 objects, got {n_objects}")
+                # Only 2 or 4 objects pair up. Any other count marks this
+                # event failed (0, counted in n_events_failed) instead of
+                # ending the whole sample: seen at LPC (2026-12-25), one event
+                # with 2 electrons and 1 jet stopped 10 000.
+                m1_list.append(0.0)
+                m2_list.append(0.0)
+                m_min_list.append(0.0)
+                m_max_list.append(0.0)
+                n_wrong_count += 1
+                continue
 
             # Evaluate each pairing
             best_pairing = None
@@ -500,7 +587,8 @@ class ResonanceReconstructionTool(BaseTool):
 
         return {
             "results": results,
-            "observables": observables
+            "observables": observables,
+            "n_wrong_count": n_wrong_count,
         }
 
     def _template_n_body_all_pairs(self, events: List[Dict]) -> Dict[str, Any]:
@@ -617,6 +705,25 @@ class ResonanceReconstructionTool(BaseTool):
                     error="Invalid Template",
                     reason=f"Unknown template: {self.template}. Valid options: 'two_body_symmetric', 'n_body_all_pairs'"
                 )
+            if self.pairing not in ("balanced", "leading", "min_delta_r"):
+                return self.format_error(
+                    error="Invalid pairing",
+                    reason=f"Unknown pairing: {self.pairing!r}. Valid options: "
+                           "'balanced', 'leading', 'min_delta_r'.")
+            if self.pairing != "balanced" and (
+                    self.template != "two_body_symmetric"
+                    or len(self.particle_arrays or []) != 2):
+                return self.format_error(
+                    error="Invalid pairing",
+                    reason=f"pairing={self.pairing!r} needs template='two_body_symmetric' "
+                           "and exactly two particle_arrays (e.g. the two leading "
+                           "leptons, then the two leading jets).",
+                    suggestion="Make each array with GetHardestNTool (particles) or "
+                               "GetHardestNJetsTool (jets), n_hardest=2.")
+            if not (0 < self.window < 1):
+                return self.format_error(
+                    error="Invalid window",
+                    reason=f"window={self.window} must be between 0 and 1 (0.1 = 10%).")
 
             if not self.particle_arrays or len(self.particle_arrays) == 0:
                 return self.format_error(
@@ -628,10 +735,11 @@ class ResonanceReconstructionTool(BaseTool):
             if self.output_prefix is None:
                 basename = os.path.splitext(os.path.basename(self.particle_arrays[0]))[0]
                 dirname = os.path.dirname(self.particle_arrays[0])
+                tag = self.template + ("" if self.pairing == "balanced" else f"_{self.pairing}")
                 if dirname:
-                    self.output_prefix = os.path.join(dirname, f"{basename}_{self.template}")
+                    self.output_prefix = os.path.join(dirname, f"{basename}_{tag}")
                 else:
-                    self.output_prefix = f"{basename}_{self.template}"
+                    self.output_prefix = f"{basename}_{tag}"
 
             # Load and merge arrays
             print(f"Loading {len(self.particle_arrays)} particle array(s)...")
@@ -684,6 +792,21 @@ class ResonanceReconstructionTool(BaseTool):
                 "histograms": histograms,
                 "data_paths": data_paths
             }
+            if self.template == "two_body_symmetric":
+                output["pairing"] = self.pairing
+                if analysis_result.get("n_wrong_count"):
+                    output["warning"] = (
+                        f"{analysis_result['n_wrong_count']} event(s) had neither 2 nor 4 objects "
+                        "and were not reconstructed (pairing='balanced' pairs exactly "
+                        "2 or 4); they are in n_events_failed. Select events with the "
+                        "objects first, or use pairing='leading' / 'min_delta_r'.")
+                m1, m2 = results["m1"], results["m2"]
+                output["summary"] = {
+                    "m1": mass_summary(m1, self.reference_mass, self.window),
+                    "m2": mass_summary(m2, self.reference_mass, self.window),
+                    "both": mass_summary(np.concatenate([m1, m2]),
+                                         self.reference_mass, self.window),
+                }
 
             return json.dumps(output, separators=(",", ":"), ensure_ascii=False)
 

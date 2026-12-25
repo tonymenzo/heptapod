@@ -13,7 +13,14 @@ from typing import Any, Dict, List
 from orchestral.tools.base.tool import BaseTool
 from orchestral.tools.base.field_utils import RuntimeField, StateField
 
-from .settings_db import brief, get_setting, load_settings, search_settings
+from .settings_db import (
+    brief,
+    get_setting,
+    load_settings,
+    search_notes,
+    search_particles,
+    search_settings,
+)
 from .settings_topics import TOPICS
 
 
@@ -25,6 +32,9 @@ class PythiaSettingsSearchTool(BaseTool):
     manual. This tool searches that database -- names, descriptions, option
     lists, and a curated set of physics synonyms -- and returns each hit with
     the type, default, and allowed range needed to write a correct card line.
+    It also searches the particle table and the manual's running text, which
+    is where a page says what its processes make (the leptoquark processes
+    make particle 42, LQ_ue).
 
     Inputs (runtime):
       - query: free text ("beam energy", "pt cut") or an exact setting name
@@ -45,13 +55,28 @@ class PythiaSettingsSearchTool(BaseTool):
         "hits": [
           {"name": "PhaseSpace:pTHatMin", "type": "float", "default": "0.",
            "min": "0.", "summary": "The minimum invariant pT."}
-        ]
+        ],
+        "page_particles": {"LeptoquarkProcesses": [{"id": 42, "name": "LQ_ue"}]},
+        "particles": [{"id": 42, "name": "LQ_ue", "anti_name": "LQ_uebar"}],
+        "notes": [{"page": "LeptoquarkProcesses", "chapter": "...",
+                   "text": "... a single scalar leptoquark, denoted LQ and
+                            assigned PDG code 42 ..."}]
       }
+      page_particles: new particles named on the pages of the best hits.
+        These are Pythia's own definitions, for Pythia's internal processes.
+        When MadGraph (or another generator) makes the hard process and
+        Pythia only showers and decays it, the generator's model defines the
+        particles: use its PDG ids and names, not these.
+      particles: particles whose id or name matches the query ("LQ", "42").
+      notes: the manual paragraphs that best match the query, favouring the
+        pages of the best hits (cut to 600 characters unless detail="full").
+      Each of these three appears only when it has something in it.
 
     Notes:
       - Particle properties (masses, widths, lifetimes, decay switches) are NOT
         settings. They are set as `<pdgid>:<property> = <value>`, e.g.
-        `6:m0 = 172.5`, and are not returned by this search.
+        `6:m0 = 172.5`. This search finds the particle's id, not its
+        properties.
       - Types, defaults and ranges are those of the installed pythia8mc when
         it is available, and of the bundled Pythia 8.317 database otherwise.
     """
@@ -133,7 +158,9 @@ class PythiaSettingsSearchTool(BaseTool):
             "n_hits": len(hits),
             "hits": rendered,
         }
-        if not hits:
+        if query:
+            result.update(_beyond_settings(query, hits, snapshot, full))
+        if not hits and not result.get("particles"):
             result["suggestion"] = (
                 "No settings matched. If you are after a particle property "
                 "(mass, width, lifetime, decay on/off), that is not a "
@@ -142,6 +169,48 @@ class PythiaSettingsSearchTool(BaseTool):
                 "e.g. `6:m0 = 172.5` or `15:mayDecay = off`."
             )
         return json.dumps(result, separators=(",", ":"), ensure_ascii=False)
+
+
+_NOTE_CHARS = 600
+
+
+def _beyond_settings(
+    query: str,
+    hits: List[Dict[str, Any]],
+    snapshot: Dict[str, Any],
+    full: bool,
+) -> Dict[str, Any]:
+    """Particles and manual prose for a query, next to its setting hits.
+
+    A process switch says what it turns on, not what it makes: which particle
+    id a BSM process produces is in its page's running text and the particle
+    table, so both are searched too.
+    """
+    out: Dict[str, Any] = {}
+    pages = list(dict.fromkeys(h["page"] for h in hits[:3] if h.get("page")))
+    particles = snapshot.get("particles") or {}
+    page_info = snapshot.get("pages") or {}
+    named = {
+        page: [
+            {"id": int(pid), "name": particles.get(pid, "")}
+            for pid in page_info[page]["particles"]
+        ]
+        for page in pages
+        if page_info.get(page, {}).get("particles")
+    }
+    if named:
+        out["page_particles"] = named
+    found = search_particles(query, snapshot=snapshot)
+    if found:
+        out["particles"] = found
+    notes = search_notes(query, snapshot=snapshot, pages=pages, limit=3)
+    if notes:
+        if not full:
+            for note in notes:
+                if len(note["text"]) > _NOTE_CHARS:
+                    note["text"] = note["text"][: _NOTE_CHARS - 1].rstrip() + "…"
+        out["notes"] = notes
+    return out
 
 
 def _full_record(record: Dict[str, Any]) -> Dict[str, Any]:
