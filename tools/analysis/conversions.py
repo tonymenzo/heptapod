@@ -565,7 +565,7 @@ class JetsJSONLToNumpyTool(BaseTool):
                     jets = ev["data"].get("jets", [])
                     rows = [[
                         j["px"], j["py"], j["pz"], j["E"], j["m"],
-                        j["pT"], j["eta"], j["phi"]
+                        j.get("pT", j.get("pt")), j["eta"], j["phi"]
                     ] for j in jets]
                     padded_events.append(rows)
 

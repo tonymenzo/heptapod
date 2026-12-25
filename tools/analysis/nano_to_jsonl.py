@@ -44,10 +44,23 @@ _EXTRA = {
     "Photon": (),
     "Jet": ("btagDeepFlavB",),
 }
+# Generator particles (gen_output_path): integer fields, written as ints.
+_GEN_INT = ("pdgId", "status", "statusFlags", "genPartIdxMother")
+# Reco collections also listed in data["particles"] with an integer "id",
+# the form GetHardestNTool, FilterByPDGIDTool, CalculateInvariantMassTool,
+# MergeObjectCollectionsTool and ResonanceReconstructionTool read. id from
+# pdgId when present, else from the charge (e-: charge -1, pdgId 11).
+_PARTICLE_ID = {"Electron": -11, "Muon": -13, "Photon": 22}
 
 
 def _p4(pt: float, eta: float, phi: float, mass: float) -> Dict[str, float]:
-    """(pt, eta, phi, m) -> Cartesian components and energy, in GeV."""
+    """(pt, eta, phi, m) -> Cartesian components and energy, in GeV.
+
+    pt = 0 gives zero momentum: NanoAOD's GenPart stores the incoming
+    partons with pt 0 and eta of order +-2e4 (seen at LPC, 2026-12-25), where
+    sinh overflows and pz is not recorded at all."""
+    if not pt > 0.0:
+        return {"px": 0.0, "py": 0.0, "pz": 0.0, "E": abs(mass)}
     px = pt * math.cos(phi)
     py = pt * math.sin(phi)
     pz = pt * math.sinh(eta)
@@ -97,7 +110,52 @@ def build_event(
         data["met"] = {"met": met, "phi": phi,
                        "px": met * math.cos(phi), "py": met * math.sin(phi)}
     data["n"] = sum(len(v) for v in data.values() if isinstance(v, list))
+    particles = []
+    for name, prefix in collections.items():
+        if prefix not in _PARTICLE_ID:
+            continue
+        for obj in data.get(name, []):
+            if "pdgId" in obj:
+                pid = int(obj["pdgId"])
+            elif prefix == "Photon":
+                pid = 22
+            else:
+                pid = int(_PARTICLE_ID[prefix] * obj.get("charge", -1.0))
+            particles.append(dict(obj, id=pid))
+    if any(prefix in _PARTICLE_ID for prefix in collections.values()):
+        # Empty too: GetHardestNTool refuses an event without the key.
+        particles.sort(key=lambda o: o["pt"], reverse=True)
+        data["particles"] = particles
     return {"schema": SCHEMA_VERSION, "event_id": int(event_id), "data": data}
+
+
+def build_gen_event(columns: Dict[str, List[Any]], index: int,
+                    event_id: int) -> Dict[str, Any]:
+    """
+    One event of NanoAOD's GenPart as data["particles"]: i (index in this
+    list, the NanoAOD order), id (pdgId), status, statusFlags, mother
+    (genPartIdxMother: the i of the mother, -1 for none), pt, eta, phi, m
+    and px, py, pz, E. NanoAOD keeps a pruned record (hard process,
+    resonances, leptons), not every particle.
+    """
+    parts = []
+    if "GenPart_pt" in columns:
+        for i in range(len(columns["GenPart_pt"][index])):
+            pt = float(columns["GenPart_pt"][index][i])
+            eta = float(columns["GenPart_eta"][index][i])
+            phi = float(columns["GenPart_phi"][index][i])
+            mass = (float(columns["GenPart_mass"][index][i])
+                    if "GenPart_mass" in columns else 0.0)
+            obj: Dict[str, Any] = {"i": i}
+            for f, key in zip(_GEN_INT, ("id", "status", "statusFlags", "mother")):
+                b = f"GenPart_{f}"
+                if b in columns:
+                    obj[key] = int(columns[b][index][i])
+            obj.update(pt=pt, eta=eta, phi=phi, m=mass)
+            obj.update(_p4(pt, eta, phi, mass))
+            parts.append(obj)
+    return {"schema": SCHEMA_VERSION, "event_id": int(event_id),
+            "data": {"n": len(parts), "particles": parts}}
 
 
 class NanoAODToJSONLTool(BaseTool):
@@ -106,7 +164,15 @@ class NanoAODToJSONLTool(BaseTool):
     CutflowTool, GetHardestNTool and the reconstruction tools can read.
 
     Writes electrons, muons, photons and jets (pt, eta, phi, m, px, py, pz, E,
-    plus charge/pdgId/b-tag where present) and MET. Several input files are
+    plus charge/pdgId/b-tag where present) and MET. The electrons, muons and
+    photons are also listed together in data["particles"], pT-ordered, each
+    with an integer "id" (+-11, +-13, 22): the form GetHardestNTool (e.g.
+    pdgids=[11, -11], n_hardest=2), MergeObjectCollectionsTool and
+    ResonanceReconstructionTool read. Jets stay in data["jets"]
+    (GetHardestNJetsTool). With gen_output_path, the generator particles
+    (GenPart) go to a second JSONL, event for event, as data["particles"]
+    with id, status, statusFlags and mother, for FilterByPDGIDTool and
+    CalculateInvariantMassTool (e.g. the truth mass of a resonance). Several input files are
     concatenated in order, so per-job outputs from a condor cluster can be
     converted in one call; `event_id` is a running index over all files, and
     each event also carries its (run, luminosityBlock, event) when present so
@@ -122,6 +188,7 @@ class NanoAODToJSONLTool(BaseTool):
         output_path: JSONL to write.
         collections: optional {jsonl_name: NanoAOD prefix}; default electrons,
             muons, photons, jets.
+        gen_output_path: optional second JSONL for the generator particles.
         max_events: optional cap on events converted.
         chunk_size: events read per batch (memory bound), default 5000.
     """
@@ -136,6 +203,16 @@ class NanoAODToJSONLTool(BaseTool):
         description="Optional {jsonl_name: NanoAOD branch prefix}, e.g. "
         "{'electrons': 'Electron', 'jets': 'Jet'}. Default: electrons, muons, "
         "photons, jets.")
+    gen_output_path: Optional[str] = RuntimeField(
+        default=None,
+        description="Optional JSONL for the generator particles (GenPart), one "
+        "line per event in the same order as output_path, as data.particles "
+        "with id (pdgId), status, statusFlags and mother (index of the mother "
+        "in that list, -1 for none). E.g. the truth S1 mass: "
+        "CalculateInvariantMassTool(input_file=<this>, pdgids=[9000005], "
+        "particle_indices=[-1]): the last copy. NanoAOD rounds the first "
+        "(hard-process) copy's mass: at LPC 395 distinct values in 10 000 "
+        "events, against 9656 for the last copy.")
     max_events: Optional[int] = RuntimeField(
         default=None, description="Stop after this many events.")
     chunk_size: int = RuntimeField(
@@ -175,6 +252,17 @@ class NanoAODToJSONLTool(BaseTool):
             return self.format_error(
                 error="Path outside sandbox",
                 reason=f"{self.output_path!r} resolves outside base_directory.")
+        gen_out = None
+        if self.gen_output_path:
+            gen_out = self._resolve(self.gen_output_path)
+            if gen_out is None:
+                return self.format_error(
+                    error="Path outside sandbox",
+                    reason=f"{self.gen_output_path!r} resolves outside base_directory.")
+            if gen_out == out:
+                return self.format_error(
+                    error="Same output twice",
+                    reason="gen_output_path and output_path name the same file.")
         inputs = []
         for f in self.input_files:
             full = self._resolve(f)
@@ -201,13 +289,37 @@ class NanoAODToJSONLTool(BaseTool):
             wanted += [f"{prefix}_{k}" for k in _KINEMATICS]
             wanted += [f"{prefix}_{x}" for x in _EXTRA.get(prefix, ())]
         wanted += ["MET_pt", "MET_phi", "run", "luminosityBlock", "event"]
+        if gen_out:
+            wanted += [f"GenPart_{k}" for k in _KINEMATICS + _GEN_INT]
+            # Before anything is written: every file must have GenPart.
+            for path in inputs:
+                try:
+                    with uproot.open(path) as rf:
+                        has_gen = ("Events" in rf
+                                   and "GenPart_pt" in rf["Events"].keys())
+                except Exception as e:  # noqa: BLE001
+                    return self.format_error(
+                        error="NanoAOD read failed",
+                        reason=f"{os.path.basename(path)}: {type(e).__name__}: {e}")
+                if not has_gen:
+                    return self.format_error(
+                        error="No generator particles",
+                        reason=f"{os.path.basename(path)} has no GenPart_pt branch "
+                               "(data, or a NanoAOD made without gen content).",
+                        context="Nothing was written.",
+                        suggestion="Call again without gen_output_path.")
 
         os.makedirs(os.path.dirname(out) or ".", exist_ok=True)
+        if gen_out:
+            os.makedirs(os.path.dirname(gen_out) or ".", exist_ok=True)
+        gen_fh = None
+        n_gen = 0
         n_written = 0
         seen_ids = set()
         n_dup = 0
         counts: Dict[str, int] = {k: 0 for k in collections}
         try:
+            gen_fh = open(gen_out, "w") if gen_out else None
             with open(out, "w") as fh:
                 for path in inputs:
                     with uproot.open(path) as rf:
@@ -250,6 +362,13 @@ class NanoAODToJSONLTool(BaseTool):
                                 for k in counts:
                                     counts[k] += len(ev["data"].get(k, []))
                                 fh.write(json.dumps(ev) + "\n")
+                                if gen_fh is not None:
+                                    gev = build_gen_event(batch, i, n_written)
+                                    for k in ("run", "lumi", "event"):
+                                        if k in ev:
+                                            gev[k] = ev[k]
+                                    gen_fh.write(json.dumps(gev) + "\n")
+                                    n_gen += len(gev["data"]["particles"])
                                 n_written += 1
                             if (self.max_events is not None
                                     and n_written >= self.max_events):
@@ -260,6 +379,9 @@ class NanoAODToJSONLTool(BaseTool):
         except Exception as e:  # noqa: BLE001
             return self.format_error(
                 error="NanoAOD read failed", reason=f"{type(e).__name__}: {e}")
+        finally:
+            if gen_fh is not None:
+                gen_fh.close()
 
         result: Dict[str, Any] = {
             "status": "ok",
@@ -269,6 +391,9 @@ class NanoAODToJSONLTool(BaseTool):
             "events_jsonl": os.path.relpath(out, self.base_directory),
             "objects_written": counts,
         }
+        if gen_out:
+            result["gen_jsonl"] = os.path.relpath(gen_out, self.base_directory)
+            result["gen_particles_written"] = n_gen
         if n_dup:
             result["warning"] = (
                 f"{n_dup} event(s) share (run, lumi, event) with an earlier "
